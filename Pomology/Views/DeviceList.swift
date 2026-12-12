@@ -95,10 +95,13 @@ struct DeviceArt: View {
 	}
 
 	private var symbol: String {
-		switch device.screens.first?.specs["cutout"]?.value.string {
-		case "Home Button Bezel": "iphone.gen1"
-		case "Notch": "iphone.gen2"
-		default: "iphone.gen3"
+		let housing = device.screens.first?.specs["cutout"]?.value.strings ?? []
+		return if housing.contains("Home Button Bezel") {
+			"iphone.gen1"
+		} else if housing.contains("Notch") {
+			"iphone.gen2"
+		} else {
+			"iphone.gen3"
 		}
 	}
 }

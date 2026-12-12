@@ -173,14 +173,6 @@
 			]
 		},
 		{
-			"key": "frontGlass",
-			"label": "Front Glass",
-			"type": "text",
-			"scope": "device",
-			"section": "design",
-			"level": "advanced"
-		},
-		{
 			"key": "backMaterial",
 			"label": "Back",
 			"type": "text",
@@ -335,9 +327,18 @@
 			"better": "higher"
 		},
 		{
+			"key": "cover",
+			"label": "Cover",
+			"type": "text",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"help": "What protects the screen, such as Ceramic Shield 2."
+		},
+		{
 			"key": "cutout",
 			"label": "Front Camera Housing",
-			"type": "choice",
+			"type": "choices",
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
@@ -347,7 +348,8 @@
 				"Dynamic Island",
 				"Under Display",
 				"Hole Punch"
-			]
+			],
+			"help": "Everything Apple lists for this screen."
 		},
 		{
 			"key": "chip",
@@ -691,7 +693,8 @@
 			"type": "text",
 			"scope": "device",
 			"section": "more",
-			"level": "advanced"
+			"level": "advanced",
+			"help": "The version Apple says it shipped with, such as iOS 26 or iOS 27.1."
 		},
 		{
 			"key": "latestOS",
@@ -699,7 +702,8 @@
 			"type": "text",
 			"scope": "device",
 			"section": "more",
-			"level": "advanced"
+			"level": "advanced",
+			"help": "Major version only, such as iOS 27."
 		},
 		{
 			"key": "modelIdentifier",
@@ -744,7 +748,7 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher",
-			"help": "Belongs on a chip's variants, because one chip name can ship with different counts."
+			"help": "Put this on variants only if the same chip ships with different counts."
 		},
 		{
 			"key": "neuralEngine",

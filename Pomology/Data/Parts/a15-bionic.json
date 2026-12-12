@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a15-bionic",
+	"type": "chip",
+	"name": "A15 Bionic",
+	"summary": "Apple's chip with a 6-core CPU and 16-core Neural Engine. It ships with either a 4-core or 5-core GPU.",
+	"predecessor": "a14-bionic",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 14 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111850",
+			"checked": "2026-12-12"
+		},
+		"apple-compare": {
+			"title": "Compare iPhone models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/iphone/compare/",
+			"checked": "2026-12-12"
+		},
+		"apple-iphone-se-3-specs": {
+			"title": "iPhone SE (3rd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111866",
+			"checked": "2026-12-12"
+		},
+		"wikipedia-a15": {
+			"title": "Apple A15",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A15",
+			"checked": "2026-12-12"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16‑core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "4-core-gpu",
+			"name": "4-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-iphone-se-3-specs",
+							"quote": "4-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "5-core-gpu",
+			"name": "5-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5‑core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}
