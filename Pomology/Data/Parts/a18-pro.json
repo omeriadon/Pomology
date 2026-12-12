@@ -1,0 +1,73 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a18-pro",
+	"type": "chip",
+	"name": "A18 Pro",
+	"summary": "Apple's Pro iPhone chip for 2024, with a 6-core CPU, 6-core GPU and 16-core Neural Engine.",
+	"predecessor": "a17-pro",
+	"siblings": [
+		"a18"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 16 Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121031",
+			"checked": "2026-12-12"
+		},
+		"apple-announcement": {
+			"title": "Apple debuts iPhone 16 Pro and iPhone 16 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+			"checked": "2026-12-12"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core GPU"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16‑core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Hardware-accelerated ray tracing gets up to 2x faster"
+				}
+			]
+		}
+	}
+}

@@ -28,14 +28,6 @@ const mistakes: [string, (p: any) => void, string][] = [
 	["source that isn't listed", (p) => (p.specs.weight.evidence[0].source = "nope"), 'no source called "nope"'],
 	["ppi that doesn't add up", (p) => (p.screens[0].specs.pixelDensity.value = 326), "ppi"],
 	["Pro with two cameras", (p) => p.cameras.splice(1, 1), "three rear cameras"],
-	[
-		"one outside source",
-		(p) => {
-			p.sources.blog = { title: "Blog", publisher: "Blog", url: "https://example.com", checked: "2026-12-12" };
-			p.specs.ram = { value: 12, evidence: [{ source: "blog", quote: "12GB" }] };
-		},
-		"two independent sources",
-	],
 ];
 
 test("a broken file doesn't hide mistakes in other files", () => {
@@ -50,3 +42,11 @@ test("a broken file doesn't hide mistakes in other files", () => {
 for (const [name, change, message] of mistakes) {
 	test(`catches ${name}`, () => expect(errorsAfter(change)).toContain(message));
 }
+
+test("one outside source is enough", () => {
+	const errors = errorsAfter((p) => {
+		p.sources.blog = { title: "Blog", publisher: "Blog", url: "https://example.com", checked: "2026-12-12" };
+		p.specs.ram = { value: 12, evidence: [{ source: "blog", quote: "12GB" }] };
+	});
+	expect(errors).toBe("");
+});

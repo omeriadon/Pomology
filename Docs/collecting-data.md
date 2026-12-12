@@ -31,6 +31,9 @@ Only change files in `Pomology/Data/Devices` and `Pomology/Data/Parts`. If the s
 - `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
 - Accessories are things that work with the phone, such as Apple Pencil. Leave out cases and chargers.
 - Links only go one way, from device to part. The app works out the reverse.
+- `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
+- Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one.
+- If Apple's compare page and tech specs page disagree, use the compare page, because it covers every iPhone in one table. Say what the other page says in `note`.
 - `predecessor` is the previous phone in the same line. Leave it out if there isn't a real one.
 
 ## Sources
@@ -48,6 +51,8 @@ Other useful Apple pages:
 - Latest iOS: `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`
 
 Apple doesn't publish memory, model identifiers or most modem names. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
+
+`bun run validate` doesn't check this rule, so check it yourself. The one exception is a value Adon confirms himself: his word settles it. Record it with the sources you have and say in the `note` that he confirmed it. If no page states it, add a source with publisher `Owner`, title `Confirmed by Adon` and the repository's URL, and quote his words.
 
 ## Writing
 

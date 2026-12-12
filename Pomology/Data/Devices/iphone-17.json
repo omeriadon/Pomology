@@ -1,0 +1,800 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "iphone-17",
+	"category": "iphone",
+	"name": "iPhone 17",
+	"line": "standard",
+	"predecessor": "iphone-16",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 17 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125089",
+			"checked": "2026-12-12"
+		},
+		"apple-announcement": {
+			"title": "Apple debuts iPhone 17",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-introduces-iphone-17/",
+			"checked": "2026-12-12"
+		},
+		"apple-compare": {
+			"title": "Compare iPhone models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/iphone/compare/",
+			"checked": "2026-12-12"
+		},
+		"apple-identify": {
+			"title": "Identify your iPhone model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108044",
+			"checked": "2026-12-12"
+		},
+		"apple-ios-27": {
+			"title": "iPhone models compatible with iOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios",
+			"checked": "2026-12-12"
+		},
+		"apple-eu-sheet": {
+			"title": "EU Product Information Sheet, A3520",
+			"publisher": "Apple",
+			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3520_V1/A3520/A3520_Product_Information_Sheet_EN_EU.pdf",
+			"checked": "2026-12-12"
+		},
+		"ifixit": {
+			"title": "iPhone 17 Repair Help",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Device/iPhone_17",
+			"checked": "2026-12-12"
+		},
+		"gsmarena": {
+			"title": "Apple iPhone 17 - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_17-14050.php",
+			"checked": "2026-12-12"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles.rectangle.stack",
+			"text": "Bigger, brighter 6.3-inch display with ProMotion up to 120Hz and Always-On"
+		},
+		{
+			"symbol": "person.crop.square",
+			"text": "18MP Center Stage front camera with a square sensor"
+		},
+		{
+			"symbol": "camera",
+			"text": "New 48MP Fusion Ultra Wide with up to 4x the resolution"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage starts at 256GB, double the previous generation"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 30 hours of video playback, eight more than iPhone 16"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2025-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"released": {
+			"value": "2025-09-19",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning Friday, 19 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iPhone 17 starts at RRP A$1,399 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 149.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 149.6 mm (5.89 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 71.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 71.5 mm (2.81 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 7.95,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 7.95 mm (0.31 inch)"
+				}
+			]
+		},
+		"weight": {
+			"value": 177,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 177 grams (6.24 ounces)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Aluminium design, Ceramic Shield 2 front"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Colour‑infused glass back"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "The back is textured matt glass"
+				}
+			]
+		},
+		"waterRating": {
+			"value": "IP68",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP68 (maximum depth of 6 metres for up to 30 minutes)"
+				}
+			]
+		},
+		"waterDepth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP68 (maximum depth of 6 metres for up to 30 minutes)"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Action Button",
+				"Camera Control"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Action button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Camera Control"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "Face ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Enabled by TrueDepth technology in the Center Stage front camera"
+				}
+			]
+		},
+		"chip": {
+			"value": "a19",
+			"variant": "5-core-gpu",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A19 chip"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "5‑core GPU with Neural Accelerators"
+				}
+			]
+		},
+		"ram": {
+			"value": null,
+			"note": "Apple doesn't publish it. MacRumors reports 8 GB from Xcode and EveryMac cites \"third-party software analysis\". No independent second source was found."
+		},
+		"storage": {
+			"value": [
+				256,
+				512
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in 256GB and 512GB storage capacities"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple doesn't name it. MacRumors calls a Snapdragon X80 \"likely\", going by a Pro Max teardown. No two independent sources were found."
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": "ultra-wideband-2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple second-generation Ultra Wideband chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes a thermal system."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence powers Siri AI"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				0.5,
+				1,
+				2
+			],
+			"note": "2x is the Main camera's optical-quality Telephoto.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "0.5x, 1x, 2x optical zoom options"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
+				}
+			]
+		},
+		"macro": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "48MP macro photography"
+				}
+			]
+		},
+		"maxFrameRate4K": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording up to 4K at 120 fps with external recording"
+				}
+			]
+		},
+		"spatialVideo": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Spatial video recording at 1080p at 30 fps"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 30,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video playback: Up to 30 hours"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 3692,
+			"note": "Rated capacity from Apple's EU sheet for A3520, the model number sold in Australia.",
+			"evidence": [
+				{
+					"source": "apple-eu-sheet",
+					"quote": "Rated battery capacity (Crated [mAh]) 3692"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 50% charge in 20 minutes with 40W adapter or higher (available separately) paired with USB‑C charging cable"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 50% charge in 20 minutes with 40W adapter or higher"
+				}
+			]
+		},
+		"wirelessCharging": {
+			"value": 25,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe wireless charging up to 25W"
+				}
+			]
+		},
+		"magSafe": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe wireless charging up to 25W"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2 (up to 480 Mbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi‑Fi 7 (802.11be) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G (sub-6 GHz) with 4x4 MIMO",
+			"note": "Apple's spec page says \"sub-6 GHz and mmWave\" under A3520 but lists no mmWave bands.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "5G (sub-6 GHz) with 4x4 MIMO"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"nano-SIM",
+				"eSIM"
+			],
+			"note": "Some regions, including the US, have no SIM tray and use eSIM only.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual SIM (nano-SIM and eSIM)"
+				}
+			]
+		},
+		"satellite": {
+			"value": [
+				"Emergency SOS",
+				"Roadside Assistance",
+				"Find My"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Roadside Assistance via satellite"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Find My via satellite"
+				}
+			]
+		},
+		"crashDetection": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Crash Detection"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iOS 26",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Featuring iOS 26 with New Apple Intelligence Capabilities"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 27",
+			"evidence": [
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone models compatible with iOS 27"
+				},
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone 17"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPhone18,3",
+			"evidence": [
+				{
+					"source": "ifixit",
+					"quote": "iPhone18,3"
+				},
+				{
+					"source": "gsmarena",
+					"quote": "iPhone18,3"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3520"
+			],
+			"note": "Australia falls under Apple's \"other countries and regions\".",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A3520 (other countries and regions)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 6.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6.3‑inch (diagonal) all‑screen OLED display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2622,
+						1206
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2622‑by‑1206-pixel resolution at 460 ppi"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 460,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2622‑by‑1206-pixel resolution at 460 ppi"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ProMotion technology with adaptive refresh rates up to 120Hz"
+						}
+					]
+				},
+				"alwaysOn": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Always-On display"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 1000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": 1600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessOutdoor": {
+					"value": 3000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessMinimum": {
+					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"cover": {
+					"value": "Ceramic Shield 2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ceramic Shield 2 front"
+						}
+					]
+				},
+				"cutout": {
+					"value": [
+						"Dynamic Island"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dynamic Island"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "main",
+			"name": "Main",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Dual Fusion camera system"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 48,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ultra-wide",
+			"name": "Ultra Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Dual Fusion camera system"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 48,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Front Camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 18,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18MP Center Stage camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"frame": "Aluminium",
+			"back": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Black"
+				}
+			]
+		},
+		{
+			"id": "white",
+			"name": "White",
+			"frame": "Aluminium",
+			"back": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "White"
+				}
+			]
+		},
+		{
+			"id": "mist-blue",
+			"name": "Mist Blue",
+			"frame": "Aluminium",
+			"back": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mist Blue"
+				}
+			]
+		},
+		{
+			"id": "sage",
+			"name": "Sage",
+			"frame": "Aluminium",
+			"back": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sage"
+				}
+			]
+		},
+		{
+			"id": "lavender",
+			"name": "Lavender",
+			"frame": "Aluminium",
+			"back": "Glass",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lavender"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The iPhone 17 is a smartphone developed and marketed by Apple that is part of the nineteenth generation of the iPhone. Succeeding the iPhone 16, the device was announced alongside the higher-priced, refreshed iPhone 17 Pro and 17 Pro Max and the iPhone Air during an Apple Event at Apple Park in Cupertino, California, on September 9, 2025.",
+		"url": "https://en.wikipedia.org/wiki/IPhone_17",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390930495"
+	}
+}
