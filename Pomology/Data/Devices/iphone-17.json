@@ -55,6 +55,24 @@
 			"url": "https://www.gsmarena.com/apple_iphone_17-14050.php",
 			"checked": "2026-12-12"
 		},
+		"macrumors-ram": {
+			"title": "iPhone 17, Air, and iPhone 17 Pro: Here's How Much RAM in Each Model",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/09/09/iphone-17-pro-iphone-air-ram-amounts/",
+			"checked": "2026-12-12"
+		},
+		"macrumors-modem": {
+			"title": "iPhone 17 Pro Max Teardown Reveals Qualcomm's Snapdragon X80 Modem for 5G",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/09/19/iphone-17-pro-max-qualcomm-snapdragon-x80/",
+			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-12"
+		},
 		"wikipedia": {
 			"title": "iPhone 17",
 			"publisher": "Wikipedia",
@@ -231,8 +249,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it. MacRumors reports 8 GB from Xcode and EveryMac cites \"third-party software analysis\". No independent second source was found."
+			"value": 8,
+			"note": "Apple doesn't publish it. Adon confirmed 8 GB when asked. MacRumors reports the same from Xcode.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "yes"
+				},
+				{
+					"source": "macrumors-ram",
+					"quote": "iPhone 17: 8GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -247,8 +275,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it. MacRumors calls a Snapdragon X80 \"likely\", going by a Pro Max teardown. No two independent sources were found."
+			"value": "snapdragon-x80",
+			"note": "Apple doesn't name it. Adon confirmed the Snapdragon X80 when asked. MacRumors calls it likely, going by a Pro Max teardown.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "yes"
+				},
+				{
+					"source": "macrumors-modem",
+					"quote": "The same modem is likely used in the iPhone 17 and iPhone 17 Pro."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "n1",
