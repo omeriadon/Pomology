@@ -1,0 +1,9 @@
+# Pomology
+
+The study of apples. A native catalogue of Apple hardware for iPhone, iPad and Mac, starting with iPhones released in 2022 or later.
+
+Every value links back to the source it came from, and anything unknown says so.
+
+Open `Pomology.xcodeproj` in Xcode 27.3 or later to run it. To add or fix data, see [Docs/collecting-data.md](Docs/collecting-data.md).
+
+Pomology isn't affiliated with Apple. Wikipedia excerpts are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

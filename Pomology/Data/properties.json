@@ -1,0 +1,767 @@
+{
+	"$schema": "../../Schemas/properties.schema.json",
+	"kind": "properties",
+	"sections": [
+		{
+			"id": "overview",
+			"title": "Overview",
+			"symbol": "info.circle"
+		},
+		{
+			"id": "design",
+			"title": "Design",
+			"symbol": "ruler"
+		},
+		{
+			"id": "display",
+			"title": "Display",
+			"symbol": "sparkles.rectangle.stack"
+		},
+		{
+			"id": "performance",
+			"title": "Chips & Performance",
+			"symbol": "cpu"
+		},
+		{
+			"id": "cameras",
+			"title": "Cameras",
+			"symbol": "camera"
+		},
+		{
+			"id": "battery",
+			"title": "Battery & Charging",
+			"symbol": "battery.100percent"
+		},
+		{
+			"id": "connectivity",
+			"title": "Connectivity",
+			"symbol": "antenna.radiowaves.left.and.right"
+		},
+		{
+			"id": "worksWith",
+			"title": "Works With",
+			"symbol": "link"
+		},
+		{
+			"id": "more",
+			"title": "More",
+			"symbol": "ellipsis.circle"
+		}
+	],
+	"properties": [
+		{
+			"key": "announced",
+			"label": "Announced",
+			"type": "date",
+			"scope": "device",
+			"section": "overview",
+			"level": "advanced"
+		},
+		{
+			"key": "released",
+			"label": "Released",
+			"type": "date",
+			"scope": "device",
+			"section": "overview",
+			"level": "simple"
+		},
+		{
+			"key": "discontinued",
+			"label": "Discontinued",
+			"type": "date",
+			"scope": "device",
+			"section": "overview",
+			"level": "advanced",
+			"optional": true,
+			"help": "Only for devices Apple no longer sells new."
+		},
+		{
+			"key": "launchPrice",
+			"label": "Launch Price",
+			"type": "money",
+			"scope": "device",
+			"section": "overview",
+			"level": "simple",
+			"better": "lower",
+			"help": "Starting price on release, for the smallest storage size. Keyed by currency code."
+		},
+		{
+			"key": "height",
+			"label": "Height",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Folding devices: measured open."
+		},
+		{
+			"key": "width",
+			"label": "Width",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Folding devices: measured open."
+		},
+		{
+			"key": "depth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "mm",
+			"help": "Folding devices: measured open."
+		},
+		{
+			"key": "heightClosed",
+			"label": "Height (Closed)",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm",
+			"optional": true,
+			"help": "Folding devices only."
+		},
+		{
+			"key": "widthClosed",
+			"label": "Width (Closed)",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm",
+			"optional": true,
+			"help": "Folding devices only."
+		},
+		{
+			"key": "depthClosed",
+			"label": "Depth (Closed)",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm",
+			"optional": true,
+			"help": "Folding devices only."
+		},
+		{
+			"key": "weight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"better": "lower",
+			"unit": "g"
+		},
+		{
+			"key": "frameMaterial",
+			"label": "Frame",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"options": [
+				"Aluminium",
+				"Stainless Steel",
+				"Titanium"
+			]
+		},
+		{
+			"key": "frontGlass",
+			"label": "Front Glass",
+			"type": "text",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced"
+		},
+		{
+			"key": "backMaterial",
+			"label": "Back",
+			"type": "text",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced"
+		},
+		{
+			"key": "waterRating",
+			"label": "Water & Dust Rating",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"IP67",
+				"IP68"
+			]
+		},
+		{
+			"key": "waterDepth",
+			"label": "Water Depth",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "m"
+		},
+		{
+			"key": "buttons",
+			"label": "Buttons & Switches",
+			"type": "choices",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"options": [
+				"Home Button",
+				"Ring/Silent Switch",
+				"Action Button",
+				"Camera Control"
+			]
+		},
+		{
+			"key": "biometrics",
+			"label": "Unlock",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"options": [
+				"Touch ID",
+				"Face ID"
+			]
+		},
+		{
+			"key": "screenSize",
+			"label": "Screen Size",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "simple",
+			"unit": "in"
+		},
+		{
+			"key": "resolution",
+			"label": "Resolution",
+			"type": "resolution",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"help": "[longer side, shorter side] in pixels."
+		},
+		{
+			"key": "pixelDensity",
+			"label": "Pixel Density",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "ppi"
+		},
+		{
+			"key": "refreshRate",
+			"label": "Max Refresh Rate",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "Hz",
+			"help": "Leave unknown where Apple gives no figure. Don't assume 60."
+		},
+		{
+			"key": "alwaysOn",
+			"label": "Always-On",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "brightnessTypical",
+			"label": "Brightness (Typical)",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "nits"
+		},
+		{
+			"key": "brightnessHDR",
+			"label": "Peak Brightness (HDR)",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "nits"
+		},
+		{
+			"key": "brightnessOutdoor",
+			"label": "Peak Brightness (Outdoor)",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "nits"
+		},
+		{
+			"key": "brightnessMinimum",
+			"label": "Minimum Brightness",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "nits"
+		},
+		{
+			"key": "antireflective",
+			"label": "Antireflective Coating",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "cutout",
+			"label": "Front Camera Housing",
+			"type": "choice",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"options": [
+				"Home Button Bezel",
+				"Notch",
+				"Dynamic Island",
+				"Under Display",
+				"Hole Punch"
+			]
+		},
+		{
+			"key": "chip",
+			"label": "Chip",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "simple",
+			"linksTo": "chip"
+		},
+		{
+			"key": "ram",
+			"label": "Memory",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "GB"
+		},
+		{
+			"key": "storage",
+			"label": "Storage",
+			"type": "numbers",
+			"scope": "device",
+			"section": "performance",
+			"level": "simple",
+			"unit": "GB",
+			"help": "Every size sold at launch. 1TB is 1024."
+		},
+		{
+			"key": "modem",
+			"label": "Modem",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"linksTo": "modem"
+		},
+		{
+			"key": "wirelessChip",
+			"label": "Wireless Chip",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"linksTo": "wireless",
+			"help": "Apple's own networking chip, such as N1."
+		},
+		{
+			"key": "ultraWidebandChip",
+			"label": "Ultra Wideband Chip",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"linksTo": "ultraWideband"
+		},
+		{
+			"key": "thermal",
+			"label": "Thermal Management",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"linksTo": "thermal"
+		},
+		{
+			"key": "appleIntelligence",
+			"label": "Apple Intelligence",
+			"type": "boolean",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "cameraPosition",
+			"label": "Position",
+			"type": "choice",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"options": [
+				"Rear",
+				"Front"
+			]
+		},
+		{
+			"key": "megapixels",
+			"label": "Resolution",
+			"type": "number",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "MP"
+		},
+		{
+			"key": "zoomLevels",
+			"label": "Optical Zoom",
+			"type": "numbers",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"unit": "×",
+			"help": "Every optical or optical-quality zoom step Apple lists."
+		},
+		{
+			"key": "lidar",
+			"label": "LiDAR Scanner",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "macro",
+			"label": "Macro Photography",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "maxFrameRate4K",
+			"label": "4K Video",
+			"type": "number",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "fps",
+			"help": "Highest standard 4K recording rate."
+		},
+		{
+			"key": "proRes",
+			"label": "ProRes Video",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "spatialVideo",
+			"label": "Spatial Video",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "videoPlayback",
+			"label": "Video Playback",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "simple",
+			"better": "higher",
+			"unit": "hours",
+			"help": "Folding devices: using the inner display."
+		},
+		{
+			"key": "videoPlaybackOuter",
+			"label": "Video Playback (Outer)",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "hours",
+			"optional": true,
+			"help": "Folding devices only."
+		},
+		{
+			"key": "batteryCapacity",
+			"label": "Battery Capacity",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "mAh",
+			"help": "For the Australian model."
+		},
+		{
+			"key": "fastChargeTime",
+			"label": "Time to 50%",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "min",
+			"help": "Fastest wired time Apple quotes."
+		},
+		{
+			"key": "fastChargeAdapter",
+			"label": "Fast-Charge Adapter",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"unit": "W",
+			"help": "Smallest adapter needed for the time above."
+		},
+		{
+			"key": "wirelessCharging",
+			"label": "Wireless Charging",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "W",
+			"help": "Fastest wireless rate Apple quotes."
+		},
+		{
+			"key": "magSafe",
+			"label": "MagSafe",
+			"type": "boolean",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "port",
+			"label": "Port",
+			"type": "choice",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"options": [
+				"Lightning",
+				"USB-C"
+			]
+		},
+		{
+			"key": "usbSpeed",
+			"label": "USB Speed",
+			"type": "number",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "Gbps"
+		},
+		{
+			"key": "wifi",
+			"label": "Wi-Fi",
+			"type": "choice",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"Wi-Fi 6",
+				"Wi-Fi 6E",
+				"Wi-Fi 7"
+			]
+		},
+		{
+			"key": "bluetooth",
+			"label": "Bluetooth",
+			"type": "number",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "cellular",
+			"label": "Cellular",
+			"type": "text",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced"
+		},
+		{
+			"key": "thread",
+			"label": "Thread",
+			"type": "boolean",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "sim",
+			"label": "SIM",
+			"type": "choices",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"options": [
+				"nano-SIM",
+				"eSIM"
+			]
+		},
+		{
+			"key": "satellite",
+			"label": "Satellite Features",
+			"type": "choices",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"options": [
+				"Emergency SOS",
+				"Roadside Assistance",
+				"Find My",
+				"Messages"
+			]
+		},
+		{
+			"key": "accessories",
+			"label": "Accessories",
+			"type": "links",
+			"scope": "device",
+			"section": "worksWith",
+			"level": "advanced",
+			"linksTo": "accessory",
+			"optional": true
+		},
+		{
+			"key": "crashDetection",
+			"label": "Crash Detection",
+			"type": "boolean",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "launchOS",
+			"label": "Launched With",
+			"type": "text",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced"
+		},
+		{
+			"key": "latestOS",
+			"label": "Latest Supported iOS",
+			"type": "text",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced"
+		},
+		{
+			"key": "modelIdentifier",
+			"label": "Model Identifier",
+			"type": "text",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced",
+			"help": "Such as iPhone18,1."
+		},
+		{
+			"key": "modelNumbers",
+			"label": "Model Numbers",
+			"type": "texts",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced",
+			"help": "Models sold in Australia."
+		},
+		{
+			"key": "cpuCores",
+			"label": "CPU Cores",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "cpuLayout",
+			"label": "CPU Layout",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced"
+		},
+		{
+			"key": "gpuCores",
+			"label": "GPU Cores",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher",
+			"help": "Belongs on a chip's variants, because one chip name can ship with different counts."
+		},
+		{
+			"key": "neuralEngine",
+			"label": "Neural Engine",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced"
+		},
+		{
+			"key": "rayTracing",
+			"label": "Hardware Ray Tracing",
+			"type": "boolean",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher"
+		}
+	]
+}

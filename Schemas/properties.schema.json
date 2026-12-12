@@ -1,0 +1,172 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "properties.schema.json",
+	"title": "Property list",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "properties"
+		},
+		"sections": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"title": {
+						"type": "string",
+						"minLength": 1
+					},
+					"symbol": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"symbol"
+				],
+				"additionalProperties": false
+			}
+		},
+		"properties": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"key": {
+						"type": "string",
+						"pattern": "^[a-z][A-Za-z0-9]*$"
+					},
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"type": {
+						"enum": [
+							"number",
+							"numbers",
+							"boolean",
+							"text",
+							"texts",
+							"choice",
+							"choices",
+							"date",
+							"money",
+							"resolution",
+							"link",
+							"links"
+						]
+					},
+					"scope": {
+						"enum": [
+							"device",
+							"screen",
+							"camera",
+							"chip"
+						]
+					},
+					"section": {
+						"type": "string",
+						"pattern": "^[a-z][A-Za-z]*$"
+					},
+					"level": {
+						"enum": [
+							"simple",
+							"advanced"
+						]
+					},
+					"better": {
+						"enum": [
+							"higher",
+							"lower"
+						],
+						"description": "For choices, later options count as higher. Leave out when neither is better."
+					},
+					"unit": {
+						"type": "string",
+						"minLength": 1
+					},
+					"options": {
+						"type": "array",
+						"minItems": 1,
+						"items": {
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"linksTo": {
+						"type": "string",
+						"minLength": 1
+					},
+					"optional": {
+						"type": "boolean"
+					},
+					"help": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"key",
+					"label",
+					"type",
+					"scope",
+					"section",
+					"level"
+				],
+				"additionalProperties": false,
+				"allOf": [
+					{
+						"if": {
+							"properties": {
+								"type": {
+									"enum": [
+										"choice",
+										"choices"
+									]
+								}
+							}
+						},
+						"then": {
+							"required": [
+								"options"
+							]
+						}
+					},
+					{
+						"if": {
+							"properties": {
+								"type": {
+									"enum": [
+										"link",
+										"links"
+									]
+								}
+							}
+						},
+						"then": {
+							"required": [
+								"linksTo"
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"required": [
+		"kind",
+		"sections",
+		"properties"
+	],
+	"additionalProperties": false
+}

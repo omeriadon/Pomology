@@ -1,0 +1,136 @@
+import Foundation
+import SwiftUI
+
+enum UnitSystem: String, CaseIterable, Identifiable {
+	case metric, imperial
+
+	var id: Self { self }
+	var title: String { self == .metric ? "Metric" : "Imperial" }
+
+	func convert(_ value: Double, from unit: String) -> (value: Double, unit: String) {
+		guard self == .imperial else { return (value, unit) }
+		return switch unit {
+		case "mm": (value / 25.4, "in")
+		case "g": (value / 28.349523125, "oz")
+		case "m": (value * 3.280839895, "ft")
+		default: (value, unit)
+		}
+	}
+}
+
+/// Turns raw values into text, with numbers in SF Mono and everything else in SF Pro.
+struct SpecFormatter {
+	var units: UnitSystem
+	var catalogue: Catalogue
+
+	struct Piece {
+		let text: String
+		var isNumber = false
+	}
+
+	func plain(_ row: SpecRow?) -> String {
+		pieces(row).map(\.text).joined()
+	}
+
+	func text(_ row: SpecRow?) -> Text {
+		pieces(row).reduce(Text(verbatim: "")) { result, piece in
+			Text("\(result)\(Text(verbatim: piece.text).fontDesign(piece.isNumber ? .monospaced : .default))")
+		}
+	}
+
+	private func pieces(_ row: SpecRow?) -> [Piece] {
+		guard let row, row.isKnown else { return [Piece(text: "—")] }
+		let property = row.property
+		switch property.type {
+		case .number:
+			guard let number = row.value.number else { break }
+			return measurement(number, unit: property.unit)
+		case .numbers:
+			if property.key == "storage" { return joined(row.value.numbers.map(storage)) }
+			return joined(row.value.numbers.map { measurement($0, unit: property.unit) })
+		case .boolean:
+			return [Piece(text: row.value.bool == true ? "Yes" : "No")]
+		case .text, .choice:
+			return [Piece(text: row.value.string ?? "—")]
+		case .texts, .choices:
+			let values = row.value.strings
+			return [Piece(text: values.isEmpty ? "None" : values.joined(separator: ", "))]
+		case .date:
+			guard let date = Self.date(row.value.string) else { break }
+			return [Piece(text: date.formatted(Self.dateStyle), isNumber: true)]
+		case .money:
+			guard case .object(let prices) = row.value, let amount = prices["AUD"]?.number else { break }
+			return [Piece(text: "A$" + amount.formatted(.number.precision(.fractionLength(0...2))), isNumber: true)]
+		case .resolution:
+			let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never)), isNumber: true) }
+			return Array(sides.map { [$0] }.joined(separator: [Piece(text: " × ")]))
+		case .link, .links:
+			let names = row.value.strings.map { $0 == "none" ? "None" : catalogue.parts[$0]?.name ?? $0 }
+			return [Piece(text: names.joined(separator: ", "))]
+		}
+		return [Piece(text: "—")]
+	}
+
+	private func measurement(_ number: Double, unit: String?) -> [Piece] {
+		let (value, unit) = unit.map { units.convert(number, from: $0) } ?? (number, "")
+		let digits = value == number ? 0...2 : 0...1
+		let text = value.formatted(.number.precision(.fractionLength(digits)))
+		// "×" and "MP" sit tight against the number. Everything else gets a thin gap.
+		let gap = unit.isEmpty || unit == "×" || unit == "MP" ? "" : "\u{202F}"
+		return [Piece(text: text, isNumber: true), Piece(text: gap + unit)]
+	}
+
+	private func storage(_ gigabytes: Double) -> [Piece] {
+		let isTerabytes = gigabytes >= 1024
+		let value = isTerabytes ? gigabytes / 1024 : gigabytes
+		return [Piece(text: value.formatted(), isNumber: true), Piece(text: isTerabytes ? "TB" : "GB")]
+	}
+
+	private func joined(_ groups: [[Piece]]) -> [Piece] {
+		Array(groups.joined(separator: [Piece(text: ", ")]))
+	}
+
+	// Dates in the catalogue have no time zone, so parse and show them in the same one.
+	private static let dateStyle = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt)
+
+	private static func date(_ string: String?) -> Date? {
+		string.flatMap { try? Date($0, strategy: .iso8601.year().month().day()) }
+	}
+}
+
+extension SpecRow {
+	/// A number for sorting and "better" highlighting. Nil when there's no meaningful order.
+	var rank: Double? {
+		switch property.type {
+		case .number: value.number
+		case .numbers: value.numbers.max()
+		case .boolean: value.bool.map { $0 ? 1 : 0 }
+		case .choice: value.string.flatMap { property.options?.firstIndex(of: $0) }.map(Double.init)
+		case .money:
+			if case .object(let prices) = value { prices["AUD"]?.number } else { nil }
+		case .resolution: value.numbers.isEmpty ? nil : value.numbers.reduce(1, *)
+		case .choices, .texts, .links: isKnown ? Double(value.strings.count) : nil
+		case .text, .date, .link: nil
+		}
+	}
+
+	/// Orders two rows, always keeping unknown values last.
+	static func compare(_ lhs: SpecRow?, _ rhs: SpecRow?, order: SortOrder) -> ComparisonResult {
+		let isKnown = (lhs?.isKnown ?? false, rhs?.isKnown ?? false)
+		guard let lhs, let rhs, isKnown.0, isKnown.1 else {
+			return isKnown.0 == isKnown.1 ? .orderedSame : (isKnown.0 ? .orderedAscending : .orderedDescending)
+		}
+		let result: ComparisonResult
+		if let left = lhs.rank, let right = rhs.rank {
+			result = left == right ? .orderedSame : (left < right ? .orderedAscending : .orderedDescending)
+		} else {
+			result = (lhs.value.string ?? "").localizedStandardCompare(rhs.value.string ?? "")
+		}
+		guard order == .reverse else { return result }
+		return switch result {
+		case .orderedAscending: .orderedDescending
+		case .orderedDescending: .orderedAscending
+		case .orderedSame: .orderedSame
+		}
+	}
+}

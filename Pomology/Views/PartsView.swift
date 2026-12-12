@@ -1,0 +1,120 @@
+import SwiftUI
+
+struct PartsView: View {
+	@Environment(\.catalogue) private var catalogue
+
+	var body: some View {
+		List {
+			ForEach(Part.Kind.allCases) { kind in
+				let parts = catalogue.parts(kind)
+				if !parts.isEmpty {
+					Section(kind.title) {
+						ForEach(parts) { part in
+							NavigationLink(value: Route.part(part.id)) {
+								LabeledContent(part.name) {
+									Text(catalogue.devices(using: part).count, format: .number).monospaced()
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.scrollContentBackground(.hidden)
+		.navigationTitle("Parts")
+	}
+}
+
+struct PartView: View {
+	@Environment(\.catalogue) private var catalogue
+	let part: Part
+
+	var body: some View {
+		let devices = catalogue.devices(using: part)
+		ScrollView {
+			VStack(alignment: .leading, spacing: 30) {
+				VStack(alignment: .leading, spacing: 12) {
+					Label(part.name, systemImage: part.type.symbol)
+						.font(.largeTitle.bold())
+						.accessibilityAddTraits(.isHeader)
+					Text(part.summary)
+						.fontDesign(.serif)
+						.lineSpacing(4)
+				}
+
+				if !part.specs.isEmpty {
+					SpecRows(rows: rows(part.specs, prefix: part.id))
+				}
+				ForEach(part.variants ?? []) { variant in
+					VStack(alignment: .leading, spacing: 6) {
+						Text("\(variant.name) Version").font(.headline)
+						SpecRows(rows: rows(variant.specs, prefix: variant.id))
+					}
+				}
+
+				if !devices.isEmpty {
+					linkList("Used In", devices.map { (nameWithVersion($0), Route.device($0.id)) })
+				}
+				if let previous = part.predecessor.flatMap({ catalogue.parts[$0] }) {
+					linkList("Replaced", [(previous.name, .part(previous.id))])
+				}
+				let successors = catalogue.parts.values.filter { $0.predecessor == part.id }.sorted { $0.name < $1.name }
+				if !successors.isEmpty {
+					linkList("Replaced By", successors.map { ($0.name, .part($0.id)) })
+				}
+				if !siblings.isEmpty {
+					linkList("Same Generation", siblings.map { ($0.name, .part($0.id)) })
+				}
+			}
+			.frame(maxWidth: 680, alignment: .leading)
+			.padding(20)
+			.frame(maxWidth: .infinity)
+		}
+		.navigationTitle(part.name)
+		#if os(iOS)
+		.navigationBarTitleDisplayMode(.inline)
+		#endif
+	}
+
+	private func nameWithVersion(_ device: Device) -> String {
+		let version = part.variants?.first { $0.id == device.specs["chip"]?.variant }
+		return version.map { "\(device.name) (\($0.name))" } ?? device.name
+	}
+
+	/// Siblings only need listing on one of the two parts. Both pages show the link.
+	private var siblings: [Part] {
+		catalogue.parts.values
+			.filter { $0.siblings?.contains(part.id) == true || part.siblings?.contains($0.id) == true }
+			.sorted { $0.name < $1.name }
+	}
+
+	private func rows(_ specs: [String: Spec], prefix: String) -> [SpecRow] {
+		catalogue.properties.compactMap { property in
+			specs[property.key].map { spec in
+				SpecRow(id: "\(prefix).\(property.key)", label: property.label, group: nil, property: property, spec: spec, source: spec.evidence?.first.flatMap { part.sources[$0.source] })
+			}
+		}
+	}
+
+	private func linkList(_ title: String, _ links: [(name: String, route: Route)]) -> some View {
+		VStack(alignment: .leading, spacing: 0) {
+			Text(title)
+				.font(.title2.bold())
+				.padding(.bottom, 6)
+				.accessibilityAddTraits(.isHeader)
+			ForEach(links, id: \.route) { link in
+				NavigationLink(value: link.route) {
+					HStack {
+						Text(link.name)
+						Spacer()
+						Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
+					}
+					.padding(.vertical, 10)
+					.contentShape(.rect)
+				}
+				.buttonStyle(.plain)
+				if link.route != links.last?.route { Divider() }
+			}
+		}
+	}
+}

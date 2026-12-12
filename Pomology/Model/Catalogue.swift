@@ -1,0 +1,133 @@
+import Foundation
+import OSLog
+
+/// A spec ready to show, compare or sort.
+nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
+	/// Matches across devices, so the same row can be lined up in Compare.
+	let id: String
+	let label: String
+	/// The screen this row belongs to, when the device has more than one.
+	let group: String?
+	let property: Property
+	let spec: Spec?
+	let source: Source?
+
+	var value: JSONValue { spec?.value ?? .null }
+	var isKnown: Bool { value != .null }
+}
+
+/// Everything in the bundled catalogue. It never changes while the app runs.
+nonisolated struct Catalogue: Sendable {
+	let sections: [PropertySection]
+	let properties: [Property]
+	let devices: [Device]
+	let parts: [String: Part]
+	private let devicesByID: [String: Device]
+	private let rowsByDevice: [String: [SpecRow]]
+	private let rowLookup: [String: [String: SpecRow]]
+	private let deviceIDsByPart: [String: [String]]
+
+	static let bundled = Catalogue(files: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+
+	init(files: [URL]) {
+		struct Header: Decodable { let kind: String? }
+
+		let decoder = JSONDecoder()
+		var list = PropertyList(sections: [], properties: [])
+		var devices: [Device] = []
+		var parts: [String: Part] = [:]
+		for file in files {
+			do {
+				let data = try Data(contentsOf: file)
+				switch try decoder.decode(Header.self, from: data).kind {
+				case "properties": list = try decoder.decode(PropertyList.self, from: data)
+				case "device": devices.append(try decoder.decode(Device.self, from: data))
+				case "part":
+					let part = try decoder.decode(Part.self, from: data)
+					parts[part.id] = part
+				default: break
+				}
+			} catch {
+				Logger(subsystem: "Pomology", category: "Catalogue").fault("Couldn't read \(file.lastPathComponent): \(error)")
+				assertionFailure("Couldn't read \(file.lastPathComponent): \(error)")
+			}
+		}
+
+		sections = list.sections
+		properties = list.properties
+		self.parts = parts
+		self.devices = devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
+		devicesByID = Dictionary(uniqueKeysWithValues: devices.map { ($0.id, $0) })
+
+		var rows: [String: [SpecRow]] = [:]
+		var users: [String: [String]] = [:]
+		for device in self.devices {
+			let deviceRows = Self.makeRows(for: device, properties: list.properties, parts: parts)
+			rows[device.id] = deviceRows
+			for row in deviceRows where row.property.type == .link || row.property.type == .links {
+				for id in row.value.strings where id != "none" { users[id, default: []].append(device.id) }
+			}
+		}
+		rowsByDevice = rows
+		rowLookup = rows.mapValues { Dictionary($0.map { ($0.id, $0) }) { first, _ in first } }
+		deviceIDsByPart = users
+	}
+
+	func device(_ id: String) -> Device? { devicesByID[id] }
+	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
+	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
+	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
+	func parts(_ kind: Part.Kind) -> [Part] {
+		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
+	}
+
+	/// Properties that make sense as a table column: one value per device.
+	var columns: [Property] {
+		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" }
+	}
+
+	/// The row a table column shows. Screen columns use the main screen.
+	static func columnRowID(for property: Property) -> String {
+		property.scope == .screen ? "screen.0.\(property.key)" : property.key
+	}
+
+	private static func makeRows(for device: Device, properties: [Property], parts: [String: Part]) -> [SpecRow] {
+		func row(_ id: String, _ label: String, _ property: Property, _ spec: Spec?, _ sources: [String: Source], group: String? = nil) -> SpecRow {
+			SpecRow(id: id, label: label, group: group, property: property, spec: spec, source: spec?.evidence?.first.flatMap { sources[$0.source] })
+		}
+
+		let chip = device.chipID.flatMap { parts[$0] }
+		let variantID = device.specs["chip"]?.variant
+		let variant = chip?.variants?.first { $0.id == variantID }
+		var rows: [SpecRow] = []
+
+		for property in properties {
+			switch property.scope {
+			case .device:
+				// Optional properties, such as closed height, only appear on devices that have them.
+				guard let spec = device.specs[property.key] else { continue }
+				rows.append(row(property.key, property.label, property, spec, device.sources))
+				if property.key == "chip", let chip {
+					for chipProperty in properties where chipProperty.scope == .chip {
+						guard let spec = variant?.specs[chipProperty.key] ?? chip.specs[chipProperty.key] else { continue }
+						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
+					}
+				}
+			case .screen, .camera, .chip:
+				continue
+			}
+		}
+		for (index, screen) in device.screens.enumerated() {
+			for property in properties where property.scope == .screen {
+				let group = device.screens.count > 1 ? screen.name : nil
+				rows.append(row("screen.\(index).\(property.key)", property.label, property, screen.specs[property.key], device.sources, group: group))
+			}
+		}
+		if let property = properties.first(where: { $0.key == "megapixels" }) {
+			for camera in device.cameras {
+				rows.append(row("camera.\(camera.id)", "\(camera.name) Camera", property, camera.specs["megapixels"], device.sources))
+			}
+		}
+		return rows
+	}
+}

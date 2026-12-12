@@ -1,0 +1,193 @@
+// Checks every catalogue file: first its shape (JSON Schema), then whether it makes sense.
+// Run with: cd Tools && bun install && bun run validate
+import Ajv2020 from "ajv/dist/2020";
+import { Glob } from "bun";
+import { basename, join } from "node:path";
+
+const root = join(import.meta.dir, "..");
+
+type Json = any;
+export type Files = Record<string, Json>;
+
+export async function loadCatalogue(): Promise<Files> {
+	const files: Files = {};
+	for await (const path of new Glob("Pomology/Data/**/*.json").scan(root)) {
+		files[path] = await Bun.file(join(root, path)).json();
+	}
+	return files;
+}
+
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+for (const name of ["common", "properties", "device", "part"]) {
+	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
+}
+
+export function validate(files: Files): { errors: string[]; warnings: string[] } {
+	const errors: string[] = [];
+	const warnings: string[] = [];
+
+	for (const [path, file] of Object.entries(files)) {
+		const check = ["properties", "device", "part"].includes(file.kind) && ajv.getSchema(`${file.kind}.schema.json`);
+		if (!check) {
+			errors.push(`${path}: unknown kind "${file.kind}"`);
+		} else if (!check(file)) {
+			for (const e of check.errors ?? []) errors.push(`${path}${e.instancePath}: ${e.message}`);
+		}
+	}
+	// The checks below assume the files have the right shape.
+	if (errors.length) return { errors, warnings };
+
+	const entries = Object.entries(files);
+	const registry = entries.filter(([, f]) => f.kind === "properties");
+	if (registry.length !== 1) return { errors: ["There must be exactly one property list"], warnings };
+	const properties = new Map<string, Json>();
+	const sections = new Set(registry[0][1].sections.map((s: Json) => s.id));
+	for (const p of registry[0][1].properties) {
+		if (properties.has(p.key)) errors.push(`properties: "${p.key}" is listed twice`);
+		if (!sections.has(p.section)) errors.push(`properties: "${p.key}" uses unknown section "${p.section}"`);
+		properties.set(p.key, p);
+	}
+
+	const byID = new Map<string, Json>();
+	for (const [path, f] of entries) {
+		if (f.kind === "properties") continue;
+		if (byID.has(f.id)) errors.push(`${path}: id "${f.id}" is already used`);
+		if (basename(path, ".json") !== f.id) errors.push(`${path}: file name must match id "${f.id}"`);
+		byID.set(f.id, f);
+	}
+
+	for (const [path, f] of entries) {
+		if (f.kind === "properties") continue;
+
+		const checkEvidence = (where: string, evidence: Json[]) => {
+			const publishers = new Set<string>();
+			for (const e of evidence) {
+				const source = f.sources[e.source];
+				if (!source) errors.push(`${where}: no source called "${e.source}"`);
+				else publishers.add(source.publisher.toLowerCase());
+			}
+			if (!publishers.has("apple") && publishers.size < 2) {
+				errors.push(`${where}: not from Apple, so it needs two independent sources`);
+			}
+		};
+
+		const checkSpecs = (where: string, specs: Json, scope: string, needsAll: boolean) => {
+			for (const [key, spec] of Object.entries<Json>(specs)) {
+				const at = `${where}.${key}`;
+				const property = properties.get(key);
+				if (!property) {
+					errors.push(`${at}: not in properties.json`);
+					continue;
+				}
+				if (property.scope !== scope) errors.push(`${at}: belongs on a ${property.scope}, not a ${scope}`);
+				if (spec.value === null) continue;
+				checkEvidence(at, spec.evidence);
+				const problem = typeProblem(property, spec.value);
+				if (problem) errors.push(`${at}: ${problem}`);
+				else if (property.type === "link" || property.type === "links") {
+					for (const id of [spec.value].flat()) {
+						if (id === "none") continue;
+						const target = byID.get(id);
+						if (!target || target.kind !== "part") errors.push(`${at}: no part called "${id}"`);
+						else if (target.type !== property.linksTo) errors.push(`${at}: "${id}" is a ${target.type}, not a ${property.linksTo}`);
+						else if (target.variants && !target.variants.some((v: Json) => v.id === spec.variant)) {
+							errors.push(`${at}: "${id}" has several versions, so "variant" must name one of them`);
+						} else if (!target.variants && spec.variant) errors.push(`${at}: "${id}" has no variants`);
+					}
+				}
+			}
+			if (!needsAll) return;
+			for (const p of properties.values()) {
+				if (p.scope === scope && !p.optional && !(p.key in specs)) {
+					errors.push(`${where}: "${p.key}" is missing. Use null with a note if it's unknown`);
+				}
+			}
+		};
+
+		if (f.predecessor && !byID.has(f.predecessor)) warnings.push(`${path}: predecessor "${f.predecessor}" isn't in the catalogue yet`);
+		for (const [id, s] of Object.entries<Json>(f.sources)) {
+			const host = new URL(s.url).hostname;
+			const isApple = host === "apple.com" || host.endsWith(".apple.com");
+			if (isApple !== (s.publisher === "Apple")) errors.push(`${path}: source "${id}" has the wrong publisher for ${host}`);
+		}
+
+		if (f.kind === "part") {
+			const scope = f.type === "chip" ? "chip" : "part";
+			checkSpecs(`${path} specs`, f.specs, scope, false);
+			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scope, false);
+			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
+			continue;
+		}
+
+		checkSpecs(`${path} specs`, f.specs, "device", true);
+		for (const s of f.screens) checkSpecs(`${path} screen ${s.id}`, s.specs, "screen", true);
+		for (const c of f.cameras) checkSpecs(`${path} camera ${c.id}`, c.specs, "camera", true);
+		for (const finish of f.finishes) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
+		for (const list of [f.screens, f.cameras, f.finishes]) {
+			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
+		}
+		checkSense(path, f, errors);
+	}
+	return { errors, warnings };
+}
+
+function typeProblem(p: Json, value: Json): string | undefined {
+	const isNumber = (v: Json) => typeof v === "number" && v > 0;
+	const isText = (v: Json) => typeof v === "string" && v.trim().length > 0;
+	const isList = (check: (v: Json) => boolean) => Array.isArray(value) && value.every(check);
+	const ok: Record<string, () => boolean> = {
+		number: () => isNumber(value),
+		numbers: () => isList(isNumber) && value.length > 0,
+		boolean: () => typeof value === "boolean",
+		text: () => isText(value),
+		texts: () => isList(isText) && value.length > 0,
+		choice: () => p.options.includes(value),
+		choices: () => isList((v) => p.options.includes(v)),
+		date: () => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value).toISOString().startsWith(value),
+		money: () => value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length > 0 && Object.entries(value).every(([k, v]) => /^[A-Z]{3}$/.test(k) && isNumber(v)),
+		resolution: () => isList(isNumber) && value.length === 2 && value[0] >= value[1],
+		link: () => isText(value),
+		links: () => isList(isText),
+	};
+	let fits = false;
+	try {
+		fits = ok[p.type]();
+	} catch {}
+	if (fits) return;
+	return `${JSON.stringify(value)} isn't a valid ${p.type}${p.options ? ` (${p.options.join(", ")})` : ""}`;
+}
+
+/** Catches values that have the right type but can't be right. */
+function checkSense(path: string, f: Json, errors: string[]) {
+	const value = (key: string) => f.specs[key]?.value ?? undefined;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+
+	if (value("announced") > value("released")) fail("released before it was announced");
+	if (value("released") > value("discontinued")) fail("discontinued before it was released");
+	if (value("released") < "2022-01-01") fail("released before 2022, which is out of scope");
+	if (value("weight") < 100 || value("weight") > 400) fail(`a weight of ${value("weight")} g isn't believable`);
+
+	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
+	if (rear === 0) fail("no rear camera");
+	if (["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
+
+	for (const { id, specs } of f.screens) {
+		const [size, pixels, ppi] = ["screenSize", "resolution", "pixelDensity"].map((k) => specs[k].value);
+		if (size && pixels && ppi) {
+			const expected = Math.hypot(...(pixels as [number, number])) / size;
+			if (Math.abs(expected - ppi) / ppi > 0.03) fail(`screen ${id}: size and resolution give ${Math.round(expected)} ppi, not ${ppi}`);
+		}
+		const [typical, hdr, outdoor] = ["brightnessTypical", "brightnessHDR", "brightnessOutdoor"].map((k) => specs[k].value);
+		if ((typical && hdr && typical > hdr) || (hdr && outdoor && hdr > outdoor)) fail(`screen ${id}: brightness values are out of order`);
+	}
+}
+
+if (import.meta.main) {
+	const files = await loadCatalogue();
+	const { errors, warnings } = validate(files);
+	for (const w of warnings) console.log(`note   ${w}`);
+	for (const e of errors) console.error(`ERROR  ${e}`);
+	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
+	console.log(`${count("device")} devices, ${count("part")} parts, ${errors.length} errors`);
+	process.exit(errors.length ? 1 : 0);
+}

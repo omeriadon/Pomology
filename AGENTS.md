@@ -1,0 +1,25 @@
+# Pomology
+
+A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting with iPhones released in 2022 or later.
+
+## Rules
+
+- Never run `xcodegen` or any other project generator. Edit `Pomology.xcodeproj` the way Xcode would. New files inside `Pomology/` are picked up automatically.
+- Never invent a spec. Unknown is `null`, never `false`.
+- Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift.
+- The repo is public, so don't commit Apple's photos, 3D models or web pages. Link to them.
+- Use tabs and Australian spelling in text people see.
+- No visionOS. No native Mac window tabs.
+- Work on a branch and open a pull request.
+
+## Where things are
+
+- `Pomology/Model` reads the catalogue. `SpecRow` is what the list, table, device page and Compare all show.
+- `Pomology/Views` has the screens, and `Pomology/Support` has settings, units and formatting.
+- `Pomology/Data` is the catalogue, checked against `Schemas/`.
+- `Docs/collecting-data.md` explains how to add devices. Read it before touching `Pomology/Data`.
+
+## Checks
+
+- Data: `cd Tools && bun install && bun run validate && bun test`
+- App: build the `Pomology` scheme for both macOS and iOS.
