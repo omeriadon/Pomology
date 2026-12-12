@@ -13,6 +13,11 @@
 			"symbol": "ruler"
 		},
 		{
+			"id": "input",
+			"title": "Keyboard & Trackpad",
+			"symbol": "keyboard"
+		},
+		{
 			"id": "display",
 			"title": "Display",
 			"symbol": "sparkles.rectangle.stack"
@@ -41,6 +46,11 @@
 			"id": "connectivity",
 			"title": "Connectivity",
 			"symbol": "antenna.radiowaves.left.and.right"
+		},
+		{
+			"id": "ports",
+			"title": "Ports",
+			"symbol": "cable.connector"
 		},
 		{
 			"id": "pencil",
@@ -98,7 +108,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Keyed by currency code."
+			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Keyed by currency code."
 		},
 		{
 			"key": "launchPriceCellular",
@@ -112,6 +122,23 @@
 			],
 			"better": "lower",
 			"help": "Starting price of the Wi-Fi + Cellular model on release, for the smallest storage size. Keyed by currency code."
+		},
+		{
+			"key": "formFactor",
+			"label": "Form Factor",
+			"type": "choice",
+			"scope": "device",
+			"section": "overview",
+			"level": "simple",
+			"categories": [
+				"mac"
+			],
+			"options": [
+				"Laptop",
+				"All-in-One",
+				"Desktop"
+			],
+			"help": "MacBooks are laptops, iMacs are all-in-ones, and Mac mini, Mac Studio and Mac Pro are desktops."
 		},
 		{
 			"key": "height",
@@ -229,7 +256,11 @@
 			"type": "text",
 			"scope": "device",
 			"section": "design",
-			"level": "advanced"
+			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			]
 		},
 		{
 			"key": "waterRating",
@@ -284,10 +315,57 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"options": [
 				"Touch ID",
 				"Face ID"
 			]
+		},
+		{
+			"key": "touchID",
+			"label": "Touch ID",
+			"type": "boolean",
+			"scope": "device",
+			"section": "input",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"help": "Built into the Mac or the keyboard in the box. If it's configure-to-order, say so in note."
+		},
+		{
+			"key": "backlitKeyboard",
+			"label": "Backlit Keyboard",
+			"type": "boolean",
+			"scope": "device",
+			"section": "input",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Laptop"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "forceTouchTrackpad",
+			"label": "Force Touch Trackpad",
+			"type": "boolean",
+			"scope": "device",
+			"section": "input",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Laptop"
+			],
+			"better": "higher"
 		},
 		{
 			"key": "screenSize",
@@ -368,7 +446,8 @@
 			"section": "display",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"mac"
 			],
 			"better": "higher",
 			"unit": "nits"
@@ -412,10 +491,12 @@
 			"section": "display",
 			"level": "simple",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
 			],
 			"better": "higher",
 			"options": [
+				"Retina",
 				"Liquid Retina",
 				"Liquid Retina XDR",
 				"Ultra Retina XDR"
@@ -466,7 +547,8 @@
 			"section": "display",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
 			],
 			"better": "higher",
 			"help": "Whether any configuration offers it. Say which ones in note."
@@ -479,16 +561,18 @@
 			"section": "display",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"mac"
 			],
 			"options": [
 				"Home Button Bezel",
 				"Notch",
 				"Dynamic Island",
 				"Under Display",
-				"Hole Punch"
+				"Hole Punch",
+				"Bezel"
 			],
-			"help": "Everything Apple lists for this screen."
+			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
 		},
 		{
 			"key": "chip",
@@ -506,6 +590,10 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"better": "higher",
 			"unit": "GB"
 		},
@@ -516,6 +604,10 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "simple",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
 		},
@@ -526,6 +618,10 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"linksTo": "modem",
 			"help": "iPads: the modem in the Wi-Fi + Cellular model."
 		},
@@ -561,6 +657,18 @@
 			"linksTo": "thermal"
 		},
 		{
+			"key": "fanless",
+			"label": "Fanless",
+			"type": "boolean",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"help": "True when Apple describes a fanless design."
+		},
+		{
 			"key": "appleIntelligence",
 			"label": "Apple Intelligence",
 			"type": "boolean",
@@ -568,6 +676,58 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher"
+		},
+		{
+			"key": "memory",
+			"label": "Memory",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "simple",
+			"unit": "GB",
+			"help": "Every unified memory size in Apple's standard configurations with this chip."
+		},
+		{
+			"key": "memoryToOrder",
+			"label": "Memory (Configure to Order)",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"unit": "GB",
+			"allowNone": true,
+			"help": "Sizes Apple only offers configure-to-order. Empty when there are none."
+		},
+		{
+			"key": "storageOptions",
+			"label": "Storage",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "simple",
+			"unit": "GB",
+			"help": "Every SSD size in Apple's standard configurations with this chip. 1TB is 1024."
+		},
+		{
+			"key": "storageToOrder",
+			"label": "Storage (Configure to Order)",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"unit": "GB",
+			"allowNone": true,
+			"help": "Sizes Apple only offers configure-to-order. Empty when there are none."
+		},
+		{
+			"key": "startingPrice",
+			"label": "Starting Price",
+			"type": "money",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "simple",
+			"better": "lower",
+			"help": "Price on release of the cheapest standard configuration with this chip. Keyed by currency code."
 		},
 		{
 			"key": "cameraPosition",
@@ -592,12 +752,34 @@
 			"unit": "MP"
 		},
 		{
+			"key": "cameraVideo",
+			"label": "Video Resolution",
+			"type": "choice",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"options": [
+				"720p",
+				"1080p",
+				"4K"
+			],
+			"help": "The highest video resolution Apple lists for the camera."
+		},
+		{
 			"key": "zoomLevels",
 			"label": "Optical Zoom",
 			"type": "numbers",
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"unit": "×",
 			"help": "Every optical or optical-quality zoom step Apple lists."
 		},
@@ -608,6 +790,10 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"better": "higher"
 		},
 		{
@@ -629,6 +815,10 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"better": "higher",
 			"unit": "fps",
 			"help": "Highest standard 4K recording rate."
@@ -640,6 +830,10 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"better": "higher"
 		},
 		{
@@ -674,8 +868,29 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"formFactors": [
+				"Laptop",
+				"All-in-One"
+			],
 			"better": "higher",
 			"optional": true
+		},
+		{
+			"key": "deskView",
+			"label": "Desk View",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Laptop",
+				"All-in-One"
+			],
+			"better": "higher",
+			"help": "Desk View from the built-in camera, as Apple lists under Camera. Desk View through an iPhone doesn't count."
 		},
 		{
 			"key": "speakers",
@@ -685,13 +900,18 @@
 			"section": "audio",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
 			],
 			"better": "higher",
 			"options": [
+				"Built-In Speaker",
+				"Stereo",
 				"Landscape Stereo",
-				"Four-Speaker"
-			]
+				"Four-Speaker",
+				"Six-Speaker"
+			],
+			"help": "Macs: the speaker system Apple lists, such as a six-speaker sound system."
 		},
 		{
 			"key": "microphones",
@@ -701,7 +921,12 @@
 			"section": "audio",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
+			],
+			"formFactors": [
+				"Laptop",
+				"All-in-One"
 			],
 			"better": "higher"
 		},
@@ -712,9 +937,29 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "simple",
+			"formFactors": [
+				"Laptop"
+			],
 			"better": "higher",
 			"unit": "hours",
-			"help": "Folding devices: using the inner display. iPads: Apple's figure for surfing the web on Wi-Fi or watching video."
+			"help": "Folding devices: using the inner display. iPads: Apple's figure for surfing the web on Wi-Fi or watching video. Macs: Apple's Apple TV app movie playback figure."
+		},
+		{
+			"key": "wirelessWeb",
+			"label": "Wireless Web",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Laptop"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's wireless web figure."
 		},
 		{
 			"key": "videoPlaybackOuter",
@@ -752,6 +997,9 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"formFactors": [
+				"Laptop"
+			],
 			"better": "lower",
 			"unit": "min",
 			"help": "Fastest wired time Apple quotes."
@@ -763,6 +1011,9 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"formFactors": [
+				"Laptop"
+			],
 			"unit": "W",
 			"help": "Smallest adapter needed for the time above."
 		},
@@ -800,11 +1051,15 @@
 			"section": "battery",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
+			],
+			"formFactors": [
+				"Laptop"
 			],
 			"better": "higher",
 			"unit": "Wh",
-			"help": "The watt-hour figure Apple lists for the iPad."
+			"help": "The watt-hour figure Apple lists for the iPad or Mac."
 		},
 		{
 			"key": "webBrowsingCellular",
@@ -821,12 +1076,45 @@
 			"help": "Apple's figure for surfing the web using a mobile data network."
 		},
 		{
+			"key": "powerAdapter",
+			"label": "Power Adapter",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "battery",
+			"level": "advanced",
+			"formFactors": [
+				"Laptop",
+				"All-in-One"
+			],
+			"unit": "W",
+			"help": "Every adapter Apple includes, or lets you pick at no cost, with this chip. Mention dual-port adapters in note."
+		},
+		{
+			"key": "powerAdapterToOrder",
+			"label": "Power Adapter (Configure to Order)",
+			"type": "numbers",
+			"scope": "configuration",
+			"section": "battery",
+			"level": "advanced",
+			"formFactors": [
+				"Laptop",
+				"All-in-One"
+			],
+			"unit": "W",
+			"allowNone": true,
+			"help": "Adapters Apple only offers configure-to-order. Empty when there are none."
+		},
+		{
 			"key": "port",
 			"label": "Port",
 			"type": "choice",
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"options": [
 				"Lightning",
 				"USB-C"
@@ -872,6 +1160,10 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"help": "iPads: what the Wi-Fi + Cellular model supports."
 		},
 		{
@@ -890,6 +1182,10 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad"
+			],
 			"options": [
 				"nano-SIM",
 				"eSIM"
@@ -921,10 +1217,11 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
 			],
 			"better": "higher",
-			"help": "How many external displays Apple says it supports at once."
+			"help": "How many external displays Apple says it supports at once. Macs: the most Apple lists for this chip, with the other arrangements in note."
 		},
 		{
 			"key": "externalDisplayMax",
@@ -934,7 +1231,8 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"categories": [
-				"ipad"
+				"ipad",
+				"mac"
 			],
 			"help": "The highest Apple lists, such as 6K at 60 Hz."
 		},
@@ -950,6 +1248,173 @@
 			],
 			"better": "higher",
 			"help": "Using an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in footnotes."
+		},
+		{
+			"key": "thunderboltPorts",
+			"label": "Thunderbolt Ports",
+			"type": "number",
+			"scope": "device",
+			"section": "ports",
+			"level": "simple",
+			"categories": [
+				"mac"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "thunderboltVersion",
+			"label": "Thunderbolt",
+			"type": "choice",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"options": [
+				"Thunderbolt 3",
+				"Thunderbolt / USB 4",
+				"Thunderbolt 4",
+				"Thunderbolt 5"
+			],
+			"help": "As Apple names the ports. If they differ, give the fastest and describe the rest in note."
+		},
+		{
+			"key": "usbCPorts",
+			"label": "Other USB-C Ports",
+			"type": "number",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"allowNone": true,
+			"help": "USB-C ports that aren't Thunderbolt. Give their speed in note."
+		},
+		{
+			"key": "usbAPorts",
+			"label": "USB-A Ports",
+			"type": "number",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"allowNone": true
+		},
+		{
+			"key": "hdmi",
+			"label": "HDMI Port",
+			"type": "boolean",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "hdmiMax",
+			"label": "HDMI Output",
+			"type": "text",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"optional": true,
+			"help": "Only with an HDMI port. The highest Apple lists, such as 8K at 60 Hz."
+		},
+		{
+			"key": "sdCard",
+			"label": "SDXC Card Slot",
+			"type": "boolean",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "magSafePort",
+			"label": "MagSafe Charging Port",
+			"type": "boolean",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Laptop"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "headphoneJack",
+			"label": "Headphone Jack",
+			"type": "boolean",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "highImpedanceHeadphones",
+			"label": "High-Impedance Headphones",
+			"type": "boolean",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"help": "Apple's advanced support for high-impedance headphones on the headphone jack."
+		},
+		{
+			"key": "ethernet",
+			"label": "Ethernet",
+			"type": "choices",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"options": [
+				"Gigabit Ethernet",
+				"10Gb Ethernet"
+			],
+			"help": "Every speed offered. Empty when there's no Ethernet. Say in note which is configure-to-order, or if it's on the power adapter."
+		},
+		{
+			"key": "pcieSlots",
+			"label": "PCIe Slots",
+			"type": "number",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"mac"
+			],
+			"formFactors": [
+				"Desktop"
+			],
+			"better": "higher",
+			"allowNone": true
 		},
 		{
 			"key": "pencils",
@@ -1104,6 +1569,16 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher"
+		},
+		{
+			"key": "memoryBandwidth",
+			"label": "Memory Bandwidth",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "GB/s"
 		},
 		{
 			"key": "pressureSensitivity",
