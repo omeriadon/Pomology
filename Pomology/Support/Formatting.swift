@@ -75,8 +75,8 @@ struct SpecFormatter {
 		let (value, unit) = unit.map { units.convert(number, from: $0) } ?? (number, "")
 		let digits = value == number ? 0...2 : 0...1
 		let text = value.formatted(.number.precision(.fractionLength(digits)))
-		// "×" and "MP" sit tight against the number. Everything else gets a thin gap.
-		let gap = unit.isEmpty || unit == "×" || unit == "MP" ? "" : "\u{202F}"
+		// "×" and "MP" sit tight against the number. Everything else gets a space that won't break.
+		let gap = unit.isEmpty || unit == "×" || unit == "MP" ? "" : "\u{00A0}"
 		return [Piece(text: text, isNumber: true), Piece(text: gap + unit)]
 	}
 

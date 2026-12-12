@@ -8,8 +8,9 @@ struct CompareView: View {
 		let property: Property
 		let rows: [SpecRow?]
 
-		/// Unknown isn't a difference. Two known values, or having a spec at all, can be.
+		/// Unknown isn't a difference. Two known values, or only some devices having a spec, can be.
 		var isDifferent: Bool {
+			guard rows.contains(where: { $0?.isKnown == true }) else { return false }
 			if rows.contains(where: { $0 == nil }) { return true }
 			return Set(rows.compactMap { $0 }.filter(\.isKnown).map { [$0.value.description, $0.spec?.variant ?? ""] }).count > 1
 		}
@@ -137,7 +138,7 @@ struct CompareView: View {
 					let isBest = best.contains(index)
 					HStack(alignment: .firstTextBaseline, spacing: 4) {
 						// A symbol as well as weight, so it doesn't rely on colour.
-						if isBest { Image(systemName: "arrow.up.circle.fill").imageScale(.small).foregroundStyle(.green) }
+						if isBest { Image(systemName: "checkmark.circle.fill").imageScale(.small).foregroundStyle(.green) }
 						formatter.text(pair.1)
 							.fontWeight(isBest ? .semibold : .regular)
 							.foregroundStyle(pair.1?.isKnown == true ? .primary : .tertiary)
