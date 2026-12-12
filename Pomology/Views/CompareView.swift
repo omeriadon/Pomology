@@ -89,6 +89,8 @@ struct CompareView: View {
 									if line.id != lines.last?.id { Divider() }
 								}
 							}
+							// Lines the values up with the device names above.
+							.padding(.horizontal, 12)
 						}
 					}
 					if !showsAdvanced, hiddenCount > 0 {
