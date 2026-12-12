@@ -46,8 +46,9 @@ nonisolated struct Change: Decodable, Hashable, Sendable {
 nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	let name: String
-	let frame: String
-	let back: String
+	/// iPhones and iPads only. Apple Pencil and keyboard colours have none.
+	let frame: String?
+	let back: String?
 }
 
 nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
@@ -119,4 +120,6 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let sources: [String: Source]
 	let specs: [String: Spec]
 	let variants: [SpecGroup]?
+	/// Apple Pencils and keyboards only: Apple's colour names.
+	let finishes: [Finish]?
 }

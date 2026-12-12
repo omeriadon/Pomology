@@ -8,6 +8,8 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 
 	enum Scope: String, Decodable {
 		case device, screen, camera, chip, pencil, keyboard
+		/// What any Apple Pencil or keyboard sold on its own has, such as its release date and price.
+		case product
 	}
 
 	enum Level: String, Decodable {

@@ -121,7 +121,7 @@ nonisolated struct Catalogue: Sendable {
 						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
 					}
 				}
-			case .screen, .camera, .chip, .pencil, .keyboard:
+			case .screen, .camera, .chip, .pencil, .keyboard, .product:
 				continue
 			}
 		}
