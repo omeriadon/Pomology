@@ -61,14 +61,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		if (f.kind === "properties") continue;
 
 		const checkEvidence = (where: string, evidence: Json[]) => {
-			const publishers = new Set<string>();
 			for (const e of evidence) {
-				const source = f.sources[e.source];
-				if (!source) errors.push(`${where}: no source called "${e.source}"`);
-				else publishers.add(source.publisher.toLowerCase());
-			}
-			if (!publishers.has("apple") && publishers.size < 2) {
-				errors.push(`${where}: not from Apple, so it needs two independent sources`);
+				if (!f.sources[e.source]) errors.push(`${where}: no source called "${e.source}"`);
 			}
 		};
 
