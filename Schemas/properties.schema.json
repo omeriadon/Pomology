@@ -73,7 +73,9 @@
 							"camera",
 							"chip",
 							"pencil",
-							"keyboard"
+							"keyboard",
+							"case",
+							"band"
 						]
 					},
 					"section": {
@@ -93,7 +95,7 @@
 						"items": {
 							"$ref": "common.schema.json#/$defs/category"
 						},
-						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category."
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Case properties are for Apple Watches only."
 					},
 					"better": {
 						"enum": [
