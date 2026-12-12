@@ -53,6 +53,8 @@ struct SpecRowView: View {
 			SpecFormatter(units: units, catalogue: catalogue).text(row)
 				.foregroundStyle(row.isKnown ? .primary : .tertiary)
 				.textSelection(.enabled)
+				// Selectable text on Mac cuts off with "…" instead of wrapping without this.
+				.fixedSize(horizontal: false, vertical: true)
 				.accessibilityLabel(row.isKnown ? SpecFormatter(units: units, catalogue: catalogue).plain(row) : "Unknown")
 		} else {
 			VStack(alignment: .trailing, spacing: 6) {

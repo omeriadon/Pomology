@@ -8,6 +8,7 @@ struct DeviceView: View {
 		let symbol: String
 	}
 
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
@@ -19,25 +20,33 @@ struct DeviceView: View {
 
 	var body: some View {
 		let sections = visibleSections
-		HStack(spacing: 0) {
-			ScrollView {
-				VStack(alignment: .leading, spacing: 34) {
-					ForEach(sections) { section in
-						content(for: section)
-							.id(section.id)
+		ScrollViewReader { page in
+			HStack(spacing: 0) {
+				ScrollView {
+					VStack(alignment: .leading, spacing: 34) {
+						ForEach(sections) { section in
+							content(for: section)
+								.id(section.id)
+						}
+					}
+					.scrollTargetLayout()
+					.frame(maxWidth: 680)
+					.padding(.leading, 20)
+					.padding(.trailing, showsRail ? 6 : 20)
+					.padding(.vertical)
+					.frame(maxWidth: .infinity)
+				}
+				.scrollPosition(id: $currentSection, anchor: .top)
+
+				if showsRail {
+					SectionRail(sections: sections, current: currentSection) { id in
+						// Scrolls even when the section is already current but partly scrolled past.
+						withAnimation(reduceMotion ? nil : .snappy) {
+							page.scrollTo(id, anchor: .top)
+							currentSection = id
+						}
 					}
 				}
-				.scrollTargetLayout()
-				.frame(maxWidth: 680)
-				.padding(.leading, 20)
-				.padding(.trailing, showsRail ? 6 : 20)
-				.padding(.vertical)
-				.frame(maxWidth: .infinity)
-			}
-			.scrollPosition(id: $currentSection, anchor: .top)
-
-			if showsRail {
-				SectionRail(sections: sections, current: $currentSection)
 			}
 		}
 		.navigationTitle(device.name)
