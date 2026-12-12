@@ -1,0 +1,93 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a18",
+	"type": "chip",
+	"name": "A18",
+	"summary": "Apple's iPhone chip with a 6-core CPU and 16-core Neural Engine. It ships with either a 4-core or 5-core GPU.",
+	"predecessor": "a16-bionic",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 16 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121029",
+			"checked": "2026-12-12"
+		},
+		"apple-iphone-16e-specs": {
+			"title": "iPhone 16e - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122208",
+			"checked": "2026-12-12"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with 2 performance and 4 efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6‑core CPU with 2 performance and 4 efficiency cores"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16‑core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-iphone-16e-specs",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "4-core-gpu",
+			"name": "4-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-iphone-16e-specs",
+							"quote": "4‑core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "5-core-gpu",
+			"name": "5-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5‑core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}
