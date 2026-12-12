@@ -67,6 +67,12 @@
 			"url": "https://www.notebookcheck.net/iPhone-15-and-15-Plus-Teardown-reveals-5G-modem-upgrade-from-Qualcomm.758403.0.html",
 			"checked": "2026-12-12"
 		},
+		"techinsights-plus": {
+			"title": "Deep Dive Teardown of the Apple iPhone 15 Plus A3094 Smartphone",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/ko/node/54356",
+			"checked": "2026-12-12"
+		},
 		"wikipedia": {
 			"title": "iPhone 15",
 			"publisher": "Wikipedia",
@@ -246,8 +252,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Only Wikipedia gives a figure (6 GB). No teardown of this model was found."
+			"value": 6,
+			"note": "Adon confirmed 6 GB. TechInsights tore down model A3094.",
+			"evidence": [
+				{
+					"source": "techinsights-plus",
+					"quote": "6 GB Mobile LPDDR5X SDRAM memory"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "The iPhone 15 and 15 Plus are the last iPhones to feature 6 GB of RAM"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -388,8 +404,14 @@
 			]
 		},
 		"fastChargeTime": {
-			"value": null,
-			"note": "Sources disagree. Apple's spec page says \"around 30 minutes\" but Apple's compare page says 35 minutes."
+			"value": 30,
+			"note": "Adon confirmed 30 minutes. Apple's spec page says \"around 30 minutes\"; Apple's compare page says 35 minutes.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Fast-charge–capable: Up to 50% charge in around 30 minutes"
+				}
+			]
 		},
 		"fastChargeAdapter": {
 			"value": 20,
