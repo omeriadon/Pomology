@@ -66,8 +66,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 		};
 
-		// Parts have no category. On devices, a property without "categories" applies to every category.
-		const applies = (property: Json) => !f.category || !property.categories || property.categories.includes(f.category);
+		// Parts have no category. On devices, a property without "categories" applies to every category, and one without "lines" to every line.
+		const applies = (property: Json) =>
+			!f.category || ((!property.categories || property.categories.includes(f.category)) && (!property.lines || property.lines.includes(f.line)));
 
 		// A spec list can take properties from more than one scope, such as an Apple Pencil's own features and the "product" facts every Pencil and keyboard has.
 		const checkSpecs = (where: string, specs: Json, scope: string | string[], needsAll: boolean) => {
@@ -80,7 +81,10 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					continue;
 				}
 				if (!scopes.includes(property.scope)) errors.push(`${at}: belongs on a ${property.scope}, not a ${scopes[0]}`);
-				if (!applies(property)) errors.push(`${at}: only for ${property.categories.join(", ")}, not ${f.category}`);
+				if (!applies(property)) {
+					const narrowest = property.lines ? `${property.categories[0]} ${property.lines.join(", ")}` : property.categories.join(", ");
+					errors.push(`${at}: only for ${narrowest}, not ${property.lines ? `${f.category} ${f.line}` : f.category}`);
+				}
 				if (spec.value === null) continue;
 				checkEvidence(at, spec.evidence);
 				const problem = typeProblem(property, spec.value);
@@ -131,12 +135,14 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkSpecs(`${path} specs`, f.specs, "device", true);
 		for (const s of f.screens) checkSpecs(`${path} screen ${s.id}`, s.specs, "screen", true);
 		for (const c of f.cameras) checkSpecs(`${path} camera ${c.id}`, c.specs, "camera", true);
+		for (const c of f.chargingCases ?? []) checkSpecs(`${path} charging case ${c.id}`, c.specs, "chargingCase", true);
 		for (const finish of f.finishes) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
-		for (const list of [f.screens, f.cameras, f.finishes]) {
+		for (const list of [f.screens, f.cameras, f.chargingCases ?? [], f.finishes]) {
 			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
 		}
 		checkSense(path, f, errors);
 		checkIPadAccessories(path, f, byID, errors);
+		checkAirPods(path, f, errors);
 	}
 	return { errors, warnings };
 }
@@ -183,6 +189,31 @@ function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, er
 	}
 }
 
+/** AirPods with earbuds come with a charging case. AirPods Max don't. */
+function checkAirPods(path: string, f: Json, errors: string[]) {
+	if (f.category !== "airpods") return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	const value = (key: string) => f.specs[key]?.value ?? undefined;
+	const cases = f.chargingCases ?? [];
+	if (f.line === "max" && cases.length) fail("AirPods Max have no charging case");
+	if (f.line !== "max" && !cases.length) fail("AirPods with earbuds need at least one charging case");
+
+	if (value("adaptiveAudio") === true && (value("activeNoiseCancellation") === false || value("transparencyMode") === false)) {
+		fail("Adaptive Audio needs both noise cancellation and Transparency");
+	}
+	const released = cases.map((c: Json) => c.specs.chargingCaseReleased?.value);
+	if (value("released") && released.length && released.every(Boolean)) {
+		if (released.some((d: string) => d < value("released"))) fail("a charging case was sold before the AirPods were released");
+		else if (!released.includes(value("released"))) fail("none of the charging cases was sold on release day");
+	}
+	for (const { id, specs } of cases) {
+		const [single, total] = [value("listeningTime"), specs.listeningTimeWithCase?.value];
+		if (single && total && total <= single) fail(`charging case ${id}: listening time with the case has to be longer than on one charge`);
+		const weight = specs.chargingCaseWeight?.value;
+		if (weight && (weight < 20 || weight > 100)) fail(`charging case ${id}: a weight of ${weight} g isn't believable`);
+	}
+}
+
 function typeProblem(p: Json, value: Json): string | undefined {
 	const isNumber = (v: Json) => typeof v === "number" && v > 0;
 	const isText = (v: Json) => typeof v === "string" && v.trim().length > 0;
@@ -217,13 +248,15 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
 	if (value("released") < "2022-01-01") fail("released before 2022, which is out of scope");
-	const [lightest, heaviest] = f.category === "ipad" ? [250, 800] : [100, 400];
+	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
+	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], airpods: f.line === "max" ? [300, 500] : [3, 10] };
+	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {
 		if (value(key) < lightest || value(key) > heaviest) fail(`a ${key} of ${value(key)} g isn't believable`);
 	}
 
 	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
-	if (rear === 0) fail("no rear camera");
+	if (rear === 0 && ["iphone", "ipad"].includes(f.category)) fail("no rear camera");
 	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
 
 	for (const { id, specs } of f.screens) {

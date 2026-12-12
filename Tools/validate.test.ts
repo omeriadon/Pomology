@@ -226,3 +226,126 @@ test("a keyboard with nothing known yet is only noted, not an error", () => {
 	expect(errors).toEqual([]);
 	expect(warnings.join("\n")).toContain("test-keyboard.json: no value yet for");
 });
+
+// AirPods. There's no AirPods data yet, so this test-only fixture is built from the iPhone 17 Pro file.
+// Every value it adds is unknown, so it claims nothing about any real AirPods.
+const airpodsPath = "Pomology/Data/Devices/test-airpods.json";
+const unknown = { value: null, note: "Test fixture." };
+
+function withAirPods(line: string, change: (airpods: any, files: any) => void = () => {}) {
+	const files = structuredClone(original);
+	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	const airpods = structuredClone(files[phone]);
+	Object.assign(airpods, { id: "test-airpods", category: "airpods", name: "Test AirPods (fixture)", line, screens: [], cameras: [] });
+	delete airpods.predecessor;
+	delete airpods.wikipedia;
+	for (const finish of airpods.finishes) {
+		delete finish.frame;
+		delete finish.back;
+	}
+	const fill = (specs: any, scope: string, category?: string) => {
+		for (const key of Object.keys(specs)) delete specs[key];
+		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
+			const applies = !category || ((!p.categories || p.categories.includes(category)) && (!p.lines || p.lines.includes(line)));
+			if (applies && !p.optional) specs[p.key] = { ...unknown };
+		}
+	};
+	fill(airpods.specs, "device", "airpods");
+	if (line !== "max") {
+		airpods.chargingCases = [{ id: "usb-c", name: "USB-C Charging Case", specs: {} }];
+		fill(airpods.chargingCases[0].specs, "chargingCase");
+	}
+	files[airpodsPath] = airpods;
+	change(airpods, files);
+	return validate(files).errors.join("\n");
+}
+
+test("AirPods with every property can be valid", () => {
+	expect(withAirPods("pro")).toBe("");
+	expect(withAirPods("standard")).toBe("");
+	expect(withAirPods("max")).toBe("");
+});
+
+test("AirPods can link a charging case's Ultra Wideband chip and have known values", () => {
+	const errors = withAirPods("pro", (a) => {
+		Object.assign(a.specs, {
+			released: fixtureQuote("2026-01-02"),
+			weight: fixtureQuote(5),
+			listeningTime: fixtureQuote(6),
+			activeNoiseCancellation: fixtureQuote(true),
+			transparencyMode: fixtureQuote(true),
+			adaptiveAudio: fixtureQuote(true),
+			earTipSizes: fixtureQuote(["XS", "S", "M", "L"]),
+		});
+		Object.assign(a.chargingCases[0].specs, {
+			chargingCaseUltraWideband: fixtureQuote("ultra-wideband-2"),
+			chargingCaseReleased: fixtureQuote("2026-01-02"),
+			listeningTimeWithCase: fixtureQuote(30),
+			chargingCaseWeight: fixtureQuote(45),
+		});
+	});
+	expect(errors).toBe("");
+});
+
+const airpodsMistakes: [string, string, (a: any, files: any) => void, string][] = [
+	["AirPods with no charging case", "pro", (a) => delete a.chargingCases, "need at least one charging case"],
+	["AirPods Max with a charging case", "max", (a) => (a.chargingCases = [{ id: "case", name: "Case", specs: {} }]), "AirPods Max have no charging case"],
+	["a screen on AirPods", "pro", (a, files) => (a.screens = structuredClone(files[phone].screens)), "/screens"],
+	["an iPhone line on AirPods", "pro", (a) => (a.line = "pro-max"), "/line"],
+	["an iPhone property on AirPods", "pro", (a) => (a.specs.ram = fixtureQuote(8)), "only for iphone, ipad, not airpods"],
+	["ear tips on open AirPods", "standard", (a) => (a.specs.earTipSizes = fixtureQuote(["M"])), "only for airpods pro, not airpods standard"],
+	["a charging port on AirPods with a case", "pro", (a) => (a.specs.chargingPort = fixtureQuote("USB-C")), "only for airpods max"],
+	["a missing charging case property", "pro", (a) => delete a.chargingCases[0].specs.chargingCaseMagSafe, '"chargingCaseMagSafe" is missing'],
+	["a missing AirPods property", "max", (a) => delete a.specs.chargingPort, '"chargingPort" is missing'],
+	["a charging case property on the AirPods", "pro", (a) => (a.specs.chargingCaseQi = fixtureQuote(true)), "belongs on a chargingCase, not a device"],
+	["an unbelievable earbud weight", "pro", (a) => (a.specs.weight = fixtureQuote(50)), "weight of 50 g"],
+	["an unbelievable AirPods Max weight", "max", (a) => (a.specs.weight = fixtureQuote(5)), "weight of 5 g"],
+	["an unbelievable charging case weight", "pro", (a) => (a.chargingCases[0].specs.chargingCaseWeight = fixtureQuote(5)), "weight of 5 g"],
+	[
+		"Adaptive Audio without noise cancellation",
+		"pro",
+		(a) => Object.assign(a.specs, { adaptiveAudio: fixtureQuote(true), activeNoiseCancellation: fixtureQuote(false) }),
+		"needs both noise cancellation and Transparency",
+	],
+	[
+		"a case total shorter than one charge",
+		"pro",
+		(a) => {
+			a.specs.listeningTime = fixtureQuote(6);
+			a.chargingCases[0].specs.listeningTimeWithCase = fixtureQuote(6);
+		},
+		"has to be longer than on one charge",
+	],
+	[
+		"a charging case sold before release",
+		"pro",
+		(a) => {
+			a.specs.released = fixtureQuote("2026-01-02");
+			a.chargingCases[0].specs.chargingCaseReleased = fixtureQuote("2025-01-02");
+		},
+		"sold before the AirPods were released",
+	],
+	[
+		"no charging case on release day",
+		"pro",
+		(a) => {
+			a.specs.released = fixtureQuote("2026-01-02");
+			a.chargingCases[0].specs.chargingCaseReleased = fixtureQuote("2026-09-02");
+		},
+		"none of the charging cases was sold on release day",
+	],
+	["a charging case linking a modem", "pro", (a) => (a.chargingCases[0].specs.chargingCaseUltraWideband = fixtureQuote("snapdragon-x80")), "not a ultraWideband"],
+	["AirPods released before 2022", "pro", (a) => (a.specs.released = fixtureQuote("2021-10-26")), "out of scope"],
+];
+
+for (const [name, line, change, message] of airpodsMistakes) {
+	test(`catches ${name}`, () => expect(withAirPods(line, change)).toContain(message));
+}
+
+test("an iPhone finish still needs a frame and back", () => {
+	expect(errorsAfter((p) => delete p.finishes[0].frame)).toContain("frame");
+});
+
+test("a charging case on an iPhone is caught", () => {
+	expect(errorsAfter((p) => (p.chargingCases = [{ id: "case", name: "Case", specs: {} }]))).toContain("iphone-17-pro.json");
+});
