@@ -9,6 +9,7 @@ struct DeviceTable: View {
 	@AppStorage(Setting.units) private var units = UnitSystem.metric
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
+	@State private var visibleWidth: CGFloat = 0
 	let devices: [Device]
 
 	var body: some View {
@@ -16,28 +17,41 @@ struct DeviceTable: View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		ScrollView([.horizontal, .vertical]) {
 			VStack(alignment: .leading, spacing: 0) {
-				HStack(spacing: 0) {
+				row {
 					header("Name", id: "name")
-						.pinned(.horizontal)
-						.zIndex(1)
+				} values: {
 					ForEach(columns) { header($0.label, id: Catalogue.columnRowID(for: $0)) }
 				}
-				.pinned(.vertical)
+				.pinnedToTop()
 				.zIndex(1)
 
 				ForEach(devices) { device in
-					Divider()
-					HStack(spacing: 0) {
+					row {
 						name(device)
-							.pinned(.horizontal)
-							.zIndex(1)
+					} values: {
 						ForEach(columns) { value($0, for: device, formatter: formatter) }
 					}
+					.hidden(underTop: rowHeight, overhang: visibleWidth)
 				}
 			}
 		}
+		.onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) {
+			visibleWidth = $1
+		}
 		.defaultScrollAnchor(.topLeading)
 		.haptic(.selection, trigger: browser.sortOrder)
+	}
+
+	private func row(@ViewBuilder name: () -> some View, @ViewBuilder values: () -> some View) -> some View {
+		HStack(spacing: 0) {
+			name()
+				.pinnedToLeading()
+				.zIndex(1)
+			HStack(spacing: 0, content: values)
+				.hidden(underLeading: columnWidth)
+		}
+		// As wide as the window even when the table isn't, without making it scroll sideways.
+		.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
 	}
 
 	private func name(_ device: Device) -> some View {
@@ -92,15 +106,33 @@ private extension View {
 			.contentShape(.rect)
 	}
 
-	/// Keeps a view at the leading or top edge while everything else scrolls under it.
-	func pinned(_ axis: Axis) -> some View {
-		background(.bar)
-			.visualEffect { content, proxy in
-				let frame = proxy.frame(in: .scrollView)
-				return content.offset(
-					x: axis == .horizontal ? max(0, -frame.minX) : 0,
-					y: axis == .vertical ? max(0, -frame.minY) : 0
-				)
+	func pinnedToLeading() -> some View {
+		visualEffect { content, proxy in
+			content.offset(x: max(0, -proxy.frame(in: .scrollView).minX))
+		}
+	}
+
+	func pinnedToTop() -> some View {
+		visualEffect { content, proxy in
+			content.offset(y: max(0, -proxy.frame(in: .scrollView).minY))
+		}
+	}
+
+	// The pinned names and headers have no background, so the window shows through them.
+	// Whatever scrolls under them is clipped away instead.
+	func hidden(underLeading width: CGFloat) -> some View {
+		mask {
+			Rectangle().visualEffect { content, proxy in
+				content.offset(x: max(0, width - proxy.frame(in: .scrollView).minX))
 			}
+		}
+	}
+
+	func hidden(underTop height: CGFloat, overhang: CGFloat) -> some View {
+		mask {
+			Rectangle().padding(.trailing, -overhang).visualEffect { content, proxy in
+				content.offset(y: max(0, height - proxy.frame(in: .scrollView).minY))
+			}
+		}
 	}
 }

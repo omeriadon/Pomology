@@ -21,6 +21,7 @@ struct PartsView: View {
 			}
 		}
 		.scrollContentBackground(.hidden)
+		.listStyle(.inset)
 		.navigationTitle("Parts")
 	}
 }
