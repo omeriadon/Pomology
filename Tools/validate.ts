@@ -66,6 +66,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 		};
 
+		// Parts have no category. On devices, a property without "categories" applies to every category.
+		const applies = (property: Json) => !f.category || !property.categories || property.categories.includes(f.category);
+
 		const checkSpecs = (where: string, specs: Json, scope: string, needsAll: boolean) => {
 			for (const [key, spec] of Object.entries<Json>(specs)) {
 				const at = `${where}.${key}`;
@@ -75,6 +78,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					continue;
 				}
 				if (property.scope !== scope) errors.push(`${at}: belongs on a ${property.scope}, not a ${scope}`);
+				if (!applies(property)) errors.push(`${at}: only for ${property.categories.join(", ")}, not ${f.category}`);
 				if (spec.value === null) continue;
 				checkEvidence(at, spec.evidence);
 				const problem = typeProblem(property, spec.value);
@@ -84,7 +88,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 						if (id === "none") continue;
 						const target = byID.get(id);
 						if (!target || target.kind !== "part") errors.push(`${at}: no part called "${id}"`);
-						else if (target.type !== property.linksTo) errors.push(`${at}: "${id}" is a ${target.type}, not a ${property.linksTo}`);
+						else if (!linkFits(target.type, property.linksTo)) errors.push(`${at}: "${id}" is a ${target.type}, not a ${property.linksTo}`);
 						else if (target.variants && !target.variants.some((v: Json) => v.id === spec.variant)) {
 							errors.push(`${at}: "${id}" has several versions, so "variant" must name one of them`);
 						} else if (!target.variants && spec.variant) errors.push(`${at}: "${id}" has no variants`);
@@ -93,7 +97,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (p.scope === scope && !p.optional && !(p.key in specs)) {
+				if (p.scope === scope && !p.optional && applies(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing. Use null with a note if it's unknown`);
 				}
 			}
@@ -107,9 +111,14 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		}
 
 		if (f.kind === "part") {
-			const scope = f.type === "chip" ? "chip" : "part";
+			const scope = ["chip", "pencil"].includes(f.type) ? f.type : "part";
 			checkSpecs(`${path} specs`, f.specs, scope, false);
 			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scope, false);
+			// Not an error, so Pencils can be added before every feature is known.
+			if (f.type === "pencil") {
+				const missing = [...properties.values()].filter((p) => p.scope === "pencil" && !(p.key in f.specs)).map((p) => p.key);
+				if (missing.length) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
+			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
 			continue;
 		}
@@ -122,8 +131,26 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
 		}
 		checkSense(path, f, errors);
+		checkPencils(path, f, byID, errors);
 	}
 	return { errors, warnings };
+}
+
+/** Apple Pencils count as accessories, so iPhones that support one can list it there. */
+function linkFits(type: string, linksTo: string) {
+	return type === linksTo || (type === "pencil" && linksTo === "accessory");
+}
+
+/** Hover needs both an iPad and an Apple Pencil that support it. */
+function checkPencils(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
+	if (f.category !== "ipad") return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	const linked = (key: string) => [f.specs[key]?.value ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
+	if (linked("accessories").some((part: Json) => part?.type === "pencil")) fail("list Apple Pencils under pencils, not accessories");
+	const pencils = linked("pencils").filter(Boolean);
+	if (f.specs.pencilHover?.value === true && pencils.length && pencils.every((p: Json) => p.specs.hover?.value === false)) {
+		fail("supports hover, but none of its Apple Pencils can hover");
+	}
 }
 
 function typeProblem(p: Json, value: Json): string | undefined {
@@ -160,19 +187,22 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
 	if (value("released") < "2022-01-01") fail("released before 2022, which is out of scope");
-	if (value("weight") < 100 || value("weight") > 400) fail(`a weight of ${value("weight")} g isn't believable`);
+	const [lightest, heaviest] = f.category === "ipad" ? [250, 800] : [100, 400];
+	for (const key of ["weight", "weightCellular"]) {
+		if (value(key) < lightest || value(key) > heaviest) fail(`a ${key} of ${value(key)} g isn't believable`);
+	}
 
 	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
 	if (rear === 0) fail("no rear camera");
-	if (["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
+	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
 
 	for (const { id, specs } of f.screens) {
-		const [size, pixels, ppi] = ["screenSize", "resolution", "pixelDensity"].map((k) => specs[k].value);
+		const [size, pixels, ppi] = ["screenSize", "resolution", "pixelDensity"].map((k) => specs[k]?.value);
 		if (size && pixels && ppi) {
 			const expected = Math.hypot(...(pixels as [number, number])) / size;
 			if (Math.abs(expected - ppi) / ppi > 0.03) fail(`screen ${id}: size and resolution give ${Math.round(expected)} ppi, not ${ppi}`);
 		}
-		const [typical, hdr, outdoor] = ["brightnessTypical", "brightnessHDR", "brightnessOutdoor"].map((k) => specs[k].value);
+		const [typical, hdr, outdoor] = ["brightnessTypical", "brightnessHDR", "brightnessOutdoor"].map((k) => specs[k]?.value);
 		if ((typical && hdr && typical > hdr) || (hdr && outdoor && hdr > outdoor)) fail(`screen ${id}: brightness values are out of order`);
 	}
 }

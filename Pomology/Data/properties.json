@@ -28,6 +28,11 @@
 			"symbol": "camera"
 		},
 		{
+			"id": "audio",
+			"title": "Audio",
+			"symbol": "hifispeaker.2"
+		},
+		{
 			"id": "battery",
 			"title": "Battery & Charging",
 			"symbol": "battery.100percent"
@@ -36,6 +41,11 @@
 			"id": "connectivity",
 			"title": "Connectivity",
 			"symbol": "antenna.radiowaves.left.and.right"
+		},
+		{
+			"id": "pencil",
+			"title": "Apple Pencil",
+			"symbol": "applepencil"
 		},
 		{
 			"id": "worksWith",
@@ -83,7 +93,20 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release, for the smallest storage size. Keyed by currency code."
+			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Keyed by currency code."
+		},
+		{
+			"key": "launchPriceCellular",
+			"label": "Launch Price (Wi-Fi + Cellular)",
+			"type": "money",
+			"scope": "device",
+			"section": "overview",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "lower",
+			"help": "Starting price of the Wi-Fi + Cellular model on release, for the smallest storage size. Keyed by currency code."
 		},
 		{
 			"key": "height",
@@ -123,6 +146,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"unit": "mm",
 			"optional": true,
 			"help": "Folding devices only."
@@ -134,6 +160,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"unit": "mm",
 			"optional": true,
 			"help": "Folding devices only."
@@ -145,6 +174,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"unit": "mm",
 			"optional": true,
 			"help": "Folding devices only."
@@ -158,6 +190,20 @@
 			"level": "simple",
 			"better": "lower",
 			"unit": "g"
+		},
+		{
+			"key": "weightCellular",
+			"label": "Weight (Wi-Fi + Cellular)",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "lower",
+			"unit": "g",
+			"help": "Weight shows the Wi-Fi model."
 		},
 		{
 			"key": "frameMaterial",
@@ -187,6 +233,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"options": [
 				"IP67",
@@ -200,6 +249,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"unit": "m"
 		},
@@ -210,6 +262,9 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"options": [
 				"Home Button",
 				"Ring/Silent Switch",
@@ -275,6 +330,9 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher"
 		},
 		{
@@ -304,6 +362,9 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"unit": "nits"
 		},
@@ -333,7 +394,81 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"help": "What protects the screen, such as Ceramic Shield 2."
+		},
+		{
+			"key": "displayName",
+			"label": "Display",
+			"type": "choice",
+			"scope": "screen",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"options": [
+				"Liquid Retina",
+				"Liquid Retina XDR",
+				"Ultra Retina XDR"
+			],
+			"help": "The name Apple gives the display."
+		},
+		{
+			"key": "wideColour",
+			"label": "Colour Gamut",
+			"type": "choice",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"options": [
+				"sRGB",
+				"P3"
+			]
+		},
+		{
+			"key": "trueTone",
+			"label": "True Tone",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "fullyLaminated",
+			"label": "Fully Laminated",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "nanoTexture",
+			"label": "Nano-Texture Glass Option",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"help": "Whether any configuration offers it. Say which ones in note."
 		},
 		{
 			"key": "cutout",
@@ -342,6 +477,9 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"options": [
 				"Home Button Bezel",
 				"Notch",
@@ -387,7 +525,8 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
-			"linksTo": "modem"
+			"linksTo": "modem",
+			"help": "iPads: the modem in the Wi-Fi + Cellular model."
 		},
 		{
 			"key": "wirelessChip",
@@ -406,6 +545,9 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"linksTo": "ultraWideband"
 		},
 		{
@@ -474,6 +616,9 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher"
 		},
 		{
@@ -503,6 +648,62 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "landscapeFrontCamera",
+			"label": "Landscape Front Camera",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"help": "Front camera on the long edge."
+		},
+		{
+			"key": "centreStage",
+			"label": "Centre Stage",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "speakers",
+			"label": "Speakers",
+			"type": "choice",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"options": [
+				"Landscape Stereo",
+				"Four-Speaker"
+			]
+		},
+		{
+			"key": "microphones",
+			"label": "Microphones",
+			"type": "number",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
 			"better": "higher"
 		},
 		{
@@ -514,7 +715,7 @@
 			"level": "simple",
 			"better": "higher",
 			"unit": "hours",
-			"help": "Folding devices: using the inner display."
+			"help": "Folding devices: using the inner display. iPads: Apple's figure for surfing the web on Wi-Fi or watching video."
 		},
 		{
 			"key": "videoPlaybackOuter",
@@ -523,6 +724,9 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"unit": "hours",
 			"optional": true,
@@ -535,6 +739,9 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"unit": "mAh",
 			"help": "For the Australian model."
@@ -567,6 +774,9 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher",
 			"unit": "W",
 			"help": "Fastest wireless rate Apple quotes."
@@ -578,7 +788,38 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher"
+		},
+		{
+			"key": "batteryEnergy",
+			"label": "Battery Capacity",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"unit": "Wh",
+			"help": "The watt-hour figure Apple lists for the iPad."
+		},
+		{
+			"key": "webBrowsingCellular",
+			"label": "Web Browsing (Mobile Data)",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's figure for surfing the web using a mobile data network."
 		},
 		{
 			"key": "port",
@@ -631,7 +872,8 @@
 			"type": "text",
 			"scope": "device",
 			"section": "connectivity",
-			"level": "advanced"
+			"level": "advanced",
+			"help": "iPads: what the Wi-Fi + Cellular model supports."
 		},
 		{
 			"key": "thread",
@@ -652,7 +894,8 @@
 			"options": [
 				"nano-SIM",
 				"eSIM"
-			]
+			],
+			"help": "iPads: what the Wi-Fi + Cellular model takes."
 		},
 		{
 			"key": "satellite",
@@ -661,12 +904,78 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"options": [
 				"Emergency SOS",
 				"Roadside Assistance",
 				"Find My",
 				"Messages"
 			]
+		},
+		{
+			"key": "smartConnector",
+			"label": "Smart Connector",
+			"type": "boolean",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "externalDisplays",
+			"label": "External Displays",
+			"type": "number",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"help": "How many external displays Apple says it supports at once."
+		},
+		{
+			"key": "externalDisplayMax",
+			"label": "External Display Resolution",
+			"type": "text",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"help": "The highest Apple lists, such as 6K at 60 Hz."
+		},
+		{
+			"key": "pencils",
+			"label": "Apple Pencil",
+			"type": "links",
+			"scope": "device",
+			"section": "pencil",
+			"level": "simple",
+			"categories": [
+				"ipad"
+			],
+			"linksTo": "pencil",
+			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note."
+		},
+		{
+			"key": "pencilHover",
+			"label": "Apple Pencil Hover",
+			"type": "boolean",
+			"scope": "device",
+			"section": "pencil",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"help": "Whether this iPad supports hover with an Apple Pencil that can hover."
 		},
 		{
 			"key": "accessories",
@@ -676,7 +985,8 @@
 			"section": "worksWith",
 			"level": "advanced",
 			"linksTo": "accessory",
-			"optional": true
+			"optional": true,
+			"help": "Things that work with the device, such as Magic Keyboard. Leave out cases and chargers. On iPads, Apple Pencils go under Apple Pencil instead."
 		},
 		{
 			"key": "crashDetection",
@@ -685,6 +995,9 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
 			"better": "higher"
 		},
 		{
@@ -694,16 +1007,16 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "The version Apple says it shipped with, such as iOS 26 or iOS 27.1."
+			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1 or iPadOS 26."
 		},
 		{
 			"key": "latestOS",
-			"label": "Latest Supported iOS",
+			"label": "Latest Supported OS",
 			"type": "text",
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "Major version only, such as iOS 27."
+			"help": "Major version only, such as iOS 27 or iPadOS 27."
 		},
 		{
 			"key": "modelIdentifier",
@@ -712,7 +1025,7 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "Such as iPhone18,1."
+			"help": "Such as iPhone18,1 or iPad16,3."
 		},
 		{
 			"key": "modelNumbers",
@@ -721,7 +1034,7 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "Models sold in Australia."
+			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together."
 		},
 		{
 			"key": "cpuCores",
@@ -766,6 +1079,121 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher"
+		},
+		{
+			"key": "pressureSensitivity",
+			"label": "Pressure Sensitivity",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "tiltSensitivity",
+			"label": "Tilt Sensitivity",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "hover",
+			"label": "Hover",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher",
+			"help": "The iPad has to support hover too."
+		},
+		{
+			"key": "doubleTap",
+			"label": "Double-Tap",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "squeeze",
+			"label": "Squeeze",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "barrelRoll",
+			"label": "Barrel Roll",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "hapticFeedback",
+			"label": "Haptic Feedback",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "findMy",
+			"label": "Find My",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "magneticAttachment",
+			"label": "Attaches Magnetically",
+			"type": "boolean",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "pencilCharging",
+			"label": "Pairing & Charging",
+			"type": "choice",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"options": [
+				"Lightning",
+				"USB-C",
+				"Wireless"
+			],
+			"help": "How it pairs and charges."
+		},
+		{
+			"key": "pencilLength",
+			"label": "Length",
+			"type": "number",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "pencilWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g"
 		}
 	]
 }
