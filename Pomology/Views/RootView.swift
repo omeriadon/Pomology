@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Tabs on iPhone, a sidebar on Mac and iPad.
+/// The same screens everywhere. The system chooses between a tab bar and a sidebar.
 struct RootView: View {
 	@Environment(Browser.self) private var browser
 

@@ -3,6 +3,14 @@ import SwiftUI
 
 @main struct MyApp: App {
 	@State private var browser = Browser()
+	/// Syncs through iCloud. Every window has to share this one, or they'd sync separately.
+	private let savedDevices: ModelContainer = {
+		do {
+			return try ModelContainer(for: SavedDevice.self)
+		} catch {
+			fatalError("Couldn't open saved devices: \(error)")
+		}
+	}()
 
 	init() {
 		#if os(macOS)
@@ -16,7 +24,7 @@ import SwiftUI
 				.windowStyle()
 				.environment(browser)
 		}
-		.modelContainer(for: SavedDevice.self)
+		.modelContainer(savedDevices)
 		#if os(macOS)
 		.defaultSize(width: 1100, height: 720)
 		#endif
@@ -31,7 +39,7 @@ import SwiftUI
 			.windowStyle()
 			.environment(browser)
 		}
-		.modelContainer(for: SavedDevice.self)
+		.modelContainer(savedDevices)
 		#if os(macOS)
 		.defaultSize(width: 620, height: 760)
 		#endif
@@ -40,7 +48,7 @@ import SwiftUI
 		Settings {
 			SettingsView()
 				.frame(width: 440, height: 560)
-				.modelContainer(for: SavedDevice.self)
+				.modelContainer(savedDevices)
 		}
 		#endif
 	}

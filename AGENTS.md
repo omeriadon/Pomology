@@ -9,6 +9,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 - Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift.
 - The repo is public, so don't commit Apple's photos, 3D models or web pages. Link to them.
 - Use tabs and Australian spelling in text people see.
+- iPhone, iPad and Mac share one interface. Adapt to the width of the window, never the kind of device.
 - No visionOS. No native Mac window tabs.
 - Work on a branch and open a pull request.
 

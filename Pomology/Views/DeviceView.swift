@@ -15,15 +15,11 @@ struct DeviceView: View {
 	@AppStorage(Setting.showsRail) private var showsRail = true
 	@AppStorage(Setting.showsWikipedia) private var showsWikipedia = true
 	@State private var currentSection: String?
-	@State private var isScrolling = false
-	@State private var width: CGFloat = 0
 	let device: Device
-
-	private var hasWideRail: Bool { width > 760 }
 
 	var body: some View {
 		let sections = visibleSections
-		HStack(alignment: .top, spacing: 0) {
+		HStack(spacing: 0) {
 			ScrollView {
 				VStack(alignment: .leading, spacing: 34) {
 					ForEach(sections) { section in
@@ -34,27 +30,16 @@ struct DeviceView: View {
 				.scrollTargetLayout()
 				.frame(maxWidth: 680)
 				.padding(.leading, 20)
-				.padding(.trailing, showsRail && !hasWideRail ? 50 : 20)
+				.padding(.trailing, showsRail ? 6 : 20)
 				.padding(.vertical)
 				.frame(maxWidth: .infinity)
 			}
 			.scrollPosition(id: $currentSection, anchor: .top)
-			.onScrollPhaseChange { _, phase in isScrolling = phase.isScrolling }
 
-			if showsRail && hasWideRail {
-				SectionRail(sections: sections, current: $currentSection, showsTitles: true)
-					.padding(.top, 24)
-					.padding(.trailing, 20)
+			if showsRail {
+				SectionRail(sections: sections, current: $currentSection)
 			}
 		}
-		.overlay(alignment: .trailing) {
-			if showsRail && !hasWideRail && width > 0 {
-				SectionRail(sections: sections, current: $currentSection, showsTitles: false)
-					.opacity(isScrolling ? 1 : 0.5)
-					.animation(.smooth, value: isScrolling)
-			}
-		}
-		.onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
 		.navigationTitle(device.name)
 		#if os(iOS)
 		.navigationBarTitleDisplayMode(.inline)
