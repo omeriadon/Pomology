@@ -72,6 +72,18 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2023/11/18/iphone-ram-list/",
 			"checked": "2026-12-12"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPhone SE (2022) review",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_se_2022-review-2405.php",
+			"checked": "2026-12-12"
+		},
+		"techradar": {
+			"title": "iPhone SE (2022) review",
+			"publisher": "TechRadar",
+			"url": "https://www.techradar.com/reviews/apple-iphone-se-2022",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -582,8 +594,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "gsmarena-review",
+							"quote": "keeps the 4.7-inch Retina LCD screen with 60Hz refresh rate from its predecessors"
+						},
+						{
+							"source": "techradar",
+							"quote": "its 60Hz LCD luster might feel out of step"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

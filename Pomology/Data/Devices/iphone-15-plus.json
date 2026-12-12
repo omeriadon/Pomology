@@ -84,6 +84,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/iphone-15/",
 			"checked": "2026-12-12"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPhone 15 Plus review",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_15_plus-review-2621.php",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -654,8 +660,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "wikipedia",
+							"quote": "Super Retina XDR OLED, 60Hz, HDR10"
+						},
+						{
+							"source": "gsmarena-review",
+							"quote": "the screen is still 60Hz without an Always-On Display"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

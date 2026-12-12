@@ -89,6 +89,18 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2023/11/18/iphone-ram-list/",
 			"checked": "2026-12-12"
+		},
+		"tomsguide": {
+			"title": "Apple iPhone 14 Plus review",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/reviews/iphone-14-plus",
+			"checked": "2026-12-12"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPhone 14 Plus review",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493.php",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -616,8 +628,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "tomsguide",
+							"quote": "Apple sticks with a 60Hz refresh rate on the iPhone 14 Plus"
+						},
+						{
+							"source": "gsmarena-review",
+							"quote": "OLEDs with about 460ppi, 800nits brightness and 60Hz refresh"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

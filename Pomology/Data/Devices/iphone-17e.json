@@ -84,6 +84,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1389572042",
 			"checked": "2026-12-12"
+		},
+		"theverge": {
+			"title": "The iPhone 17E is good, but you probably shouldn’t buy it",
+			"publisher": "The Verge",
+			"url": "https://www.theverge.com/tech/891164/apple-iphone-17e-review",
+			"checked": "2026-12-12"
+		},
+		"9to5mac-reviews": {
+			"title": "iPhone 17e reviews praise improved budget pick that makes iPhone 17 look even better",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/03/09/iphone-17e-reviews-praise-improved-budget-pick-that-makes-iphone-17-look-even-better/",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -605,8 +617,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "theverge",
+							"quote": "Screen limited to 60Hz"
+						},
+						{
+							"source": "9to5mac-reviews",
+							"quote": "A fixed 60 Hz display also means there’s no always-on display"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

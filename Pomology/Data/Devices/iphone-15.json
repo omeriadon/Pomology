@@ -84,6 +84,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/iphone-15/",
 			"checked": "2026-12-12"
+		},
+		"tomsguide": {
+			"title": "iPhone 15 review: The best iPhone value",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/reviews/iphone-15",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -661,8 +667,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "wikipedia",
+							"quote": "Super Retina XDR OLED, 60Hz, HDR10"
+						},
+						{
+							"source": "tomsguide",
+							"quote": "The only real strike against the iPhone 15 is its 60Hz refresh rate."
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

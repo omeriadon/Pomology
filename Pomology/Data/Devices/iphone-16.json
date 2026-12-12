@@ -90,6 +90,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1385075108",
 			"checked": "2026-12-12"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPhone 16 review",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_16-review-2749.php",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -636,8 +642,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "wikipedia",
+							"quote": "Both run on a 60 Hz refresh rate"
+						},
+						{
+							"source": "gsmarena-review",
+							"quote": "Apple has kept the 60Hz screen refresh rate for yet another year."
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,
