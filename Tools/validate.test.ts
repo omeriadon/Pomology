@@ -38,6 +38,15 @@ const mistakes: [string, (p: any) => void, string][] = [
 	],
 ];
 
+test("a broken file doesn't hide mistakes in other files", () => {
+	const files = structuredClone(original);
+	files["Pomology/Data/Parts/broken.json"] = { kind: "part" };
+	files[phone].specs.weight.value = "204";
+	const errors = validate(files).errors.join("\n");
+	expect(errors).toContain("broken.json");
+	expect(errors).toContain("isn't a valid number");
+});
+
 for (const [name, change, message] of mistakes) {
 	test(`catches ${name}`, () => expect(errorsAfter(change)).toContain(message));
 }

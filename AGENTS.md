@@ -22,4 +22,5 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 ## Checks
 
 - Data: `cd Tools && bun install && bun run validate && bun test`
+- Quotes: `python3 Tools/check_quotes.py` and `swift Tools/check_symbols.swift`
 - App: build the `Pomology` scheme for both macOS and iOS.

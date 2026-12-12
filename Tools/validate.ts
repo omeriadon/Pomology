@@ -26,20 +26,21 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	const errors: string[] = [];
 	const warnings: string[] = [];
 
+	// A file with the wrong shape is reported, then left out of the deeper checks below.
+	const entries: [string, Json][] = [];
 	for (const [path, file] of Object.entries(files)) {
 		const check = ["properties", "device", "part"].includes(file.kind) && ajv.getSchema(`${file.kind}.schema.json`);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
 			for (const e of check.errors ?? []) errors.push(`${path}${e.instancePath}: ${e.message}`);
+		} else {
+			entries.push([path, file]);
 		}
 	}
-	// The checks below assume the files have the right shape.
-	if (errors.length) return { errors, warnings };
 
-	const entries = Object.entries(files);
 	const registry = entries.filter(([, f]) => f.kind === "properties");
-	if (registry.length !== 1) return { errors: ["There must be exactly one property list"], warnings };
+	if (registry.length !== 1) return { errors: [...errors, "There must be exactly one valid property list"], warnings };
 	const properties = new Map<string, Json>();
 	const sections = new Set(registry[0][1].sections.map((s: Json) => s.id));
 	for (const p of registry[0][1].properties) {
