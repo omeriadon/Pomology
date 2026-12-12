@@ -111,12 +111,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		}
 
 		if (f.kind === "part") {
-			const scope = ["chip", "pencil"].includes(f.type) ? f.type : "part";
+			const scope = ["chip", "pencil", "keyboard"].includes(f.type) ? f.type : "part";
 			checkSpecs(`${path} specs`, f.specs, scope, false);
 			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scope, false);
-			// Not an error, so Pencils can be added before every feature is known.
-			if (f.type === "pencil") {
-				const missing = [...properties.values()].filter((p) => p.scope === "pencil" && !(p.key in f.specs)).map((p) => p.key);
+			// Not an error, so Pencils and keyboards can be added before every feature is known.
+			if (f.type === "pencil" || f.type === "keyboard") {
+				const missing = [...properties.values()].filter((p) => p.scope === f.type && !(p.key in f.specs)).map((p) => p.key);
 				if (missing.length) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
 			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
@@ -131,7 +131,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
 		}
 		checkSense(path, f, errors);
-		checkPencils(path, f, byID, errors);
+		checkIPadAccessories(path, f, byID, errors);
 	}
 	return { errors, warnings };
 }
@@ -141,12 +141,13 @@ function linkFits(type: string, linksTo: string) {
 	return type === linksTo || (type === "pencil" && linksTo === "accessory");
 }
 
-/** Hover needs both an iPad and an Apple Pencil that support it. */
-function checkPencils(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
+/** iPads list Apple Pencils and keyboards in their own sections. Hover needs both an iPad and an Apple Pencil that support it. */
+function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
 	if (f.category !== "ipad") return;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 	const linked = (key: string) => [f.specs[key]?.value ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
 	if (linked("accessories").some((part: Json) => part?.type === "pencil")) fail("list Apple Pencils under pencils, not accessories");
+	if (linked("accessories").some((part: Json) => part?.type === "keyboard")) fail("list keyboards under keyboards, not accessories");
 	const pencils = linked("pencils").filter(Boolean);
 	if (f.specs.pencilHover?.value === true && pencils.length && pencils.every((p: Json) => p.specs.hover?.value === false)) {
 		fail("supports hover, but none of its Apple Pencils can hover");

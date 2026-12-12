@@ -7,7 +7,7 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	enum Scope: String, Decodable {
-		case device, screen, camera, chip, pencil
+		case device, screen, camera, chip, pencil, keyboard
 	}
 
 	enum Level: String, Decodable {

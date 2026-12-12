@@ -83,6 +83,25 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 
 const fixtureQuote = (value: any) => ({ value, evidence: [{ source: "apple-specs", quote: "Test fixture." }] });
 
+// A placeholder keyboard part. It holds no real data.
+const testKeyboard = () => ({
+	kind: "part",
+	id: "test-keyboard",
+	type: "keyboard",
+	name: "Test Keyboard (fixture)",
+	summary: "Test fixture.",
+	sources: { "apple-specs": { title: "Test fixture", publisher: "Apple", url: "https://www.apple.com/au/", checked: "2026-12-12" } },
+	specs: { trackpad: fixtureQuote(true) },
+});
+
+test("an iPad can list a keyboard", () => {
+	const errors = withIPad((i, files) => {
+		files["Pomology/Data/Parts/test-keyboard.json"] = testKeyboard();
+		i.specs.keyboards = fixtureQuote(["test-keyboard"]);
+	});
+	expect(errors).toBe("");
+});
+
 test("an iPad with every property can be valid", () => {
 	expect(withIPad()).toBe("");
 });
@@ -90,11 +109,21 @@ test("an iPad with every property can be valid", () => {
 const ipadMistakes: [string, (ipad: any, files: any) => void, string][] = [
 	["an iPhone-only property on an iPad", (i) => (i.specs.magSafe = fixtureQuote(true)), "only for iphone, not ipad"],
 	["a missing iPad property", (i) => delete i.specs.smartConnector, '"smartConnector" is missing'],
-	["a missing iPad screen property", (i) => delete i.screens[0].specs.trueTone, '"trueTone" is missing'],
+	["a missing iPad screen property", (i) => delete i.screens[0].specs.fullyLaminated, '"fullyLaminated" is missing'],
 	["an iPhone line on an iPad", (i) => (i.line = "pro-max"), "/line"],
 	["an unbelievable iPad weight", (i) => (i.specs.weight = fixtureQuote(204)), "weight of 204 g"],
 	["an Apple Pencil under accessories", (i) => (i.specs.accessories = fixtureQuote(["apple-pencil-usb-c"])), "under pencils"],
 	["a chip listed as an Apple Pencil", (i) => (i.specs.pencils = fixtureQuote(["a19-pro"])), "is a chip, not a pencil"],
+	["a chip listed as a keyboard", (i) => (i.specs.keyboards = fixtureQuote(["a19-pro"])), "is a chip, not a keyboard"],
+	[
+		"a keyboard under accessories",
+		(i, files) => {
+			files["Pomology/Data/Parts/test-keyboard.json"] = testKeyboard();
+			i.specs.accessories = fixtureQuote(["test-keyboard"]);
+		},
+		"under keyboards",
+	],
+	["a missing Full External Display Support", (i) => delete i.specs.fullExternalDisplay, '"fullExternalDisplay" is missing'],
 	[
 		"hover with no Apple Pencil that can hover",
 		(i, files) => {
