@@ -49,15 +49,31 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
 - `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
-- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page.
+- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size.
 
 ## Apple Pencils
 
-Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`. Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. Length and weight come from its tech specs page. The validator notes any feature that's still missing.
+Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`, catalogued in full like a device. Copy the device rules above for evidence, unknowns and Australian models.
+
+- Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. A blank cell for a yes/no feature on that page is `false`, as on the iPhone compare page.
+- Length, diameter, weight and the tip come from its tech specs page.
+- The `product` properties hold what every Pencil and keyboard has: `productAnnounced`, `productReleased`, `productDiscontinued`, `productPrice`, `productWeight` and `productModelNumbers`. Dates and price come from Apple Newsroom, and model numbers from the tech specs page.
+- `finishes` lists Apple's colour names, each with evidence. There's no frame or back.
+- `hover` is whether the Pencil can hover. The iPad has to support it too, which is the iPad's `pencilHover`.
+- Leave out anything that depends only on the iPadOS version, such as which apps support a gesture.
+- Compatibility links only go one way: each iPad lists its Pencils under `pencils`, and the app shows the reverse.
+
+The validator notes any value that's still missing, so a Pencil can be added before everything is known.
 
 ## Keyboards
 
-Each Apple keyboard for iPad is a part with `"type": "keyboard"`, such as `magic-keyboard-for-ipad-air`. Each fits only some iPads, which list it under `keyboards`. Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging and weight, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page. A keyboard sold in two sizes is one part. Give the weight of the size for the smaller iPad and say so in `note`.
+Each Apple keyboard for iPad is a part with `"type": "keyboard"`, catalogued in full like a device.
+
+- **Each size is its own part**, like each iPad size is its own device, such as `magic-keyboard-for-ipad-air-11-inch-m3` and `magic-keyboard-for-ipad-air-13-inch-m3`. Name the id after Apple's name and the size. `keyboardScreenSize` is the iPad size in Apple's name, such as `11` or `13`, and the validator checks that an iPad only lists keyboards made for its size.
+- Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging, how it connects, key travel, hinge, viewing angles, whether the keyboard detaches, materials, languages and its closed dimensions, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page.
+- The `product` properties hold its dates, price, weight and model numbers, as for Apple Pencils. `productModelNumbers` lists the Australian English model first.
+- `keyboardLanguages` lists every layout Apple sells in Australia, as Apple names them.
+- `finishes` lists the colours sold in this size.
 
 ## True Tone, colour gamut and Centre Stage
 
