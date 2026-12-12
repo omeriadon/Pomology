@@ -102,6 +102,15 @@ test("an iPad can list a keyboard", () => {
 	expect(errors).toBe("");
 });
 
+test("True Tone, colour gamut and Centre Stage apply to iPhones too", () => {
+	const errors = errorsAfter((p) => {
+		p.screens[0].specs.trueTone = fixtureQuote(true);
+		p.screens[0].specs.wideColour = fixtureQuote("P3");
+		p.specs.centreStage = fixtureQuote(true);
+	});
+	expect(errors).toBe("");
+});
+
 test("an iPad with every property can be valid", () => {
 	expect(withIPad()).toBe("");
 });
