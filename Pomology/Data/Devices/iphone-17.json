@@ -66,6 +66,18 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2025/09/09/iphone-17-pro-iphone-air-ram-amounts/",
 			"checked": "2026-12-12"
+		},
+		"wikipedia": {
+			"title": "iPhone 17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=1390930495",
+			"checked": "2026-12-12"
+		},
+		"netease": {
+			"title": "确认了！iPhone 17、17 Pro 配备高通 X80 基带",
+			"publisher": "NetEase",
+			"url": "https://www.163.com/dy/article/K9RV6VSV0511E2VD.html",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -263,8 +275,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it. MacRumors calls a Snapdragon X80 \"likely\", going by a Pro Max teardown. No two independent sources were found."
+			"value": "snapdragon-x80",
+			"note": "Apple doesn't name it. A repair shop's teardown, reported on NetEase, found it in the iPhone 17, 17 Pro and 17 Pro Max, and Wikipedia lists it too.",
+			"evidence": [
+				{
+					"source": "netease",
+					"quote": "iPhone 17、iPhone 17 Pro、iPhone 17 Pro Max 机型都是使用了高通 X80 调制解调器。"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Modem Qualcomm Snapdragon X80"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "n1",

@@ -101,6 +101,12 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493.php",
 			"checked": "2026-12-12"
+		},
+		"mydrivers-teardown": {
+			"title": "iPhone 14、iPhone 14 Pro详尽拆解：中国大陆供应商高歌猛进！",
+			"publisher": "MyDrivers",
+			"url": "https://news.mydrivers.com/1/861/861045_all.htm",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -309,8 +315,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem, and no teardown of this model was found."
+			"value": "snapdragon-x65",
+			"note": "Apple doesn't name it. MyDrivers says the whole iPhone 14 series uses it, and Wikipedia's iPhone 14 article lists it for the series.",
+			"evidence": [
+				{
+					"source": "mydrivers-teardown",
+					"quote": "iPhone 14系列之所以能支持双向卫星通信，主要得益于升级了高通骁龙X65基带芯片"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Modem Qualcomm Snapdragon X65 5G"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": null,
