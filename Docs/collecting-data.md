@@ -8,7 +8,7 @@ Scope: iPhones and iPads released in 2022 or later. For iPads, that starts with 
 
 - `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them.
 - `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad yet, so for an iPad copy the same structure and use the properties for the `ipad` category instead.
-- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils and accessories. Devices link to these by ID.
+- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `cd Tools && bun install && bun run validate`. It has to finish with 0 errors. It can't tell whether a value is true, only whether it makes sense.
@@ -29,7 +29,7 @@ Only change files in `Pomology/Data/Devices` and `Pomology/Data/Parts`. If the s
 - If the same chip ships with different GPU core counts, give it `variants` and name the right one in the device's `chip` value. Otherwise put `gpuCores` in the chip's own `specs`.
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
 - `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
-- Accessories are things that work with the device, such as Magic Keyboard. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` instead.
+- Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead.
 - Links only go one way, from device to part. The app works out the reverse.
 - `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
 - Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one, or `https://support.apple.com/en-au/108043` for iPads.
@@ -48,10 +48,20 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `pencils` lists every Apple Pencil on Apple's compatibility page for this iPad, `https://support.apple.com/en-au/108937`. If the iPad needs an adapter for one, say so in `note`.
 - `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
+- `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
+- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page.
 
 ## Apple Pencils
 
 Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`. Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. Length and weight come from its tech specs page. The validator notes any feature that's still missing.
+
+## Keyboards
+
+Each Apple keyboard for iPad is a part with `"type": "keyboard"`, such as `magic-keyboard-for-ipad-air`. Each fits only some iPads, which list it under `keyboards`. Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging and weight, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page. A keyboard sold in two sizes is one part. Give the weight of the size for the smaller iPad and say so in `note`.
+
+## True Tone, colour gamut and Centre Stage
+
+These apply to iPhones and iPads. They're optional for now, because the iPhone files don't have them yet. Add them to every new device anyway.
 
 ## Sources
 

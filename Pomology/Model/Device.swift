@@ -79,7 +79,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	enum Kind: String, Decodable, CaseIterable, Identifiable {
-		case chip, modem, wireless, ultraWideband, thermal, pencil, accessory
+		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, accessory
 
 		var id: Self { self }
 
@@ -91,6 +91,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			case .ultraWideband: "Ultra Wideband Chips"
 			case .thermal: "Thermal Management"
 			case .pencil: "Apple Pencils"
+			case .keyboard: "Keyboards"
 			case .accessory: "Accessories"
 			}
 		}
@@ -103,7 +104,8 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			case .ultraWideband: "dot.radiowaves.left.and.right"
 			case .thermal: "thermometer.medium"
 			case .pencil: "applepencil"
-			case .accessory: "keyboard"
+			case .keyboard: "keyboard"
+			case .accessory: "puzzlepiece"
 			}
 		}
 	}

@@ -48,6 +48,11 @@
 			"symbol": "applepencil"
 		},
 		{
+			"id": "keyboard",
+			"title": "Keyboards",
+			"symbol": "keyboard"
+		},
+		{
 			"id": "worksWith",
 			"title": "Works With",
 			"symbol": "link"
@@ -424,14 +429,12 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": [
-				"ipad"
-			],
 			"better": "higher",
 			"options": [
 				"sRGB",
 				"P3"
-			]
+			],
+			"optional": true
 		},
 		{
 			"key": "trueTone",
@@ -440,10 +443,8 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": [
-				"ipad"
-			],
-			"better": "higher"
+			"better": "higher",
+			"optional": true
 		},
 		{
 			"key": "fullyLaminated",
@@ -673,10 +674,8 @@
 			"scope": "device",
 			"section": "cameras",
 			"level": "advanced",
-			"categories": [
-				"ipad"
-			],
-			"better": "higher"
+			"better": "higher",
+			"optional": true
 		},
 		{
 			"key": "speakers",
@@ -915,18 +914,6 @@
 			]
 		},
 		{
-			"key": "smartConnector",
-			"label": "Smart Connector",
-			"type": "boolean",
-			"scope": "device",
-			"section": "connectivity",
-			"level": "advanced",
-			"categories": [
-				"ipad"
-			],
-			"better": "higher"
-		},
-		{
 			"key": "externalDisplays",
 			"label": "External Displays",
 			"type": "number",
@@ -950,6 +937,19 @@
 				"ipad"
 			],
 			"help": "The highest Apple lists, such as 6K at 60 Hz."
+		},
+		{
+			"key": "fullExternalDisplay",
+			"label": "Full External Display Support",
+			"type": "boolean",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher",
+			"help": "Using an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in footnotes."
 		},
 		{
 			"key": "pencils",
@@ -978,6 +978,31 @@
 			"help": "Whether this iPad supports hover with an Apple Pencil that can hover."
 		},
 		{
+			"key": "smartConnector",
+			"label": "Smart Connector",
+			"type": "boolean",
+			"scope": "device",
+			"section": "keyboard",
+			"level": "advanced",
+			"categories": [
+				"ipad"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "keyboards",
+			"label": "Keyboards",
+			"type": "links",
+			"scope": "device",
+			"section": "keyboard",
+			"level": "simple",
+			"categories": [
+				"ipad"
+			],
+			"linksTo": "keyboard",
+			"help": "Every Apple keyboard that Apple says works with this iPad."
+		},
+		{
 			"key": "accessories",
 			"label": "Accessories",
 			"type": "links",
@@ -986,7 +1011,7 @@
 			"level": "advanced",
 			"linksTo": "accessory",
 			"optional": true,
-			"help": "Things that work with the device, such as Magic Keyboard. Leave out cases and chargers. On iPads, Apple Pencils go under Apple Pencil instead."
+			"help": "Things that work with the device. Leave out cases and chargers. On iPads, Apple Pencils and keyboards have their own sections."
 		},
 		{
 			"key": "crashDetection",
@@ -1194,6 +1219,63 @@
 			"level": "advanced",
 			"better": "lower",
 			"unit": "g"
+		},
+		{
+			"key": "trackpad",
+			"label": "Trackpad",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "trackpadHaptics",
+			"label": "Haptic Trackpad",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "functionRow",
+			"label": "Function Row",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "backlitKeys",
+			"label": "Backlit Keys",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "passThroughCharging",
+			"label": "Pass-Through Charging",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "higher",
+			"help": "A USB-C port on the keyboard that charges the iPad."
+		},
+		{
+			"key": "keyboardWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g",
+			"help": "For the size that fits the smallest iPad it supports. Say so in note."
 		}
 	]
 }
