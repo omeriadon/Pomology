@@ -67,6 +67,12 @@
 			"url": "https://www.notebookcheck.net/iPhone-15-and-15-Plus-Teardown-reveals-5G-modem-upgrade-from-Qualcomm.758403.0.html",
 			"checked": "2026-12-12"
 		},
+		"macrumors-ram": {
+			"title": "iPhone 15 Pro and iPhone 15 Pro Max Feature Increased 8GB of RAM",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/09/12/iphone-15-pro-models-have-8gb-ram/",
+			"checked": "2026-12-12"
+		},
 		"ifixit-news": {
 			"title": "iPhone 15 Teardown Reveals Software Lockdown",
 			"publisher": "iFixit",
@@ -251,8 +257,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Adon says 8 GB, but only one source was found: Wikipedia, which cites MacRumors. No teardown that names the memory of this model was found, and the guide needs two independent sources."
+			"value": 8,
+			"note": "Confirmed by Adon, the repository owner, who set aside the two-source rule for this value. MacRumors read the figure from Xcode files and Wikipedia cites MacRumors, so the two sources aren't independent. No teardown that names the memory of this model was found.",
+			"evidence": [
+				{
+					"source": "macrumors-ram",
+					"quote": "the iPhone 15 Pro and iPhone 15 Pro Max each have 8GB of RAM"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "as the iPhone 15 Pro and Pro Max and later feature 8 GB of RAM"
+				}
+			]
 		},
 		"storage": {
 			"value": [
