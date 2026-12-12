@@ -2,11 +2,11 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones and iPads released in 2022 or later. For iPads, that starts with iPad Air (5th generation), the M1 model.
+Scope: iPhones, iPads and AirPods released in 2022 or later. For iPads, that starts with iPad Air (5th generation), the M1 model. For AirPods, it starts with AirPods Pro (2nd generation).
 
 ## Where things are
 
-- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them.
+- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max.
 - `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad yet, so for an iPad copy the same structure and use the properties for the `ipad` category instead.
 - `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
@@ -74,6 +74,22 @@ Each Apple keyboard for iPad is a part with `"type": "keyboard"`, catalogued in 
 - The `product` properties hold its dates, price, weight and model numbers, as for Apple Pencils. `productModelNumbers` lists the Australian English model first.
 - `keyboardLanguages` lists every layout Apple sells in Australia, as Apple names them.
 - `finishes` lists the colours sold in this size.
+
+## AirPods
+
+Each AirPods model is a device with `"category": "airpods"`, built from Apple's tech specs page. The rules above all apply. These are the differences.
+
+- **One file per model Apple sells**, such as `airpods-pro-3`, `airpods-4` and `airpods-4-with-active-noise-cancellation`. AirPods 4 and AirPods 4 with Active Noise Cancellation are separate files because Apple sells them as two products with different hardware. AirPods Max (Lightning) and AirPods Max (USB-C) are separate too, because they have different model numbers. `line` is `standard`, `pro` or `max`.
+- `screens` and `cameras` are empty lists. `finishes` have a name and evidence, with no frame or back.
+- Device-wide values describe the earbuds, or the headphones for AirPods Max. `weight`, `height`, `width` and `depth` are for one earbud. `modelNumbers` lists the earbuds' or headphones' models.
+- `chip` links to the H-series chip, a `chip` part such as `h2`, which needs no chip specs.
+- `chargingCases` has one entry for each charging case the model has been sold with, such as the Lightning and USB-C cases of AirPods Pro 2. Each holds the case's port, MagSafe, Qi and Apple Watch charging, speaker, lanyard loop, Ultra Wideband chip, water rating, weight, dimensions, listening and talk time with the case, the date it was first sold and its own model numbers. The first case's `chargingCaseReleased` is the AirPods' `released`. AirPods Max have no charging case, and `chargingPort` holds their port instead.
+- `listeningTime` is Apple's figure on one charge, with noise cancellation on where the AirPods have it. Give Apple's other figures, such as with Transparency or noise cancellation off, in `note`.
+- `sweatResistance` is the earbuds' rating, and `chargingCaseWaterRating` is the case's. Leave either unknown when Apple gives none.
+- Sensors are recorded as hardware: skin-detect, motion- and speech-detecting accelerometers, gyroscope and heart rate. `controls` lists every control Apple names, such as force sensor or Digital Crown. `microphones` counts every microphone Apple lists in one earbud, or in AirPods Max.
+- Audio features stay when Apple's compare page, `https://www.apple.com/au/airpods/compare/`, lists them by model, because they need the AirPods' hardware and H-series chip as well as firmware: Adaptive Audio, Conversation Awareness, Voice Isolation, Personalised Volume, Adaptive EQ, Spatial Audio with head tracking, Lossless Audio, Live Translation, pressure equalisation and the hearing health features. Hearing Test and Hearing Aid also need approval in each country, so say in `note` whether Australia has them. A blank cell for one of these yes/no features on the compare page is `false`, as on the iPhone compare page.
+- Leave out what every AirPods model in scope has, such as automatic switching, Siri and audio sharing, and the firmware version.
+- Apple's model numbers for AirPods and their cases are on `https://support.apple.com/en-au/109525`.
 
 ## True Tone, colour gamut and Centre Stage
 
