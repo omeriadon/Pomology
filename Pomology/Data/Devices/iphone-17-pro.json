@@ -24,6 +24,54 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/iphone/compare/",
 			"checked": "2026-12-12"
+		},
+		"apple-identify": {
+			"title": "Identify your iPhone model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108044",
+			"checked": "2026-12-12"
+		},
+		"apple-ios-27": {
+			"title": "iPhone models compatible with iOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios",
+			"checked": "2026-12-12"
+		},
+		"apple-eu-sheet": {
+			"title": "EU Product Information Sheet, A3523",
+			"publisher": "Apple",
+			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3523_V1/A3523/A3523_Product_Information_Sheet_EN_EU.pdf",
+			"checked": "2026-12-12"
+		},
+		"ifixit": {
+			"title": "iPhone 17 Pro Repair Help",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Device/iPhone_17_Pro",
+			"checked": "2026-12-12"
+		},
+		"ifixit-chips": {
+			"title": "iPhone 17 Pro Chip ID",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPhone+17+Pro+Chip+ID/196117",
+			"checked": "2026-12-12"
+		},
+		"macrumors": {
+			"title": "iPhone 17, Air, and iPhone 17 Pro: Here's How Much RAM in Each Model",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/09/09/iphone-17-pro-iphone-air-ram-amounts/",
+			"checked": "2026-12-12"
+		},
+		"everymac": {
+			"title": "Apple iPhone 17 Pro (Global/A3523) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-17-pro-global-a3523-specs.html",
+			"checked": "2026-12-12"
+		},
+		"netease": {
+			"title": "确认了！iPhone 17、17 Pro 配备高通 X80 基带",
+			"publisher": "NetEase",
+			"url": "https://www.163.com/dy/article/K9RV6VSV0511E2VD.html",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -195,8 +243,22 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 12,
+			"note": "Apple doesn't publish it. iFixit's teardown and MacRumors' reading of Xcode 26 agree.",
+			"evidence": [
+				{
+					"source": "ifixit-chips",
+					"quote": "12 GB LPDDR5X SDRAM"
+				},
+				{
+					"source": "ifixit",
+					"quote": "RAM: 12 GB LPDDR5X"
+				},
+				{
+					"source": "macrumors",
+					"quote": "iPhone 17 Pro: 12GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -220,8 +282,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it."
+			"value": "snapdragon-x80",
+			"note": "Apple doesn't name it. iFixit's chip list and a repair shop's teardown, reported on NetEase, agree.",
+			"evidence": [
+				{
+					"source": "ifixit-chips",
+					"quote": "Qualcomm SDX80M-001 5G Modem"
+				},
+				{
+					"source": "netease",
+					"quote": "iPhone 17、iPhone 17 Pro、iPhone 17 Pro Max 机型都是使用了高通 X80 调制解调器"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "n1",
@@ -329,8 +401,14 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 3988,
+			"note": "Rated capacity from Apple's EU sheet for A3523, the model sold in Australia. eSIM-only models hold more.",
+			"evidence": [
+				{
+					"source": "apple-eu-sheet",
+					"quote": "Rated battery capacity (Crated [mAh]) 3988"
+				}
+			]
 		},
 		"fastChargeTime": {
 			"value": 20,
@@ -474,22 +552,41 @@
 			]
 		},
 		"latestOS": {
-			"value": null,
-			"note": "Still needs an Apple source."
+			"value": "iOS 27",
+			"evidence": [
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone models compatible with iOS 27"
+				},
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone 17 Pro"
+				}
+			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple's spec page doesn't list it."
+			"value": "iPhone18,1",
+			"note": "Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "ifixit",
+					"quote": "iPhone18,1"
+				},
+				{
+					"source": "everymac",
+					"quote": "iPhone18,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
-				"A3523",
-				"A3526"
+				"A3523"
 			],
+			"note": "Australia falls under Apple's \"other countries and regions\". A3526 is the Pro Max.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Models A3523 and A3526"
+					"source": "apple-identify",
+					"quote": "A3523 (other countries and regions)"
 				}
 			]
 		}
