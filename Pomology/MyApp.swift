@@ -6,9 +6,11 @@ import SwiftUI
 	/// Syncs through iCloud. Every window has to share this one, or they'd sync separately.
 	private let savedDevices: ModelContainer = {
 		do {
-			return try ModelContainer(for: SavedDevice.self)
+			return try ModelContainer(for: SavedDevice.self, configurations: ModelConfiguration("Pomology"))
 		} catch {
-			fatalError("Couldn't open saved devices: \(error)")
+			// The catalogue still works without saved devices, so don't crash over them.
+			let temporary = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+			return try! ModelContainer(for: SavedDevice.self, configurations: temporary)
 		}
 	}()
 

@@ -57,7 +57,7 @@ struct SettingsView: View {
 					.disabled(!saved.contains(where: \.isBookmarked))
 					.confirmationDialog("Clear all bookmarks?", isPresented: $confirmsClearing) {
 						Button("Clear Bookmarks", role: .destructive) {
-							for device in saved { device.isBookmarked = false }
+							for device in saved where device.isBookmarked { device.isBookmarked = false }
 						}
 					}
 			}
