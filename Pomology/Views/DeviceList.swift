@@ -95,6 +95,7 @@ struct DeviceArt: View {
 	}
 
 	private var symbol: String {
+		guard device.category == "iphone" else { return device.symbol }
 		let housing = device.screens.first?.specs["cutout"]?.value.strings ?? []
 		return if housing.contains("Home Button Bezel") {
 			"iphone.gen1"
