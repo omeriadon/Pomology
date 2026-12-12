@@ -43,6 +43,12 @@
 			"url": "https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios",
 			"checked": "2026-12-12"
 		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-12"
+		},
 		"everymac": {
 			"title": "All iPhone By Model Identifier",
 			"publisher": "EveryMac",
@@ -318,8 +324,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "No source says whether it has an Apple wireless chip. Apple's spec page names none."
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this phone.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
 		},
 		"ultraWidebandChip": {
 			"value": "ultra-wideband-2",
