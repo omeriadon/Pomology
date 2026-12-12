@@ -77,6 +77,30 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-14-plus-global-a2886-specs.html",
 			"checked": "2026-12-12"
+		},
+		"macrumors-14": {
+			"title": "Apple Discontinues iPhone 14 and 14 Plus",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/02/19/apple-discontinues-iphone-14/",
+			"checked": "2026-12-12"
+		},
+		"9to5mac-ram-list": {
+			"title": "iPhone RAM list: Here's how much memory every iPhone model has",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/11/18/iphone-ram-list/",
+			"checked": "2026-12-12"
+		},
+		"tomsguide": {
+			"title": "Apple iPhone 14 Plus review",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/reviews/iphone-14-plus",
+			"checked": "2026-12-12"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPhone 14 Plus review",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493.php",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -123,8 +147,18 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple no longer sells it, but no Apple source gives the date."
+			"value": "2025-02-20",
+			"note": "Australian date. It was 19 February in the US. Apple had already stopped selling it in the EU in December 2024.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The iPhone 14, 14 Plus, and iPhone SE (3rd generation) were discontinued and removed from Apple's official website worldwide on February 19, 2025, following the release of the iPhone 16e."
+				},
+				{
+					"source": "macrumors-14",
+					"quote": "Apple has officially discontinued the iPhone 14 and iPhone 14 Plus, removing them from its product lineup following the announcement of the iPhone 16e."
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -248,8 +282,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "No two independent sources were found."
+			"value": 6,
+			"note": "Apple doesn't publish it. EveryMac and 9to5Mac's RAM list both say 6 GB.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "It has 6 GB of RAM and 128 GB, 256 GB, or 512 GB of flash storage."
+				},
+				{
+					"source": "9to5mac-ram-list",
+					"quote": "iPhone 14 and 14 Plus RAM? 6GB (LPDDR4X)"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -366,8 +410,14 @@
 			"note": "Sources disagree. MacRumors reports 4,325 mAh from a Chinese regulatory database, but GSMArena lists 4,323 mAh."
 		},
 		"fastChargeTime": {
-			"value": null,
-			"note": "Sources disagree. Apple's spec page says \"around 30 minutes\" but Apple's compare page says 35 minutes."
+			"value": 35,
+			"note": "From Apple's compare page. Its tech specs page says around 30 minutes.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 50% charge in 35 minutes with 20W adapter or higher (available separately) paired with USB-C to Lightning cable"
+				}
+			]
 		},
 		"fastChargeAdapter": {
 			"value": 20,
@@ -578,8 +628,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "tomsguide",
+							"quote": "Apple sticks with a 60Hz refresh rate on the iPhone 14 Plus"
+						},
+						{
+							"source": "gsmarena-review",
+							"quote": "OLEDs with about 460ppi, 800nits brightness and 60Hz refresh"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

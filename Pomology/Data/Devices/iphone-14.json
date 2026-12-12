@@ -102,6 +102,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390111818",
 			"checked": "2026-12-12"
+		},
+		"macrumors-14": {
+			"title": "Apple Discontinues iPhone 14 and 14 Plus",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/02/19/apple-discontinues-iphone-14/",
+			"checked": "2026-12-12"
+		},
+		"9to5mac-ram-list": {
+			"title": "iPhone RAM list: Here's how much memory every iPhone model has",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/11/18/iphone-ram-list/",
+			"checked": "2026-12-12"
+		},
+		"tomsguide": {
+			"title": "Apple iPhone 14 review: Everything you need to know",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/reviews/iphone-14",
+			"checked": "2026-12-12"
 		}
 	},
 	"whatChanged": [
@@ -148,8 +166,18 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple no longer sells it, but no Apple source gives the date. Wikipedia says 19 February 2025 (US date)."
+			"value": "2025-02-20",
+			"note": "Australian date. It was 19 February in the US. Apple had already stopped selling it in the EU in December 2024.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The iPhone 14, 14 Plus, and iPhone SE (3rd generation) were discontinued and removed from Apple's official website worldwide on February 19, 2025, following the release of the iPhone 16e."
+				},
+				{
+					"source": "macrumors-14",
+					"quote": "Apple has officially discontinued the iPhone 14 and iPhone 14 Plus, removing them from its product lineup following the announcement of the iPhone 16e."
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -273,8 +301,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "MacRumors reports 6 GB from Xcode files. No second source that's clearly independent was found."
+			"value": 6,
+			"note": "Apple doesn't publish it. EveryMac and 9to5Mac's RAM list both say 6 GB.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "It has 6 GB of RAM and 128 GB, 256 GB, or 512 GB of flash storage."
+				},
+				{
+					"source": "9to5mac-ram-list",
+					"quote": "iPhone 14 and 14 Plus RAM? 6GB (LPDDR4X)"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -632,8 +670,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "wikipedia",
+							"quote": "with a refresh rate of 60 Hz"
+						},
+						{
+							"source": "tomsguide",
+							"quote": "Still just 60Hz refresh rate"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,
