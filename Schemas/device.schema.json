@@ -16,9 +16,7 @@
 			"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
 		},
 		"category": {
-			"enum": [
-				"iphone"
-			]
+			"$ref": "common.schema.json#/$defs/category"
 		},
 		"name": {
 			"type": "string",
@@ -33,7 +31,8 @@
 				"air",
 				"e",
 				"se",
-				"duo"
+				"duo",
+				"mini"
 			],
 			"description": "Internal grouping. Never shown in the app."
 		},
@@ -101,7 +100,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Main screen first. Folding devices: inner, then outer."
+			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size is its own device, with one screen."
 		},
 		"cameras": {
 			"type": "array",
@@ -209,5 +208,53 @@
 		"cameras",
 		"finishes"
 	],
-	"additionalProperties": false
+	"additionalProperties": false,
+	"allOf": [
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "iphone"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"plus",
+							"pro",
+							"pro-max",
+							"air",
+							"e",
+							"se",
+							"duo"
+						]
+					}
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "ipad"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"air",
+							"pro",
+							"mini"
+						]
+					}
+				}
+			}
+		}
+	]
 }

@@ -71,7 +71,8 @@
 							"device",
 							"screen",
 							"camera",
-							"chip"
+							"chip",
+							"pencil"
 						]
 					},
 					"section": {
@@ -83,6 +84,15 @@
 							"simple",
 							"advanced"
 						]
+					},
+					"categories": {
+						"type": "array",
+						"minItems": 1,
+						"uniqueItems": true,
+						"items": {
+							"$ref": "common.schema.json#/$defs/category"
+						},
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category."
 					},
 					"better": {
 						"enum": [

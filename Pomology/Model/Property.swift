@@ -7,7 +7,7 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	enum Scope: String, Decodable {
-		case device, screen, camera, chip
+		case device, screen, camera, chip, pencil
 	}
 
 	enum Level: String, Decodable {
@@ -28,8 +28,14 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	let unit: String?
 	let options: [String]?
 	let help: String?
+	/// The kinds of device this property applies to. `nil` means every kind.
+	let categories: [String]?
 
 	var id: String { key }
+
+	func applies(to category: String) -> Bool {
+		categories?.contains(category) ?? true
+	}
 }
 
 nonisolated struct PropertySection: Decodable, Hashable, Identifiable, Sendable {
