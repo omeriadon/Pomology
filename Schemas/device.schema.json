@@ -32,7 +32,8 @@
 				"e",
 				"se",
 				"duo",
-				"mini"
+				"mini",
+				"max"
 			],
 			"description": "Internal grouping. Never shown in the app."
 		},
@@ -77,7 +78,6 @@
 		},
 		"screens": {
 			"type": "array",
-			"minItems": 1,
 			"items": {
 				"type": "object",
 				"properties": {
@@ -100,9 +100,35 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size is its own device, with one screen."
+			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size is its own device, with one screen. AirPods have none."
 		},
 		"cameras": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"specs": {
+						"$ref": "common.schema.json#/$defs/specs"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"specs"
+				],
+				"additionalProperties": false
+			},
+			"description": "AirPods have none."
+		},
+		"chargingCases": {
 			"type": "array",
 			"minItems": 1,
 			"items": {
@@ -126,7 +152,8 @@
 					"specs"
 				],
 				"additionalProperties": false
-			}
+			},
+			"description": "AirPods only. One entry for each charging case these AirPods have been sold with, such as the Lightning and USB-C cases of AirPods Pro 2. AirPods Max have none."
 		},
 		"finishes": {
 			"type": "array",
@@ -164,11 +191,10 @@
 				"required": [
 					"id",
 					"name",
-					"frame",
-					"back",
 					"evidence"
 				],
-				"additionalProperties": false
+				"additionalProperties": false,
+				"description": "iPhones and iPads need frame and back. AirPods have neither."
 			}
 		},
 		"wikipedia": {
@@ -231,7 +257,26 @@
 							"se",
 							"duo"
 						]
+					},
+					"screens": {
+						"minItems": 1
+					},
+					"cameras": {
+						"minItems": 1
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
 					}
+				},
+				"not": {
+					"required": [
+						"chargingCases"
+					]
 				}
 			}
 		},
@@ -252,6 +297,51 @@
 							"pro",
 							"mini"
 						]
+					},
+					"screens": {
+						"minItems": 1
+					},
+					"cameras": {
+						"minItems": 1
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
+					}
+				},
+				"not": {
+					"required": [
+						"chargingCases"
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "airpods"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"pro",
+							"max"
+						]
+					},
+					"screens": {
+						"maxItems": 0
+					},
+					"cameras": {
+						"maxItems": 0
 					}
 				}
 			}
