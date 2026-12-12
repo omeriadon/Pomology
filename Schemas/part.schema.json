@@ -78,6 +78,40 @@
 				],
 				"additionalProperties": false
 			}
+		},
+		"finishes": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"photos": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"pattern": "^https://"
+						}
+					},
+					"evidence": {
+						"$ref": "common.schema.json#/$defs/evidence"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"evidence"
+				],
+				"additionalProperties": false
+			},
+			"description": "Apple Pencils and keyboards only. Apple's exact colour names."
 		}
 	},
 	"required": [
@@ -89,5 +123,28 @@
 		"sources",
 		"specs"
 	],
-	"additionalProperties": false
+	"additionalProperties": false,
+	"allOf": [
+		{
+			"if": {
+				"properties": {
+					"type": {
+						"not": {
+							"enum": [
+								"pencil",
+								"keyboard"
+							]
+						}
+					}
+				}
+			},
+			"then": {
+				"not": {
+					"required": [
+						"finishes"
+					]
+				}
+			}
+		}
+	]
 }
