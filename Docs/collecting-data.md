@@ -2,13 +2,13 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones released in 2022 or later.
+Scope: iPhones and iPads released in 2022 or later. For iPads, that starts with iPad Air (5th generation), the M1 model.
 
 ## Where things are
 
-- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first.
-- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure.
-- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems and accessories. Devices link to these by ID.
+- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them.
+- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad yet, so for an iPad copy the same structure and use the properties for the `ipad` category instead.
+- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `cd Tools && bun install && bun run validate`. It has to finish with 0 errors. It can't tell whether a value is true, only whether it makes sense.
@@ -23,25 +23,42 @@ Only change files in `Pomology/Data/Devices` and `Pomology/Data/Parts`. If the s
 - Unknown is `null` with a short `note` saying why. Never fill a gap from memory, or because a similar model has it.
 - `false` means a source shows the device doesn't have the feature. There's one shortcut: if a yes/no feature has its own row on Apple's compare page and this device's cell is blank, use `false` and quote it as `(blank) LiDAR Scanner`. A blank cell for anything other than a yes/no feature is unknown.
 - For links, `"none"` means a source shows the device doesn't have that part. Otherwise use `null`.
-- Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page.
+- Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page. So is each iPad size, such as iPad Pro 11-inch (M5) and iPad Pro 13-inch (M5).
 - Use Australian models, prices and dates. If something differs by region, say so in `note`.
 - `1TB` is `1024` GB. "USB 2" is `0.48` Gbps and "USB 3 (up to 10 Gbps)" is `10`.
 - If the same chip ships with different GPU core counts, give it `variants` and name the right one in the device's `chip` value. Otherwise put `gpuCores` in the chip's own `specs`.
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
 - `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
-- Accessories are things that work with the phone, such as Apple Pencil. Leave out cases and chargers.
+- Accessories are things that work with the device, such as Magic Keyboard. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` instead.
 - Links only go one way, from device to part. The app works out the reverse.
 - `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
-- Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one.
+- Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one, or `https://support.apple.com/en-au/108043` for iPads.
 - If Apple's compare page and tech specs page disagree, use the compare page, because it covers every iPhone in one table. Say what the other page says in `note`.
 - `predecessor` is the previous phone in the same line. Leave it out if there isn't a real one.
+
+## iPads
+
+Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above all apply. These are the differences.
+
+- `id` follows Apple's name, such as `ipad-pro-13-inch-m5`, `ipad-air-11-inch-m3`, `ipad-a16` or `ipad-mini-a17-pro`. `line` is `standard`, `air`, `pro` or `mini`.
+- Device-wide values describe the Wi-Fi model. `weightCellular`, `launchPriceCellular` and `webBrowsingCellular` describe the Wi-Fi + Cellular model, and so do `cellular`, `sim` and `modem`. `modelNumbers` lists both.
+- `videoPlayback` is Apple's "surfing the web on Wi-Fi or watching video" figure. `batteryEnergy` is the watt-hour figure on the tech specs page. iPads don't use `batteryCapacity`.
+- `displayName` is the name Apple gives the display, such as Liquid Retina or Ultra Retina XDR. `nanoTexture` is true when any configuration offers it. Say which in `note`.
+- `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
+- `pencils` lists every Apple Pencil on Apple's compatibility page for this iPad, `https://support.apple.com/en-au/108937`. If the iPad needs an adapter for one, say so in `note`.
+- `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
+- `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
+
+## Apple Pencils
+
+Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`. Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. Length and weight come from its tech specs page. The validator notes any feature that's still missing.
 
 ## Sources
 
 Use Apple first:
 
-1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`.
-2. The phone's tech specs page on `support.apple.com/en-au`. Fetch slowly, because that site blocks rapid requests.
+1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`. For an iPad, pass its name as Apple's iPad compare page gives it, and cite `https://www.apple.com/au/ipad/compare/`.
+2. The device's tech specs page on `support.apple.com/en-au`. Fetch slowly, because that site blocks rapid requests.
 3. Apple Newsroom (`apple.com/au/newsroom`) for dates, the starting price and what changed.
 
 Other useful Apple pages:
@@ -49,6 +66,8 @@ Other useful Apple pages:
 - Battery capacity: search for the phone's EU product information sheet on `regulatoryinfo.apple.com`. The iPhone Duo's is cited in `iphone-duo.json`. Older phones may not have one.
 - Model numbers: `https://support.apple.com/en-au/108044`
 - Latest iOS: `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`
+- Latest iPadOS: `https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados`
+- Apple Pencil compatibility: `https://support.apple.com/en-au/108937`
 
 Apple doesn't publish memory, model identifiers or most modem names. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
 

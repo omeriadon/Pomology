@@ -1,7 +1,8 @@
-"""Prints one iPhone's column from Apple's compare page, including blank rows.
+"""Prints one iPhone's or iPad's column from Apple's compare page, including blank rows.
 
 Usage: python3 Tools/compare_column.py "iPhone 14"
-The page is downloaded once and kept in .cache/, which isn't committed.
+Names that start with "iPad" use the iPad compare page.
+Each page is downloaded once and kept in .cache/, which isn't committed.
 """
 import re
 import sys
@@ -9,8 +10,7 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-URL = "https://www.apple.com/au/iphone/compare/"
-CACHE = Path(__file__).resolve().parent.parent / ".cache" / "iphone-compare.html"
+CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache"
 VOID = {"br", "img", "meta", "link", "input", "hr", "source", "wbr"}
 
 
@@ -69,12 +69,15 @@ def cell_text(cell):
 def main():
 	if len(sys.argv) != 2:
 		sys.exit(__doc__)
-	if not CACHE.exists():
-		CACHE.parent.mkdir(exist_ok=True)
-		with urllib.request.urlopen(URL, timeout=30) as response:
-			CACHE.write_bytes(response.read())
+	category = "ipad" if sys.argv[1].startswith("iPad") else "iphone"
+	url = f"https://www.apple.com/au/{category}/compare/"
+	cache = CACHE_DIR / f"{category}-compare.html"
+	if not cache.exists():
+		CACHE_DIR.mkdir(exist_ok=True)
+		with urllib.request.urlopen(url, timeout=30) as response:
+			cache.write_bytes(response.read())
 	tree = Tree()
-	tree.feed(CACHE.read_text(encoding="utf-8"))
+	tree.feed(cache.read_text(encoding="utf-8"))
 	table = next(tree.root.find(lambda n: n.attrs.get("id") == "backport-data"), None)
 	if table is None:
 		sys.exit("Apple changed the page, so this script needs updating.")
