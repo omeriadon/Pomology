@@ -163,3 +163,66 @@ test("an iPad-only property on an iPhone is caught", () => {
 test("an Apple Pencil still counts as an iPhone accessory", () => {
 	expect(validate(original).errors.filter((e) => e.includes("iphone-duo"))).toEqual([]);
 });
+
+// Apple Pencils and keyboards are products in their own right, with "product" facts as well as their own features.
+const keyboardPath = "Pomology/Data/Parts/test-keyboard.json";
+
+function withKeyboard(change: (keyboard: any, ipad: any, files: any) => void) {
+	return withIPad((ipad, files) => {
+		const keyboard = testKeyboard();
+		Object.assign(keyboard.specs, {
+			keyboardScreenSize: fixtureQuote(11),
+			trackpadHaptics: fixtureQuote(false),
+			productReleased: fixtureQuote("2026-01-02"),
+			productPrice: fixtureQuote({ AUD: 1 }),
+			productWeight: fixtureQuote(500),
+			productModelNumbers: fixtureQuote(["A0000"]),
+		});
+		(keyboard as any).finishes = [{ id: "white", name: "White", evidence: [{ source: "apple-specs", quote: "Test fixture." }] }];
+		files[keyboardPath] = keyboard;
+		ipad.screens[0].specs.screenSize = fixtureQuote(11);
+		ipad.screens[0].specs.pixelDensity = { value: null, note: "Test fixture." };
+		ipad.specs.keyboards = fixtureQuote(["test-keyboard"]);
+		change(keyboard, ipad, files);
+	});
+}
+
+test("a keyboard with product facts and colours can be valid", () => {
+	expect(withKeyboard(() => {})).toBe("");
+});
+
+test("an Apple Pencil can have product facts and colours", () => {
+	const errors = withIPad((_, files) => {
+		Object.assign(files[pencil].specs, {
+			productReleased: fixtureQuote("2026-01-02"),
+			productWeight: fixtureQuote(20),
+			pencilDiameter: fixtureQuote(8),
+		});
+		files[pencil].finishes = [{ id: "white", name: "White", evidence: [{ source: "apple-specs", quote: "Test fixture." }] }];
+	});
+	expect(errors).toBe("");
+});
+
+const productMistakes: [string, (keyboard: any, ipad: any, files: any) => void, string][] = [
+	["a keyboard made for another iPad size", (k) => (k.specs.keyboardScreenSize = fixtureQuote(13)), "is for 13-inch iPads, not 11-inch"],
+	["a haptic trackpad without a trackpad", (k) => Object.assign(k.specs, { trackpad: fixtureQuote(false), trackpadHaptics: fixtureQuote(true) }), "no trackpad"],
+	["a keyboard released before it was announced", (k) => (k.specs.productAnnounced = fixtureQuote("2026-02-01")), "released before it was announced"],
+	["an unbelievable keyboard weight", (k) => (k.specs.productWeight = fixtureQuote(20)), "weight of 20 g"],
+	["an unbelievable Apple Pencil weight", (_, __, files) => (files[pencil].specs.productWeight = fixtureQuote(500)), "weight of 500 g"],
+	["a device property on a keyboard", (k) => (k.specs.released = fixtureQuote("2026-01-02")), "belongs on a device, not a keyboard"],
+	["a keyboard property on an Apple Pencil", (_, __, files) => (files[pencil].specs.keyTravel = fixtureQuote(1)), "belongs on a keyboard, not a pencil"],
+	["a colour with an unlisted source", (k) => (k.finishes[0].evidence[0].source = "nope"), 'no source called "nope"'],
+	["colours on a chip", (_, __, files) => (files["Pomology/Data/Parts/a19-pro.json"].finishes = [{ id: "white", name: "White", evidence: [{ source: "x", quote: "y" }] }]), "a19-pro.json"],
+];
+
+for (const [name, change, message] of productMistakes) {
+	test(`catches ${name}`, () => expect(withKeyboard(change)).toContain(message));
+}
+
+test("a keyboard with nothing known yet is only noted, not an error", () => {
+	const files = structuredClone(original);
+	files[keyboardPath] = { ...testKeyboard(), specs: {} };
+	const { errors, warnings } = validate(files);
+	expect(errors).toEqual([]);
+	expect(warnings.join("\n")).toContain("test-keyboard.json: no value yet for");
+});

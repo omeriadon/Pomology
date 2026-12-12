@@ -69,7 +69,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		// Parts have no category. On devices, a property without "categories" applies to every category.
 		const applies = (property: Json) => !f.category || !property.categories || property.categories.includes(f.category);
 
-		const checkSpecs = (where: string, specs: Json, scope: string, needsAll: boolean) => {
+		// A spec list can take properties from more than one scope, such as an Apple Pencil's own features and the "product" facts every Pencil and keyboard has.
+		const checkSpecs = (where: string, specs: Json, scope: string | string[], needsAll: boolean) => {
+			const scopes = [scope].flat();
 			for (const [key, spec] of Object.entries<Json>(specs)) {
 				const at = `${where}.${key}`;
 				const property = properties.get(key);
@@ -77,7 +79,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					errors.push(`${at}: not in properties.json`);
 					continue;
 				}
-				if (property.scope !== scope) errors.push(`${at}: belongs on a ${property.scope}, not a ${scope}`);
+				if (!scopes.includes(property.scope)) errors.push(`${at}: belongs on a ${property.scope}, not a ${scopes[0]}`);
 				if (!applies(property)) errors.push(`${at}: only for ${property.categories.join(", ")}, not ${f.category}`);
 				if (spec.value === null) continue;
 				checkEvidence(at, spec.evidence);
@@ -97,7 +99,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (p.scope === scope && !p.optional && applies(p) && !(p.key in specs)) {
+				if (scopes.includes(p.scope) && !p.optional && applies(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing. Use null with a note if it's unknown`);
 				}
 			}
@@ -111,13 +113,16 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		}
 
 		if (f.kind === "part") {
-			const scope = ["chip", "pencil", "keyboard"].includes(f.type) ? f.type : "part";
-			checkSpecs(`${path} specs`, f.specs, scope, false);
-			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scope, false);
+			const scopes = partScopes[f.type] ?? ["part"];
+			checkSpecs(`${path} specs`, f.specs, scopes, false);
+			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scopes, false);
+			for (const finish of f.finishes ?? []) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
+			if (f.finishes && new Set(f.finishes.map((i: Json) => i.id)).size !== f.finishes.length) errors.push(`${path}: repeated id in a list`);
 			// Not an error, so Pencils and keyboards can be added before every feature is known.
 			if (f.type === "pencil" || f.type === "keyboard") {
-				const missing = [...properties.values()].filter((p) => p.scope === f.type && !(p.key in f.specs)).map((p) => p.key);
+				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
 				if (missing.length) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
+				checkProduct(path, f, errors);
 			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
 			continue;
@@ -136,6 +141,24 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	return { errors, warnings };
 }
 
+/** The scopes a part's specs can use. Apple Pencils and keyboards are sold on their own, so they also take the "product" facts. */
+const partScopes: Record<string, string[]> = {
+	chip: ["chip"],
+	pencil: ["pencil", "product"],
+	keyboard: ["keyboard", "product"],
+};
+
+/** Catches Apple Pencil and keyboard values that have the right type but can't be right. */
+function checkProduct(path: string, f: Json, errors: string[]) {
+	const value = (key: string) => f.specs[key]?.value ?? undefined;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	if (value("productAnnounced") > value("productReleased")) fail("released before it was announced");
+	if (value("productReleased") > value("productDiscontinued")) fail("discontinued before it was released");
+	const [lightest, heaviest] = f.type === "pencil" ? [5, 50] : [100, 1000];
+	if (value("productWeight") < lightest || value("productWeight") > heaviest) fail(`a weight of ${value("productWeight")} g isn't believable`);
+	if (value("trackpadHaptics") === true && value("trackpad") === false) fail("has a haptic trackpad but no trackpad");
+}
+
 /** Apple Pencils count as accessories, so iPhones that support one can list it there. */
 function linkFits(type: string, linksTo: string) {
 	return type === linksTo || (type === "pencil" && linksTo === "accessory");
@@ -148,6 +171,12 @@ function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, er
 	const linked = (key: string) => [f.specs[key]?.value ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
 	if (linked("accessories").some((part: Json) => part?.type === "pencil")) fail("list Apple Pencils under pencils, not accessories");
 	if (linked("accessories").some((part: Json) => part?.type === "keyboard")) fail("list keyboards under keyboards, not accessories");
+	// Each keyboard size is its own part, so it has to be made for this iPad's screen size. Apple rounds, so a 12.9-inch screen takes a 13-inch keyboard.
+	const screenSize = f.screens[0]?.specs.screenSize?.value;
+	for (const keyboard of linked("keyboards")) {
+		const size = keyboard?.specs?.keyboardScreenSize?.value;
+		if (screenSize && size && Math.abs(size - screenSize) > 0.5) fail(`${keyboard.name} is for ${size}-inch iPads, not ${screenSize}-inch`);
+	}
 	const pencils = linked("pencils").filter(Boolean);
 	if (f.specs.pencilHover?.value === true && pencils.length && pencils.every((p: Json) => p.specs.hover?.value === false)) {
 		fail("supports hover, but none of its Apple Pencils can hover");

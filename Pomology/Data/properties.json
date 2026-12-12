@@ -1000,7 +1000,7 @@
 				"ipad"
 			],
 			"linksTo": "keyboard",
-			"help": "Every Apple keyboard that Apple says works with this iPad."
+			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
 		},
 		{
 			"key": "accessories",
@@ -1199,7 +1199,7 @@
 				"USB-C",
 				"Wireless"
 			],
-			"help": "How it pairs and charges."
+			"help": "How it pairs and charges. Wireless means it pairs and charges while attached magnetically."
 		},
 		{
 			"key": "pencilLength",
@@ -1211,14 +1211,22 @@
 			"unit": "mm"
 		},
 		{
-			"key": "pencilWeight",
-			"label": "Weight",
+			"key": "pencilDiameter",
+			"label": "Diameter",
 			"type": "number",
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "lower",
-			"unit": "g"
+			"unit": "mm"
+		},
+		{
+			"key": "pencilTip",
+			"label": "Tip",
+			"type": "text",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"help": "As Apple describes it, such as replaceable tip."
 		},
 		{
 			"key": "trackpad",
@@ -1236,7 +1244,8 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"help": "Needs a trackpad."
 		},
 		{
 			"key": "functionRow",
@@ -1267,15 +1276,166 @@
 			"help": "A USB-C port on the keyboard that charges the iPad."
 		},
 		{
-			"key": "keyboardWeight",
-			"label": "Weight",
+			"key": "keyboardScreenSize",
+			"label": "For iPad Size",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "simple",
+			"unit": "in",
+			"help": "The iPad screen size it's made for, as in Apple's name, such as 11 or 13. Each size of a keyboard is its own part."
+		},
+		{
+			"key": "keyboardConnection",
+			"label": "Connects With",
+			"type": "choice",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"options": [
+				"Smart Connector",
+				"Bluetooth"
+			]
+		},
+		{
+			"key": "keyboardLanguages",
+			"label": "Languages",
+			"type": "texts",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "Every language layout Apple sells in Australia, as Apple names them."
+		},
+		{
+			"key": "keyTravel",
+			"label": "Key Travel",
 			"type": "number",
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
+			"better": "higher",
+			"unit": "mm"
+		},
+		{
+			"key": "keyboardHinge",
+			"label": "Hinge",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "As Apple describes it, such as floating cantilever design."
+		},
+		{
+			"key": "keyboardViewingAngles",
+			"label": "Viewing Angles",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The range Apple gives, or how it describes the angles, such as adjustable."
+		},
+		{
+			"key": "keyboardDetachable",
+			"label": "Detachable Keyboard",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The keyboard comes off and the back cover stays on the iPad, as on Magic Keyboard Folio."
+		},
+		{
+			"key": "keyboardMaterial",
+			"label": "Materials",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The outside, palm rest and keys, as Apple names them."
+		},
+		{
+			"key": "keyboardHeight",
+			"label": "Height",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "keyboardWidth",
+			"label": "Width",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "keyboardDepth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "productAnnounced",
+			"label": "Announced",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple"
+		},
+		{
+			"key": "productReleased",
+			"label": "Released",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple"
+		},
+		{
+			"key": "productDiscontinued",
+			"label": "Discontinued",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "advanced",
+			"optional": true,
+			"help": "Only for products Apple no longer sells new."
+		},
+		{
+			"key": "productPrice",
+			"label": "Launch Price",
+			"type": "money",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple",
 			"better": "lower",
-			"unit": "g",
-			"help": "For the size that fits the smallest iPad it supports. Say so in note."
+			"help": "Price on release. Keyed by currency code."
+		},
+		{
+			"key": "productWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g"
+		},
+		{
+			"key": "productModelNumbers",
+			"label": "Model Numbers",
+			"type": "texts",
+			"scope": "product",
+			"section": "more",
+			"level": "advanced",
+			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
 		}
 	]
 }
