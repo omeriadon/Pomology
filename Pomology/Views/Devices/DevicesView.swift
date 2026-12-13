@@ -219,6 +219,15 @@ private struct DeviceModePicker: ToolbarContent {
 	}
 }
 
+/// A menu redraws its rows if what it shows changes while it's closing, which looks like a flash.
+/// So wait until it's gone before changing anything.
+private func afterMenuCloses(_ change: @escaping () -> Void) {
+	Task {
+		try? await Task.sleep(for: .milliseconds(350))
+		change()
+	}
+}
+
 private struct DeviceCategoryMenu: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(Browser.self) private var browser
@@ -228,8 +237,10 @@ private struct DeviceCategoryMenu: View {
 			Picker("Device Type", selection: Binding {
 				browser.category
 			} set: { category in
-				withAnimation(reduceMotion ? nil : .smooth(duration: 0.28)) {
-					browser.sidebarSelection = .category(category)
+				afterMenuCloses {
+					withAnimation(reduceMotion ? nil : .smooth(duration: 0.28)) {
+						browser.sidebarSelection = .category(category)
+					}
 				}
 			}) {
 				ForEach(DeviceCategory.allCases) { category in
@@ -243,7 +254,7 @@ private struct DeviceCategoryMenu: View {
 				Image(systemName: browser.category.symbol)
 					.contentTransition(.symbolEffect(.replace))
 				Text(browser.category.title)
-					.contentTransition(.interpolate)
+					.font(.caption)
 			}
 			.fixedSize()
 		}
@@ -256,7 +267,13 @@ private struct DeviceModeMenu: View {
 
 	var body: some View {
 		Menu {
-			Picker("View", selection: $mode.animation(reduceMotion ? nil : .smooth(duration: 0.28))) {
+			Picker("View", selection: Binding {
+				mode
+			} set: { option in
+				afterMenuCloses {
+					withAnimation(reduceMotion ? nil : .smooth(duration: 0.28)) { mode = option }
+				}
+			}) {
 				ForEach(DevicesMode.allCases) { option in
 					Label(option.title, systemImage: option.symbol).tag(option)
 				}
@@ -302,7 +319,7 @@ private struct SortMenu: View {
 		return Toggle(title, isOn: Binding {
 			browser.sortOrder.first == comparator
 		} set: { isOn in
-			if isOn { browser.sortOrder = [comparator] }
+			if isOn { afterMenuCloses { browser.sortOrder = [comparator] } }
 		})
 	}
 }
