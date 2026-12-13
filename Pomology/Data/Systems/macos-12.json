@@ -1,0 +1,61 @@
+{
+	"$schema": "../../../Schemas/system.schema.json",
+	"kind": "system",
+	"id": "macos-12",
+	"platform": "macOS",
+	"version": 12,
+	"name": {
+		"value": "Monterey",
+		"evidence": [
+			{
+				"source": "announcement",
+				"quote": "Apple today previewed macOS Monterey"
+			}
+		]
+	},
+	"introduced": {
+		"value": "2021-06-08",
+		"evidence": [
+			{
+				"source": "announcement",
+				"quote": "08 June 2021"
+			},
+			{
+				"source": "announcement",
+				"quote": "Apple today previewed macOS Monterey"
+			}
+		]
+	},
+	"released": {
+		"value": "2021-10-25",
+		"note": "Apple's Australian page appears to give the US date.",
+		"evidence": [
+			{
+				"source": "release",
+				"quote": "25 October 2021"
+			},
+			{
+				"source": "release",
+				"quote": "macOS Monterey is available today as a free software update."
+			}
+		]
+	},
+	"icon": {
+		"value": null,
+		"note": "Apple doesn't publish an icon for this version in the same set as the others."
+	},
+	"sources": {
+		"announcement": {
+			"title": "macOS Monterey introduces powerful features to get more done",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/06/macos-monterey-introduces-powerful-features-to-get-more-done/",
+			"checked": "2026-12-13"
+		},
+		"release": {
+			"title": "macOS Monterey is now available",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/macos-monterey-is-now-available/",
+			"checked": "2026-12-13"
+		}
+	}
+}
