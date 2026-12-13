@@ -2,12 +2,12 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones, iPads and AirPods released in 2022 or later. For iPads, that starts with iPad Air (5th generation), the M1 model. For AirPods, it starts with AirPods Pro (2nd generation).
+Scope: iPhones, iPads and AirPods released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For AirPods, it starts with AirPods Pro (2nd generation). For Macs, it starts with the first M1 Macs from November 2020.
 
 ## Where things are
 
-- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max.
-- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad yet, so for an iPad copy the same structure and use the properties for the `ipad` category instead.
+- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
+- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad or Mac yet, so copy the same structure and use the properties for the `ipad` or `mac` category instead.
 - `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 
@@ -50,6 +50,32 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
 - `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
 - `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size.
+
+## Macs
+
+Most Apple silicon Macs share the same kinds of facts, so the rules above apply. These are the differences.
+
+- Each Mac model, size and chip family gets its own file, such as `macbook-pro-14-inch-m4-pro` and `macbook-pro-14-inch-m4-max`, even where one tech specs page covers both chips. Where Apple splits a model across two tech specs pages, such as iMac (24-inch, 2024) with two ports and with four ports, follow Apple's split.
+- `id` follows Apple's name, such as `macbook-air-13-inch-m4`, `imac-24-inch-m4-four-ports`, `mac-mini-m4-pro` or `mac-studio-m3-ultra`. `line` is `macbook-air`, `macbook-pro`, `imac`, `mac-mini`, `mac-studio` or `mac-pro`, and `formFactor` follows from it: MacBooks are `Laptop`, iMacs are `All-in-One`, and the rest are `Desktop`.
+- `chip` links to the chip family, such as `m4-pro`, with no `variant`. Mac chips are parts with `"type": "chip"`, like the A-series chips, plus `memoryBandwidth`.
+- `configurations` has one entry for each version of the chip this Mac is sold with, such as the 12-core and 14-core M4 Pro. When a chip has more than one version, give its part `variants`, and use each variant's `id` as the configuration's `id`. A chip with one version gets one configuration. Name each one the way Apple does, such as `12-core CPU, 16-core GPU`.
+- Each configuration holds what changes with the chip version:
+	- `memory` and `storageOptions` are the sizes in Apple's standard configurations, the first list on the tech specs page.
+	- `memoryToOrder` and `storageToOrder` are the larger "Configurable to" sizes that aren't standard. Use an empty list when there are none.
+	- `startingPrice` is the Australian price on release of the cheapest standard configuration with that version. The device's `launchPrice` is the cheapest of these.
+	- `powerAdapter` lists the adapters in the box, or that Apple lets you pick at no cost. `powerAdapterToOrder` lists the ones that cost extra. Laptops and iMacs only.
+- Anything else that changes between configurations goes on the device as the standard configuration's value, with the rest in `note`. If a configure-to-order option changes it, say so too.
+- Desktops have no `screens` and no `cameras`. Laptops and iMacs have one screen and their built-in cameras, all `Front`. `cameraVideo` is the camera's highest video resolution, such as 1080p.
+- Display: `brightnessTypical` is Apple's SDR figure, `brightnessHDR` its peak HDR figure, and `brightnessOutdoor` its outdoor SDR figure where Apple gives one. `cutout` is `Notch`, or `Bezel` when the camera sits above the display.
+- Ports come from the Charging and Expansion section of the tech specs page. Count every port, front and back. `thunderboltVersion` is the name Apple gives them, such as `Thunderbolt / USB 4` or `Thunderbolt 5`. `usbCPorts` counts USB-C ports that aren't Thunderbolt, with their speed in `note`. Use `0` when Apple lists none. `usbSpeed` is the fastest port's rate. `hdmiMax` is only for a Mac with an HDMI port. `ethernet` lists every speed offered, and is empty when there's no Ethernet port.
+- `externalDisplays` and `externalDisplayMax` come from the Display Support section. Give the most displays Apple lists at once, and the other arrangements in `note`.
+- Battery: `batteryEnergy` is the watt-hour figure, `videoPlayback` is Apple's Apple TV app movie playback figure, and `wirelessWeb` is its wireless web figure.
+- `touchID` is true when it's built into the Mac or into the keyboard in the box. If it's configure-to-order, say so in `note`.
+- `deskView` is Desk View from the Mac's own camera, as Apple lists under Camera. Desk View through an iPhone depends on macOS, so it doesn't count.
+- `fanless` is true when Apple describes a fanless design.
+- `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
+- Apple publishes Mac model identifiers on its Identify your Mac model pages, such as `https://support.apple.com/en-au/108052` for MacBook Pro, so one Apple source is enough. It publishes memory on the tech specs page.
+- Leave out anything that depends only on the macOS version, such as Continuity features or iPhone Mirroring. Record a feature only when Apple ties it to particular Macs.
 
 ## Apple Pencils
 
@@ -99,7 +125,7 @@ These apply to iPhones and iPads. They're optional for now, because the iPhone f
 
 Use Apple first:
 
-1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`. For an iPad, pass its name as Apple's iPad compare page gives it, and cite `https://www.apple.com/au/ipad/compare/`.
+1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`. For an iPad, pass its name as Apple's iPad compare page gives it, and cite `https://www.apple.com/au/ipad/compare/`. The script doesn't read Apple's Mac compare page yet, so for a Mac use the tech specs page first.
 2. The device's tech specs page on `support.apple.com/en-au`. Fetch slowly, because that site blocks rapid requests.
 3. Apple Newsroom (`apple.com/au/newsroom`) for dates, the starting price and what changed.
 
@@ -111,7 +137,7 @@ Other useful Apple pages:
 - Latest iPadOS: `https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados`
 - Apple Pencil compatibility: `https://support.apple.com/en-au/108937`
 
-Apple doesn't publish memory, model identifiers or most modem names. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
+Apple doesn't publish memory, model identifiers or most modem names for iPhones and iPads. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
 
 `bun run validate` doesn't check this rule, so check it yourself. The one exception is a value Adon confirms himself: his word settles it. Record it with the sources you have and say in the `note` that he confirmed it. If no page states it, add a source with publisher `Owner`, title `Confirmed by Adon` and the repository's URL, and quote his words.
 

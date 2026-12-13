@@ -7,7 +7,7 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	enum Scope: String, Decodable {
-		case device, screen, camera, chip, pencil, keyboard
+		case device, screen, camera, chip, pencil, keyboard, configuration
 		/// What any Apple Pencil or keyboard sold on its own has, such as its release date and price.
 		case product
 		/// One of an AirPods model's charging cases, such as the USB-C case.
@@ -34,6 +34,8 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	let help: String?
 	/// The kinds of device this property applies to. `nil` means every kind.
 	let categories: [String]?
+	/// For Macs, the form factors this property applies to. `nil` means every Mac.
+	let formFactors: [String]?
 
 	var id: String { key }
 

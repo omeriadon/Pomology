@@ -164,6 +164,125 @@ test("an Apple Pencil still counts as an iPhone accessory", () => {
 	expect(validate(original).errors.filter((e) => e.includes("iphone-duo"))).toEqual([]);
 });
 
+// Macs. There's no Mac data yet, so these test-only fixtures are built from the iPhone 17 Pro file.
+// Every value they add is unknown or marked as a fixture, so they claim nothing about any real Mac.
+// The A19 Pro stands in for a Mac chip because it has two versions.
+const macPath = "Pomology/Data/Devices/test-mac.json";
+
+function withMac(line: string, change: (mac: any, files: any) => void = () => {}) {
+	const files = structuredClone(original);
+	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	const desktop = ["mac-mini", "mac-studio", "mac-pro"].includes(line);
+	const formFactor = desktop ? "Desktop" : line === "imac" ? "All-in-One" : "Laptop";
+	const mac = structuredClone(files[phone]);
+	Object.assign(mac, { id: "test-mac", category: "mac", name: "Test Mac (fixture)", line });
+	delete mac.predecessor;
+	delete mac.wikipedia;
+	const fill = (specs: any, scope: string) => {
+		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
+			const applies = (!p.categories || p.categories.includes("mac")) && (!p.formFactors || p.formFactors.includes(formFactor));
+			if (!applies) delete specs[p.key];
+			else if (!p.optional && !(p.key in specs)) specs[p.key] = { value: null, note: "Test fixture." };
+		}
+	};
+	fill(mac.specs, "device");
+	mac.specs.weight = { value: null, note: "Test fixture." };
+	delete mac.specs.chip.variant;
+	mac.specs.chip.evidence = [{ source: "apple-specs", quote: "Test fixture." }];
+	mac.specs.formFactor = fixtureQuote(formFactor);
+	mac.specs.launchPrice = fixtureQuote({ AUD: 1000 });
+	mac.screens = desktop ? [] : [mac.screens[0]];
+	for (const screen of mac.screens) fill(screen.specs, "screen");
+	mac.cameras = desktop ? [] : mac.cameras.filter((c: any) => c.id === "front");
+	for (const camera of mac.cameras) fill(camera.specs, "camera");
+	mac.configurations = ["5-core-gpu", "6-core-gpu"].map((id, index) => {
+		const configuration = { id, name: id, specs: {} as any };
+		fill(configuration.specs, "configuration");
+		configuration.specs.memory = fixtureQuote([16, 24]);
+		configuration.specs.memoryToOrder = fixtureQuote([32]);
+		configuration.specs.storageOptions = fixtureQuote([512]);
+		configuration.specs.storageToOrder = fixtureQuote([]);
+		configuration.specs.startingPrice = fixtureQuote({ AUD: 1000 + index * 500 });
+		return configuration;
+	});
+	files[macPath] = mac;
+	change(mac, files);
+	return validate(files).errors.join("\n");
+}
+
+test("a laptop Mac with every property can be valid", () => {
+	expect(withMac("macbook-pro")).toBe("");
+});
+
+test("an all-in-one Mac with every property can be valid", () => {
+	expect(withMac("imac")).toBe("");
+});
+
+test("a desktop Mac with no screen or camera can be valid", () => {
+	expect(withMac("mac-mini")).toBe("");
+});
+
+test("a Mac can have no USB-A ports and no Ethernet", () => {
+	const errors = withMac("mac-mini", (m) => {
+		m.specs.usbAPorts = fixtureQuote(0);
+		m.specs.ethernet = fixtureQuote([]);
+	});
+	expect(errors).toBe("");
+});
+
+const macMistakes: [string, string, (mac: any, files: any) => void, string][] = [
+	["an iPhone-only property on a Mac", "macbook-air", (m) => (m.specs.magSafe = fixtureQuote(true)), "only for iphone, not mac"],
+	["iPhone and iPad memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, not mac"],
+	["a laptop-only property on a desktop", "mac-mini", (m) => (m.specs.batteryEnergy = fixtureQuote(50)), "only for Laptop Macs, not Desktop"],
+	["a missing laptop property", "macbook-air", (m) => delete m.specs.batteryEnergy, '"batteryEnergy" is missing'],
+	["a missing Mac property", "mac-studio", (m) => delete m.specs.thunderboltPorts, '"thunderboltPorts" is missing'],
+	["a missing configuration property", "macbook-air", (m) => delete m.configurations[0].specs.memory, '"memory" is missing'],
+	["a missing power adapter on a laptop", "macbook-air", (m) => delete m.configurations[0].specs.powerAdapter, '"powerAdapter" is missing'],
+	["a Mac without configurations", "macbook-air", (m) => delete m.configurations, "configurations"],
+	["configurations on an iPhone", "macbook-air", (m, files) => (files[phone].configurations = m.configurations), "iphone-17-pro.json: must NOT be valid"],
+	["a configuration that isn't a chip version", "macbook-air", (m) => (m.configurations[0].id = "7-core-gpu"), "isn't a version of A19 Pro"],
+	["a chip version on a Mac's chip", "macbook-air", (m) => (m.specs.chip.variant = "6-core-gpu"), "name the chip version in configurations"],
+	["a configuration value on the device", "macbook-air", (m) => (m.specs.memory = fixtureQuote([16])), "belongs on a configuration"],
+	["an iPhone line on a Mac", "macbook-air", (m) => (m.line = "pro-max"), "/line"],
+	["a form factor that doesn't match the line", "imac", (m) => (m.specs.formFactor = fixtureQuote("Laptop")), "is All-in-One, not Laptop"],
+	["a screen on a desktop", "mac-mini", (m, files) => (m.screens = [structuredClone(files[phone].screens[0])]), "no built-in screen or camera"],
+	["a laptop with no screen", "macbook-pro", (m) => (m.screens = []), "has one built-in screen"],
+	["a laptop with no camera", "macbook-pro", (m) => (m.cameras = []), "no built-in camera"],
+	["a rear camera on a Mac", "macbook-pro", (m) => (m.cameras[0].specs.cameraPosition = fixtureQuote("Rear")), "no rear camera"],
+	["an unbelievable Mac weight", "macbook-air", (m) => (m.specs.weight = fixtureQuote(204)), "weight of 204 g"],
+	["0 Thunderbolt ports", "mac-mini", (m) => (m.specs.thunderboltPorts = fixtureQuote(0)), "isn't a valid number"],
+	["an empty memory list", "macbook-air", (m) => (m.configurations[0].specs.memory = fixtureQuote([])), "isn't a valid numbers"],
+	["configure-to-order memory that's also standard", "macbook-air", (m) => (m.configurations[0].specs.memoryToOrder = fixtureQuote([24])), "in memoryToOrder must be larger"],
+	["a launch price above the cheapest configuration", "macbook-air", (m) => (m.specs.launchPrice = fixtureQuote({ AUD: 1500 })), "cheapest configuration starts at A$1000"],
+	["an HDMI port with no output", "mac-mini", (m) => (m.specs.hdmi = fixtureQuote(true)), '"hdmiMax" is needed'],
+	["HDMI output with no port", "mac-mini", (m) => {
+		m.specs.hdmi = fixtureQuote(false);
+		m.specs.hdmiMax = fixtureQuote("4K at 60 Hz");
+	}, 'leave out "hdmiMax"'],
+	["a Mac released before Apple silicon", "macbook-air", (m) => (m.specs.released = fixtureQuote("2020-06-01")), "out of scope"],
+];
+
+for (const [name, line, change, message] of macMistakes) {
+	test(`catches ${name}`, () => expect(withMac(line, change)).toContain(message));
+}
+
+test("Mac laptops can be dimmer outdoors than for HDR", () => {
+	const errors = withMac("macbook-pro", (m) => {
+		m.screens[0].specs.brightnessHDR = fixtureQuote(1600);
+		m.screens[0].specs.brightnessOutdoor = fixtureQuote(1000);
+	});
+	expect(errors).toBe("");
+});
+
+test("an M1 Mac from 2020 is in scope", () => {
+	const errors = withMac("macbook-air", (m) => {
+		m.specs.announced = fixtureQuote("2020-11-11");
+		m.specs.released = fixtureQuote("2020-11-17");
+	});
+	expect(errors).toBe("");
+});
+
+
 // Apple Pencils and keyboards are products in their own right, with "product" facts as well as their own features.
 const keyboardPath = "Pomology/Data/Parts/test-keyboard.json";
 

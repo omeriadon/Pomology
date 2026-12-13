@@ -121,7 +121,7 @@ nonisolated struct Catalogue: Sendable {
 						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
 					}
 				}
-			case .screen, .camera, .chip, .pencil, .keyboard, .product, .chargingCase:
+			case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .product, .chargingCase:
 				continue
 			}
 		}
@@ -129,6 +129,22 @@ nonisolated struct Catalogue: Sendable {
 			for property in properties where property.scope == .screen && property.applies(to: device.category) {
 				let group = device.screens.count > 1 ? screen.name : nil
 				rows.append(row("screen.\(index).\(property.key)", property.label, property, screen.specs[property.key], device.sources, group: group))
+			}
+		}
+		// Each Mac configuration is one version of its chip, so it shows that version's cores alongside its memory and storage.
+		for (index, configuration) in (device.configurations ?? []).enumerated() {
+			let version = chip?.variants?.first { $0.id == configuration.id }
+			for property in properties {
+				switch property.scope {
+				case .configuration:
+					guard let spec = configuration.specs[property.key] else { continue }
+					rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
+				case .chip:
+					guard let chip, let spec = version?.specs[property.key] else { continue }
+					rows.append(row("configuration.\(index).chip.\(property.key)", property.label, property, spec, chip.sources, group: configuration.name))
+				default:
+					continue
+				}
 			}
 		}
 		// Each AirPods charging case shows its own port, charging and battery figures, grouped under its name.

@@ -59,10 +59,10 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad` or `airpods`.
+	/// `iphone`, `ipad`, `mac` or `airpods`.
 	let category: String
 	let name: String
-	/// Internal grouping, such as `pro` or `max`. Never shown.
+	/// Internal grouping, such as `pro`, `mac-mini` or `max`. Never shown.
 	let line: String?
 	let predecessor: String?
 	let sources: [String: Source]
@@ -71,6 +71,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let specs: [String: Spec]
 	let screens: [SpecGroup]
 	let cameras: [SpecGroup]
+	/// Macs only: one entry for each version of the chip the Mac is sold with.
+	let configurations: [SpecGroup]?
 	/// AirPods only: one entry for each charging case these AirPods have been sold with.
 	let chargingCases: [SpecGroup]?
 	let finishes: [Finish]
@@ -82,6 +84,11 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var symbol: String {
 		switch (category, line ?? "") {
 		case ("ipad", _): "ipad"
+		case ("mac", "imac"): "desktopcomputer"
+		case ("mac", "mac-mini"): "macmini"
+		case ("mac", "mac-studio"): "macstudio"
+		case ("mac", "mac-pro"): "macpro.gen3"
+		case ("mac", _): "laptopcomputer"
 		case ("airpods", "max"): "airpodsmax"
 		case ("airpods", "pro"): "airpodspro"
 		case ("airpods", _): "airpods"
