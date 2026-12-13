@@ -55,6 +55,18 @@
 			"url": "https://www.gsmarena.com/apple_iphone_se_(2022)-11410.php",
 			"checked": "2026-12-12"
 		},
+		"macrumors-teardown": {
+			"title": "Third-Generation iPhone SE Teardown Reveals Larger Battery Capacity and Snapdragon X57 Modem",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2022/03/21/iphone-se-3-teardown-larger-battery-capacity/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-13"
+		},
 		"wikipedia": {
 			"title": "iPhone SE (3rd generation)",
 			"publisher": "Wikipedia",
@@ -298,8 +310,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem, and two independent sources weren't found."
+			"value": "snapdragon-x57",
+			"note": "Apple doesn't name it. Adon confirmed it. MacRumors reports it from Nikkei xTECH's teardown.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Yes, record all three"
+				},
+				{
+					"source": "macrumors-teardown",
+					"quote": "Snapdragon X57 modem, according to Nikkei"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -399,8 +421,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "GSMArena and Wikipedia list 2,018 mAh, but no Apple battery sheet or teardown was found to confirm it."
+			"value": 2018,
+			"note": "Apple doesn't publish it. Adon confirmed it. MacRumors reports it from PBKreviews' teardown, and GSMArena and Wikipedia list the same figure.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Yes, record all three"
+				},
+				{
+					"source": "macrumors-teardown",
+					"quote": "a larger 2,018 mAh battery"
+				}
+			]
 		},
 		"fastChargeTime": {
 			"value": 30,
