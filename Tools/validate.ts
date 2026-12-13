@@ -11,8 +11,10 @@ type Json = any;
 export type Files = Record<string, Json>;
 
 export async function loadCatalogue(): Promise<Files> {
+	// Glob order follows the file system, so sort it to give the same order, and the same errors, on every machine.
+	const paths = await Array.fromAsync(new Glob("Pomology/Data/**/*.json").scan(root));
 	const files: Files = {};
-	for await (const path of new Glob("Pomology/Data/**/*.json").scan(root)) {
+	for (const path of paths.sort()) {
 		files[path] = await Bun.file(join(root, path)).json();
 	}
 	return files;
