@@ -8,7 +8,7 @@ struct DeviceCategoriesView: View {
 		List(DeviceCategory.allCases) { category in
 			NavigationLink(value: Route.category(category)) {
 				LabeledContent {
-					Text(catalogue.devices(in: category).count, format: .number)
+					Text(catalogue.groups(in: category).count, format: .number)
 						.monospaced()
 				} label: {
 					Label(category.title, systemImage: category.symbol)
@@ -36,14 +36,14 @@ struct DevicesView: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let devices = browser.results(in: catalogue, saved: saved, category: category)
+		let groups = browser.results(in: catalogue, saved: saved, category: category)
 		ZStack {
 			switch mode {
 			case .list:
-				deviceContent(devices) { DeviceList(devices: devices) }
+				deviceContent(groups) { DeviceList(groups: groups) }
 					.transition(.blurOpacity)
 			case .table:
-				deviceContent(devices) { DeviceTable(devices: devices, category: category) }
+				deviceContent(groups) { DeviceTable(groups: groups, category: category) }
 					.transition(.blurOpacity)
 			case .compare:
 				CompareView(category: category)
@@ -82,8 +82,8 @@ struct DevicesView: View {
 		}
 	}
 
-	@ViewBuilder private func deviceContent<Content: View>(_ devices: [Device], @ViewBuilder content: () -> Content) -> some View {
-		if devices.isEmpty {
+	@ViewBuilder private func deviceContent<Content: View>(_ groups: [DeviceGroup], @ViewBuilder content: () -> Content) -> some View {
+		if groups.isEmpty {
 			DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 		} else {
 			content()
@@ -101,12 +101,12 @@ struct DeviceCategoryContentColumn: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let devices = browser.results(in: catalogue, saved: saved, category: category)
+		let groups = browser.results(in: catalogue, saved: saved, category: category)
 		Group {
-			if devices.isEmpty {
+			if groups.isEmpty {
 				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 			} else {
-				DeviceList(devices: devices, selection: $selection)
+				DeviceList(groups: groups, selection: $selection)
 			}
 		}
 		.navigationTitle(category.title)
@@ -137,8 +137,8 @@ struct DeviceCategoryDetailColumn: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let devices = browser.results(in: catalogue, saved: saved, category: category)
-		let selected = resolvedDevice(in: devices)
+		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let selected = resolvedDevice(in: groups)
 		NavigationStack(path: $path) {
 			ZStack {
 				switch mode {
@@ -146,14 +146,14 @@ struct DeviceCategoryDetailColumn: View {
 					Group {
 						if let selected {
 							DeviceView(device: selected)
-								.id(selected.id)
+								.id(catalogue.group(selected.id)?.id ?? selected.id)
 						} else {
 							ContentUnavailableView("Select a Device", systemImage: category.symbol)
 						}
 					}
 					.transition(.blurOpacity)
 				case .table:
-					DeviceTable(devices: devices, category: category)
+					DeviceTable(groups: groups, category: category)
 						.navigationTitle(category.title)
 						.toolbarTitleDisplayMode(.inline)
 						.transition(.blurOpacity)
@@ -194,11 +194,15 @@ struct DeviceCategoryDetailColumn: View {
 		}
 	}
 
-	private func resolvedDevice(in devices: [Device]) -> Device? {
-		if case .device(let id) = selection, let found = catalogue.device(id), found.category == category.rawValue {
-			return found
+	private func resolvedDevice(in groups: [DeviceGroup]) -> Device? {
+		let currentDeviceID = catalogue.currentDevice?.id
+		if case .device(let id) = selection, let group = catalogue.group(id), group.category == category.rawValue {
+			if id != group.primary.id, let exact = group.variant(id: id) {
+				return exact
+			}
+			return saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
 		}
-		return devices.first
+		return groups.first.map { saved.preferredVariant(in: $0, currentDeviceID: currentDeviceID) }
 	}
 }
 

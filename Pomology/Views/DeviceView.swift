@@ -16,7 +16,16 @@ struct DeviceView: View {
 	@AppStorage(Setting.showsRail) private var showsRail = true
 	@AppStorage(Setting.showsWikipedia) private var showsWikipedia = true
 	@State private var currentSection: String?
+	@State private var selectedID: String
 	let device: Device
+
+	init(device: Device) {
+		self.device = device
+		_selectedID = State(initialValue: device.id)
+	}
+
+	private var group: DeviceGroup? { catalogue.group(device.id) }
+	private var active: Device { group?.variant(id: selectedID) ?? device }
 
 	var body: some View {
 		let sections = visibleSections
@@ -50,25 +59,29 @@ struct DeviceView: View {
 				}
 			}
 		}
-		.navigationTitle(device.name)
+		.navigationTitle(group?.name ?? active.name)
 		.toolbarTitleDisplayMode(.inline)
 		.toolbar { actions }
+		.haptic(.selection, trigger: selectedID)
+		.onChange(of: device.id) { _, newValue in
+			selectedID = newValue
+		}
 	}
 
 	// MARK: Sections
 
 	private var visibleSections: [Section] {
-		var result = [Section(id: "top", title: device.name, symbol: device.symbol)]
-		if !device.whatChanged.isEmpty {
-			result.append(Section(id: "whatChanged", title: device.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
+		var result = [Section(id: "top", title: active.name, symbol: active.symbol)]
+		if !active.whatChanged.isEmpty {
+			result.append(Section(id: "whatChanged", title: active.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
 		}
-		let rows = catalogue.rows(for: device)
+		let rows = catalogue.rows(for: active)
 		for section in catalogue.sections where section.id != "overview" && section.id != "more" {
 			if rows.contains(where: { $0.property.section == section.id }) {
 				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
 			}
 		}
-		if device.notes != nil || (showsWikipedia && device.wikipedia != nil) {
+		if active.notes != nil || (showsWikipedia && active.wikipedia != nil) {
 			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
 		}
 		if let more = catalogue.sections.first(where: { $0.id == "more" }) {
@@ -84,7 +97,7 @@ struct DeviceView: View {
 		case "whatChanged":
 			titled(section) {
 				VStack(alignment: .leading, spacing: 14) {
-					ForEach(device.whatChanged, id: \.self) { change in
+					ForEach(active.whatChanged, id: \.self) { change in
 						Label {
 							Text(change.text)
 						} icon: {
@@ -98,7 +111,7 @@ struct DeviceView: View {
 			titled(section) { about }
 		default:
 			titled(section) {
-				SpecRows(rows: catalogue.rows(for: device).filter { $0.property.section == section.id })
+				SpecRows(rows: catalogue.rows(for: active).filter { $0.property.section == section.id })
 			}
 		}
 	}
@@ -114,31 +127,41 @@ struct DeviceView: View {
 
 	private var header: some View {
 		VStack(spacing: 20) {
-			DeviceArt(device: device)
+			DeviceArt(device: active)
 				.frame(height: 190)
 				.padding(.top, 12)
 			VStack(spacing: 6) {
-				Text(device.name)
+				Text(active.name)
 					.font(.largeTitle.bold())
 					.accessibilityAddTraits(.isHeader)
-				if let previous = device.predecessor.flatMap(catalogue.device) {
+				if let previous = active.predecessor.flatMap(catalogue.device) {
 					NavigationLink(value: Route.device(previous.id)) {
-						Text("Replaced \(previous.name)").font(.subheadline)
+						Text("Replaced \(catalogue.group(previous.id)?.name ?? previous.name)").font(.subheadline)
 					}
 				}
 			}
-			FlowingNames(names: device.finishes.map(\.name))
-			SpecRows(rows: catalogue.rows(for: device).filter { $0.property.section == "overview" })
+			if let group, group.hasMultipleSizes {
+				Picker("Size", selection: $selectedID) {
+					ForEach(group.variants) { variant in
+						Text(variant.sizeLabel ?? variant.name).tag(variant.id)
+					}
+				}
+				.pickerStyle(.segmented)
+				.labelsHidden()
+				.frame(maxWidth: 320)
+			}
+			FlowingNames(names: active.finishes.map(\.name))
+			SpecRows(rows: catalogue.rows(for: active).filter { $0.property.section == "overview" })
 		}
 		.frame(maxWidth: .infinity)
 	}
 
 	private var about: some View {
 		VStack(alignment: .leading, spacing: 16) {
-			if let notes = device.notes {
+			if let notes = active.notes {
 				Text(notes).fontDesign(.serif)
 			}
-			if showsWikipedia, let wikipedia = device.wikipedia {
+			if showsWikipedia, let wikipedia = active.wikipedia {
 				Text(wikipedia.text)
 					.fontDesign(.serif)
 					.lineSpacing(4)
@@ -155,10 +178,10 @@ struct DeviceView: View {
 
 	@ToolbarContentBuilder private var actions: some ToolbarContent {
 		let currentDeviceID = catalogue.currentDevice?.id
-		let isCurrent = device.id == currentDeviceID
-		let isBookmarked = saved.isOn(\.isBookmarked, for: device)
-		let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
-		let isCompared = browser.isCompared(device)
+		let isCurrent = active.id == currentDeviceID
+		let isBookmarked = group.map { saved.isBookmarked($0) } ?? saved.isOn(\.isBookmarked, for: active)
+		let isOwned = saved.isOwned(active, currentDeviceID: currentDeviceID)
+		let isCompared = browser.isCompared(active)
 		ToolbarItemGroup(placement: .primaryAction) {
 			if isCurrent {
 				Button("This Device", systemImage: "checkmark.seal.fill") {}
@@ -166,17 +189,21 @@ struct DeviceView: View {
 					.help("This is your current device")
 			} else {
 				Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: isOwned ? "checkmark.seal.fill" : "checkmark.seal") {
-					saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+					saved.toggleOwned(for: active, currentDeviceID: currentDeviceID, in: context)
 				}
 				.haptic(.success, trigger: isOwned)
 			}
 			Button(isCompared ? "Remove from Compare" : "Add to Compare", systemImage: isCompared ? "square.split.2x1.fill" : "square.split.2x1") {
-				browser.toggleCompared(device)
+				browser.toggleCompared(active)
 			}
-			.disabled(!isCompared && !browser.canCompareMore(for: device))
+			.disabled(!isCompared && !browser.canCompareMore(for: active))
 			.haptic(.selection, trigger: isCompared)
 			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
-				saved.toggle(\.isBookmarked, for: device, in: context)
+				if let group {
+					saved.toggleBookmark(for: group, in: context)
+				} else {
+					saved.toggle(\.isBookmarked, for: active, in: context)
+				}
 			}
 			.haptic(.success, trigger: isBookmarked)
 		}

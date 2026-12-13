@@ -51,6 +51,34 @@
 			"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
 			"description": "Leave out if there isn't a real one."
 		},
+		"sizeGroup": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "string",
+					"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+				},
+				"name": {
+					"type": "string",
+					"minLength": 1
+				},
+				"label": {
+					"type": "string",
+					"minLength": 1
+				},
+				"order": {
+					"type": "integer",
+					"minimum": 0
+				}
+			},
+			"required": [
+				"id",
+				"name",
+				"label"
+			],
+			"additionalProperties": false,
+			"description": "Groups size options of the same device (such as iPhone 15 Pro and iPhone 15 Pro Max, or 13-inch and 15-inch MacBook Air) into one device in the app."
+		},
 		"sources": {
 			"$ref": "common.schema.json#/$defs/sources"
 		},

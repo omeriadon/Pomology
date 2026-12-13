@@ -31,7 +31,7 @@ struct ChipsView: View {
 					ForEach(parts) { part in
 						let route = Route.part(part.id)
 						let row = LabeledContent(part.name) {
-							Text(catalogue.devices(using: part).count, format: .number).monospaced()
+							Text(catalogue.groupEntries(using: part).count, format: .number).monospaced()
 						}
 						if selectable {
 							row.tag(route)
@@ -113,7 +113,7 @@ struct AccessoryCategoryView: View {
 		ForEach(parts) { part in
 			let route = Route.part(part.id)
 			let row = LabeledContent(part.name) {
-				Text(catalogue.devices(using: part).count, format: .number).monospaced()
+				Text(catalogue.groupEntries(using: part).count, format: .number).monospaced()
 			}
 			if selectable {
 				row.tag(route)
@@ -129,7 +129,7 @@ struct PartView: View {
 	let part: Part
 
 	var body: some View {
-		let devices = catalogue.devices(using: part)
+		let usedEntries = catalogue.groupEntries(using: part)
 		ScrollView {
 			VStack(alignment: .leading, spacing: 30) {
 				VStack(alignment: .leading, spacing: 12) {
@@ -158,8 +158,8 @@ struct PartView: View {
 					}
 				}
 
-				if !devices.isEmpty {
-					linkList("Used In", devices.map { (nameWithVersion($0), Route.device($0.id)) })
+				if !usedEntries.isEmpty {
+					linkList("Used In", usedInLinks(for: usedEntries))
 				}
 				if let previous = part.predecessor.flatMap({ catalogue.parts[$0] }) {
 					linkList("Replaced", [(previous.name, .part(previous.id))])
@@ -181,9 +181,26 @@ struct PartView: View {
 		.toolbarTitleDisplayMode(.inline)
 	}
 
-	private func nameWithVersion(_ device: Device) -> String {
-		let version = part.variants?.first { $0.id == device.specs["chip"]?.variant }
-		return version.map { "\(device.name) (\($0.name))" } ?? device.name
+	private func usedInLinks(for entries: [(group: DeviceGroup, matching: [Device])]) -> [(name: String, route: Route)] {
+		var result: [(name: String, route: Route)] = []
+		for (group, matching) in entries {
+			if !group.hasMultipleSizes || matching.count == group.variants.count {
+				let variantNames = Set(matching.compactMap { versionName(for: $0) })
+				let label = variantNames.count == 1 ? "\(group.name) (\(variantNames[variantNames.startIndex]))" : group.name
+				result.append((label, .device(group.primary.id)))
+			} else {
+				for device in matching {
+					let base = "\(group.name) (\(device.sizeLabel ?? device.name))"
+					let label = versionName(for: device).map { "\(base) (\($0))" } ?? base
+					result.append((label, .device(device.id)))
+				}
+			}
+		}
+		return result
+	}
+
+	private func versionName(for device: Device) -> String? {
+		part.variants?.first { $0.id == device.specs["chip"]?.variant }?.name
 	}
 
 	/// Siblings only need listing on one of the two parts. Both pages show the link.

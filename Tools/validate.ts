@@ -158,8 +158,36 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkWatch(path, f, byID, errors);
 		checkAirPods(path, f, errors);
 	}
+	checkSizeGroups(entries, byID, errors);
 	checkSystems(entries, errors);
 	return { errors, warnings };
+}
+
+/** Size options of the same device share one id and display name, with distinct size labels. */
+function checkSizeGroups(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const groups = new Map<string, [string, Json][]>();
+	for (const entry of entries) {
+		const f = entry[1];
+		if (f.kind !== "device" || !f.sizeGroup) continue;
+		const list = groups.get(f.sizeGroup.id) ?? [];
+		list.push(entry);
+		groups.set(f.sizeGroup.id, list);
+	}
+	for (const [groupID, members] of groups) {
+		const existing = byID.get(groupID);
+		if (existing && existing.sizeGroup?.id !== groupID) {
+			errors.push(`${members[0][0]}: sizeGroup "${groupID}" collides with another record's id`);
+		}
+		const categories = new Set(members.map(([, f]) => f.category));
+		const names = new Set(members.map(([, f]) => f.sizeGroup.name));
+		const labels = new Set<string>();
+		for (const [path, f] of members) {
+			if (categories.size > 1) errors.push(`${path}: sizeGroup "${groupID}" mixes categories`);
+			if (names.size > 1) errors.push(`${path}: sizeGroup "${groupID}" mixes names`);
+			if (labels.has(f.sizeGroup.label)) errors.push(`${path}: duplicate sizeGroup label "${f.sizeGroup.label}" in "${groupID}"`);
+			labels.add(f.sizeGroup.label);
+		}
+	}
 }
 
 /** The scopes a part's specs can use. Apple Pencils and keyboards are sold on their own, so they also take the "product" facts. */

@@ -1,0 +1,109 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m1",
+	"type": "chip",
+	"name": "M1",
+	"summary": "Apple's first Apple silicon chip designed specifically for the Mac, with an 8-core CPU and 7-core or 8-core GPU.",
+	"sources": {
+		"apple-macbook-air": {
+			"title": "MacBook Air (M1, 2020) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111883",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unleashes M1",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/11/apple-unleashes-m1/",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": null,
+			"note": "Apple's M1 MacBook Air specifications do not state the chip's memory bandwidth."
+		},
+		"rayTracing": {
+			"value": null,
+			"note": "Apple's M1 MacBook Air specifications do not mention hardware-accelerated ray tracing."
+		}
+	},
+	"variants": [
+		{
+			"id": "8-core-cpu-7-core-gpu",
+			"name": "8-core CPU, 7-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "8-core CPU with 4 perform­ance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "4 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "8-core CPU with 4 perform­ance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "7-core GPU, 8-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "8-core-cpu-8-core-gpu",
+			"name": "8-core CPU, 8-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "8-core CPU with 4 perform­ance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "4 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "8-core CPU with 4 perform­ance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-macbook-air",
+							"quote": "7-core GPU, 8-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}
