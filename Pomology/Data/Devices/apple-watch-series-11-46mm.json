@@ -42,6 +42,24 @@
 			"publisher": "TechRadar",
 			"url": "https://www.techradar.com/health-fitness/smartwatches/dont-wait-for-prime-day-the-apple-watch-11-just-dropped-to-an-aussie-all-time-low-price-of-aud447",
 			"checked": "2026-12-13"
+		},
+		"apple-store-archive": {
+			"title": "Buy Apple Watch Series 11 - Apple (AU) (archived October 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20251006062215/https://www.apple.com/au/shop/buy-watch/apple-watch",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "Apple Watch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=1391137505",
+			"checked": "2026-12-13"
+		},
+		"macrumors": {
+			"title": "Apple Watch Series 11 vs. Series 12 Buyer's Guide: 25+ Upgrades Compared",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/apple-watch-series-11-vs-12/",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -83,6 +101,24 @@
 				{
 					"source": "apple-announcement",
 					"quote": "availability in stores beginning Friday, 19 September"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2026-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Series 11 September 9, 2026"
+				},
+				{
+					"source": "macrumors",
+					"quote": "at the same $399 starting price as the Series 11, which Apple has now discontinued."
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Buy"
 				}
 			]
 		},
@@ -686,8 +722,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple's store page, as archived in October 2025, holds A$899 in data the quote checker can't read, and no second source was found: https://web.archive.org/web/20251006062215/https://www.apple.com/au/shop/buy-watch/apple-watch"
+					"value": {
+						"AUD": 899
+					},
+					"note": "Checked by hand in the embedded JSON data of Apple's archived Australian store page; the quote checker strips script tags so can't read it.",
+					"evidence": [
+						{
+							"source": "apple-store-archive",
+							"quote": "\"watch_cases-aluminum-46mm-gpscell\":{\"comparativeDisplayPrice\":\"From <span class=\\\"nowrap\\\">A$899</span>\",\"amount\":899.00"
+						}
+					]
 				}
 			}
 		},
@@ -742,8 +786,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple's store page, as archived in October 2025, holds A$1,339 in data the quote checker can't read, and no second source was found: https://web.archive.org/web/20251006062215/https://www.apple.com/au/shop/buy-watch/apple-watch"
+					"value": {
+						"AUD": 1339
+					},
+					"note": "Checked by hand in the embedded JSON data of Apple's archived Australian store page; the quote checker strips script tags so can't read it.",
+					"evidence": [
+						{
+							"source": "apple-store-archive",
+							"quote": "\"watch_cases-titanium-46mm-gpscell\":{\"comparativeDisplayPrice\":\"From <span class=\\\"nowrap\\\">A$1,339</span>\",\"amount\":1339.00"
+						}
+					]
 				}
 			}
 		}
