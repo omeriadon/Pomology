@@ -46,7 +46,8 @@ struct SpecFormatter {
 			guard let number = row.value.number else { break }
 			return measurement(number, unit: property.unit)
 		case .numbers:
-			if property.key == "storage" { return joined(row.value.numbers.map(storage)) }
+			if row.value.numbers.isEmpty { return [Piece(text: "None")] }
+			if ["storage", "storageOptions", "storageToOrder"].contains(property.key) { return joined(row.value.numbers.map(storage)) }
 			return joined(row.value.numbers.map { measurement($0, unit: property.unit) })
 		case .boolean:
 			return [Piece(text: row.value.bool == true ? "Yes" : "No")]

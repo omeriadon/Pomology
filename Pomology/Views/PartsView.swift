@@ -41,6 +41,13 @@ struct PartView: View {
 					Text(part.summary)
 						.fontDesign(.serif)
 						.lineSpacing(4)
+					if let finishes = part.finishes {
+						let names = finishes.map(\.name)
+						Text(names.joined(separator: "  ·  "))
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.accessibilityLabel("Colours: \(names.formatted())")
+					}
 				}
 
 				if !part.specs.isEmpty {

@@ -71,8 +71,16 @@
 							"device",
 							"screen",
 							"camera",
-							"chip"
-						]
+							"chip",
+							"pencil",
+							"keyboard",
+							"configuration",
+							"case",
+							"band",
+							"product",
+							"chargingCase"
+						],
+						"description": "configuration is one of a Mac's chip versions. case and band are an Apple Watch's cases and bands. product holds what any Apple Pencil or keyboard sold on its own has, such as its release date, price and model numbers. chargingCase is one of an AirPods model's charging cases."
 					},
 					"section": {
 						"type": "string",
@@ -83,6 +91,38 @@
 							"simple",
 							"advanced"
 						]
+					},
+					"categories": {
+						"type": "array",
+						"minItems": 1,
+						"uniqueItems": true,
+						"items": {
+							"$ref": "common.schema.json#/$defs/category"
+						},
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Case properties are for Apple Watches only. Charging case properties are for AirPods only."
+					},
+					"formFactors": {
+						"type": "array",
+						"minItems": 1,
+						"uniqueItems": true,
+						"items": {
+							"enum": [
+								"Laptop",
+								"All-in-One",
+								"Desktop"
+							]
+						},
+						"description": "For Macs, the form factors this property applies to, such as battery figures for laptops. Leave out when it applies to every Mac. Other kinds of device ignore it."
+					},
+					"lines": {
+						"type": "array",
+						"minItems": 1,
+						"uniqueItems": true,
+						"items": {
+							"type": "string",
+							"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+						},
+						"description": "Narrows the property to these lines of its one category, such as max for AirPods Max. Leave out when it applies to every line."
 					},
 					"better": {
 						"enum": [
@@ -109,6 +149,10 @@
 					},
 					"optional": {
 						"type": "boolean"
+					},
+					"allowNone": {
+						"type": "boolean",
+						"description": "Lets a number be 0 and a list of numbers be empty, for counts such as ports and for configure-to-order options a Mac doesn't have."
 					},
 					"help": {
 						"type": "string",
@@ -159,7 +203,19 @@
 							]
 						}
 					}
-				]
+				],
+				"dependentSchemas": {
+					"lines": {
+						"required": [
+							"categories"
+						],
+						"properties": {
+							"categories": {
+								"maxItems": 1
+							}
+						}
+					}
+				}
 			}
 		}
 	},
