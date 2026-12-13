@@ -10,6 +10,8 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 	struct Icon: Decodable, Hashable, Sendable {
 		/// `nil` when Apple doesn't publish a matching one.
 		let value: URL?
+		/// A copy in Assets.xcassets, for when Apple has taken its image down.
+		let asset: String?
 	}
 
 	/// Where an OS sits, without the point release: "iOS 27.1" is iOS 27.

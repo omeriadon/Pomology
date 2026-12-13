@@ -67,7 +67,7 @@
 			}
 		},
 		"icon": {
-			"description": "A link to Apple's image. It can't be quoted, so it has no evidence.",
+			"description": "A link to Apple's image, or to AppleDB's copy of one Apple has taken down. It can't be quoted, so it has no evidence.",
 			"type": "object",
 			"properties": {
 				"value": {
@@ -75,7 +75,12 @@
 						"string",
 						"null"
 					],
-					"pattern": "^https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/"
+					"pattern": "^(https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/|https://img\\.appledb\\.dev/)"
+				},
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The name of a copy in Assets.xcassets, for a version Apple has taken its image down for."
 				},
 				"note": {
 					"type": "string",

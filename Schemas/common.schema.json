@@ -10,6 +10,39 @@
 			"type": "string",
 			"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
 		},
+		"image": {
+			"description": "A link to a product image, from AppleDB. It can't be quoted, so it has no evidence. null means there's no image, which needs a note.",
+			"type": "object",
+			"properties": {
+				"value": {
+					"type": [
+						"string",
+						"null"
+					],
+					"pattern": "^(https://img\\.appledb\\.dev/|https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/)"
+				},
+				"note": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"value"
+			],
+			"additionalProperties": false,
+			"if": {
+				"properties": {
+					"value": {
+						"type": "null"
+					}
+				}
+			},
+			"then": {
+				"required": [
+					"note"
+				]
+			}
+		},
 		"category": {
 			"enum": [
 				"iphone",

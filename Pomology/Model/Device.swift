@@ -57,6 +57,12 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 	let revision: URL
 }
 
+/// A product image, from AppleDB. `nil` means there isn't one yet.
+nonisolated struct DeviceImage: Decodable, Hashable, Sendable {
+	let value: URL?
+	let note: String?
+}
+
 nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
 	case iphone, ipad, mac, watch, airpods
 
@@ -130,6 +136,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let line: String?
 	let predecessor: String?
 	let sizeGroup: SizeGroup?
+	let image: DeviceImage?
 	let sources: [String: Source]
 	let whatChanged: [Change]
 	let notes: String?
@@ -153,6 +160,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var groupID: String { sizeGroup?.id ?? id }
 	var sizeOrder: Int { sizeGroup?.order ?? Int.max }
 	var sizeLabel: String? { sizeGroup?.label }
+	var imageURL: URL? { image?.value }
 
 	var artSymbol: String {
 		switch (category, line ?? "") {

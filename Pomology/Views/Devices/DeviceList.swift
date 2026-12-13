@@ -150,16 +150,18 @@ struct DeviceRow: View {
 	}
 }
 
-/// Stands in for the product photo until we have images we can ship.
+/// The product image, or a symbol that stands in until there's one.
 struct DeviceArt: View {
 	let device: Device
 
 	var body: some View {
-		Image(systemName: device.artSymbol)
-			.resizable()
-			.scaledToFit()
-			.foregroundStyle(.secondary)
-			.accessibilityHidden(true)
+		RemoteImage(url: device.imageURL) {
+			Image(systemName: device.artSymbol)
+				.resizable()
+				.scaledToFit()
+				.foregroundStyle(.secondary)
+		}
+		.accessibilityHidden(true)
 	}
 }
 
