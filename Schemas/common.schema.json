@@ -11,7 +11,7 @@
 			"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
 		},
 		"image": {
-			"description": "A link to a product image, from AppleDB. It can't be quoted, so it has no evidence. null means there's no image, which needs a note.",
+			"description": "The product image. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. It can't be quoted, so it has no evidence.",
 			"type": "object",
 			"properties": {
 				"value": {
@@ -21,16 +21,33 @@
 					],
 					"pattern": "^(https://img\\.appledb\\.dev/|https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/)"
 				},
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The name of the imageset in Assets.xcassets."
+				},
 				"note": {
 					"type": "string",
 					"minLength": 1
 				}
 			},
-			"required": [
-				"value"
+			"anyOf": [
+				{
+					"required": [
+						"value"
+					]
+				},
+				{
+					"required": [
+						"asset"
+					]
+				}
 			],
 			"additionalProperties": false,
 			"if": {
+				"required": [
+					"value"
+				],
 				"properties": {
 					"value": {
 						"type": "null"

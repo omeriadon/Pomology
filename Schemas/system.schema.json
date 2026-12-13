@@ -67,7 +67,7 @@
 			}
 		},
 		"icon": {
-			"description": "A link to Apple's image, or to AppleDB's copy of one Apple has taken down. It can't be quoted, so it has no evidence.",
+			"description": "The system's icon. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. It can't be quoted, so it has no evidence.",
 			"type": "object",
 			"properties": {
 				"value": {
@@ -87,11 +87,23 @@
 					"minLength": 1
 				}
 			},
-			"required": [
-				"value"
+			"anyOf": [
+				{
+					"required": [
+						"value"
+					]
+				},
+				{
+					"required": [
+						"asset"
+					]
+				}
 			],
 			"additionalProperties": false,
 			"if": {
+				"required": [
+					"value"
+				],
 				"properties": {
 					"value": {
 						"type": "null"

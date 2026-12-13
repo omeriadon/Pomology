@@ -155,13 +155,23 @@ struct DeviceArt: View {
 	let device: Device
 
 	var body: some View {
-		RemoteImage(url: device.imageURL) {
-			Image(systemName: device.artSymbol)
-				.resizable()
-				.scaledToFit()
-				.foregroundStyle(.secondary)
+		Group {
+			if let asset = device.imageAsset {
+				Image(asset)
+					.resizable()
+					.scaledToFit()
+			} else {
+				RemoteImage(url: device.imageURL) { symbol }
+			}
 		}
 		.accessibilityHidden(true)
+	}
+
+	private var symbol: some View {
+		Image(systemName: device.artSymbol)
+			.resizable()
+			.scaledToFit()
+			.foregroundStyle(.secondary)
 	}
 }
 

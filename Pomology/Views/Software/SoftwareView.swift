@@ -19,8 +19,7 @@ struct SoftwareView: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
-		.navigationTitle("Software")
-		.toolbarTitleDisplayMode(.inline)
+		.navigationBarTitleDisplayMode(.inline)
 	}
 
 	@ViewBuilder private func sections(selectable: Bool) -> some View {
@@ -30,7 +29,7 @@ struct SoftwareView: View {
 				ForEach(years[year] ?? []) { system in
 					let route = Route.system(system.id)
 					let row = HStack(spacing: 14) {
-						SystemIcon(system: system, size: 40)
+						SystemIcon(system: system, size: 50)
 						Text(system.title)
 						Spacer(minLength: 0)
 						let count = catalogue.devices(supporting: system).count

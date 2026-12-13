@@ -271,18 +271,26 @@ private struct DeviceCategoryMenu: View {
 			}
 			.equatable()
 		} label: {
-			// Not a Label: the toolbar would drop the name.
-			// The VStack stops the glass menu glitching as the label changes.
-			VStack {
-				HStack(spacing: 6) {
-					Image(systemName: browser.category.symbol)
-					Text(browser.category.title)
-						.font(.headline)
+			// Every name takes up room, unseen, so the menu is always as wide as the longest one.
+			// A menu that changes width as it closes glitches.
+			ZStack {
+				ForEach(DeviceCategory.allCases) { category in
+					name(of: category).hidden()
 				}
-				.fixedSize()
+				name(of: browser.category)
 			}
+			.fixedSize()
 		}
 		.followingAfterMenuCloses(browser.category, into: $checked)
+	}
+
+	/// Not a Label: the toolbar would drop the name.
+	private func name(of category: DeviceCategory) -> some View {
+		HStack(spacing: 6) {
+			Image(systemName: category.symbol)
+			Text(category.title)
+				.font(.headline)
+		}
 	}
 }
 
