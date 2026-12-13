@@ -42,6 +42,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/",
 			"checked": "2026-12-13"
+		},
+		"apple-store-archive": {
+			"title": "Buy Mac Studio - Apple (AU) (archived November 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20251112184009/https://www.apple.com/au/shop/buy-mac/mac-studio",
+			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "Mac Studio \"M4 Max\" 14 CPU/32 GPU Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m4-max-14-core-cpu-32-core-gpu-2025-specs.html",
+			"checked": "2026-12-13"
+		},
+		"macrumors": {
+			"title": "2025 vs. 2026 Mac Studio Buyer's Guide: All Upgrades Compared",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/2025-vs-2026-mac-studio/",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -83,18 +101,44 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Replaced by Mac Studio (M5 Max). No Apple page gives a discontinuation date."
+			"value": "2026-08-26",
+			"note": "Australian date. It was 25 August in the US.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: August 25, 2026"
+				},
+				{
+					"source": "macrumors",
+					"quote": "discontinuing the M4 Max and M3 Ultra models that had been on sale since March 2025."
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
 				"AUD": 3499
 			},
-			"note": "Apple gives one starting price for Mac Studio. It's the M4 Max's, as the M3 Ultra costs more.",
+			"note": "Apple's announcement gives one starting price for Mac Studio. Apple's archived Australian store page shows A$3,499 for M4 Max and A$6,999 for M3 Ultra.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
 					"quote": "Mac Studio starts at RRP A$3,499 inc. GST"
+				},
+				{
+					"source": "apple-store-archive",
+					"quote": "Apple M4 Max with 14-core CPU"
+				},
+				{
+					"source": "apple-store-archive",
+					"quote": "A$3,499.00"
+				},
+				{
+					"source": "apple-store-archive",
+					"quote": "Apple M3 Ultra with 28-core CPU"
+				},
+				{
+					"source": "apple-store-archive",
+					"quote": "A$6,999.00"
 				}
 			]
 		},
@@ -523,6 +567,7 @@
 				},
 				"storageToOrder": {
 					"value": [
+						512,
 						1024,
 						2048,
 						4096,
@@ -531,7 +576,11 @@
 					"evidence": [
 						{
 							"source": "apple-specs",
-							"quote": "1TB, 2TB, 4TB or 8TB SSD"
+							"quote": "512GB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB, 4TB or 8TB"
 						}
 					]
 				},

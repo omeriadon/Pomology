@@ -48,12 +48,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
 			"checked": "2026-12-13"
+		},
+		"apple-au-specs-archive": {
+			"title": "MacBook Air - Technical Specifications - Apple (AU) (archived October 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20251007041324/https://www.apple.com/au/macbook-air/specs/",
+			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "MacBook Air \"M4\" 10 CPU/8 GPU 13\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m4-10-core-cpu-8-core-gpu-13-2025-specs.html",
+			"checked": "2026-12-13"
+		},
+		"9to5mac": {
+			"title": "Apple has discontinued seven products this week, with one more likely",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/03/03/apple-has-discontinued-seven-products-this-week-with-one-more-likely/",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M4 chip replaces M3"
+			"text": "M4 chip with a 10-core CPU, up to 32GB memory, up to 2x faster than M1"
 		},
 		{
 			"symbol": "display.2",
@@ -93,8 +111,22 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Replaced by MacBook Air (13-inch, M5). No Apple page gives a discontinuation date."
+			"value": "2026-03-04",
+			"note": "Australian date. It was 3 March in the US.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: March 3, 2026"
+				},
+				{
+					"source": "9to5mac",
+					"quote": "Mar 3 2026"
+				},
+				{
+					"source": "9to5mac",
+					"quote": "M4 MacBook Air ⇾ replaced by M5 MacBook Air"
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -747,65 +779,59 @@
 			"name": "10-core CPU, 10-core GPU",
 			"specs": {
 				"memory": {
-					"value": [],
-					"note": "Configure-to-order only, so there's no standard memory.",
+					"value": [
+						16,
+						24
+					],
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "M4 with 10‑core CPU and 10‑core GPU"
+							"source": "apple-au-specs-archive",
+							"quote": "16GB unified memory"
 						},
 						{
-							"source": "apple-specs",
-							"quote": "24GB or 32GB unified memory"
+							"source": "apple-au-specs-archive",
+							"quote": "24GB unified memory"
 						}
 					]
 				},
 				"memoryToOrder": {
 					"value": [
-						24,
 						32
 					],
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "M4 with 10‑core CPU and 10‑core GPU"
-						},
-						{
-							"source": "apple-specs",
-							"quote": "24GB or 32GB unified memory"
+							"source": "apple-au-specs-archive",
+							"quote": "Configurable to: 32GB"
 						}
 					]
 				},
 				"storageOptions": {
-					"value": [],
-					"note": "Configure-to-order only, so there's no standard storage.",
+					"value": [
+						512
+					],
+					"note": "Standard 10-core GPU configurations ship with 512GB; the base 8-core GPU 256GB model can also be configured to the 10-core GPU.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "M4 with 10‑core CPU and 10‑core GPU"
-						},
-						{
-							"source": "apple-specs",
-							"quote": "512GB, 1TB or 2TB SSD"
+							"source": "apple-au-specs-archive",
+							"quote": "512GB SSD"
 						}
 					]
 				},
 				"storageToOrder": {
 					"value": [
-						512,
 						1024,
 						2048
 					],
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "512GB, 1TB or 2TB SSD"
+							"source": "apple-au-specs-archive",
+							"quote": "Configurable to: 1TB or 2TB"
 						}
 					]
 				},
 				"startingPrice": {
 					"value": null,
-					"note": "Configure-to-order only. Apple's starting price is for the 8-core GPU version."
+					"note": "Apple's announcement gives one starting price for the 13-inch MacBook Air (M4), for the 8-core GPU configuration."
 				},
 				"powerAdapter": {
 					"value": [
