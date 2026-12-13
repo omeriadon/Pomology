@@ -1,0 +1,20 @@
+#!/bin/sh
+# Formats every Swift file in the repo, then re-stages files that were already staged.
+
+if ! command -v swiftformat >/dev/null 2>&1; then
+	echo "swiftformat not found. Install it with: brew install swiftformat" >&2
+	exit 1
+fi
+
+root=$(git rev-parse --show-toplevel)
+cd "$root" || exit 1
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+swiftformat . || exit 1
+
+if [ -n "$staged" ]; then
+	echo "$staged" | while IFS= read -r file; do
+		git add -- "$file"
+	done
+fi

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SoftwareView: View {
 	@Environment(\.catalogue) private var catalogue
-	var selection: Binding<Route?>? = nil
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		Group {

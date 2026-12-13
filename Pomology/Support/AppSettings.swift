@@ -1,35 +1,39 @@
+import Defaults
 import SwiftUI
 
-/// Keys and default values for everything in Settings.
-enum Setting {
-	static let devicesMode = "devicesMode"
-	static let showsAdvanced = "showsAdvanced"
-	static let theme = "theme"
-	static let units = "units"
-	static let differencesOnly = "differencesOnly"
-	static let highlightsBetter = "highlightsBetter"
-	static let showsRail = "showsRail"
-	static let showsWikipedia = "showsWikipedia"
-	static let haptics = "haptics"
+nonisolated extension DeviceCategory: Defaults.Serializable {}
+
+/// Everything Pomology remembers. Settings sync through iCloud; what's being looked at stays on each device.
+nonisolated extension Defaults.Keys {
+	static let devicesMode = Key<DevicesMode>("devicesMode", default: .list)
+	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
+
+	static let showsAdvanced = Key<Bool>("showsAdvanced", default: false, iCloud: true)
+	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
+	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)
+	static let highlightsBetter = Key<Bool>("highlightsBetter", default: true, iCloud: true)
+	static let showsRail = Key<Bool>("showsRail", default: true, iCloud: true)
+	static let showsWikipedia = Key<Bool>("showsWikipedia", default: true, iCloud: true)
+	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
 }
 
-enum DevicesMode: String, CaseIterable, Identifiable {
+nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Serializable {
 	case list, table, compare
 
 	var id: Self { self }
 	var title: String {
 		switch self {
-		case .list: "List"
-		case .table: "Table"
-		case .compare: "Compare"
+			case .list: "List"
+			case .table: "Table"
+			case .compare: "Compare"
 		}
 	}
 
 	var symbol: String {
 		switch self {
-		case .list: "list.bullet"
-		case .table: "tablecells"
-		case .compare: "square.split.2x1"
+			case .list: "list.bullet"
+			case .table: "tablecells"
+			case .compare: "square.split.2x1"
 		}
 	}
 }
@@ -49,38 +53,24 @@ extension Transition where Self == BlurOpacityTransition {
 	static var blurOpacity: BlurOpacityTransition { BlurOpacityTransition() }
 }
 
-enum Theme: String, CaseIterable, Identifiable {
-	case system, light, dark
-
-	var id: Self { self }
-	var title: String { rawValue.capitalized }
-	var colorScheme: ColorScheme? {
-		switch self {
-		case .system: nil
-		case .light: .light
-		case .dark: .dark
-		}
-	}
-}
-
 extension EnvironmentValues {
 	@Entry var catalogue = Catalogue.bundled
 }
 
 extension View {
 	/// Haptics that respect the Settings switch.
-	func haptic<Trigger: Equatable>(_ feedback: SensoryFeedback, trigger: Trigger) -> some View {
+	func haptic(_ feedback: SensoryFeedback, trigger: some Equatable) -> some View {
 		modifier(HapticModifier(feedback: feedback, trigger: trigger))
 	}
 
-	/// Applies the chosen theme, and makes the whole window translucent on Mac.
+	/// The app's font and scrolling, and makes the whole window translucent on Mac.
 	func windowStyle() -> some View {
 		modifier(WindowStyleModifier())
 	}
 }
 
 private struct HapticModifier<Trigger: Equatable>: ViewModifier {
-	@AppStorage(Setting.haptics) private var haptics = true
+	@Default(.haptics) private var haptics
 	let feedback: SensoryFeedback
 	let trigger: Trigger
 
@@ -90,14 +80,12 @@ private struct HapticModifier<Trigger: Equatable>: ViewModifier {
 }
 
 private struct WindowStyleModifier: ViewModifier {
-	@AppStorage(Setting.theme) private var theme = Theme.system
-
 	func body(content: Content) -> some View {
 		content
-			.preferredColorScheme(theme.colorScheme)
+			.fontDesign(.monospaced)
 			.scrollEdgeEffectStyle(.soft, for: .all)
-			#if os(macOS)
+		#if os(macOS)
 			.containerBackground(.regularMaterial, for: .window)
-			#endif
+		#endif
 	}
 }

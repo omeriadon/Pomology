@@ -62,9 +62,9 @@ private actor IconLoader {
 	func image(at url: URL) async -> CGImage? {
 		if let image = images[url] { return image }
 		guard let (data, response) = try? await session.data(from: url),
-			(response as? HTTPURLResponse)?.statusCode == 200,
-			let source = CGImageSourceCreateWithData(data as CFData, nil),
-			let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
+		      (response as? HTTPURLResponse)?.statusCode == 200,
+		      let source = CGImageSourceCreateWithData(data as CFData, nil),
+		      let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
 		else { return nil }
 		images[url] = image
 		return image

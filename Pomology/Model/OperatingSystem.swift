@@ -25,8 +25,8 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 		init?(_ text: String) {
 			let words = text.split(separator: " ")
 			guard words.count == 2,
-				let platform = Platform(rawValue: String(words[0])),
-				let major = words[1].split(separator: ".").first.flatMap({ Int($0) })
+			      let platform = Platform(rawValue: String(words[0])),
+			      let major = words[1].split(separator: ".").first.flatMap({ Int($0) })
 			else { return nil }
 			self.init(platform: platform, major: major)
 		}
@@ -47,6 +47,7 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 	var title: String {
 		["\(platform.rawValue) \(version)", name?.value.string].compactMap(\.self).joined(separator: " ")
 	}
+
 	var year: Int? { introduced.value.string.flatMap { Int($0.prefix(4)) } }
 	var key: Version { Version(platform: platform, major: version) }
 }

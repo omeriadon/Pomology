@@ -64,31 +64,31 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 
 	var title: String {
 		switch self {
-		case .iphone: "iPhone"
-		case .ipad: "iPad"
-		case .mac: "Mac"
-		case .watch: "Apple Watch"
-		case .airpods: "AirPods"
+			case .iphone: "iPhone"
+			case .ipad: "iPad"
+			case .mac: "Mac"
+			case .watch: "Apple Watch"
+			case .airpods: "AirPods"
 		}
 	}
 
 	var symbol: String {
 		switch self {
-		case .iphone: "iphone.gen3"
-		case .ipad: "ipad.gen2"
-		case .mac: "macbook.gen2"
-		case .watch: "applewatch"
-		case .airpods: "airpodspro"
+			case .iphone: "iphone.gen3"
+			case .ipad: "ipad.gen2"
+			case .mac: "macbook.gen2"
+			case .watch: "applewatch"
+			case .airpods: "airpodspro"
 		}
 	}
 
 	var familyOrder: [String] {
 		switch self {
-		case .iphone: ["standard", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
-		case .ipad: ["pro", "air", "standard", "mini"]
-		case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
-		case .watch: ["series", "ultra", "se"]
-		case .airpods: ["standard", "pro", "max"]
+			case .iphone: ["standard", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
+			case .ipad: ["pro", "air", "standard", "mini"]
+			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
+			case .watch: ["series", "ultra", "se"]
+			case .airpods: ["standard", "pro", "max"]
 		}
 	}
 }
@@ -156,29 +156,29 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 	var artSymbol: String {
 		switch (category, line ?? "") {
-		case ("iphone", _):
-			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-			if cutout.contains("Home Button Bezel") { return "iphone.gen1" }
-			if cutout.contains("Notch") { return "iphone.gen2" }
-			return "iphone.gen3"
-		case ("ipad", _):
-			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-			return cutout.contains("Home Button Bezel") ? "ipad.gen1" : "ipad.gen2"
-		case ("mac", "imac"): return "desktopcomputer"
-		case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
-		case ("mac", "mac-studio"): return "macstudio"
-		case ("mac", "mac-pro"): return "macpro.gen3"
-		case ("mac", _):
-			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-			if cutout.contains("Bezel") { return "macbook.gen1" }
-			if cutout.contains("Notch") { return "macbook.gen2" }
-			let size = screens.first?.specs["screenSize"]?.value.number
-			return size == 13.3 ? "macbook.gen1" : "macbook.gen2"
-		case ("watch", _): return "applewatch"
-		case ("airpods", "max"): return "airpodsmax"
-		case ("airpods", "pro"): return "airpodspro"
-		case ("airpods", _): return "airpods.gen4"
-		default: return "iphone.gen3"
+			case ("iphone", _):
+				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+				if cutout.contains("Home Button Bezel") { return "iphone.gen1" }
+				if cutout.contains("Notch") { return "iphone.gen2" }
+				return "iphone.gen3"
+			case ("ipad", _):
+				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+				return cutout.contains("Home Button Bezel") ? "ipad.gen1" : "ipad.gen2"
+			case ("mac", "imac"): return "desktopcomputer"
+			case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
+			case ("mac", "mac-studio"): return "macstudio"
+			case ("mac", "mac-pro"): return "macpro.gen3"
+			case ("mac", _):
+				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+				if cutout.contains("Bezel") { return "macbook.gen1" }
+				if cutout.contains("Notch") { return "macbook.gen2" }
+				let size = screens.first?.specs["screenSize"]?.value.number
+				return size == 13.3 ? "macbook.gen1" : "macbook.gen2"
+			case ("watch", _): return "applewatch"
+			case ("airpods", "max"): return "airpodsmax"
+			case ("airpods", "pro"): return "airpodspro"
+			case ("airpods", _): return "airpods.gen4"
+			default: return "iphone.gen3"
 		}
 	}
 
@@ -197,29 +197,29 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-			case .chip: "Chips"
-			case .modem: "Modems"
-			case .wireless: "Wireless Chips"
-			case .ultraWideband: "Ultra Wideband Chips"
-			case .thermal: "Thermal Management"
-			case .pencil: "Apple Pencils"
-			case .keyboard: "Keyboards"
-			case .band: "Apple Watch Bands"
-			case .accessory: "Other Accessories"
+				case .chip: "Chips"
+				case .modem: "Modems"
+				case .wireless: "Wireless Chips"
+				case .ultraWideband: "Ultra Wideband Chips"
+				case .thermal: "Thermal Management"
+				case .pencil: "Apple Pencils"
+				case .keyboard: "Keyboards"
+				case .band: "Apple Watch Bands"
+				case .accessory: "Other Accessories"
 			}
 		}
 
 		var symbol: String {
 			switch self {
-			case .chip: "cpu"
-			case .modem: "cellularbars"
-			case .wireless: "wifi"
-			case .ultraWideband: "dot.radiowaves.left.and.right"
-			case .thermal: "thermometer.medium"
-			case .pencil: "applepencil"
-			case .keyboard: "keyboard"
-			case .band: "applewatch"
-			case .accessory: "puzzlepiece"
+				case .chip: "cpu"
+				case .modem: "cellularbars"
+				case .wireless: "wifi"
+				case .ultraWideband: "dot.radiowaves.left.and.right"
+				case .thermal: "thermometer.medium"
+				case .pencil: "applepencil"
+				case .keyboard: "keyboard"
+				case .band: "applewatch"
+				case .accessory: "puzzlepiece"
 			}
 		}
 	}

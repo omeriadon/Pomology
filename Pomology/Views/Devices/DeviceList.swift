@@ -1,3 +1,4 @@
+import Defaults
 import SwiftData
 import SwiftUI
 
@@ -7,7 +8,7 @@ struct DeviceList: View {
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
 	let groups: [DeviceGroup]
-	var selection: Binding<Route?>? = nil
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		Group {
@@ -78,10 +79,10 @@ extension View {
 
 struct DeviceRow: View {
 	@Environment(\.catalogue) private var catalogue
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.units) private var units = UnitSystem.metric
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.units) private var units
 	let group: DeviceGroup
-	var titleOverride: String? = nil
+	var titleOverride: String?
 	var isBookmarked = false
 	var isOwned = false
 	var isCurrentDevice = false
@@ -92,7 +93,7 @@ struct DeviceRow: View {
 			.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
 		HStack(spacing: 14) {
 			DeviceArt(device: group.primary)
-				.frame(width: 34, height: 44)
+				.frame(width: 44, height: 54)
 			VStack(alignment: .leading, spacing: 3) {
 				HStack(spacing: 6) {
 					Text(titleOverride ?? group.name).font(.headline)
@@ -138,7 +139,7 @@ struct DeviceRow: View {
 		.padding(.vertical, 4)
 	}
 
-	@ViewBuilder private func details(_ formatter: SpecFormatter) -> some View {
+	private func details(_ formatter: SpecFormatter) -> some View {
 		ForEach(["screen.0.screenSize", "ram", "weight", "videoPlayback"], id: \.self) { id in
 			if group.variants.contains(where: { catalogue.row(id, for: $0)?.isKnown == true }) {
 				let label = catalogue.row(id, for: group.primary)?.label ?? id
@@ -157,7 +158,6 @@ struct DeviceArt: View {
 		Image(systemName: device.artSymbol)
 			.resizable()
 			.scaledToFit()
-			.fontWeight(.ultraLight)
 			.foregroundStyle(.secondary)
 			.accessibilityHidden(true)
 	}
@@ -172,7 +172,7 @@ struct DeviceActions: View {
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
 	let group: DeviceGroup
-	var focusedDevice: Device? = nil
+	var focusedDevice: Device?
 
 	var body: some View {
 		let currentDeviceID = catalogue.currentDevice?.id

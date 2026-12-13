@@ -2,30 +2,30 @@ import Darwin
 import Foundation
 import SwiftData
 #if os(iOS)
-import UIKit
+	import UIKit
 #endif
 
 /// Identifies the device running the app so the Devices tab icon and "Devices I Own" reflect it.
 nonisolated enum CurrentDevice {
 	static let identifier: String? = {
 		#if os(macOS)
-		var size = 0
-		guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else { return nil }
-		var buffer = [CChar](repeating: 0, count: size)
-		guard sysctlbyname("hw.model", &buffer, &size, nil, 0) == 0 else { return nil }
-		let value = String(decoding: buffer.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
-		return value.isEmpty ? nil : value
+			var size = 0
+			guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else { return nil }
+			var buffer = [CChar](repeating: 0, count: size)
+			guard sysctlbyname("hw.model", &buffer, &size, nil, 0) == 0 else { return nil }
+			let value = String(decoding: buffer.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
+			return value.isEmpty ? nil : value
 		#else
-		var info = utsname()
-		uname(&info)
-		let machine = withUnsafeBytes(of: &info.machine) { raw in
-			let bytes = raw.prefix { $0 != 0 }
-			return String(decoding: bytes, as: UTF8.self)
-		}
-		if ["i386", "x86_64", "arm64"].contains(machine) {
-			return ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"]
-		}
-		return machine.isEmpty ? nil : machine
+			var info = utsname()
+			uname(&info)
+			let machine = withUnsafeBytes(of: &info.machine) { raw in
+				let bytes = raw.prefix { $0 != 0 }
+				return String(decoding: bytes, as: UTF8.self)
+			}
+			if ["i386", "x86_64", "arm64"].contains(machine) {
+				return ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"]
+			}
+			return machine.isEmpty ? nil : machine
 		#endif
 	}()
 
@@ -43,9 +43,9 @@ nonisolated enum CurrentDevice {
 		guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return nil }
 		let matches = catalogue.devices.filter { device in
 			guard let spec = device.specs["modelIdentifier"] else { return false }
-			let texts = [spec.note].compactMap { $0 } + (spec.evidence?.map(\.quote) ?? [])
+			let texts = [spec.note].compactMap(\.self) + (spec.evidence?.map(\.quote) ?? [])
 			return texts.contains { text in
-				let range = NSRange(text.startIndex..<text.endIndex, in: text)
+				let range = NSRange(text.startIndex ..< text.endIndex, in: text)
 				return regex.firstMatch(in: text, range: range) != nil
 			}
 		}
@@ -62,9 +62,9 @@ nonisolated enum CurrentDevice {
 			}
 		}
 		#if os(macOS)
-		return "macbook.gen2"
+			return "macbook.gen2"
 		#else
-		return UIDevice.current.userInterfaceIdiom == .pad ? "ipad.gen2" : "iphone.gen3"
+			return UIDevice.current.userInterfaceIdiom == .pad ? "ipad.gen2" : "iphone.gen3"
 		#endif
 	}
 
@@ -89,10 +89,10 @@ nonisolated enum CurrentDevice {
 			if ["iPhone14,6", "iPhone12,8"].contains(identifier) || (major <= 10 && !["iPhone10,3", "iPhone10,6"].contains(identifier)) {
 				return "iphone.gen1"
 			}
-			if ["iPhone10,3", "iPhone10,6", "iPhone14,2", "iPhone14,3", "iPhone14,4", "iPhone14,5", "iPhone14,7", "iPhone14,8", "iPhone17,5", "iPhone18,5"].contains(identifier) || (11...13).contains(major) {
+			if ["iPhone10,3", "iPhone10,6", "iPhone14,2", "iPhone14,3", "iPhone14,4", "iPhone14,5", "iPhone14,7", "iPhone14,8", "iPhone17,5", "iPhone18,5"].contains(identifier) || (11 ... 13).contains(major) {
 				return "iphone.gen2"
 			}
-			if (15...18).contains(major) || major >= 19 {
+			if (15 ... 18).contains(major) || major >= 19 {
 				return "iphone.gen3"
 			}
 		}

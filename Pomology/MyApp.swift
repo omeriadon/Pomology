@@ -16,7 +16,7 @@ import SwiftUI
 
 	init() {
 		#if os(macOS)
-		NSWindow.allowsAutomaticWindowTabbing = false
+			NSWindow.allowsAutomaticWindowTabbing = false
 		#endif
 	}
 
@@ -25,14 +25,14 @@ import SwiftUI
 			RootView()
 				.windowStyle()
 				.environment(browser)
-				#if os(macOS)
+			#if os(macOS)
 				.frame(minWidth: 941, minHeight: 589)
-				#endif
+			#endif
 		}
 		.modelContainer(savedDevices)
 		#if os(macOS)
-		.defaultSize(width: 1100, height: 720)
-		.windowResizability(.contentMinSize)
+			.defaultSize(width: 1100, height: 720)
+			.windowResizability(.contentMinSize)
 		#endif
 
 		WindowGroup("Device", id: "device", for: String.self) { $deviceID in
@@ -47,15 +47,15 @@ import SwiftUI
 		}
 		.modelContainer(savedDevices)
 		#if os(macOS)
-		.defaultSize(width: 620, height: 760)
+			.defaultSize(width: 620, height: 760)
 		#endif
 
 		#if os(macOS)
-		Settings {
-			MacSettingsView()
-				.windowStyle()
-				.modelContainer(savedDevices)
-		}
+			Settings {
+				MacSettingsView()
+					.windowStyle()
+					.modelContainer(savedDevices)
+			}
 		#endif
 	}
 }

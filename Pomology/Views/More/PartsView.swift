@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ChipsView: View {
 	@Environment(\.catalogue) private var catalogue
-	var selection: Binding<Route?>? = nil
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		Group {
@@ -23,7 +23,7 @@ struct ChipsView: View {
 		.toolbarTitleDisplayMode(.inline)
 	}
 
-	@ViewBuilder private func sections(selectable: Bool) -> some View {
+	private func sections(selectable: Bool) -> some View {
 		ForEach(Part.Kind.chipKinds) { kind in
 			let parts = catalogue.parts(kind)
 			if !parts.isEmpty {
@@ -77,7 +77,7 @@ struct AccessoriesView: View {
 struct AccessoryCategoryView: View {
 	@Environment(\.catalogue) private var catalogue
 	let kind: Part.Kind
-	var selection: Binding<Route?>? = nil
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		let parts = catalogue.parts(kind)
@@ -109,7 +109,7 @@ struct AccessoryCategoryView: View {
 		.toolbarTitleDisplayMode(.inline)
 	}
 
-	@ViewBuilder private func rows(_ parts: [Part], selectable: Bool) -> some View {
+	private func rows(_ parts: [Part], selectable: Bool) -> some View {
 		ForEach(parts) { part in
 			let route = Route.part(part.id)
 			let row = LabeledContent(part.name) {

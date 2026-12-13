@@ -15,5 +15,6 @@ for file in files where file.pathExtension == "json" {
 		}
 	}
 }
+
 print(missing == 0 ? "All symbols exist" : "\(missing) missing")
 exit(missing == 0 ? 0 : 1)

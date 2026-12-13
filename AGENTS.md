@@ -4,6 +4,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 
 ## Rules
 
+- Never build with `xcodebuild`.
 - Never run `xcodegen` or any other project generator. Edit `Pomology.xcodeproj` the way Xcode would. New files inside `Pomology/` are picked up automatically.
 - Never invent a spec. Unknown is `null`, never `false`.
 - Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift.
@@ -31,4 +32,4 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 
 - Data: `cd Tools && bun install && bun run validate && bun test`
 - Quotes: `python3 Tools/check_quotes.py` and `swift Tools/check_symbols.swift`
-- App: build the `Pomology` scheme for both macOS and iOS.
+- App: don't build it from the command line. Leave building to the person you're working for.

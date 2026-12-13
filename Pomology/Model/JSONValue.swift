@@ -22,28 +22,28 @@ nonisolated enum JSONValue: Decodable, Hashable, Sendable {
 		} else if let value = try? container.decode([JSONValue].self) {
 			self = .array(value)
 		} else {
-			self = .object(try container.decode([String: JSONValue].self))
+			self = try .object(container.decode([String: JSONValue].self))
 		}
 	}
 
-	var number: Double? { if case .number(let value) = self { value } else { nil } }
-	var string: String? { if case .string(let value) = self { value } else { nil } }
-	var bool: Bool? { if case .bool(let value) = self { value } else { nil } }
+	var number: Double? { if case let .number(value) = self { value } else { nil } }
+	var string: String? { if case let .string(value) = self { value } else { nil } }
+	var bool: Bool? { if case let .bool(value) = self { value } else { nil } }
 
 	/// The strings in a list, or a single string as a list of one.
 	var strings: [String] {
 		switch self {
-		case .string(let value): [value]
-		case .array(let values): values.compactMap(\.string)
-		default: []
+			case let .string(value): [value]
+			case let .array(values): values.compactMap(\.string)
+			default: []
 		}
 	}
 
 	var numbers: [Double] {
 		switch self {
-		case .number(let value): [value]
-		case .array(let values): values.compactMap(\.number)
-		default: []
+			case let .number(value): [value]
+			case let .array(values): values.compactMap(\.number)
+			default: []
 		}
 	}
 }
