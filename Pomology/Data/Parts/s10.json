@@ -1,0 +1,52 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s10",
+	"type": "chip",
+	"name": "S10",
+	"summary": "Apple's S10 chip for Apple Watch, with a 64-bit dual-core processor and a 4-core Neural Engine.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 11 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125093",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S10 chip with 64‑bit dual-core processor"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": null,
+			"note": "Apple doesn't split the cores by type."
+		},
+		"gpuCores": {
+			"value": null,
+			"note": "Apple doesn't say."
+		},
+		"neuralEngine": {
+			"value": "4-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": null,
+			"note": "Apple doesn't say."
+		},
+		"memoryBandwidth": {
+			"value": null,
+			"note": "Apple doesn't say."
+		}
+	}
+}

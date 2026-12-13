@@ -1,0 +1,788 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-mini-a20-pro",
+	"category": "ipad",
+	"name": "iPad mini (A20 Pro)",
+	"line": "mini",
+	"predecessor": "ipad-mini-a17-pro",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad mini (A20 Pro) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149482",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple gives iPad mini its biggest update ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-13"
+		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-13"
+		},
+		"apple-pencils": {
+			"title": "Apple Pencil compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108937",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles.rectangle.stack",
+			"text": "8.5-inch OLED display, with peak brightness more than 2x the previous iPad mini"
+		},
+		{
+			"symbol": "drop",
+			"text": "IP67 water and dust resistance"
+		},
+		{
+			"symbol": "wifi",
+			"text": "N1 wireless chip adds Wi-Fi 7, Bluetooth 6 and Thread"
+		},
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "C2 cellular modem, up to 50 per cent faster cellular data"
+		},
+		{
+			"symbol": "camera",
+			"text": "12MP Centre Stage camera moves to the landscape edge"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-10-27",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "27 October 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-11-06",
+			"note": "Pre-orders began 29 October 2026.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting Friday, 6 November"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1099
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iPad mini starts at RRP A$1,099 inc. GST for the Wi-Fi model"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 1349
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$1,349 inc. GST for the Wi-Fi + Cellular model"
+				}
+			]
+		},
+		"height": {
+			"value": 195.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 195.3 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 132.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 132.6 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 5.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 5.4 mm"
+				}
+			]
+		},
+		"weight": {
+			"value": 255,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 255 grams"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 263,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 263 grams"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"waterRating": {
+			"value": "IP67",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP67 (maximum depth of 1 metre for up to 30 minutes)"
+				}
+			]
+		},
+		"waterDepth": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "maximum depth of 1 metre for up to 30 minutes"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "Touch ID",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Fingerprint identity sensor built into the top button"
+				}
+			]
+		},
+		"chip": {
+			"value": "a20-pro",
+			"variant": "5-core-cpu-7-core-gpu",
+			"note": "For 128GB and 256GB. The 512GB model has a 6-core CPU with 2 super cores and 4 efficiency cores, and a Dual 16-core Neural Engine.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A20 Pro chip"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "5-core CPU with 2 super cores and 3 efficiency cores"
+				}
+			]
+		},
+		"ram": {
+			"value": null,
+			"note": "Apple doesn't publish it. Xcode 27.2 is reported to list 12GB, but every report traces back to that one listing."
+		},
+		"storage": {
+			"value": [
+				128,
+				256,
+				512
+			],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "128GB"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "256GB"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "512GB"
+				}
+			]
+		},
+		"modem": {
+			"value": "c2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple C2 cellular modem"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "Apple names no thermal system."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				1
+			],
+			"note": "One rear camera. Apple lists only digital zoom beyond it, up to 5x.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Wide camera, ƒ/1.8 aperture"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
+				}
+			]
+		},
+		"maxFrameRate4K": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
+				}
+			]
+		},
+		"landscapeFrontCamera": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Landscape 12MP Center Stage camera"
+				}
+			]
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Centre Stage"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"note": "Apple calls it Acoustic Display. The speakers option has no entry for that name, so it's recorded as stereo.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo audio using Acoustic Display"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual microphones for calls, video recording and audio recording"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 10 hours of surfing the web on Wi-Fi or watching video"
+				}
+			]
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 9 hours of surﬁng the web using a mobile data network"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": 30,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 50% charge in 30 minutes with a 35W adapter or higher (available separately)"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 35,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 50% charge in 30 minutes with a 35W adapter or higher (available separately)"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 18.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 18.9-watt-hour rechargeable lithium-polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C port with support for:"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 3 (up to 10 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 7 (802.11be) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G (sub-6 GHz) and Gigabit LTE, with 4x4 MIMO",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5G (sub-6 GHz) with 4x4 MIMO"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit LTE with 4x4 MIMO"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"eSIM"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "iPad mini uses advanced eSIM technology for more convenience and security (not compatible with physical SIM cards)"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to 4K resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to 4K resolution at 60Hz"
+				}
+			]
+		},
+		"fullExternalDisplay": {
+			"value": true,
+			"note": "From iPadOS 27.2.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iPad mini also supports extended display mode when connected to an external display"
+				}
+			]
+		},
+		"pencils": {
+			"value": [
+				"apple-pencil-pro",
+				"apple-pencil-usb-c"
+			],
+			"evidence": [
+				{
+					"source": "apple-pencils",
+					"quote": "iPad mini (A17 Pro and A20 Pro)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Pencil hover"
+				}
+			]
+		},
+		"smartConnector": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Smart Connector"
+				}
+			]
+		},
+		"keyboards": {
+			"value": [],
+			"note": "Apple makes no keyboard for iPad mini.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Supports Magic Keyboard for iPad Pro"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iPadOS 27",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The new iPad mini is powered by iPadOS 27"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iPadOS 27",
+			"evidence": [
+				{
+					"source": "apple-ipados",
+					"quote": "iPad mini (A20 Pro)"
+				},
+				{
+					"source": "apple-ipados",
+					"quote": "iPadOS 27"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": null,
+			"note": "Apple doesn't publish it, and no two sources give it yet."
+		},
+		"modelNumbers": {
+			"value": [
+				"A3595",
+				"A3596"
+			],
+			"note": "A3597 is sold only in China mainland, so it's left out.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A3595 on iPad mini (A20 Pro)"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A3596 on iPad mini (A20 Pro) Wi-Fi + Cellular"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 8.5,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "8.5″"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2316,
+						1512
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2316-by-1512 resolution at 326 ppi"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 326,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2316-by-1512 resolution at 326 ppi"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple gives no maximum refresh rate. Its compare page leaves ProMotion blank."
+				},
+				"brightnessTypical": {
+					"value": 600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SDR brightness: 600 nits max"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": 1200,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "XDR brightness: 600 nits max full screen, 1200 nits peak (HDR content only)"
+						}
+					]
+				},
+				"brightnessMinimum": {
+					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1 nit minimum brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide colour (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Fully laminated"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": true,
+					"note": "256GB and 512GB only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Nano-texture display glass option on 256GB and 512GB models"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "wide",
+			"name": "Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "12MP Wide camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "Landscape 12MP Center Stage camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Landscape 12MP Center Stage camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Midnight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "starlight",
+			"name": "Starlight",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The eighth-generation iPad Mini, stylized and marketed as the iPad mini (A20 Pro), is a tablet computer in the iPad Mini line, part of the larger iPad line developed and marketed by Apple. It was announced on October 26, 2026, the same day its predecessor, the seventh-generation iPad Mini, was discontinued, and it was released on November 6, 2026.",
+		"url": "https://en.wikipedia.org/wiki/IPad_Mini_(A20_Pro)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389796805"
+	}
+}

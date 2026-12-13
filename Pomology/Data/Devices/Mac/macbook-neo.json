@@ -1,0 +1,785 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-neo",
+	"category": "mac",
+	"name": "MacBook Neo",
+	"line": "macbook-neo",
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Neo - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126322",
+			"checked": "2026-12-13"
+		},
+		"apple-news": {
+			"title": "Say hello to MacBook Neo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/03/say-hello-to-macbook-neo/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify-macbook-pro": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-13"
+		},
+		"apple-macos-27": {
+			"title": "macOS 27 Golden Gate is compatible with these computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127255",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "dollarsign.circle",
+			"text": "Starts at RRP A$899, a breakthrough price"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A18 Pro chip, with a 6-core CPU and 5-core GPU"
+		},
+		{
+			"symbol": "display",
+			"text": "13-inch Liquid Retina display with 500 nits of brightness"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 16 hours of battery life on a single charge"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "Aluminium design in four colours: blush, indigo, silver and citrus"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-03-05",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "05 March 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-03-11",
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "starting Wednesday, 11 March"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 899
+			},
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "MacBook Neo starts at RRP A$899 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "an all-new laptop that delivers the magic of the Mac"
+				}
+			]
+		},
+		"height": {
+			"value": 12.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.27 cm (0.50 inch)"
+				}
+			]
+		},
+		"width": {
+			"value": 297.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 29.75 cm (11.71 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 206.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 20.64 cm (8.12 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1230,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.23 kg (2.7 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "featuring a durable aluminium enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"note": "Only the 512GB model has Touch ID. The 256GB model doesn't, according to Apple's compare page.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Touch ID (512GB model)"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't say."
+		},
+		"forceTouchTrackpad": {
+			"value": null,
+			"note": "Apple describes a Multi-Touch trackpad and doesn't name Force Touch."
+		},
+		"chip": {
+			"value": "a18-pro",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple A18 Pro chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't name a wireless networking chip."
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"fanless": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "MacBook Neo is also fanless, so it runs completely silent."
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"centreStage": {
+			"value": null,
+			"note": "Apple lists only a 1080p FaceTime HD camera, and doesn't mention Center Stage."
+		},
+		"deskView": {
+			"value": null,
+			"note": "Apple lists only a 1080p FaceTime HD camera, and doesn't mention Desk View."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"note": "Apple calls it a dual-speaker sound system, and Stereo is the closest option.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual-speaker sound system"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual-mic array with directional beamforming"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 16,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 16 hours video streaming"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 11,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 11 hours wireless web"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple's tech specs page gives no time."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't mention fast charging."
+		},
+		"batteryEnergy": {
+			"value": 36.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 36.5‑watt‑hour lithium‑ion battery"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 10,
+			"note": "The USB 3 port. The other USB-C port is USB 2, up to 480 Mbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 3 (up to 10 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's tech specs and compare pages don't mention Thread."
+		},
+		"externalDisplays": {
+			"value": 1,
+			"note": "Only the USB 3 port supports an external display.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to a native resolution of 4K at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to a native resolution of 4K at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "No Thunderbolt. Its two ports are USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 2,
+			"note": "One USB 3 port (up to 10 Gbps) and one USB 2 port (up to 480 Mbps). Both charge.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": false,
+			"note": "Apple's list of ports has no MagSafe. It charges through its USB-C ports.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't say."
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One USB 3 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One USB 2 (USB-C) port with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 26",
+			"evidence": [
+				{
+					"source": "apple-news",
+					"quote": "Completing the MacBook Neo experience is macOS Tahoe"
+				},
+				{
+					"source": "apple-identify-macbook-pro",
+					"quote": "macOS Tahoe 26"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-macos-27",
+					"quote": "macOS 27 Golden Gate"
+				},
+				{
+					"source": "apple-macos-27",
+					"quote": "MacBook Neo (13-inch, A18 Pro)"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": null,
+			"note": "Apple has no identify page for MacBook Neo."
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's pages give no model numbers."
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.0-inch (diagonal) LED-backlit display with IPS technology"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2408,
+						1506
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2408-by-1506 native resolution at 219 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 219,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2408-by-1506 native resolution at 219 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's tech specs page doesn't give a refresh rate."
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple gives no HDR brightness."
+				},
+				"brightnessOutdoor": {
+					"value": null,
+					"note": "Apple gives no outdoor brightness."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple's tech specs and compare pages don't say."
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-news",
+							"quote": "an anti-reflective coating provides a comfortable viewing experience"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "sRGB",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "sRGB colour"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple's compare page leaves this blank.",
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's tech specs and compare pages don't mention a nano-texture option."
+				},
+				"cutout": {
+					"value": null,
+					"note": "Apple's tech specs and compare pages don't say."
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "Apple gives no megapixel count."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "5-core-gpu",
+			"name": "6-core CPU, 5-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [],
+					"note": "Apple's tech specs page lists no configurable memory.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB unified memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256,
+						512
+					],
+					"note": "Touch ID comes only with the 512GB model.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [],
+					"note": "Apple's tech specs page lists no configurable storage.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 899
+					},
+					"evidence": [
+						{
+							"source": "apple-news",
+							"quote": "MacBook Neo starts at RRP A$899 inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						20
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"note": "Apple lists no other adapter.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-news",
+					"quote": "featuring a durable aluminium enclosure"
+				}
+			]
+		},
+		{
+			"id": "blush",
+			"name": "Blush",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Blush"
+				},
+				{
+					"source": "apple-news",
+					"quote": "featuring a durable aluminium enclosure"
+				}
+			]
+		},
+		{
+			"id": "citrus",
+			"name": "Citrus",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Citrus"
+				},
+				{
+					"source": "apple-news",
+					"quote": "featuring a durable aluminium enclosure"
+				}
+			]
+		},
+		{
+			"id": "indigo",
+			"name": "Indigo",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Indigo"
+				},
+				{
+					"source": "apple-news",
+					"quote": "featuring a durable aluminium enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Neo is a laptop in the MacBook family developed by Apple. It is the first Mac to use an A-series chip previously used only in the iPhone and iPad, rather than the M-series used in other Apple silicon Macs.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Neo",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389809185"
+	}
+}
