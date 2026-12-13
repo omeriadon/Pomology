@@ -4,7 +4,7 @@
 	"id": "a20-pro",
 	"type": "chip",
 	"name": "A20 Pro",
-	"summary": "Apple's Pro iPhone chip for 2026, built on a 2-nanometre process.",
+	"summary": "Apple's Pro chip for 2026, built on a 2-nanometre process. iPad mini with 128GB or 256GB has a 5-core CPU and one Neural Engine.",
 	"predecessor": "a19-pro",
 	"sources": {
 		"apple-specs": {
@@ -18,36 +18,15 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/09/apple-unveils-iphone-duo/",
 			"checked": "2026-12-12"
+		},
+		"apple-ipad-mini": {
+			"title": "iPad mini (A20 Pro) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149482",
+			"checked": "2026-12-13"
 		}
 	},
 	"specs": {
-		"cpuCores": {
-			"value": 6,
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "6‑core CPU with 2 super cores and 4 efficiency cores"
-				}
-			]
-		},
-		"cpuLayout": {
-			"value": "2 super, 4 efficiency",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "6‑core CPU with 2 super cores and 4 efficiency cores"
-				}
-			]
-		},
-		"neuralEngine": {
-			"value": "Dual 16-core",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Dual 16‑core Neural Engine"
-				}
-			]
-		},
 		"rayTracing": {
 			"value": true,
 			"evidence": [
@@ -66,5 +45,73 @@
 				}
 			]
 		}
-	}
+	},
+	"variants": [
+		{
+			"id": "5-core-cpu-7-core-gpu",
+			"name": "5-core CPU, 7-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-ipad-mini",
+							"quote": "5-core CPU with 2 super cores and 3 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 super, 3 efficiency",
+					"evidence": [
+						{
+							"source": "apple-ipad-mini",
+							"quote": "5-core CPU with 2 super cores and 3 efficiency cores"
+						}
+					]
+				},
+				"neuralEngine": {
+					"value": "16-core",
+					"evidence": [
+						{
+							"source": "apple-ipad-mini",
+							"quote": "16-core Neural Engine"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6-core-cpu-7-core-gpu",
+			"name": "6-core CPU, 7-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6‑core CPU with 2 super cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 super, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6‑core CPU with 2 super cores and 4 efficiency cores"
+						}
+					]
+				},
+				"neuralEngine": {
+					"value": "Dual 16-core",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual 16‑core Neural Engine"
+						}
+					]
+				}
+			}
+		}
+	]
 }

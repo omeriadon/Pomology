@@ -204,6 +204,7 @@ function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, er
 const macFormFactors: Record<string, string> = {
 	"macbook-air": "Laptop",
 	"macbook-pro": "Laptop",
+	"macbook-neo": "Laptop",
 	imac: "All-in-One",
 	"mac-mini": "Desktop",
 	"mac-studio": "Desktop",
@@ -239,15 +240,27 @@ function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string
 	for (const c of f.configurations) {
 		const value = (key: string) => c.specs[key]?.value;
 		for (const [standard, toOrder] of [["memory", "memoryToOrder"], ["storageOptions", "storageToOrder"]]) {
-			const smallest = Math.min(...(value(standard) ?? []));
+			// A chip version that's configure-to-order only has no standard sizes, so all of its sizes are to order.
+			if (value(standard)?.length === 0) {
+				if (value(toOrder)?.length === 0) fail(`configuration ${c.id}: "${standard}" and "${toOrder}" can't both be empty`);
+				if (value("startingPrice")) fail(`configuration ${c.id}: it has no standard ${standard}, so it has no starting price`);
+				continue;
+			}
+			if (!value(standard)) continue; // Unknown standard sizes, so there's nothing to compare with.
+			const smallest = Math.min(...value(standard));
 			for (const size of value(toOrder) ?? []) {
 				if (size <= smallest || value(standard)?.includes(size)) fail(`configuration ${c.id}: ${size} in ${toOrder} must be larger than the smallest ${standard} and not one of them`);
 			}
 		}
 	}
-	const prices = f.configurations.map((c: Json) => c.specs.startingPrice?.value?.AUD);
+	const standard = f.configurations.filter((c: Json) => c.specs.memory?.value?.length !== 0);
+	const prices = standard.map((c: Json) => c.specs.startingPrice?.value?.AUD);
 	const launch = f.specs.launchPrice?.value?.AUD;
 	if (launch && prices.every(Boolean) && launch !== Math.min(...prices)) fail(`launchPrice is A$${launch}, but the cheapest configuration starts at A$${Math.min(...prices)}`);
+
+	const [thunderboltPorts, thunderbolt] = [f.specs.thunderboltPorts?.value, f.specs.thunderboltVersion?.value];
+	if (thunderboltPorts === 0 && thunderbolt && thunderbolt !== "None") fail(`has no Thunderbolt ports, so "thunderboltVersion" is None, not ${thunderbolt}`);
+	if (thunderboltPorts > 0 && thunderbolt === "None") fail('has Thunderbolt ports, so "thunderboltVersion" can\'t be None');
 
 	if (f.specs.hdmi?.value === true && !f.specs.hdmiMax) fail('has an HDMI port, so "hdmiMax" is needed');
 	if (f.specs.hdmi?.value === false && f.specs.hdmiMax) fail('has no HDMI port, so leave out "hdmiMax"');

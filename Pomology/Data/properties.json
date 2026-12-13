@@ -337,7 +337,7 @@
 				"Force Sensor",
 				"Touch Control",
 				"Digital Crown",
-				"Noise Control Button"
+				"Listening Mode Button"
 			],
 			"help": "Every control Apple lists, as Apple names them."
 		},
@@ -379,7 +379,8 @@
 			"section": "design",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"ipad"
 			],
 			"better": "higher",
 			"options": [
@@ -395,7 +396,8 @@
 			"section": "design",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"ipad"
 			],
 			"better": "higher",
 			"unit": "m"
@@ -575,7 +577,7 @@
 			"level": "advanced",
 			"better": "higher",
 			"unit": "Hz",
-			"help": "Leave unknown where Apple gives no figure. Don't assume 60."
+			"help": "Leave unknown where Apple gives no maximum. Don't assume 60. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
 			"key": "alwaysOn",
@@ -706,6 +708,7 @@
 			"options": [
 				"Retina",
 				"Liquid Retina",
+				"Super Retina XDR",
 				"Liquid Retina XDR",
 				"Ultra Retina XDR"
 			],
@@ -915,7 +918,8 @@
 			"section": "performance",
 			"level": "simple",
 			"unit": "GB",
-			"help": "Every unified memory size in Apple's standard configurations with this chip."
+			"help": "Every unified memory size in Apple's standard configurations with this chip. Empty only for a chip version that's configure-to-order only.",
+			"allowNone": true
 		},
 		{
 			"key": "memoryToOrder",
@@ -936,7 +940,8 @@
 			"section": "performance",
 			"level": "simple",
 			"unit": "GB",
-			"help": "Every SSD size in Apple's standard configurations with this chip. 1TB is 1024."
+			"help": "Every SSD size in Apple's standard configurations with this chip. 1TB is 1024. Empty only for a chip version that's configure-to-order only.",
+			"allowNone": true
 		},
 		{
 			"key": "storageToOrder",
@@ -1368,7 +1373,7 @@
 			],
 			"better": "higher",
 			"unit": "hours",
-			"help": "Folding devices: using the inner display. iPads: Apple's figure for surfing the web on Wi-Fi or watching video. Macs: Apple's Apple TV app movie playback figure."
+			"help": "Folding devices: using the inner display. iPads: Apple's figure for surfing the web on Wi-Fi or watching video. Macs: Apple's video streaming figure (Apple TV app movie playback on older pages)."
 		},
 		{
 			"key": "wirelessWeb",
@@ -2195,7 +2200,8 @@
 			"categories": [
 				"mac"
 			],
-			"better": "higher"
+			"better": "higher",
+			"allowNone": true
 		},
 		{
 			"key": "thunderboltVersion",
@@ -2209,12 +2215,13 @@
 			],
 			"better": "higher",
 			"options": [
+				"None",
 				"Thunderbolt 3",
 				"Thunderbolt / USB 4",
 				"Thunderbolt 4",
 				"Thunderbolt 5"
 			],
-			"help": "As Apple names the ports. If they differ, give the fastest and describe the rest in note."
+			"help": "As Apple names the ports. If they differ, give the fastest and describe the rest in note. None when the Mac has no Thunderbolt port."
 		},
 		{
 			"key": "usbCPorts",
@@ -2332,6 +2339,7 @@
 			],
 			"options": [
 				"Gigabit Ethernet",
+				"2.5Gb Ethernet",
 				"10Gb Ethernet"
 			],
 			"help": "Every speed offered. Empty when there's no Ethernet. Say in note which is configure-to-order, or if it's on the power adapter."
@@ -2543,8 +2551,10 @@
 			"better": "higher",
 			"options": [
 				"Ion-X Glass",
+				"Ceramic Shield 2",
 				"Sapphire Crystal"
-			]
+			],
+			"help": "What covers the display, such as Ion-X glass, Ceramic Shield 2 or sapphire crystal."
 		},
 		{
 			"key": "caseBack",
