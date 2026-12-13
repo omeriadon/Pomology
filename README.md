@@ -1,6 +1,6 @@
 # Pomology
 
-The study of apples. A native catalogue of Apple hardware for iPhone, iPad and Mac, starting with iPhones released in 2022 or later.
+The study of apples. A native catalogue of Apple hardware for iPhone, iPad and Mac, starting with iPhones released in 2022 or later. Macs start with the first Apple silicon Macs.
 
 Every value links back to the source it came from, and anything unknown says so.
 

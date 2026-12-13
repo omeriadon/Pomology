@@ -58,9 +58,11 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone` or `ipad`.
+	/// `iphone`, `ipad` or `mac`.
 	let category: String
 	let name: String
+	/// Internal grouping, such as `pro` or `mac-mini`. Never shown.
+	let line: String?
 	let predecessor: String?
 	let sources: [String: Source]
 	let whatChanged: [Change]
@@ -68,13 +70,25 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let specs: [String: Spec]
 	let screens: [SpecGroup]
 	let cameras: [SpecGroup]
+	/// Macs only: one entry for each version of the chip the Mac is sold with.
+	let configurations: [SpecGroup]?
 	let finishes: [Finish]
 	let wikipedia: WikipediaExcerpt?
 
 	var released: String? { specs["released"]?.value.string }
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
-	var symbol: String { category == "ipad" ? "ipad" : "iphone" }
+	var symbol: String {
+		switch (category, line ?? "") {
+		case ("ipad", _): "ipad"
+		case ("mac", "imac"): "desktopcomputer"
+		case ("mac", "mac-mini"): "macmini"
+		case ("mac", "mac-studio"): "macstudio"
+		case ("mac", "mac-pro"): "macpro.gen3"
+		case ("mac", _): "laptopcomputer"
+		default: "iphone"
+		}
+	}
 }
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
