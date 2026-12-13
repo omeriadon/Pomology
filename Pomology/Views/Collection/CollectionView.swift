@@ -6,14 +6,14 @@ struct CollectionView: View {
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	var selection: Binding<Route?>? = nil
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		let currentDeviceID = catalogue.currentDevice?.id
 		let owned = catalogue.devices.filter { saved.isOwned($0, currentDeviceID: currentDeviceID) }
 		let bookmarked = catalogue.groups.filter { saved.isBookmarked($0) }
 		Group {
-			if owned.isEmpty && bookmarked.isEmpty {
+			if owned.isEmpty, bookmarked.isEmpty {
 				ContentUnavailableView(
 					"Nothing in Your Collection",
 					systemImage: "rectangle.stack",

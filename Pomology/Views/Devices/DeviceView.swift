@@ -1,3 +1,4 @@
+import Defaults
 import SwiftData
 import SwiftUI
 
@@ -13,8 +14,8 @@ struct DeviceView: View {
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	@AppStorage(Setting.showsRail) private var showsRail = true
-	@AppStorage(Setting.showsWikipedia) private var showsWikipedia = true
+	@Default(.showsRail) private var showsRail
+	@Default(.showsWikipedia) private var showsWikipedia
 	@State private var currentSection: String?
 	@State private var selectedID: String
 	let device: Device
@@ -92,27 +93,27 @@ struct DeviceView: View {
 
 	@ViewBuilder private func content(for section: Section) -> some View {
 		switch section.id {
-		case "top":
-			header
-		case "whatChanged":
-			titled(section) {
-				VStack(alignment: .leading, spacing: 14) {
-					ForEach(active.whatChanged, id: \.self) { change in
-						Label {
-							Text(change.text)
-						} icon: {
-							Image(systemName: change.symbol).foregroundStyle(.tint)
+			case "top":
+				header
+			case "whatChanged":
+				titled(section) {
+					VStack(alignment: .leading, spacing: 14) {
+						ForEach(active.whatChanged, id: \.self) { change in
+							Label {
+								Text(change.text)
+							} icon: {
+								Image(systemName: change.symbol).foregroundStyle(.tint)
+							}
 						}
 					}
+					.labelReservedIconWidth(26)
 				}
-				.labelReservedIconWidth(26)
-			}
-		case "about":
-			titled(section) { about }
-		default:
-			titled(section) {
-				SpecRows(rows: catalogue.rows(for: active).filter { $0.property.section == section.id })
-			}
+			case "about":
+				titled(section) { about }
+			default:
+				titled(section) {
+					SpecRows(rows: catalogue.rows(for: active).filter { $0.property.section == section.id })
+				}
 		}
 	}
 

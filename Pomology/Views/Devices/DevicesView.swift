@@ -1,88 +1,70 @@
+import Defaults
 import SwiftData
 import SwiftUI
 
-struct DeviceCategoriesView: View {
-	@Environment(\.catalogue) private var catalogue
-
+/// The Devices tab in narrow windows. Wide windows pick the device type in the sidebar.
+struct DevicesView: View {
+	/// Reads no state, so switching device type or mode never replaces what the menus belong to.
 	var body: some View {
-		List(DeviceCategory.allCases) { category in
-			NavigationLink(value: Route.category(category)) {
-				LabeledContent {
-					Text(catalogue.groups(in: category).count, format: .number)
-						.monospaced()
-				} label: {
-					Label(category.title, systemImage: category.symbol)
+		DevicesContent()
+			.toolbarTitleDisplayMode(.inline)
+			.toolbar {
+				ToolbarItem(placement: .navigation) {
+					DeviceCategoryMenu()
+				}
+				ToolbarSpacer(.fixed, placement: .navigation)
+				ToolbarItem(placement: .navigation) {
+					DeviceModeMenu()
+				}
+				ToolbarItem(placement: .primaryAction) {
+					DevicesFilterOrAdd()
+				}
+				ToolbarItem(placement: .primaryAction) {
+					DevicesSortOrOptions()
 				}
 			}
-		}
-		.scrollContentBackground(.hidden)
-		.listStyle(.inset)
-		.scrollEdgeEffectStyle(.soft, for: .all)
-		.navigationTitle("Devices")
-		.toolbarTitleDisplayMode(.inline)
 	}
 }
 
-struct DevicesView: View {
+private struct DevicesContent: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	@AppStorage(Setting.devicesMode) private var mode = DevicesMode.list
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
-	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
-	let category: DeviceCategory
+	@Default(.devicesMode) private var mode
 
 	var body: some View {
 		@Bindable var browser = browser
+		let category = browser.category
 		let groups = browser.results(in: catalogue, saved: saved, category: category)
 		ZStack {
-			switch mode {
-			case .list:
-				deviceContent(groups) { DeviceList(groups: groups) }
-					.transition(.blurOpacity)
-			case .table:
-				deviceContent(groups) { DeviceTable(groups: groups, category: category) }
-					.transition(.blurOpacity)
-			case .compare:
-				CompareView(category: category)
-					.transition(.blurOpacity)
+			ZStack {
+				switch mode {
+					case .list:
+						deviceContent(groups) { DeviceList(groups: groups) }
+							.transition(.blurOpacity)
+					case .table:
+						deviceContent(groups) { DeviceTable(groups: groups, category: category) }
+							.transition(.blurOpacity)
+					case .compare:
+						CompareView(category: category)
+							.transition(.blurOpacity)
+				}
 			}
+			.id(category)
+			.transition(.blurOpacity)
 		}
 		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: mode)
-		.navigationTitle(category.title)
-		.toolbarTitleDisplayMode(.inline)
+		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: category)
 		.searchable(
 			text: mode == .compare ? $browser.compareSearch : $browser.search,
 			prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
 		)
+		.haptic(.selection, trigger: category)
 		.haptic(.selection, trigger: mode)
-		.haptic(.selection, trigger: showsAdvanced)
-		.haptic(.selection, trigger: differencesOnly)
-		.haptic(.selection, trigger: highlightsBetter)
-		.toolbar {
-			DeviceModePicker(mode: $mode)
-
-			ToolbarItemGroup(placement: .primaryAction) {
-				if mode == .compare {
-					CompareAddMenu(category: category)
-						.disabled(!browser.canCompareMore(for: category))
-					CompareOptionsMenu(
-						category: category,
-						differencesOnly: $differencesOnly,
-						showsAdvanced: $showsAdvanced,
-						highlightsBetter: $highlightsBetter
-					)
-				} else {
-					FilterMenu(category: category)
-					DeviceListOptionsMenu(showsAdvanced: $showsAdvanced)
-				}
-			}
-		}
 	}
 
-	@ViewBuilder private func deviceContent<Content: View>(_ groups: [DeviceGroup], @ViewBuilder content: () -> Content) -> some View {
+	@ViewBuilder private func deviceContent(_ groups: [DeviceGroup], @ViewBuilder content: () -> some View) -> some View {
 		if groups.isEmpty {
 			DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 		} else {
@@ -91,11 +73,37 @@ struct DevicesView: View {
 	}
 }
 
+private struct DevicesFilterOrAdd: View {
+	@Environment(Browser.self) private var browser
+	@Default(.devicesMode) private var mode
+
+	var body: some View {
+		if mode == .compare {
+			CompareAddMenu(category: browser.category)
+				.disabled(!browser.canCompareMore(for: browser.category))
+		} else {
+			FilterMenu(category: browser.category)
+		}
+	}
+}
+
+private struct DevicesSortOrOptions: View {
+	@Environment(Browser.self) private var browser
+	@Default(.devicesMode) private var mode
+
+	var body: some View {
+		if mode == .compare {
+			CompareOptionsMenu(category: browser.category)
+		} else {
+			SortMenu()
+		}
+	}
+}
+
 struct DeviceCategoryContentColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
 	let category: DeviceCategory
 	@Binding var selection: Route?
 
@@ -112,11 +120,10 @@ struct DeviceCategoryContentColumn: View {
 		.navigationTitle(category.title)
 		.toolbarTitleDisplayMode(.inline)
 		.searchable(text: $browser.search, prompt: Text("Name, chip or colour"))
-		.haptic(.selection, trigger: showsAdvanced)
 		.toolbar {
 			ToolbarItemGroup(placement: .primaryAction) {
 				FilterMenu(category: category)
-				DeviceListOptionsMenu(showsAdvanced: $showsAdvanced)
+				SortMenu()
 			}
 		}
 	}
@@ -127,10 +134,7 @@ struct DeviceCategoryDetailColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	@AppStorage(Setting.devicesMode) private var mode = DevicesMode.list
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
-	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
+	@Default(.devicesMode) private var mode
 	@State private var path = NavigationPath()
 	let category: DeviceCategory
 	@Binding var selection: Route?
@@ -142,39 +146,34 @@ struct DeviceCategoryDetailColumn: View {
 		NavigationStack(path: $path) {
 			ZStack {
 				switch mode {
-				case .list:
-					Group {
-						if let selected {
-							DeviceView(device: selected)
-								.id(catalogue.group(selected.id)?.id ?? selected.id)
-						} else {
-							ContentUnavailableView("Select a Device", systemImage: category.symbol)
-						}
-					}
-					.transition(.blurOpacity)
-				case .table:
-					DeviceTable(groups: groups, category: category)
-						.navigationTitle(category.title)
-						.toolbarTitleDisplayMode(.inline)
-						.transition(.blurOpacity)
-				case .compare:
-					CompareView(category: category)
-						.navigationTitle("Compare")
-						.toolbarTitleDisplayMode(.inline)
-						.searchable(text: $browser.compareSearch, prompt: Text("Search specs"))
-						.toolbar {
-							ToolbarItemGroup(placement: .primaryAction) {
-								CompareAddMenu(category: category)
-									.disabled(!browser.canCompareMore(for: category))
-								CompareOptionsMenu(
-									category: category,
-									differencesOnly: $differencesOnly,
-									showsAdvanced: $showsAdvanced,
-									highlightsBetter: $highlightsBetter
-								)
+					case .list:
+						Group {
+							if let selected {
+								DeviceView(device: selected)
+									.id(catalogue.group(selected.id)?.id ?? selected.id)
+							} else {
+								ContentUnavailableView("Select a Device", systemImage: category.symbol)
 							}
 						}
 						.transition(.blurOpacity)
+					case .table:
+						DeviceTable(groups: groups, category: category)
+							.navigationTitle(category.title)
+							.toolbarTitleDisplayMode(.inline)
+							.transition(.blurOpacity)
+					case .compare:
+						CompareView(category: category)
+							.navigationTitle("Compare")
+							.toolbarTitleDisplayMode(.inline)
+							.searchable(text: $browser.compareSearch, prompt: Text("Search specs"))
+							.toolbar {
+								ToolbarItemGroup(placement: .primaryAction) {
+									CompareAddMenu(category: category)
+										.disabled(!browser.canCompareMore(for: category))
+									CompareOptionsMenu(category: category)
+								}
+							}
+							.transition(.blurOpacity)
 				}
 			}
 			.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: mode)
@@ -184,9 +183,6 @@ struct DeviceCategoryDetailColumn: View {
 			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 		.haptic(.selection, trigger: mode)
-		.haptic(.selection, trigger: showsAdvanced)
-		.haptic(.selection, trigger: differencesOnly)
-		.haptic(.selection, trigger: highlightsBetter)
 		.onChange(of: selection) { _, newValue in
 			guard case .device = newValue else { return }
 			path = NavigationPath()
@@ -196,7 +192,7 @@ struct DeviceCategoryDetailColumn: View {
 
 	private func resolvedDevice(in groups: [DeviceGroup]) -> Device? {
 		let currentDeviceID = catalogue.currentDevice?.id
-		if case .device(let id) = selection, let group = catalogue.group(id), group.category == category.rawValue {
+		if case let .device(id) = selection, let group = catalogue.group(id), group.category == category.rawValue {
 			if id != group.primary.id, let exact = group.variant(id: id) {
 				return exact
 			}
@@ -223,6 +219,57 @@ private struct DeviceModePicker: ToolbarContent {
 	}
 }
 
+private struct DeviceCategoryMenu: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@Environment(Browser.self) private var browser
+
+	var body: some View {
+		Menu {
+			Picker("Device Type", selection: Binding {
+				browser.category
+			} set: { category in
+				withAnimation(reduceMotion ? nil : .smooth(duration: 0.28)) {
+					browser.sidebarSelection = .category(category)
+				}
+			}) {
+				ForEach(DeviceCategory.allCases) { category in
+					Label(category.title, systemImage: category.symbol).tag(category)
+				}
+			}
+			.pickerStyle(.inline)
+		} label: {
+			// Not a Label: the toolbar would drop the name.
+			HStack(spacing: 6) {
+				Image(systemName: browser.category.symbol)
+					.contentTransition(.symbolEffect(.replace))
+				Text(browser.category.title)
+					.contentTransition(.interpolate)
+			}
+			.fixedSize()
+		}
+	}
+}
+
+private struct DeviceModeMenu: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@Default(.devicesMode) private var mode
+
+	var body: some View {
+		Menu {
+			Picker("View", selection: $mode.animation(reduceMotion ? nil : .smooth(duration: 0.28))) {
+				ForEach(DevicesMode.allCases) { option in
+					Label(option.title, systemImage: option.symbol).tag(option)
+				}
+			}
+			.pickerStyle(.inline)
+		} label: {
+			Label(mode.title, systemImage: mode.symbol)
+				.labelStyle(.iconOnly)
+				.contentTransition(.symbolEffect(.replace))
+		}
+	}
+}
+
 private struct DevicesEmptyView: View {
 	let isFiltering: Bool
 	let clearFilters: () -> Void
@@ -238,23 +285,16 @@ private struct DevicesEmptyView: View {
 	}
 }
 
-private struct DeviceListOptionsMenu: View {
+private struct SortMenu: View {
 	@Environment(Browser.self) private var browser
-	@Binding var showsAdvanced: Bool
 
 	var body: some View {
-		Menu("Options", systemImage: "ellipsis") {
-			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
-			Menu("Sort By", systemImage: "arrow.up.arrow.down") {
-				sortOption("Newest First", rowID: "released", order: .reverse)
-				sortOption("Oldest First", rowID: "released", order: .forward)
-				sortOption("Name (A–Z)", rowID: "name", order: .forward)
-				sortOption("Name (Z–A)", rowID: "name", order: .reverse)
-			}
+		Menu("Sort By", systemImage: "arrow.up.arrow.down") {
+			sortOption("Newest First", rowID: "released", order: .reverse)
+			sortOption("Oldest First", rowID: "released", order: .forward)
+			sortOption("Name (A–Z)", rowID: "name", order: .forward)
+			sortOption("Name (Z–A)", rowID: "name", order: .reverse)
 		}
-		#if os(iOS)
-		.menuActionDismissBehavior(.disabled)
-		#endif
 	}
 
 	private func sortOption(_ title: String, rowID: String, order: SortOrder) -> some View {
@@ -269,10 +309,10 @@ private struct DeviceListOptionsMenu: View {
 
 private struct CompareOptionsMenu: View {
 	@Environment(Browser.self) private var browser
+	@Default(.differencesOnly) private var differencesOnly
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.highlightsBetter) private var highlightsBetter
 	let category: DeviceCategory
-	@Binding var differencesOnly: Bool
-	@Binding var showsAdvanced: Bool
-	@Binding var highlightsBetter: Bool
 
 	var body: some View {
 		Menu("Options", systemImage: "ellipsis") {
@@ -289,6 +329,9 @@ private struct CompareOptionsMenu: View {
 		#if os(iOS)
 		.menuActionDismissBehavior(.disabled)
 		#endif
+		.haptic(.selection, trigger: differencesOnly)
+		.haptic(.selection, trigger: showsAdvanced)
+		.haptic(.selection, trigger: highlightsBetter)
 	}
 }
 

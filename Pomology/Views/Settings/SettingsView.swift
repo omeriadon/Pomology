@@ -1,3 +1,4 @@
+import Defaults
 import SwiftData
 import SwiftUI
 
@@ -5,68 +6,62 @@ struct SettingsView: View {
 	var body: some View {
 		Form {
 			GeneralSettingsSection()
-			ThemeSettingsSection()
 			CompareSettingsSection()
 			DevicePagesSettingsSection()
 			#if os(iOS)
-			HapticsSettingsSection()
+				HapticsSettingsSection()
 			#endif
 			ClearBookmarksSection()
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.formStyle(.grouped)
-		.navigationTitle("Settings")
+		.toolbarTitleView("Settings")
 		.toolbarTitleDisplayMode(.inline)
 	}
 }
 
 #if os(macOS)
-struct MacSettingsView: View {
-	var body: some View {
-		TabView {
-			Tab("General", systemImage: "gearshape") {
-				Form {
-					GeneralSettingsSection()
-					ThemeSettingsSection()
-					ClearBookmarksSection()
+	struct MacSettingsView: View {
+		var body: some View {
+			TabView {
+				Tab("General", systemImage: "gearshape") {
+					Form {
+						GeneralSettingsSection()
+						ClearBookmarksSection()
+					}
+					.formStyle(.grouped)
+					.scrollContentBackground(.hidden)
+					.scrollEdgeEffectStyle(.soft, for: .all)
 				}
-				.formStyle(.grouped)
-				.scrollContentBackground(.hidden)
-				.scrollEdgeEffectStyle(.soft, for: .all)
-			}
-			Tab("Compare", systemImage: "square.split.2x1") {
-				Form {
-					CompareSettingsSection()
+				Tab("Compare", systemImage: "square.split.2x1") {
+					Form {
+						CompareSettingsSection()
+					}
+					.formStyle(.grouped)
+					.scrollContentBackground(.hidden)
+					.scrollEdgeEffectStyle(.soft, for: .all)
 				}
-				.formStyle(.grouped)
-				.scrollContentBackground(.hidden)
-				.scrollEdgeEffectStyle(.soft, for: .all)
-			}
-			Tab("Device Pages", systemImage: "doc.text") {
-				Form {
-					DevicePagesSettingsSection()
+				Tab("Device Pages", systemImage: "doc.text") {
+					Form {
+						DevicePagesSettingsSection()
+					}
+					.formStyle(.grouped)
+					.scrollContentBackground(.hidden)
+					.scrollEdgeEffectStyle(.soft, for: .all)
 				}
-				.formStyle(.grouped)
-				.scrollContentBackground(.hidden)
-				.scrollEdgeEffectStyle(.soft, for: .all)
 			}
+			.frame(width: 460, height: 380)
 		}
-		.frame(width: 460, height: 380)
 	}
-}
 #endif
 
 private struct GeneralSettingsSection: View {
-	@AppStorage(Setting.devicesMode) private var devicesMode = DevicesMode.list
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.units) private var units = UnitSystem.metric
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.units) private var units
 
 	var body: some View {
 		Section("General") {
-			Picker("View Devices As", selection: $devicesMode) {
-				ForEach(DevicesMode.allCases) { Text($0.title).tag($0) }
-			}
 			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
 			Picker("Units", selection: $units) {
 				ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
@@ -75,21 +70,9 @@ private struct GeneralSettingsSection: View {
 	}
 }
 
-private struct ThemeSettingsSection: View {
-	@AppStorage(Setting.theme) private var theme = Theme.system
-
-	var body: some View {
-		Section("Appearance") {
-			Picker("Theme", selection: $theme) {
-				ForEach(Theme.allCases) { Text($0.title).tag($0) }
-			}
-		}
-	}
-}
-
 private struct CompareSettingsSection: View {
-	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
-	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
+	@Default(.differencesOnly) private var differencesOnly
+	@Default(.highlightsBetter) private var highlightsBetter
 
 	var body: some View {
 		Section("Compare") {
@@ -100,8 +83,8 @@ private struct CompareSettingsSection: View {
 }
 
 private struct DevicePagesSettingsSection: View {
-	@AppStorage(Setting.showsRail) private var showsRail = true
-	@AppStorage(Setting.showsWikipedia) private var showsWikipedia = true
+	@Default(.showsRail) private var showsRail
+	@Default(.showsWikipedia) private var showsWikipedia
 
 	var body: some View {
 		Section("Device Pages") {
@@ -112,15 +95,15 @@ private struct DevicePagesSettingsSection: View {
 }
 
 #if os(iOS)
-private struct HapticsSettingsSection: View {
-	@AppStorage(Setting.haptics) private var haptics = true
+	private struct HapticsSettingsSection: View {
+		@Default(.haptics) private var haptics
 
-	var body: some View {
-		Section("Feel") {
-			Toggle("Haptics", isOn: $haptics)
+		var body: some View {
+			Section("Feel") {
+				Toggle("Haptics", isOn: $haptics)
+			}
 		}
 	}
-}
 #endif
 
 private struct ClearBookmarksSection: View {

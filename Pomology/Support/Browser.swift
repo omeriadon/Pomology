@@ -1,7 +1,7 @@
+import Defaults
 import SwiftUI
 
 enum Route: Hashable {
-	case category(DeviceCategory)
 	case device(String)
 	case part(String)
 	case system(String)
@@ -28,7 +28,17 @@ final class Browser {
 	static let maximumCompared = 3
 
 	var tab = AppTab.devices
-	var sidebarSelection: SidebarDestination? = .category(.iphone)
+	var sidebarSelection: SidebarDestination? = .category(Defaults[.deviceCategory]) {
+		didSet {
+			if case let .category(selected) = sidebarSelection { category = selected }
+		}
+	}
+
+	/// The device type last looked at, kept while other screens are open.
+	private(set) var category = Defaults[.deviceCategory] {
+		didSet { Defaults[.deviceCategory] = category }
+	}
+
 	var detailSelection: Route?
 	var search = ""
 	var compareSearch = ""

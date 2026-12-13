@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 /// Label and value rows, split up when a device has more than one screen.
@@ -25,7 +26,7 @@ struct SpecRows: View {
 
 struct SpecRowView: View {
 	@Environment(\.catalogue) private var catalogue
-	@AppStorage(Setting.units) private var units = UnitSystem.metric
+	@Default(.units) private var units
 	let row: SpecRow
 
 	var body: some View {

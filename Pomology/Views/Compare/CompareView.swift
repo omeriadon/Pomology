@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 struct CompareView: View {
@@ -12,7 +13,7 @@ struct CompareView: View {
 		var isDifferent: Bool {
 			guard rows.contains(where: { $0?.isKnown == true }) else { return false }
 			if rows.contains(where: { $0 == nil }) { return true }
-			return Set(rows.compactMap { $0 }.filter(\.isKnown).map { [$0.value.description, $0.spec?.variant ?? ""] }).count > 1
+			return Set(rows.compactMap(\.self).filter(\.isKnown).map { [$0.value.description, $0.spec?.variant ?? ""] }).count > 1
 		}
 
 		/// Which devices have the best value. Empty if it's a tie or there's no better.
@@ -27,10 +28,10 @@ struct CompareView: View {
 
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@AppStorage(Setting.units) private var units = UnitSystem.metric
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
-	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
+	@Default(.units) private var units
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.differencesOnly) private var differencesOnly
+	@Default(.highlightsBetter) private var highlightsBetter
 	let category: DeviceCategory
 
 	var body: some View {
@@ -66,7 +67,7 @@ struct CompareView: View {
 		return ScrollView {
 			LazyVStack(alignment: .leading, spacing: 26, pinnedViews: .sectionHeaders) {
 				Section {
-					if !tokens.isEmpty && filtered.isEmpty {
+					if !tokens.isEmpty, filtered.isEmpty {
 						ContentUnavailableView.search(text: browser.compareSearch)
 							.padding(.top, 24)
 					} else {
@@ -226,12 +227,12 @@ struct CompareAddMenu: View {
 extension JSONValue: CustomStringConvertible {
 	nonisolated var description: String {
 		switch self {
-		case .null: "null"
-		case .bool(let value): String(value)
-		case .number(let value): String(value)
-		case .string(let value): value
-		case .array(let values): values.map(\.description).joined(separator: ",")
-		case .object(let values): values.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value)" }.joined(separator: ",")
+			case .null: "null"
+			case let .bool(value): String(value)
+			case let .number(value): String(value)
+			case let .string(value): value
+			case let .array(values): values.map(\.description).joined(separator: ",")
+			case let .object(values): values.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value)" }.joined(separator: ",")
 		}
 	}
 }

@@ -49,13 +49,13 @@ nonisolated struct Catalogue: Sendable {
 			do {
 				let data = try Data(contentsOf: file)
 				switch try decoder.decode(Header.self, from: data).kind {
-				case "properties": list = try decoder.decode(PropertyList.self, from: data)
-				case "device": devices.append(try decoder.decode(Device.self, from: data))
-				case "part":
-					let part = try decoder.decode(Part.self, from: data)
-					parts[part.id] = part
-				case "system": systems.append(try decoder.decode(OperatingSystem.self, from: data))
-				default: break
+					case "properties": list = try decoder.decode(PropertyList.self, from: data)
+					case "device": try devices.append(decoder.decode(Device.self, from: data))
+					case "part":
+						let part = try decoder.decode(Part.self, from: data)
+						parts[part.id] = part
+					case "system": try systems.append(decoder.decode(OperatingSystem.self, from: data))
+					default: break
 				}
 			} catch {
 				Logger(subsystem: "Pomology", category: "Catalogue").fault("Couldn't read \(file.lastPathComponent): \(error)")
@@ -95,7 +95,7 @@ nonisolated struct Catalogue: Sendable {
 				byMemberID[variant.id] = group
 			}
 		}
-		self.groups = builtGroups.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
+		groups = builtGroups.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		groupsByID = byGroupID
 		groupByDeviceID = byMemberID
 
@@ -129,6 +129,7 @@ nonisolated struct Catalogue: Sendable {
 			return matching.isEmpty ? nil : (group, matching)
 		}
 	}
+
 	func parts(_ kind: Part.Kind) -> [Part] {
 		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
 	}
@@ -165,7 +166,7 @@ nonisolated struct Catalogue: Sendable {
 	func devices(supporting system: OperatingSystem) -> [Device] {
 		devices.filter { device in
 			guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-			return launch.platform == system.platform && (launch.major...max(launch.major, latest.major)).contains(system.version)
+			return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
 		}
 	}
 
@@ -187,7 +188,7 @@ nonisolated struct Catalogue: Sendable {
 		let supported = groups.filter { group in
 			group.variants.contains { device in
 				guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-				return launch.platform == system.platform && (launch.major...max(launch.major, latest.major)).contains(system.version)
+				return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
 			}
 		}
 		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
@@ -258,18 +259,18 @@ nonisolated struct Catalogue: Sendable {
 
 		for property in properties {
 			switch property.scope {
-			case .device:
-				// Optional properties, such as closed height, only appear on devices that have them.
-				guard let spec = device.specs[property.key] else { continue }
-				rows.append(row(property.key, property.label, property, spec, device.sources))
-				if property.key == "chip", let chip {
-					for chipProperty in properties where chipProperty.scope == .chip {
-						guard let spec = variant?.specs[chipProperty.key] ?? chip.specs[chipProperty.key] else { continue }
-						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
+				case .device:
+					// Optional properties, such as closed height, only appear on devices that have them.
+					guard let spec = device.specs[property.key] else { continue }
+					rows.append(row(property.key, property.label, property, spec, device.sources))
+					if property.key == "chip", let chip {
+						for chipProperty in properties where chipProperty.scope == .chip {
+							guard let spec = variant?.specs[chipProperty.key] ?? chip.specs[chipProperty.key] else { continue }
+							rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
+						}
 					}
-				}
-			case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .watchCase, .product, .chargingCase:
-				continue
+				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .watchCase, .product, .chargingCase:
+					continue
 			}
 		}
 		for (index, screen) in device.screens.enumerated() {
@@ -283,14 +284,14 @@ nonisolated struct Catalogue: Sendable {
 			let version = chip?.variants?.first { $0.id == configuration.id }
 			for property in properties {
 				switch property.scope {
-				case .configuration:
-					guard let spec = configuration.specs[property.key] else { continue }
-					rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
-				case .chip:
-					guard let chip, let spec = version?.specs[property.key] else { continue }
-					rows.append(row("configuration.\(index).chip.\(property.key)", property.label, property, spec, chip.sources, group: configuration.name))
-				default:
-					continue
+					case .configuration:
+						guard let spec = configuration.specs[property.key] else { continue }
+						rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
+					case .chip:
+						guard let chip, let spec = version?.specs[property.key] else { continue }
+						rows.append(row("configuration.\(index).chip.\(property.key)", property.label, property, spec, chip.sources, group: configuration.name))
+					default:
+						continue
 				}
 			}
 		}

@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 /// The same table on iPhone, iPad and Mac. The native one only shows a single column on iPhone.
@@ -5,8 +6,8 @@ import SwiftUI
 struct DeviceTable: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
-	@AppStorage(Setting.units) private var units = UnitSystem.metric
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.units) private var units
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
 	@State private var visibleWidth: CGFloat = 0
@@ -121,8 +122,8 @@ private extension View {
 		}
 	}
 
-	// The pinned names and headers have no background, so the window shows through them.
-	// Whatever scrolls under them is clipped away instead.
+	/// The pinned names and headers have no background, so the window shows through them.
+	/// Whatever scrolls under them is clipped away instead.
 	func hidden(underLeading width: CGFloat) -> some View {
 		mask {
 			Rectangle().visualEffect { content, proxy in
