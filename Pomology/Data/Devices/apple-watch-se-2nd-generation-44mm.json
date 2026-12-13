@@ -31,12 +31,6 @@
 			"url": "https://support.apple.com/en-au/108056",
 			"checked": "2026-12-13"
 		},
-		"apple-watchos": {
-			"title": "watchOS 27",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/os/watchos/",
-			"checked": "2026-12-13"
-		},
 		"apple-security": {
 			"title": "Apple security releases",
 			"publisher": "Apple",
@@ -59,6 +53,12 @@
 			"title": "Apple Watch SE hits record-low price of just AU$350 in early Black Friday deal",
 			"publisher": "TechRadar",
 			"url": "https://www.techradar.com/health-fitness/smartwatches/heres-how-to-snap-up-an-apple-watch-for-under-audollar350-during-black-friday",
+			"checked": "2026-12-13"
+		},
+		"apple-se3-announcement": {
+			"title": "Apple introduces Apple Watch SE 3",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-introduces-apple-watch-se-3/",
 			"checked": "2026-12-13"
 		}
 	},
@@ -248,18 +248,8 @@
 			]
 		},
 		"appleIntelligence": {
-			"value": false,
-			"note": "Apple's watchOS page lists the watches with Apple Intelligence, and this isn't one. The compare page's Apple Intelligence summary label also shows for Apple Watch Series 8, so it isn't counted.",
-			"evidence": [
-				{
-					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
-				},
-				{
-					"source": "apple-compare",
-					"quote": "(blank) Siri AI"
-				}
-			]
+			"value": null,
+			"note": "Apple's pages conflict. The compare page shows \"Apple Intelligence\" for this watch but leaves Siri AI blank, while the watchOS 27 page and support.apple.com/en-au/121115 list only Series 9 or later, Ultra 2 or later and SE 3."
 		},
 		"batteryLife": {
 			"value": 18,
@@ -520,8 +510,14 @@
 					"note": "Apple's pages for this watch don't give a refresh rate."
 				},
 				"alwaysOn": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say whether the display is always on."
+					"value": false,
+					"note": "Apple's announcement of the SE 3 presents the Always-On display as new to Apple Watch SE.",
+					"evidence": [
+						{
+							"source": "apple-se3-announcement",
+							"quote": "Apple Watch SE 3 now features an Always-On display"
+						}
+					]
 				},
 				"brightnessMinimum": {
 					"value": null,
