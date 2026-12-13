@@ -1,0 +1,464 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-max-2",
+	"category": "airpods",
+	"name": "AirPods Max 2",
+	"line": "max",
+	"predecessor": "airpods-max-usb-c",
+	"sources": {
+		"apple-specs": {
+			"title": "AirPods Max 2 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods-max/specs/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare AirPods models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces AirPods Max 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/",
+			"checked": "2026-12-13"
+		},
+		"apple-red": {
+			"title": "Apple unveils all-new (RED) collection of products",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ear",
+			"text": "Up to 1.5x more effective ANC than the previous generation"
+		},
+		{
+			"symbol": "cpu",
+			"text": "H2 brings Adaptive Audio, Conversation Awareness, Voice Isolation and Live Translation"
+		},
+		{
+			"symbol": "dot.radiowaves.left.and.right",
+			"text": "Bluetooth 5.3, up from 5.0"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "New (RED) edition, silver with red accents"
+		},
+		{
+			"symbol": "mic",
+			"text": "Studio-quality audio recording"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-03-17",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "17 March 2026"
+				}
+			]
+		},
+		"released": {
+			"value": null,
+			"note": "Apple only says availability begins early next month (April 2026), with no exact day."
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$999 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 187.3,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Height: 187.3 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 168.6,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Width: 168.6 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 83.4,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Depth: 83.4 mm"
+				}
+			]
+		},
+		"weight": {
+			"value": 386.2,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Weight: 386.2 grams"
+				}
+			]
+		},
+		"fit": {
+			"value": "Over-Ear",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "over-ear design"
+				}
+			]
+		},
+		"sweatResistance": {
+			"value": null,
+			"note": "Apple gives no rating for AirPods Max 2."
+		},
+		"controls": {
+			"value": [
+				"Digital Crown",
+				"Listening Mode Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Listening mode button"
+				}
+			]
+		},
+		"chip": {
+			"value": "h2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple H2 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nine microphones total:"
+				}
+			]
+		},
+		"driver": {
+			"value": "Apple-designed dynamic driver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple-designed dynamic driver"
+				}
+			]
+		},
+		"amplifier": {
+			"value": "Custom-engineered high-dynamic-range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Transparency mode"
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive Audio"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Conversation Awareness"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Voice Isolation"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Volume"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": true,
+			"note": "Needs a wired USB-C connection and compatible content.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lossless Audio and ultra-low-latency audio via USB‑C"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": true,
+			"note": "Needs Apple Intelligence turned on and the latest AirPods firmware. Apple calls it a beta.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Live Translation"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Vent system for pressure equalisation"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [
+				"Loud Sound Reduction"
+			],
+			"note": "Apple's compare page leaves Hearing Test and Hearing Aid blank for this model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Loud Sound Reduction"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 20,
+			"note": "With Active Noise Cancellation on.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 20 hours of listening time on a single charge with Active Noise Cancellation enabled"
+				}
+			]
+		},
+		"talkTime": {
+			"value": null,
+			"note": "Apple doesn't give a figure."
+		},
+		"quickCharge": {
+			"value": "5 minutes of charge time provides around 1.5 hours of listening time",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5 minutes of charge time provides around 1.5 hours of listening time"
+				}
+			]
+		},
+		"chargingPort": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Charging via USB‑C"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": null,
+			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"note": "Apple calls it an accelerometer, without saying what it detects.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer (each ear cup)"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": null,
+			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gyroscope (left ear cup)"
+				}
+			]
+		},
+		"heartRateSensor": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Heart rate"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": null,
+			"note": "Apple's pages for this model don't mention the Find My network."
+		},
+		"modelNumbers": {
+			"value": [
+				"A3454"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A3454"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Midnight"
+				}
+			]
+		},
+		{
+			"id": "starlight",
+			"name": "Starlight",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Starlight"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Blue"
+				}
+			]
+		},
+		{
+			"id": "purple",
+			"name": "Purple",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Purple"
+				}
+			]
+		},
+		{
+			"id": "orange",
+			"name": "Orange",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Orange"
+				}
+			]
+		},
+		{
+			"id": "red",
+			"name": "(RED)",
+			"evidence": [
+				{
+					"source": "apple-red",
+					"quote": "(RED) edition silver colour with red accents"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "AirPods Max are wireless Bluetooth over-ear headphones designed by Apple, first released on December 15, 2020. They are Apple's highest-end option in the AirPods lineup, sold alongside the base model AirPods and mid-range AirPods Pro.",
+		"url": "https://en.wikipedia.org/wiki/AirPods_Max",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1385643326"
+	}
+}
