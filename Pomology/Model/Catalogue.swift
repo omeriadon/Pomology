@@ -26,6 +26,8 @@ nonisolated struct Catalogue: Sendable {
 	private let rowsByDevice: [String: [SpecRow]]
 	private let rowLookup: [String: [String: SpecRow]]
 	private let deviceIDsByPart: [String: [String]]
+	/// The kinds of device in the catalogue, such as `iphone`.
+	private let categories: Set<String>
 
 	static let bundled = Catalogue(files: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
 
@@ -58,6 +60,7 @@ nonisolated struct Catalogue: Sendable {
 		self.parts = parts
 		self.devices = devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		devicesByID = Dictionary(uniqueKeysWithValues: devices.map { ($0.id, $0) })
+		categories = Set(devices.map(\.category))
 
 		var rows: [String: [SpecRow]] = [:]
 		var users: [String: [String]] = [:]
@@ -81,9 +84,14 @@ nonisolated struct Catalogue: Sendable {
 		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
 	}
 
+	/// Whether any device in the catalogue can have this property, so iPad-only ones stay hidden until there are iPads.
+	func isInUse(_ property: Property) -> Bool {
+		categories.contains { property.applies(to: $0) }
+	}
+
 	/// Properties that make sense as a table column: one value per device.
 	var columns: [Property] {
-		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" }
+		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" && isInUse($0) }
 	}
 
 	/// The row a table column shows. Screen columns use the main screen.
@@ -113,14 +121,44 @@ nonisolated struct Catalogue: Sendable {
 						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
 					}
 				}
-			case .screen, .camera, .chip:
+			case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .watchCase, .product, .chargingCase:
 				continue
 			}
 		}
 		for (index, screen) in device.screens.enumerated() {
-			for property in properties where property.scope == .screen {
+			for property in properties where property.scope == .screen && property.applies(to: device.category) {
 				let group = device.screens.count > 1 ? screen.name : nil
 				rows.append(row("screen.\(index).\(property.key)", property.label, property, screen.specs[property.key], device.sources, group: group))
+			}
+		}
+		// Each Mac configuration is one version of its chip, so it shows that version's cores alongside its memory and storage.
+		for (index, configuration) in (device.configurations ?? []).enumerated() {
+			let version = chip?.variants?.first { $0.id == configuration.id }
+			for property in properties {
+				switch property.scope {
+				case .configuration:
+					guard let spec = configuration.specs[property.key] else { continue }
+					rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
+				case .chip:
+					guard let chip, let spec = version?.specs[property.key] else { continue }
+					rows.append(row("configuration.\(index).chip.\(property.key)", property.label, property, spec, chip.sources, group: configuration.name))
+				default:
+					continue
+				}
+			}
+		}
+		// Each Apple Watch case shows its own material, weight and price, grouped under its name.
+		for (index, watchCase) in (device.cases ?? []).enumerated() {
+			for property in properties where property.scope == .watchCase {
+				guard let spec = watchCase.specs[property.key] else { continue }
+				rows.append(row("case.\(index).\(property.key)", property.label, property, spec, device.sources, group: watchCase.name))
+			}
+		}
+		// Each AirPods charging case shows its own port, charging and battery figures, grouped under its name.
+		for (index, chargingCase) in (device.chargingCases ?? []).enumerated() {
+			for property in properties where property.scope == .chargingCase {
+				guard let spec = chargingCase.specs[property.key] else { continue }
+				rows.append(row("chargingCase.\(index).\(property.key)", property.label, property, spec, device.sources, group: chargingCase.name))
 			}
 		}
 		if let property = properties.first(where: { $0.key == "megapixels" }) {

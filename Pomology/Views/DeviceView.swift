@@ -59,7 +59,7 @@ struct DeviceView: View {
 	// MARK: Sections
 
 	private var visibleSections: [Section] {
-		var result = [Section(id: "top", title: device.name, symbol: "iphone")]
+		var result = [Section(id: "top", title: device.name, symbol: device.symbol)]
 		if !device.whatChanged.isEmpty {
 			result.append(Section(id: "whatChanged", title: device.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
 		}

@@ -43,6 +43,12 @@
 			"url": "https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios",
 			"checked": "2026-12-12"
 		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-12"
+		},
 		"everymac": {
 			"title": "All iPhone By Model Identifier",
 			"publisher": "EveryMac",
@@ -83,6 +89,12 @@
 			"title": "iPhone 15 Pro",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1386169111",
+			"checked": "2026-12-12"
+		},
+		"macrumors-roundup": {
+			"title": "iPhone 15 Pro Roundup",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/roundup/iphone-15-pro/",
 			"checked": "2026-12-12"
 		}
 	},
@@ -129,8 +141,18 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple no longer sells it, but no Apple source gives the date. Wikipedia says 9 September 2024 (US date)."
+			"value": "2024-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The iPhone 15 Pro and iPhone 15 Pro Max were discontinued on September 9, 2024, following the announcement of the iPhone 16 Pro and 16 Pro Max."
+				},
+				{
+					"source": "macrumors-roundup",
+					"quote": "Apple discontinued the iPhone 15 Pro and Pro Max in September 2024 following the introduction of the iPhone 16 lineup."
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -179,7 +201,7 @@
 				},
 				{
 					"source": "apple-compare",
-					"quote": "Weight 221 grams (7.81 ounces)"
+					"quote": "221 grams (7.81 ounces)"
 				}
 			]
 		},
@@ -270,7 +292,7 @@
 				},
 				{
 					"source": "wikipedia",
-					"quote": "as the iPhone 15 Pro and Pro Max and later feature 8 GB of RAM"
+					"quote": "Memory 8 GB LPDDR5"
 				}
 			]
 		},
@@ -310,8 +332,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "No source says whether it has an Apple wireless chip. Apple's spec page names none."
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this phone.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
 		},
 		"ultraWidebandChip": {
 			"value": "ultra-wideband-2",

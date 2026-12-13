@@ -85,10 +85,28 @@
 			"url": "https://9to5mac.com/2024/09/13/iphone-16-ram-apple-intelligence/",
 			"checked": "2026-12-12"
 		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-12"
+		},
 		"wikipedia": {
 			"title": "iPhone 16",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1385075108",
+			"checked": "2026-12-12"
+		},
+		"macrumors-roundup": {
+			"title": "iPhone 16 Roundup",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/roundup/iphone-16/",
+			"checked": "2026-12-12"
+		},
+		"notebookcheck-review": {
+			"title": "Apple iPhone 16 Plus smartphone review – The big one with a new design and lots of buttons",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iPhone-16-Plus-smartphone-review-The-big-one-with-a-new-design-and-lots-of-buttons.895629.0.html",
 			"checked": "2026-12-12"
 		}
 	},
@@ -135,8 +153,18 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple no longer sells it, but no Apple source gives the date. Wikipedia says 9 September 2026 (US date)."
+			"value": "2026-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The iPhone 16 Plus was fully discontinued and quietly removed from Apple's website on September 9, 2026, following the announcement of the iPhone 18 Pro, iPhone 18 Pro Max, and the iPhone Duo."
+				},
+				{
+					"source": "macrumors-roundup",
+					"quote": "with the launch of the iPhone 18 Pro models, the iPhone 16 Plus was discontinued."
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -296,8 +324,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it. Teardowns of the iPhone 16 found a Qualcomm SDX71M, but no second source for the Plus was checked."
+			"value": "snapdragon-x71",
+			"note": "Apple doesn't name it. Adon confirmed the Snapdragon X71 when asked.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "yes"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -636,8 +670,17 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no figure."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "wikipedia",
+							"quote": "Both run on a 60 Hz refresh rate"
+						},
+						{
+							"source": "notebookcheck-review",
+							"quote": "Due to its 60 Hz screen, the iPhone 16 Plus isn't quite as speedy as other high-end smartphones"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,

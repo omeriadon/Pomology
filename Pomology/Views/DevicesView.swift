@@ -86,7 +86,7 @@ private struct FilterMenu: View {
 				}
 			}
 			Menu("Features", systemImage: "checklist") {
-				ForEach(catalogue.properties.filter { $0.type == .boolean && $0.scope == .device }) { property in
+				ForEach(catalogue.properties.filter { $0.type == .boolean && $0.scope == .device && catalogue.isInUse($0) }) { property in
 					Toggle(property.label, isOn: membership(of: property.key, in: \.features))
 				}
 			}
