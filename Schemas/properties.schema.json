@@ -75,10 +75,12 @@
 							"pencil",
 							"keyboard",
 							"configuration",
+							"case",
+							"band",
 							"product",
 							"chargingCase"
 						],
-						"description": "configuration is one of a Mac's chip versions. product holds what any Apple Pencil or keyboard sold on its own has, such as its release date, price and model numbers. chargingCase is one of an AirPods model's charging cases."
+						"description": "configuration is one of a Mac's chip versions. case and band are an Apple Watch's cases and bands. product holds what any Apple Pencil or keyboard sold on its own has, such as its release date, price and model numbers. chargingCase is one of an AirPods model's charging cases."
 					},
 					"section": {
 						"type": "string",
@@ -97,7 +99,7 @@
 						"items": {
 							"$ref": "common.schema.json#/$defs/category"
 						},
-						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Charging case properties are for AirPods only."
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Case properties are for Apple Watches only. Charging case properties are for AirPods only."
 					},
 					"formFactors": {
 						"type": "array",

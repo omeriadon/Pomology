@@ -127,11 +127,11 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scopes, false);
 			for (const finish of f.finishes ?? []) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
 			if (f.finishes && new Set(f.finishes.map((i: Json) => i.id)).size !== f.finishes.length) errors.push(`${path}: repeated id in a list`);
-			// Not an error, so Pencils and keyboards can be added before every feature is known.
-			if (f.type === "pencil" || f.type === "keyboard") {
+			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
+			if (["pencil", "keyboard", "band"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
 				if (missing.length) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
-				checkProduct(path, f, errors);
+				if (f.type !== "band") checkProduct(path, f, errors);
 			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
 			continue;
@@ -141,14 +141,17 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		for (const s of f.screens) checkSpecs(`${path} screen ${s.id}`, s.specs, "screen", true);
 		for (const c of f.cameras) checkSpecs(`${path} camera ${c.id}`, c.specs, "camera", true);
 		for (const c of f.configurations ?? []) checkSpecs(`${path} configuration ${c.id}`, c.specs, "configuration", true);
+		for (const c of f.cases ?? []) checkSpecs(`${path} case ${c.id}`, c.specs, "case", true);
+		if (f.cases && f.category !== "watch") errors.push(`${path}: only Apple Watches have cases`);
 		for (const c of f.chargingCases ?? []) checkSpecs(`${path} charging case ${c.id}`, c.specs, "chargingCase", true);
 		for (const finish of f.finishes) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
-		for (const list of [f.screens, f.cameras, f.configurations ?? [], f.chargingCases ?? [], f.finishes]) {
+		for (const list of [f.screens, f.cameras, f.configurations ?? [], f.cases ?? [], f.chargingCases ?? [], f.finishes]) {
 			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
 		}
 		checkSense(path, f, errors);
 		checkIPadAccessories(path, f, byID, errors);
 		checkMac(path, f, byID, errors);
+		checkWatch(path, f, byID, errors);
 		checkAirPods(path, f, errors);
 	}
 	return { errors, warnings };
@@ -159,6 +162,7 @@ const partScopes: Record<string, string[]> = {
 	chip: ["chip"],
 	pencil: ["pencil", "product"],
 	keyboard: ["keyboard", "product"],
+	band: ["band"],
 };
 
 /** Catches Apple Pencil and keyboard values that have the right type but can't be right. */
@@ -249,6 +253,49 @@ function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string
 	if (f.specs.hdmi?.value === false && f.specs.hdmiMax) fail('has no HDMI port, so leave out "hdmiMax"');
 }
 
+/** Each Apple Watch size comes in several cases. Its device-wide weight and price are the lightest and cheapest of them, and its bands have to fit. */
+function checkWatch(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
+	if (f.category !== "watch") return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	const value = (key: string) => f.specs[key]?.value ?? undefined;
+	const caseValues = (key: string) => f.cases.map((c: Json) => c.specs[key]?.value ?? undefined);
+
+	const kinds = f.cases.map((c: Json) => [c.specs.caseMaterial?.value, c.specs.caseCellular?.value]);
+	const known = kinds.filter(([material, cellular]: Json[]) => material && typeof cellular === "boolean").map((k: Json[]) => k.join(" "));
+	if (new Set(known).size !== known.length) fail("two cases have the same material and connectivity");
+
+	const weights = caseValues("caseWeight");
+	for (const [i, weight] of weights.entries()) {
+		if (weight !== undefined && (weight < watchWeights[0] || weight > watchWeights[1])) fail(`case ${f.cases[i].id}: a weight of ${weight} g isn't believable`);
+	}
+	if (value("weight") && weights.every(Boolean) && value("weight") !== Math.min(...weights)) {
+		fail(`weight is ${value("weight")} g, but the lightest case is ${Math.min(...weights)} g`);
+	}
+	const prices = caseValues("casePrice").map((price: Json) => price?.AUD);
+	const launch = value("launchPrice")?.AUD;
+	if (launch && prices.every(Boolean) && launch !== Math.min(...prices)) fail(`launchPrice is A$${launch}, but the cheapest case starts at A$${Math.min(...prices)}`);
+
+	// A finish is a colour of one case material, so its frame has to be one of them.
+	const materials = caseValues("caseMaterial");
+	if (materials.every(Boolean)) {
+		for (const finish of f.finishes) {
+			if (!materials.includes(finish.frame)) fail(`finish ${finish.id}: "${finish.frame}" isn't the material of any case (${[...new Set(materials)].join(", ")})`);
+		}
+	}
+
+	if (value("depthGauge") !== true && f.specs.depthGaugeRange?.value) fail("has a depth gauge range but no depth gauge");
+
+	const linked = (key: string) => [value(key) ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
+	if (linked("accessories").some((part: Json) => part?.type === "band")) fail("list bands under bands, not accessories");
+	const size = value("caseSize");
+	for (const band of linked("bands").filter(Boolean)) {
+		const fits = band.specs.bandCaseSizes?.value;
+		if (size && Array.isArray(fits) && !fits.includes(size)) fail(`${band.name} fits ${fits.join(", ")} mm cases, not ${size} mm`);
+	}
+}
+
+const watchWeights = [15, 100];
+
 /** AirPods with earbuds come with a charging case. AirPods Max don't. */
 function checkAirPods(path: string, f: Json, errors: string[]) {
 	if (f.category !== "airpods") return;
@@ -311,7 +358,7 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	const earliest = f.category === "mac" ? "2020-11-01" : "2022-01-01";
 	if (value("released") < earliest) fail(`released before ${earliest}, which is out of scope`);
 	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
-	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], mac: [500, 20000], airpods: f.line === "max" ? [300, 500] : [3, 10] };
+	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], mac: [500, 20000], watch: watchWeights, airpods: f.line === "max" ? [300, 500] : [3, 10] };
 	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {
 		if (value(key) < lightest || value(key) > heaviest) fail(`a ${key} of ${value(key)} g isn't believable`);

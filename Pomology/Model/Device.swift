@@ -46,7 +46,7 @@ nonisolated struct Change: Decodable, Hashable, Sendable {
 nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	let name: String
-	/// iPhones and iPads only. Apple Pencil and keyboard colours have none.
+	/// iPhones, iPads, Macs and Apple Watches only. AirPods, Apple Pencil and keyboard colours have none.
 	let frame: String?
 	let back: String?
 }
@@ -59,7 +59,7 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad`, `mac` or `airpods`.
+	/// `iphone`, `ipad`, `mac`, `watch` or `airpods`.
 	let category: String
 	let name: String
 	/// Internal grouping, such as `pro`, `mac-mini` or `max`. Never shown.
@@ -73,6 +73,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let cameras: [SpecGroup]
 	/// Macs only: one entry for each version of the chip the Mac is sold with.
 	let configurations: [SpecGroup]?
+	/// Apple Watches only: one entry for each case material and connectivity sold in this size.
+	let cases: [SpecGroup]?
 	/// AirPods only: one entry for each charging case these AirPods have been sold with.
 	let chargingCases: [SpecGroup]?
 	let finishes: [Finish]
@@ -89,6 +91,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		case ("mac", "mac-studio"): "macstudio"
 		case ("mac", "mac-pro"): "macpro.gen3"
 		case ("mac", _): "laptopcomputer"
+		case ("watch", _): "applewatch"
 		case ("airpods", "max"): "airpodsmax"
 		case ("airpods", "pro"): "airpodspro"
 		case ("airpods", _): "airpods"
@@ -99,7 +102,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	enum Kind: String, Decodable, CaseIterable, Identifiable {
-		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, accessory
+		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory
 
 		var id: Self { self }
 
@@ -112,6 +115,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			case .thermal: "Thermal Management"
 			case .pencil: "Apple Pencils"
 			case .keyboard: "Keyboards"
+			case .band: "Bands"
 			case .accessory: "Accessories"
 			}
 		}
@@ -125,6 +129,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			case .thermal: "thermometer.medium"
 			case .pencil: "applepencil"
 			case .keyboard: "keyboard"
+			case .band: "applewatch"
 			case .accessory: "puzzlepiece"
 			}
 		}

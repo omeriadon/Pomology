@@ -7,7 +7,9 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	enum Scope: String, Decodable {
-		case device, screen, camera, chip, pencil, keyboard, configuration
+		case device, screen, camera, chip, pencil, keyboard, configuration, band
+		/// One of an Apple Watch's cases, such as aluminium GPS.
+		case watchCase = "case"
 		/// What any Apple Pencil or keyboard sold on its own has, such as its release date and price.
 		case product
 		/// One of an AirPods model's charging cases, such as the USB-C case.

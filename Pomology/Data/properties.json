@@ -73,6 +73,11 @@
 			"symbol": "keyboard"
 		},
 		{
+			"id": "bands",
+			"title": "Bands",
+			"symbol": "applewatch"
+		},
+		{
 			"id": "worksWith",
 			"title": "Works With",
 			"symbol": "link"
@@ -118,7 +123,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Keyed by currency code. AirPods: with the charging case they launched with."
+			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with."
 		},
 		{
 			"key": "launchPriceCellular",
@@ -180,6 +185,19 @@
 			"better": "lower",
 			"unit": "mm",
 			"help": "Folding devices: measured open. AirPods: one earbud, or the headphones for AirPods Max."
+		},
+		{
+			"key": "caseSize",
+			"label": "Case Size",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"categories": [
+				"watch"
+			],
+			"unit": "mm",
+			"help": "The size Apple names the case by, such as 46. Each size is its own device."
 		},
 		{
 			"key": "heightClosed",
@@ -383,6 +401,45 @@
 			"unit": "m"
 		},
 		{
+			"key": "waterResistance",
+			"label": "Water Resistance",
+			"type": "number",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "m",
+			"help": "The depth in Apple's water resistance rating under ISO 22810, such as 50 or 100."
+		},
+		{
+			"key": "dustResistant",
+			"label": "IP6X Dust Resistance",
+			"type": "boolean",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "diveCertified",
+			"label": "Dive Accessory (EN 13319)",
+			"type": "boolean",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"help": "Whether Apple says it's certified to EN 13319 as a dive accessory."
+		},
+		{
 			"key": "buttons",
 			"label": "Buttons & Switches",
 			"type": "choices",
@@ -390,14 +447,18 @@
 			"section": "design",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"watch"
 			],
 			"options": [
 				"Home Button",
 				"Ring/Silent Switch",
 				"Action Button",
-				"Camera Control"
-			]
+				"Camera Control",
+				"Digital Crown",
+				"Side Button"
+			],
+			"help": "Watches: the Digital Crown, side button and Action button."
 		},
 		{
 			"key": "biometrics",
@@ -465,7 +526,26 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "simple",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
 			"unit": "in"
+		},
+		{
+			"key": "displayArea",
+			"label": "Display Area",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "mm²",
+			"help": "The display area Apple lists for this case size."
 		},
 		{
 			"key": "resolution",
@@ -505,7 +585,8 @@
 			"section": "display",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"watch"
 			],
 			"better": "higher"
 		},
@@ -516,6 +597,11 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
 			"better": "higher",
 			"unit": "nits"
 		},
@@ -526,6 +612,11 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
 			"better": "higher",
 			"unit": "nits"
 		},
@@ -552,6 +643,32 @@
 			"level": "advanced",
 			"better": "lower",
 			"unit": "nits"
+		},
+		{
+			"key": "brightnessPeak",
+			"label": "Peak Brightness",
+			"type": "number",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "nits",
+			"help": "The highest brightness Apple lists, such as 2000."
+		},
+		{
+			"key": "wideAngleOLED",
+			"label": "Wide-Angle OLED",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
 		},
 		{
 			"key": "antireflective",
@@ -684,7 +801,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"watch"
 			],
 			"better": "higher",
 			"unit": "GB"
@@ -698,7 +816,8 @@
 			"level": "simple",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"watch"
 			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
@@ -712,10 +831,11 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"watch"
 			],
 			"linksTo": "modem",
-			"help": "iPads: the modem in the Wi-Fi + Cellular model."
+			"help": "iPads: the modem in the Wi-Fi + Cellular model. Watches: the modem in the GPS + Cellular model."
 		},
 		{
 			"key": "wirelessChip",
@@ -727,7 +847,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"linksTo": "wireless",
 			"help": "Apple's own networking chip, such as N1."
@@ -740,7 +861,8 @@
 			"section": "performance",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"watch"
 			],
 			"linksTo": "ultraWideband"
 		},
@@ -780,7 +902,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"better": "higher"
 		},
@@ -1280,6 +1403,34 @@
 			"help": "Folding devices only."
 		},
 		{
+			"key": "batteryLife",
+			"label": "Battery Life",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "simple",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's all-day battery life figure."
+		},
+		{
+			"key": "batteryLifeLowPower",
+			"label": "Battery Life (Low Power Mode)",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's figure for this model in Low Power Mode."
+		},
+		{
 			"key": "batteryCapacity",
 			"label": "Battery Capacity",
 			"type": "number",
@@ -1313,6 +1464,20 @@
 			"help": "Fastest wired time Apple quotes."
 		},
 		{
+			"key": "fastChargeTo80",
+			"label": "Time to 80%",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "lower",
+			"unit": "min",
+			"help": "Apple's fast-charge time from 0 to 80%."
+		},
+		{
 			"key": "fastChargeAdapter",
 			"label": "Fast-Charge Adapter",
 			"type": "number",
@@ -1322,7 +1487,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"formFactors": [
 				"Laptop"
@@ -1387,6 +1553,131 @@
 			"better": "higher",
 			"unit": "hours",
 			"help": "Apple's figure for surfing the web using a mobile data network."
+		},
+		{
+			"key": "heartSensorOptical",
+			"label": "Optical Heart Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "heartSensorElectrical",
+			"label": "Electrical Heart Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"help": "The hardware for the ECG app. Whether the app is offered depends on the region, so leave that out."
+		},
+		{
+			"key": "bloodOxygenSensor",
+			"label": "Blood Oxygen Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"help": "The hardware only. Whether the feature is turned on depends on the region, so say so in note if Apple mentions it."
+		},
+		{
+			"key": "temperatureSensor",
+			"label": "Temperature Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "depthGauge",
+			"label": "Depth Gauge",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "depthGaugeRange",
+			"label": "Depth Gauge Range",
+			"type": "number",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"unit": "m",
+			"optional": true,
+			"help": "Only for watches with a depth gauge. The deepest it measures, such as 6 or 40."
+		},
+		{
+			"key": "waterTemperatureSensor",
+			"label": "Water Temperature Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "compass",
+			"label": "Compass",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "altimeter",
+			"label": "Always-On Altimeter",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "siren",
+			"label": "Emergency Siren",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher"
 		},
 		{
 			"key": "powerAdapter",
@@ -1738,10 +2029,13 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"better": "higher",
 			"options": [
+				"Wi-Fi 4",
+				"Wi-Fi 5",
 				"Wi-Fi 6",
 				"Wi-Fi 6E",
 				"Wi-Fi 7"
@@ -1778,9 +2072,10 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"watch"
 			],
-			"help": "iPads: what the Wi-Fi + Cellular model supports."
+			"help": "iPads: what the Wi-Fi + Cellular model supports. Watches: what the GPS + Cellular model supports."
 		},
 		{
 			"key": "thread",
@@ -1792,7 +2087,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"better": "higher"
 		},
@@ -1805,13 +2101,31 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"watch"
 			],
 			"options": [
 				"nano-SIM",
 				"eSIM"
 			],
-			"help": "iPads: what the Wi-Fi + Cellular model takes."
+			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular model takes."
+		},
+		{
+			"key": "gps",
+			"label": "GPS",
+			"type": "choice",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"watch"
+			],
+			"better": "higher",
+			"options": [
+				"L1",
+				"L1 and L5"
+			],
+			"help": "L1 and L5 is Apple's precision dual-frequency GPS."
 		},
 		{
 			"key": "satellite",
@@ -1821,7 +2135,8 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"watch"
 			],
 			"options": [
 				"Emergency SOS",
@@ -2089,6 +2404,19 @@
 			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
 		},
 		{
+			"key": "bands",
+			"label": "Bands",
+			"type": "links",
+			"scope": "device",
+			"section": "bands",
+			"level": "simple",
+			"categories": [
+				"watch"
+			],
+			"linksTo": "band",
+			"help": "Every Apple band that Apple says fits this case size."
+		},
+		{
 			"key": "accessories",
 			"label": "Accessories",
 			"type": "links",
@@ -2098,7 +2426,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
 			"linksTo": "accessory",
 			"optional": true,
@@ -2112,7 +2441,8 @@
 			"section": "more",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"watch"
 			],
 			"better": "higher"
 		},
@@ -2126,9 +2456,10 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
-			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1 or iPadOS 26."
+			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1, iPadOS 26 or watchOS 26."
 		},
 		{
 			"key": "latestOS",
@@ -2140,9 +2471,10 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
-			"help": "Major version only, such as iOS 27 or iPadOS 27."
+			"help": "Major version only, such as iOS 27, iPadOS 27 or watchOS 27."
 		},
 		{
 			"key": "modelIdentifier",
@@ -2154,9 +2486,10 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"watch"
 			],
-			"help": "Such as iPhone18,1 or iPad16,3."
+			"help": "Such as iPhone18,1, iPad16,3 or Watch7,1."
 		},
 		{
 			"key": "modelNumbers",
@@ -2165,7 +2498,72 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together. AirPods: the earbuds or headphones. Each charging case has its own."
+			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together. Watches: every case in this size. AirPods: the earbuds or headphones. Each charging case has its own."
+		},
+		{
+			"key": "caseMaterial",
+			"label": "Case",
+			"type": "choice",
+			"scope": "case",
+			"section": "design",
+			"level": "simple",
+			"options": [
+				"Aluminium",
+				"Stainless Steel",
+				"Titanium",
+				"Ceramic"
+			]
+		},
+		{
+			"key": "caseCellular",
+			"label": "GPS + Cellular",
+			"type": "boolean",
+			"scope": "case",
+			"section": "design",
+			"level": "simple",
+			"help": "false for the GPS model."
+		},
+		{
+			"key": "caseWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "case",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g"
+		},
+		{
+			"key": "caseCrystal",
+			"label": "Display Cover",
+			"type": "choice",
+			"scope": "case",
+			"section": "design",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"Ion-X Glass",
+				"Sapphire Crystal"
+			]
+		},
+		{
+			"key": "caseBack",
+			"label": "Back",
+			"type": "text",
+			"scope": "case",
+			"section": "design",
+			"level": "advanced",
+			"help": "As Apple's tech specs page gives it, such as Ceramic and sapphire crystal back."
+		},
+		{
+			"key": "casePrice",
+			"label": "Starting Price",
+			"type": "money",
+			"scope": "case",
+			"section": "overview",
+			"level": "simple",
+			"better": "lower",
+			"help": "Starting price on release for this case, with the cheapest band. Keyed by currency code."
 		},
 		{
 			"key": "cpuCores",
@@ -2497,6 +2895,24 @@
 			"level": "advanced",
 			"unit": "mm",
 			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "bandCaseSizes",
+			"label": "Fits Case Sizes",
+			"type": "numbers",
+			"scope": "band",
+			"section": "bands",
+			"level": "simple",
+			"unit": "mm",
+			"help": "Every case size Apple says the band fits, such as 44, 45 and 46."
+		},
+		{
+			"key": "bandMaterial",
+			"label": "Material",
+			"type": "text",
+			"scope": "band",
+			"section": "bands",
+			"level": "advanced"
 		},
 		{
 			"key": "productAnnounced",
