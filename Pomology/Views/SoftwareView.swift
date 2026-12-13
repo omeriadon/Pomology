@@ -31,7 +31,9 @@ struct SoftwareView: View {
 			}
 		}
 		.scrollContentBackground(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
 		.navigationTitle("Software")
+		.toolbarTitleDisplayMode(.inline)
 	}
 }

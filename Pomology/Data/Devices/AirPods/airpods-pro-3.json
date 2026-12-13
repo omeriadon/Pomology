@@ -1,0 +1,598 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-pro-3",
+	"category": "airpods",
+	"name": "AirPods Pro 3",
+	"line": "pro",
+	"predecessor": "airpods-pro-2",
+	"sources": {
+		"apple-specs": {
+			"title": "AirPods Pro 3 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125135",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "AirPods Pro 3 introduce the ultimate audio experience",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/airpods-pro-3-introduce-the-ultimate-audio-experience/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare AirPods models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-13"
+		},
+		"apple-availability": {
+			"title": "Hearing Health Feature Availability",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods-pro/feature-availability/",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "heart",
+			"text": "Heart rate sensor for workouts"
+		},
+		{
+			"symbol": "ear",
+			"text": "Removes up to 2x more noise than AirPods Pro 2"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 8 hours of listening with Active Noise Cancellation"
+		},
+		{
+			"symbol": "drop",
+			"text": "IP57 dust, sweat and water resistance for earbuds and case"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2025-09-10",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"released": {
+			"value": "2025-09-19",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability in stores beginning Friday, 19 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 429
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "AirPods Pro 3 start at RRP A$429 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 30.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 30.9 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 19.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 19.2 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 27,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 27.0 mm"
+				}
+			]
+		},
+		"weight": {
+			"value": 5.55,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 5.55 grams"
+				}
+			]
+		},
+		"fit": {
+			"value": "Ear Tips",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silicone ear tips (five sizes: XXS, XS, S, M, L)"
+				}
+			]
+		},
+		"earTipSizes": {
+			"value": [
+				"XXS",
+				"XS",
+				"S",
+				"M",
+				"L"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silicone ear tips (five sizes: XXS, XS, S, M, L)"
+				}
+			]
+		},
+		"sweatResistance": {
+			"value": "IP57",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dust, sweat and water resistant (IP57): AirPods Pro and charging case"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Force Sensor",
+				"Touch Control"
+			],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Force sensor with volume swipe"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "Touch control"
+				}
+			]
+		},
+		"chip": {
+			"value": "h2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple H2 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual beamforming microphones"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Inward-facing microphone"
+				}
+			]
+		},
+		"driver": {
+			"value": "Custom-built high-excursion Apple driver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom-built high-excursion Apple driver"
+				}
+			]
+		},
+		"amplifier": {
+			"value": "Custom-engineered high-dynamic-range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Transparency mode"
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive Audio"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Conversation Awareness"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Voice Isolation"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Volume"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Lossless Audio"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Live Translation for communicating across languages"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Vent system for pressure equalisation"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [
+				"Loud Sound Reduction",
+				"Hearing Test",
+				"Hearing Aid"
+			],
+			"note": "Apple lists Hearing Test and Hearing Aid as available in Australia, and doesn't list Australia for Hearing Protection.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Loud Sound Reduction"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Hearing Test"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Hearing Aid"
+				},
+				{
+					"source": "apple-availability",
+					"quote": "Australia"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 8,
+			"note": "7.5 hours with head tracking, 6.5 hours with heart rate sensing, and 10 hours in Transparency with Hearing Aid.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 8 hours of listening time on a single charge with Active Noise Cancellation enabled"
+				}
+			]
+		},
+		"talkTime": {
+			"value": null,
+			"note": "Apple doesn't give a figure."
+		},
+		"quickCharge": {
+			"value": "5 minutes in the case for about 1 hour of listening",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5 minutes in the case provides around 1 hour of listening time"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Skin-detect sensor"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": null,
+			"note": "Apple's pages for these don't say."
+		},
+		"heartRateSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Heart rate sensor for workouts"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": null,
+			"note": "Apple's pages mention Find My only for the case's speaker, not the Find My network."
+		},
+		"modelNumbers": {
+			"value": [
+				"A3063",
+				"A3064",
+				"A3065"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A3063, A3064, A3065"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "magsafe-usb-c",
+			"name": "MagSafe Charging Case (USB-C)",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "USB-C",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger, Apple Watch charger, Qi‑certified chargers or USB‑C connector"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Qi‑certified chargers"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple Watch charger"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "MagSafe Charging Case (USB‑C) with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "MagSafe Charging Case (USB‑C) with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "ultra-wideband-2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple second-generation Ultra Wideband chip in MagSafe Charging Case"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "IP57",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dust, sweat and water resistant (IP57): AirPods Pro and charging case"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Up to 24 hours of listening time with Active Noise Cancellation enabled"
+						}
+					]
+				},
+				"talkTimeWithCase": {
+					"value": null,
+					"note": "Apple doesn't give a figure."
+				},
+				"chargingCaseWeight": {
+					"value": 43.99,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Weight: 43.99 grams"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 47.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Height: 47.2 mm"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 62.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Width: 62.2 mm"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.8,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Depth: 21.8 mm"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2025-09-19",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "with availability in stores beginning Friday, 19 September"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A3122"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A3122"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "White"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "AirPods Pro are wireless Bluetooth in-ear headphones designed by Apple, initially introduced on October 30, 2019. They are Apple's mid-range wireless headphones, available alongside the base-level AirPods and the highest-end AirPods Max.",
+		"url": "https://en.wikipedia.org/wiki/AirPods_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387904165"
+	}
+}

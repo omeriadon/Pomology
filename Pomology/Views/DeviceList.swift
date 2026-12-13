@@ -2,18 +2,27 @@ import SwiftData
 import SwiftUI
 
 struct DeviceList: View {
+	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
 	let devices: [Device]
 
 	var body: some View {
+		let currentDeviceID = catalogue.currentDevice?.id
 		List(devices) { device in
+			let isBookmarked = saved.isOn(\.isBookmarked, for: device)
+			let isCurrent = device.id == currentDeviceID
 			NavigationLink(value: Route.device(device.id)) {
-				DeviceRow(device: device, isBookmarked: saved.isOn(\.isBookmarked, for: device))
+				DeviceRow(
+					device: device,
+					isBookmarked: isBookmarked,
+					isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
+					isCurrentDevice: isCurrent
+				)
 			}
 			.swipeActions(edge: .trailing) {
-				Button("Bookmark", systemImage: "bookmark") {
+				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
 					saved.toggle(\.isBookmarked, for: device, in: context)
 				}
 				.tint(.orange)
@@ -21,11 +30,12 @@ struct DeviceList: View {
 			.swipeActions(edge: .leading) {
 				Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
 					.tint(.blue)
-					.disabled(!browser.canCompareMore && !browser.isCompared(device))
+					.disabled(!browser.canCompareMore(for: device) && !browser.isCompared(device))
 			}
 			.contextMenu { DeviceActions(device: device) }
 		}
 		.scrollContentBackground(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
 	}
 }
@@ -36,6 +46,8 @@ struct DeviceRow: View {
 	@AppStorage(Setting.units) private var units = UnitSystem.metric
 	let device: Device
 	var isBookmarked = false
+	var isOwned = false
+	var isCurrentDevice = false
 
 	var body: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
@@ -45,11 +57,22 @@ struct DeviceRow: View {
 			VStack(alignment: .leading, spacing: 3) {
 				HStack(spacing: 6) {
 					Text(device.name).font(.headline)
+					if isOwned {
+						Image(systemName: "checkmark.seal.fill")
+							.font(.caption)
+							.foregroundStyle(.tint)
+							.accessibilityLabel("Owned")
+					}
 					if isBookmarked {
 						Image(systemName: "bookmark.fill")
 							.font(.caption)
 							.foregroundStyle(.orange)
 							.accessibilityLabel("Bookmarked")
+					}
+					if isCurrentDevice {
+						Text("This Device")
+							.font(.caption)
+							.foregroundStyle(.secondary)
 					}
 				}
 				HStack(spacing: 10) {
@@ -86,29 +109,18 @@ struct DeviceArt: View {
 	let device: Device
 
 	var body: some View {
-		Image(systemName: symbol)
+		Image(systemName: device.artSymbol)
 			.resizable()
 			.scaledToFit()
 			.fontWeight(.ultraLight)
 			.foregroundStyle(.secondary)
 			.accessibilityHidden(true)
 	}
-
-	private var symbol: String {
-		guard device.category == "iphone" else { return device.symbol }
-		let housing = device.screens.first?.specs["cutout"]?.value.strings ?? []
-		return if housing.contains("Home Button Bezel") {
-			"iphone.gen1"
-		} else if housing.contains("Notch") {
-			"iphone.gen2"
-		} else {
-			"iphone.gen3"
-		}
-	}
 }
 
 /// The actions every device offers, for context menus.
 struct DeviceActions: View {
+	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(\.openWindow) private var openWindow
 	@Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
@@ -117,19 +129,26 @@ struct DeviceActions: View {
 	let device: Device
 
 	var body: some View {
+		let currentDeviceID = catalogue.currentDevice?.id
+		let isCurrent = device.id == currentDeviceID
 		let isBookmarked = saved.isOn(\.isBookmarked, for: device)
-		let isOwned = saved.isOn(\.isOwned, for: device)
+		let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
 		let isCompared = browser.isCompared(device)
 		Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
 			saved.toggle(\.isBookmarked, for: device, in: context)
 		}
-		Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: "checkmark.seal") {
-			saved.toggle(\.isOwned, for: device, in: context)
+		if isCurrent {
+			Button("This Device", systemImage: "checkmark.seal.fill") {}
+				.disabled(true)
+		} else {
+			Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: "checkmark.seal") {
+				saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+			}
 		}
 		Button(isCompared ? "Remove from Compare" : "Add to Compare", systemImage: "square.split.2x1") {
 			browser.toggleCompared(device)
 		}
-		.disabled(!isCompared && !browser.canCompareMore)
+		.disabled(!isCompared && !browser.canCompareMore(for: device))
 		if supportsMultipleWindows {
 			Button("Open in New Window", systemImage: "macwindow.badge.plus") {
 				openWindow(id: "device", value: device.id)

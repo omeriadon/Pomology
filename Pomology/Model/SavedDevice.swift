@@ -20,6 +20,15 @@ extension [SavedDevice] {
 		contains { $0.deviceID == device.id && $0[keyPath: flag] }
 	}
 
+	func isOwned(_ device: Device, currentDeviceID: String?) -> Bool {
+		device.id == currentDeviceID || isOn(\.isOwned, for: device)
+	}
+
+	func toggleOwned(for device: Device, currentDeviceID: String?, in context: ModelContext) {
+		guard device.id != currentDeviceID else { return }
+		toggle(\.isOwned, for: device, in: context)
+	}
+
 	func toggle(_ flag: ReferenceWritableKeyPath<SavedDevice, Bool>, for device: Device, in context: ModelContext) {
 		let newValue = !isOn(flag, for: device)
 		var records = filter { $0.deviceID == device.id }

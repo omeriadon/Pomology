@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { parseOS } from "./systems";
 import { loadCatalogue, validate } from "./validate";
 
-const phone = "Pomology/Data/Devices/iphone-17-pro.json";
+const phone = "Pomology/Data/Devices/iPhone/iphone-17-pro.json";
 const system = (id: string) => `Pomology/Data/Systems/${id}.json`;
 const original = await loadCatalogue();
 

@@ -31,9 +31,10 @@ struct CompareView: View {
 	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
 	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
 	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
+	let category: DeviceCategory
 
 	var body: some View {
-		let devices = browser.comparedIDs.compactMap(catalogue.device)
+		let devices = browser.comparedIDs(for: category).compactMap(catalogue.device)
 		Group {
 			if devices.count < 2 {
 				ContentUnavailableView {
@@ -41,30 +42,10 @@ struct CompareView: View {
 				} description: {
 					Text(devices.isEmpty ? "Choose two or three devices to see what's different." : "Choose one more to compare with \(devices[0].name).")
 				} actions: {
-					addMenu.buttonStyle(.borderedProminent)
+					CompareAddMenu(category: category).buttonStyle(.borderedProminent)
 				}
 			} else {
 				comparison(devices)
-			}
-		}
-		.navigationTitle("Compare")
-		.toolbar {
-			ToolbarItem {
-				Toggle("Differences Only", systemImage: "equal.circle", isOn: $differencesOnly)
-					.help("Hide specs that are the same")
-			}
-			ToolbarItem {
-				Toggle("Advanced", systemImage: "slider.horizontal.3", isOn: $showsAdvanced)
-			}
-			ToolbarItem { addMenu.disabled(!browser.canCompareMore) }
-		}
-		.haptic(.selection, trigger: differencesOnly)
-	}
-
-	private var addMenu: some View {
-		Menu("Add Device", systemImage: "plus") {
-			ForEach(catalogue.devices.filter { !browser.isCompared($0) }) { device in
-				Button(device.name) { browser.toggleCompared(device) }
 			}
 		}
 	}
@@ -74,28 +55,41 @@ struct CompareView: View {
 		let matching = differencesOnly ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { showsAdvanced || $0.property.level == .simple }
 		let hiddenCount = all.filter { $0.isDifferent && $0.property.level == .advanced }.count
+		let formatter = SpecFormatter(units: units, catalogue: catalogue)
+		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
+		let tokens = browser.compareSearch.trimmingCharacters(in: .whitespaces).split(separator: " ")
+		let filtered = tokens.isEmpty ? visible : visible.filter { line in
+			let values = line.rows.map { formatter.plain($0) }
+			let searchable = ([line.label, sectionTitles[line.property.section] ?? ""] + values).joined(separator: " ")
+			return tokens.allSatisfy { searchable.localizedStandardContains($0) }
+		}
 		return ScrollView {
 			LazyVStack(alignment: .leading, spacing: 26, pinnedViews: .sectionHeaders) {
 				Section {
-					ForEach(catalogue.sections) { section in
-						let lines = visible.filter { $0.property.section == section.id }
-						if !lines.isEmpty {
-							VStack(alignment: .leading, spacing: 10) {
-								Label(section.title, systemImage: section.symbol)
-									.font(.title3.bold())
-									.accessibilityAddTraits(.isHeader)
-								ForEach(lines) { line in
-									lineView(line, devices: devices)
-									if line.id != lines.last?.id { Divider() }
+					if !tokens.isEmpty && filtered.isEmpty {
+						ContentUnavailableView.search(text: browser.compareSearch)
+							.padding(.top, 24)
+					} else {
+						ForEach(catalogue.sections) { section in
+							let lines = filtered.filter { $0.property.section == section.id }
+							if !lines.isEmpty {
+								VStack(alignment: .leading, spacing: 10) {
+									Label(section.title, systemImage: section.symbol)
+										.font(.title3.bold())
+										.accessibilityAddTraits(.isHeader)
+									ForEach(lines) { line in
+										lineView(line, devices: devices)
+										if line.id != lines.last?.id { Divider() }
+									}
 								}
+								// Lines the values up with the device names above.
+								.padding(.horizontal, 12)
 							}
-							// Lines the values up with the device names above.
-							.padding(.horizontal, 12)
 						}
-					}
-					if !showsAdvanced, hiddenCount > 0 {
-						Button("\(hiddenCount) more differences in Advanced") { showsAdvanced = true }
-							.frame(maxWidth: .infinity)
+						if !showsAdvanced, hiddenCount > 0 {
+							Button("\(hiddenCount) more differences in Advanced") { showsAdvanced = true }
+								.frame(maxWidth: .infinity)
+						}
 					}
 				} header: {
 					deviceHeader(devices)
@@ -106,6 +100,7 @@ struct CompareView: View {
 			.frame(maxWidth: 980)
 			.frame(maxWidth: .infinity)
 		}
+		.scrollEdgeEffectStyle(.soft, for: .all)
 	}
 
 	private func deviceHeader(_ devices: [Device]) -> some View {
@@ -171,6 +166,20 @@ struct CompareView: View {
 				label += id.hasPrefix("screen.0.") ? " (Main Screen)" : " (Second Screen)"
 			}
 			return Line(id: id, label: label, property: sample.property, rows: devices.map { catalogue.row(id, for: $0) })
+		}
+	}
+}
+
+struct CompareAddMenu: View {
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	let category: DeviceCategory
+
+	var body: some View {
+		Menu("Add Device", systemImage: "plus") {
+			ForEach(catalogue.devices(in: category).filter { !browser.isCompared($0) }) { device in
+				Button(device.name) { browser.toggleCompared(device) }
+			}
 		}
 	}
 }

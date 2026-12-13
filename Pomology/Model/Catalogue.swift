@@ -86,12 +86,19 @@ nonisolated struct Catalogue: Sendable {
 		deviceIDsByPart = users
 	}
 
+	var currentDevice: Device? { CurrentDevice.device(in: self) }
+
 	func device(_ id: String) -> Device? { devicesByID[id] }
+	func devices(in category: DeviceCategory) -> [Device] { devices.filter { $0.category == category.rawValue } }
 	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
 	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
 	func parts(_ kind: Part.Kind) -> [Part] {
 		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
+	}
+
+	func parts(in kinds: [Part.Kind]) -> [Part] {
+		kinds.flatMap(parts)
 	}
 
 	func system(_ id: String) -> OperatingSystem? { systemsByID[id] }
@@ -119,6 +126,55 @@ nonisolated struct Catalogue: Sendable {
 		}
 	}
 
+	/// One supported range per product family (for example, "iPhone 14 Pro and later").
+	nonisolated struct SupportedFamily: Identifiable, Hashable, Sendable {
+		let id: String
+		let earliest: Device
+		let latest: Device
+		let count: Int
+		let includesLatestInFamily: Bool
+
+		var label: String {
+			if count == 1 { return earliest.name }
+			return includesLatestInFamily ? "\(earliest.name) and later" : "\(earliest.name) to \(latest.name)"
+		}
+	}
+
+	func supportedFamilies(for system: OperatingSystem) -> [SupportedFamily] {
+		let supported = devices(supporting: system)
+		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
+		let categories = DeviceCategory.allCases
+
+		let families = grouped.compactMap { key, members -> SupportedFamily? in
+			let sortedSupported = members.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
+			guard let earliest = sortedSupported.first, let latest = sortedSupported.last else { return nil }
+			let allInFamily = devices
+				.filter { $0.category == earliest.category && $0.family == earliest.family }
+				.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
+			let includesLatest = latest.id == allInFamily.last?.id
+			return SupportedFamily(
+				id: key,
+				earliest: earliest,
+				latest: latest,
+				count: sortedSupported.count,
+				includesLatestInFamily: includesLatest
+			)
+		}
+
+		return families.sorted { lhs, rhs in
+			let leftCategory = lhs.earliest.deviceCategory
+			let rightCategory = rhs.earliest.deviceCategory
+			let leftCatIndex = leftCategory.flatMap { categories.firstIndex(of: $0) } ?? Int.max
+			let rightCatIndex = rightCategory.flatMap { categories.firstIndex(of: $0) } ?? Int.max
+			if leftCatIndex != rightCatIndex { return leftCatIndex < rightCatIndex }
+			let order = leftCategory?.familyOrder ?? []
+			let leftFamIndex = order.firstIndex(of: lhs.earliest.family) ?? Int.max
+			let rightFamIndex = order.firstIndex(of: rhs.earliest.family) ?? Int.max
+			if leftFamIndex != rightFamIndex { return leftFamIndex < rightFamIndex }
+			return lhs.earliest.family.localizedStandardCompare(rhs.earliest.family) == .orderedAscending
+		}
+	}
+
 	private func version(_ key: String, of device: Device) -> OperatingSystem.Version? {
 		device.specs[key]?.value.string.flatMap(OperatingSystem.Version.init)
 	}
@@ -131,6 +187,10 @@ nonisolated struct Catalogue: Sendable {
 	/// Properties that make sense as a table column: one value per device.
 	var columns: [Property] {
 		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" && isInUse($0) }
+	}
+
+	func columns(for category: DeviceCategory) -> [Property] {
+		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" && $0.applies(to: category.rawValue) }
 	}
 
 	/// The row a table column shows. Screen columns use the main screen.

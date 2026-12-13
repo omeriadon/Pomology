@@ -1,0 +1,792 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "iphone-air",
+	"category": "iphone",
+	"name": "iPhone Air",
+	"line": "air",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone Air - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125092",
+			"checked": "2026-12-12"
+		},
+		"apple-announcement": {
+			"title": "Introducing iPhone Air, a powerful new iPhone with a breakthrough design",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/",
+			"checked": "2026-12-12"
+		},
+		"apple-compare": {
+			"title": "Compare iPhone models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/iphone/compare/",
+			"checked": "2026-12-12"
+		},
+		"apple-identify": {
+			"title": "Identify your iPhone model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108044",
+			"checked": "2026-12-12"
+		},
+		"apple-ios-27": {
+			"title": "iPhone models compatible with iOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios",
+			"checked": "2026-12-12"
+		},
+		"apple-eu-sheet": {
+			"title": "EU Product Information Sheet, A3517",
+			"publisher": "Apple",
+			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3517_V1/A3517/A3517_Product_Information_Sheet_EN_EU.pdf",
+			"checked": "2026-12-12"
+		},
+		"ifixit-chips": {
+			"title": "iPhone Air Chip ID",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPhone+Air+Chip+ID/195913",
+			"checked": "2026-12-12"
+		},
+		"techinsights": {
+			"title": "Apple iPhone Air A3260 Teardown: Cost and Component Insights",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-air-a3260-teardown-cost-and-component-insights",
+			"checked": "2026-12-12"
+		},
+		"ifixit": {
+			"title": "iPhone Air Repair Help",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Device/iPhone_Air",
+			"checked": "2026-12-12"
+		},
+		"everymac": {
+			"title": "All iPhone Air By Model Identifier",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-identifier/all-iphone-air-model-identifiers.html",
+			"checked": "2026-12-12"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ruler",
+			"text": "The thinnest iPhone yet at its launch, at 5.6mm"
+		},
+		{
+			"symbol": "shield",
+			"text": "Grade 5 titanium frame, with Ceramic Shield on the front and back"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A19 Pro with Apple's own N1 wireless chip and C1X modem"
+		},
+		{
+			"symbol": "person.crop.square",
+			"text": "18MP Center Stage front camera with a square sensor"
+		},
+		{
+			"symbol": "simcard",
+			"text": "eSIM only, with no physical SIM tray"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2025-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"released": {
+			"value": "2025-09-19",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning Friday, 19 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1799
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iPhone Air starts at RRP A$1,799 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 156.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 156.2 mm (6.15 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 74.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 74.7 mm (2.94 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 5.64,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 5.64 mm (0.22 inch)"
+				}
+			]
+		},
+		"weight": {
+			"value": 165,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 165 grams (5.82 ounces)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Titanium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Titanium design"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "The grade 5 titanium frame is strong"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Ceramic Shield",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ceramic Shield back"
+				}
+			]
+		},
+		"waterRating": {
+			"value": "IP68",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP68 (maximum depth of 6 metres for up to 30 minutes)"
+				}
+			]
+		},
+		"waterDepth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP68 (maximum depth of 6 metres for up to 30 minutes)"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Action Button",
+				"Camera Control"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Action button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Camera Control"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "Face ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Enabled by TrueDepth technology in the Center Stage front camera"
+				}
+			]
+		},
+		"chip": {
+			"value": "a19-pro",
+			"variant": "5-core-gpu",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A19 Pro chip"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "5‑core GPU with Neural Accelerators"
+				}
+			]
+		},
+		"ram": {
+			"value": 12,
+			"note": "Apple doesn't publish it. Two teardowns agree.",
+			"evidence": [
+				{
+					"source": "ifixit-chips",
+					"quote": "12 GB LPDDR5X SDRAM"
+				},
+				{
+					"source": "techinsights",
+					"quote": "12 GB LPDDR5X DRAM"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				256,
+				512,
+				1024
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting with 256GB storage, as well as 512GB and 1TB options"
+				}
+			]
+		},
+		"modem": {
+			"value": "c1x",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple C1X cellular modem"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": "ultra-wideband-2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple second-generation Ultra Wideband chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes a thermal system."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence powers Siri AI"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				1,
+				2
+			],
+			"note": "2x is the Main camera's optical-quality Telephoto.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "1x, 2x optical zoom options"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
+				}
+			]
+		},
+		"macro": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Macro photography"
+				}
+			]
+		},
+		"maxFrameRate4K": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording up to 4K at 120 fps with external recording"
+				}
+			]
+		},
+		"spatialVideo": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Spatial video recording at 1080p at 30 fps"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 27,
+			"note": "Without the iPhone Air MagSafe Battery.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video playback: Up to 27 hours"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 3149,
+			"note": "Rated capacity from Apple's EU sheet for A3517, the model number sold in Australia.",
+			"evidence": [
+				{
+					"source": "apple-eu-sheet",
+					"quote": "Rated battery capacity (Crated [mAh]) 3149"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": 30,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 50% charge in 30 minutes with 20W adapter or higher (available separately) paired with USB‑C charging cable"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 50% charge in 30 minutes with 20W adapter or higher"
+				}
+			]
+		},
+		"wirelessCharging": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe wireless charging up to 20W"
+				}
+			]
+		},
+		"magSafe": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe wireless charging up to 20W"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2 (up to 480 Mbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi‑Fi 7 (802.11be) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G (sub-6 GHz) with 4x4 MIMO",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5G (sub-6 GHz) with 4x4 MIMO"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"eSIM"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual eSIM (two active eSIMs; stores eight or more eSIMs)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "not compatible with physical SIM cards"
+				}
+			]
+		},
+		"satellite": {
+			"value": [
+				"Emergency SOS",
+				"Roadside Assistance",
+				"Find My"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Roadside Assistance via satellite"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Find My via satellite"
+				}
+			]
+		},
+		"crashDetection": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Crash Detection"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iOS 26",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Featuring iOS 26 with New Apple Intelligence Capabilities"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 27",
+			"evidence": [
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone models compatible with iOS 27"
+				},
+				{
+					"source": "apple-ios-27",
+					"quote": "iPhone Air"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPhone18,4",
+			"evidence": [
+				{
+					"source": "ifixit",
+					"quote": "iPhone18,4"
+				},
+				{
+					"source": "everymac",
+					"quote": "iPhone18,4"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3517"
+			],
+			"note": "Australia falls under Apple's \"other countries and regions\".",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A3517 (other countries and regions)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 6.5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6.5‑inch (diagonal) all‑screen OLED display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2736,
+						1260
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2736‑by‑1260‑pixel resolution at 460 ppi"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 460,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2736‑by‑1260‑pixel resolution at 460 ppi"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ProMotion technology with adaptive refresh rates up to 120Hz"
+						}
+					]
+				},
+				"alwaysOn": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Always-On display"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 1000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": 1600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessOutdoor": {
+					"value": 3000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessMinimum": {
+					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,000 nits max brightness (typical); 1,600 nits peak brightness (HDR); 3,000 nits peak brightness (outdoor); 1 nit minimum brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"cover": {
+					"value": "Ceramic Shield 2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ceramic Shield 2 front"
+						}
+					]
+				},
+				"cutout": {
+					"value": [
+						"Dynamic Island"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dynamic Island"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "main",
+			"name": "Main",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion camera system"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 48,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Front Camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 18,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18MP Center Stage camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-black",
+			"name": "Space Black",
+			"frame": "Titanium",
+			"back": "Ceramic Shield",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Black"
+				}
+			]
+		},
+		{
+			"id": "cloud-white",
+			"name": "Cloud White",
+			"frame": "Titanium",
+			"back": "Ceramic Shield",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Cloud White"
+				}
+			]
+		},
+		{
+			"id": "light-gold",
+			"name": "Light Gold",
+			"frame": "Titanium",
+			"back": "Ceramic Shield",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Light Gold"
+				}
+			]
+		},
+		{
+			"id": "sky-blue",
+			"name": "Sky Blue",
+			"frame": "Titanium",
+			"back": "Ceramic Shield",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sky Blue"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The iPhone Air is a smartphone developed and marketed by Apple. Part of the nineteenth generation of the iPhone, it was announced alongside the lower-priced iPhone 17 and the higher-priced iPhone 17 Pro and 17 Pro Max during the Apple Event at Apple Park in Cupertino, California, on September 9, 2025. With a depth of 5.6 mm (0.22 in), it was the thinnest iPhone ever at the time of its release, surpassing the 6.9 mm (0.27 in) thick iPhone 6; this excludes the top of the phone with a depth of 11.3 mm (0.44 in).",
+		"url": "https://en.wikipedia.org/wiki/IPhone_Air",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1384854528"
+	}
+}

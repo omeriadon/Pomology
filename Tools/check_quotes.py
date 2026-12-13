@@ -57,8 +57,10 @@ def evidence_in(value, path=""):
 
 def main():
 	wanted, missing, unread, checked = set(sys.argv[1:]), 0, set(), 0
-	for file in sorted((ROOT / "Pomology" / "Data").glob("*/*.json")):
+	for file in sorted((ROOT / "Pomology" / "Data").rglob("*.json")):
 		record = json.loads(file.read_text(encoding="utf-8"))
+		if record.get("kind") == "properties":
+			continue
 		if wanted and record["id"] not in wanted:
 			continue
 		for where, e in evidence_in(record):

@@ -1,13 +1,24 @@
 import SwiftUI
 
 enum Route: Hashable {
+	case category(DeviceCategory)
 	case device(String)
 	case part(String)
 	case system(String)
 }
 
 enum AppTab: Hashable {
-	case devices, compare, parts, software, bookmarks
+	case devices, software, collection, more
+}
+
+enum SidebarDestination: Hashable {
+	case category(DeviceCategory)
+	case software
+	case chips
+	case accessories
+	case collection
+	case settings
+	case about
 }
 
 /// What's being browsed. List and table share it, so switching views keeps your place.
@@ -16,13 +27,15 @@ final class Browser {
 	static let maximumCompared = 3
 
 	var tab = AppTab.devices
+	var sidebarSelection: SidebarDestination? = .category(.iphone)
 	var search = ""
+	var compareSearch = ""
 	var years: Set<Int> = []
 	var chips: Set<String> = []
 	var features: Set<String> = []
 	var ownedOnly = false
 	var sortOrder = [SpecComparator(rowID: "released", order: .reverse)]
-	private(set) var comparedIDs: [String] = []
+	private(set) var comparedIDsByCategory: [DeviceCategory: [String]] = [:]
 
 	var isFiltering: Bool { ownedOnly || !(years.isEmpty && chips.isEmpty && features.isEmpty) }
 
@@ -33,12 +46,13 @@ final class Browser {
 		ownedOnly = false
 	}
 
-	func results(in catalogue: Catalogue, saved: [SavedDevice]) -> [Device] {
-		catalogue.devices.filter { device in
+	func results(in catalogue: Catalogue, saved: [SavedDevice], category: DeviceCategory) -> [Device] {
+		let currentID = catalogue.currentDevice?.id
+		return catalogue.devices(in: category).filter { device in
 			(years.isEmpty || device.year.map(years.contains) == true)
 				&& (chips.isEmpty || device.chipID.map(chips.contains) == true)
 				&& features.allSatisfy { catalogue.row($0, for: device)?.value.bool == true }
-				&& (!ownedOnly || saved.isOn(\.isOwned, for: device))
+				&& (!ownedOnly || saved.isOwned(device, currentDeviceID: currentID))
 				&& matchesSearch(device, catalogue)
 		}
 		.sorted { left, right in
@@ -58,15 +72,37 @@ final class Browser {
 		return text.split(separator: " ").allSatisfy { searchable.localizedStandardContains($0) }
 	}
 
-	func isCompared(_ device: Device) -> Bool { comparedIDs.contains(device.id) }
-	var canCompareMore: Bool { comparedIDs.count < Self.maximumCompared }
+	func comparedIDs(for category: DeviceCategory) -> [String] {
+		comparedIDsByCategory[category] ?? []
+	}
+
+	func isCompared(_ device: Device) -> Bool {
+		guard let category = device.deviceCategory else { return false }
+		return comparedIDs(for: category).contains(device.id)
+	}
+
+	func canCompareMore(for category: DeviceCategory) -> Bool {
+		comparedIDs(for: category).count < Self.maximumCompared
+	}
+
+	func canCompareMore(for device: Device) -> Bool {
+		guard let category = device.deviceCategory else { return false }
+		return canCompareMore(for: category)
+	}
 
 	func toggleCompared(_ device: Device) {
-		if let index = comparedIDs.firstIndex(of: device.id) {
-			comparedIDs.remove(at: index)
-		} else if canCompareMore {
-			comparedIDs.append(device.id)
+		guard let category = device.deviceCategory else { return }
+		var ids = comparedIDsByCategory[category] ?? []
+		if let index = ids.firstIndex(of: device.id) {
+			ids.remove(at: index)
+		} else if ids.count < Self.maximumCompared {
+			ids.append(device.id)
 		}
+		comparedIDsByCategory[category] = ids
+	}
+
+	func clearCompared(for category: DeviceCategory) {
+		comparedIDsByCategory[category] = []
 	}
 }
 

@@ -5,7 +5,7 @@ struct SettingsView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Query private var saved: [SavedDevice]
-	@AppStorage(Setting.showsTable) private var showsTable = false
+	@AppStorage(Setting.devicesMode) private var devicesMode = DevicesMode.list
 	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
 	@AppStorage(Setting.theme) private var theme = Theme.system
 	@AppStorage(Setting.isTranslucent) private var isTranslucent = true
@@ -20,9 +20,8 @@ struct SettingsView: View {
 	var body: some View {
 		Form {
 			Section("General") {
-				Picker("View Devices As", selection: $showsTable) {
-					Text("List").tag(false)
-					Text("Table").tag(true)
+				Picker("View Devices As", selection: $devicesMode) {
+					ForEach(DevicesMode.allCases) { Text($0.title).tag($0) }
 				}
 				Toggle("Show Advanced Specs", isOn: $showsAdvanced)
 				Picker("Units", selection: $units) {
@@ -62,7 +61,9 @@ struct SettingsView: View {
 					}
 			}
 		}
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.formStyle(.grouped)
 		.navigationTitle("Settings")
+		.toolbarTitleDisplayMode(.inline)
 	}
 }

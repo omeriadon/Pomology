@@ -57,12 +57,48 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 	let revision: URL
 }
 
+nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
+	case iphone, ipad, mac, watch, airpods
+
+	var id: Self { self }
+
+	var title: String {
+		switch self {
+		case .iphone: "iPhone"
+		case .ipad: "iPad"
+		case .mac: "Mac"
+		case .watch: "Apple Watch"
+		case .airpods: "AirPods"
+		}
+	}
+
+	var symbol: String {
+		switch self {
+		case .iphone: "iphone.gen3"
+		case .ipad: "ipad.gen2"
+		case .mac: "macbook.gen2"
+		case .watch: "applewatch"
+		case .airpods: "airpodspro"
+		}
+	}
+
+	var familyOrder: [String] {
+		switch self {
+		case .iphone: ["standard", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
+		case .ipad: ["pro", "air", "standard", "mini"]
+		case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
+		case .watch: ["series", "ultra", "se"]
+		case .airpods: ["standard", "pro", "max"]
+		}
+	}
+}
+
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	/// `iphone`, `ipad`, `mac`, `watch` or `airpods`.
 	let category: String
 	let name: String
-	/// Internal grouping, such as `pro`, `mac-mini` or `max`. Never shown.
+	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
 	let line: String?
 	let predecessor: String?
 	let sources: [String: Source]
@@ -83,26 +119,47 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var released: String? { specs["released"]?.value.string }
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
-	var symbol: String {
+	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
+	var family: String { line ?? "standard" }
+
+	var artSymbol: String {
 		switch (category, line ?? "") {
-		case ("ipad", _): "ipad"
-		case ("mac", "imac"): "desktopcomputer"
-		case ("mac", "mac-mini"): "macmini"
-		case ("mac", "mac-studio"): "macstudio"
-		case ("mac", "mac-pro"): "macpro.gen3"
-		case ("mac", _): "laptopcomputer"
-		case ("watch", _): "applewatch"
-		case ("airpods", "max"): "airpodsmax"
-		case ("airpods", "pro"): "airpodspro"
-		case ("airpods", _): "airpods"
-		default: "iphone"
+		case ("iphone", _):
+			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+			if cutout.contains("Home Button Bezel") { return "iphone.gen1" }
+			if cutout.contains("Notch") { return "iphone.gen2" }
+			return "iphone.gen3"
+		case ("ipad", _):
+			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+			return cutout.contains("Home Button Bezel") ? "ipad.gen1" : "ipad.gen2"
+		case ("mac", "imac"): return "desktopcomputer"
+		case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
+		case ("mac", "mac-studio"): return "macstudio"
+		case ("mac", "mac-pro"): return "macpro.gen3"
+		case ("mac", _):
+			let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
+			if cutout.contains("Bezel") { return "macbook.gen1" }
+			if cutout.contains("Notch") { return "macbook.gen2" }
+			let size = screens.first?.specs["screenSize"]?.value.number
+			return size == 13.3 ? "macbook.gen1" : "macbook.gen2"
+		case ("watch", _): return "applewatch"
+		case ("airpods", "max"): return "airpodsmax"
+		case ("airpods", "pro"): return "airpodspro"
+		case ("airpods", _): return "airpods.gen4"
+		default: return "iphone.gen3"
 		}
 	}
+
+	var symbol: String { artSymbol }
 }
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	enum Kind: String, Decodable, CaseIterable, Identifiable {
 		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory
+
+		static let chipKinds: [Kind] = [.chip, .modem, .wireless, .ultraWideband]
+		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .accessory]
+		static let defaultAccessoryKinds: [Kind] = [.keyboard, .pencil, .band]
 
 		var id: Self { self }
 
@@ -115,8 +172,8 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			case .thermal: "Thermal Management"
 			case .pencil: "Apple Pencils"
 			case .keyboard: "Keyboards"
-			case .band: "Bands"
-			case .accessory: "Accessories"
+			case .band: "Apple Watch Bands"
+			case .accessory: "Other Accessories"
 			}
 		}
 

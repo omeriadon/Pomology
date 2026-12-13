@@ -12,7 +12,21 @@
   },
   "files": [
     { "kind": "folder", "path": "Pomology", "target-membership": [ "Pomology" ] },
-    { "kind": "folder", "path": "Special", "target-membership": [ "Pomology" ] },
+    {
+      "kind": "folder",
+      "path": "Special",
+      "target-membership": [
+        "Pomology",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Pomology",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     {
       "kind": "group",
       "name": "Products",
@@ -44,6 +58,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Special/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pomology",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",

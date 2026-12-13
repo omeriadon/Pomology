@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { loadCatalogue, validate } from "./validate";
 
-const phone = "Pomology/Data/Devices/iphone-17-pro.json";
+const phone = "Pomology/Data/Devices/iPhone/iphone-17-pro.json";
 const original = await loadCatalogue();
 
 function errorsAfter(change: (phone: any) => void) {
@@ -53,7 +53,7 @@ test("one outside source is enough", () => {
 
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown, so it claims nothing about any real iPad.
-const ipadPath = "Pomology/Data/Devices/test-ipad.json";
+const ipadPath = "Pomology/Data/Devices/iPad/test-ipad.json";
 const pencil = "Pomology/Data/Parts/apple-pencil-usb-c.json";
 
 function withIPad(change: (ipad: any, files: any) => void = () => {}) {
@@ -167,7 +167,7 @@ test("an Apple Pencil still counts as an iPhone accessory", () => {
 // Macs. There's no Mac data yet, so these test-only fixtures are built from the iPhone 17 Pro file.
 // Every value they add is unknown or marked as a fixture, so they claim nothing about any real Mac.
 // The A19 Pro stands in for a Mac chip because it has two versions.
-const macPath = "Pomology/Data/Devices/test-mac.json";
+const macPath = "Pomology/Data/Devices/Mac/test-mac.json";
 
 function withMac(line: string, change: (mac: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
@@ -324,7 +324,7 @@ test("an M1 Mac from 2020 is in scope", () => {
 
 // Apple Watches. There's no Watch data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown or marked as a fixture, so it claims nothing about any real Apple Watch.
-const watchPath = "Pomology/Data/Devices/test-watch.json";
+const watchPath = "Pomology/Data/Devices/Watch/test-watch.json";
 
 function testCase(id: string, material: string, cellular: boolean, weight: number, price: number) {
 	return {
@@ -520,7 +520,7 @@ test("a keyboard with nothing known yet is only noted, not an error", () => {
 
 // AirPods. There's no AirPods data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown, so it claims nothing about any real AirPods.
-const airpodsPath = "Pomology/Data/Devices/test-airpods.json";
+const airpodsPath = "Pomology/Data/Devices/AirPods/test-airpods.json";
 const unknown = { value: null, note: "Test fixture." };
 
 function withAirPods(line: string, change: (airpods: any, files: any) => void = () => {}) {

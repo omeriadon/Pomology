@@ -13,6 +13,12 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 - No visionOS. No native Mac window tabs.
 - Work on a branch and open a pull request.
 
+## Replies
+
+- Never list which files you modified, added or deleted unless it's something the user urgently needs to know.
+- Don't give low-level implementation details (such as exact SwiftUI modifiers used) unless we're actively discussing those details.
+- Keep summaries short. If you did what was asked, don't restate the request or write a verbose list explaining what you did.
+
 ## Where things are
 
 - `Pomology/Model` reads the catalogue. `SpecRow` is what the list, table, device page and Compare all show.

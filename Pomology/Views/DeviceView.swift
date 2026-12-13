@@ -37,6 +37,7 @@ struct DeviceView: View {
 					.frame(maxWidth: .infinity)
 				}
 				.scrollPosition(id: $currentSection, anchor: .top)
+				.scrollEdgeEffectStyle(.soft, for: .all)
 
 				if showsRail {
 					SectionRail(sections: sections, current: currentSection) { id in
@@ -50,9 +51,7 @@ struct DeviceView: View {
 			}
 		}
 		.navigationTitle(device.name)
-		#if os(iOS)
-		.navigationBarTitleDisplayMode(.inline)
-		#endif
+		.toolbarTitleDisplayMode(.inline)
 		.toolbar { actions }
 	}
 
@@ -155,18 +154,26 @@ struct DeviceView: View {
 	// MARK: Toolbar
 
 	@ToolbarContentBuilder private var actions: some ToolbarContent {
+		let currentDeviceID = catalogue.currentDevice?.id
+		let isCurrent = device.id == currentDeviceID
 		let isBookmarked = saved.isOn(\.isBookmarked, for: device)
-		let isOwned = saved.isOn(\.isOwned, for: device)
+		let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
 		let isCompared = browser.isCompared(device)
 		ToolbarItemGroup(placement: .primaryAction) {
-			Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: isOwned ? "checkmark.seal.fill" : "checkmark.seal") {
-				saved.toggle(\.isOwned, for: device, in: context)
+			if isCurrent {
+				Button("This Device", systemImage: "checkmark.seal.fill") {}
+					.disabled(true)
+					.help("This is your current device")
+			} else {
+				Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: isOwned ? "checkmark.seal.fill" : "checkmark.seal") {
+					saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+				}
+				.haptic(.success, trigger: isOwned)
 			}
-			.haptic(.success, trigger: isOwned)
 			Button(isCompared ? "Remove from Compare" : "Add to Compare", systemImage: isCompared ? "square.split.2x1.fill" : "square.split.2x1") {
 				browser.toggleCompared(device)
 			}
-			.disabled(!isCompared && !browser.canCompareMore)
+			.disabled(!isCompared && !browser.canCompareMore(for: device))
 			.haptic(.selection, trigger: isCompared)
 			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
 				saved.toggle(\.isBookmarked, for: device, in: context)

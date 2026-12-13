@@ -1,0 +1,807 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-pro-2",
+	"category": "airpods",
+	"name": "AirPods Pro 2",
+	"line": "pro",
+	"sources": {
+		"apple-specs": {
+			"title": "AirPods Pro 2 with MagSafe Charging Case (USB-C) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111834",
+			"checked": "2026-12-13"
+		},
+		"apple-specs-lightning": {
+			"title": "AirPods Pro 2 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111851",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple announces the next generation of AirPods Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement-usbc": {
+			"title": "Apple upgrades AirPods Pro (2nd generation) with USB-C charging",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/09/apple-upgrades-airpods-pro-2nd-generation-with-usb-c-charging/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare AirPods models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-13"
+		},
+		"apple-availability": {
+			"title": "Hearing Health Feature Availability",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods-pro/feature-availability/",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "AirPods Pro",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPods_Pro",
+			"checked": "2026-12-13"
+		},
+		"macrumors": {
+			"title": "Apple's New-Look AirPods Lineup After AirPods Pro 2 Discontinued",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/09/10/apples-new-look-airpods-lineup/",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "New H2 headphone chip"
+		},
+		{
+			"symbol": "ear",
+			"text": "Up to twice the noise cancellation of the first AirPods Pro"
+		},
+		{
+			"symbol": "hand.tap",
+			"text": "Touch control on the stem for volume and playback"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 30 hours of listening time with the charging case"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2022-09-08",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "08 September 2022"
+				}
+			]
+		},
+		"released": {
+			"value": "2022-09-23",
+			"note": "In stores. Online from 9 September 2022.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability in stores beginning Friday, 23 September"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2nd gen: September 9, 2025"
+				},
+				{
+					"source": "macrumors",
+					"quote": "the company has discontinued AirPods Pro 2"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$399 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 30.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 30.9 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 21.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 21.8 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 24.0 mm"
+				}
+			]
+		},
+		"weight": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 5.3 grams"
+				}
+			]
+		},
+		"fit": {
+			"value": "Ear Tips",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silicone ear tips (four sizes: XS, S, M, L)"
+				}
+			]
+		},
+		"earTipSizes": {
+			"value": [
+				"XS",
+				"S",
+				"M",
+				"L"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silicone ear tips (four sizes: XS, S, M, L)"
+				}
+			]
+		},
+		"sweatResistance": {
+			"value": "IP54",
+			"note": "Earbuds sold with the USB-C case are IP54. Those sold with the Lightning case are IPX4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dust-, sweat- and water-resistant (IP54): AirPods Pro and charging case"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Force Sensor",
+				"Touch Control"
+			],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Force sensor with volume swipe"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Touch control"
+				}
+			]
+		},
+		"chip": {
+			"value": "h2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple H2 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual beamforming microphones"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Inward-facing microphone"
+				}
+			]
+		},
+		"driver": {
+			"value": "Custom high-excursion Apple driver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom high-excursion Apple driver"
+				}
+			]
+		},
+		"amplifier": {
+			"value": "Custom high dynamic range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom high dynamic range amplifier"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Pro-level Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Transparency mode"
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": true,
+			"note": "Added to all AirPods Pro 2 with iOS 17 in 2023, Apple's announcement says.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive Audio"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": true,
+			"note": "Added with iOS 17, like Adaptive Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Conversation Awareness"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Voice Isolation"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Volume"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"note": "Blank in Apple's compare column. Apple's USB-C tech specs page says up to 4 hours of Lossless Audio listening with Apple Vision Pro.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Lossless Audio"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Live Translation for communicating across languages"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Vent system for pressure equalisation"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [
+				"Loud Sound Reduction",
+				"Hearing Test",
+				"Hearing Aid"
+			],
+			"note": "Apple's feature availability page lists Australia for Hearing Test and Hearing Aid, which it says AirPods Pro 2 support. It doesn't list Australia for Hearing Protection on AirPods Pro 2.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Loud Sound Reduction"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Hearing Test"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Hearing Aid"
+				},
+				{
+					"source": "apple-availability",
+					"quote": "supported on AirPods Pro 2 and AirPods Pro 3"
+				},
+				{
+					"source": "apple-availability",
+					"quote": "Australia"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 6,
+			"note": "Up to 5.5 hours with Spatial Audio and Head Tracking enabled. Apple's 2022 page gives the same six hours.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Up to 6 hours of listening time on one charge with Active Noise Cancellation"
+				}
+			]
+		},
+		"talkTime": {
+			"value": null,
+			"note": "Apple doesn't give a figure."
+		},
+		"quickCharge": {
+			"value": "5 minutes in the case for about 1 hour of listening",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5 minutes in the case provides around 1 hour of listening time"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Skin-detect sensor"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": null,
+			"note": "Apple's pages for these don't say."
+		},
+		"heartRateSensor": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Heart rate"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3 wireless technology"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": null,
+			"note": "Apple's pages for this model don't mention the Find My network."
+		},
+		"modelNumbers": {
+			"value": [
+				"A2931",
+				"A2699",
+				"A2698",
+				"A3047",
+				"A3048",
+				"A3049"
+			],
+			"note": "A2931, A2699 and A2698 came with the Lightning case. A3047, A3048 and A3049 came with the USB-C case.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2931, A2699, A2698"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A3047, A3048, A3049"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "magsafe-lightning",
+			"name": "MagSafe Charging Case (Lightning)",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Works with MagSafe charger"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Qi-certified chargers"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Apple Watch charger"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "MagSafe Charging Case with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "MagSafe Charging Case with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "ultra-wideband-1",
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Apple U1 chip in MagSafe Charging Case"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "IPX4",
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Sweat and water resistant (IPX4): AirPods Pro and charging case"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Up to 30 hours of listening time"
+						}
+					]
+				},
+				"talkTimeWithCase": {
+					"value": null,
+					"note": "Apple doesn't give a figure."
+				},
+				"chargingCaseWeight": {
+					"value": 50.8,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Weight: 1.79 ounces (50.8 grams)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 45.2,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Height: 1.78 inches (45.2 mm)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 60.6,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Width: 2.39 inches (60.6 mm)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.7,
+					"evidence": [
+						{
+							"source": "apple-specs-lightning",
+							"quote": "Depth: 0.85 inch (21.7 mm)"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2022-09-23",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "with availability in stores beginning Friday, 23 September"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A2700"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "MagSafe Charging Case (Lightning) for AirPods Pro 2"
+						},
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A2700"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "magsafe-usb-c",
+			"name": "MagSafe Charging Case (USB-C)",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "USB-C",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "or USB-C connector"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Qi-certified chargers"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple Watch charger"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "MagSafe Charging Case (USB-C) with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "MagSafe Charging Case (USB-C) with speaker and lanyard loop"
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "ultra-wideband-1",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple U1 chip in MagSafe Charging Case (USB-C)"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "IP54",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dust-, sweat- and water-resistant (IP54): AirPods Pro and charging case"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Up to 30 hours of listening time"
+						}
+					]
+				},
+				"talkTimeWithCase": {
+					"value": null,
+					"note": "Apple doesn't give a figure."
+				},
+				"chargingCaseWeight": {
+					"value": 50.8,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Weight: 50.8 grams (1.79 ounces)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 45.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Height: 45.2 mm"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 60.6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Width: 60.6 mm"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Depth: 21.7 mm"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2023-09-22",
+					"note": "Ordering opened on 13 September 2023.",
+					"evidence": [
+						{
+							"source": "apple-announcement-usbc",
+							"quote": "with availability in stores beginning Friday, 22 September"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A2968"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "MagSafe Charging Case (USB-C) for AirPods Pro 2"
+						},
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A2968"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "White"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "AirPods Pro are wireless Bluetooth in-ear headphones designed by Apple, initially introduced on October 30, 2019. They are Apple's mid-range wireless headphones, available alongside the base-level AirPods and the highest-end AirPods Max.",
+		"url": "https://en.wikipedia.org/wiki/AirPods_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387904165"
+	}
+}

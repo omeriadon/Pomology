@@ -1,11 +1,11 @@
 import SwiftUI
 
-struct PartsView: View {
+struct ChipsView: View {
 	@Environment(\.catalogue) private var catalogue
 
 	var body: some View {
 		List {
-			ForEach(Part.Kind.allCases) { kind in
+			ForEach(Part.Kind.chipKinds) { kind in
 				let parts = catalogue.parts(kind)
 				if !parts.isEmpty {
 					Section(kind.title) {
@@ -22,7 +22,69 @@ struct PartsView: View {
 		}
 		.scrollContentBackground(.hidden)
 		.listStyle(.inset)
-		.navigationTitle("Parts")
+		.scrollEdgeEffectStyle(.soft, for: .all)
+		.navigationTitle("Chips")
+		.toolbarTitleDisplayMode(.inline)
+	}
+}
+
+struct AccessoriesView: View {
+	@Environment(\.catalogue) private var catalogue
+
+	var body: some View {
+		let kinds = Part.Kind.accessoryKinds.filter {
+			Part.Kind.defaultAccessoryKinds.contains($0) || !catalogue.parts($0).isEmpty
+		}
+		List(kinds) { kind in
+			let count = catalogue.parts(kind).count
+			NavigationLink {
+				AccessoryCategoryView(kind: kind)
+			} label: {
+				LabeledContent {
+					if count > 0 {
+						Text(count, format: .number).monospaced()
+					}
+				} label: {
+					Label(kind.title, systemImage: kind.symbol)
+				}
+			}
+		}
+		.scrollContentBackground(.hidden)
+		.listStyle(.inset)
+		.scrollEdgeEffectStyle(.soft, for: .all)
+		.navigationTitle("Accessories")
+		.toolbarTitleDisplayMode(.inline)
+	}
+}
+
+struct AccessoryCategoryView: View {
+	@Environment(\.catalogue) private var catalogue
+	let kind: Part.Kind
+
+	var body: some View {
+		let parts = catalogue.parts(kind)
+		Group {
+			if parts.isEmpty {
+				ContentUnavailableView(
+					"No \(kind.title) Yet",
+					systemImage: kind.symbol,
+					description: Text("\(kind.title) will show up here once they're added to the catalogue.")
+				)
+			} else {
+				List(parts) { part in
+					NavigationLink(value: Route.part(part.id)) {
+						LabeledContent(part.name) {
+							Text(catalogue.devices(using: part).count, format: .number).monospaced()
+						}
+					}
+				}
+				.scrollContentBackground(.hidden)
+				.listStyle(.inset)
+				.scrollEdgeEffectStyle(.soft, for: .all)
+			}
+		}
+		.navigationTitle(kind.title)
+		.toolbarTitleDisplayMode(.inline)
 	}
 }
 
@@ -78,10 +140,9 @@ struct PartView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.navigationTitle(part.name)
-		#if os(iOS)
-		.navigationBarTitleDisplayMode(.inline)
-		#endif
+		.toolbarTitleDisplayMode(.inline)
 	}
 
 	private func nameWithVersion(_ device: Device) -> String {

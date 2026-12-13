@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Keys and default values for everything in Settings.
 enum Setting {
-	static let showsTable = "showsTable"
+	static let devicesMode = "devicesMode"
 	static let showsAdvanced = "showsAdvanced"
 	static let theme = "theme"
 	static let units = "units"
@@ -12,6 +12,42 @@ enum Setting {
 	static let showsRail = "showsRail"
 	static let showsWikipedia = "showsWikipedia"
 	static let haptics = "haptics"
+}
+
+enum DevicesMode: String, CaseIterable, Identifiable {
+	case list, table, compare
+
+	var id: Self { self }
+	var title: String {
+		switch self {
+		case .list: "List"
+		case .table: "Table"
+		case .compare: "Compare"
+		}
+	}
+
+	var symbol: String {
+		switch self {
+		case .list: "list.bullet"
+		case .table: "tablecells"
+		case .compare: "square.split.2x1"
+		}
+	}
+}
+
+/// Blurs and fades views in and out instead of using the system blur-replace transition.
+struct BlurOpacityTransition: Transition {
+	var radius: CGFloat = 10
+
+	func body(content: Content, phase: TransitionPhase) -> some View {
+		content
+			.blur(radius: phase.isIdentity ? 0 : radius)
+			.opacity(phase.isIdentity ? 1 : 0)
+	}
+}
+
+extension Transition where Self == BlurOpacityTransition {
+	static var blurOpacity: BlurOpacityTransition { BlurOpacityTransition() }
 }
 
 enum Theme: String, CaseIterable, Identifiable {
@@ -61,6 +97,7 @@ private struct WindowStyleModifier: ViewModifier {
 	func body(content: Content) -> some View {
 		content
 			.preferredColorScheme(theme.colorScheme)
+			.scrollEdgeEffectStyle(.soft, for: .all)
 			#if os(macOS)
 			.containerBackground(isTranslucent ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(.windowBackground), for: .window)
 			#endif

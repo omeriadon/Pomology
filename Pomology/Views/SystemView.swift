@@ -7,7 +7,7 @@ struct SystemView: View {
 	var body: some View {
 		let equivalents = catalogue.equivalents(of: system)
 		let debuted = catalogue.devices(debutingWith: system)
-		let supported = catalogue.devices(supporting: system)
+		let families = catalogue.supportedFamilies(for: system)
 		ScrollView {
 			VStack(alignment: .leading, spacing: 30) {
 				header
@@ -41,19 +41,29 @@ struct SystemView: View {
 				}
 
 				titled("Supported Devices") {
-					if supported.isEmpty {
+					if families.isEmpty {
 						empty("No devices in the catalogue run \(system.title).")
 					} else {
-						// A lineup is everything released in one year.
-						let lineups = Dictionary(grouping: supported) { $0.year ?? 0 }
-						VStack(alignment: .leading, spacing: 18) {
-							ForEach(lineups.keys.sorted(by: >), id: \.self) { year in
-								VStack(alignment: .leading, spacing: 4) {
-									Text("\(Text(String(year)).monospaced()) Lineup")
-										.font(.headline)
-										.accessibilityAddTraits(.isHeader)
-									deviceList(lineups[year] ?? [])
+						VStack(alignment: .leading, spacing: 0) {
+							ForEach(families) { family in
+								NavigationLink(value: Route.device(family.earliest.id)) {
+									HStack(spacing: 12) {
+										DeviceArt(device: family.earliest)
+											.frame(width: 24, height: 32)
+										Text(family.label)
+										Spacer()
+										Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
+									}
+									.padding(.vertical, 8)
+									.contentShape(.rect)
 								}
+								.buttonStyle(.plain)
+								.contextMenu {
+									if family.count == 1 {
+										DeviceActions(device: family.earliest)
+									}
+								}
+								if family != families.last { Divider() }
 							}
 						}
 					}
@@ -63,10 +73,9 @@ struct SystemView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.navigationTitle(system.title)
-		#if os(iOS)
-		.navigationBarTitleDisplayMode(.inline)
-		#endif
+		.toolbarTitleDisplayMode(.inline)
 	}
 
 	private var header: some View {

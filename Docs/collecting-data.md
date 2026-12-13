@@ -7,12 +7,12 @@ Scope: iPhones, iPads, Apple Watches and AirPods released in 2022 or later, and 
 ## Where things are
 
 - `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
-- Finished examples in `Pomology/Data/Devices/`. Copy the one for your kind of device:
-	- iPhone: `iphone-17-pro.json`
-	- iPad: `ipad-pro-11-inch-m5.json`, with `apple-pencil-pro`, `apple-pencil-usb-c` and `magic-keyboard-for-ipad-pro-11-inch-m4` in `Parts/`
-	- Mac: `macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/`
-	- Apple Watch: `apple-watch-series-12-46mm.json`, with `s11` and `w3` in `Parts/`
-	- AirPods: `airpods-pro-3.json`, with `h2` in `Parts/`
+- Finished examples in `Pomology/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/` and `AirPods/`. Copy the one for your kind of device:
+	- iPhone: `iPhone/iphone-17-pro.json`
+	- iPad: `iPad/ipad-pro-11-inch-m5.json`, with `apple-pencil-pro`, `apple-pencil-usb-c` and `magic-keyboard-for-ipad-pro-11-inch-m4` in `Parts/`
+	- Mac: `Mac/macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/`
+	- Apple Watch: `Watch/apple-watch-series-12-46mm.json`, with `s11` and `w3` in `Parts/`
+	- AirPods: `AirPods/airpods-pro-3.json`, with `h2` in `Parts/`
 - `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards, Apple Watch bands and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 

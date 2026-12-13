@@ -21,6 +21,7 @@ struct SectionRail: View {
 					buttons
 				}
 				.scrollIndicators(.never)
+				.scrollEdgeEffectStyle(.soft, for: .all)
 				.onChange(of: currentID) {
 					if let currentID { rail.scrollTo(currentID) }
 				}

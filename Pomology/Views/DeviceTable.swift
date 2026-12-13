@@ -11,9 +11,10 @@ struct DeviceTable: View {
 	@ScaledMetric private var columnWidth = 122
 	@State private var visibleWidth: CGFloat = 0
 	let devices: [Device]
+	let category: DeviceCategory
 
 	var body: some View {
-		let columns = catalogue.columns.filter { showsAdvanced || $0.level == .simple }
+		let columns = catalogue.columns(for: category).filter { showsAdvanced || $0.level == .simple }
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		ScrollView([.horizontal, .vertical]) {
 			VStack(alignment: .leading, spacing: 0) {
@@ -35,6 +36,7 @@ struct DeviceTable: View {
 				}
 			}
 		}
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) {
 			visibleWidth = $1
 		}
