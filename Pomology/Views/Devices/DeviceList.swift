@@ -93,7 +93,7 @@ struct DeviceRow: View {
 			.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
 		HStack(spacing: 14) {
 			DeviceArt(device: group.primary)
-				.frame(width: 44, height: 54)
+				.frame(width: 64, height: 54)
 			VStack(alignment: .leading, spacing: 3) {
 				HStack(spacing: 6) {
 					Text(titleOverride ?? group.name).font(.headline)

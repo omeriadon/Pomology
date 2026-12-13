@@ -104,6 +104,7 @@ struct DeviceCategoryContentColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
+	@Default(.devicesMode) private var mode
 	let category: DeviceCategory
 	@Binding var selection: Route?
 
@@ -119,7 +120,12 @@ struct DeviceCategoryContentColumn: View {
 		}
 		.navigationTitle(category.title)
 		.toolbarTitleDisplayMode(.inline)
-		.searchable(text: $browser.search, prompt: Text("Name, chip or colour"))
+		// One search field for the whole window. A second one anywhere in the split view makes AppKit
+		// throw "already contains an item with the identifier com.apple.SwiftUI.search".
+		.searchable(
+			text: mode == .compare ? $browser.compareSearch : $browser.search,
+			prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
+		)
 		.toolbar {
 			ToolbarItemGroup(placement: .primaryAction) {
 				FilterMenu(category: category)
@@ -165,7 +171,6 @@ struct DeviceCategoryDetailColumn: View {
 						CompareView(category: category)
 							.navigationTitle("Compare")
 							.toolbarTitleDisplayMode(.inline)
-							.searchable(text: $browser.compareSearch, prompt: Text("Search specs"))
 							.toolbar {
 								ToolbarItemGroup(placement: .primaryAction) {
 									CompareAddMenu(category: category)

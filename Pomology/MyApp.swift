@@ -18,6 +18,10 @@ import SwiftUI
 		#if os(macOS)
 			NSWindow.allowsAutomaticWindowTabbing = false
 		#endif
+		// Reads the catalogue and its photos off the main thread, so they're ready before a screen asks for them.
+		Task.detached(priority: .userInitiated) {
+			await ImageStore.shared.preload(Catalogue.bundled.imageURLs)
+		}
 	}
 
 	var body: some Scene {

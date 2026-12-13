@@ -115,6 +115,13 @@ nonisolated struct Catalogue: Sendable {
 
 	var currentDevice: Device? { CurrentDevice.device(in: self) }
 
+	/// Every photo the app shows from the web, for fetching them all at startup.
+	var imageURLs: [URL] {
+		let photos = devices.flatMap { $0.images ?? [] }.compactMap(\.value)
+		let icons = systems.compactMap(\.icon.value)
+		return Array(Set(photos + icons))
+	}
+
 	func device(_ id: String) -> Device? { devicesByID[id] }
 	func group(_ id: String) -> DeviceGroup? { groupsByID[id] ?? groupByDeviceID[id] }
 	func devices(in category: DeviceCategory) -> [Device] { devices.filter { $0.category == category.rawValue } }

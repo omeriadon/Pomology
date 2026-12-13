@@ -19,6 +19,7 @@ private struct ToolbarTitleViewModifier: ViewModifier {
 
 	func body(content: Content) -> some View {
 		content
+		#if os(iOS)
 			.navigationTitle(title)
 			.navigationBarTitleDisplayMode(.inline)
 			.scrollEdgeEffectStyle(.soft, for: .all)
@@ -36,5 +37,6 @@ private struct ToolbarTitleViewModifier: ViewModifier {
 					.labelStyle(.titleAndIcon)
 				}
 			}
+		#endif // os(iOS)
 	}
 }

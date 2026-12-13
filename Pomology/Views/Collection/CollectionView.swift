@@ -33,10 +33,10 @@ struct CollectionView: View {
 				}
 				.scrollContentBackground(.hidden)
 				.scrollEdgeEffectStyle(.soft, for: .all)
+				.contentMargins(.top, 0, for: .scrollContent)
 				.listStyle(.inset)
 			}
 		}
-		.navigationTitle("Collection")
 		.toolbarTitleDisplayMode(.inline)
 	}
 

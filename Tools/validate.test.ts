@@ -64,6 +64,7 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	delete ipad.predecessor;
 	delete ipad.sizeGroup;
 	delete ipad.wikipedia;
+	delete ipad.images;
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
 			const applies = !p.categories || p.categories.includes("ipad");
@@ -362,6 +363,7 @@ function withWatch(change: (watch: any, files: any) => void = () => {}) {
 	delete watch.predecessor;
 	delete watch.sizeGroup;
 	delete watch.wikipedia;
+	delete watch.images;
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
 			const applies = !p.categories || p.categories.includes("watch");

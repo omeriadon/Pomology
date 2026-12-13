@@ -172,7 +172,7 @@ struct RootView: View {
 			Tab("Software", systemImage: "square.stack.3d.up", value: .software) {
 				screen { SoftwareView() }
 			}
-			Tab("Collection", systemImage: "rectangle.stack", value: .collection) {
+			Tab("Collection", systemImage: "books.vertical", value: .collection) {
 				screen { CollectionView() }
 			}
 			Tab("More", systemImage: "ellipsis", value: .more) {
