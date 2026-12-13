@@ -58,9 +58,11 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad` or `watch`.
+	/// `iphone`, `ipad`, `mac` or `watch`.
 	let category: String
 	let name: String
+	/// Internal grouping, such as `pro` or `mac-mini`. Never shown.
+	let line: String?
 	let predecessor: String?
 	let sources: [String: Source]
 	let whatChanged: [Change]
@@ -68,6 +70,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let specs: [String: Spec]
 	let screens: [SpecGroup]
 	let cameras: [SpecGroup]
+	/// Macs only: one entry for each version of the chip the Mac is sold with.
+	let configurations: [SpecGroup]?
 	/// Apple Watches only: one entry for each case material and connectivity sold in this size.
 	let cases: [SpecGroup]?
 	let finishes: [Finish]
@@ -77,9 +81,14 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
 	var symbol: String {
-		switch category {
-		case "ipad": "ipad"
-		case "watch": "applewatch"
+		switch (category, line ?? "") {
+		case ("ipad", _): "ipad"
+		case ("mac", "imac"): "desktopcomputer"
+		case ("mac", "mac-mini"): "macmini"
+		case ("mac", "mac-studio"): "macstudio"
+		case ("mac", "mac-pro"): "macpro.gen3"
+		case ("mac", _): "laptopcomputer"
+		case ("watch", _): "applewatch"
 		default: "iphone"
 		}
 	}

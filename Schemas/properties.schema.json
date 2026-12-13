@@ -74,6 +74,7 @@
 							"chip",
 							"pencil",
 							"keyboard",
+							"configuration",
 							"case",
 							"band"
 						]
@@ -95,7 +96,20 @@
 						"items": {
 							"$ref": "common.schema.json#/$defs/category"
 						},
-						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Case properties are for Apple Watches only."
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Case properties are for Apple Watches only."
+					},
+					"formFactors": {
+						"type": "array",
+						"minItems": 1,
+						"uniqueItems": true,
+						"items": {
+							"enum": [
+								"Laptop",
+								"All-in-One",
+								"Desktop"
+							]
+						},
+						"description": "For Macs, the form factors this property applies to, such as battery figures for laptops. Leave out when it applies to every Mac. Other kinds of device ignore it."
 					},
 					"better": {
 						"enum": [
@@ -122,6 +136,10 @@
 					},
 					"optional": {
 						"type": "boolean"
+					},
+					"allowNone": {
+						"type": "boolean",
+						"description": "Lets a number be 0 and a list of numbers be empty, for counts such as ports and for configure-to-order options a Mac doesn't have."
 					},
 					"help": {
 						"type": "string",

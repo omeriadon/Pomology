@@ -67,7 +67,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		};
 
 		// Parts have no category. On devices, a property without "categories" applies to every category.
-		const applies = (property: Json) => !f.category || !property.categories || property.categories.includes(f.category);
+		// Macs also have a form factor, which "formFactors" can narrow a property to.
+		const formFactor = f.category === "mac" ? macFormFactors[f.line] : undefined;
+		const doesNotApply = (property: Json) => {
+			if (f.category && property.categories && !property.categories.includes(f.category)) return `only for ${property.categories.join(", ")}, not ${f.category}`;
+			if (formFactor && property.formFactors && !property.formFactors.includes(formFactor)) return `only for ${property.formFactors.join(", ")} Macs, not ${formFactor}`;
+		};
 
 		const checkSpecs = (where: string, specs: Json, scope: string, needsAll: boolean) => {
 			for (const [key, spec] of Object.entries<Json>(specs)) {
@@ -78,7 +83,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					continue;
 				}
 				if (property.scope !== scope) errors.push(`${at}: belongs on a ${property.scope}, not a ${scope}`);
-				if (!applies(property)) errors.push(`${at}: only for ${property.categories.join(", ")}, not ${f.category}`);
+				const reason = doesNotApply(property);
+				if (reason) errors.push(`${at}: ${reason}`);
 				if (spec.value === null) continue;
 				checkEvidence(at, spec.evidence);
 				const problem = typeProblem(property, spec.value);
@@ -89,7 +95,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 						const target = byID.get(id);
 						if (!target || target.kind !== "part") errors.push(`${at}: no part called "${id}"`);
 						else if (!linkFits(target.type, property.linksTo)) errors.push(`${at}: "${id}" is a ${target.type}, not a ${property.linksTo}`);
-						else if (target.variants && !target.variants.some((v: Json) => v.id === spec.variant)) {
+						else if (key === "chip" && f.category === "mac") {
+							if (spec.variant) errors.push(`${at}: Macs name the chip version in configurations, not here`);
+						} else if (target.variants && !target.variants.some((v: Json) => v.id === spec.variant)) {
 							errors.push(`${at}: "${id}" has several versions, so "variant" must name one of them`);
 						} else if (!target.variants && spec.variant) errors.push(`${at}: "${id}" has no variants`);
 					}
@@ -97,7 +105,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (p.scope === scope && !p.optional && applies(p) && !(p.key in specs)) {
+				if (p.scope === scope && !p.optional && !doesNotApply(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing. Use null with a note if it's unknown`);
 				}
 			}
@@ -126,14 +134,16 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkSpecs(`${path} specs`, f.specs, "device", true);
 		for (const s of f.screens) checkSpecs(`${path} screen ${s.id}`, s.specs, "screen", true);
 		for (const c of f.cameras) checkSpecs(`${path} camera ${c.id}`, c.specs, "camera", true);
+		for (const c of f.configurations ?? []) checkSpecs(`${path} configuration ${c.id}`, c.specs, "configuration", true);
 		for (const c of f.cases ?? []) checkSpecs(`${path} case ${c.id}`, c.specs, "case", true);
 		if (f.cases && f.category !== "watch") errors.push(`${path}: only Apple Watches have cases`);
 		for (const finish of f.finishes) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
-		for (const list of [f.screens, f.cameras, f.cases ?? [], f.finishes]) {
+		for (const list of [f.screens, f.cameras, f.configurations ?? [], f.cases ?? [], f.finishes]) {
 			if (new Set(list.map((i: Json) => i.id)).size !== list.length) errors.push(`${path}: repeated id in a list`);
 		}
 		checkSense(path, f, errors);
 		checkIPadAccessories(path, f, byID, errors);
+		checkMac(path, f, byID, errors);
 		checkWatch(path, f, byID, errors);
 	}
 	return { errors, warnings };
@@ -155,6 +165,59 @@ function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, er
 	if (f.specs.pencilHover?.value === true && pencils.length && pencils.every((p: Json) => p.specs.hover?.value === false)) {
 		fail("supports hover, but none of its Apple Pencils can hover");
 	}
+}
+
+/** Each Mac line has one form factor. */
+const macFormFactors: Record<string, string> = {
+	"macbook-air": "Laptop",
+	"macbook-pro": "Laptop",
+	imac: "All-in-One",
+	"mac-mini": "Desktop",
+	"mac-studio": "Desktop",
+	"mac-pro": "Desktop",
+};
+
+/** Macs come in configurations, and their screens and cameras follow from their form factor. */
+function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
+	if (f.category !== "mac") return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	const formFactor = macFormFactors[f.line];
+	const stated = f.specs.formFactor?.value;
+	if (stated && stated !== formFactor) fail(`a ${f.line} is ${formFactor}, not ${stated}`);
+
+	if (formFactor === "Desktop") {
+		if (f.screens.length || f.cameras.length) fail("a desktop Mac has no built-in screen or camera");
+	} else {
+		if (f.screens.length !== 1) fail(`a ${formFactor === "Laptop" ? "laptop" : "all-in-one"} has one built-in screen`);
+		if (!f.cameras.length) fail("no built-in camera");
+	}
+	if (f.cameras.some((c: Json) => c.specs.cameraPosition?.value === "Rear")) fail("a Mac has no rear camera");
+
+	// Each configuration is one version of the chip, so they have to line up with the chip's variants.
+	const chip = byID.get(f.specs.chip?.value);
+	if (chip?.kind === "part" && chip.type === "chip") {
+		const versions = (chip.variants ?? []).map((v: Json) => v.id);
+		for (const c of f.configurations) {
+			if (versions.length && !versions.includes(c.id)) fail(`configuration "${c.id}" isn't a version of ${chip.name} (${versions.join(", ")})`);
+		}
+		if (!versions.length && f.configurations.length > 1) fail(`${chip.name} has only one version, so there's only one configuration`);
+	}
+
+	for (const c of f.configurations) {
+		const value = (key: string) => c.specs[key]?.value;
+		for (const [standard, toOrder] of [["memory", "memoryToOrder"], ["storageOptions", "storageToOrder"]]) {
+			const smallest = Math.min(...(value(standard) ?? []));
+			for (const size of value(toOrder) ?? []) {
+				if (size <= smallest || value(standard)?.includes(size)) fail(`configuration ${c.id}: ${size} in ${toOrder} must be larger than the smallest ${standard} and not one of them`);
+			}
+		}
+	}
+	const prices = f.configurations.map((c: Json) => c.specs.startingPrice?.value?.AUD);
+	const launch = f.specs.launchPrice?.value?.AUD;
+	if (launch && prices.every(Boolean) && launch !== Math.min(...prices)) fail(`launchPrice is A$${launch}, but the cheapest configuration starts at A$${Math.min(...prices)}`);
+
+	if (f.specs.hdmi?.value === true && !f.specs.hdmiMax) fail('has an HDMI port, so "hdmiMax" is needed');
+	if (f.specs.hdmi?.value === false && f.specs.hdmiMax) fail('has no HDMI port, so leave out "hdmiMax"');
 }
 
 /** Each Apple Watch size comes in several cases. Its device-wide weight and price are the lightest and cheapest of them, and its bands have to fit. */
@@ -205,8 +268,8 @@ function typeProblem(p: Json, value: Json): string | undefined {
 	const isText = (v: Json) => typeof v === "string" && v.trim().length > 0;
 	const isList = (check: (v: Json) => boolean) => Array.isArray(value) && value.every(check);
 	const ok: Record<string, () => boolean> = {
-		number: () => isNumber(value),
-		numbers: () => isList(isNumber) && value.length > 0,
+		number: () => isNumber(value) || (p.allowNone === true && value === 0),
+		numbers: () => isList(isNumber) && (value.length > 0 || p.allowNone === true),
 		boolean: () => typeof value === "boolean",
 		text: () => isText(value),
 		texts: () => isList(isText) && value.length > 0,
@@ -233,15 +296,17 @@ function checkSense(path: string, f: Json, errors: string[]) {
 
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
-	if (value("released") < "2022-01-01") fail("released before 2022, which is out of scope");
-	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], watch: watchWeights };
+	// Macs start with the first Apple silicon Macs. iPhones and iPads start in 2022.
+	const earliest = f.category === "mac" ? "2020-11-01" : "2022-01-01";
+	if (value("released") < earliest) fail(`released before ${earliest}, which is out of scope`);
+	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], mac: [500, 20000], watch: watchWeights };
 	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {
 		if (value(key) < lightest || value(key) > heaviest) fail(`a ${key} of ${value(key)} g isn't believable`);
 	}
 
 	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
-	if (rear === 0 && f.category !== "watch") fail("no rear camera");
+	if (rear === 0 && !["mac", "watch"].includes(f.category)) fail("no rear camera");
 	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
 
 	for (const { id, specs } of f.screens) {
@@ -251,7 +316,9 @@ function checkSense(path: string, f: Json, errors: string[]) {
 			if (Math.abs(expected - ppi) / ppi > 0.03) fail(`screen ${id}: size and resolution give ${Math.round(expected)} ppi, not ${ppi}`);
 		}
 		const [typical, hdr, outdoor] = ["brightnessTypical", "brightnessHDR", "brightnessOutdoor"].map((k) => specs[k]?.value);
-		if ((typical && hdr && typical > hdr) || (hdr && outdoor && hdr > outdoor)) fail(`screen ${id}: brightness values are out of order`);
+		// iPhones get brighter outdoors than for HDR. Mac laptops don't.
+		const outdoorFirst = f.category !== "mac" && hdr && outdoor && hdr > outdoor;
+		if ((typical && hdr && typical > hdr) || outdoorFirst) fail(`screen ${id}: brightness values are out of order`);
 	}
 }
 
