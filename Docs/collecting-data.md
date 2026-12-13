@@ -15,7 +15,7 @@ Check your work with `cd Tools && bun install && bun run validate`. It has to fi
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
-Only change files in `Pomology/Data/Devices` and `Pomology/Data/Parts`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
+Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomology/Data/Systems`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
 
 ## Values
 
@@ -162,6 +162,19 @@ Other useful Apple pages:
 Apple doesn't publish memory, model identifiers or most modem names for iPhones and iPads. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
 
 `bun run validate` doesn't check this rule, so check it yourself. The one exception is a value Adon confirms himself: his word settles it. Record it with the sources you have and say in the `note` that he confirmed it. If no page states it, add a source with publisher `Owner`, title `Confirmed by Adon` and the repository's URL, and quote his words.
+
+## Operating systems
+
+Each major version of each platform has one file in `Pomology/Data/Systems/`, such as `ios-18.json` or `macos-15.json`, with `"kind": "system"`. Copy an existing one.
+
+- `version` is the major number. `name` is only for versions Apple names, such as Sequoia.
+- `introduced` is the date Apple announced it, in Australia. Its year groups the app's list and decides which versions are equivalent, so each platform has one version a year and the date can't be unknown.
+- `released` is when everyone could get it.
+- Use Apple Newsroom (`apple.com/au/newsroom`) for both dates.
+- `icon` links to Apple's image, from `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. If there's none, use `null` with a `note`.
+- Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
+
+**When a new version comes out, add its file and update `latestOS` on every device that gets it.** Otherwise the device disappears from the new version's supported list. Check each platform's devices against Apple's compatibility list, such as `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`, and report any device where the list and the data disagree.
 
 ## Writing
 

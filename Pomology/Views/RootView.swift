@@ -17,6 +17,9 @@ struct RootView: View {
 			Tab("Parts", systemImage: "cpu", value: .parts) {
 				screen { PartsView() }
 			}
+			Tab("Software", systemImage: "square.stack.3d.up", value: .software) {
+				screen { SoftwareView() }
+			}
 			Tab("Bookmarks", systemImage: "bookmark", value: .bookmarks) {
 				screen { BookmarksView() }
 			}
@@ -42,6 +45,8 @@ struct DestinationView: View {
 			if let device = catalogue.device(id) { DeviceView(device: device) } else { missing }
 		case .part(let id):
 			if let part = catalogue.parts[id] { PartView(part: part) } else { missing }
+		case .system(let id):
+			if let system = catalogue.system(id) { SystemView(system: system) } else { missing }
 		}
 	}
 
