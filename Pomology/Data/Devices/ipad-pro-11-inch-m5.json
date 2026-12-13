@@ -31,6 +31,12 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
+		"apple-ipados-26": {
+			"title": "iPadOS 26 introduces powerful new features that push iPad even further",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/06/ipados-26-introduces-powerful-new-features-that-push-ipad-even-further/",
+			"checked": "2026-12-13"
+		},
 		"apple-ipados": {
 			"title": "iPad models compatible with iPadOS 27",
 			"publisher": "Apple",
@@ -496,8 +502,17 @@
 			]
 		},
 		"fullExternalDisplay": {
-			"value": null,
-			"note": "Not checked against an iPadOS announcement that names this iPad."
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-ipados-26",
+					"quote": "Full external display support is available with"
+				},
+				{
+					"source": "apple-ipados-26",
+					"quote": "iPad Pro 11-inch (3rd generation and later)"
+				}
+			]
 		},
 		"pencils": {
 			"value": [
@@ -569,6 +584,10 @@
 				{
 					"source": "everymac",
 					"quote": "iPad17,1"
+				},
+				{
+					"source": "ifixit",
+					"quote": "iPad17,1, iPad17,2"
 				}
 			]
 		},

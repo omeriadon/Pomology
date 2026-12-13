@@ -61,7 +61,7 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
 - `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
-- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size. Check `Parts/` first, because a keyboard often fits two generations.
+- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size. Check `Parts/` first, because a keyboard often fits two generations. If Apple has no keyboard for an iPad, use `[]` and quote the compare page's blank keyboard row.
 
 ## Macs
 
@@ -72,7 +72,7 @@ Most Apple silicon Macs share the same kinds of facts, so the rules above apply.
 - `chip` links to the chip family, such as `m4-pro`, with no `variant`. Mac chips are parts with `"type": "chip"`, like the A-series chips, plus `memoryBandwidth`.
 - `configurations` has one entry for each version of the chip this Mac is sold with, such as the 12-core and 14-core M4 Pro. When a chip has more than one version, give its part `variants`, and use each variant's `id` as the configuration's `id`. A chip with one version gets one configuration. Name each one the way Apple does, such as `12-core CPU, 16-core GPU`.
 - A version Apple only sells configure-to-order has `memory` and `storageOptions` as `[]`, everything in `memoryToOrder` and `storageToOrder`, and a `startingPrice` of `null`.
-- The tech specs page often lists standard storage per chip, not per version. The Apple Store page shows which standard configurations exist. If Apple doesn't say, use two retailers' listings, as `macbook-pro-14-inch-m5-pro.json` does, or leave it unknown.
+- The tech specs page often lists standard storage per chip, not per version. If Apple doesn't say which version comes with which, leave each version's `storageOptions` unknown, as `macbook-pro-14-inch-m5-pro.json` does. Don't use retailers for it.
 - Newsroom usually gives one starting price per chip family. Give it to the cheapest version and leave the other versions' `startingPrice` unknown.
 - `memoryBandwidth` that depends on the memory size, such as on M6, goes in as the base figure with the rest in `note`.
 - Each configuration holds what changes with the chip version:
@@ -137,7 +137,8 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - Apple's model numbers for AirPods and their cases are on `https://support.apple.com/en-au/109525`.
 - AirPods Max 2's specs are on `https://www.apple.com/au/airpods-max/specs/`.
 - "Optical in-ear sensor" counts as `skinDetectSensor`.
-- Apple's spec pages don't name the colour of white AirPods. The Apple Store product page does.
+- Apple's spec pages don't name the colour of white AirPods. The colour rows on the AirPods compare page do, so quote `White` from there.
+- Say in `hearingHealth`'s `note` what `https://www.apple.com/au/airpods-pro/feature-availability/` lists for Australia, and leave out what it doesn't list.
 
 ## Apple Watches
 
@@ -148,10 +149,10 @@ The rules above apply to Apple Watches too. These are the differences.
 - The device's `height`, `width` and `depth` are the aluminium case's, with other materials' sizes in `note`.
 - A case weight that changes with the colour is the lightest one, with the rest in `note`. A GPS + Cellular case can be lighter than the GPS one.
 - `refreshRate` stays unknown if Apple only gives the 1Hz always-on rate.
-- `caseBack` is often only on `https://support.apple.com/en-au/108056` (Identify your Apple Watch).
+- `caseBack` for each material is on `https://support.apple.com/en-au/108056` (Identify your Apple Watch). The compare page words it differently, so put that in `note`.
 - Apple usually gives one starting price, for the cheapest case in the smallest size. Leave other `casePrice` values unknown, and `launchPrice` for sizes it doesn't cover.
 - "Second-generation Ultra Wideband chip" is `ultra-wideband-2`.
-- `cases` has one entry for each case material and connectivity sold in that size, such as aluminium GPS, aluminium GPS + Cellular and titanium GPS + Cellular. Give each an id like `aluminium-gps` or `titanium-cellular` and a name like `Aluminium, GPS`. Each holds `caseMaterial`, `caseCellular`, `caseWeight`, `caseCrystal` (Ion-X glass or sapphire crystal), `caseBack` and `casePrice`, because those change from case to case. Hermès and other special editions get a case of their own only if Apple lists them on the same tech specs page.
+- `cases` has one entry for each case material and connectivity sold in that size, such as aluminium GPS, aluminium GPS + Cellular and titanium GPS + Cellular. Give each an id like `aluminium-gps` or `titanium-cellular` and a name like `Aluminium, GPS`. Each holds `caseMaterial`, `caseCellular`, `caseWeight`, `caseCrystal` (Ion-X glass, Ceramic Shield 2 or sapphire crystal), `caseBack` and `casePrice`, because those change from case to case. Hermès and other special editions get a case of their own only if Apple lists them on the same tech specs page.
 - The device's `weight` is the lightest case and its `launchPrice` is the cheapest. The validator checks both.
 - `finishes`: one for each colour. `frame` is that colour's case material, spelt exactly like a `caseMaterial` option, and `back` is that case's back, as in `caseBack`. The validator checks that every finish matches a case. Band colours aren't finishes.
 - `cellular`, `sim` and `modem` describe the GPS + Cellular model. If a size isn't sold with cellular, `modem` is `"none"`, citing the page that lists only GPS models, and `cellular` and `sim` are `null` with a note saying so.

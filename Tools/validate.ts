@@ -246,7 +246,8 @@ function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string
 				if (value("startingPrice")) fail(`configuration ${c.id}: it has no standard ${standard}, so it has no starting price`);
 				continue;
 			}
-			const smallest = Math.min(...(value(standard) ?? []));
+			if (!value(standard)) continue; // Unknown standard sizes, so there's nothing to compare with.
+			const smallest = Math.min(...value(standard));
 			for (const size of value(toOrder) ?? []) {
 				if (size <= smallest || value(standard)?.includes(size)) fail(`configuration ${c.id}: ${size} in ${toOrder} must be larger than the smallest ${standard} and not one of them`);
 			}

@@ -297,6 +297,15 @@ test("a chip version can be configure-to-order only", () => {
 	expect(errors).toBe("");
 });
 
+test("standard sizes can be unknown while the configure-to-order ones are known", () => {
+	const errors = withMac("mac-studio", (m) => {
+		const specs = m.configurations[1].specs;
+		specs.storageOptions = { value: null, note: "Test fixture." };
+		specs.storageToOrder = fixtureQuote([4096]);
+	});
+	expect(errors).toBe("");
+});
+
 test("Mac laptops can be dimmer outdoors than for HDR", () => {
 	const errors = withMac("macbook-pro", (m) => {
 		m.screens[0].specs.brightnessHDR = fixtureQuote(1600);
