@@ -121,7 +121,7 @@ nonisolated struct Catalogue: Sendable {
 						rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
 					}
 				}
-			case .screen, .camera, .chip, .pencil, .keyboard, .configuration:
+			case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .watchCase:
 				continue
 			}
 		}
@@ -145,6 +145,13 @@ nonisolated struct Catalogue: Sendable {
 				default:
 					continue
 				}
+			}
+		}
+		// Each Apple Watch case shows its own material, weight and price, grouped under its name.
+		for (index, watchCase) in (device.cases ?? []).enumerated() {
+			for property in properties where property.scope == .watchCase {
+				guard let spec = watchCase.specs[property.key] else { continue }
+				rows.append(row("case.\(index).\(property.key)", property.label, property, spec, device.sources, group: watchCase.name))
 			}
 		}
 		if let property = properties.first(where: { $0.key == "megapixels" }) {

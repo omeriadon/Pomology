@@ -38,7 +38,9 @@
 				"imac",
 				"mac-mini",
 				"mac-studio",
-				"mac-pro"
+				"mac-pro",
+				"series",
+				"ultra"
 			],
 			"description": "Internal grouping. Never shown in the app."
 		},
@@ -105,7 +107,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size is its own device, with one screen. Macs without a built-in display have none."
+			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size and each Apple Watch case size is its own device, with one screen. Macs without a built-in display have none."
 		},
 		"cameras": {
 			"type": "array",
@@ -131,7 +133,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Macs without a built-in camera have none."
+			"description": "Macs without a built-in camera have none, and Apple Watches have none."
 		},
 		"configurations": {
 			"type": "array",
@@ -159,6 +161,33 @@
 				"additionalProperties": false
 			},
 			"description": "Macs only. One entry for each version of the chip this Mac is sold with, such as a 12-core and a 14-core M4 Pro. The id is the chip's variant id when the chip has variants."
+		},
+		"cases": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"specs": {
+						"$ref": "common.schema.json#/$defs/specs"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"specs"
+				],
+				"additionalProperties": false
+			},
+			"description": "Apple Watches only. One entry for each case material and connectivity sold in this size, such as aluminium GPS and titanium GPS + Cellular."
 		},
 		"finishes": {
 			"type": "array",
@@ -334,6 +363,41 @@
 				"required": [
 					"configurations"
 				]
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "watch"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"series",
+							"se",
+							"ultra"
+						]
+					},
+					"cameras": {
+						"maxItems": 0
+					},
+					"screens": {
+						"minItems": 1,
+						"maxItems": 1
+					}
+				},
+				"required": [
+					"cases"
+				],
+				"not": {
+					"required": [
+						"configurations"
+					]
+				}
 			}
 		}
 	]

@@ -74,7 +74,9 @@
 							"chip",
 							"pencil",
 							"keyboard",
-							"configuration"
+							"configuration",
+							"case",
+							"band"
 						]
 					},
 					"section": {
@@ -94,7 +96,7 @@
 						"items": {
 							"$ref": "common.schema.json#/$defs/category"
 						},
-						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only."
+						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Case properties are for Apple Watches only."
 					},
 					"formFactors": {
 						"type": "array",

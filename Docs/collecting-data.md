@@ -2,13 +2,13 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones and iPads released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For Macs, it starts with the first M1 Macs from November 2020.
+Scope: iPhones, iPads and Apple Watches released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For Macs, it starts with the first M1 Macs from November 2020. For Apple Watches, it starts with Apple Watch Series 8, Apple Watch SE (2nd generation) and Apple Watch Ultra.
 
 ## Where things are
 
 - `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
-- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad or Mac yet, so copy the same structure and use the properties for the `ipad` or `mac` category instead.
-- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards and accessories. Devices link to these by ID.
+- `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad, Mac or Apple Watch yet, so copy the same structure and use the properties for the `ipad`, `mac` or `watch` category instead.
+- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards, Apple Watch bands and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `cd Tools && bun install && bun run validate`. It has to finish with 0 errors. It can't tell whether a value is true, only whether it makes sense.
@@ -23,13 +23,13 @@ Only change files in `Pomology/Data/Devices` and `Pomology/Data/Parts`. If the s
 - Unknown is `null` with a short `note` saying why. Never fill a gap from memory, or because a similar model has it.
 - `false` means a source shows the device doesn't have the feature. There's one shortcut: if a yes/no feature has its own row on Apple's compare page and this device's cell is blank, use `false` and quote it as `(blank) LiDAR Scanner`. A blank cell for anything other than a yes/no feature is unknown.
 - For links, `"none"` means a source shows the device doesn't have that part. Otherwise use `null`.
-- Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page. So is each iPad size, such as iPad Pro 11-inch (M5) and iPad Pro 13-inch (M5).
+- Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page. So is each iPad size, such as iPad Pro 11-inch (M5) and iPad Pro 13-inch (M5), and each Apple Watch case size.
 - Use Australian models, prices and dates. If something differs by region, say so in `note`.
 - `1TB` is `1024` GB. "USB 2" is `0.48` Gbps and "USB 3 (up to 10 Gbps)" is `10`.
 - If the same chip ships with different GPU core counts, give it `variants` and name the right one in the device's `chip` value. Otherwise put `gpuCores` in the chip's own `specs`.
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
 - `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
-- Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead.
+- Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead, and an Apple Watch lists bands under `bands`.
 - Links only go one way, from device to part. The app works out the reverse.
 - `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
 - Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one, or `https://support.apple.com/en-au/108043` for iPads.
@@ -85,6 +85,28 @@ Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c
 
 Each Apple keyboard for iPad is a part with `"type": "keyboard"`, such as `magic-keyboard-for-ipad-air`. Each fits only some iPads, which list it under `keyboards`. Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging and weight, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page. A keyboard sold in two sizes is one part. Give the weight of the size for the smaller iPad and say so in `note`.
 
+## Apple Watches
+
+The rules above apply to Apple Watches too. These are the differences.
+
+- `id` follows Apple's name and the case size, such as `apple-watch-series-11-46mm` or `apple-watch-se-3rd-generation-40mm`. A model sold in one size leaves the size out, such as `apple-watch-ultra-3`. `line` is `series`, `se` or `ultra`.
+- Each case size is its own device, like each iPad size. `caseSize` is the size Apple names it by, and `height`, `width` and `depth` are the case's.
+- `cases` has one entry for each case material and connectivity sold in that size, such as aluminium GPS, aluminium GPS + Cellular and titanium GPS + Cellular. Give each an id like `aluminium-gps` or `titanium-cellular` and a name like `Aluminium, GPS`. Each holds `caseMaterial`, `caseCellular`, `caseWeight`, `caseCrystal` (Ion-X glass or sapphire crystal), `caseBack` and `casePrice`, because those change from case to case. Hermès and other special editions get a case of their own only if Apple lists them on the same tech specs page.
+- The device's `weight` is the lightest case and its `launchPrice` is the cheapest. The validator checks both.
+- `finishes`: one for each colour. `frame` is that colour's case material, spelt exactly like a `caseMaterial` option, and `back` is the back as the tech specs page gives it. The validator checks that every finish matches a case. Band colours aren't finishes.
+- `cellular`, `sim` and `modem` describe the GPS + Cellular model. If a size isn't sold with cellular, `modem` is `"none"`, citing the page that lists only GPS models, and `cellular` and `sim` are `null` with a note saying so.
+- The screen has `displayArea` in square millimetres, as Apple gives it, instead of a size in inches. `brightnessPeak` is the highest brightness Apple lists and `brightnessMinimum` the lowest. Watches don't use `brightnessTypical` or `brightnessHDR`.
+- Battery: `batteryLife` is Apple's all-day figure, `batteryLifeLowPower` is its Low Power Mode figure for that model, and `fastChargeTo80` is its 0 to 80% time. Watches don't use `videoPlayback`, `batteryCapacity` or `fastChargeTime`.
+- Water and dust: `waterResistance` is the depth in Apple's rating under ISO 22810, such as 50 or 100. `dustResistant` is IP6X. `diveCertified` is EN 13319. `depthGaugeRange` is only for watches with a depth gauge.
+- `gps` is `L1` or `L1 and L5` (Apple's precision dual-frequency GPS).
+- `buttons` lists the Digital Crown, side button and Action button. `ultraWidebandChip`, `satellite` and `crashDetection` work the same way as on iPhones.
+- Health & Sensors records the sensor, not the feature. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
+- `bands` lists every Apple band that Apple says fits this case size.
+
+## Bands
+
+Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A band style is one part, whatever its colours or lengths. `bandCaseSizes` lists every case size Apple says it fits, and `bandMaterial` says what it's made of. The validator stops a watch listing a band that doesn't fit its case size. Leave out bands Apple doesn't sell.
+
 ## True Tone, colour gamut and Centre Stage
 
 These apply to iPhones and iPads. They're optional for now, because the iPhone files don't have them yet. Add them to every new device anyway.
@@ -93,7 +115,7 @@ These apply to iPhones and iPads. They're optional for now, because the iPhone f
 
 Use Apple first:
 
-1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`. For an iPad, pass its name as Apple's iPad compare page gives it, and cite `https://www.apple.com/au/ipad/compare/`. The script doesn't read Apple's Mac compare page yet, so for a Mac use the tech specs page first.
+1. `python3 Tools/compare_column.py "iPhone 14"` prints that phone's whole column from Apple's compare page. Cite it as `https://www.apple.com/au/iphone/compare/`. For an iPad, pass its name as Apple's iPad compare page gives it, and cite `https://www.apple.com/au/ipad/compare/`. The script doesn't read Apple's Mac or Apple Watch compare pages yet, so for those use the tech specs page first. For a watch, use `https://www.apple.com/au/watch/compare/` by hand.
 2. The device's tech specs page on `support.apple.com/en-au`. Fetch slowly, because that site blocks rapid requests.
 3. Apple Newsroom (`apple.com/au/newsroom`) for dates, the starting price and what changed.
 

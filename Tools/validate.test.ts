@@ -232,7 +232,7 @@ test("a Mac can have no USB-A ports and no Ethernet", () => {
 
 const macMistakes: [string, string, (mac: any, files: any) => void, string][] = [
 	["an iPhone-only property on a Mac", "macbook-air", (m) => (m.specs.magSafe = fixtureQuote(true)), "only for iphone, not mac"],
-	["iPhone and iPad memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, not mac"],
+	["iPhone, iPad and Apple Watch memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, watch, not mac"],
 	["a laptop-only property on a desktop", "mac-mini", (m) => (m.specs.batteryEnergy = fixtureQuote(50)), "only for Laptop Macs, not Desktop"],
 	["a missing laptop property", "macbook-air", (m) => delete m.specs.batteryEnergy, '"batteryEnergy" is missing'],
 	["a missing Mac property", "mac-studio", (m) => delete m.specs.thunderboltPorts, '"thunderboltPorts" is missing'],
@@ -280,4 +280,136 @@ test("an M1 Mac from 2020 is in scope", () => {
 		m.specs.released = fixtureQuote("2020-11-17");
 	});
 	expect(errors).toBe("");
+});
+
+// Apple Watches. There's no Watch data yet, so this test-only fixture is built from the iPhone 17 Pro file.
+// Every value it adds is unknown or marked as a fixture, so it claims nothing about any real Apple Watch.
+const watchPath = "Pomology/Data/Devices/test-watch.json";
+
+function testCase(id: string, material: string, cellular: boolean, weight: number, price: number) {
+	return {
+		id,
+		name: `${material} ${cellular ? "GPS + Cellular" : "GPS"} (fixture)`,
+		specs: {
+			caseMaterial: fixtureQuote(material),
+			caseCellular: fixtureQuote(cellular),
+			caseWeight: fixtureQuote(weight),
+			caseCrystal: { value: null, note: "Test fixture." },
+			caseBack: { value: null, note: "Test fixture." },
+			casePrice: fixtureQuote({ AUD: price }),
+		},
+	};
+}
+
+// A placeholder band part. It holds no real data.
+const testBand = (sizes: number[]) => ({
+	kind: "part",
+	id: "test-band",
+	type: "band",
+	name: "Test Band (fixture)",
+	summary: "Test fixture.",
+	sources: { "apple-specs": { title: "Test fixture", publisher: "Apple", url: "https://www.apple.com/au/", checked: "2026-12-12" } },
+	specs: { bandCaseSizes: fixtureQuote(sizes) },
+});
+
+function withWatch(change: (watch: any, files: any) => void = () => {}) {
+	const files = structuredClone(original);
+	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	const watch = structuredClone(files[phone]);
+	Object.assign(watch, { id: "test-watch", category: "watch", name: "Test Apple Watch (fixture)", line: "series" });
+	delete watch.predecessor;
+	delete watch.wikipedia;
+	const fill = (specs: any, scope: string) => {
+		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
+			const applies = !p.categories || p.categories.includes("watch");
+			if (!applies) delete specs[p.key];
+			else if (!p.optional && !(p.key in specs)) specs[p.key] = { value: null, note: "Test fixture." };
+		}
+	};
+	fill(watch.specs, "device");
+	watch.screens = [watch.screens[0]];
+	fill(watch.screens[0].specs, "screen");
+	watch.cameras = [];
+	watch.cases = [testCase("aluminium-gps", "Aluminium", false, 30, 649), testCase("titanium-cellular", "Titanium", true, 40, 1199)];
+	watch.finishes = [{ id: "test-silver", name: "Test Silver (fixture)", frame: "Aluminium", back: "Test fixture.", evidence: [{ source: "apple-specs", quote: "Test fixture." }] }];
+	watch.specs.weight = fixtureQuote(30);
+	watch.specs.launchPrice = fixtureQuote({ AUD: 649 });
+	watch.specs.caseSize = fixtureQuote(46);
+	files[watchPath] = watch;
+	change(watch, files);
+	return validate(files).errors.join("\n");
+}
+
+test("an Apple Watch with every property can be valid", () => {
+	expect(withWatch()).toBe("");
+});
+
+test("an Apple Watch can list a band that fits its case size", () => {
+	const errors = withWatch((w, files) => {
+		files["Pomology/Data/Parts/test-band.json"] = testBand([44, 45, 46]);
+		w.specs.bands = fixtureQuote(["test-band"]);
+	});
+	expect(errors).toBe("");
+});
+
+test("an Apple Watch with a depth gauge can give its range", () => {
+	const errors = withWatch((w) => {
+		w.specs.depthGauge = fixtureQuote(true);
+		w.specs.depthGaugeRange = fixtureQuote(6);
+	});
+	expect(errors).toBe("");
+});
+
+test("Wi-Fi 4 is a valid choice for an iPhone too", () => {
+	expect(errorsAfter((p) => (p.specs.wifi.value = "Wi-Fi 4"))).toBe("");
+});
+
+const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
+	["an iPhone-only property on an Apple Watch", (w) => (w.specs.magSafe = fixtureQuote(true)), "only for iphone, not watch"],
+	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, not watch"],
+	["a missing Apple Watch property", (w) => delete w.specs.waterResistance, '"waterResistance" is missing'],
+	["a missing Apple Watch screen property", (w) => delete w.screens[0].specs.displayArea, '"displayArea" is missing'],
+	["a missing case property", (w) => delete w.cases[0].specs.caseWeight, '"caseWeight" is missing'],
+	["a case property on the device", (w) => (w.specs.caseWeight = fixtureQuote(30)), "belongs on a case, not a device"],
+	["an Apple Watch with no cases", (w) => delete w.cases, "cases"],
+	["an Apple Watch with a camera", (w, files) => (w.cameras = [structuredClone(files[phone].cameras[0])]), "/cameras"],
+	["an Apple Watch with two screens", (w) => w.screens.push({ ...structuredClone(w.screens[0]), id: "second" }), "/screens"],
+	["an iPhone line on an Apple Watch", (w) => (w.line = "pro-max"), "/line"],
+	["an unbelievable Apple Watch weight", (w) => (w.specs.weight = fixtureQuote(204)), "weight of 204 g"],
+	["an unbelievable case weight", (w) => (w.cases[1].specs.caseWeight = fixtureQuote(240)), "a weight of 240 g"],
+	["a weight that isn't the lightest case", (w) => (w.specs.weight = fixtureQuote(40)), "the lightest case is 30 g"],
+	["a launch price that isn't the cheapest case", (w) => (w.specs.launchPrice = fixtureQuote({ AUD: 1199 })), "cheapest case starts at A$649"],
+	["two cases of the same kind", (w) => (w.cases[1] = testCase("aluminium-gps-again", "Aluminium", false, 30, 649)), "same material and connectivity"],
+	["a finish in a material no case uses", (w) => (w.finishes[0].frame = "Stainless Steel"), "isn't the material of any case"],
+	["a depth gauge range with no depth gauge", (w) => (w.specs.depthGaugeRange = fixtureQuote(6)), "no depth gauge"],
+	[
+		"a band that doesn't fit the case size",
+		(w, files) => {
+			files["Pomology/Data/Parts/test-band.json"] = testBand([40, 41, 42]);
+			w.specs.bands = fixtureQuote(["test-band"]);
+		},
+		"fits 40, 41, 42 mm cases, not 46 mm",
+	],
+	[
+		"a band under accessories",
+		(w, files) => {
+			files["Pomology/Data/Parts/test-band.json"] = testBand([46]);
+			w.specs.accessories = fixtureQuote(["test-band"]);
+		},
+		"under bands",
+	],
+	["a chip listed as a band", (w) => (w.specs.bands = fixtureQuote(["a19-pro"])), "is a chip, not a band"],
+	["a device property on a band", (w, files) => (files["Pomology/Data/Parts/test-band.json"] = { ...testBand([46]), specs: { weight: fixtureQuote(20) } }), "belongs on a device, not a band"],
+];
+
+for (const [name, change, message] of watchMistakes) {
+	test(`catches ${name}`, () => expect(withWatch(change)).toContain(message));
+}
+
+test("an iPhone can't have cases", () => {
+	expect(errorsAfter((p) => (p.cases = [testCase("aluminium-gps", "Aluminium", false, 30, 649)]))).toContain("only Apple Watches have cases");
+});
+
+test("an Apple Watch-only property on an iPhone is caught", () => {
+	expect(errorsAfter((p) => (p.specs.caseSize = fixtureQuote(46)))).toContain("only for watch, not iphone");
 });
