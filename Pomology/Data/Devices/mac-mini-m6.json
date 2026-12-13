@@ -1,0 +1,526 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-mini-m6",
+	"category": "mac",
+	"name": "Mac mini (M6)",
+	"line": "mac-mini",
+	"predecessor": "mac-mini-m4",
+	"sources": {
+		"apple-specs": {
+			"title": "Mac mini (M6 or M5 Pro) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128108",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac mini model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102852",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-mac-mini-m4": {
+			"title": "Mac mini (2024) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121555",
+			"checked": "2026-12-13"
+		},
+		"apple-us-announcement": {
+			"title": "US announcement",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "12-core CPU, two more cores than before"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "12-core GPU with Neural Accelerators in each core"
+		},
+		{
+			"symbol": "brain",
+			"text": "Dual 16-core Neural Engine, up to 2x faster than before"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Memory bandwidth up to 170GB/s"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-08-26",
+			"note": "Australian date. Apple's Australian article keeps the US date, 25 August.",
+			"evidence": [
+				{
+					"source": "apple-us-announcement",
+					"quote": "August 25, 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-09-22",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning 22 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1449
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac mini with M6 starts at RRP A$1,449 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac mini (M6)"
+				}
+			]
+		},
+		"height": {
+			"value": 50,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 5.0 cm (2.0 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 127,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 12.7 cm (5.0 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 127,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 12.7 cm (5.0 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 670,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M6): 0.67 kg (1.5 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module stage"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID needs the Magic Keyboard with Touch ID, which Apple sells separately. Apple's In the Box list has no keyboard.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "In the Box"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Power cord (1.8 m)"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "Magic Keyboard with Touch ID and Numeric Keypad (sold separately)"
+				}
+			]
+		},
+		"chip": {
+			"value": "m6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M6 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs and compare pages don't say."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"note": "The fastest port is Thunderbolt 4 at 40 Gbps. The front USB-C ports support USB 3 (up to 10 Gbps).",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 7 (802.11be)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 6"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 3,
+			"note": "Three displays: two up to 6K at 60Hz or 4K at 165Hz, plus a third up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI. Two displays: one up to 8K at 60Hz, 5K at 120Hz or 4K at 240Hz, plus a second up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports up to three external displays using Thunderbolt and HDMI ports:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz, 5K at 120 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One display up to a native resolution of 8K at 60Hz or 5K at 120Hz or 4K at 240Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 2,
+			"note": "Two front USB-C ports, with USB 3 up to 10 Gbps. All three back USB-C ports are Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": null,
+			"note": "Apple's M6 page gives HDMI only inside multi-display arrangements (4K at 60Hz), so it lists no single maximum for the port."
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"2.5Gb Ethernet",
+				"10Gb Ethernet"
+			],
+			"note": "2.5Gb Ethernet is standard. 10Gb Ethernet is configure-to-order.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.5Gb Ethernet port (configurable to 10Gb Ethernet)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Configurable to 10Gb Ethernet"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple's Connections and Expansion list has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connections and Expansion"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 27",
+			"note": "Apple calls macOS 27 upcoming in its announcement.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "macOS 27 Golden Gate: An Unrivalled Experience"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "The new Mac mini comes to life with the upcoming macOS 27"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac18,5",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac18,5"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "12-core-cpu-12-core-gpu",
+			"name": "12-core CPU, 12-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						24,
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24GB or 32GB (170GB/s memory bandwidth)"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB or 2TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1449
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Mac mini with M6 starts at RRP A$1,449 inc. GST"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module stage"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	}
+}

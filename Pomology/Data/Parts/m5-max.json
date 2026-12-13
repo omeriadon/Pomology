@@ -1,0 +1,127 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m5-max",
+	"type": "chip",
+	"name": "M5 Max",
+	"summary": "Apple's high-end M5 chip for MacBook Pro and Mac Studio, with an 18-core CPU and a 32- or 40-core GPU.",
+	"predecessor": "m4-max",
+	"siblings": [
+		"m5",
+		"m5-pro"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (M5 Max or M5 Ultra) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128107",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "18-core-cpu-32-core-gpu",
+			"name": "18-core CPU, 32-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 18,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18-core CPU with 6 super cores and 12 performance cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "6 super, 12 performance",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18-core CPU with 6 super cores and 12 performance cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 32,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 460,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "460GB/s memory bandwidth"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "18-core-cpu-40-core-gpu",
+			"name": "18-core CPU, 40-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 18,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18-core CPU with 6 super cores and 12 performance cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "6 super, 12 performance",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "18-core CPU with 6 super cores and 12 performance cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 40,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Max with 18-core CPU, 40-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 614,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Max with 18-core CPU, 40-core GPU and 16-core Neural Engine (614GB/s memory bandwidth)"
+						}
+					]
+				}
+			}
+		}
+	]
+}
