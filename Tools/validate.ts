@@ -3,6 +3,7 @@
 import Ajv2020 from "ajv/dist/2020";
 import { Glob } from "bun";
 import { basename, join } from "node:path";
+import { checkSystems } from "./systems";
 
 const root = join(import.meta.dir, "..");
 
@@ -18,7 +19,7 @@ export async function loadCatalogue(): Promise<Files> {
 }
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "part"]) {
+for (const name of ["common", "properties", "device", "part", "system"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -29,7 +30,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	// A file with the wrong shape is reported, then left out of the deeper checks below.
 	const entries: [string, Json][] = [];
 	for (const [path, file] of Object.entries(files)) {
-		const check = ["properties", "device", "part"].includes(file.kind) && ajv.getSchema(`${file.kind}.schema.json`);
+		const check = ["properties", "device", "part", "system"].includes(file.kind) && ajv.getSchema(`${file.kind}.schema.json`);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -121,6 +122,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (isApple !== (s.publisher === "Apple")) errors.push(`${path}: source "${id}" has the wrong publisher for ${host}`);
 		}
 
+		// Operating systems have no specs, so checkSystems covers the rest of them.
+		if (f.kind === "system") continue;
+
 		if (f.kind === "part") {
 			const scopes = partScopes[f.type] ?? ["part"];
 			checkSpecs(`${path} specs`, f.specs, scopes, false);
@@ -154,6 +158,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkWatch(path, f, byID, errors);
 		checkAirPods(path, f, errors);
 	}
+	checkSystems(entries, errors);
 	return { errors, warnings };
 }
 
@@ -387,6 +392,6 @@ if (import.meta.main) {
 	for (const w of warnings) console.log(`note   ${w}`);
 	for (const e of errors) console.error(`ERROR  ${e}`);
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
-	console.log(`${count("device")} devices, ${count("part")} parts, ${errors.length} errors`);
+	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
 }

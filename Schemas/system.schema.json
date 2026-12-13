@@ -1,0 +1,117 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "system.schema.json",
+	"title": "Operating system",
+	"description": "One major version of one platform. Equivalents and devices are worked out by the app, never listed here.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "system"
+		},
+		"id": {
+			"$ref": "common.schema.json#/$defs/id"
+		},
+		"platform": {
+			"enum": [
+				"iOS",
+				"iPadOS",
+				"macOS",
+				"watchOS"
+			]
+		},
+		"version": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "The major version number."
+		},
+		"name": {
+			"description": "Only where Apple gives one, such as Sequoia.",
+			"$ref": "common.schema.json#/$defs/spec",
+			"properties": {
+				"value": {
+					"type": [
+						"string",
+						"null"
+					],
+					"minLength": 1
+				}
+			}
+		},
+		"introduced": {
+			"description": "The date it was announced, in Australia. Its year groups the OS with its equivalents, so it has to be known.",
+			"$ref": "common.schema.json#/$defs/spec",
+			"properties": {
+				"value": {
+					"$ref": "common.schema.json#/$defs/date"
+				}
+			}
+		},
+		"released": {
+			"description": "The date everyone could get it, in Australia.",
+			"$ref": "common.schema.json#/$defs/spec",
+			"properties": {
+				"value": {
+					"anyOf": [
+						{
+							"$ref": "common.schema.json#/$defs/date"
+						},
+						{
+							"type": "null"
+						}
+					]
+				}
+			}
+		},
+		"icon": {
+			"description": "A link to Apple's image. It can't be quoted, so it has no evidence.",
+			"type": "object",
+			"properties": {
+				"value": {
+					"type": [
+						"string",
+						"null"
+					],
+					"pattern": "^https://([a-z0-9-]+\\.)*apple\\.com/"
+				},
+				"note": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"value"
+			],
+			"additionalProperties": false,
+			"if": {
+				"properties": {
+					"value": {
+						"type": "null"
+					}
+				}
+			},
+			"then": {
+				"required": [
+					"note"
+				]
+			}
+		},
+		"sources": {
+			"$ref": "common.schema.json#/$defs/sources"
+		}
+	},
+	"required": [
+		"kind",
+		"id",
+		"platform",
+		"version",
+		"introduced",
+		"released",
+		"icon",
+		"sources"
+	],
+	"additionalProperties": false
+}
