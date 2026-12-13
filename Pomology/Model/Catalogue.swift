@@ -22,6 +22,9 @@ nonisolated struct Catalogue: Sendable {
 	let properties: [Property]
 	let devices: [Device]
 	let parts: [String: Part]
+	/// Newest year first, then by platform.
+	let systems: [OperatingSystem]
+	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
 	private let rowsByDevice: [String: [SpecRow]]
 	private let rowLookup: [String: [String: SpecRow]]
@@ -38,6 +41,7 @@ nonisolated struct Catalogue: Sendable {
 		var list = PropertyList(sections: [], properties: [])
 		var devices: [Device] = []
 		var parts: [String: Part] = [:]
+		var systems: [OperatingSystem] = []
 		for file in files {
 			do {
 				let data = try Data(contentsOf: file)
@@ -47,6 +51,7 @@ nonisolated struct Catalogue: Sendable {
 				case "part":
 					let part = try decoder.decode(Part.self, from: data)
 					parts[part.id] = part
+				case "system": systems.append(try decoder.decode(OperatingSystem.self, from: data))
 				default: break
 				}
 			} catch {
@@ -58,6 +63,11 @@ nonisolated struct Catalogue: Sendable {
 		sections = list.sections
 		properties = list.properties
 		self.parts = parts
+		let order = OperatingSystem.Platform.allCases
+		self.systems = systems.sorted {
+			($1.year ?? 0, order.firstIndex(of: $0.platform)!) < ($0.year ?? 0, order.firstIndex(of: $1.platform)!)
+		}
+		systemsByID = Dictionary(uniqueKeysWithValues: systems.map { ($0.id, $0) })
 		self.devices = devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		devicesByID = Dictionary(uniqueKeysWithValues: devices.map { ($0.id, $0) })
 		categories = Set(devices.map(\.category))
@@ -82,6 +92,35 @@ nonisolated struct Catalogue: Sendable {
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
 	func parts(_ kind: Part.Kind) -> [Part] {
 		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
+	}
+
+	func system(_ id: String) -> OperatingSystem? { systemsByID[id] }
+
+	/// The OS behind a device's value, such as "iOS 27.1".
+	func system(named text: String) -> OperatingSystem? {
+		OperatingSystem.Version(text).flatMap { version in systems.first { $0.key == version } }
+	}
+
+	/// Apple's other platforms' versions from the same year. This covers iOS 18 with macOS 15, and 26 with 26.
+	func equivalents(of system: OperatingSystem) -> [OperatingSystem] {
+		systems.filter { $0.year == system.year && $0.platform != system.platform }
+	}
+
+	/// The devices that shipped with this version.
+	func devices(debutingWith system: OperatingSystem) -> [Device] {
+		devices.filter { version("launchOS", of: $0) == system.key }
+	}
+
+	/// The devices whose range from `launchOS` to `latestOS` includes this version.
+	func devices(supporting system: OperatingSystem) -> [Device] {
+		devices.filter { device in
+			guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
+			return launch.platform == system.platform && (launch.major...max(launch.major, latest.major)).contains(system.version)
+		}
+	}
+
+	private func version(_ key: String, of device: Device) -> OperatingSystem.Version? {
+		device.specs[key]?.value.string.flatMap(OperatingSystem.Version.init)
 	}
 
 	/// Whether any device in the catalogue can have this property, so iPad-only ones stay hidden until there are iPads.

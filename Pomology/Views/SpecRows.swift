@@ -35,7 +35,7 @@ struct SpecRowView: View {
 			value.multilineTextAlignment(.trailing)
 		}
 		.padding(.vertical, 9)
-		.accessibilityElement(children: parts.isEmpty ? .combine : .contain)
+		.accessibilityElement(children: links.isEmpty ? .combine : .contain)
 		.contextMenu {
 			if let source = row.source {
 				Link(destination: source.url) { Label("Open Source", systemImage: "safari") }
@@ -43,13 +43,17 @@ struct SpecRowView: View {
 		}
 	}
 
-	private var parts: [Part] {
+	/// The pages this value leads to: parts, or an operating system.
+	private var links: [(name: String, route: Route)] {
+		if ["launchOS", "latestOS"].contains(row.property.key), let text = row.value.string, let system = catalogue.system(named: text) {
+			return [(text, .system(system.id))]
+		}
 		guard row.property.type == .link || row.property.type == .links else { return [] }
-		return row.value.strings.compactMap { catalogue.parts[$0] }
+		return row.value.strings.compactMap { catalogue.parts[$0] }.map { ($0.name, .part($0.id)) }
 	}
 
 	@ViewBuilder private var value: some View {
-		if parts.isEmpty {
+		if links.isEmpty {
 			SpecFormatter(units: units, catalogue: catalogue).text(row)
 				.foregroundStyle(row.isKnown ? .primary : .tertiary)
 				.textSelection(.enabled)
@@ -58,10 +62,11 @@ struct SpecRowView: View {
 				.accessibilityLabel(row.isKnown ? SpecFormatter(units: units, catalogue: catalogue).plain(row) : "Unknown")
 		} else {
 			VStack(alignment: .trailing, spacing: 6) {
-				ForEach(parts) { part in
-					NavigationLink(value: Route.part(part.id)) {
+				ForEach(links, id: \.route) { link in
+					NavigationLink(value: link.route) {
 						HStack(spacing: 4) {
-							Text(part.name)
+							Text(link.name)
+								.fontDesign(row.property.type == .text ? .monospaced : .default)
 							Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 						}
 					}

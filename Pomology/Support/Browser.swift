@@ -3,10 +3,11 @@ import SwiftUI
 enum Route: Hashable {
 	case device(String)
 	case part(String)
+	case system(String)
 }
 
 enum AppTab: Hashable {
-	case devices, compare, parts, bookmarks
+	case devices, compare, parts, software, bookmarks
 }
 
 /// What's being browsed. List and table share it, so switching views keeps your place.
