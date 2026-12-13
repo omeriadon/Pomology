@@ -31,10 +31,10 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
-		"apple-ipados-26": {
-			"title": "iPadOS 26 introduces powerful new features that push iPad even further",
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
 			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2025/06/ipados-26-introduces-powerful-new-features-that-push-ipad-even-further/",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
 			"checked": "2026-12-13"
 		},
 		"apple-ipados": {
@@ -78,6 +78,18 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/device/iPad13,19",
 			"checked": "2026-12-13"
+		},
+		"everymac-specs": {
+			"title": "iPad 10.9\" 10th Gen (Wi-Fi Only) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-9-inch-10th-gen-2022-a2696-wi-fi-only-specs.html",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "iPad (10th generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=1382942359",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -119,6 +131,20 @@
 				{
 					"source": "apple-announcement",
 					"quote": "availability beginning in stores Wednesday, 26 October"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-03-05",
+			"note": "Australian date. It was 4 March in the US.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: March 4, 2025"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Discontinued March 4, 2025"
 				}
 			]
 		},
@@ -498,11 +524,11 @@
 		},
 		"fullExternalDisplay": {
 			"value": false,
-			"note": "Apple's iPadOS 26 footnote lists the iPads with full external display support, and this one isn't among them.",
+			"note": "Apple's current iPadOS 27 list of models that support extended displays doesn't include iPad (10th generation).",
 			"evidence": [
 				{
-					"source": "apple-ipados-26",
-					"quote": "Full external display support is available with iPad Air (5th generation), iPad Air (M2 and later), iPad Pro 11-inch (3rd generation and later), iPad Pro 12.9-inch (5th generation and later), and iPad Pro (M4)."
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
 				}
 			]
 		},

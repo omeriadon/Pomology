@@ -78,6 +78,18 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2024/10/18/ipad-mini-7-benchmarks-confirm-8gb-ram",
 			"checked": "2026-12-13"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "iPad Mini (A17 Pro)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=1386560655",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -115,6 +127,20 @@
 				{
 					"source": "apple-announcement",
 					"quote": "starting Wednesday, October 23"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2026-10-27",
+			"note": "Australian date. It was 26 October in the US.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: October 26, 2026"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "The iPad Mini (A17 Pro) was discontinued on October 26, 2026, with the announcement of the iPad Mini (A20 Pro)."
 				}
 			]
 		},
@@ -485,8 +511,14 @@
 			]
 		},
 		"fullExternalDisplay": {
-			"value": null,
-			"note": "Apple's iPadOS 26 list of iPads with full external display support doesn't name iPad mini (A17 Pro), and no newer Apple page settles it."
+			"value": false,
+			"note": "Apple's current iPadOS 27 list of models that support extended displays names iPad mini (A20 Pro) and doesn't include iPad mini (A17 Pro).",
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				}
+			]
 		},
 		"pencils": {
 			"value": [
