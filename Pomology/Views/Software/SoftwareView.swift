@@ -20,6 +20,7 @@ struct SoftwareView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
 		.navigationBarTitleDisplayMode(.inline)
+		.toolbarVisibility(.hidden, for: .navigationBar)
 	}
 
 	@ViewBuilder private func sections(selectable: Bool) -> some View {
