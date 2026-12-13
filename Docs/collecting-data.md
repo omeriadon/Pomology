@@ -173,6 +173,16 @@ Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A b
 
 These apply to iPhones and iPads. They're optional for now, because the iPhone files don't have them yet. Add them to every new device anyway.
 
+## Images
+
+Each device can have `images`, one copy of Apple's product photo for each finish in the app. They aren't specs, so they have no evidence.
+
+- Make an imageset in `Special/Assets.xcassets/Devices/<category>` for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
+- Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.
+- **Every finish needs its own image.** The validator fails when one is missing, when an image isn't a finish, or when two images show the same finish. A device can still have no `images` at all.
+- AirPods photos show both earbuds in the open case. Take them from Apple's store page at `apple.com/au/shop/buy-airpods`, as `https://as-images.apple.com/is/<name>?wid=800&hei=800&fmt=png-alpha`, and open the file to check it. Apple publishes no dark photos of devices, so device photos have no dark variant.
+- A copy that can't be bundled yet can use `"value"` with a link instead.
+
 ## Sources
 
 Use Apple first:
@@ -201,7 +211,8 @@ Each major version of each platform has one file in `Pomology/Data/Systems/`, su
 - `introduced` is the date Apple announced it, in Australia. Its year groups the app's list and decides which versions are equivalent, so each platform has one version a year and the date can't be unknown.
 - `released` is when everyone could get it.
 - Use Apple Newsroom (`apple.com/au/newsroom`) for both dates.
-- `icon` links to Apple's image, from `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. If there's none, use `null` with a `note`.
+- `icon` names a copy in `Special/Assets.xcassets/Systems`, as `"asset": "Systems/ios-18"`. Make the imageset from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
+- Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Add it to the same imageset as `<id>-dark.png` with a `dark` appearance, as `ios-27` does. Where there's none, the icon looks the same in dark mode.
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
 
 **When a new version comes out, add its file and update `latestOS` on every device that gets it.** Otherwise the device disappears from the new version's supported list. Check each platform's devices against Apple's compatibility list, such as `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`, and report any device where the list and the data disagree.

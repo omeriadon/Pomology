@@ -57,6 +57,15 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 	let revision: URL
 }
 
+/// A photo of one finish. Usually `asset`, a copy in the app; otherwise `value`, a link to Apple's copy.
+nonisolated struct DeviceImage: Decodable, Hashable, Sendable {
+	/// The name of the finish it shows.
+	let finish: String
+	let value: URL?
+	let asset: String?
+	let note: String?
+}
+
 nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
 	case iphone, ipad, mac, watch, airpods
 
@@ -67,7 +76,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .iphone: "iPhone"
 			case .ipad: "iPad"
 			case .mac: "Mac"
-			case .watch: "Apple Watch"
+			case .watch: "Watch"
 			case .airpods: "AirPods"
 		}
 	}
@@ -130,6 +139,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let line: String?
 	let predecessor: String?
 	let sizeGroup: SizeGroup?
+	/// One photo for each finish.
+	let images: [DeviceImage]?
 	let sources: [String: Source]
 	let whatChanged: [Change]
 	let notes: String?
@@ -153,6 +164,12 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var groupID: String { sizeGroup?.id ?? id }
 	var sizeOrder: Int { sizeGroup?.order ?? Int.max }
 	var sizeLabel: String? { sizeGroup?.label }
+	var imageURL: URL? { images?.first?.value }
+	var imageAsset: String? { images?.first?.asset }
+
+	func image(for finish: String) -> DeviceImage? {
+		images?.first { $0.finish == finish }
+	}
 
 	var artSymbol: String {
 		switch (category, line ?? "") {

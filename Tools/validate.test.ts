@@ -693,3 +693,24 @@ test("catches sizeGroup colliding with unrelated id", () => {
 		}),
 	).toContain("collides with another record's id");
 });
+
+// Images. Each photo shows one finish, and there's one for every finish.
+const airpodsMax = "Pomology/Data/Devices/AirPods/airpods-max-usb-c.json";
+
+test("catches an image for a finish that isn't there", () => {
+	const files = structuredClone(original);
+	files[airpodsMax].images[0].finish = "Green";
+	expect(validate(files).errors.join("\n")).toContain('"Green" isn\'t a finish');
+});
+
+test("catches a finish with no image", () => {
+	const files = structuredClone(original);
+	files[airpodsMax].images.shift();
+	expect(validate(files).errors.join("\n")).toContain("no image for the Midnight finish");
+});
+
+test("catches two images for one finish", () => {
+	const files = structuredClone(original);
+	files[airpodsMax].images[1].finish = "Midnight";
+	expect(validate(files).errors.join("\n")).toContain("two images for one finish");
+});

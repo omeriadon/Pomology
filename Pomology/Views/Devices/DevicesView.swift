@@ -219,54 +219,100 @@ private struct DeviceModePicker: ToolbarContent {
 	}
 }
 
+/// The checkable rows of a menu. Only redrawn when the ticked one changes, which is left until the menu has closed:
+/// redrawing rows while it's closing makes them flash.
+private struct MenuChoices<Option: Hashable>: View, Equatable {
+	let options: [Option]
+	let checked: Option
+	let title: (Option) -> String
+	var symbol: ((Option) -> String)?
+	let choose: (Option) -> Void
+
+	static func == (lhs: Self, rhs: Self) -> Bool {
+		lhs.checked == rhs.checked && lhs.options == rhs.options
+	}
+
+	var body: some View {
+		ForEach(options, id: \.self) { option in
+			Toggle(isOn: Binding {
+				option == checked
+			} set: { _ in
+				choose(option)
+			}) {
+				if let symbol {
+					Label(title(option), systemImage: symbol(option))
+				} else {
+					Text(title(option))
+				}
+			}
+		}
+	}
+}
+
+private extension View {
+	/// Copies `value` across once a menu has had time to close.
+	func followingAfterMenuCloses<Value: Equatable>(_ value: Value, into copy: Binding<Value>) -> some View {
+		task(id: value) {
+			try? await Task.sleep(for: .milliseconds(350))
+			guard !Task.isCancelled else { return }
+			copy.wrappedValue = value
+		}
+	}
+}
+
 private struct DeviceCategoryMenu: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(Browser.self) private var browser
+	@State private var checked = Defaults[.deviceCategory]
 
 	var body: some View {
 		Menu {
-			Picker("Device Type", selection: Binding {
-				browser.category
-			} set: { category in
-				withAnimation(reduceMotion ? nil : .smooth(duration: 0.28)) {
-					browser.sidebarSelection = .category(category)
-				}
-			}) {
-				ForEach(DeviceCategory.allCases) { category in
-					Label(category.title, systemImage: category.symbol).tag(category)
-				}
+			MenuChoices(options: DeviceCategory.allCases, checked: checked, title: \.title, symbol: \.symbol) { category in
+				browser.sidebarSelection = .category(category)
 			}
-			.pickerStyle(.inline)
+			.equatable()
 		} label: {
-			// Not a Label: the toolbar would drop the name.
-			HStack(spacing: 6) {
-				Image(systemName: browser.category.symbol)
-					.contentTransition(.symbolEffect(.replace))
-				Text(browser.category.title)
-					.contentTransition(.interpolate)
+			// Every name takes up room, unseen, so the menu is always as wide as the longest one.
+			// A menu that changes width as it closes glitches.
+			ZStack {
+				ForEach(DeviceCategory.allCases) { category in
+					name(of: category).hidden()
+				}
+				name(of: browser.category)
 			}
 			.fixedSize()
+		}
+		.followingAfterMenuCloses(browser.category, into: $checked)
+	}
+
+	/// Not a Label: the toolbar would drop the name.
+	private func name(of category: DeviceCategory) -> some View {
+		HStack(spacing: 6) {
+			Image(systemName: category.symbol)
+			Text(category.title)
+				.font(.headline)
 		}
 	}
 }
 
 private struct DeviceModeMenu: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Default(.devicesMode) private var mode
+	@State private var checked = Defaults[.devicesMode]
 
 	var body: some View {
 		Menu {
-			Picker("View", selection: $mode.animation(reduceMotion ? nil : .smooth(duration: 0.28))) {
-				ForEach(DevicesMode.allCases) { option in
-					Label(option.title, systemImage: option.symbol).tag(option)
-				}
+			MenuChoices(options: DevicesMode.allCases, checked: checked, title: \.title, symbol: \.symbol) { option in
+				mode = option
 			}
-			.pickerStyle(.inline)
+			.equatable()
 		} label: {
-			Label(mode.title, systemImage: mode.symbol)
-				.labelStyle(.iconOnly)
-				.contentTransition(.symbolEffect(.replace))
+			// The VStack stops the glass menu glitching as the label changes.
+			VStack {
+				Image(systemName: mode.symbol)
+			}
+			.accessibilityElement()
+			.accessibilityLabel(mode.title)
 		}
+		.followingAfterMenuCloses(mode, into: $checked)
 	}
 }
 
@@ -286,24 +332,33 @@ private struct DevicesEmptyView: View {
 }
 
 private struct SortMenu: View {
+	private static let options = [
+		SpecComparator(rowID: "released", order: .reverse),
+		SpecComparator(rowID: "released", order: .forward),
+		SpecComparator(rowID: "name", order: .forward),
+		SpecComparator(rowID: "name", order: .reverse),
+	]
+
 	@Environment(Browser.self) private var browser
+	@State private var checked: SpecComparator?
 
 	var body: some View {
 		Menu("Sort By", systemImage: "arrow.up.arrow.down") {
-			sortOption("Newest First", rowID: "released", order: .reverse)
-			sortOption("Oldest First", rowID: "released", order: .forward)
-			sortOption("Name (A–Z)", rowID: "name", order: .forward)
-			sortOption("Name (Z–A)", rowID: "name", order: .reverse)
+			MenuChoices<SpecComparator?>(options: Self.options, checked: checked, title: title) { comparator in
+				if let comparator { browser.sortOrder = [comparator] }
+			}
+			.equatable()
 		}
+		.followingAfterMenuCloses(browser.sortOrder.first, into: $checked)
 	}
 
-	private func sortOption(_ title: String, rowID: String, order: SortOrder) -> some View {
-		let comparator = SpecComparator(rowID: rowID, order: order)
-		return Toggle(title, isOn: Binding {
-			browser.sortOrder.first == comparator
-		} set: { isOn in
-			if isOn { browser.sortOrder = [comparator] }
-		})
+	private func title(_ comparator: SpecComparator?) -> String {
+		switch (comparator?.rowID, comparator?.order) {
+			case ("released", .reverse): "Newest First"
+			case ("released", _): "Oldest First"
+			case ("name", .forward): "Name (A–Z)"
+			default: "Name (Z–A)"
+		}
 	}
 }
 

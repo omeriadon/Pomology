@@ -159,6 +159,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkMac(path, f, byID, errors);
 		checkWatch(path, f, byID, errors);
 		checkAirPods(path, f, errors);
+		checkImages(path, f, errors);
 	}
 	checkSizeGroups(entries, byID, errors);
 	checkSystems(entries, errors);
@@ -367,6 +368,17 @@ function checkAirPods(path: string, f: Json, errors: string[]) {
 		const weight = specs.chargingCaseWeight?.value;
 		if (weight && (weight < 20 || weight > 100)) fail(`charging case ${id}: a weight of ${weight} g isn't believable`);
 	}
+}
+
+/** A device with photos has exactly one for each of its finishes. */
+function checkImages(path: string, f: Json, errors: string[]) {
+	if (!f.images) return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	const finishes = (f.finishes ?? []).map((x: Json) => x.name);
+	const images = f.images.map((x: Json) => x.finish);
+	for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
+	for (const finish of images) if (!finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
+	if (new Set(images).size !== images.length) fail("two images for one finish");
 }
 
 function typeProblem(p: Json, value: Json): string | undefined {

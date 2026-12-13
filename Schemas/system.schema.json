@@ -67,7 +67,7 @@
 			}
 		},
 		"icon": {
-			"description": "A link to Apple's image. It can't be quoted, so it has no evidence.",
+			"description": "The system's icon. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. It can't be quoted, so it has no evidence.",
 			"type": "object",
 			"properties": {
 				"value": {
@@ -75,18 +75,35 @@
 						"string",
 						"null"
 					],
-					"pattern": "^https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/"
+					"pattern": "^(https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/|https://img\\.appledb\\.dev/)"
+				},
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The name of a copy in Assets.xcassets, for a version Apple has taken its image down for."
 				},
 				"note": {
 					"type": "string",
 					"minLength": 1
 				}
 			},
-			"required": [
-				"value"
+			"anyOf": [
+				{
+					"required": [
+						"value"
+					]
+				},
+				{
+					"required": [
+						"asset"
+					]
+				}
 			],
 			"additionalProperties": false,
 			"if": {
+				"required": [
+					"value"
+				],
 				"properties": {
 					"value": {
 						"type": "null"
