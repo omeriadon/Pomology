@@ -66,7 +66,6 @@ struct SpecRowView: View {
 					NavigationLink(value: link.route) {
 						HStack(spacing: 4) {
 							Text(link.name)
-								.fontDesign(row.property.type == .text ? .monospaced : .default)
 							Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 						}
 					}
