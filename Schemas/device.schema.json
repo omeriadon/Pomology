@@ -40,7 +40,8 @@
 				"mac-studio",
 				"mac-pro",
 				"series",
-				"ultra"
+				"ultra",
+				"max"
 			],
 			"description": "Internal grouping. Never shown in the app."
 		},
@@ -107,7 +108,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size and each Apple Watch case size is its own device, with one screen. Macs without a built-in display have none."
+			"description": "Main screen first. Folding devices: inner, then outer. Each iPad size and each Apple Watch case size is its own device, with one screen. Macs without a built-in display have none. AirPods have none."
 		},
 		"cameras": {
 			"type": "array",
@@ -133,7 +134,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "Macs without a built-in camera have none, and Apple Watches have none."
+			"description": "Macs without a built-in camera have none, and Apple Watches have none. AirPods have none."
 		},
 		"configurations": {
 			"type": "array",
@@ -189,6 +190,33 @@
 			},
 			"description": "Apple Watches only. One entry for each case material and connectivity sold in this size, such as aluminium GPS and titanium GPS + Cellular."
 		},
+		"chargingCases": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"specs": {
+						"$ref": "common.schema.json#/$defs/specs"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"specs"
+				],
+				"additionalProperties": false
+			},
+			"description": "AirPods only. One entry for each charging case these AirPods have been sold with, such as the Lightning and USB-C cases of AirPods Pro 2. AirPods Max have none."
+		},
 		"finishes": {
 			"type": "array",
 			"minItems": 1,
@@ -225,11 +253,10 @@
 				"required": [
 					"id",
 					"name",
-					"frame",
-					"back",
 					"evidence"
 				],
-				"additionalProperties": false
+				"additionalProperties": false,
+				"description": "iPhones, iPads, Macs and Apple Watches need frame and back. AirPods have neither."
 			}
 		},
 		"wikipedia": {
@@ -298,11 +325,28 @@
 					},
 					"screens": {
 						"minItems": 1
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
 					}
 				},
 				"not": {
-					"required": [
-						"configurations"
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
 					]
 				}
 			}
@@ -330,11 +374,28 @@
 					},
 					"screens": {
 						"minItems": 1
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
 					}
 				},
 				"not": {
-					"required": [
-						"configurations"
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
 					]
 				}
 			}
@@ -358,11 +419,24 @@
 							"mac-studio",
 							"mac-pro"
 						]
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
 					}
 				},
 				"required": [
 					"configurations"
-				]
+				],
+				"not": {
+					"required": [
+						"chargingCases"
+					]
+				}
 			}
 		},
 		{
@@ -388,14 +462,71 @@
 					"screens": {
 						"minItems": 1,
 						"maxItems": 1
+					},
+					"finishes": {
+						"items": {
+							"required": [
+								"frame",
+								"back"
+							]
+						}
 					}
 				},
 				"required": [
 					"cases"
 				],
 				"not": {
-					"required": [
-						"configurations"
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "airpods"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"pro",
+							"max"
+						]
+					},
+					"screens": {
+						"maxItems": 0
+					},
+					"cameras": {
+						"maxItems": 0
+					}
+				},
+				"not": {
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"cases"
+							]
+						}
 					]
 				}
 			}

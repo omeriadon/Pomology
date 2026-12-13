@@ -43,6 +43,11 @@
 			"symbol": "battery.100percent"
 		},
 		{
+			"id": "chargingCase",
+			"title": "Charging Case",
+			"symbol": "airpods.chargingcase"
+		},
+		{
 			"id": "health",
 			"title": "Health & Sensors",
 			"symbol": "heart.text.square"
@@ -118,7 +123,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code."
+			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with."
 		},
 		{
 			"key": "launchPriceCellular",
@@ -158,7 +163,7 @@
 			"section": "design",
 			"level": "advanced",
 			"unit": "mm",
-			"help": "Folding devices: measured open."
+			"help": "Folding devices: measured open. AirPods: one earbud, or the headphones for AirPods Max."
 		},
 		{
 			"key": "width",
@@ -168,7 +173,7 @@
 			"section": "design",
 			"level": "advanced",
 			"unit": "mm",
-			"help": "Folding devices: measured open."
+			"help": "Folding devices: measured open. AirPods: one earbud, or the headphones for AirPods Max."
 		},
 		{
 			"key": "depth",
@@ -179,7 +184,7 @@
 			"level": "advanced",
 			"better": "lower",
 			"unit": "mm",
-			"help": "Folding devices: measured open."
+			"help": "Folding devices: measured open. AirPods: one earbud, or the headphones for AirPods Max."
 		},
 		{
 			"key": "caseSize",
@@ -245,7 +250,7 @@
 			"level": "simple",
 			"better": "lower",
 			"unit": "g",
-			"help": "Watches: the lightest case."
+			"help": "AirPods: one earbud, or the headphones for AirPods Max. Each charging case has its own weight."
 		},
 		{
 			"key": "weightCellular",
@@ -260,6 +265,81 @@
 			"better": "lower",
 			"unit": "g",
 			"help": "Weight shows the Wi-Fi model."
+		},
+		{
+			"key": "fit",
+			"label": "Fit",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"categories": [
+				"airpods"
+			],
+			"options": [
+				"Open",
+				"Ear Tips",
+				"Over-Ear"
+			],
+			"help": "Open sits in the ear without tips, like AirPods 4."
+		},
+		{
+			"key": "earTipSizes",
+			"label": "Ear Tip Sizes",
+			"type": "choices",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"lines": [
+				"pro"
+			],
+			"options": [
+				"XXS",
+				"XS",
+				"S",
+				"M",
+				"L"
+			],
+			"help": "Every size in the box."
+		},
+		{
+			"key": "sweatResistance",
+			"label": "Sweat & Water Resistance",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"options": [
+				"IPX4",
+				"IP54",
+				"IP57"
+			],
+			"help": "The earbuds' rating. Each charging case has its own. Unknown when Apple gives none."
+		},
+		{
+			"key": "controls",
+			"label": "Controls",
+			"type": "choices",
+			"scope": "device",
+			"section": "design",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"options": [
+				"Force Sensor",
+				"Touch Control",
+				"Digital Crown",
+				"Noise Control Button"
+			],
+			"help": "Every control Apple lists, as Apple names them."
 		},
 		{
 			"key": "frameMaterial",
@@ -709,7 +789,8 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "simple",
-			"linksTo": "chip"
+			"linksTo": "chip",
+			"help": "AirPods: the H-series chip."
 		},
 		{
 			"key": "ram",
@@ -763,6 +844,12 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"linksTo": "wireless",
 			"help": "Apple's own networking chip, such as N1."
 		},
@@ -812,6 +899,12 @@
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"better": "higher"
 		},
 		{
@@ -1064,13 +1157,199 @@
 			"level": "advanced",
 			"categories": [
 				"ipad",
-				"mac"
+				"mac",
+				"airpods"
 			],
 			"formFactors": [
 				"Laptop",
 				"All-in-One"
 			],
+			"better": "higher",
+			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists."
+		},
+		{
+			"key": "driver",
+			"label": "Driver",
+			"type": "text",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver."
+		},
+		{
+			"key": "amplifier",
+			"label": "Amplifier",
+			"type": "text",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"help": "As Apple describes it, such as custom high dynamic range amplifier."
+		},
+		{
+			"key": "activeNoiseCancellation",
+			"label": "Active Noise Cancellation",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "simple",
+			"categories": [
+				"airpods"
+			],
 			"better": "higher"
+		},
+		{
+			"key": "transparencyMode",
+			"label": "Transparency Mode",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "adaptiveAudio",
+			"label": "Adaptive Audio",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Blends noise cancellation and Transparency. Apple compares it by model, because it needs the AirPods' hardware and chip, not only a firmware update."
+		},
+		{
+			"key": "adaptiveEQ",
+			"label": "Adaptive EQ",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Tunes the sound to the fit with an inward-facing microphone."
+		},
+		{
+			"key": "spatialAudioHeadTracking",
+			"label": "Spatial Audio with Head Tracking",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Needs motion sensors in the AirPods."
+		},
+		{
+			"key": "conversationAwareness",
+			"label": "Conversation Awareness",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Apple compares it by model, because it needs the AirPods' hardware and chip, not only a firmware update."
+		},
+		{
+			"key": "voiceIsolation",
+			"label": "Voice Isolation",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Apple compares it by model, because it needs the AirPods' hardware and chip, not only a firmware update."
+		},
+		{
+			"key": "personalisedVolume",
+			"label": "Personalised Volume",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Apple compares it by model, because it needs the AirPods' hardware and chip, not only a firmware update."
+		},
+		{
+			"key": "losslessAudio",
+			"label": "Lossless Audio",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Apple compares it by model. Say in note what it needs, such as the USB-C cable or Apple Vision Pro."
+		},
+		{
+			"key": "liveTranslation",
+			"label": "Live Translation",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Apple compares it by model, because it needs the AirPods' hardware and chip, not only a firmware update. Say in note what it needs on the iPhone."
+		},
+		{
+			"key": "pressureEqualisation",
+			"label": "Pressure Equalisation",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "A vent that relieves pressure in the ear, as Apple lists it."
+		},
+		{
+			"key": "hearingHealth",
+			"label": "Hearing Health",
+			"type": "choices",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"options": [
+				"Loud Sound Reduction",
+				"Hearing Protection",
+				"Hearing Test",
+				"Hearing Aid"
+			],
+			"help": "Only what Apple lists for this model. Hearing Test and Hearing Aid also need approval in each country, so say whether Australia has it in note."
 		},
 		{
 			"key": "videoPlayback",
@@ -1205,6 +1484,12 @@
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"formFactors": [
 				"Laptop"
 			],
@@ -1424,6 +1709,286 @@
 			"help": "Adapters Apple only offers configure-to-order. Empty when there are none."
 		},
 		{
+			"key": "listeningTime",
+			"label": "Listening Time",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "simple",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's figure on one charge. With noise cancellation on where the AirPods have it. Give Apple's other figures in note."
+		},
+		{
+			"key": "talkTime",
+			"label": "Talk Time",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's figure on one charge."
+		},
+		{
+			"key": "quickCharge",
+			"label": "Quick Charge",
+			"type": "text",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"help": "As Apple gives it, such as 5 minutes in the case for about 1 hour of listening."
+		},
+		{
+			"key": "chargingPort",
+			"label": "Charging Port",
+			"type": "choice",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"lines": [
+				"max"
+			],
+			"options": [
+				"Lightning",
+				"USB-C"
+			],
+			"help": "AirPods with a charging case have the port on the case."
+		},
+		{
+			"key": "chargingCaseConnector",
+			"label": "Port",
+			"type": "choice",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "simple",
+			"options": [
+				"Lightning",
+				"USB-C"
+			]
+		},
+		{
+			"key": "chargingCaseMagSafe",
+			"label": "MagSafe Charging",
+			"type": "boolean",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "chargingCaseQi",
+			"label": "Qi Wireless Charging",
+			"type": "boolean",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "chargingCaseAppleWatchCharger",
+			"label": "Apple Watch Charger",
+			"type": "boolean",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher",
+			"help": "Charges on an Apple Watch charger."
+		},
+		{
+			"key": "chargingCaseSpeaker",
+			"label": "Speaker",
+			"type": "boolean",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher",
+			"help": "Plays a sound to help find the case."
+		},
+		{
+			"key": "chargingCaseLanyardLoop",
+			"label": "Lanyard Loop",
+			"type": "boolean",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "chargingCaseUltraWideband",
+			"label": "Ultra Wideband Chip",
+			"type": "link",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"linksTo": "ultraWideband",
+			"help": "For Precision Finding. none when Apple shows the case has no such chip."
+		},
+		{
+			"key": "chargingCaseWaterRating",
+			"label": "Sweat & Water Resistance",
+			"type": "choice",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"IPX4",
+				"IP54",
+				"IP57"
+			],
+			"help": "Unknown when Apple gives none."
+		},
+		{
+			"key": "listeningTimeWithCase",
+			"label": "Listening Time with Case",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "hours",
+			"help": "Apple's total with the case's charges."
+		},
+		{
+			"key": "talkTimeWithCase",
+			"label": "Talk Time with Case",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "hours"
+		},
+		{
+			"key": "chargingCaseWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g"
+		},
+		{
+			"key": "chargingCaseHeight",
+			"label": "Height",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "chargingCaseWidth",
+			"label": "Width",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "chargingCaseDepth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "chargingCaseReleased",
+			"label": "First Sold",
+			"type": "date",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"help": "When these AirPods first came with this case."
+		},
+		{
+			"key": "chargingCaseModelNumbers",
+			"label": "Model Numbers",
+			"type": "texts",
+			"scope": "chargingCase",
+			"section": "chargingCase",
+			"level": "advanced",
+			"help": "The case's own model numbers."
+		},
+		{
+			"key": "skinDetectSensor",
+			"label": "Skin-Detect Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Detects when they're being worn. AirPods Max: Apple's optical and position sensors count."
+		},
+		{
+			"key": "motionAccelerometer",
+			"label": "Motion-Detecting Accelerometer",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "speechAccelerometer",
+			"label": "Speech-Detecting Accelerometer",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "gyroscope",
+			"label": "Gyroscope",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "heartRateSensor",
+			"label": "Heart Rate Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "simple",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher"
+		},
+		{
 			"key": "port",
 			"label": "Port",
 			"type": "choice",
@@ -1461,6 +2026,12 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"better": "higher",
 			"options": [
 				"Wi-Fi 4",
@@ -1478,6 +2049,19 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"better": "higher"
+		},
+		{
+			"key": "findMyNetwork",
+			"label": "Find My Network",
+			"type": "boolean",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"categories": [
+				"airpods"
+			],
+			"better": "higher",
+			"help": "Nearby Apple devices can help find them, not only your own devices."
 		},
 		{
 			"key": "cellular",
@@ -1500,6 +2084,12 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"better": "higher"
 		},
 		{
@@ -1811,7 +2401,7 @@
 				"ipad"
 			],
 			"linksTo": "keyboard",
-			"help": "Every Apple keyboard that Apple says works with this iPad."
+			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
 		},
 		{
 			"key": "bands",
@@ -1833,6 +2423,12 @@
 			"scope": "device",
 			"section": "worksWith",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"linksTo": "accessory",
 			"optional": true,
 			"help": "Things that work with the device. Leave out cases and chargers. On iPads, Apple Pencils and keyboards have their own sections."
@@ -1857,6 +2453,12 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1, iPadOS 26 or watchOS 26."
 		},
 		{
@@ -1866,6 +2468,12 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"help": "Major version only, such as iOS 27, iPadOS 27 or watchOS 27."
 		},
 		{
@@ -1875,6 +2483,12 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"watch"
+			],
 			"help": "Such as iPhone18,1, iPad16,3 or Watch7,1."
 		},
 		{
@@ -1884,7 +2498,7 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
-			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together. Watches: every case in this size."
+			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together. Watches: every case in this size. AirPods: the earbuds or headphones. Each charging case has its own."
 		},
 		{
 			"key": "caseMaterial",
@@ -2099,7 +2713,7 @@
 				"USB-C",
 				"Wireless"
 			],
-			"help": "How it pairs and charges."
+			"help": "How it pairs and charges. Wireless means it pairs and charges while attached magnetically."
 		},
 		{
 			"key": "pencilLength",
@@ -2111,14 +2725,22 @@
 			"unit": "mm"
 		},
 		{
-			"key": "pencilWeight",
-			"label": "Weight",
+			"key": "pencilDiameter",
+			"label": "Diameter",
 			"type": "number",
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "lower",
-			"unit": "g"
+			"unit": "mm"
+		},
+		{
+			"key": "pencilTip",
+			"label": "Tip",
+			"type": "text",
+			"scope": "pencil",
+			"section": "pencil",
+			"level": "advanced",
+			"help": "As Apple describes it, such as replaceable tip."
 		},
 		{
 			"key": "trackpad",
@@ -2136,7 +2758,8 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"help": "Needs a trackpad."
 		},
 		{
 			"key": "functionRow",
@@ -2167,15 +2790,111 @@
 			"help": "A USB-C port on the keyboard that charges the iPad."
 		},
 		{
-			"key": "keyboardWeight",
-			"label": "Weight",
+			"key": "keyboardScreenSize",
+			"label": "For iPad Size",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "simple",
+			"unit": "in",
+			"help": "The iPad screen size it's made for, as in Apple's name, such as 11 or 13. Each size of a keyboard is its own part."
+		},
+		{
+			"key": "keyboardConnection",
+			"label": "Connects With",
+			"type": "choice",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"options": [
+				"Smart Connector",
+				"Bluetooth"
+			]
+		},
+		{
+			"key": "keyboardLanguages",
+			"label": "Languages",
+			"type": "texts",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "Every language layout Apple sells in Australia, as Apple names them."
+		},
+		{
+			"key": "keyTravel",
+			"label": "Key Travel",
 			"type": "number",
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
-			"better": "lower",
-			"unit": "g",
-			"help": "For the size that fits the smallest iPad it supports. Say so in note."
+			"better": "higher",
+			"unit": "mm"
+		},
+		{
+			"key": "keyboardHinge",
+			"label": "Hinge",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "As Apple describes it, such as floating cantilever design."
+		},
+		{
+			"key": "keyboardViewingAngles",
+			"label": "Viewing Angles",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The range Apple gives, or how it describes the angles, such as adjustable."
+		},
+		{
+			"key": "keyboardDetachable",
+			"label": "Detachable Keyboard",
+			"type": "boolean",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The keyboard comes off and the back cover stays on the iPad, as on Magic Keyboard Folio."
+		},
+		{
+			"key": "keyboardMaterial",
+			"label": "Materials",
+			"type": "text",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"help": "The outside, palm rest and keys, as Apple names them."
+		},
+		{
+			"key": "keyboardHeight",
+			"label": "Height",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "keyboardWidth",
+			"label": "Width",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
+		},
+		{
+			"key": "keyboardDepth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "keyboard",
+			"section": "keyboard",
+			"level": "advanced",
+			"unit": "mm",
+			"help": "Closed, without the iPad."
 		},
 		{
 			"key": "bandCaseSizes",
@@ -2194,6 +2913,61 @@
 			"scope": "band",
 			"section": "bands",
 			"level": "advanced"
+		},
+		{
+			"key": "productAnnounced",
+			"label": "Announced",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple"
+		},
+		{
+			"key": "productReleased",
+			"label": "Released",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple"
+		},
+		{
+			"key": "productDiscontinued",
+			"label": "Discontinued",
+			"type": "date",
+			"scope": "product",
+			"section": "overview",
+			"level": "advanced",
+			"optional": true,
+			"help": "Only for products Apple no longer sells new."
+		},
+		{
+			"key": "productPrice",
+			"label": "Launch Price",
+			"type": "money",
+			"scope": "product",
+			"section": "overview",
+			"level": "simple",
+			"better": "lower",
+			"help": "Price on release. Keyed by currency code."
+		},
+		{
+			"key": "productWeight",
+			"label": "Weight",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "g"
+		},
+		{
+			"key": "productModelNumbers",
+			"label": "Model Numbers",
+			"type": "texts",
+			"scope": "product",
+			"section": "more",
+			"level": "advanced",
+			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
 		}
 	]
 }

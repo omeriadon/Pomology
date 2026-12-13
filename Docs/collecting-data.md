@@ -2,11 +2,11 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones, iPads and Apple Watches released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For Macs, it starts with the first M1 Macs from November 2020. For Apple Watches, it starts with Apple Watch Series 8, Apple Watch SE (2nd generation) and Apple Watch Ultra.
+Scope: iPhones, iPads, Apple Watches and AirPods released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For Macs, it starts with the first M1 Macs from November 2020. For Apple Watches, it starts with Apple Watch Series 8, Apple Watch SE (2nd generation) and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
 
 ## Where things are
 
-- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
+- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
 - `Pomology/Data/Devices/iphone-17-pro.json` is a finished example. Copy its structure. There's no finished iPad, Mac or Apple Watch yet, so copy the same structure and use the properties for the `ipad`, `mac` or `watch` category instead.
 - `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards, Apple Watch bands and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
@@ -49,7 +49,7 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
 - `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
-- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page.
+- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size.
 
 ## Macs
 
@@ -79,11 +79,43 @@ Most Apple silicon Macs share the same kinds of facts, so the rules above apply.
 
 ## Apple Pencils
 
-Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`. Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. Length and weight come from its tech specs page. The validator notes any feature that's still missing.
+Each Apple Pencil is a part with `"type": "pencil"`, such as `apple-pencil-usb-c`, catalogued in full like a device. Copy the device rules above for evidence, unknowns and Australian models.
+
+- Its `specs` hold the features Apple compares on `https://www.apple.com/au/apple-pencil/`: pressure and tilt sensitivity, hover, double-tap, squeeze, barrel roll, haptic feedback, Find My, magnetic attachment and how it pairs and charges. A blank cell for a yes/no feature on that page is `false`, as on the iPhone compare page.
+- Length, diameter, weight and the tip come from its tech specs page.
+- The `product` properties hold what every Pencil and keyboard has: `productAnnounced`, `productReleased`, `productDiscontinued`, `productPrice`, `productWeight` and `productModelNumbers`. Dates and price come from Apple Newsroom, and model numbers from the tech specs page.
+- `finishes` lists Apple's colour names, each with evidence. There's no frame or back.
+- `hover` is whether the Pencil can hover. The iPad has to support it too, which is the iPad's `pencilHover`.
+- Leave out anything that depends only on the iPadOS version, such as which apps support a gesture.
+- Compatibility links only go one way: each iPad lists its Pencils under `pencils`, and the app shows the reverse.
+
+The validator notes any value that's still missing, so a Pencil can be added before everything is known.
 
 ## Keyboards
 
-Each Apple keyboard for iPad is a part with `"type": "keyboard"`, such as `magic-keyboard-for-ipad-air`. Each fits only some iPads, which list it under `keyboards`. Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging and weight, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page. A keyboard sold in two sizes is one part. Give the weight of the size for the smaller iPad and say so in `note`.
+Each Apple keyboard for iPad is a part with `"type": "keyboard"`, catalogued in full like a device.
+
+- **Each size is its own part**, like each iPad size is its own device, such as `magic-keyboard-for-ipad-air-11-inch-m3` and `magic-keyboard-for-ipad-air-13-inch-m3`. Name the id after Apple's name and the size. `keyboardScreenSize` is the iPad size in Apple's name, such as `11` or `13`, and the validator checks that an iPad only lists keyboards made for its size.
+- Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging, how it connects, key travel, hinge, viewing angles, whether the keyboard detaches, materials, languages and its closed dimensions, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page.
+- The `product` properties hold its dates, price, weight and model numbers, as for Apple Pencils. `productModelNumbers` lists the Australian English model first.
+- `keyboardLanguages` lists every layout Apple sells in Australia, as Apple names them.
+- `finishes` lists the colours sold in this size.
+
+## AirPods
+
+Each AirPods model is a device with `"category": "airpods"`, built from Apple's tech specs page. The rules above all apply. These are the differences.
+
+- **One file per model Apple sells**, such as `airpods-pro-3`, `airpods-4` and `airpods-4-with-active-noise-cancellation`. AirPods 4 and AirPods 4 with Active Noise Cancellation are separate files because Apple sells them as two products with different hardware. AirPods Max (Lightning) and AirPods Max (USB-C) are separate too, because they have different model numbers. `line` is `standard`, `pro` or `max`.
+- `screens` and `cameras` are empty lists. `finishes` have a name and evidence, with no frame or back.
+- Device-wide values describe the earbuds, or the headphones for AirPods Max. `weight`, `height`, `width` and `depth` are for one earbud. `modelNumbers` lists the earbuds' or headphones' models.
+- `chip` links to the H-series chip, a `chip` part such as `h2`, which needs no chip specs.
+- `chargingCases` has one entry for each charging case the model has been sold with, such as the Lightning and USB-C cases of AirPods Pro 2. Each holds the case's port, MagSafe, Qi and Apple Watch charging, speaker, lanyard loop, Ultra Wideband chip, water rating, weight, dimensions, listening and talk time with the case, the date it was first sold and its own model numbers. The first case's `chargingCaseReleased` is the AirPods' `released`. AirPods Max have no charging case, and `chargingPort` holds their port instead.
+- `listeningTime` is Apple's figure on one charge, with noise cancellation on where the AirPods have it. Give Apple's other figures, such as with Transparency or noise cancellation off, in `note`.
+- `sweatResistance` is the earbuds' rating, and `chargingCaseWaterRating` is the case's. Leave either unknown when Apple gives none.
+- Sensors are recorded as hardware: skin-detect, motion- and speech-detecting accelerometers, gyroscope and heart rate. `controls` lists every control Apple names, such as force sensor or Digital Crown. `microphones` counts every microphone Apple lists in one earbud, or in AirPods Max.
+- Audio features stay when Apple's compare page, `https://www.apple.com/au/airpods/compare/`, lists them by model, because they need the AirPods' hardware and H-series chip as well as firmware: Adaptive Audio, Conversation Awareness, Voice Isolation, Personalised Volume, Adaptive EQ, Spatial Audio with head tracking, Lossless Audio, Live Translation, pressure equalisation and the hearing health features. Hearing Test and Hearing Aid also need approval in each country, so say in `note` whether Australia has them. A blank cell for one of these yes/no features on the compare page is `false`, as on the iPhone compare page.
+- Leave out what every AirPods model in scope has, such as automatic switching, Siri and audio sharing, and the firmware version.
+- Apple's model numbers for AirPods and their cases are on `https://support.apple.com/en-au/109525`.
 
 ## Apple Watches
 

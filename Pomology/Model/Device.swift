@@ -46,8 +46,9 @@ nonisolated struct Change: Decodable, Hashable, Sendable {
 nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	let name: String
-	let frame: String
-	let back: String
+	/// iPhones, iPads, Macs and Apple Watches only. AirPods, Apple Pencil and keyboard colours have none.
+	let frame: String?
+	let back: String?
 }
 
 nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
@@ -58,10 +59,10 @@ nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad`, `mac` or `watch`.
+	/// `iphone`, `ipad`, `mac`, `watch` or `airpods`.
 	let category: String
 	let name: String
-	/// Internal grouping, such as `pro` or `mac-mini`. Never shown.
+	/// Internal grouping, such as `pro`, `mac-mini` or `max`. Never shown.
 	let line: String?
 	let predecessor: String?
 	let sources: [String: Source]
@@ -74,6 +75,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let configurations: [SpecGroup]?
 	/// Apple Watches only: one entry for each case material and connectivity sold in this size.
 	let cases: [SpecGroup]?
+	/// AirPods only: one entry for each charging case these AirPods have been sold with.
+	let chargingCases: [SpecGroup]?
 	let finishes: [Finish]
 	let wikipedia: WikipediaExcerpt?
 
@@ -89,6 +92,9 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		case ("mac", "mac-pro"): "macpro.gen3"
 		case ("mac", _): "laptopcomputer"
 		case ("watch", _): "applewatch"
+		case ("airpods", "max"): "airpodsmax"
+		case ("airpods", "pro"): "airpodspro"
+		case ("airpods", _): "airpods"
 		default: "iphone"
 		}
 	}
@@ -138,4 +144,6 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let sources: [String: Source]
 	let specs: [String: Spec]
 	let variants: [SpecGroup]?
+	/// Apple Pencils and keyboards only: Apple's colour names.
+	let finishes: [Finish]?
 }
