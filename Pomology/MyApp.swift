@@ -25,10 +25,14 @@ import SwiftUI
 			RootView()
 				.windowStyle()
 				.environment(browser)
+				#if os(macOS)
+				.frame(minWidth: 941, minHeight: 589)
+				#endif
 		}
 		.modelContainer(savedDevices)
 		#if os(macOS)
 		.defaultSize(width: 1100, height: 720)
+		.windowResizability(.contentMinSize)
 		#endif
 
 		WindowGroup("Device", id: "device", for: String.self) { $deviceID in
@@ -48,8 +52,8 @@ import SwiftUI
 
 		#if os(macOS)
 		Settings {
-			SettingsView()
-				.frame(width: 440, height: 560)
+			MacSettingsView()
+				.windowStyle()
 				.modelContainer(savedDevices)
 		}
 		#endif

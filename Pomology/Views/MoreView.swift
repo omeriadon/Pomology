@@ -1,30 +1,43 @@
 import SwiftUI
 
 struct MoreView: View {
+	var selection: Binding<Route?>? = nil
+
 	var body: some View {
-		List {
-			Section {
-				NavigationLink {
-					ChipsView()
-				} label: {
-					Label("Chips", systemImage: "cpu")
-				}
-				NavigationLink {
-					AccessoriesView()
-				} label: {
-					Label("Accessories", systemImage: "puzzlepiece")
-				}
-			}
-			Section {
-				NavigationLink {
-					SettingsView()
-				} label: {
+		Group {
+			if let selection {
+				List(selection: selection) {
 					Label("Settings", systemImage: "gearshape")
-				}
-				NavigationLink {
-					AboutView()
-				} label: {
+						.tag(Route.settings)
 					Label("About", systemImage: "info.circle")
+						.tag(Route.about)
+				}
+			} else {
+				List {
+					Section {
+						NavigationLink {
+							ChipsView()
+						} label: {
+							Label("Chips", systemImage: "cpu")
+						}
+						NavigationLink {
+							AccessoriesView()
+						} label: {
+							Label("Accessories", systemImage: "puzzlepiece")
+						}
+					}
+					Section {
+						NavigationLink {
+							SettingsView()
+						} label: {
+							Label("Settings", systemImage: "gearshape")
+						}
+						NavigationLink {
+							AboutView()
+						} label: {
+							Label("About", systemImage: "info.circle")
+						}
+					}
 				}
 			}
 		}

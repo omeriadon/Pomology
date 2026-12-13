@@ -6,7 +6,6 @@ enum Setting {
 	static let showsAdvanced = "showsAdvanced"
 	static let theme = "theme"
 	static let units = "units"
-	static let isTranslucent = "isTranslucent"
 	static let differencesOnly = "differencesOnly"
 	static let highlightsBetter = "highlightsBetter"
 	static let showsRail = "showsRail"
@@ -92,14 +91,13 @@ private struct HapticModifier<Trigger: Equatable>: ViewModifier {
 
 private struct WindowStyleModifier: ViewModifier {
 	@AppStorage(Setting.theme) private var theme = Theme.system
-	@AppStorage(Setting.isTranslucent) private var isTranslucent = true
 
 	func body(content: Content) -> some View {
 		content
 			.preferredColorScheme(theme.colorScheme)
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			#if os(macOS)
-			.containerBackground(isTranslucent ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(.windowBackground), for: .window)
+			.containerBackground(.regularMaterial, for: .window)
 			#endif
 	}
 }

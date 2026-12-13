@@ -2,21 +2,17 @@ import SwiftUI
 
 struct ChipsView: View {
 	@Environment(\.catalogue) private var catalogue
+	var selection: Binding<Route?>? = nil
 
 	var body: some View {
-		List {
-			ForEach(Part.Kind.chipKinds) { kind in
-				let parts = catalogue.parts(kind)
-				if !parts.isEmpty {
-					Section(kind.title) {
-						ForEach(parts) { part in
-							NavigationLink(value: Route.part(part.id)) {
-								LabeledContent(part.name) {
-									Text(catalogue.devices(using: part).count, format: .number).monospaced()
-								}
-							}
-						}
-					}
+		Group {
+			if let selection {
+				List(selection: selection) {
+					sections(selectable: true)
+				}
+			} else {
+				List {
+					sections(selectable: false)
 				}
 			}
 		}
@@ -25,6 +21,27 @@ struct ChipsView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.navigationTitle("Chips")
 		.toolbarTitleDisplayMode(.inline)
+	}
+
+	@ViewBuilder private func sections(selectable: Bool) -> some View {
+		ForEach(Part.Kind.chipKinds) { kind in
+			let parts = catalogue.parts(kind)
+			if !parts.isEmpty {
+				Section(kind.title) {
+					ForEach(parts) { part in
+						let route = Route.part(part.id)
+						let row = LabeledContent(part.name) {
+							Text(catalogue.devices(using: part).count, format: .number).monospaced()
+						}
+						if selectable {
+							row.tag(route)
+						} else {
+							NavigationLink(value: route) { row }
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -60,6 +77,7 @@ struct AccessoriesView: View {
 struct AccessoryCategoryView: View {
 	@Environment(\.catalogue) private var catalogue
 	let kind: Part.Kind
+	var selection: Binding<Route?>? = nil
 
 	var body: some View {
 		let parts = catalogue.parts(kind)
@@ -71,10 +89,14 @@ struct AccessoryCategoryView: View {
 					description: Text("\(kind.title) will show up here once they're added to the catalogue.")
 				)
 			} else {
-				List(parts) { part in
-					NavigationLink(value: Route.part(part.id)) {
-						LabeledContent(part.name) {
-							Text(catalogue.devices(using: part).count, format: .number).monospaced()
+				Group {
+					if let selection {
+						List(selection: selection) {
+							rows(parts, selectable: true)
+						}
+					} else {
+						List {
+							rows(parts, selectable: false)
 						}
 					}
 				}
@@ -85,6 +107,20 @@ struct AccessoryCategoryView: View {
 		}
 		.navigationTitle(kind.title)
 		.toolbarTitleDisplayMode(.inline)
+	}
+
+	@ViewBuilder private func rows(_ parts: [Part], selectable: Bool) -> some View {
+		ForEach(parts) { part in
+			let route = Route.part(part.id)
+			let row = LabeledContent(part.name) {
+				Text(catalogue.devices(using: part).count, format: .number).monospaced()
+			}
+			if selectable {
+				row.tag(route)
+			} else {
+				NavigationLink(value: route) { row }
+			}
+		}
 	}
 }
 

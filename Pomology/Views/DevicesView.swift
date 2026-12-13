@@ -62,25 +62,21 @@ struct DevicesView: View {
 		.haptic(.selection, trigger: differencesOnly)
 		.haptic(.selection, trigger: highlightsBetter)
 		.toolbar {
-			ToolbarItem(placement: .navigation) {
-				Picker("View", selection: $mode) {
-					ForEach(DevicesMode.allCases) { option in
-						Label(option.title, systemImage: option.symbol).tag(option)
-					}
-				}
-				.pickerStyle(.segmented)
-				.fixedSize()
-			}
-			.sharedBackgroundVisibility(.hidden)
+			DeviceModePicker(mode: $mode)
 
 			ToolbarItemGroup(placement: .primaryAction) {
 				if mode == .compare {
 					CompareAddMenu(category: category)
 						.disabled(!browser.canCompareMore(for: category))
-					compareOptionsMenu
+					CompareOptionsMenu(
+						category: category,
+						differencesOnly: $differencesOnly,
+						showsAdvanced: $showsAdvanced,
+						highlightsBetter: $highlightsBetter
+					)
 				} else {
 					FilterMenu(category: category)
-					listOptionsMenu
+					DeviceListOptionsMenu(showsAdvanced: $showsAdvanced)
 				}
 			}
 		}
@@ -88,19 +84,161 @@ struct DevicesView: View {
 
 	@ViewBuilder private func deviceContent<Content: View>(_ devices: [Device], @ViewBuilder content: () -> Content) -> some View {
 		if devices.isEmpty {
-			ContentUnavailableView {
-				Label("No Devices", systemImage: "magnifyingglass")
-			} description: {
-				Text("Nothing matches your search and filters.")
-			} actions: {
-				if browser.isFiltering { Button("Clear Filters", action: browser.clearFilters) }
-			}
+			DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 		} else {
 			content()
 		}
 	}
+}
 
-	private var listOptionsMenu: some View {
+struct DeviceCategoryContentColumn: View {
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	@Query private var saved: [SavedDevice]
+	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
+	let category: DeviceCategory
+	@Binding var selection: Route?
+
+	var body: some View {
+		@Bindable var browser = browser
+		let devices = browser.results(in: catalogue, saved: saved, category: category)
+		Group {
+			if devices.isEmpty {
+				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
+			} else {
+				DeviceList(devices: devices, selection: $selection)
+			}
+		}
+		.navigationTitle(category.title)
+		.toolbarTitleDisplayMode(.inline)
+		.searchable(text: $browser.search, prompt: Text("Name, chip or colour"))
+		.haptic(.selection, trigger: showsAdvanced)
+		.toolbar {
+			ToolbarItemGroup(placement: .primaryAction) {
+				FilterMenu(category: category)
+				DeviceListOptionsMenu(showsAdvanced: $showsAdvanced)
+			}
+		}
+	}
+}
+
+struct DeviceCategoryDetailColumn: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	@Query private var saved: [SavedDevice]
+	@AppStorage(Setting.devicesMode) private var mode = DevicesMode.list
+	@AppStorage(Setting.showsAdvanced) private var showsAdvanced = false
+	@AppStorage(Setting.differencesOnly) private var differencesOnly = true
+	@AppStorage(Setting.highlightsBetter) private var highlightsBetter = true
+	@State private var path = NavigationPath()
+	let category: DeviceCategory
+	@Binding var selection: Route?
+
+	var body: some View {
+		@Bindable var browser = browser
+		let devices = browser.results(in: catalogue, saved: saved, category: category)
+		let selected = resolvedDevice(in: devices)
+		NavigationStack(path: $path) {
+			ZStack {
+				switch mode {
+				case .list:
+					Group {
+						if let selected {
+							DeviceView(device: selected)
+								.id(selected.id)
+						} else {
+							ContentUnavailableView("Select a Device", systemImage: category.symbol)
+						}
+					}
+					.transition(.blurOpacity)
+				case .table:
+					DeviceTable(devices: devices, category: category)
+						.navigationTitle(category.title)
+						.toolbarTitleDisplayMode(.inline)
+						.transition(.blurOpacity)
+				case .compare:
+					CompareView(category: category)
+						.navigationTitle("Compare")
+						.toolbarTitleDisplayMode(.inline)
+						.searchable(text: $browser.compareSearch, prompt: Text("Search specs"))
+						.toolbar {
+							ToolbarItemGroup(placement: .primaryAction) {
+								CompareAddMenu(category: category)
+									.disabled(!browser.canCompareMore(for: category))
+								CompareOptionsMenu(
+									category: category,
+									differencesOnly: $differencesOnly,
+									showsAdvanced: $showsAdvanced,
+									highlightsBetter: $highlightsBetter
+								)
+							}
+						}
+						.transition(.blurOpacity)
+				}
+			}
+			.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: mode)
+			.toolbar {
+				DeviceModePicker(mode: $mode)
+			}
+			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
+		}
+		.haptic(.selection, trigger: mode)
+		.haptic(.selection, trigger: showsAdvanced)
+		.haptic(.selection, trigger: differencesOnly)
+		.haptic(.selection, trigger: highlightsBetter)
+		.onChange(of: selection) { _, newValue in
+			guard case .device = newValue else { return }
+			path = NavigationPath()
+			if mode != .list { mode = .list }
+		}
+	}
+
+	private func resolvedDevice(in devices: [Device]) -> Device? {
+		if case .device(let id) = selection, let found = catalogue.device(id), found.category == category.rawValue {
+			return found
+		}
+		return devices.first
+	}
+}
+
+private struct DeviceModePicker: ToolbarContent {
+	@Binding var mode: DevicesMode
+
+	var body: some ToolbarContent {
+		ToolbarItem(placement: .navigation) {
+			Picker("View", selection: $mode) {
+				ForEach(DevicesMode.allCases) { option in
+					Label(option.title, systemImage: option.symbol).tag(option)
+				}
+			}
+			.pickerStyle(.segmented)
+			.fixedSize()
+		}
+		.sharedBackgroundVisibility(.hidden)
+	}
+}
+
+private struct DevicesEmptyView: View {
+	let isFiltering: Bool
+	let clearFilters: () -> Void
+
+	var body: some View {
+		ContentUnavailableView {
+			Label("No Devices", systemImage: "magnifyingglass")
+		} description: {
+			Text("Nothing matches your search and filters.")
+		} actions: {
+			if isFiltering { Button("Clear Filters", action: clearFilters) }
+		}
+	}
+}
+
+private struct DeviceListOptionsMenu: View {
+	@Environment(Browser.self) private var browser
+	@Binding var showsAdvanced: Bool
+
+	var body: some View {
 		Menu("Options", systemImage: "ellipsis") {
 			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
 			Menu("Sort By", systemImage: "arrow.up.arrow.down") {
@@ -115,7 +253,24 @@ struct DevicesView: View {
 		#endif
 	}
 
-	private var compareOptionsMenu: some View {
+	private func sortOption(_ title: String, rowID: String, order: SortOrder) -> some View {
+		let comparator = SpecComparator(rowID: rowID, order: order)
+		return Toggle(title, isOn: Binding {
+			browser.sortOrder.first == comparator
+		} set: { isOn in
+			if isOn { browser.sortOrder = [comparator] }
+		})
+	}
+}
+
+private struct CompareOptionsMenu: View {
+	@Environment(Browser.self) private var browser
+	let category: DeviceCategory
+	@Binding var differencesOnly: Bool
+	@Binding var showsAdvanced: Bool
+	@Binding var highlightsBetter: Bool
+
+	var body: some View {
 		Menu("Options", systemImage: "ellipsis") {
 			Toggle("Only Show Differences", isOn: $differencesOnly)
 			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
@@ -130,15 +285,6 @@ struct DevicesView: View {
 		#if os(iOS)
 		.menuActionDismissBehavior(.disabled)
 		#endif
-	}
-
-	private func sortOption(_ title: String, rowID: String, order: SortOrder) -> some View {
-		let comparator = SpecComparator(rowID: rowID, order: order)
-		return Toggle(title, isOn: Binding {
-			browser.sortOrder.first == comparator
-		} set: { isOn in
-			if isOn { browser.sortOrder = [comparator] }
-		})
 	}
 }
 

@@ -104,16 +104,16 @@ nonisolated enum CurrentDevice {
 				return "ipad.gen2"
 			}
 		}
-		if ["Mac16,10", "Mac16,11"].contains(identifier) {
+		if ["Mac16,10", "Mac16,11", "Mac18,5"].contains(identifier) {
 			return "macmini.gen3"
 		}
 		if ["Mac14,3", "Mac14,12"].contains(identifier) || identifier.hasPrefix("Macmini") {
 			return "macmini.gen2"
 		}
-		if ["Mac13,1", "Mac13,2", "Mac14,13", "Mac14,14", "Mac15,14", "Mac16,9"].contains(identifier) {
+		if ["Mac13,1", "Mac13,2", "Mac14,13", "Mac14,14", "Mac15,14", "Mac16,9", "Mac17,14"].contains(identifier) {
 			return "macstudio"
 		}
-		if ["Mac15,4", "Mac15,5", "Mac16,2", "Mac16,3"].contains(identifier) || identifier.hasPrefix("iMac") {
+		if ["Mac15,4", "Mac15,5", "Mac16,2", "Mac16,3", "Mac18,4"].contains(identifier) || identifier.hasPrefix("iMac") {
 			return "desktopcomputer"
 		}
 		if ["Mac14,8", "MacPro7,1"].contains(identifier) {

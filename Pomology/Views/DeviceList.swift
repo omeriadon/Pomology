@@ -7,19 +7,43 @@ struct DeviceList: View {
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
 	let devices: [Device]
+	var selection: Binding<Route?>? = nil
 
 	var body: some View {
+		Group {
+			if let selection {
+				List(selection: selection) {
+					rows(selectable: true)
+				}
+			} else {
+				List {
+					rows(selectable: false)
+				}
+			}
+		}
+		.scrollContentBackground(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .all)
+		.listStyle(.inset)
+	}
+
+	@ViewBuilder private func rows(selectable: Bool) -> some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		List(devices) { device in
+		ForEach(devices) { device in
 			let isBookmarked = saved.isOn(\.isBookmarked, for: device)
 			let isCurrent = device.id == currentDeviceID
-			NavigationLink(value: Route.device(device.id)) {
-				DeviceRow(
-					device: device,
-					isBookmarked: isBookmarked,
-					isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
-					isCurrentDevice: isCurrent
-				)
+			let route = Route.device(device.id)
+			let row = DeviceRow(
+				device: device,
+				isBookmarked: isBookmarked,
+				isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
+				isCurrentDevice: isCurrent
+			)
+			Group {
+				if selectable {
+					row
+				} else {
+					NavigationLink(value: route) { row }
+				}
 			}
 			.swipeActions(edge: .trailing) {
 				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
@@ -33,10 +57,18 @@ struct DeviceList: View {
 					.disabled(!browser.canCompareMore(for: device) && !browser.isCompared(device))
 			}
 			.contextMenu { DeviceActions(device: device) }
+			.selectionTag(route, enabled: selectable)
 		}
-		.scrollContentBackground(.hidden)
-		.scrollEdgeEffectStyle(.soft, for: .all)
-		.listStyle(.inset)
+	}
+}
+
+extension View {
+	@ViewBuilder func selectionTag(_ route: Route, enabled: Bool) -> some View {
+		if enabled {
+			tag(route)
+		} else {
+			self
+		}
 	}
 }
 

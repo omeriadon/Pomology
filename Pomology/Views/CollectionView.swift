@@ -6,6 +6,7 @@ struct CollectionView: View {
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
+	var selection: Binding<Route?>? = nil
 
 	var body: some View {
 		let currentDeviceID = catalogue.currentDevice?.id
@@ -19,38 +20,14 @@ struct CollectionView: View {
 					description: Text("Devices you own or bookmark show up here.")
 				)
 			} else {
-				List {
-					if !owned.isEmpty {
-						Section("Devices I Own") {
-							ForEach(owned) { device in
-								let isCurrent = device.id == currentDeviceID
-								row(
-									device,
-									isBookmarked: saved.isOn(\.isBookmarked, for: device),
-									isCurrentDevice: isCurrent,
-									trailingTitle: isCurrent ? nil : "I Don't Own This",
-									trailingSymbol: "checkmark.seal",
-									trailingTint: .red
-								) {
-									saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
-								}
-							}
+				Group {
+					if let selection {
+						List(selection: selection) {
+							sections(owned: owned, bookmarked: bookmarked, currentDeviceID: currentDeviceID, selectable: true)
 						}
-					}
-					if !bookmarked.isEmpty {
-						Section("Bookmarks") {
-							ForEach(bookmarked) { device in
-								row(
-									device,
-									isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
-									isCurrentDevice: device.id == currentDeviceID,
-									trailingTitle: "Remove Bookmark",
-									trailingSymbol: "bookmark.slash",
-									trailingTint: .orange
-								) {
-									saved.toggle(\.isBookmarked, for: device, in: context)
-								}
-							}
+					} else {
+						List {
+							sections(owned: owned, bookmarked: bookmarked, currentDeviceID: currentDeviceID, selectable: false)
 						}
 					}
 				}
@@ -63,18 +40,63 @@ struct CollectionView: View {
 		.toolbarTitleDisplayMode(.inline)
 	}
 
+	@ViewBuilder private func sections(owned: [Device], bookmarked: [Device], currentDeviceID: String?, selectable: Bool) -> some View {
+		if !owned.isEmpty {
+			Section("Devices I Own") {
+				ForEach(owned) { device in
+					let isCurrent = device.id == currentDeviceID
+					row(
+						device,
+						isBookmarked: saved.isOn(\.isBookmarked, for: device),
+						isCurrentDevice: isCurrent,
+						selectable: selectable,
+						trailingTitle: isCurrent ? nil : "I Don't Own This",
+						trailingSymbol: "checkmark.seal",
+						trailingTint: .red
+					) {
+						saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+					}
+				}
+			}
+		}
+		if !bookmarked.isEmpty {
+			Section("Bookmarks") {
+				ForEach(bookmarked) { device in
+					row(
+						device,
+						isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
+						isCurrentDevice: device.id == currentDeviceID,
+						selectable: selectable,
+						trailingTitle: "Remove Bookmark",
+						trailingSymbol: "bookmark.slash",
+						trailingTint: .orange
+					) {
+						saved.toggle(\.isBookmarked, for: device, in: context)
+					}
+				}
+			}
+		}
+	}
+
 	private func row(
 		_ device: Device,
 		isBookmarked: Bool = false,
 		isOwned: Bool = false,
 		isCurrentDevice: Bool = false,
+		selectable: Bool,
 		trailingTitle: String?,
 		trailingSymbol: String,
 		trailingTint: Color,
 		onTrailing: @escaping () -> Void
 	) -> some View {
-		NavigationLink(value: Route.device(device.id)) {
-			DeviceRow(device: device, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
+		let route = Route.device(device.id)
+		let rowContent = DeviceRow(device: device, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
+		return Group {
+			if selectable {
+				rowContent
+			} else {
+				NavigationLink(value: route) { rowContent }
+			}
 		}
 		.swipeActions(edge: .trailing) {
 			if let trailingTitle {
@@ -88,5 +110,6 @@ struct CollectionView: View {
 				.disabled(!browser.canCompareMore(for: device) && !browser.isCompared(device))
 		}
 		.contextMenu { DeviceActions(device: device) }
+		.selectionTag(route, enabled: selectable)
 	}
 }

@@ -5,6 +5,8 @@ enum Route: Hashable {
 	case device(String)
 	case part(String)
 	case system(String)
+	case settings
+	case about
 }
 
 enum AppTab: Hashable {
@@ -15,10 +17,9 @@ enum SidebarDestination: Hashable {
 	case category(DeviceCategory)
 	case software
 	case chips
-	case accessories
+	case accessory(Part.Kind)
 	case collection
-	case settings
-	case about
+	case more
 }
 
 /// What's being browsed. List and table share it, so switching views keeps your place.
@@ -28,6 +29,7 @@ final class Browser {
 
 	var tab = AppTab.devices
 	var sidebarSelection: SidebarDestination? = .category(.iphone)
+	var detailSelection: Route?
 	var search = ""
 	var compareSearch = ""
 	var years: Set<Int> = []

@@ -1,96 +1,46 @@
 import SwiftData
 import SwiftUI
 
-/// The same screens everywhere. Adapts to window size between a sidebar layout and a tab bar.
+/// The same screens everywhere. Adapts to window size between a 3-column split view and a tab bar.
 struct RootView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var modelContext
 	@Environment(Browser.self) private var browser
+	@Query private var saved: [SavedDevice]
+	#if os(macOS)
+	@State private var columnVisibility: NavigationSplitViewVisibility = .all
+	#else
+	@State private var columnVisibility: NavigationSplitViewVisibility = .automatic
+	#endif
 
 	var body: some View {
 		@Bindable var browser = browser
 		GeometryReader { proxy in
-			let isWide = proxy.size.width >= 700 && proxy.size.height >= 500
+			#if os(macOS)
+			let isWide = true
+			#else
+			let isWide = proxy.size.width >= 670 && proxy.size.height >= 500
+			#endif
 			Group {
 				if isWide {
-					NavigationSplitView {
-						List(selection: $browser.sidebarSelection) {
-							Section("Devices") {
-								ForEach(DeviceCategory.allCases) { category in
-									Label(category.title, systemImage: category.symbol)
-										.tag(SidebarDestination.category(category))
-								}
-							}
-							Section("Catalogue") {
-								Label("Software", systemImage: "square.stack.3d.up")
-									.tag(SidebarDestination.software)
-								Label("Chips", systemImage: "cpu")
-									.tag(SidebarDestination.chips)
-								Label("Accessories", systemImage: "puzzlepiece")
-									.tag(SidebarDestination.accessories)
-							}
-							Section("Library") {
-								Label("Collection", systemImage: "rectangle.stack")
-									.tag(SidebarDestination.collection)
-							}
-							Section("More") {
-								Label("Settings", systemImage: "gearshape")
-									.tag(SidebarDestination.settings)
-								Label("About", systemImage: "info.circle")
-									.tag(SidebarDestination.about)
-							}
-						}
-						.scrollEdgeEffectStyle(.soft, for: .all)
-						.navigationTitle("Pomology")
-					} detail: {
-						screen {
-							switch browser.sidebarSelection ?? .category(.iphone) {
-							case .category(let category):
-								DevicesView(category: category)
-									.id(category)
-							case .software:
-								SoftwareView()
-							case .chips:
-								ChipsView()
-							case .accessories:
-								AccessoriesView()
-							case .collection:
-								CollectionView()
-							case .settings:
-								SettingsView()
-							case .about:
-								AboutView()
-							}
-						}
-					}
+					splitView(width: proxy.size.width)
 				} else {
-					TabView(selection: $browser.tab) {
-						Tab("Devices", systemImage: CurrentDevice.symbol(in: catalogue), value: .devices) {
-							screen { DeviceCategoriesView() }
-						}
-						Tab("Software", systemImage: "square.stack.3d.up", value: .software) {
-							screen { SoftwareView() }
-						}
-						Tab("Collection", systemImage: "rectangle.stack", value: .collection) {
-							screen { CollectionView() }
-						}
-						Tab("More", systemImage: "ellipsis", value: .more) {
-							screen { MoreView() }
-						}
-					}
+					tabView
 				}
 			}
 		}
 		.task {
 			CurrentDevice.ensureOwned(in: catalogue, context: modelContext)
+			ensureDetailSelection(for: browser.sidebarSelection ?? .category(.iphone))
 		}
 		.onChange(of: browser.sidebarSelection) { _, newValue in
-			switch newValue {
+			let destination = newValue ?? .category(.iphone)
+			ensureDetailSelection(for: destination)
+			switch destination {
 			case .category: browser.tab = .devices
 			case .software: browser.tab = .software
 			case .collection: browser.tab = .collection
-			case .chips, .accessories, .settings, .about: browser.tab = .more
-			case nil: break
+			case .chips, .accessory, .more: browser.tab = .more
 			}
 		}
 		.onChange(of: browser.tab) { _, newValue in
@@ -104,10 +54,194 @@ struct RootView: View {
 				browser.sidebarSelection = .collection
 			case .more:
 				switch browser.sidebarSelection {
-				case .chips, .accessories, .settings, .about: break
-				default: browser.sidebarSelection = .settings
+				case .chips, .accessory, .more: break
+				default: browser.sidebarSelection = .more
 				}
 			}
+		}
+	}
+
+	private func splitView(width: CGFloat) -> some View {
+		@Bindable var browser = browser
+		let destination = browser.sidebarSelection ?? .category(.iphone)
+		return NavigationSplitView(columnVisibility: $columnVisibility) {
+			List(selection: $browser.sidebarSelection) {
+				Section("Devices") {
+					ForEach(DeviceCategory.allCases) { category in
+						Label(category.title, systemImage: category.symbol)
+							.tag(SidebarDestination.category(category))
+					}
+				}
+				Section("Catalogue") {
+					Label("Software", systemImage: "square.stack.3d.up")
+						.tag(SidebarDestination.software)
+					Label("Chips", systemImage: "cpu")
+						.tag(SidebarDestination.chips)
+				}
+				Section("Accessories") {
+					ForEach(visibleAccessoryKinds) { kind in
+						Label(kind.title, systemImage: kind.symbol)
+							.tag(SidebarDestination.accessory(kind))
+					}
+				}
+				Section("Library") {
+					Label("Collection", systemImage: "rectangle.stack")
+						.tag(SidebarDestination.collection)
+				}
+				Section("More") {
+					Label("More", systemImage: "ellipsis")
+						.tag(SidebarDestination.more)
+				}
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Pomology")
+			.navigationSplitViewColumnWidth(min: 180, ideal: 205, max: 250)
+		} content: {
+			contentColumn(for: destination)
+				.navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 380)
+		} detail: {
+			detailColumn(for: destination)
+		}
+		.navigationSplitViewStyle(.balanced)
+		#if os(iOS)
+		.onAppear {
+			updateSplitVisibility(width: width)
+		}
+		.onChange(of: width >= 1000) { _, _ in
+			updateSplitVisibility(width: width)
+		}
+		#endif
+	}
+
+	@ViewBuilder private func contentColumn(for destination: SidebarDestination) -> some View {
+		@Bindable var browser = browser
+		switch destination {
+		case .category(let category):
+			DeviceCategoryContentColumn(category: category, selection: $browser.detailSelection)
+				.id(category)
+		case .software:
+			SoftwareView(selection: $browser.detailSelection)
+		case .chips:
+			ChipsView(selection: $browser.detailSelection)
+		case .accessory(let kind):
+			AccessoryCategoryView(kind: kind, selection: $browser.detailSelection)
+				.id(kind)
+		case .collection:
+			CollectionView(selection: $browser.detailSelection)
+		case .more:
+			MoreView(selection: $browser.detailSelection)
+		}
+	}
+
+	@ViewBuilder private func detailColumn(for destination: SidebarDestination) -> some View {
+		@Bindable var browser = browser
+		switch destination {
+		case .category(let category):
+			DeviceCategoryDetailColumn(category: category, selection: $browser.detailSelection)
+				.id(category)
+		default:
+			if let selected = validDetailSelection(for: destination) {
+				NavigationStack {
+					DestinationView(route: selected)
+						.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
+				}
+				.id(selected)
+			} else {
+				emptyDetail(for: destination)
+			}
+		}
+	}
+
+	@ViewBuilder private func emptyDetail(for destination: SidebarDestination) -> some View {
+		switch destination {
+		case .accessory(let kind):
+			ContentUnavailableView("No \(kind.title) Yet", systemImage: kind.symbol)
+		case .collection:
+			ContentUnavailableView("No Saved Devices", systemImage: "rectangle.stack")
+		default:
+			ContentUnavailableView("Select an Item", systemImage: "sidebar.left")
+		}
+	}
+
+	private var tabView: some View {
+		@Bindable var browser = browser
+		return TabView(selection: $browser.tab) {
+			Tab("Devices", systemImage: CurrentDevice.symbol(in: catalogue), value: .devices) {
+				screen { DeviceCategoriesView() }
+			}
+			Tab("Software", systemImage: "square.stack.3d.up", value: .software) {
+				screen { SoftwareView() }
+			}
+			Tab("Collection", systemImage: "rectangle.stack", value: .collection) {
+				screen { CollectionView() }
+			}
+			Tab("More", systemImage: "ellipsis", value: .more) {
+				screen { MoreView() }
+			}
+		}
+	}
+
+	private var visibleAccessoryKinds: [Part.Kind] {
+		Part.Kind.accessoryKinds.filter {
+			Part.Kind.defaultAccessoryKinds.contains($0) || !catalogue.parts($0).isEmpty
+		}
+	}
+
+	#if os(iOS)
+	private func updateSplitVisibility(width: CGFloat) {
+		let target: NavigationSplitViewVisibility = width >= 1000 ? .all : .doubleColumn
+		if columnVisibility != target {
+			columnVisibility = target
+		}
+	}
+	#endif
+
+	private func ensureDetailSelection(for destination: SidebarDestination) {
+		if validDetailSelection(for: destination) == nil {
+			browser.detailSelection = defaultDetailSelection(for: destination)
+		}
+	}
+
+	private func validDetailSelection(for destination: SidebarDestination) -> Route? {
+		guard let current = browser.detailSelection else { return nil }
+		switch (destination, current) {
+		case (.category(let category), .device(let id)):
+			return catalogue.device(id)?.category == category.rawValue ? current : nil
+		case (.software, .system(let id)):
+			return catalogue.system(id) != nil ? current : nil
+		case (.chips, .part(let id)):
+			return catalogue.parts[id].map { Part.Kind.chipKinds.contains($0.type) } == true ? current : nil
+		case (.accessory(let kind), .part(let id)):
+			return catalogue.parts[id]?.type == kind ? current : nil
+		case (.collection, .device(let id)):
+			guard let device = catalogue.device(id) else { return nil }
+			let currentDeviceID = catalogue.currentDevice?.id
+			let isSaved = saved.isOwned(device, currentDeviceID: currentDeviceID) || saved.isOn(\.isBookmarked, for: device)
+			return isSaved ? current : nil
+		case (.more, .settings), (.more, .about):
+			return current
+		default:
+			return nil
+		}
+	}
+
+	private func defaultDetailSelection(for destination: SidebarDestination) -> Route? {
+		switch destination {
+		case .category(let category):
+			return browser.results(in: catalogue, saved: saved, category: category).first.map { .device($0.id) }
+		case .software:
+			return catalogue.systems.first.map { .system($0.id) }
+		case .chips:
+			return Part.Kind.chipKinds.lazy.flatMap { catalogue.parts($0) }.first.map { .part($0.id) }
+		case .accessory(let kind):
+			return catalogue.parts(kind).first.map { .part($0.id) }
+		case .collection:
+			let currentDeviceID = catalogue.currentDevice?.id
+			let owned = catalogue.devices.first { saved.isOwned($0, currentDeviceID: currentDeviceID) }
+			let bookmarked = catalogue.devices.first { saved.isOn(\.isBookmarked, for: $0) }
+			return (owned ?? bookmarked).map { .device($0.id) }
+		case .more:
+			return .settings
 		}
 	}
 
@@ -133,6 +267,10 @@ struct DestinationView: View {
 			if let part = catalogue.parts[id] { PartView(part: part) } else { missing }
 		case .system(let id):
 			if let system = catalogue.system(id) { SystemView(system: system) } else { missing }
+		case .settings:
+			SettingsView()
+		case .about:
+			AboutView()
 		}
 	}
 
