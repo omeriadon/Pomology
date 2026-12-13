@@ -22,7 +22,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 ## Where things are
 
 - `Pomology/Model` reads the catalogue. `SpecRow` is what the list, table, device page and Compare all show.
-- `Pomology/Views` has the screens, and `Pomology/Support` has settings, units and formatting.
+- `Pomology/Views` has the screens, one folder per tab (plus `Root` and `Shared`), and `Pomology/Support` has settings, units and formatting.
 - `Pomology/Data` is the catalogue, checked against `Schemas/`.
 - `Special` holds one-off project files: the asset catalogue, entitlements and app icon.
 - `Docs/collecting-data.md` explains how to add devices. Read it before touching `Pomology/Data`.
