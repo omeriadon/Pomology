@@ -1,0 +1,553 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-studio-m5-max",
+	"category": "mac",
+	"name": "Mac Studio (M5 Max)",
+	"line": "mac-studio",
+	"predecessor": "mac-studio-m4-max",
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (M5 Max or M5 Ultra) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128107",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new Mac Studio with M5 Max and M5 Ultra",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac Studio model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102231",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Up to a 40-core GPU, with Neural Accelerators built into each core"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Up to 3.9x faster AI performance than the prior generation"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Memory bandwidth up to 614GB/s on the 40-core GPU model, up from 546GB/s"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage performance up to twice as fast"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 7 and Bluetooth 6, with the N1 wireless chip"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-08-26",
+			"note": "Australian date on the article. Its text says pre-orders opened on 25 August.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "26 August 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-09-22",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting 22 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 4299
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac Studio with M5 Max starts at RRP A$4,299 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac Studio (M5 Max)"
+				}
+			]
+		},
+		"height": {
+			"value": 95,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 9.5 cm (3.7 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 19.7 cm (7.7 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 19.7 cm (7.7 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 2700,
+			"note": "M5 Max. The M5 Ultra is 3.6 kg.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M5 Max): 2.7 kg (6.0 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module sheet, chassis and brackets"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Apple's In the Box list has no keyboard. The Magic Keyboard with Touch ID is sold separately.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mac Studio"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Power cord"
+				}
+			]
+		},
+		"chip": {
+			"value": "m5-max",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M5 Max chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't say."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 4,
+			"note": "On the back. The two USB-C ports on the front are not Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 5 (USB‑C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 5 (up to 120 Gbps)"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 2,
+			"note": "Two on the front, up to 10 Gbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports (up to 10 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"note": "On the back, up to 5 Gbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 (USB‑A) ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 120,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 5 (up to 120 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI 2.1 port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": null,
+			"note": "Apple gives no maximum for the HDMI port itself. Its only HDMI figure is 5K at 60Hz, for the third or fifth display."
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot (UHS-II)"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10Gb Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10Gb Ethernet (Nbase-T Ethernet with support for 1Gb, 2.5Gb, 5Gb and 10Gb Ethernet using RJ-45 connector)"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple's list of ports has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 (USB‑A) ports (up to 5 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot (UHS-II)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 5 (USB‑C) ports with support for:"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi‑Fi 7 (802.11be)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 5,
+			"note": "Four displays up to 6K at 60Hz or 4K at 165Hz, plus a fifth up to 5K at 60Hz over HDMI. Or two up to 8K at 60Hz, 5K at 120Hz or 4K at 240Hz, plus a third up to 5K at 60Hz over HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports up to five external displays over any combination of Thunderbolt and HDMI ports"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz, 5K at 120 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two displays up to a native resolution of 8K at 60Hz or 5K at 120Hz or 4K at 240Hz"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The new Mac Studio comes to life with the upcoming macOS 27"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac17,14",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac17,14"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "18-core-cpu-32-core-gpu",
+			"name": "18-core CPU, 32-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						36
+					],
+					"note": "The 36GB standard memory goes with the 32-core GPU, because Apple sells the 40-core GPU version only configure-to-order.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "36GB unified memory"
+						},
+						{
+							"source": "apple-compare",
+							"quote": "36GB (M5 Max with 32-core GPU)"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [],
+					"note": "Apple lists 48GB, 64GB and 128GB only with the 40-core GPU version.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48GB, 64GB or 128GB (M5 Max with 18-core CPU and 40-core GPU)"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						512
+					],
+					"note": "Apple's standard 512GB SSD is listed for the M5 Max chip, and the 40-core GPU version is only sold configure-to-order.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 4299
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Mac Studio with M5 Max starts at RRP A$4,299 inc. GST"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "18-core-cpu-40-core-gpu",
+			"name": "18-core CPU, 40-core GPU",
+			"specs": {
+				"memory": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Max with 18-core CPU, 40-core GPU and 16-core Neural Engine"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						48,
+						64,
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48GB, 64GB or 128GB (M5 Max with 18-core CPU and 40-core GPU)"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Max with 18-core CPU, 40-core GPU and 16-core Neural Engine"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB, 4TB or 8TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": null,
+					"note": "Apple prices only the 32-core version, and this one is configure-to-order only."
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module sheet, chassis and brackets"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Mac Studio is a small-form-factor workstation computer developed and marketed by Apple. It is Apple's professional Mac desktop, sitting above the consumer-range Mac Mini and iMac. It is configurable with either the M5 Max or M5 Ultra system on a chip.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Studio",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389487751"
+	}
+}

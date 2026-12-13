@@ -1,0 +1,124 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m4-pro",
+	"type": "chip",
+	"name": "M4 Pro",
+	"summary": "Apple's mid-tier M4 chip for MacBook Pro and Mac mini, with a 12- or 14-core CPU and a 16- or 20-core GPU.",
+	"predecessor": "m3-pro",
+	"siblings": [
+		"m4",
+		"m4-max"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121553",
+			"checked": "2026-12-13"
+		},
+		"apple-mac-mini": {
+			"title": "Mac mini (2024) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121555",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 273,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "273GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "12-core-cpu-16-core-gpu",
+			"name": "12-core CPU, 16-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 16,
+					"evidence": [
+						{
+							"source": "apple-mac-mini",
+							"quote": "16-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "14-core-cpu-20-core-gpu",
+			"name": "14-core CPU, 20-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 14,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "14-core CPU with 10 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "10 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "14-core CPU with 10 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 20,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M4 Pro with 14-core CPU and 20-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

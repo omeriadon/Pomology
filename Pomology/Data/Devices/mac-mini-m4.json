@@ -1,0 +1,522 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-mini-m4",
+	"category": "mac",
+	"name": "Mac mini (M4)",
+	"line": "mac-mini",
+	"predecessor": "mac-mini-m2",
+	"sources": {
+		"apple-specs": {
+			"title": "Mac mini (2024) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121555",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple's new Mac mini is more mighty, more mini, and built for Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac mini model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102852",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-macbook-pro-news": {
+			"title": "New MacBook Pro features M4 family of chips and Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/10/new-macbook-pro-features-m4-family-of-chips-and-apple-intelligence/",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ruler",
+			"text": "Less than half the footprint of the previous design, at 5 by 5 inches"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Starts with 16GB of unified memory"
+		},
+		{
+			"symbol": "bolt",
+			"text": "Three Thunderbolt 4 ports on the back and two USB-C ports on the front"
+		},
+		{
+			"symbol": "leaf",
+			"text": "Apple's first carbon neutral Mac"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2024-10-30",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "30 October 2024"
+				}
+			]
+		},
+		"released": {
+			"value": "2024-11-08",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning 8 November"
+				}
+			]
+		},
+		"discontinued": {
+			"value": null,
+			"note": "Replaced by Mac mini (M6). No Apple page gives a discontinuation date."
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac mini with M4 starts at RRP A$999 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac mini (2024)"
+				}
+			]
+		},
+		"height": {
+			"value": 50,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 5.0 cm (2.0 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 127,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 12.7 cm (5.0 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 127,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 12.7 cm (5.0 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 670,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M4): 0.67 kg (1.5 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module stage"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID needs the Magic Keyboard with Touch ID, which Apple sells separately. Apple's In the Box list has no keyboard.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "In the Box"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Power cord (1.8 m)"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "Magic Keyboard with Touch ID and Numeric Keypad (sold separately)"
+				}
+			]
+		},
+		"chip": {
+			"value": "m4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M4 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs and compare pages don't say."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"note": "The fastest port is Thunderbolt 4 at 40 Gbps. The front USB-C ports support USB 3 (up to 10 Gbps).",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's tech specs and compare pages don't list Thread for this Mac."
+		},
+		"externalDisplays": {
+			"value": 3,
+			"note": "Three displays: two up to 6K at 60Hz over Thunderbolt, plus a third up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI. Two displays: one up to 5K at 60Hz over Thunderbolt, plus a second up to 8K at 60Hz or 4K at 240Hz over Thunderbolt or HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Simultaneously supports up to three displays:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "one display with up to 8K resolution at 60Hz or 4K resolution at 240Hz over Thunderbolt or HDMI"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 2,
+			"note": "Two front USB-C ports, with USB 3 up to 10 Gbps. All three back USB-C ports are Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for one display with up to 8K resolution at 60Hz or 4K resolution at 240Hz (M4 and M4 Pro)"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-C ports with support for USB 3 (up to 10 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet",
+				"10Gb Ethernet"
+			],
+			"note": "Gigabit Ethernet is standard. 10Gb Ethernet is configure-to-order.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet port (configurable to 10Gb Ethernet)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Configurable to 10Gb Ethernet"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple's Connections and Expansion list has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connections and Expansion"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 15",
+			"note": "Apple's article calls it macOS Sequoia.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "macOS Sequoia completes the new Mac mini experience"
+				},
+				{
+					"source": "apple-macbook-pro-news",
+					"quote": "macOS Sequoia 15.1"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": null,
+			"note": "Apple lists Mac16,10 and Mac16,11 for the M4 and M4 Pro models together."
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "10-core-cpu-10-core-gpu",
+			"name": "10-core CPU, 10-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						24,
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24GB or 32GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB or 2TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Mac mini with M4 starts at RRP A$999 inc. GST"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure and thermal module stage"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	}
+}

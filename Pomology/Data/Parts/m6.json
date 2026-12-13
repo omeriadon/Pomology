@@ -1,0 +1,125 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m6",
+	"type": "chip",
+	"name": "M6",
+	"summary": "Apple's M-series chip used in 2026 Macs, with a 10- or 12-core CPU and a 10- or 12-core GPU.",
+	"predecessor": "m5",
+	"sources": {
+		"apple-mac-mini": {
+			"title": "Mac mini (M6 or M5 Pro) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128108",
+			"checked": "2026-12-13"
+		},
+		"apple-imac-two-ports": {
+			"title": "iMac (24-inch, M6, Two ports) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148298",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "Dual 16-core",
+			"evidence": [
+				{
+					"source": "apple-mac-mini",
+					"quote": "Dual 16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-mac-mini",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 153,
+			"note": "Apple gives 153GB/s as the base figure, and 170GB/s with 24GB or 32GB on Mac mini.",
+			"evidence": [
+				{
+					"source": "apple-mac-mini",
+					"quote": "153GB/s memory bandwidth"
+				},
+				{
+					"source": "apple-mac-mini",
+					"quote": "24GB or 32GB (170GB/s memory bandwidth)"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "10-core-cpu-10-core-gpu",
+			"name": "10-core CPU, 10-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "10-core CPU with 2 super cores, 3 performance cores and 5 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 super, 3 performance, 5 efficiency",
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "10-core CPU with 2 super cores, 3 performance cores and 5 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "10-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "12-core-cpu-12-core-gpu",
+			"name": "12-core CPU, 12-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-mac-mini",
+							"quote": "12-core CPU with 2 super cores, 4 performance cores and 6 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 super, 4 performance, 6 efficiency",
+					"evidence": [
+						{
+							"source": "apple-mac-mini",
+							"quote": "12-core CPU with 2 super cores, 4 performance cores and 6 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-mac-mini",
+							"quote": "12-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}
