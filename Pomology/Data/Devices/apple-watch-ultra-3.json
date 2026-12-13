@@ -1,0 +1,694 @@
+{
+	"$schema": "../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-watch-ultra-3",
+	"category": "watch",
+	"name": "Apple Watch Ultra 3",
+	"line": "ultra",
+	"predecessor": "apple-watch-ultra-2",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Ultra 3 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125095",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Introducing Apple Watch Ultra 3",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-introduces-apple-watch-ultra-3/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108056",
+			"checked": "2026-12-13"
+		},
+		"apple-watchos": {
+			"title": "watchOS 27",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "Apple Watch Ultra",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=1384834161",
+			"checked": "2026-12-13"
+		},
+		"macrumors": {
+			"title": "Apple Watch Ultra 3 vs. Ultra 4 Buyer's Guide",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/09/16/apple-watch-ultra-3-vs-ultra-4/",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "Built-in satellite communications for Emergency SOS and Find My"
+		},
+		{
+			"symbol": "display",
+			"text": "A larger display, with 24 per cent thinner borders and the same case size"
+		},
+		{
+			"symbol": "clock",
+			"text": "The always-on display refreshes once a second, up from once a minute"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 42 hours of battery life"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2025-09-10",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"released": {
+			"value": "2025-09-19",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday 19 September"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2026-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The Apple Watch Ultra 4 was unveiled on September 9th, 2026"
+				},
+				{
+					"source": "macrumors",
+					"quote": "Now discontinued"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Buy"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple Watch Ultra 3 starts at RRP A$1,399 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 49,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 49 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 44,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 44 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 12 mm"
+				}
+			]
+		},
+		"caseSize": {
+			"value": 49,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "49-mm titanium case"
+				}
+			]
+		},
+		"weight": {
+			"value": 61.6,
+			"note": "Natural titanium. Black titanium is 61.8 g.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (natural): 61.6 grams"
+				}
+			]
+		},
+		"waterResistance": {
+			"value": 100,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Water resistance to 100 m (swim, snorkel, scuba, high-speed water sports) under ISO standard 22810:2010"
+				}
+			]
+		},
+		"dustResistant": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Watch Ultra 3 is rated IP6X dust-resistant."
+				}
+			]
+		},
+		"diveCertified": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "EN13319 recreational scuba diving to 40 m (±1 m accuracy)"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Digital Crown",
+				"Side Button",
+				"Action Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Customisable Action button"
+				}
+			]
+		},
+		"chip": {
+			"value": "s10",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S10 chip with 64-bit dual-core processor"
+				}
+			]
+		},
+		"ram": {
+			"value": null,
+			"note": "Apple doesn't publish it."
+		},
+		"storage": {
+			"value": [
+				64
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "64GB capacity"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple doesn't name it, and no two teardown sources were checked."
+		},
+		"wirelessChip": {
+			"value": "w3",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "W3 Apple wireless chip"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": "ultra-wideband-2",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Second-generation Ultra Wideband chip"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-watchos",
+					"quote": "Apple Watch Ultra 2 and later"
+				}
+			]
+		},
+		"batteryLife": {
+			"value": 42,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Multiday battery life, up to 42 hours of normal use"
+				}
+			]
+		},
+		"batteryLifeLowPower": {
+			"value": 72,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 72 hours in Low Power Mode"
+				}
+			]
+		},
+		"fastChargeTo80": {
+			"value": 45,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 80% charge in about 45 minutes"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple names the 20W adapter it tested with, but no minimum."
+		},
+		"heartSensorOptical": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Third-generation optical heart sensor"
+				}
+			]
+		},
+		"heartSensorElectrical": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Electrical heart sensor"
+				}
+			]
+		},
+		"bloodOxygenSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Blood oxygen sensor"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Temperature sensor"
+				}
+			]
+		},
+		"depthGauge": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth gauge"
+				}
+			]
+		},
+		"depthGaugeRange": {
+			"value": 40,
+			"note": "Apple's compare page says the depth gauge goes to 40 m.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Depth gauge to 40 m"
+				}
+			]
+		},
+		"waterTemperatureSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Water temperature sensor"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Compass"
+				}
+			]
+		},
+		"altimeter": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Always-on altimeter"
+				}
+			]
+		},
+		"siren": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Siren/Speaker"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 4 (802.11n)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G (RedCap) and 4G LTE",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports RedCap for 5G and 4G LTE"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's pages for this watch don't say."
+		},
+		"sim": {
+			"value": null,
+			"note": "Apple's pages for this watch don't say."
+		},
+		"gps": {
+			"value": "L1 and L5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "L1 and L5 precision dual-frequency GPS"
+				}
+			]
+		},
+		"satellite": {
+			"value": [
+				"Emergency SOS",
+				"Find My"
+			],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "Find My via satellite"
+				}
+			]
+		},
+		"bands": {
+			"value": null,
+			"note": "Band parts haven't been collected yet."
+		},
+		"crashDetection": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Crash Detection"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "watchOS 26",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "With watchOS 26, Apple Watch Ultra 3 features"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "watchOS 27",
+			"evidence": [
+				{
+					"source": "apple-watchos",
+					"quote": "Apple Watch Ultra 3"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": null,
+			"note": "Apple doesn't publish it, and no two other sources were checked."
+		},
+		"modelNumbers": {
+			"value": [
+				"A3281"
+			],
+			"note": "GPS + Cellular only. A3282 is for China mainland.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "49mm case (Model: A3281 North America, Europe, Asia Pacific"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"displayArea": {
+					"value": 1245,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,245-sq-mm display area"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						514,
+						422
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "422 by 514 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 326,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Active area (422 by 514 pixels, 326 pixels per inch)"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple only gives the 1Hz always-on refresh."
+				},
+				"alwaysOn": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Always‑On Retina display"
+						}
+					]
+				},
+				"brightnessMinimum": {
+					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1 nit minimum brightness"
+						}
+					]
+				},
+				"brightnessPeak": {
+					"value": 3000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Up to 3,000 nits peak brightness"
+						}
+					]
+				},
+				"wideAngleOLED": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "wide‑angle OLEDs"
+						}
+					]
+				},
+				"antireflective": {
+					"value": null,
+					"note": "Apple's pages for this watch don't say."
+				},
+				"wideColour": {
+					"value": null,
+					"note": "Apple's pages for this watch don't say."
+				},
+				"trueTone": {
+					"value": null,
+					"note": "Apple's pages for this watch don't say."
+				}
+			}
+		}
+	],
+	"wikipedia": {
+		"text": "The Apple Watch Ultra is a line of sport smartwatches produced by Apple as part of the Apple Watch product line. Introduced in September 2022, they are marketed towards endurance athletes and outdoor recreation, and carry a rugged form factor with a wider band, a larger, brighter display, multi-band GPS, a larger battery, water temperature sensor, and additional functionality for diving.",
+		"url": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1384834161"
+	},
+	"cameras": [],
+	"cases": [
+		{
+			"id": "titanium-cellular",
+			"name": "Titanium, GPS + Cellular",
+			"specs": {
+				"caseMaterial": {
+					"value": "Titanium",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Titanium case, Grade 5"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Apple Watch Ultra 3 (GPS + Cellular)"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 61.6,
+					"note": "Natural titanium. Black titanium is 61.8 g.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Weight (natural): 61.6 grams"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Flat sapphire crystal display"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"note": "Apple's compare page says: Ceramic and sapphire crystal back.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": {
+						"AUD": 1399
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Apple Watch Ultra 3 starts at RRP A$1,399 inc. GST"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "natural",
+			"name": "Natural",
+			"frame": "Titanium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Natural"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"frame": "Titanium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Black"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		}
+	]
+}
