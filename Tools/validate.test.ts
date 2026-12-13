@@ -250,8 +250,19 @@ const macMistakes: [string, string, (mac: any, files: any) => void, string][] = 
 	["a laptop with no camera", "macbook-pro", (m) => (m.cameras = []), "no built-in camera"],
 	["a rear camera on a Mac", "macbook-pro", (m) => (m.cameras[0].specs.cameraPosition = fixtureQuote("Rear")), "no rear camera"],
 	["an unbelievable Mac weight", "macbook-air", (m) => (m.specs.weight = fixtureQuote(204)), "weight of 204 g"],
-	["0 Thunderbolt ports", "mac-mini", (m) => (m.specs.thunderboltPorts = fixtureQuote(0)), "isn't a valid number"],
-	["an empty memory list", "macbook-air", (m) => (m.configurations[0].specs.memory = fixtureQuote([])), "isn't a valid numbers"],
+	["a Thunderbolt version with no Thunderbolt ports", "mac-mini", (m) => {
+		m.specs.thunderboltPorts = fixtureQuote(0);
+		m.specs.thunderboltVersion = fixtureQuote("Thunderbolt 4");
+	}, "so \"thunderboltVersion\" is None"],
+	["no Thunderbolt version with Thunderbolt ports", "mac-mini", (m) => {
+		m.specs.thunderboltPorts = fixtureQuote(2);
+		m.specs.thunderboltVersion = fixtureQuote("None");
+	}, "can't be None"],
+	["an order-only chip version with a starting price", "macbook-air", (m) => (m.configurations[0].specs.memory = fixtureQuote([])), "has no starting price"],
+	["a configuration with no memory at all", "macbook-air", (m) => {
+		m.configurations[0].specs.memory = fixtureQuote([]);
+		m.configurations[0].specs.memoryToOrder = fixtureQuote([]);
+	}, "can't both be empty"],
 	["configure-to-order memory that's also standard", "macbook-air", (m) => (m.configurations[0].specs.memoryToOrder = fixtureQuote([24])), "in memoryToOrder must be larger"],
 	["a launch price above the cheapest configuration", "macbook-air", (m) => (m.specs.launchPrice = fixtureQuote({ AUD: 1500 })), "cheapest configuration starts at A$1000"],
 	["an HDMI port with no output", "mac-mini", (m) => (m.specs.hdmi = fixtureQuote(true)), '"hdmiMax" is needed'],
@@ -265,6 +276,26 @@ const macMistakes: [string, string, (mac: any, files: any) => void, string][] = 
 for (const [name, line, change, message] of macMistakes) {
 	test(`catches ${name}`, () => expect(withMac(line, change)).toContain(message));
 }
+
+test("a MacBook Neo can have no Thunderbolt ports", () => {
+	const errors = withMac("macbook-neo", (m) => {
+		m.specs.thunderboltPorts = fixtureQuote(0);
+		m.specs.thunderboltVersion = fixtureQuote("None");
+	});
+	expect(errors).toBe("");
+});
+
+test("a chip version can be configure-to-order only", () => {
+	const errors = withMac("mac-studio", (m) => {
+		const specs = m.configurations[1].specs;
+		specs.memory = fixtureQuote([]);
+		specs.memoryToOrder = fixtureQuote([48, 64]);
+		specs.storageOptions = fixtureQuote([]);
+		specs.storageToOrder = fixtureQuote([1024]);
+		specs.startingPrice = { value: null, note: "Test fixture." };
+	});
+	expect(errors).toBe("");
+});
 
 test("Mac laptops can be dimmer outdoors than for HDR", () => {
 	const errors = withMac("macbook-pro", (m) => {

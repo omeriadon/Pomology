@@ -4,7 +4,7 @@
 	"id": "a18-pro",
 	"type": "chip",
 	"name": "A18 Pro",
-	"summary": "Apple's Pro iPhone chip for 2024, with a 6-core CPU, 6-core GPU and 16-core Neural Engine.",
+	"summary": "Apple's Pro iPhone chip for 2024, with a 6-core CPU and 16-core Neural Engine. MacBook Neo uses it with a 5-core GPU instead of 6.",
 	"predecessor": "a17-pro",
 	"siblings": [
 		"a18"
@@ -21,6 +21,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
 			"checked": "2026-12-12"
+		},
+		"apple-macbook-neo": {
+			"title": "MacBook Neo - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126322",
+			"checked": "2026-12-13"
 		}
 	},
 	"specs": {
@@ -42,15 +48,6 @@
 				}
 			]
 		},
-		"gpuCores": {
-			"value": 6,
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "6‑core GPU"
-				}
-			]
-		},
 		"neuralEngine": {
 			"value": "16-core",
 			"evidence": [
@@ -69,5 +66,46 @@
 				}
 			]
 		}
-	}
+	},
+	"variants": [
+		{
+			"id": "5-core-gpu",
+			"name": "5-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-macbook-neo",
+							"quote": "5‑core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 60,
+					"evidence": [
+						{
+							"source": "apple-macbook-neo",
+							"quote": "60GB/s memory bandwidth"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6-core-gpu",
+			"name": "6-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6‑core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
 }
