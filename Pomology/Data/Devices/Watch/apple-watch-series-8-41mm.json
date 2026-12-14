@@ -74,6 +74,36 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1391137505",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2022",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2022.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"knowyourmobile": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"apple-guide": {
+			"title": "Use buttons and gestures to interact with Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/watch/apd1d9d7efca/watchos/26",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -196,8 +226,17 @@
 			]
 		},
 		"buttons": {
-			"value": null,
-			"note": "Apple's Series 8 tech specs page doesn't list the buttons, and the compare page has no row for them. The Identify page mentions only the Digital Crown."
+			"value": [
+				"Digital Crown",
+				"Side Button"
+			],
+			"note": "From Apple's user guide, which covers every watch on this watchOS version.",
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "using the Digital Crown, side button"
+				}
+			]
 		},
 		"chip": {
 			"value": "s8",
@@ -209,8 +248,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it. EveryMac and Know Your Mobile agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1 GB"
+				},
+				{
+					"source": "knowyourmobile",
+					"quote": "1GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -278,8 +327,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a minimum adapter."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -455,8 +510,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch6,14",
+			"note": "GPS model. GPS + Cellular is Watch6,16. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch6,14"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch6,14"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch6,16"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

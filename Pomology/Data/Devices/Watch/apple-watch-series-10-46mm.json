@@ -74,6 +74,42 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1391137505",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2024",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2024.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"knowyourmobile": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"bosshunting": {
+			"title": "Apple Watch Series 10: release date and price in Australia",
+			"publisher": "Boss Hunting",
+			"url": "https://bosshunting.com.au/lifestyle/technology/apple-watch-series-10-release-date-price-australia",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -119,8 +155,24 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple gives one starting price, for the 42mm aluminium GPS case, so it doesn't cover this size."
+			"value": {
+				"AUD": 699
+			},
+			"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "Watch Series 10 (Aluminum, GPS, 46 mm)"
+				},
+				{
+					"source": "everymac-prices",
+					"quote": "A$699"
+				},
+				{
+					"source": "bosshunting",
+					"quote": "Aluminium (46mm) – from $699"
+				}
+			]
 		},
 		"height": {
 			"value": 46,
@@ -216,8 +268,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 2,
+			"note": "Apple doesn't publish it. EveryMac and Know Your Mobile agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "2 GB"
+				},
+				{
+					"source": "knowyourmobile",
+					"quote": "2GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -289,8 +351,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -456,8 +524,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch7,9",
+			"note": "GPS model. GPS + Cellular is Watch7,11. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch7,9"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch7,9"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch7,11"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -625,8 +707,24 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price only, for the 42mm aluminium GPS case."
+					"value": {
+						"AUD": 699
+					},
+					"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "Watch Series 10 (Aluminum, GPS, 46 mm)"
+						},
+						{
+							"source": "everymac-prices",
+							"quote": "A$699"
+						},
+						{
+							"source": "bosshunting",
+							"quote": "Aluminium (46mm) – from $699"
+						}
+					]
 				}
 			}
 		},

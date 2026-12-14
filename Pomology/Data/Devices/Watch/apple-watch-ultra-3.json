@@ -58,6 +58,36 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2026/09/16/apple-watch-ultra-3-vs-ultra-4/",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2025",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2025.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"knowyourmobile": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
+			"checked": "2026-12-14"
+		},
+		"macrumors-ram": {
+			"title": "Apple Watch Series 12 and Ultra 4 have increased RAM",
+			"publisher": "MacRumors",
+			"url": "https://macrumors.com/2026/09/10/apple-watch-series-12-ultra-4-increased-ram",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -230,8 +260,22 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 2,
+			"note": "Apple doesn't publish it. EveryMac, Know Your Mobile and MacRumors agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "2 GB"
+				},
+				{
+					"source": "knowyourmobile",
+					"quote": "2GB"
+				},
+				{
+					"source": "macrumors-ram",
+					"quote": "Apple Watch Series 11 and Apple Watch Ultra 3 models are equipped with 2GB of RAM"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -303,8 +347,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -489,8 +539,18 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch7,12",
+			"note": "Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch7,12"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch7,12"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
