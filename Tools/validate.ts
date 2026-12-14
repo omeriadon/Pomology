@@ -103,8 +103,10 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 						else if (!linkFits(target.type, property.linksTo)) errors.push(`${at}: "${id}" is a ${target.type}, not a ${property.linksTo}`);
 						else if (key === "chip" && f.category === "mac") {
 							if (spec.variant) errors.push(`${at}: Macs name the chip version in configurations, not here`);
+						} else if (target.variants && spec.variant === undefined && spec.note) {
+							// Apple names the chip but not its version, so the device links the chip alone and the note says why.
 						} else if (target.variants && !target.variants.some((v: Json) => v.id === spec.variant)) {
-							errors.push(`${at}: "${id}" has several versions, so "variant" must name one of them`);
+							errors.push(`${at}: "${id}" has several versions, so "variant" must name one of them, or leave it out with a note saying Apple doesn't give the version`);
 						} else if (!target.variants && spec.variant) errors.push(`${at}: "${id}" has no variants`);
 					}
 				}
