@@ -426,7 +426,9 @@ const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	["a launch price that isn't the cheapest case", (w) => (w.specs.launchPrice = fixtureQuote({ AUD: 1199 })), "cheapest case starts at A$649"],
 	["two cases of the same kind", (w) => (w.cases[1] = testCase("aluminium-gps-again", "Aluminium", false, 30, 649)), "same material and connectivity"],
 	["a finish in a material no case uses", (w) => (w.finishes[0].frame = "Stainless Steel"), "isn't the material of any case"],
-	["a depth gauge range with no depth gauge", (w) => (w.specs.depthGaugeRange = fixtureQuote(6)), "no depth gauge"],
+	["a depth gauge range with no depth gauge", (w) => (w.specs.depthGaugeRange = fixtureQuote(6)), 'leave out "depthGaugeRange"'],
+	["a depth gauge with no range", (w) => (w.specs.depthGauge = fixtureQuote(true)), '"depthGaugeRange" is needed'],
+	["a depth gauge range on a watch whose depth gauge is unknown", (w) => (w.specs.depthGaugeRange = { value: null, note: "Unknown." }), 'leave out "depthGaugeRange"'],
 	[
 		"a band that doesn't fit the case size",
 		(w, files) => {

@@ -336,7 +336,9 @@ function checkWatch(path: string, f: Json, byID: Map<string, Json>, errors: stri
 		}
 	}
 
-	if (value("depthGauge") !== true && f.specs.depthGaugeRange?.value) fail("has a depth gauge range but no depth gauge");
+	// The range belongs to the depth gauge, so it's there exactly when the watch has one.
+	if (value("depthGauge") !== true && "depthGaugeRange" in f.specs) fail('has no known depth gauge, so leave out "depthGaugeRange"');
+	if (value("depthGauge") === true && !("depthGaugeRange" in f.specs)) fail('has a depth gauge, so "depthGaugeRange" is needed');
 
 	const linked = (key: string) => [value(key) ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
 	if (linked("accessories").some((part: Json) => part?.type === "band")) fail("list bands under bands, not accessories");
