@@ -42,7 +42,7 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomolog
 - The enclosure material is often only in the environment section of a tech specs page, such as "100% recycled aluminium in the enclosure".
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
 - `launchOS` is the version released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version, such as iOS 12. `latestOS` is the major version only.
-- Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead, and an Apple Watch lists bands under `bands`.
+- Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead. Bands aren't tied to any watch, so no watch lists them.
 - Links only go one way, from device to part. The app works out the reverse.
 - `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
 - Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one, or `https://support.apple.com/en-au/108043` for iPads.
@@ -196,11 +196,10 @@ The rules above apply to Apple Watches too. These are the differences.
 - `gps` is `L1` or `L1 and L5` (Apple's precision dual-frequency GPS).
 - `buttons` lists the Digital Crown, side button and Action button. `ultraWidebandChip`, `satellite` and `crashDetection` work the same way as on iPhones.
 - Health & Sensors records the sensor, not the feature. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
-- `bands` lists every Apple band that Apple says fits this case size. **For now, leave it `null` with the note "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."** The band parts exist, but linking them to each case size is still to be decided.
 
 ## Bands
 
-Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A band style is one part, whatever its colours or lengths. The validator stops a watch listing a band that doesn't fit its case size. Leave out bands Apple doesn't sell.
+Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A band style is one part, whatever its colours or lengths. Bands aren't tied to any watch, so watches don't link to them. Leave out bands Apple doesn't sell.
 
 - `bandCaseSizes` lists the case sizes Apple sells the band in, taken from the case size filter on its store page.
 - `finishes` lists every colour Apple sells that style in, using Apple's colour names. A special edition sold under a style, such as Pride Edition, is one of its colours.

@@ -414,14 +414,6 @@ test("an Apple Watch with every property can be valid", () => {
 	expect(withWatch()).toBe("");
 });
 
-test("an Apple Watch can list a band that fits its case size", () => {
-	const errors = withWatch((w, files) => {
-		files["Pomology/Data/Parts/test-band.json"] = testBand([44, 45, 46]);
-		w.specs.bands = fixtureQuote(["test-band"]);
-	});
-	expect(errors).toBe("");
-});
-
 test("an Apple Watch with a depth gauge can give its range", () => {
 	const errors = withWatch((w) => {
 		w.specs.depthGauge = fixtureQuote(true);
@@ -455,22 +447,14 @@ const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	["a depth gauge with no range", (w) => (w.specs.depthGauge = fixtureQuote(true)), '"depthGaugeRange" is needed'],
 	["a depth gauge range on a watch whose depth gauge is unknown", (w) => (w.specs.depthGaugeRange = { value: null, note: "Unknown." }), 'leave out "depthGaugeRange"'],
 	[
-		"a band that doesn't fit the case size",
-		(w, files) => {
-			files["Pomology/Data/Parts/test-band.json"] = testBand([40, 41, 42]);
-			w.specs.bands = fixtureQuote(["test-band"]);
-		},
-		"fits 40, 41, 42 mm cases, not 46 mm",
-	],
-	[
 		"a band under accessories",
 		(w, files) => {
 			files["Pomology/Data/Parts/test-band.json"] = testBand([46]);
 			w.specs.accessories = fixtureQuote(["test-band"]);
 		},
-		"under bands",
+		"bands aren't tied to any watch",
 	],
-	["a chip listed as a band", (w) => (w.specs.bands = fixtureQuote(["a19-pro"])), "is a chip, not a band"],
+	["a watch that lists bands", (w) => (w.specs.bands = fixtureQuote(["sport-band"])), "bands"],
 	["a device property on a band", (w, files) => (files["Pomology/Data/Parts/test-band.json"] = { ...testBand([46]), specs: { weight: fixtureQuote(20) } }), "belongs on a device, not a band"],
 ];
 

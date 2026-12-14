@@ -332,7 +332,7 @@ function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string
 	if (f.specs.hdmi?.value === false && f.specs.hdmiMax) fail('has no HDMI port, so leave out "hdmiMax"');
 }
 
-/** Each Apple Watch size comes in several cases. Its device-wide weight and price are the lightest and cheapest of them, and its bands have to fit. */
+/** Each Apple Watch size comes in several cases. Its device-wide weight and price are the lightest and cheapest of them. */
 function checkWatch(path: string, f: Json, byID: Map<string, Json>, errors: string[]) {
 	if (f.category !== "watch") return;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
@@ -367,12 +367,7 @@ function checkWatch(path: string, f: Json, byID: Map<string, Json>, errors: stri
 	if (value("depthGauge") === true && !("depthGaugeRange" in f.specs)) fail('has a depth gauge, so "depthGaugeRange" is needed');
 
 	const linked = (key: string) => [value(key) ?? []].flat().filter((id: string) => id !== "none").map((id: string) => byID.get(id));
-	if (linked("accessories").some((part: Json) => part?.type === "band")) fail("list bands under bands, not accessories");
-	const size = value("caseSize");
-	for (const band of linked("bands").filter(Boolean)) {
-		const fits = band.specs.bandCaseSizes?.value;
-		if (size && Array.isArray(fits) && !fits.includes(size)) fail(`${band.name} fits ${fits.join(", ")} mm cases, not ${size} mm`);
-	}
+	if (linked("accessories").some((part: Json) => part?.type === "band")) fail("bands aren't tied to any watch, so leave them out of accessories");
 }
 
 const watchWeights = [15, 100];
