@@ -41,7 +41,7 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomolog
 - Apple gives some sizes in cm and kg. `height`, `width` and `depth` are mm, and `weight` is g. Quote the text as Apple prints it.
 - The enclosure material is often only in the environment section of a tech specs page, such as "100% recycled aluminium in the enclosure".
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
-- `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
+- `launchOS` is the version released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version, such as iOS 12. `latestOS` is the major version only.
 - Accessories are things that work with the device. Leave out cases and chargers. An iPhone that supports Apple Pencil lists it here. An iPad lists Apple Pencils under `pencils` and keyboards under `keyboards` instead, and an Apple Watch lists bands under `bands`.
 - Links only go one way, from device to part. The app works out the reverse.
 - `announced` is the date in Australia, which is usually a day after the US event. Some Australian releases keep the US date by mistake.
@@ -254,10 +254,10 @@ Apple doesn't publish memory for iPhones, or model identifiers or most modem nam
 
 Each major version of each platform has one file in `Pomology/Data/Systems/`, such as `ios-18.json` or `macos-15.json`, with `"kind": "system"`. Copy an existing one.
 
-- `version` is the major number. `name` is only for versions Apple names, such as Sequoia.
+- `version` is the major number. Before macOS 11 the second number was the major one, so Mac OS X 10.0 to macOS 10.15 have `"version": 10` and `minor`, such as `macos-10-14` with `"minor": 14`, and devices name them as `macOS 10.14`. `name` is only for versions Apple names, such as Sequoia.
 - `introduced` is the date Apple announced it, in Australia. Its year groups the app's list and decides which versions are equivalent, so each platform has one version a year and the date can't be unknown.
 - `released` is when everyone could get it.
-- Use Apple Newsroom (`apple.com/au/newsroom`) for both dates.
+- Use Apple Newsroom (`apple.com/au/newsroom`) for both dates. Versions from before iOS 13 and macOS 11 can use Wikipedia's version histories, with the US date and a note saying so.
 - `icon` names a copy in `Special/Assets.xcassets/Systems`, as `"asset": "Systems/ios-18"`. Make the imageset from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
 - Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Add it to the same imageset as `<id>-dark.png` with a `dark` appearance, as `ios-27` does. Where there's none, the icon looks the same in dark mode.
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.

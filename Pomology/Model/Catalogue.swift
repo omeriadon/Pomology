@@ -172,8 +172,7 @@ nonisolated struct Catalogue: Sendable {
 	/// The devices whose range from `launchOS` to `latestOS` includes this version.
 	func devices(supporting system: OperatingSystem) -> [Device] {
 		devices.filter { device in
-			guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-			return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
+			runs(system, device: device)
 		}
 	}
 
@@ -194,8 +193,7 @@ nonisolated struct Catalogue: Sendable {
 	func supportedFamilies(for system: OperatingSystem) -> [SupportedFamily] {
 		let supported = groups.filter { group in
 			group.variants.contains { device in
-				guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-				return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
+				runs(system, device: device)
 			}
 		}
 		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
@@ -229,6 +227,20 @@ nonisolated struct Catalogue: Sendable {
 			if leftFamIndex != rightFamIndex { return leftFamIndex < rightFamIndex }
 			return lhs.earliest.family.localizedStandardCompare(rhs.earliest.family) == .orderedAscending
 		}
+	}
+
+	/// Whether this version falls between the device's `launchOS` and `latestOS`.
+	/// iPads ran iOS until iPadOS 13 took over its numbering, so an iPad that launched with iOS 12 runs iOS 12 and iPadOS 13 on.
+	private func runs(_ system: OperatingSystem, device: Device) -> Bool {
+		guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
+		let key = system.key
+		let platformMatches: Bool
+		if launch.platform == .iOS, latest.platform == .iPadOS {
+			platformMatches = key.platform == (key.major < 13 ? .iOS : .iPadOS)
+		} else {
+			platformMatches = key.platform == launch.platform
+		}
+		return platformMatches && (launch.rank ... max(launch.rank, latest.rank)).contains(key.rank)
 	}
 
 	private func version(_ key: String, of device: Device) -> OperatingSystem.Version? {

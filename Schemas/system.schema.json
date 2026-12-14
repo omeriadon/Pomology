@@ -28,6 +28,11 @@
 			"minimum": 1,
 			"description": "The major version number."
 		},
+		"minor": {
+			"type": "integer",
+			"minimum": 0,
+			"description": "macOS 10 only, where the second number was the major one, such as 14 for macOS 10.14 Mojave."
+		},
 		"name": {
 			"description": "Only where Apple gives one, such as Sequoia. Leave it out otherwise.",
 			"$ref": "common.schema.json#/$defs/spec",
