@@ -72,6 +72,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102454",
 			"checked": "2026-12-14"
+		},
+		"everymac-ultra-2": {
+			"title": "Apple Watch Ultra 2 (US/Canada, 49 mm) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-ultra-2-49mm-us-canada.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -232,7 +238,7 @@
 		},
 		"ram": {
 			"value": null,
-			"note": "Apple doesn't publish it. Sources disagree: EveryMac lists 1 GB and Know Your Mobile 2 GB."
+			"note": "Apple doesn't publish it. EveryMac gives 1 GB and Know Your Mobile 2 GB, and no third source gives a figure."
 		},
 		"storage": {
 			"value": [
@@ -246,8 +252,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's Ultra 2 tech specs page lists no wireless chip, and the compare page no longer covers this watch."
+			"value": "w3",
+			"note": "Apple's Ultra 2 tech specs page doesn't list it.",
+			"evidence": [
+				{
+					"source": "everymac-ultra-2",
+					"quote": "\"W3\" Apple wireless chip"
+				}
+			]
 		},
 		"ultraWidebandChip": {
 			"value": "ultra-wideband-2",
