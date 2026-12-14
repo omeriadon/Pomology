@@ -124,6 +124,12 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_iphone_16-review-2749.php",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -728,8 +734,14 @@
 					]
 				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page shows nothing for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

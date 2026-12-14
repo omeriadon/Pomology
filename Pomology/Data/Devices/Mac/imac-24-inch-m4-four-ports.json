@@ -78,6 +78,12 @@
 			"publisher": "Apple Sunset",
 			"url": "https://applesunset.com/products/imac-m4/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -230,8 +236,14 @@
 			"note": "No source describes it."
 		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -306,8 +318,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't list Thread for this iMac."
+			"value": false,
+			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 2,

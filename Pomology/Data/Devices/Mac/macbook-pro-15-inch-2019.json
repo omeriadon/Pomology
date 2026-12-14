@@ -35,6 +35,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108052",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -185,24 +191,48 @@
 			"note": "Apple's tech specs page does not mention a separate wireless chip."
 		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs page does not describe the cooling system."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"thermal": {
 			"value": null,
 			"note": "No source describes the thermal system."
 		},
 		"centreStage": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"deskView": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple Intelligence needs Apple silicon, and Apple's tech specs page does not mention it for this Mac."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",
@@ -285,8 +315,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page does not mention Thread."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 4,
@@ -386,8 +422,14 @@
 			]
 		},
 		"highImpedanceHeadphones": {
-			"value": null,
-			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphones."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"ethernet": {
 			"value": [],
@@ -486,8 +528,14 @@
 					"note": "Apple's tech specs page does not state this display property."
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
+					"value": false,
+					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Retina",

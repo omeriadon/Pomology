@@ -70,6 +70,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iPad13,8.json",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -336,12 +342,24 @@
 			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's tech specs page for this iPad doesn't list ProRes recording."
+			"value": false,
+			"note": "iPad Pro 12.9-inch (6th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
-			"value": null,
-			"note": "Apple's page doesn't say which edge the front camera sits on."
+			"value": false,
+			"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
 			"value": true,
@@ -446,8 +464,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -700,8 +724,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "No configuration of this iPad offers nano-texture glass."
+					"value": false,
+					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

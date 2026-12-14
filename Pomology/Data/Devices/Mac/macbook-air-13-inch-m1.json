@@ -55,6 +55,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -221,12 +227,24 @@
 			]
 		},
 		"centreStage": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"deskView": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",
@@ -396,8 +414,14 @@
 			]
 		},
 		"highImpedanceHeadphones": {
-			"value": null,
-			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphone support."
+			"value": false,
+			"note": "MacBook Air (13-inch, M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"ethernet": {
 			"value": [],
@@ -445,8 +469,14 @@
 			"note": "Apple's tech specs page does not mention fast charging."
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"thermal": {
 			"value": null,
@@ -457,8 +487,14 @@
 			"note": "Apple's identify page gives part numbers, not A model numbers."
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Not specified on the M1 MacBook Air technical specifications page."
+			"value": true,
+			"note": "Apple Intelligence runs on every Mac with M1 or later. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -564,8 +600,14 @@
 					"note": "Apple's technical specifications page does not state this display property."
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's technical specifications page does not state this display property."
+					"value": false,
+					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

@@ -74,6 +74,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-2-inch-8th-gen-2020-a2270-wi-fi-only-specs.html",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -289,16 +295,28 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page lists no LiDAR Scanner. LiDAR arrived with the 2020 iPad Pro."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"maxFrameRate4K": {
 			"value": null,
 			"note": "This iPad records video up to 1080p, so Apple gives no 4K frame rate."
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page doesn't mention ProRes."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
@@ -616,8 +634,14 @@
 					"note": "Apple's page for this iPad doesn't give a colour gamut."
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention True Tone."
+					"value": false,
+					"note": "iPad (9th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": false,
@@ -630,8 +654,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention nano-texture glass."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

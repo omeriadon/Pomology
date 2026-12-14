@@ -104,6 +104,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/watch/apd1d9d7efca/watchos/26",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -291,8 +297,14 @@
 			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple's pages conflict. The compare page shows Apple Intelligence for this watch but leaves Siri AI blank, while the watchOS 27 page lists only Series 9 or later, Ultra 2 or later and SE 3."
+			"value": false,
+			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"batteryLife": {
 			"value": 18,
@@ -594,8 +606,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"antireflective": {
 					"value": null,

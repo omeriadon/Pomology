@@ -66,6 +66,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/guide/2025-vs-2026-mac-studio/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -241,8 +247,14 @@
 			"note": "No source describes it."
 		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -403,8 +415,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Neither Apple's tech specs page nor its compare page lists Thread."
+			"value": false,
+			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 5,
