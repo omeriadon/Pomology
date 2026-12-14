@@ -29,14 +29,11 @@
 			"description": "The major version number."
 		},
 		"name": {
-			"description": "Only where Apple gives one, such as Sequoia.",
+			"description": "Only where Apple gives one, such as Sequoia. Leave it out otherwise.",
 			"$ref": "common.schema.json#/$defs/spec",
 			"properties": {
 				"value": {
-					"type": [
-						"string",
-						"null"
-					],
+					"type": "string",
 					"minLength": 1
 				}
 			}
