@@ -106,6 +106,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"gsmarena-x60": {
+			"title": "iPhone 13 Pro teardown reveals 3,095mAh battery and Qualcomm X60 5G modem",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_13_pro_teardown_reveals_3095mah_battery_and_qualcomm_x60_5g_modem-news-51121.php",
+			"checked": "2026-12-14"
+		},
+		"aphnetworks-x60": {
+			"title": "Teardown Confirms Qualcomm Modems in the iPhone 13 Pro",
+			"publisher": "APH Networks",
+			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -316,8 +328,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and there's no part in Parts/ for the modem this phone uses."
+			"value": "snapdragon-x60",
+			"note": "Apple doesn't name it. Teardowns of iPhone 13 Pro found the X60 across the iPhone 13 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x60",
+					"quote": "Apple also updated the 5G modem to Qualcomm's X60"
+				},
+				{
+					"source": "aphnetworks-x60",
+					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",

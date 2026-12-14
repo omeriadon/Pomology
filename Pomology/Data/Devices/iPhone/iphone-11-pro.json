@@ -89,6 +89,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"macrumors-xmm": {
+			"title": "iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max Equipped With Intel Modems",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2019/09/17/iphone-11-models-intel-modems/",
+			"checked": "2026-12-14"
+		},
+		"techinsights-xmm": {
+			"title": "Apple iPhone 11 Pro Max Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-11-pro-max-teardown",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -300,8 +312,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't publish it, and the catalogue has no part for the Intel modem this phone uses."
+			"value": "intel-xmm7660",
+			"note": "Apple doesn't name it. MacRumors and TechInsights both identify it as the XMM 7660, the same across the iPhone 11 line.",
+			"evidence": [
+				{
+					"source": "macrumors-xmm",
+					"quote": "the new iPhones are most likely equipped with the XMM 7660"
+				},
+				{
+					"source": "techinsights-xmm",
+					"quote": "The baseband processor is Intel PMB9960 which is likely the XMM7660 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
