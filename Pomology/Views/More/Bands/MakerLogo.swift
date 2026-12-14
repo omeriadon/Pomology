@@ -12,9 +12,14 @@ struct MakerLogo: View {
 					.resizable()
 					.scaledToFit()
 					.frame(height: height)
+					// Nike's artwork has more space around the swoosh, so it's drawn smaller to look the same height.
+					.scaleEffect(maker == .nike ? 0.7 : 1)
 			} else {
+				// Sized like the partner logos, so every maker's logo is the same height.
 				Image(systemName: "apple.logo")
-					.font(.system(size: height))
+					.resizable()
+					.scaledToFit()
+					.frame(height: height)
 			}
 		}
 		.accessibilityLabel(maker.title)

@@ -17,6 +17,9 @@ nonisolated extension Defaults.Keys {
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
 	static let bandsThreeAcross = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
 
+	/// The tabs pinned to the bar, by `AppTab.identifier`, in order. Syncs like the other settings.
+	static let pinnedTabs = Key<[String]>("pinnedTabs", default: ["devices", "software", "collection"], iCloud: true)
+
 	/// Which tab is open and what each tab has pushed. Deliberately not iCloud, so it stays on this device.
 	static let navigation = Key<SavedNavigation>("navigation", default: SavedNavigation())
 }
@@ -25,6 +28,8 @@ nonisolated extension Defaults.Keys {
 nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
 	var tab: AppTab = .devices
 	var paths: [AppTab: [Route]] = [:]
+	/// The last two tabs picked from All, oldest first. The recent tab is the newest of them that isn't pinned.
+	var picks: [AppTab] = []
 }
 
 nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Serializable {

@@ -11,8 +11,38 @@ nonisolated enum Route: Hashable, Codable {
 	case kind(Part.Kind)
 }
 
-nonisolated enum AppTab: String, Hashable, Codable {
-	case devices, software, collection, more
+/// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
+nonisolated enum AppTab: Hashable, Codable, Identifiable {
+	case devices, software, chips, collection, settings, about
+	case accessory(Part.Kind)
+
+	var id: Self { self }
+
+	/// Stable name for saving pins and telling bar items apart.
+	var identifier: String {
+		switch self {
+			case .devices: "devices"
+			case .software: "software"
+			case .chips: "chips"
+			case .collection: "collection"
+			case .settings: "settings"
+			case .about: "about"
+			case let .accessory(kind): "accessory.\(kind.rawValue)"
+		}
+	}
+
+	init?(identifier: String) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .settings, .about].first(where: { $0.identifier == identifier }) {
+			self = simple
+			return
+		}
+		let prefix = "accessory."
+		guard identifier.hasPrefix(prefix), let kind = Part.Kind(rawValue: String(identifier.dropFirst(prefix.count))) else { return nil }
+		self = .accessory(kind)
+	}
+
+	/// What the recent tab shows before anything is picked, in order of preference.
+	static let resting: [AppTab] = [.settings, .about, .chips, .software, .collection, .devices]
 }
 
 enum SidebarDestination: Hashable {
@@ -36,6 +66,8 @@ final class Browser {
 	static let maximumCompared = 3
 	private static let maximumRemembered = 50
 
+	static let maximumPinned = 3
+
 	/// The open tab. Saved on this device, so the app relaunches where you left it.
 	var tab = Defaults[.navigation].tab {
 		didSet { saveNavigation() }
@@ -45,6 +77,26 @@ final class Browser {
 	private var paths = Defaults[.navigation].paths {
 		didSet { saveNavigation() }
 	}
+
+	/// The tabs pinned to the bar, in order. Saved to iCloud with the other settings.
+	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:)).prefix(Browser.maximumPinned)) {
+		didSet { Defaults[.pinnedTabs] = pinnedTabs.map(\.identifier) }
+	}
+
+	/// The last two tabs picked from All, oldest first.
+	private var picks = Defaults[.navigation].picks {
+		didSet { saveNavigation() }
+	}
+
+	/// The bar's last slot: the newest pick that isn't pinned, or Settings until something is picked.
+	var recentTab: AppTab {
+		picks.reversed().first { !pinnedTabs.contains($0) }
+			?? AppTab.resting.first { !pinnedTabs.contains($0) }
+			?? .settings
+	}
+
+	/// What the bar shows, left to right, before the All button.
+	var barTabs: [AppTab] { pinnedTabs + [recentTab] }
 
 	var sidebarSelection: SidebarDestination? = .category(Defaults[.deviceCategory]) {
 		didSet {
@@ -94,7 +146,34 @@ final class Browser {
 	}
 
 	private func saveNavigation() {
-		Defaults[.navigation] = SavedNavigation(tab: tab, paths: paths)
+		Defaults[.navigation] = SavedNavigation(tab: tab, paths: paths, picks: picks)
+	}
+
+	/// Opens a tab the user picked from All, and makes it the recent tab unless it's pinned.
+	func choose(_ choice: AppTab) {
+		picks.removeAll { $0 == choice }
+		picks.append(choice)
+		if picks.count > 2 { picks.removeFirst(picks.count - 2) }
+		if tab != choice { tab = choice }
+	}
+
+	/// Shows a tab as you move around the app. A tab that isn't in the bar becomes the recent tab.
+	func reveal(_ destination: AppTab) {
+		if barTabs.contains(destination) {
+			if tab != destination { tab = destination }
+		} else {
+			choose(destination)
+		}
+	}
+
+	/// Pins or unpins a tab. Unpinning the open tab keeps it open, as the recent tab.
+	func togglePin(_ choice: AppTab) {
+		if let index = pinnedTabs.firstIndex(of: choice) {
+			pinnedTabs.remove(at: index)
+			if tab == choice { choose(choice) }
+		} else if pinnedTabs.count < Self.maximumPinned {
+			pinnedTabs.append(choice)
+		}
 	}
 
 	func goBack() {

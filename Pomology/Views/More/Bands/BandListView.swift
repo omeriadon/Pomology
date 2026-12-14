@@ -15,7 +15,7 @@ struct BandListView: View {
 						let families = parts.filter { ($0.chart?.maker ?? .apple) == maker }
 						if !families.isEmpty {
 							VStack(alignment: .leading, spacing: 12) {
-								MakerLogo(maker: maker, height: 14)
+								MakerLogo(maker: maker, height: 35)
 									.foregroundStyle(.primary)
 								LazyVGrid(columns: columns, spacing: 16) {
 									ForEach(families) { part in

@@ -239,7 +239,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .thermal: "Thermal Management"
 				case .pencil: "Apple Pencils"
 				case .keyboard: "Keyboards"
-				case .band: "Apple Watch Bands"
+				case .band: "Watch Bands"
 				case .accessory: "Magic Accessories"
 				case .airtag: "AirTags"
 				case .display: "Displays"

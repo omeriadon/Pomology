@@ -51,10 +51,12 @@ struct RootView: View {
 			let destination = newValue ?? .category(browser.category)
 			ensureDetailSelection(for: destination)
 			switch destination {
-				case .category: browser.tab = .devices
-				case .software: browser.tab = .software
-				case .collection: browser.tab = .collection
-				case .chips, .accessory, .more: browser.tab = .more
+				case .category: browser.reveal(.devices)
+				case .software: browser.reveal(.software)
+				case .collection: browser.reveal(.collection)
+				case .chips: browser.reveal(.chips)
+				case let .accessory(kind): browser.reveal(.accessory(kind))
+				case .more: if browser.tab != .about { browser.reveal(.settings) }
 			}
 		}
 		.onChange(of: browser.tab) { _, newValue in
@@ -70,13 +72,14 @@ struct RootView: View {
 				browser.sidebarSelection = .category(browser.category)
 			case .software:
 				browser.sidebarSelection = .software
+			case .chips:
+				browser.sidebarSelection = .chips
+			case let .accessory(kind):
+				browser.sidebarSelection = .accessory(kind)
 			case .collection:
 				browser.sidebarSelection = .collection
-			case .more:
-				switch browser.sidebarSelection {
-					case .chips, .accessory, .more: return
-					default: browser.sidebarSelection = .more
-				}
+			case .settings, .about:
+				if browser.sidebarSelection != .more { browser.sidebarSelection = .more }
 		}
 	}
 
@@ -228,27 +231,24 @@ struct RootView: View {
 	}
 
 	private var tabView: some View {
-		@Bindable var browser = browser
-		return TabView(selection: $browser.tab) {
-			Tab("Devices", systemImage: CurrentDevice.symbol(in: catalogue), value: .devices) {
-				screen(.devices) { DevicesView() }
-			}
-			Tab("Software", systemImage: "square.stack.3d.up", value: .software) {
-				screen(.software) { SoftwareView() }
-			}
-			Tab("Collection", systemImage: "books.vertical", value: .collection) {
-				screen(.collection) { CollectionView() }
-			}
-			Tab("More", systemImage: "ellipsis", value: .more) {
-				screen(.more) { MoreView() }
-			}
-		}
+		#if os(iOS)
+			// Reads the tab and bar here so the bar updates when either changes.
+			TabBarHost(
+				tab: browser.tab,
+				tabs: browser.barTabs,
+				browser: browser,
+				catalogue: catalogue,
+				modelContext: modelContext
+			)
+			// The tab controller lays out its own safe areas. Inside SwiftUI's, the screen had black bars top and bottom.
+			.ignoresSafeArea()
+		#else
+			EmptyView()
+		#endif
 	}
 
 	private var visibleAccessoryKinds: [Part.Kind] {
-		Part.Kind.accessoryKinds.filter {
-			Part.Kind.defaultAccessoryKinds.contains($0) || !catalogue.parts($0).isEmpty
-		}
+		Part.Kind.visibleAccessoryKinds(in: catalogue)
 	}
 
 	#if os(iOS)
@@ -306,13 +306,6 @@ struct RootView: View {
 				return (owned ?? bookmarked).map { .device($0.id) }
 			case .more:
 				return .settings
-		}
-	}
-
-	private func screen(_ tab: AppTab, @ViewBuilder content: () -> some View) -> some View {
-		NavigationStack(path: browser.path(for: tab)) {
-			content()
-				.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 	}
 }

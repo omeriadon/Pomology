@@ -95,9 +95,9 @@ struct PartArt: View {
 	}
 }
 
-/// The chips, one section each. The chips column in a wide window.
+/// The chips, one section each. The chips column in a wide window, and the Chips tab in a narrow one.
 struct ChipsView: View {
-	var selection: Binding<Route?>
+	var selection: Binding<Route?>?
 
 	var body: some View {
 		ChipSectionsList(selection: selection)
@@ -109,11 +109,17 @@ struct ChipsView: View {
 
 private struct ChipSectionsList: View {
 	@Environment(\.catalogue) private var catalogue
-	let selection: Binding<Route?>
+	let selection: Binding<Route?>?
 
 	var body: some View {
-		List(selection: selection) {
-			partSections(Part.Kind.chipKinds, in: catalogue, selectable: true)
+		if let selection {
+			List(selection: selection) {
+				partSections(Part.Kind.chipKinds, in: catalogue, selectable: true)
+			}
+		} else {
+			List {
+				partSections(Part.Kind.chipKinds, in: catalogue, selectable: false)
+			}
 		}
 	}
 }
