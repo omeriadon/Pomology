@@ -58,6 +58,30 @@
 			"publisher": "TechRadar",
 			"url": "https://www.techradar.com/health-fitness/smartwatches/apple-watch-se-3-review",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2025",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2025.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"phonearena": {
+			"title": "Apple Watch Ultra 2 vs Apple Watch SE 3 (44mm) specs comparison",
+			"publisher": "PhoneArena",
+			"url": "https://www.phonearena.com/phones/compare/Apple-Watch-Ultra-2,Apple-Watch-SE-3-44mm/phones/12192,12832",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -213,8 +237,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it. EveryMac and PhoneArena give 1 GB and Know Your Mobile gives 2 GB, so this is the majority.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1 GB"
+				},
+				{
+					"source": "phonearena",
+					"quote": "1GB/64GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -226,10 +260,6 @@
 					"quote": "64GB capacity"
 				}
 			]
-		},
-		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and no two teardown sources were checked."
 		},
 		"wirelessChip": {
 			"value": "w3",
@@ -286,8 +316,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -465,8 +501,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch7,14",
+			"note": "GPS model. GPS + Cellular is Watch7,16. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch7,14"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch7,14"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch7,16"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

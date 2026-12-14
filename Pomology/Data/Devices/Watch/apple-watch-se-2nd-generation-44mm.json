@@ -86,6 +86,24 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2025/09/09/apple-discontinues-these-apple-watch-models/",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2022",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2022.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"knowyourmobile": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -255,8 +273,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it. EveryMac and Know Your Mobile agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1 GB"
+				},
+				{
+					"source": "knowyourmobile",
+					"quote": "1GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -268,10 +296,6 @@
 					"quote": "32GB capacity"
 				}
 			]
-		},
-		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and no two teardown sources were checked."
 		},
 		"wirelessChip": {
 			"value": "w3",
@@ -320,7 +344,7 @@
 		},
 		"fastChargeAdapter": {
 			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"note": "Apple's fast charge page doesn't list this watch among the models that fast charge."
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -493,8 +517,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch6,11",
+			"note": "GPS model. GPS + Cellular is Watch6,13. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch6,11"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch6,11"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch6,13"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

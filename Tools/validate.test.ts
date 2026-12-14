@@ -411,7 +411,7 @@ test("Wi-Fi 4 is a valid choice for an iPhone too", () => {
 
 const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	["an iPhone-only property on an Apple Watch", (w) => (w.specs.magSafe = fixtureQuote(true)), "only for iphone, not watch"],
-	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, not watch"],
+	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, homeview, not watch"],
 	["a missing Apple Watch property", (w) => delete w.specs.waterResistance, '"waterResistance" is missing'],
 	["a missing Apple Watch screen property", (w) => delete w.screens[0].specs.displayArea, '"displayArea" is missing'],
 	["a missing case property", (w) => delete w.cases[0].specs.caseWeight, '"caseWeight" is missing'],

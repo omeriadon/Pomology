@@ -74,6 +74,48 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1391137505",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2022",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2022.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"knowyourmobile": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"apple-guide": {
+			"title": "Use buttons and gestures to interact with Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/watch/apd1d9d7efca/watchos/26",
+			"checked": "2026-12-13"
+		},
+		"finder": {
+			"title": "Apple Watch Series 8: Australian specs, price and release date",
+			"publisher": "Finder",
+			"url": "https://www.finder.com.au/apple-watch-series-8",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -111,8 +153,24 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple gives one starting price, for the 41mm aluminium GPS model. No source checked gives the 45mm price."
+			"value": {
+				"AUD": 679
+			},
+			"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "Watch Series 8 (Aluminum, GPS, 45 mm)"
+				},
+				{
+					"source": "everymac-prices",
+					"quote": "A$679"
+				},
+				{
+					"source": "finder",
+					"quote": "45mm GPS edition: $679"
+				}
+			]
 		},
 		"height": {
 			"value": 45,
@@ -188,8 +246,17 @@
 			]
 		},
 		"buttons": {
-			"value": null,
-			"note": "Apple's Series 8 tech specs page doesn't list the buttons, and the compare page has no row for them. The Identify page mentions only the Digital Crown."
+			"value": [
+				"Digital Crown",
+				"Side Button"
+			],
+			"note": "From Apple's user guide, which covers every watch on this watchOS version.",
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "using the Digital Crown, side button"
+				}
+			]
 		},
 		"chip": {
 			"value": "s8",
@@ -201,8 +268,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it. EveryMac and Know Your Mobile agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1 GB"
+				},
+				{
+					"source": "knowyourmobile",
+					"quote": "1GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -214,10 +291,6 @@
 					"quote": "Capacity 32GB"
 				}
 			]
-		},
-		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and no two teardown sources were checked."
 		},
 		"wirelessChip": {
 			"value": "w3",
@@ -270,8 +343,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a minimum adapter."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -447,8 +526,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch6,15",
+			"note": "GPS model. GPS + Cellular is Watch6,17. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch6,15"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch6,15"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch6,17"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -601,8 +694,24 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the 41mm aluminium GPS model."
+					"value": {
+						"AUD": 679
+					},
+					"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "Watch Series 8 (Aluminum, GPS, 45 mm)"
+						},
+						{
+							"source": "everymac-prices",
+							"quote": "A$679"
+						},
+						{
+							"source": "finder",
+							"quote": "45mm GPS edition: $679"
+						}
+					]
 				}
 			}
 		},

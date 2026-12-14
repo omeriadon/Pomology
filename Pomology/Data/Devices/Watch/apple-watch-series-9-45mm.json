@@ -48,6 +48,42 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1391137505",
 			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "All Apple Watch released in 2023",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2023.html",
+			"checked": "2026-12-14"
+		},
+		"appledb": {
+			"title": "Device Selection (Apple Watch)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Apple-Watch.html",
+			"checked": "2026-12-14"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"canstarblue": {
+			"title": "Apple Watch prices in Australia",
+			"publisher": "Canstar Blue",
+			"url": "https://canstarblue.com.au/?p=1079708",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -93,8 +129,24 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple gives one starting price, for the 41mm aluminium GPS case, so it doesn't cover this size."
+			"value": {
+				"AUD": 699
+			},
+			"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "Watch Series 9 (Aluminum, GPS, 45 mm)"
+				},
+				{
+					"source": "everymac-prices",
+					"quote": "A$699"
+				},
+				{
+					"source": "canstarblue",
+					"quote": "From $699 AUD"
+				}
+			]
 		},
 		"height": {
 			"value": 45,
@@ -190,8 +242,14 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it. Adon confirmed it. EveryMac and PhoneArena give 1 GB; Know Your Mobile and a MacRumors writer give 2 GB.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "series 1 ultra 2"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -203,10 +261,6 @@
 					"quote": "64GB capacity"
 				}
 			]
-		},
-		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and no two teardown sources were checked."
 		},
 		"wirelessChip": {
 			"value": "w3",
@@ -264,8 +318,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -286,8 +346,14 @@
 			]
 		},
 		"bloodOxygenSensor": {
-			"value": null,
-			"note": "Apple's tech specs pages for this watch don't list a blood oxygen sensor."
+			"value": true,
+			"note": "The Australian tech specs page leaves it out; the United States page lists the Blood Oxygen app, which needs the sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs-us",
+					"quote": "Blood Oxygen app"
+				}
+			]
 		},
 		"temperatureSensor": {
 			"value": true,
@@ -416,8 +482,22 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch7,2",
+			"note": "GPS model. GPS + Cellular is Watch7,4. Apple doesn't publish it. EveryMac gives the case size and connectivity, and AppleDB lists the identifier under this watch.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Watch7,2"
+				},
+				{
+					"source": "appledb",
+					"quote": "Watch7,2"
+				},
+				{
+					"source": "everymac",
+					"quote": "Watch7,4"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -583,8 +663,24 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the 41mm aluminium GPS case."
+					"value": {
+						"AUD": 699
+					},
+					"note": "Apple gives one starting price, for the smallest size. EveryMac and an Australian news site agree on this size's.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "Watch Series 9 (Aluminum, GPS, 45 mm)"
+						},
+						{
+							"source": "everymac-prices",
+							"quote": "A$699"
+						},
+						{
+							"source": "canstarblue",
+							"quote": "From $699 AUD"
+						}
+					]
 				}
 			}
 		},
