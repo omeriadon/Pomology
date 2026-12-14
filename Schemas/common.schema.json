@@ -23,10 +23,7 @@
 						"description": "The name of the finish it shows."
 					},
 					"value": {
-						"type": [
-							"string",
-							"null"
-						],
+						"type": "string",
 						"pattern": "^(https://img\\.appledb\\.dev/|https://([a-z0-9-]+\\.)*(apple\\.com|mzstatic\\.com)/)"
 					},
 					"asset": {
@@ -54,22 +51,7 @@
 						]
 					}
 				],
-				"additionalProperties": false,
-				"if": {
-					"required": [
-						"value"
-					],
-					"properties": {
-						"value": {
-							"type": "null"
-						}
-					}
-				},
-				"then": {
-					"required": [
-						"note"
-					]
-				}
+				"additionalProperties": false
 			}
 		},
 		"category": {
