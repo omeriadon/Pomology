@@ -88,6 +88,12 @@
 			"publisher": "TelcoNews Australia",
 			"url": "https://telconews.com.au/story/hands-on-review-apple-watch-series-12-46mm-cellular",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -436,8 +442,16 @@
 			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -546,8 +560,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple only gives the 1Hz always-on refresh."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,

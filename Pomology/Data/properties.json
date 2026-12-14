@@ -596,7 +596,7 @@
 			"better": "higher",
 			"unit": "Hz",
 			"nullable": true,
-			"help": "Leave unknown where Apple gives no maximum. Don't assume 60. A watch's 1Hz always-on refresh isn't a maximum."
+			"help": "Leave unknown where Apple gives no maximum. Apple Watch and HomeView are 60, as Adon confirmed. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
 			"key": "alwaysOn",
@@ -2199,8 +2199,7 @@
 				"nano-SIM",
 				"eSIM"
 			],
-			"nullable": true,
-			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular model takes."
+			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular cases take, which is eSIM; GPS cases have none."
 		},
 		{
 			"key": "gps",
