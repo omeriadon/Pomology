@@ -41,6 +41,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -459,8 +471,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A2251"
+			],
+			"note": "AppleDB lists A2251 and A2289 for the 2020 13-inch models together. EveryMac gives A2251 to the four-port model.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A2251"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A2251"
+				}
+			]
 		}
 	},
 	"screens": [

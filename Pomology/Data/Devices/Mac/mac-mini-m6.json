@@ -54,6 +54,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mini": {
+			"title": "All Mac mini Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-mini-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -442,8 +454,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3534"
+			],
+			"note": "AppleDB lists A3535 and A3534 for M6 and M5 Pro together. EveryMac gives A3534 to M6.",
+			"evidence": [
+				{
+					"source": "everymac-mini",
+					"quote": "A3534"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3534"
+				}
+			]
 		}
 	},
 	"screens": [],

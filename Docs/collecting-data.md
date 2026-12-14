@@ -98,7 +98,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - `fanless` is true when Apple describes a fanless design.
 - `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
 - Apple publishes Mac model identifiers on its Identify your Mac model pages, such as `https://support.apple.com/en-au/108052` for MacBook Pro, so one Apple source is enough. It publishes memory on the tech specs page.
-- The identify pages often list two identifiers for an M-series Pro and Max pair without saying which is which. Leave `modelIdentifier` unknown then. They give part numbers, not the A model numbers `modelNumbers` wants.
+- The identify pages often list two identifiers for an M-series Pro and Max pair without saying which is which. Leave `modelIdentifier` unknown then. They give part numbers, not the A model numbers `modelNumbers` wants. Take those from EveryMac's model number lists, checked against AppleDB or The Apple Wiki.
 - Apple rounds screen sizes in names, such as 24-inch for a 23.5-inch display. `screenSize` is the actual figure. An iMac's `depth` is its stand's depth.
 - Leave out anything that depends only on the macOS version, such as Continuity features or iPhone Mirroring. Record a feature only when Apple ties it to particular Macs.
 

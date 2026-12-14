@@ -84,6 +84,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-imac": {
+			"title": "All iMac Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-imac-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -495,8 +507,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3137"
+			],
+			"note": "AppleDB lists A3247 and A3137 for the 2024 iMac together. EveryMac gives A3137 to the four-port model.",
+			"evidence": [
+				{
+					"source": "everymac-imac",
+					"quote": "A3137"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3137"
+				}
+			]
 		}
 	},
 	"screens": [

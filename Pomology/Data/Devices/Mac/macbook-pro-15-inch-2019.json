@@ -41,6 +41,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -461,8 +473,19 @@
 			"note": "Apple lists MacBookPro15,1 and MacBookPro15,3 for this model without saying which is which."
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A1990"
+			],
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A1990"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A1990"
+				}
+			]
 		}
 	},
 	"screens": [

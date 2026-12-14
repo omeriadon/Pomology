@@ -42,6 +42,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-studio": {
+			"title": "All Mac Studio Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-studio-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -407,8 +419,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3545"
+			],
+			"note": "AppleDB lists A3545 and A3546 for M5 Max and M5 Ultra together. EveryMac gives A3545 to M5 Max.",
+			"evidence": [
+				{
+					"source": "everymac-studio",
+					"quote": "A3545"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3545"
+				}
+			]
 		}
 	},
 	"screens": [],

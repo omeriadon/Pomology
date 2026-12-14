@@ -66,6 +66,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mini": {
+			"title": "All Mac mini Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-mini-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -466,8 +478,20 @@
 			"note": "Apple lists Mac16,10 and Mac16,11 for the M4 and M4 Pro models together."
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3238"
+			],
+			"note": "AppleDB lists A3238 and A3239 for M4 and M4 Pro together. EveryMac gives A3238 to M4.",
+			"evidence": [
+				{
+					"source": "everymac-mini",
+					"quote": "A3238"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3238"
+				}
+			]
 		}
 	},
 	"screens": [],

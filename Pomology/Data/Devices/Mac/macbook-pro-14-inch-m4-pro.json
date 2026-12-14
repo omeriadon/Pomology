@@ -76,6 +76,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -556,8 +568,20 @@
 			"note": "Apple lists Mac16,6 and Mac16,8 for the M4 Pro and M4 Max models together."
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3401"
+			],
+			"note": "AppleDB lists A3112, A3185 and A3401 for every 14-inch M4 model together. EveryMac gives A3401 to M4 Pro.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A3401"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A3401"
+				}
+			]
 		}
 	},
 	"screens": [

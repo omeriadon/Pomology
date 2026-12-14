@@ -53,6 +53,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/127255",
 			"checked": "2026-12-13"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"techinsights-neo": {
+			"title": "Apple MacBook Neo A3404 Deep Dive Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/ko/node/61679",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -495,8 +507,19 @@
 			"note": "Apple has no identify page for MacBook Neo."
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's pages give no model numbers."
+			"value": [
+				"A3404"
+			],
+			"evidence": [
+				{
+					"source": "appledb-macs",
+					"quote": "A3404"
+				},
+				{
+					"source": "techinsights-neo",
+					"quote": "Apple MacBook Neo A3404 Deep Dive Teardown"
+				}
+			]
 		}
 	},
 	"screens": [

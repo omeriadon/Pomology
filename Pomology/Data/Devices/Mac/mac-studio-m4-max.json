@@ -72,6 +72,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-studio": {
+			"title": "All Mac Studio Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-studio-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -472,8 +484,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3143"
+			],
+			"note": "AppleDB lists A3389 and A3143 for M3 Ultra and M4 Max together. EveryMac gives A3143 to M4 Max.",
+			"evidence": [
+				{
+					"source": "everymac-studio",
+					"quote": "A3143"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3143"
+				}
+			]
 		}
 	},
 	"screens": [],

@@ -51,6 +51,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-mba": {
+			"title": "All MacBook Air Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-air-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mba": {
+			"title": "Device Selection (MacBook Air)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Air.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -472,8 +484,19 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A1932"
+			],
+			"evidence": [
+				{
+					"source": "everymac-mba",
+					"quote": "A1932"
+				},
+				{
+					"source": "appledb-mba",
+					"quote": "A1932"
+				}
+			]
 		}
 	},
 	"screens": [
