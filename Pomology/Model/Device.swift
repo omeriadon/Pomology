@@ -145,7 +145,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let category: String
 	let name: String
 	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
-	let line: String?
+	let line: String
 	let predecessor: String?
 	let sizeGroup: SizeGroup?
 	/// One photo for each finish.
@@ -169,7 +169,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
 	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
-	var family: String { line ?? "standard" }
+	var family: String { line }
 	var groupID: String { sizeGroup?.id ?? id }
 	var sizeOrder: Int { sizeGroup?.order ?? Int.max }
 	var sizeLabel: String? { sizeGroup?.label }
@@ -181,7 +181,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	var artSymbol: String {
-		switch (category, line ?? "") {
+		switch (category, line) {
 			case ("iphone", _):
 				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
 				if cutout.contains("Home Button Bezel") { return "iphone.gen1" }
