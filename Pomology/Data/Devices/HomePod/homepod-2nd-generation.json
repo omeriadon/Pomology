@@ -1,0 +1,324 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "homepod-2nd-generation",
+	"category": "homepod",
+	"name": "HomePod (2nd generation)",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Midnight",
+			"asset": "Devices/HomePod/HomePod (2nd generation)/Midnight"
+		},
+		{
+			"finish": "White",
+			"asset": "Devices/HomePod/HomePod (2nd generation)/White"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "HomePod (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111843",
+			"checked": "2026-12-13"
+		},
+		"apple-overview": {
+			"title": "HomePod (2nd generation)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/homepod-2nd-generation/",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces the new HomePod with breakthrough sound and intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/01/apple-introduces-the-new-homepod-with-breakthrough-sound-and-intelligence/",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "HomePod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/HomePod",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "waveform",
+			"text": "A 4-inch woofer with an array of five horn-loaded tweeters"
+		},
+		{
+			"symbol": "cpu",
+			"text": "S7 chip combines with system sensing for computational audio"
+		},
+		{
+			"symbol": "house",
+			"text": "Room sensing and a temperature and humidity sensor"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Spatial Audio with Dolby Atmos for music and video"
+		}
+	],
+	"notes": "Apple lists it at A$549 on the Australian store, up from its A$479 launch price.",
+	"specs": {
+		"announced": {
+			"value": "2023-01-19",
+			"note": "Australian date. It was 18 January in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 19 January 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2023-02-03",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning Friday, 3 February"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 479
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "AU$479 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 168,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "168 mm high (6.6 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 142,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "142 mm wide (5.6 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 142,
+			"note": "Apple gives one width; the speaker is round.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "142 mm wide (5.6 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 2300,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.3 kg (5.16 pounds)"
+				}
+			]
+		},
+		"chip": {
+			"value": "s7",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The S7 chip is combined with software and system-sensing technology"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.0"
+				}
+			]
+		},
+		"microphones": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four-microphone design for far-field Siri"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Temperature and humidity"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11n Wi-Fi"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": null,
+			"note": "Apple lists an Ultra Wideband chip for device proximity, but not which generation it is."
+		},
+		"woofer": {
+			"value": "4-inch high-excursion woofer",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4-inch high-excursion woofer"
+				}
+			]
+		},
+		"tweeters": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Array of five horn-loaded tweeters"
+				}
+			]
+		},
+		"fullRangeDrivers": {
+			"value": 0,
+			"note": "Apple lists a woofer and tweeters, not a full-range driver.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Array of five horn-loaded tweeters"
+				}
+			]
+		},
+		"passiveRadiators": {
+			"value": 0,
+			"note": "Apple doesn't list passive radiators for this model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4-inch high-excursion woofer"
+				}
+			]
+		},
+		"spatialAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Spatial Audio with Dolby Atmos for music and video"
+				}
+			]
+		},
+		"roomSensing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Room sensing"
+				}
+			]
+		},
+		"stereoPair": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo pair–capable"
+				}
+			]
+		},
+		"multiroomAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Multiroom audio with AirPlay"
+				}
+			]
+		},
+		"surroundSound": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-overview",
+					"quote": "now four speakers for an immersive surround sound experience"
+				}
+			]
+		},
+		"soundRecognition": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sound Recognition for smoke and carbon monoxide alarm sounds"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Spatial Audio with Dolby Atmos for music and video"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple doesn't publish model numbers for HomePods."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"evidence": [
+				{
+					"source": "apple-overview",
+					"quote": "Available in Midnight and White."
+				}
+			]
+		},
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-overview",
+					"quote": "Available in Midnight and White."
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The HomePod is a series of smart speakers developed by Apple. Designed to work with the Apple Music subscription service, the HomePod incorporates beamforming and eight speakers and is sold in two colors: white and midnight. It is sold alongside the HomePod Mini, a smaller and less expensive variant introduced in 2020; and the HomeView, a smart display introduced in 2026.",
+		"url": "https://en.wikipedia.org/wiki/HomePod",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382773149"
+	}
+}

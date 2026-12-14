@@ -118,7 +118,10 @@ struct DeviceCategoryContentColumn: View {
 				DeviceList(groups: groups, selection: $selection)
 			}
 		}
+		#if os(iOS)
+		// Left out on Mac: the title becomes its own toolbar group, with a divider after it.
 		.navigationTitle(category.title)
+		#endif
 		.toolbarTitleDisplayMode(.inline)
 		// One search field for the whole window. A second one anywhere in the split view makes AppKit
 		// throw "already contains an item with the identifier com.apple.SwiftUI.search".
@@ -220,7 +223,9 @@ private struct DeviceModePicker: ToolbarContent {
 			.pickerStyle(.segmented)
 			.fixedSize()
 		}
+		#if os(iOS)
 		.sharedBackgroundVisibility(.hidden)
+		#endif
 	}
 }
 

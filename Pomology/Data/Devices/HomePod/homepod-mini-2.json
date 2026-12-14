@@ -1,0 +1,370 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "homepod-mini-2",
+	"category": "homepod",
+	"name": "HomePod mini 2",
+	"line": "mini",
+	"predecessor": "homepod-mini",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/HomePod/HomePod mini 2/White"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/HomePod/HomePod mini 2/Pink"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/HomePod/HomePod mini 2/Green"
+		},
+		{
+			"finish": "Blue",
+			"asset": "Devices/HomePod/HomePod mini 2/Blue"
+		},
+		{
+			"finish": "Midnight",
+			"asset": "Devices/HomePod/HomePod mini 2/Midnight"
+		},
+		{
+			"finish": "Red",
+			"asset": "Devices/HomePod/HomePod mini 2/Red"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "HomePod mini 2 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/homepod-mini/specs/",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple announces the next generation of HomePod mini with support for Siri AI, beautiful new colours, and rich sound",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-announces-the-next-generation-of-homepod-mini/",
+			"checked": "2026-12-13"
+		},
+		"apple-shop": {
+			"title": "Buy HomePod mini 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/buy-homepod/homepod-mini",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "HomePod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/HomePod",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "S10 chip replaces the S5 for computational audio"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E and Bluetooth 6 replace Wi-Fi 4 and Bluetooth 5"
+		},
+		{
+			"symbol": "speaker.wave.3",
+			"text": "Four-speaker surround sound with Apple TV 4K"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "Five new colours, with Sound Glow on top"
+		}
+	],
+	"notes": "Apple's comparison chart lists no Spatial Audio and no Room sensing for this model.",
+	"specs": {
+		"announced": {
+			"value": "2026-10-14",
+			"note": "Australian date. It was 13 October in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 14 October 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-10-30",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning Friday, 30 October"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 229
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$229 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 84.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "84.3 mm high"
+				}
+			]
+		},
+		"width": {
+			"value": 97.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "97.9 mm wide"
+				}
+			]
+		},
+		"depth": {
+			"value": 97.9,
+			"note": "Apple gives one width; the speaker is round.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "97.9 mm wide"
+				}
+			]
+		},
+		"weight": {
+			"value": 335,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "335 grams (0.74 pound)"
+				}
+			]
+		},
+		"chip": {
+			"value": "s10",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Powered by the Apple S10 chip"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-microphone design for far-field Siri"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Temperature and humidity"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": null,
+			"note": "Apple lists an Ultra Wideband chip for device proximity, but not which generation it is."
+		},
+		"woofer": {
+			"value": null,
+			"note": "Apple lists a full-range driver, not a woofer."
+		},
+		"tweeters": {
+			"value": 0,
+			"note": "Apple lists a full-range driver, not tweeters.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"fullRangeDrivers": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"passiveRadiators": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"spatialAudio": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-shop",
+					"quote": "No Spatial Audio"
+				}
+			]
+		},
+		"roomSensing": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-shop",
+					"quote": "No Room sensing"
+				}
+			]
+		},
+		"stereoPair": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo pair–capable"
+				}
+			]
+		},
+		"multiroomAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Multiroom audio with AirPlay"
+				}
+			]
+		},
+		"surroundSound": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-shop",
+					"quote": "Surround sound with Apple TV 4K"
+				}
+			]
+		},
+		"soundRecognition": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sound Recognition for smoke and carbon monoxide alarm sounds"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": null,
+			"note": "Apple doesn't list Dolby Atmos for this model."
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple doesn't publish model numbers for HomePods."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in pink, green, blue, white, and midnight"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in pink, green, blue, white, and midnight"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in pink, green, blue, white, and midnight"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in pink, green, blue, white, and midnight"
+				}
+			]
+		},
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in pink, green, blue, white, and midnight"
+				}
+			]
+		},
+		{
+			"id": "red",
+			"name": "Red",
+			"evidence": [
+				{
+					"source": "apple-shop",
+					"quote": "Red A$229.00"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The HomePod is a series of smart speakers developed by Apple. Designed to work with the Apple Music subscription service, the HomePod incorporates beamforming and eight speakers and is sold in two colors: white and midnight. It is sold alongside the HomePod Mini, a smaller and less expensive variant introduced in 2020; and the HomeView, a smart display introduced in 2026.",
+		"url": "https://en.wikipedia.org/wiki/HomePod",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382773149"
+	}
+}

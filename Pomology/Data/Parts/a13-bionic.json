@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a13-bionic",
+	"type": "chip",
+	"name": "A13 Bionic",
+	"summary": "Apple's chip with a 6-core CPU, 4-core GPU and 8-core Neural Engine, used in iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max.",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 11 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111865",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6-core CPU with 2 performance and 4 efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6-core CPU with 2 performance and 4 efficiency cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4-core GPU"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "8-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A13 Bionic chip"
+				}
+			],
+			"note": "Apple first lists hardware-accelerated ray tracing as a chip feature with the A17 Pro, so this chip has none."
+		}
+	}
+}

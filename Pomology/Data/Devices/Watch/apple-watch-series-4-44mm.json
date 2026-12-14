@@ -1,0 +1,769 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-watch-series-4-44mm",
+	"category": "watch",
+	"name": "Apple Watch Series 4 (44mm)",
+	"line": "series",
+	"sizeGroup": {
+		"id": "apple-watch-series-4",
+		"name": "Apple Watch Series 4",
+		"label": "44mm",
+		"order": 1
+	},
+	"images": [
+		{
+			"finish": "Silver",
+			"value": "https://as-images.apple.com/is/watch-44-alum-silver-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		},
+		{
+			"finish": "Space Grey",
+			"value": "https://as-images.apple.com/is/watch-44-alum-spacegray-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		},
+		{
+			"finish": "Gold",
+			"value": "https://as-images.apple.com/is/watch-44-alum-gold-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		},
+		{
+			"finish": "Silver Stainless Steel",
+			"value": "https://as-images.apple.com/is/watch-44-stainless-silver-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		},
+		{
+			"finish": "Space Black Stainless Steel",
+			"value": "https://as-images.apple.com/is/watch-44-stainless-spacegray-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		},
+		{
+			"finish": "Gold Stainless Steel",
+			"value": "https://as-images.apple.com/is/watch-44-stainless-gold-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 4 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111984",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple Watch Series 4: Beautifully redesigned with breakthrough communication, fitness and health capabilities",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/09/redesigned-apple-watch-series-4-revolutionizes-communication-fitness-and-health/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108056",
+			"checked": "2026-12-13"
+		},
+		"apple-compatibility": {
+			"title": "Apple Watch and iPhone compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118490",
+			"checked": "2026-12-13"
+		},
+		"apple-guide": {
+			"title": "Apple Watch User Guide - Your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/watch/apd8b5deac7b/5.0/watchos/5.0",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "display",
+			"text": "A display more than 30 per cent larger, in a thinner case"
+		},
+		{
+			"symbol": "heart",
+			"text": "An electrical heart sensor, for the first ECG app on Apple Watch"
+		},
+		{
+			"symbol": "waveform.path.ecg",
+			"text": "Detects hard falls with the improved accelerometer and gyroscope"
+		},
+		{
+			"symbol": "speaker.wave.3",
+			"text": "A speaker 50 per cent louder, with the microphone relocated"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2018-09-13",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "13 September 2018"
+				}
+			]
+		},
+		"released": {
+			"value": "2018-09-21",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Both models will be available in stores beginning Friday 21, September."
+				}
+			]
+		},
+		"launchPrice": {
+			"value": null,
+			"note": "Apple gave one starting price, for the 40mm aluminium GPS model. It gave no Australian price for this size."
+		},
+		"height": {
+			"value": 44,
+			"note": "The stainless steel case is the same size.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 44mm"
+				}
+			]
+		},
+		"width": {
+			"value": 38,
+			"note": "The stainless steel case is the same size.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 38mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 10.7,
+			"note": "The stainless steel case is the same size.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 10.7mm"
+				}
+			]
+		},
+		"caseSize": {
+			"value": 44,
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "44mm case (Model: A1978)"
+				}
+			]
+		},
+		"weight": {
+			"value": 36.7,
+			"note": "The lightest case. Apple gives one aluminium figure for both the GPS and GPS + Cellular models.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Case Weight: 36.7g"
+				}
+			]
+		},
+		"waterResistance": {
+			"value": 50,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Watch Series 3 and Series 4 have a water resistance rating of 50 meters under ISO standard 22810:2010."
+				}
+			]
+		},
+		"dustResistant": {
+			"value": null,
+			"note": "Apple gave no dust rating for Apple Watch Series 4."
+		},
+		"diveCertified": {
+			"value": null,
+			"note": "Apple's pages for this watch don't list EN 13319 certification."
+		},
+		"buttons": {
+			"value": [
+				"Digital Crown",
+				"Side Button"
+			],
+			"note": "Apple's tech specs page for this watch lists no buttons. The watchOS 5 user guide names these two.",
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-guide",
+					"quote": "Side button"
+				}
+			]
+		},
+		"chip": {
+			"value": "s4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S4 with 64-bit dual-core processor"
+				}
+			]
+		},
+		"ram": {
+			"value": null,
+			"note": "Apple doesn't publish it."
+		},
+		"storage": {
+			"value": [
+				16
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Capacity 16GB"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple doesn't name it, and no two teardown sources were checked."
+		},
+		"wirelessChip": {
+			"value": "w3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "W3"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Apple wireless chip"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": null,
+			"note": "Apple's pages for this watch don't list an Ultra Wideband chip."
+		},
+		"appleIntelligence": {
+			"value": null,
+			"note": "Apple Intelligence arrived with watchOS 26, and this watch can't run that version."
+		},
+		"batteryLife": {
+			"value": 18,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 18 hours"
+				}
+			]
+		},
+		"batteryLifeLowPower": {
+			"value": null,
+			"note": "Apple gives no Low Power Mode figure for this watch."
+		},
+		"fastChargeTo80": {
+			"value": null,
+			"note": "Apple gave no fast-charge time for this watch."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple gave no fast-charge time, so it names no adapter."
+		},
+		"heartSensorOptical": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Optical heart sensor"
+				}
+			]
+		},
+		"heartSensorElectrical": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Electrical heart sensor"
+				}
+			]
+		},
+		"bloodOxygenSensor": {
+			"value": null,
+			"note": "Apple's pages for this watch list no blood oxygen sensor."
+		},
+		"temperatureSensor": {
+			"value": null,
+			"note": "Apple's pages for this watch list no temperature sensor."
+		},
+		"depthGauge": {
+			"value": null,
+			"note": "Apple's pages for this watch list no depth gauge."
+		},
+		"waterTemperatureSensor": {
+			"value": null,
+			"note": "Apple's pages for this watch list no water temperature sensor."
+		},
+		"compass": {
+			"value": null,
+			"note": "Apple's tech specs page for this watch lists no compass."
+		},
+		"altimeter": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometric altimeter"
+				}
+			]
+		},
+		"siren": {
+			"value": null,
+			"note": "Apple's pages for this watch list no siren."
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"note": "802.11n is Wi-Fi 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11b/g/n 2.4GHz"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"cellular": {
+			"value": "LTE and UMTS",
+			"note": "The GPS + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "LTE and UMTS"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's pages for this watch don't list Thread."
+		},
+		"sim": {
+			"value": null,
+			"note": "Apple's pages for this watch don't say."
+		},
+		"gps": {
+			"value": "L1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "GPS, GLONASS, Galileo, and QZSS"
+				}
+			]
+		},
+		"satellite": {
+			"value": null,
+			"note": "Apple's pages for this watch list no satellite features."
+		},
+		"bands": {
+			"value": null,
+			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
+		},
+		"crashDetection": {
+			"value": null,
+			"note": "Apple's pages for this watch list no Crash Detection."
+		},
+		"launchOS": {
+			"value": "watchOS 5",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple Watch Series 4 with watchOS 5 brings advanced activity and communications features"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "watchOS 10",
+			"evidence": [
+				{
+					"source": "apple-compatibility",
+					"quote": "watchOS 5 to watchOS 10.6.1"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": null,
+			"note": "Apple doesn't publish it, and no two other sources were checked."
+		},
+		"modelNumbers": {
+			"value": [
+				"A1978",
+				"A2008"
+			],
+			"note": "GPS, then GPS + Cellular. A1976 is the North American GPS + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "44mm case (Model: A1978)"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "44mm case (Model: A1976 North America, A2008 Europe, Asia Pacific and mainland China)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"displayArea": {
+					"value": 977,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "977 sq mm display area"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						448,
+						368
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "368 by 448 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch gives no pixel density."
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple gives no maximum refresh rate for this watch."
+				},
+				"alwaysOn": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch lists an LTPO OLED Retina display and no Always-On."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch gives no minimum brightness."
+				},
+				"brightnessPeak": {
+					"value": 1000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1000 nits brightness"
+						}
+					]
+				},
+				"wideAngleOLED": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch doesn't say."
+				},
+				"antireflective": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch doesn't say."
+				},
+				"wideColour": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch doesn't say."
+				},
+				"trueTone": {
+					"value": null,
+					"note": "Apple's tech specs page for this watch doesn't say."
+				}
+			}
+		}
+	],
+	"wikipedia": {
+		"text": "The Apple Watch (stylized as WATCH) is a line of smartwatches developed and marketed by Apple. It has fitness tracking, health-oriented capabilities, and wireless telecommunication, integrating with watchOS and other Apple products and services.",
+		"url": "https://en.wikipedia.org/wiki/Apple_Watch",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391137505"
+	},
+	"cameras": [],
+	"cases": [
+		{
+			"id": "aluminium-gps",
+			"name": "Aluminium, GPS",
+			"specs": {
+				"caseMaterial": {
+					"value": "Aluminium",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Aluminum"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Apple Watch Series 4 (GPS)"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 36.7,
+					"note": "Apple gives one aluminium figure for both the GPS and GPS + Cellular models.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 36.7g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Ion-X Glass",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Ion-X glass, Retina display and ceramic back"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"note": "Apple's tech specs page says Ceramic and sapphire crystal back.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": null,
+					"note": "Apple gave no Australian price for this size."
+				}
+			}
+		},
+		{
+			"id": "aluminium-cellular",
+			"name": "Aluminium, GPS + Cellular",
+			"specs": {
+				"caseMaterial": {
+					"value": "Aluminium",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Aluminum"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Apple Watch Series 4 (GPS + Cellular) Aluminium"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 36.7,
+					"note": "Apple gives one aluminium figure for both the GPS and GPS + Cellular models.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 36.7g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Ion-X Glass",
+					"note": "The sapphire crystal Apple lists on this model is the back crystal, not the display cover.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Ion-X glass, sapphire crystal, Retina display and ceramic back"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"note": "Apple's tech specs page says Ceramic and sapphire crystal back.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": null,
+					"note": "Apple gave no Australian price for this size."
+				}
+			}
+		},
+		{
+			"id": "stainless-steel-cellular",
+			"name": "Stainless Steel, GPS + Cellular",
+			"specs": {
+				"caseMaterial": {
+					"value": "Stainless Steel",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Stainless steel, space black stainless steel or gold stainless steel, with a red ring on the Digital Crown"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Apple Watch Series 4 (GPS + Cellular) Stainless Steel"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 47.9,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 47.9g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"note": "Apple's tech specs page says Ceramic and sapphire crystal back.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": null,
+					"note": "Apple gave no Australian price for the stainless steel case."
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver-aluminium",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "gold-aluminium",
+			"name": "Gold",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "silver-stainless-steel",
+			"name": "Silver Stainless Steel",
+			"frame": "Stainless Steel",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Stainless steel, space black stainless steel or gold stainless steel, with a red ring on the Digital Crown"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "space-black",
+			"name": "Space Black Stainless Steel",
+			"frame": "Stainless Steel",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Stainless steel, space black stainless steel or gold stainless steel, with a red ring on the Digital Crown"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "gold-stainless-steel",
+			"name": "Gold Stainless Steel",
+			"frame": "Stainless Steel",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Stainless steel, space black stainless steel or gold stainless steel, with a red ring on the Digital Crown"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		}
+	]
+}

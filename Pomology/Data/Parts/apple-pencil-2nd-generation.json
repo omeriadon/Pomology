@@ -1,0 +1,151 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-pencil-2nd-generation",
+	"type": "pencil",
+	"name": "Apple Pencil (2nd generation)",
+	"summary": "The first Apple Pencil with a flat side, which attaches magnetically to pair and charge, and a touch surface to double-tap.",
+	"predecessor": "apple-pencil-1st-generation",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Pencil (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111889",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "New iPad Pro with all-screen design is most advanced, powerful iPad ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/10/new-ipad-pro-with-all-screen-design-is-most-advanced-powerful-ipad-ever/",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"pressureSensitivity": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"tiltSensitivity": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"hover": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "supports Apple Pencil hover"
+				}
+			]
+		},
+		"doubleTap": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "touch surface that supports double-tapping"
+				}
+			]
+		},
+		"squeeze": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"barrelRoll": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"hapticFeedback": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"findMy": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't list it, and the Apple Pencil comparison now covers only Apple Pencil Pro and Apple Pencil (USB-C)."
+		},
+		"magneticAttachment": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magnetically attaches and pairs"
+				}
+			]
+		},
+		"pencilCharging": {
+			"value": "Wireless",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "pairs, charges and stores magnetically on the side of your iPad"
+				}
+			]
+		},
+		"pencilLength": {
+			"value": 166,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Length: 166 mm"
+				}
+			]
+		},
+		"pencilDiameter": {
+			"value": 8.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Diameter: 8.9 mm"
+				}
+			]
+		},
+		"pencilTip": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't describe it."
+		},
+		"productAnnounced": {
+			"value": "2018-10-31",
+			"note": "Australian date. It was 30 October in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "31 October 2018"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2018-11-07",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability starting Wednesday, 7 November"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 199
+			},
+			"note": "The price in 2018.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$199 inc. GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 18.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 18.2 grams"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't give them."
+		}
+	}
+}

@@ -2,17 +2,20 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones, iPads, Apple Watches and AirPods released in 2022 or later, and Apple silicon Macs. For iPads, that starts with iPad Air (5th generation), the M1 model. For Macs, it starts with the first M1 Macs from November 2020. For Apple Watches, it starts with Apple Watch Series 8, Apple Watch SE (2nd generation) and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
+Scope: iPhones from the iPhone 11 (2019), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
 
 ## Where things are
 
 - `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
-- Finished examples in `Pomology/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/` and `AirPods/`. Copy the one for your kind of device:
+- Finished examples in `Pomology/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/`, `AirPods/`, `HomePod/`, `AppleTV/` and `HomeView/`. Copy the one for your kind of device:
 	- iPhone: `iPhone/iphone-17-pro.json`
 	- iPad: `iPad/ipad-pro-11-inch-m5.json`, with `apple-pencil-pro`, `apple-pencil-usb-c` and `magic-keyboard-for-ipad-pro-11-inch-m4` in `Parts/`
 	- Mac: `Mac/macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/`
 	- Apple Watch: `Watch/apple-watch-series-12-46mm.json`, with `s11` and `w3` in `Parts/`
 	- AirPods: `AirPods/airpods-pro-3.json`, with `h2` in `Parts/`
+	- HomePod: `HomePod/homepod-mini-2.json`, with `s10` in `Parts/`
+	- Apple TV: `AppleTV/apple-tv-4k-4th-generation.json`
+	- HomeView: `HomeView/apple-homeview.json`
 - `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards, Apple Watch bands and accessories. Devices link to these by ID.
 - `Schemas/` holds the JSON Schemas.
 
@@ -66,7 +69,7 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 
 ## Macs
 
-Most Apple silicon Macs share the same kinds of facts, so the rules above apply. These are the differences.
+Most Macs share the same kinds of facts, so the rules above apply. These are the differences.
 
 - Each Mac model, size and chip family gets its own file, such as `macbook-pro-14-inch-m4-pro` and `macbook-pro-14-inch-m4-max`, even where one tech specs page covers both chips. Where Apple splits a model across two tech specs pages, such as iMac (24-inch, 2024) with two ports and with four ports, follow Apple's split.
 - `id` follows Apple's name, such as `macbook-air-13-inch-m4`, `imac-24-inch-m4-four-ports`, `mac-mini-m4-pro` or `mac-studio-m3-ultra`. `line` is `macbook-air`, `macbook-pro`, `imac`, `mac-mini`, `mac-studio`, `mac-pro` or `macbook-neo`, and `formFactor` follows from it: MacBooks are `Laptop`, iMacs are `All-in-One`, and the rest are `Desktop`.
@@ -83,6 +86,7 @@ Most Apple silicon Macs share the same kinds of facts, so the rules above apply.
 	- `powerAdapter` lists the adapters in the box, or that Apple lets you pick at no cost. `powerAdapterToOrder` lists the ones that cost extra. Laptops and iMacs only.
 - Anything else that changes between configurations goes on the device as the standard configuration's value, with the rest in `note`. If a configure-to-order option changes it, say so too.
 - MacBook Neo is `line` `macbook-neo`, a laptop. A Mac with no Thunderbolt has `thunderboltPorts` `0` and `thunderboltVersion` `None`.
+- Intel Macs link to a chip part for the processor generation, such as `core-8th-generation`, and each `configurations` entry is one of its variants, named by speed and cores, such as `2-3ghz-quad-core-i5`. Put a processor Apple only sells configure-to-order in the device's `notes`, not in a configuration of its own. Each Apple tech specs page is one file, so the 13-inch MacBook Pro with two Thunderbolt ports and the one with four are separate.
 - Desktops have no `screens` and no `cameras`. Laptops and iMacs have one screen and their built-in cameras, all `Front`. `cameraVideo` is the camera's highest video resolution, such as 1080p.
 - Display: `brightnessTypical` is Apple's SDR figure, `brightnessHDR` its peak HDR figure, and `brightnessOutdoor` its outdoor SDR figure where Apple gives one. `cutout` is `Notch`, or `Bezel` when the camera sits above the display.
 - Ports come from the Charging and Expansion section of the tech specs page. Count every port, front and back. `thunderboltVersion` is the name Apple gives them, such as `Thunderbolt / USB 4` or `Thunderbolt 5`. `usbCPorts` counts USB-C ports that aren't Thunderbolt, with their speed in `note`. Use `0` when Apple lists none. `usbSpeed` is the fastest port's rate. `hdmiMax` is only for a Mac with an HDMI port. `ethernet` lists every speed offered, and is empty when there's no Ethernet port.
@@ -141,6 +145,34 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - Apple's spec pages don't name the colour of white AirPods. The colour rows on the AirPods compare page do, so quote `White` from there.
 - Say in `hearingHealth`'s `note` what `https://www.apple.com/au/airpods-pro/feature-availability/` lists for Australia, and leave out what it doesn't list.
 
+## HomePods
+
+- `id` follows Apple's name, such as `homepod`, `homepod-mini-2` or `homepod-2nd-generation`. `line` is `standard` or `mini`.
+- HomePods have no screens and no cameras. They have no cases, configurations or charging cases.
+- `chip` links to the S-series chip, such as `s10`. Apple often names the chip without its core counts, so a part with no specs is enough.
+- Audio is hardware: `woofer`, `tweeters`, `fullRangeDrivers`, `passiveRadiators`, `spatialAudio`, `roomSensing`, `stereoPair`, `multiroomAudio`, `surroundSound`, `soundRecognition` and `dolbyAtmos`. Use `0` for a count Apple lists none of, and `null` for a text value Apple doesn't give, such as a woofer on a mini.
+- `temperatureSensor` is the temperature and humidity sensor. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
+- `height` and `width` are the speaker's own. A round model gives one diameter, so use it for `depth` too and say so in `note`.
+- Apple gives the mini's release as "the week of", so use the Monday and say so in `note`.
+- Apple publishes no model numbers for HomePods. Leave them unknown unless a source you trust gives them.
+
+## Apple TVs
+
+- `id` follows Apple's name and generation, such as `apple-tv-4k-4th-generation`. `line` is `standard`.
+- An Apple TV has no screens and no cameras, and no cases, configurations or charging cases.
+- `maxResolution`, `hdrFormats` and `hdmiVersion` describe the video output, and `remote` names the Siri Remote in the box.
+- `storage`, `ethernet`, `thread`, `wifi` and `microphones` work as on other devices. `dolbyAtmos` says whether Apple lists Dolby Atmos.
+- Apple sold the 3rd generation with two storage sizes, where only the larger one has Ethernet. Use one file and explain which is which in `note`.
+- An Apple TV with no built-in microphone leaves `microphones` unknown, because the property is a count and `0` needs `allowNone`.
+
+## HomeViews
+
+- Each model is its own device, such as `apple-homeview` and `apple-homeview-wall-mounted`. `line` is `standard` or `wall-mount`.
+- A HomeView has one screen and one front camera. `screenSize` is the measured diagonal, so 6.98 inches where Apple calls it 7.
+- `multiTouch`, `proximitySensing` and `wallMount` are its own properties. `wallMount` is false for the tabletop model, which uses a mount sold separately.
+- The tabletop model tilts, so Apple gives a range of heights and depths. Store one figure and give the range in `note`.
+- Audio and sensors work as on HomePods. The wall-mounted model has no woofer and no passive radiators, so use `null` and `0`.
+
 ## Apple Watches
 
 The rules above apply to Apple Watches too. These are the differences.
@@ -163,11 +195,25 @@ The rules above apply to Apple Watches too. These are the differences.
 - `gps` is `L1` or `L1 and L5` (Apple's precision dual-frequency GPS).
 - `buttons` lists the Digital Crown, side button and Action button. `ultraWidebandChip`, `satellite` and `crashDetection` work the same way as on iPhones.
 - Health & Sensors records the sensor, not the feature. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
-- `bands` lists every Apple band that Apple says fits this case size. **For now, leave it `null` with the note "Band parts haven't been collected yet."** and don't make band parts. Which bands to include is still to be decided.
+- `bands` lists every Apple band that Apple says fits this case size. **For now, leave it `null` with the note "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."** The band parts exist, but linking them to each case size is still to be decided.
 
 ## Bands
 
-Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A band style is one part, whatever its colours or lengths. `bandCaseSizes` lists every case size Apple says it fits, and `bandMaterial` says what it's made of. The validator stops a watch listing a band that doesn't fit its case size. Leave out bands Apple doesn't sell.
+Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A band style is one part, whatever its colours or lengths. The validator stops a watch listing a band that doesn't fit its case size. Leave out bands Apple doesn't sell.
+
+- `bandCaseSizes` lists the case sizes Apple sells the band in, taken from the case size filter on its store page.
+- `finishes` lists every colour Apple sells that style in, using Apple's colour names. A special edition sold under a style, such as Pride Edition, is one of its colours.
+- `images` holds a photo of each colour, with the band alone and no watch. Put it in `Special/Assets.xcassets/Devices/Watch/Bands/<band name>/<colour>.imageset`, so the asset name is `Devices/Watch/Bands/<band name>/<colour>`.
+- `bandMaterial` is `null` with a note when Apple's store description doesn't name the material.
+- Apple's store lists only what it sells, so there's no record of a colour that Apple has stopped selling.
+
+## Magic accessories
+
+Magic Keyboards for a Mac, and the Magic Mouse and Magic Trackpad, are parts with `"type": "accessory"`.
+
+- They take the `product` facts, and the accessory's `accessoryConnection` and `accessoryCharging`.
+- Apple's tech specs page gives the year only, so dates stay `null` with a note.
+- A colour, such as white or black keys, has nowhere to go yet, so it goes in the summary.
 
 ## True Tone, colour gamut and Centre Stage
 
@@ -181,7 +227,7 @@ Each device can have `images`, one copy of Apple's product photo for each finish
 - Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.
 - **Every finish needs its own image.** The validator fails when one is missing, when an image isn't a finish, or when two images show the same finish. A device can still have no `images` at all.
 - AirPods photos show both earbuds in the open case. Take them from Apple's store page at `apple.com/au/shop/buy-airpods`, as `https://as-images.apple.com/is/<name>?wid=800&hei=800&fmt=png-alpha`, and open the file to check it. Apple publishes no dark photos of devices, so device photos have no dark variant.
-- A copy that can't be bundled yet can use `"value"` with a link instead.
+- Every image is a copy inside the repo, as an imageset. Never link one to an outside site, even when the copy hasn't been made yet.
 
 ## Sources
 
@@ -224,7 +270,7 @@ Each major version of each platform has one file in `Pomology/Data/Systems/`, su
 - `wikipedia`: one short paragraph copied exactly from the article's introduction, with the article link and a permanent `oldid` link. If the model has no article of its own, use its product line's.
 - Use Australian spelling, except inside quotes.
 
-The repo is public. Link to Apple's photos, 3D models and pages. Never commit copies.
+The repo is public. Link to Apple's pages and 3D models. Device photos are the exception: copy them into `Special/Assets.xcassets`.
 
 ## Report
 

@@ -1,0 +1,813 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-pro-11-inch-4th-generation",
+	"category": "ipad",
+	"name": "iPad Pro 11-inch (4th generation)",
+	"line": "pro",
+	"predecessor": "ipad-pro-11-inch-3rd-generation",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPad/iPad Pro 11-inch (4th generation)/Silver"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad Pro 11-inch (4th generation)/Space Grey"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro, 11-inch (4th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111842",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces next-generation iPad Pro, supercharged by the M2 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/10/apple-introduces-next-generation-ipad-pro-supercharged-by-the-m2-chip",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-13"
+		},
+		"apple-pencils": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-13"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-13"
+		},
+		"apple-ipados-26": {
+			"title": "iPad models compatible with iPadOS 26",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/26/ipados/26",
+			"checked": "2026-12-13"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"appledb": {
+			"title": "iPad14,3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPad14,3.json",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M2 replaces M1, with a 10-core GPU"
+		},
+		{
+			"symbol": "pencil.tip",
+			"text": "Apple Pencil hover shows where the Pencil will touch down"
+		},
+		{
+			"symbol": "video",
+			"text": "ProRes video recording up to 4K at 30 fps"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E and Bluetooth 5.3"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2022-10-19",
+			"note": "Australian date. Apple announced it in the US on 18 October.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "19 October 2022"
+				}
+			]
+		},
+		"released": {
+			"value": "2022-10-26",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "available in stores beginning Wednesday, 26 October"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$1,399 inc. GST"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 1649
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$1,649 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 247.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 9.74 inches (247.6 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 178.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 7.02 inches (178.5 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 5.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 0.23 inch (5.9 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 466,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.03 pounds (466 grams)"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 470,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.04 pounds (470 grams)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum in the enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum in the enclosure"
+				}
+			]
+		},
+		"waterRating": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"waterDepth": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"biometrics": {
+			"value": "Face ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Face ID"
+				}
+			]
+		},
+		"chip": {
+			"value": "m2",
+			"note": "8-core CPU with 4 performance cores and 4 efficiency cores, and a 10-core GPU.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M2 chip"
+				}
+			],
+			"variant": "8-core-cpu-10-core-gpu"
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours of surfing the web using cellular data network"
+				}
+			]
+		},
+		"ram": {
+			"value": 8,
+			"note": "8GB on 128GB, 256GB and 512GB models. 1TB and 2TB models have 16GB of memory.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8GB RAM on models with 128GB, 256GB, or 512GB storage"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				128,
+				256,
+				512,
+				1024,
+				2048
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "128GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "256GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "512GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "1TB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "2TB"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple names no modem for this iPad, and no two sources name the exact part."
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this iPad.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "iPad and Mac models with M1 and later"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				0.5,
+				1
+			],
+			"note": "Two rear cameras, Wide and Ultra Wide. Apple gives the optical zoom out, and digital zoom beyond it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2x optical zoom out"
+				}
+			]
+		},
+		"lidar": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "LiDAR Scanner"
+				}
+			]
+		},
+		"maxFrameRate4K": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps (Wide)"
+				}
+			]
+		},
+		"proRes": {
+			"value": true,
+			"note": "128GB models record ProRes at 1080p.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "ProRes video recording up to 4K at 30 fps (1080p at 30 fps for 128GB storage)"
+				}
+			]
+		},
+		"landscapeFrontCamera": {
+			"value": null,
+			"note": "Apple's page doesn't say which edge the front camera sits on."
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Center Stage"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Four-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four speaker audio"
+				}
+			]
+		},
+		"microphones": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Five studio-quality microphones for calls, video recording, and audio recording"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours of surfing the web on Wi-Fi or watching video"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple gives no fast-charge figure for this iPad."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple gives no fast-charge figure for this iPad."
+		},
+		"batteryEnergy": {
+			"value": 28.65,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 28.65-watt-hour rechargeable lithium-polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt / USB 4 port with support for:"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 4 (up to 40Gb/s)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax) with 2x2 MIMO; speeds up to 2.4 Gbps"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G (sub-6 GHz) and mmWave, with Gigabit LTE",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5G (sub-6 GHz and mmWave) with 4x4 MIMO"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit LTE with 4x4 MIMO and LAA"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's pages for this iPad don't mention Thread."
+		},
+		"sim": {
+			"value": [
+				"nano-SIM",
+				"eSIM"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nano-SIM"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "eSIM"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"fullExternalDisplay": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				},
+				{
+					"source": "apple-extended-displays",
+					"quote": "iPad Pro 11-inch (3rd and 4th generations)"
+				}
+			]
+		},
+		"pencils": {
+			"value": [
+				"apple-pencil-usb-c"
+			],
+			"note": "Also works with Apple Pencil (2nd generation), which isn't catalogued yet.",
+			"evidence": [
+				{
+					"source": "apple-pencils",
+					"quote": "iPad Pro 11-inch (1st-4th generation)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": true,
+			"note": "Apple lists this iPad among those that support hover.",
+			"evidence": [
+				{
+					"source": "apple-pencils",
+					"quote": "Apple Pencil hover works with iPad Pro (M4 and M5), iPad Pro 11-inch (4th generation), iPad Pro 12.9-inch (6th generation), iPad Air (M2, M3, and M4) and iPad mini (A17 Pro and A20 Pro)."
+				}
+			]
+		},
+		"smartConnector": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Smart Connector"
+				}
+			]
+		},
+		"keyboards": {
+			"value": null,
+			"note": "Apple no longer sells a Magic Keyboard for this iPad, so none is recorded."
+		},
+		"launchOS": {
+			"value": "iPadOS 16",
+			"note": "Shipped with iPadOS 16.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "powerful features in iPadOS 16"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iPadOS 26",
+			"note": "Apple's iPadOS 27 list leaves this iPad out.",
+			"evidence": [
+				{
+					"source": "apple-ipados-26",
+					"quote": "iPad models compatible with iPadOS 26"
+				},
+				{
+					"source": "apple-ipados-26",
+					"quote": "iPad Pro 11-inch (4th generation)"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPad14,3",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad14,4.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "iPad Pro 11-inch (4th generation) Wi-Fi"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2759",
+				"A2761",
+				"A2435"
+			],
+			"note": "A2435 is the Wi-Fi + Cellular model with mmWave. A2762 is sold only in China mainland.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A2759 on iPad Pro 11-inch (4th generation)"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A2761 on iPad Pro 11-inch (4th generation) Wi-Fi + Cellular"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A2435 on iPad Pro 11-inch (4th generation) Wi-Fi + Cellular with mmWave"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 11,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "11-inch (diagonal)"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2388,
+						1668
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2388-by-1668-pixel resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 264,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2388-by-1668-pixel resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ProMotion technology"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SDR brightness: 600 nits max"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple gives no HDR brightness for this display."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple gives no minimum brightness for this display."
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color display (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone display"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Fully laminated display"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "No configuration of this iPad offers nano-texture glass."
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "wide",
+			"name": "Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Pro camera system: Wide and Ultra Wide cameras"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide: 12MP, ƒ/1.8 aperture"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ultra-wide",
+			"name": "Ultra Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Pro camera system: Wide and Ultra Wide cameras"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The sixth-generation iPad Pro is a line of tablet computers developed and marketed by Apple as part of their iPad brand. It was announced on October 18, 2022, and was released on October 26, 2022. It is available with the same screen size options as its predecessor: 11-inch (280 mm) and 12.9-inch (330 mm). Upgrades over the previous generation include the Apple M2 processor, the Apple Pencil hover, which shows where the Apple Pencil will touch down on the display, support for Wi-Fi 6E, Bluetooth 5.3, and Smart HDR 4.",
+		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(6th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382732305"
+	}
+}

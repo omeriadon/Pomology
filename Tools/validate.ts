@@ -133,6 +133,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			for (const v of f.variants ?? []) checkSpecs(`${path} ${v.id}`, v.specs, scopes, false);
 			for (const finish of f.finishes ?? []) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
 			if (f.finishes && new Set(f.finishes.map((i: Json) => i.id)).size !== f.finishes.length) errors.push(`${path}: repeated id in a list`);
+			checkImages(path, f, errors);
 			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
 			if (["pencil", "keyboard", "band"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
@@ -193,12 +194,13 @@ function checkSizeGroups(entries: [string, Json][], byID: Map<string, Json>, err
 	}
 }
 
-/** The scopes a part's specs can use. Apple Pencils and keyboards are sold on their own, so they also take the "product" facts. */
+/** The scopes a part's specs can use. Apple Pencils, keyboards and accessories are sold on their own, so they also take the "product" facts. */
 const partScopes: Record<string, string[]> = {
 	chip: ["chip"],
 	pencil: ["pencil", "product"],
 	keyboard: ["keyboard", "product"],
 	band: ["band"],
+	accessory: ["accessory", "product"],
 };
 
 /** Catches Apple Pencil and keyboard values that have the right type but can't be right. */
@@ -414,11 +416,20 @@ function checkSense(path: string, f: Json, errors: string[]) {
 
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
-	// Macs start with the first Apple silicon Macs. iPhones, iPads and AirPods start in 2022.
-	const earliest = f.category === "mac" ? "2020-11-01" : "2022-01-01";
+	// Macs start with the first Apple silicon Macs, iPhones with the iPhone 11, Apple Watches with the Series 4 and HomePods with the HomePod mini. Everything else starts in 2022.
+	const earliest = f.category === "mac" ? "2018-01-01" : f.category === "iphone" ? "2019-09-01" : f.category === "watch" ? "2018-09-01" : f.category === "homepod" ? "2020-01-01" : f.category === "ipad" ? "2015-01-01" : "2022-01-01";
 	if (value("released") < earliest) fail(`released before ${earliest}, which is out of scope`);
 	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
-	const weights: Record<string, number[]> = { iphone: [100, 400], ipad: [250, 800], mac: [500, 20000], watch: watchWeights, airpods: f.line === "max" ? [300, 500] : [3, 10] };
+	const weights: Record<string, number[]> = {
+		iphone: [100, 400],
+		ipad: [250, 800],
+		mac: [500, 20000],
+		watch: watchWeights,
+		airpods: f.line === "max" ? [300, 500] : [3, 10],
+		homepod: [300, 3000],
+		appletv: [100, 400],
+		homeview: [200, 1500],
+	};
 	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {
 		if (value(key) < lightest || value(key) > heaviest) fail(`a ${key} of ${value(key)} g isn't believable`);

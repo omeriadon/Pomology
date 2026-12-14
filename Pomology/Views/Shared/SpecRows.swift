@@ -64,7 +64,7 @@ struct SpecRowView: View {
 		} else {
 			VStack(alignment: .trailing, spacing: 6) {
 				ForEach(links, id: \.route) { link in
-					NavigationLink(value: link.route) {
+					RouteLink(route: link.route) {
 						HStack(spacing: 4) {
 							Text(link.name)
 							Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)

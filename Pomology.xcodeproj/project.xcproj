@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "9.0.0-beta.4",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/Aeastr/Portal",
+      "version": {
+        "branch": "dev",
+      },
     },
   ],
   "files": [
@@ -59,6 +65,10 @@
           "package": "Defaults",
           "product-name": "Defaults",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Portal",
+          "product-name": "Portal",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {
@@ -73,6 +83,8 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "ICLOUD_CONTAINER_ENVIRONMENT[config=Debug]": "Development",
+        "ICLOUD_CONTAINER_ENVIRONMENT[config=Release]": "Production",
         "INFOPLIST_FILE": "Special/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pomology",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",

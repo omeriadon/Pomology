@@ -1,0 +1,782 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-mini-6th-generation",
+	"category": "ipad",
+	"name": "iPad mini (6th generation)",
+	"line": "mini",
+	"predecessor": "ipad-mini-5",
+	"images": [
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad mini (6th generation)/Space Grey"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPad/iPad mini (6th generation)/Pink"
+		},
+		{
+			"finish": "Purple",
+			"asset": "Devices/iPad/iPad mini (6th generation)/Purple"
+		},
+		{
+			"finish": "Starlight",
+			"asset": "Devices/iPad/iPad mini (6th generation)/Starlight"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "iPad mini (6th generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111886",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new iPad mini with breakthrough performance in stunning new design",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/09/apple-unveils-new-ipad-mini-with-breakthrough-performance-in-stunning-new-design",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-13"
+		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-13"
+		},
+		"apple-pencil-hover": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-13"
+		},
+		"apple-centre-stage": {
+			"title": "Use Centre Stage on your iPad",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111102",
+			"checked": "2026-12-13"
+		},
+		"apple-intelligence": {
+			"title": "Get started with the next generation of Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-13"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-13"
+		},
+		"ipsw": {
+			"title": "ipsw.me device iPad14,1",
+			"publisher": "ipsw.me",
+			"url": "https://api.ipsw.me/v4/device/iPad14,1?type=ipsw",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ipad",
+			"text": "All-screen design with an 8.3-inch Liquid Retina display"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A15 Bionic chip, with up to 80 per cent faster performance"
+		},
+		{
+			"symbol": "camera",
+			"text": "12MP Ultra Wide front camera with Centre Stage"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "USB-C replaces Lightning"
+		},
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "5G on cellular models"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2021-09-15",
+			"note": "Australian date. The US announcement was on 14 September.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "15 September 2021"
+				}
+			]
+		},
+		"released": {
+			"value": "2021-09-24",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning Friday, 24 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 749
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$749 inc. GST"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 979
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$979 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 195.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 195.4 mm (7.69 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 134.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 134.8 mm (5.3 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 6.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 6.3 mm (0.25 inch)"
+				}
+			]
+		},
+		"weight": {
+			"value": 293,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 293 grams (0.65 pound)"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 297,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 297 grams (0.66 pound)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"waterRating": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"waterDepth": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"biometrics": {
+			"value": "Touch ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Top button/Touch ID"
+				}
+			]
+		},
+		"chip": {
+			"value": "a15-bionic",
+			"variant": "5-core-gpu",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A15 Bionic chip"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "5-core GPU"
+				}
+			]
+		},
+		"ram": {
+			"value": null,
+			"note": "Apple doesn't publish memory for this iPad, and no second independent source confirms a figure."
+		},
+		"storage": {
+			"value": [
+				64,
+				256
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "64GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "256GB"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple doesn't name the modem for this iPad."
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple names no wireless chip for this iPad."
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple's list of the models that run Apple Intelligence doesn't include this iPad.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				1
+			],
+			"note": "One rear camera. Apple lists digital zoom up to 5x beyond it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Wide camera, ƒ/1.8 aperture"
+				}
+			]
+		},
+		"lidar": {
+			"value": null,
+			"note": "Apple's page for this iPad doesn't mention a LiDAR Scanner, and doesn't list the features it lacks."
+		},
+		"maxFrameRate4K": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+				}
+			]
+		},
+		"proRes": {
+			"value": null,
+			"note": "Apple's page for this iPad doesn't mention ProRes, and doesn't list the features it lacks."
+		},
+		"landscapeFrontCamera": {
+			"value": null,
+			"note": "Apple's pages don't say the front camera sits on the landscape edge."
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-centre-stage",
+					"quote": "(6th generation) or later using its front-facing camera"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Landscape Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Landscape stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual microphones for calls, video recording and audio recording"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10 hours"
+				}
+			]
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours of sur"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple gives no fast-charge figure for this iPad."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple gives no fast-charge figure for this iPad."
+		},
+		"batteryEnergy": {
+			"value": 19.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 19.3-watt-hour rechargeable lithium-polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C port with support for:"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 3 (up to 5 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6 (802.11ax) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"cellular": {
+			"value": "5G NR and LTE",
+			"note": "Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5G NR (Bands n1, n2, n3, n5, n7, n8, n12, n20, n25, n28, n29, n30, n38, n40, n41, n48, n66, n71, n77, n78, n79)"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's page doesn't mention Thread."
+		},
+		"sim": {
+			"value": [
+				"nano-SIM",
+				"eSIM"
+			],
+			"note": "Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nano-SIM"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "eSIM"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to 4K resolution at 30Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 30 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display with up to 4K resolution at 30Hz"
+				}
+			]
+		},
+		"fullExternalDisplay": {
+			"value": false,
+			"note": "Apple's list of models that support extended displays names only iPad mini (A20 Pro) from the mini line.",
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				}
+			]
+		},
+		"pencils": {
+			"value": [
+				"apple-pencil-usb-c"
+			],
+			"note": "Apple Pencil (2nd generation) also works with this iPad, but the catalogue has no part for it yet.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Pencil (USB-C)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Apple Pencil (2nd generation)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": false,
+			"note": "Apple's list of iPads that support Apple Pencil hover starts with iPad mini (A17 Pro).",
+			"evidence": [
+				{
+					"source": "apple-pencil-hover",
+					"quote": "Apple Pencil hover works with iPad Pro (M4 and M5), iPad Pro 11-inch (4th generation), iPad Pro 12.9-inch (6th generation), iPad Air (M2, M3, and M4) and iPad mini (A17 Pro and A20 Pro)."
+				}
+			]
+		},
+		"smartConnector": {
+			"value": null,
+			"note": "Apple's list of buttons and connectors for this iPad has no Smart Connector. Apple's page doesn't say so directly."
+		},
+		"keyboards": {
+			"value": null,
+			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+		},
+		"launchOS": {
+			"value": "iPadOS 15",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "ships for free with the new iPad mini"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iPadOS 27",
+			"evidence": [
+				{
+					"source": "apple-ipados",
+					"quote": "iPad mini (6th generation)"
+				},
+				{
+					"source": "apple-ipados",
+					"quote": "iPadOS 27"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPad14,1",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad14,2.",
+			"evidence": [
+				{
+					"source": "ipsw",
+					"quote": "\"identifier\":\"iPad14,1\""
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2567",
+				"A2568"
+			],
+			"note": "A2569 is sold only in China mainland.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A2567 on iPad mini (6th generation)"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A2568 on iPad mini (6th generation) Wi-Fi + Cellular"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 8.3,
+					"note": "When measured diagonally as a rectangle.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "the screen is 8.3 inches"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2266,
+						1488
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2266-by-1488 resolution at 326 ppi"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 326,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2266-by-1488 resolution at 326 ppi"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's page gives no refresh rate for this iPad."
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple gives no HDR brightness figure for this iPad."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple doesn't list a minimum brightness for this iPad."
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide colour (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Fully laminated"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's page doesn't mention nano-texture glass for this iPad."
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "wide",
+			"name": "Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide front camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide front camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Grey Pink Purple Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Grey Pink Purple Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "purple",
+			"name": "Purple",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Grey Pink Purple Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "starlight",
+			"name": "Starlight",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Grey Pink Purple Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		}
+	]
+}

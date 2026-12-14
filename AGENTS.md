@@ -1,12 +1,13 @@
 # Pomology
 
-A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting with iPhones released in 2022 or later.
+A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting with the iPhone 11.
 
 ## Rules
 
 - Never build with `xcodebuild`.
 - Never run `xcodegen` or any other project generator. Edit `Pomology.xcodeproj` the way Xcode would. New files inside `Pomology/` are picked up automatically.
 - Never invent a spec. Unknown is `null`, never `false`.
+- Device photos always live in the repo, as imagesets in `Special/Assets.xcassets`. Never link an image to an outside site.
 - Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift.
 - Use tabs and Australian spelling in text people see.
 - iPhone, iPad and Mac share one interface. Adapt to the width of the window, never the kind of device.

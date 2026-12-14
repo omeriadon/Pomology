@@ -148,6 +148,30 @@ struct PartView: View {
 					}
 				}
 
+				if let images = part.images, !images.isEmpty {
+					LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 14)], spacing: 14) {
+						ForEach(images, id: \.finish) { image in
+							VStack(spacing: 6) {
+								if let asset = image.asset {
+									Image(asset)
+										.resizable()
+										.scaledToFit()
+								} else {
+									Image(systemName: part.type.symbol)
+										.resizable()
+										.scaledToFit()
+										.foregroundStyle(.secondary)
+								}
+								Text(image.finish)
+									.font(.caption)
+									.foregroundStyle(.secondary)
+									.lineLimit(1)
+							}
+							.frame(height: 150)
+						}
+					}
+				}
+
 				if !part.specs.isEmpty {
 					SpecRows(rows: rows(part.specs, prefix: part.id))
 				}
@@ -225,7 +249,7 @@ struct PartView: View {
 				.padding(.bottom, 6)
 				.accessibilityAddTraits(.isHeader)
 			ForEach(links, id: \.route) { link in
-				NavigationLink(value: link.route) {
+				RouteLink(route: link.route) {
 					HStack {
 						Text(link.name)
 						Spacer()

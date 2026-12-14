@@ -273,7 +273,7 @@ const macMistakes: [string, string, (mac: any, files: any) => void, string][] = 
 		m.specs.hdmi = fixtureQuote(false);
 		m.specs.hdmiMax = fixtureQuote("4K at 60 Hz");
 	}, 'leave out "hdmiMax"'],
-	["a Mac released before Apple silicon", "macbook-air", (m) => (m.specs.released = fixtureQuote("2020-06-01")), "out of scope"],
+	["a Mac released before 2018", "macbook-air", (m) => (m.specs.released = fixtureQuote("2017-06-05")), "out of scope"],
 ];
 
 for (const [name, line, change, message] of macMistakes) {

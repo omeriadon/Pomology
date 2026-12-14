@@ -6,6 +6,7 @@ struct RootView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var modelContext
 	@Environment(Browser.self) private var browser
+	@Environment(\.scenePhase) private var scenePhase
 	@Query private var saved: [SavedDevice]
 	#if os(macOS)
 		@State private var columnVisibility: NavigationSplitViewVisibility = .all
@@ -32,6 +33,16 @@ struct RootView: View {
 		.task {
 			CurrentDevice.ensureOwned(in: catalogue, context: modelContext)
 			ensureDetailSelection(for: browser.sidebarSelection ?? .category(browser.category))
+			browser.remember(browser.location)
+			await CloudSync.keepFresh(context: modelContext)
+		}
+		.onChange(of: browser.location) { _, newValue in
+			browser.remember(newValue)
+		}
+		.onChange(of: scenePhase) { _, newValue in
+			if newValue == .active {
+				Task { await CloudSync.nudge(context: modelContext) }
+			}
 		}
 		.onChange(of: browser.sidebarSelection) { _, newValue in
 			let destination = newValue ?? .category(browser.category)
@@ -94,22 +105,39 @@ struct RootView: View {
 				}
 			}
 			.scrollEdgeEffectStyle(.soft, for: .all)
-			.navigationTitle("Pomology")
-			.navigationSplitViewColumnWidth(min: 180, ideal: 205, max: 250)
+			#if os(iOS)
+				.navigationTitle("Pomology")
+			#endif
+				.navigationSplitViewColumnWidth(min: 180, ideal: 205, max: 250)
 		} content: {
 			contentColumn(for: destination)
-				.navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 380)
+				.navigationSplitViewColumnWidth(min: 334, ideal: 360, max: 460)
+				// Back and forward sit next to the sidebar toggle.
+				.toolbar {
+					ToolbarItemGroup(placement: .navigation) {
+						Button("Back", systemImage: "chevron.backward") { browser.goBack() }
+							.disabled(!browser.canGoBack)
+						Button("Forward", systemImage: "chevron.forward") { browser.goForward() }
+							.disabled(!browser.canGoForward)
+					}
+				}
 		} detail: {
 			detailColumn(for: destination)
+				// Links swap this column rather than pushing another page onto it.
+				.environment(\.replacesDetail, true)
 		}
 		.navigationSplitViewStyle(.balanced)
+		#if os(macOS)
+			// No title in the toolbar: it splits the buttons into groups with a divider between them.
+			.toolbar(removing: .title)
+		#endif
 		#if os(iOS)
-			.onAppear {
-				updateSplitVisibility(width: width)
-			}
-			.onChange(of: width >= 1000) { _, _ in
-				updateSplitVisibility(width: width)
-			}
+		.onAppear {
+			updateSplitVisibility(width: width)
+		}
+		.onChange(of: width >= 1000) { _, _ in
+			updateSplitVisibility(width: width)
+		}
 		#endif
 	}
 

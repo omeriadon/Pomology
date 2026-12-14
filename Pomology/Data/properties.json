@@ -531,7 +531,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"homeview"
 			],
 			"unit": "in"
 		},
@@ -602,7 +603,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"homeview"
 			],
 			"better": "higher",
 			"unit": "nits"
@@ -702,7 +704,8 @@
 			"level": "simple",
 			"categories": [
 				"ipad",
-				"mac"
+				"mac",
+				"homeview"
 			],
 			"better": "higher",
 			"options": [
@@ -820,7 +823,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"watch"
+				"watch",
+				"appletv"
 			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
@@ -865,7 +869,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"watch"
+				"watch",
+				"homepod"
 			],
 			"linksTo": "ultraWideband"
 		},
@@ -1106,7 +1111,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"homeview"
 			],
 			"formFactors": [
 				"Laptop",
@@ -1163,7 +1169,10 @@
 			"categories": [
 				"ipad",
 				"mac",
-				"airpods"
+				"airpods",
+				"homepod",
+				"appletv",
+				"homeview"
 			],
 			"formFactors": [
 				"Laptop",
@@ -1605,7 +1614,9 @@
 			"section": "health",
 			"level": "advanced",
 			"categories": [
-				"watch"
+				"watch",
+				"homepod",
+				"homeview"
 			],
 			"better": "higher"
 		},
@@ -2002,7 +2013,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"homeview"
 			],
 			"options": [
 				"Lightning",
@@ -2035,7 +2047,10 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"watch"
+				"watch",
+				"homepod",
+				"appletv",
+				"homeview"
 			],
 			"better": "higher",
 			"options": [
@@ -2093,7 +2108,10 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"watch"
+				"watch",
+				"homepod",
+				"appletv",
+				"homeview"
 			],
 			"better": "higher"
 		},
@@ -2335,7 +2353,8 @@
 			"section": "ports",
 			"level": "advanced",
 			"categories": [
-				"mac"
+				"mac",
+				"appletv"
 			],
 			"options": [
 				"Gigabit Ethernet",
@@ -2925,6 +2944,29 @@
 			"level": "advanced"
 		},
 		{
+			"key": "accessoryConnection",
+			"label": "Connection",
+			"type": "text",
+			"scope": "accessory",
+			"section": "connectivity",
+			"level": "simple",
+			"help": "How it pairs with a Mac, such as Bluetooth."
+		},
+		{
+			"key": "accessoryCharging",
+			"label": "Charging",
+			"type": "choice",
+			"scope": "accessory",
+			"section": "battery",
+			"level": "simple",
+			"options": [
+				"USB-C",
+				"Lightning",
+				"AA Batteries"
+			],
+			"help": "How it charges. Some accessories have a built-in battery."
+		},
+		{
 			"key": "productAnnounced",
 			"label": "Announced",
 			"type": "date",
@@ -2978,6 +3020,255 @@
 			"section": "more",
 			"level": "advanced",
 			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
+		},
+		{
+			"key": "woofer",
+			"label": "Woofer",
+			"type": "text",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"help": "As Apple describes it, such as a 4-inch high-excursion woofer."
+		},
+		{
+			"key": "tweeters",
+			"label": "Tweeters",
+			"type": "number",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod"
+			],
+			"better": "higher",
+			"allowNone": true,
+			"help": "Every tweeter Apple lists. 0 when the model has none."
+		},
+		{
+			"key": "fullRangeDrivers",
+			"label": "Full-Range Drivers",
+			"type": "number",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"better": "higher",
+			"allowNone": true,
+			"help": "Every full-range driver Apple lists. 0 when the model has none."
+		},
+		{
+			"key": "passiveRadiators",
+			"label": "Passive Radiators",
+			"type": "number",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"better": "higher",
+			"allowNone": true,
+			"help": "Every passive radiator Apple lists. 0 when the model has none."
+		},
+		{
+			"key": "spatialAudio",
+			"label": "Spatial Audio",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "simple",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "roomSensing",
+			"label": "Room Sensing",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod"
+			],
+			"better": "higher",
+			"help": "Adjusts the sound to where the speaker stands."
+		},
+		{
+			"key": "stereoPair",
+			"label": "Stereo Pair",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod"
+			],
+			"better": "higher",
+			"help": "Two of the same model make a stereo pair."
+		},
+		{
+			"key": "multiroomAudio",
+			"label": "Multiroom Audio",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "surroundSound",
+			"label": "Surround Sound",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod"
+			],
+			"better": "higher",
+			"help": "Works as a surround speaker with Apple TV 4K."
+		},
+		{
+			"key": "soundRecognition",
+			"label": "Sound Recognition",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview"
+			],
+			"better": "higher",
+			"help": "Listens for smoke and carbon monoxide alarms."
+		},
+		{
+			"key": "dolbyAtmos",
+			"label": "Dolby Atmos",
+			"type": "boolean",
+			"scope": "device",
+			"section": "audio",
+			"level": "advanced",
+			"categories": [
+				"homepod",
+				"homeview",
+				"appletv"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "maxResolution",
+			"label": "Maximum Video",
+			"type": "choice",
+			"scope": "device",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"appletv"
+			],
+			"better": "higher",
+			"options": [
+				"1080p",
+				"4K"
+			]
+		},
+		{
+			"key": "hdrFormats",
+			"label": "HDR Formats",
+			"type": "choices",
+			"scope": "device",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"appletv"
+			],
+			"better": "higher",
+			"options": [
+				"HDR10",
+				"HDR10+",
+				"Dolby Vision",
+				"HLG"
+			]
+		},
+		{
+			"key": "hdmiVersion",
+			"label": "HDMI",
+			"type": "choice",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"categories": [
+				"appletv"
+			],
+			"better": "higher",
+			"options": [
+				"HDMI 2.0",
+				"HDMI 2.1"
+			]
+		},
+		{
+			"key": "remote",
+			"label": "Remote",
+			"type": "text",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"categories": [
+				"appletv"
+			],
+			"help": "The remote in the box, as Apple names it."
+		},
+		{
+			"key": "multiTouch",
+			"label": "Multi-Touch",
+			"type": "boolean",
+			"scope": "device",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"homeview"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "proximitySensing",
+			"label": "Proximity Sensing",
+			"type": "boolean",
+			"scope": "device",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"homeview"
+			],
+			"better": "higher",
+			"help": "Shows more as you get closer."
+		},
+		{
+			"key": "wallMount",
+			"label": "Wall Mounted",
+			"type": "boolean",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"categories": [
+				"homeview"
+			],
+			"help": "Designed to be fixed to a wall. Say in note whether the mount is sold separately."
 		}
 	]
 }

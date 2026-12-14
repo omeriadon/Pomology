@@ -22,10 +22,17 @@ enum SidebarDestination: Hashable {
 	case more
 }
 
+/// Where you are: the sidebar item that is open and what the middle column shows.
+struct BrowseLocation: Hashable {
+	var destination: SidebarDestination
+	var route: Route?
+}
+
 /// What's being browsed. List and table share it, so switching views keeps your place.
 @Observable
 final class Browser {
 	static let maximumCompared = 3
+	private static let maximumRemembered = 50
 
 	var tab = AppTab.devices
 	var sidebarSelection: SidebarDestination? = .category(Defaults[.deviceCategory]) {
@@ -48,6 +55,67 @@ final class Browser {
 	var ownedOnly = false
 	var sortOrder = [SpecComparator(rowID: "released", order: .reverse)]
 	private(set) var comparedIDsByCategory: [DeviceCategory: [String]] = [:]
+	private(set) var history: [BrowseLocation] = []
+	private(set) var historyPosition = 0
+
+	var location: BrowseLocation {
+		BrowseLocation(destination: sidebarSelection ?? .category(category), route: detailSelection)
+	}
+
+	var canGoBack: Bool { historyPosition > 0 }
+	var canGoForward: Bool { historyPosition + 1 < history.count }
+
+	/// Records the place now shown, and drops the places you'd have gone forward to.
+	func remember(_ place: BrowseLocation) {
+		guard history.isEmpty || history[historyPosition] != place else { return }
+		if historyPosition + 1 < history.count { history.removeSubrange((historyPosition + 1)...) }
+		history.append(place)
+		if history.count > Self.maximumRemembered { history.removeFirst(history.count - Self.maximumRemembered) }
+		historyPosition = history.count - 1
+	}
+
+	func goBack() {
+		guard canGoBack else { return }
+		historyPosition -= 1
+		show(history[historyPosition])
+	}
+
+	func goForward() {
+		guard canGoForward else { return }
+		historyPosition += 1
+		show(history[historyPosition])
+	}
+
+	private func show(_ place: BrowseLocation) {
+		if sidebarSelection != place.destination { sidebarSelection = place.destination }
+		if detailSelection != place.route { detailSelection = place.route }
+	}
+
+	/// Puts a route in the detail column in place of what's there, and moves the sidebar to the
+	/// column it belongs to.
+	func open(_ route: Route, in catalogue: Catalogue) {
+		if let column = column(for: route, in: catalogue), sidebarSelection != column {
+			sidebarSelection = column
+		}
+		if detailSelection != route { detailSelection = route }
+	}
+
+	private func column(for route: Route, in catalogue: Catalogue) -> SidebarDestination? {
+		let current = sidebarSelection ?? .category(category)
+		switch route {
+			case let .device(id):
+				guard let deviceCategory = catalogue.device(id)?.deviceCategory else { return nil }
+				return current == .category(deviceCategory) ? nil : .category(deviceCategory)
+			case let .system(id):
+				return catalogue.system(id) != nil && current != .software ? .software : nil
+			case let .part(id):
+				guard let part = catalogue.parts[id] else { return nil }
+				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type)
+				return current == column ? nil : column
+			case .settings, .about:
+				return current == .more ? nil : .more
+		}
+	}
 
 	var isFiltering: Bool { ownedOnly || !(years.isEmpty && chips.isEmpty && features.isEmpty) }
 

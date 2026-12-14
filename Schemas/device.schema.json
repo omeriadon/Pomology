@@ -42,7 +42,8 @@
 				"mac-pro",
 				"series",
 				"ultra",
-				"max"
+				"max",
+				"wall-mount"
 			],
 			"description": "Product family within the device category, used to group supported devices on OS pages."
 		},
@@ -349,7 +350,8 @@
 							"air",
 							"e",
 							"se",
-							"duo"
+							"duo",
+							"mini"
 						]
 					},
 					"cameras": {
@@ -558,6 +560,138 @@
 						{
 							"required": [
 								"cases"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "homepod"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"mini"
+						]
+					},
+					"screens": {
+						"maxItems": 0
+					},
+					"cameras": {
+						"maxItems": 0
+					}
+				},
+				"not": {
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"cases"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "appletv"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard"
+						]
+					},
+					"screens": {
+						"maxItems": 0
+					},
+					"cameras": {
+						"maxItems": 0
+					}
+				},
+				"not": {
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"cases"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "homeview"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"standard",
+							"wall-mount"
+						]
+					},
+					"screens": {
+						"minItems": 1,
+						"maxItems": 1
+					},
+					"cameras": {
+						"minItems": 1
+					}
+				},
+				"not": {
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"cases"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
 							]
 						}
 					]

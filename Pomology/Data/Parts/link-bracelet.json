@@ -1,0 +1,72 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "link-bracelet",
+	"type": "band",
+	"name": "Link Bracelet",
+	"summary": "Stainless steel links with a butterfly closure.",
+	"sources": {
+		"apple-store": {
+			"title": "Apple Watch Bands",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/watch/bands/link-bracelet",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				40,
+				42,
+				46,
+				49
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "40-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "46-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "49-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Meticulously crafted steel designs for a sophisticated, upscale look."
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "natural",
+			"name": "Natural",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Natural Link Bracelet"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Natural",
+			"asset": "Devices/Watch/Bands/Link Bracelet/Natural"
+		}
+	]
+}

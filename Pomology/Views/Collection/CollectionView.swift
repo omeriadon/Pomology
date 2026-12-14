@@ -38,6 +38,9 @@ struct CollectionView: View {
 			}
 		}
 		.toolbarTitleDisplayMode(.inline)
+		.refreshable {
+			await CloudSync.nudge(context: context)
+		}
 	}
 
 	@ViewBuilder private func sections(owned: [Device], bookmarked: [DeviceGroup], currentDeviceID: String?, selectable: Bool) -> some View {

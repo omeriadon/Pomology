@@ -1,0 +1,303 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-4k-3rd-generation",
+	"category": "appletv",
+	"name": "Apple TV 4K (3rd generation)",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Apple TV/Apple TV 4K (3rd generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV 4K (3rd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111839",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces the powerful next-generation Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/10/apple-introduces-the-powerful-next-generation-apple-tv-4k",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-13"
+		},
+		"macrumors": {
+			"title": "Apple TV 4K 2022 vs. 2026 Buyer's Guide: All Differences Compared",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/apple-tv-4k-2022-vs-2026",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "A15 Bionic chip for faster performance"
+		},
+		{
+			"symbol": "tv",
+			"text": "HDR10+ joins Dolby Vision and HDR10"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "Siri Remote now charges over USB-C"
+		},
+		{
+			"symbol": "ruler",
+			"text": "Smaller and lighter than the model before it"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Twice the storage at the entry level"
+		}
+	],
+	"notes": "Apple sells two versions of this model: a 64GB Wi-Fi version and a 128GB Wi-Fi + Ethernet version with Thread. Apple replaced it with the fourth-generation model.",
+	"specs": {
+		"announced": {
+			"value": "2022-10-19",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "19 October 2022"
+				}
+			]
+		},
+		"released": {
+			"value": "2022-11-04",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday, 4 November"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2026-10-13",
+			"note": "Apple replaced it when the fourth-generation model was announced, which was 14 October in Australia. RefurbMe gives 13 November 2026, the day the new model went on sale, so the trackers disagree by a month.",
+			"evidence": [
+				{
+					"source": "macrumors",
+					"quote": "Now discontinued"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 219
+			},
+			"note": "The 128GB Wi-Fi + Ethernet version cost A$249 at launch.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "a new starting price of RRP A$219 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 31,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "31 mm (1.2 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 93,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 93 mm (3.66 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 93,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 93 mm (3.66 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 208,
+			"note": "The Wi-Fi + Ethernet version weighs 214 g.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (Wi-Fi model): 208 grams (7.3 ounces)"
+				}
+			]
+		},
+		"chip": {
+			"value": null,
+			"note": "Apple lists an A15 Bionic chip but not which GPU version it has, and the A15 ships with a 4-core or a 5-core GPU. EveryMac reports five GPU cores."
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple doesn't list a microphone in this model. Siri listens through the microphone in the Siri Remote."
+		},
+		"storage": {
+			"value": [
+				64,
+				128
+			],
+			"note": "64GB is the Wi-Fi model. 128GB is the Wi-Fi + Ethernet model, which is the only one with Ethernet and Thread.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "64GB (Wi-Fi model)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "128GB (Wi-Fi + Ethernet model)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6 (802.11ax) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"note": "Only the 128GB Wi-Fi + Ethernet version has Thread.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"note": "Only the 128GB Wi-Fi + Ethernet version has the Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "4K",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDR video with AVC/HEVC (Main/Main 10 profile) up to 2160p, 60 fps"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [
+				"HDR10",
+				"HDR10+",
+				"Dolby Vision",
+				"HLG"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDR10+/HDR10/HLG with HEVC (Main 10 Profile) up to 2160p, 60 fps"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Vision (Profile 5) up to 2160p, 60 fps"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": "HDMI 2.1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI 2.1"
+				}
+			]
+		},
+		"remote": {
+			"value": "Siri Remote (3rd generation)",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Siri Remote (3rd generation)"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Atmos"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2843",
+				"A2737"
+			],
+			"note": "A2843 is the Wi-Fi + Ethernet version and A2737 is the Wi-Fi version.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2843"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2737"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Black"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391284289"
+	}
+}

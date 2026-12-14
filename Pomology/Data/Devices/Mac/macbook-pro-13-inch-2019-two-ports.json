@@ -1,0 +1,699 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-13-inch-2019-two-ports",
+	"category": "mac",
+	"name": "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)",
+	"line": "macbook-pro",
+	"notes": "Configure-to-order processor: 1.7GHz quad-core Intel Core i7, Turbo Boost up to 4.5GHz, with 128MB of eDRAM.",
+	"images": [
+		{
+			"finish": "Silver",
+			"value": "https://as-images.apple.com/is/mbp13touch-silver-select-201807?wid=800&hei=800&fmt=png-alpha"
+		},
+		{
+			"finish": "Space Grey",
+			"value": "https://as-images.apple.com/is/mbp13touch-space-select-201807?wid=800&hei=800&fmt=png-alpha"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111945",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "MacBook Air and MacBook Pro updated for back-to-school season",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2019/07/macbook-air-and-macbook-pro-updated-for-back-to-school-season/",
+			"checked": "2026-12-13"
+		},
+		"itwire": {
+			"title": "Apple updates MacBook Air and Pro, removes non-Touch Bar Pro, 12-inch MacBook",
+			"publisher": "iTWire",
+			"url": "https://itwire.com/your-it-news/home-it/apple-updates-macbook-air-and-pro,-removes-non-touch-bar-pro,-12-inch-macbook",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "keyboard",
+			"text": "Touch Bar and Touch ID come to the entry model"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Eighth-generation quad-core Intel Core i5 and i7 processors"
+		},
+		{
+			"symbol": "display",
+			"text": "True Tone Retina display"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 10 hours of wireless web"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2019-07-09",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE July 9, 2019"
+				}
+			]
+		},
+		"released": {
+			"value": "2019-07-09",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Both are available today"
+				}
+			]
+		},
+		"discontinued": {
+			"value": null,
+			"note": "Apple's pages do not state when it was discontinued."
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1999
+			},
+			"note": "Australian price from iTWire; Apple's press release gives only the US price.",
+			"evidence": [
+				{
+					"source": "itwire",
+					"quote": "priced at A$1999"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)"
+				}
+			]
+		},
+		"height": {
+			"value": 14.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.49 cm (0.59 inch)"
+				}
+			]
+		},
+		"width": {
+			"value": 304.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 30.41 cm (11.97 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 212.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 21.24 cm (8.36 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1370,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.37 kg (3.02 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch Bar with integrated Touch ID sensor"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-size backlit keyboard with:"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control and pressure-sensing capabilities"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-8th-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.4GHz quad-core Intel Core i5"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention a separate wireless chip."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs page does not describe the cooling system."
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes the thermal system."
+		},
+		"centreStage": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+		},
+		"deskView": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+		},
+		"appleIntelligence": {
+			"value": null,
+			"note": "Apple Intelligence needs Apple silicon, and Apple's tech specs page does not mention it for this Mac."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers with high dynamic range"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three microphones"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours iTunes movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours wireless web"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 58.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 58.2-watt-hour lithium-polymer battery"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple's tech specs page gives no time."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention fast charging."
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention Thread."
+		},
+		"externalDisplays": {
+			"value": 2,
+			"note": "Two external displays at once. One display can be up to 5K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to two displays with 4096-by-2304 resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 60 Hz",
+			"note": "One display, over Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to two displays with 4096-by-2304 resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the available ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the available ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": false,
+			"note": "Apple lists the available ports and no MagSafe port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": null,
+			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphones."
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": null,
+			"note": "Apple's tech specs page describes macOS Mojave, which the catalogue has no Systems file for."
+		},
+		"latestOS": {
+			"value": "macOS 15",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS Sequoia"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookPro15,4",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: MacBookPro15,4"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2560,
+						1600
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 227,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's tech specs page does not state a refresh rate."
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessOutdoor": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"antireflective": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"cutout": {
+					"value": [
+						"Bezel"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "Apple does not publish a megapixel count for this camera."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "1-4ghz-quad-core-i5",
+			"name": "1.4GHz quad-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 2133MHz LPDDR3 onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 16GB of memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						256,
+						512,
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 256GB, 512GB, 1TB or 2TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1999
+					},
+					"note": "The 128GB configuration.",
+					"evidence": [
+						{
+							"source": "itwire",
+							"quote": "priced at A$1999"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						61
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "61W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "61W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Pro is a line of Mac-branded laptop computers developed and manufactured by Apple. Introduced in 2006, it is the high-end model of the MacBook family, sitting above the ultra-portable MacBook Air, the entry-level MacBook Neo, and previously the mid-range MacBook line. As of June 2026, it is currently sold with 14-and-16-inch (360 and 410 mm) screens, all using Apple M-series chips. Before the introduction of Apple silicon in 2020, all MacBook Pro models used Intel chips. The MacBook Pro is the first laptop made by Apple to use the Apple–Intel architecture, replacing the earlier PowerBook line for professional users. It is also the first Apple laptop to use the term \"MacBook\", whi",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391034363"
+	}
+}

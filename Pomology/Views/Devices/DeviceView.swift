@@ -13,10 +13,12 @@ struct DeviceView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
+	@Namespace private var art
 	@Query private var saved: [SavedDevice]
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
 	@State private var currentSection: String?
+	@State private var owningDevice: Device?
 	@State private var selectedID: String
 	let device: Device
 
@@ -64,6 +66,9 @@ struct DeviceView: View {
 		.toolbarTitleDisplayMode(.inline)
 		.toolbar { actions }
 		.haptic(.selection, trigger: selectedID)
+		.sheet(item: $owningDevice) { device in
+			NavigationStack { OwnDeviceView(device: device, namespace: art) }
+		}
 		.onChange(of: device.id) { _, newValue in
 			selectedID = newValue
 		}
@@ -128,15 +133,16 @@ struct DeviceView: View {
 
 	private var header: some View {
 		VStack(spacing: 20) {
-			DeviceArt(device: active)
-				.frame(height: 190)
+			DevicePhoto(device: active, finish: active.finishes.first)
+				.frame(width: 190, height: 190)
+				.deviceArtSource("art-\(active.id)", in: art)
 				.padding(.top, 12)
 			VStack(spacing: 6) {
 				Text(active.name)
 					.font(.largeTitle.bold())
 					.accessibilityAddTraits(.isHeader)
 				if let previous = active.predecessor.flatMap(catalogue.device) {
-					NavigationLink(value: Route.device(previous.id)) {
+					RouteLink(route: .device(previous.id)) {
 						Text("Replaced \(catalogue.group(previous.id)?.name ?? previous.name)").font(.subheadline)
 					}
 				}
@@ -188,11 +194,20 @@ struct DeviceView: View {
 				Button("This Device", systemImage: "checkmark.seal.fill") {}
 					.disabled(true)
 					.help("This is your current device")
-			} else {
-				Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: isOwned ? "checkmark.seal.fill" : "checkmark.seal") {
+			} else if isOwned {
+				Button("I Don't Own This", systemImage: "checkmark.seal.fill") {
 					saved.toggleOwned(for: active, currentDeviceID: currentDeviceID, in: context)
 				}
 				.haptic(.success, trigger: isOwned)
+			} else {
+				Button("I Own This", systemImage: "checkmark.seal") {
+					// One finish needs no choice, so nothing to ask.
+					if active.finishes.count <= 1 {
+						saved.toggleOwned(for: active, currentDeviceID: currentDeviceID, in: context)
+					} else {
+						owningDevice = active
+					}
+				}
 			}
 			Button(isCompared ? "Remove from Compare" : "Add to Compare", systemImage: isCompared ? "square.split.2x1.fill" : "square.split.2x1") {
 				browser.toggleCompared(active)

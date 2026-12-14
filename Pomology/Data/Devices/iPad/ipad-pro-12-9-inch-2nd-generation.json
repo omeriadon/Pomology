@@ -1,0 +1,791 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-pro-12-9-inch-2nd-generation",
+	"category": "ipad",
+	"name": "iPad Pro 12.9-inch (2nd generation)",
+	"line": "pro",
+	"predecessor": "ipad-pro-12-9-inch",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPad/iPad Pro 12.9-inch (2nd generation)/Silver"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/iPad/iPad Pro 12.9-inch (2nd generation)/Gold"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad Pro 12.9-inch (2nd generation)/Space Grey"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro (12.9-inch) (2nd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111964",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "iPad Pro, in 10.5-inch and 12.9-inch models, introduces the world's most advanced display and breakthrough performance",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/ipad-pro-10-5-and-12-9-inch-models-introduces-worlds-most-advanced-display-breakthrough-performance",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-13"
+		},
+		"apple-pencils": {
+			"title": "Apple Pencil compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108937",
+			"checked": "2026-12-13"
+		},
+		"apple-pencil-hover": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-13"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-13"
+		},
+		"apple-centre-stage": {
+			"title": "Use Center Stage to keep you centered in the camera frame",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111102",
+			"checked": "2026-12-13"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-13"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "iPad Pro 12.9\" (Wi-Fi Only - 2nd Gen) 64, 256, 512 GB Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-pro-12-9-inch-2nd-gen-wi-fi-only-specs.html",
+			"checked": "2026-12-13"
+		},
+		"appledb": {
+			"title": "AppleDB device iPad7,1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPad7,1.json",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "iPad Pro (2nd generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(2nd_generation)",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "display",
+			"text": "ProMotion technology for smoother motion"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A10X Fusion chip replaces the A9X"
+		},
+		{
+			"symbol": "camera",
+			"text": "A 12-megapixel rear camera, up from 8 megapixels"
+		},
+		{
+			"symbol": "light.max",
+			"text": "A True Tone display that adjusts white balance to the light"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage starts at 64GB"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2017-06-06",
+			"note": "Australian date. The US announcement was on 5 June.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2017"
+				}
+			]
+		},
+		"released": {
+			"value": "2017-06-13",
+			"note": "Apple's Australian release says deliveries start the following week, and AppleDB gives the day.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2017-06-13\""
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Released June 13, 2017"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2018-10-30",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"2018-10-30\""
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1199
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting at RRP A$1199 inc. GST for the 64GB Wi-Fi model"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 1399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting at RRP A$1399 inc. GST for the 64GB Wi-Fi + Cellular model"
+				}
+			]
+		},
+		"height": {
+			"value": 305.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 12 inches (305.7 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 220.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 8.68 inches (220.6 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 6.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 0.27 inch (6.9 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 677,
+			"note": "Wi-Fi model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.49 pounds (677 grams)"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 692,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.53 pounds (692 grams)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "Apple's page gives no material. EveryMac describes the aluminium back.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "a white glass front and a silver colored aluminum back"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"note": "Apple's page gives no material. EveryMac describes the aluminium back.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "a white glass front and a silver colored aluminum back"
+				}
+			]
+		},
+		"waterRating": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"waterDepth": {
+			"value": null,
+			"note": "Apple's pages give no rating."
+		},
+		"biometrics": {
+			"value": "Touch ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Home/Touch ID sensor"
+				}
+			]
+		},
+		"chip": {
+			"value": "a10x-fusion",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A10X Fusion chip with 64‑bit architecture"
+				}
+			]
+		},
+		"ram": {
+			"value": 4,
+			"note": "Apple doesn't publish memory for this iPad. EveryMac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "have 4 GB of RAM"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Memory 4 GB ( LPDDR4 )"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				64,
+				256,
+				512
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "64GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "256GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "512GB"
+				}
+			]
+		},
+		"modem": {
+			"value": null,
+			"note": "Apple names no modem, and no two sources name the exact part."
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this iPad.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes it."
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple's list of the iPads that support Apple Intelligence covers iPad models with M1 or later, and this iPad has an A10X.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
+				}
+			]
+		},
+		"zoomLevels": {
+			"value": [
+				1
+			],
+			"note": "One rear camera. Apple lists only digital zoom beyond it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12-megapixel camera"
+				}
+			]
+		},
+		"lidar": {
+			"value": null,
+			"note": "Apple's page lists no LiDAR Scanner. LiDAR arrived with the 2020 iPad Pro."
+		},
+		"maxFrameRate4K": {
+			"value": 30,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4K video recording at 30 fps"
+				}
+			]
+		},
+		"proRes": {
+			"value": null,
+			"note": "Apple's page doesn't mention ProRes, which arrived with later iPads."
+		},
+		"landscapeFrontCamera": {
+			"value": false,
+			"note": "Apple names a FaceTime HD camera on the short edge. The landscape camera arrived with iPad (10th generation).",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "FaceTime HD Camera"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "This iPad isn't on Apple's list of models that support Centre Stage.",
+			"evidence": [
+				{
+					"source": "apple-centre-stage",
+					"quote": "iPad Pro 11-inch (3rd generation) or later, or iPad Pro 12.9-inch (5th generation) or later, using its front-facing camera"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Four-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four speaker audio"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual microphones for calls, video recording, and audio recording"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours of surfing the web on Wi‐Fi, watching video, or listening to music"
+				}
+			]
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours of surfing the web using cellular data network"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple gives no fast-charge time for this iPad."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple gives no fast-charge time for this iPad."
+		},
+		"batteryEnergy": {
+			"value": 41,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built‐in 41‐watt‐hour rechargeable lithium‑polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": null,
+			"note": "Apple's page gives no USB speed for this iPad."
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi (802.11a/b/g/n/ac)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
+				}
+			]
+		},
+		"cellular": {
+			"value": "LTE Advanced",
+			"note": "Wi-Fi + Cellular model only.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "LTE Advanced (Bands 1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29, 30, 38, 39, 40, 41)"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's pages for this iPad don't mention Thread."
+		},
+		"sim": {
+			"value": [
+				"nano-SIM"
+			],
+			"note": "Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nano-SIM (supports Apple SIM)"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": null,
+			"note": "Apple's page has no Display Support section for this iPad."
+		},
+		"externalDisplayMax": {
+			"value": null,
+			"note": "Apple's page has no Display Support section for this iPad."
+		},
+		"fullExternalDisplay": {
+			"value": false,
+			"note": "This iPad isn't on Apple's list of models that support extended displays.",
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				}
+			]
+		},
+		"pencils": {
+			"value": [
+				"apple-pencil-1st-generation"
+			],
+			"note": "Charged and paired through its Lightning connector.",
+			"evidence": [
+				{
+					"source": "apple-pencils",
+					"quote": "iPad Pro 12.9-inch (1st and 2nd generation)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": false,
+			"note": "This iPad isn't on Apple's list of models that support Apple Pencil hover.",
+			"evidence": [
+				{
+					"source": "apple-pencil-hover",
+					"quote": "Apple Pencil hover works with iPad Pro (M4 and M5), iPad Pro 11‑inch (4th generation), iPad Pro 12.9‑inch (6th generation), iPad Air (M2, M3, and M4) and iPad mini (A17 Pro and A20 Pro)."
+				}
+			]
+		},
+		"smartConnector": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Smart Connector"
+				}
+			]
+		},
+		"keyboards": {
+			"value": null,
+			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+		},
+		"launchOS": {
+			"value": null,
+			"note": "Launched with iOS 10.3.2. iPadOS 13 was the first iPadOS, and the catalogue has no iOS file."
+		},
+		"latestOS": {
+			"value": "iPadOS 17",
+			"note": "Apple's page doesn't say. EveryMac gives the highest version it runs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "iPadOS 17.x"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPad7,1",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad7,2.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"identifier\":[\"iPad7,1\"]"
+				},
+				{
+					"source": "everymac",
+					"quote": "Model ID: iPad7,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1670",
+				"A1671"
+			],
+			"note": "A1821 is sold only in China mainland.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1670 on the iPad Pro"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A1671 on the iPad Pro Wi-Fi + Cellular"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 12.9,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12.9-inch (diagonal) LED-backlit Multi-Touch display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2732,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2732-by-2048 resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 264,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2732-by-2048 resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's page lists ProMotion technology without a rate."
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple gives no brightness figure for this iPad."
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple gives no HDR figure for this iPad."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple doesn't list a minimum brightness for this iPad."
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Antireflective coating"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color display (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone display"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Fully laminated display"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's page for this iPad doesn't mention nano-texture glass."
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "rear",
+			"name": "Rear",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12-megapixel camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12-megapixel camera"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD Camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "7-megapixel photos"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Gray Gold Silver"
+				},
+				{
+					"source": "everymac",
+					"quote": "a white glass front and a silver colored aluminum back"
+				}
+			]
+		},
+		{
+			"id": "gold",
+			"name": "Gold",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Gray Gold Silver"
+				},
+				{
+					"source": "everymac",
+					"quote": "a white glass front and a gold colored aluminum back"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Finish Space Gray Gold Silver"
+				},
+				{
+					"source": "everymac",
+					"quote": "a \"Space\" gray aluminum back"
+				}
+			]
+		}
+	]
+}

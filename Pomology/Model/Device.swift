@@ -67,7 +67,7 @@ nonisolated struct DeviceImage: Decodable, Hashable, Sendable {
 }
 
 nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
-	case iphone, ipad, mac, watch, airpods
+	case iphone, ipad, mac, watch, airpods, homepod, appletv, homeview
 
 	var id: Self { self }
 
@@ -78,6 +78,9 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .mac: "Mac"
 			case .watch: "Watch"
 			case .airpods: "AirPods"
+			case .homepod: "HomePod"
+			case .appletv: "Apple TV"
+			case .homeview: "HomeView"
 		}
 	}
 
@@ -88,6 +91,9 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .mac: "macbook.gen2"
 			case .watch: "applewatch"
 			case .airpods: "airpodspro"
+			case .homepod: "homepod"
+			case .appletv: "appletv"
+			case .homeview: "display"
 		}
 	}
 
@@ -98,6 +104,9 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
 			case .watch: ["series", "ultra", "se"]
 			case .airpods: ["standard", "pro", "max"]
+			case .homepod: ["standard", "mini"]
+			case .appletv: ["standard"]
+			case .homeview: ["standard", "wall-mount"]
 		}
 	}
 }
@@ -132,7 +141,7 @@ nonisolated struct DeviceGroup: Hashable, Identifiable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad`, `mac`, `watch` or `airpods`.
+	/// `iphone`, `ipad`, `mac`, `watch`, `airpods`, `homepod`, `appletv` or `homeview`.
 	let category: String
 	let name: String
 	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
@@ -195,6 +204,9 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("airpods", "max"): return "airpodsmax"
 			case ("airpods", "pro"): return "airpodspro"
 			case ("airpods", _): return "airpods.gen4"
+			case ("homepod", _): return "homepod"
+			case ("appletv", _): return "appletv"
+			case ("homeview", _): return "display"
 			default: return "iphone.gen3"
 		}
 	}
@@ -250,6 +262,8 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let sources: [String: Source]
 	let specs: [String: Spec]
 	let variants: [SpecGroup]?
-	/// Apple Pencils and keyboards only: Apple's colour names.
+	/// Apple Pencils, keyboards and bands: Apple's colour names.
 	let finishes: [Finish]?
+	/// Bands only: one photo for each of its colours.
+	let images: [DeviceImage]?
 }

@@ -109,7 +109,7 @@ struct CompareView: View {
 			ForEach(devices) { device in
 				let group = catalogue.group(device.id)
 				VStack(alignment: .leading, spacing: 4) {
-					NavigationLink(value: Route.device(device.id)) {
+					RouteLink(route: .device(device.id)) {
 						Text(group?.name ?? device.name).font(.headline).multilineTextAlignment(.leading)
 					}
 					.buttonStyle(.plain)

@@ -1,0 +1,721 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-air-13-inch-2018",
+	"category": "mac",
+	"name": "MacBook Air (Retina, 13-inch, 2018)",
+	"line": "macbook-air",
+	"notes": "Apple lists one processor for this MacBook Air: a 1.6GHz dual-core Intel Core i5, with no configure-to-order processor.",
+	"images": [
+		{
+			"finish": "Gold",
+			"value": "https://as-images.apple.com/is/macbook-air-gold-select-201810?wid=800&hei=800&fmt=png-alpha"
+		},
+		{
+			"finish": "Silver",
+			"value": "https://as-images.apple.com/is/macbook-air-silver-select-201810?wid=800&hei=800&fmt=png-alpha"
+		},
+		{
+			"finish": "Space Grey",
+			"value": "https://as-images.apple.com/is/macbook-air-space-gray-select-201810?wid=800&hei=800&fmt=png-alpha"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Air (Retina, 13-inch, 2018) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111933",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "All-new MacBook Air takes flight",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/10/all-new-macbook-air-takes-flight/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Air model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102869",
+			"checked": "2026-12-13"
+		},
+		"everymac": {
+			"title": "MacBook Air \"Core i5\" 1.6 13\" (Late 2018) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-core-i5-1.6-13-retina-display-late-2018-specs.html",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "MacBook Air",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "display",
+			"text": "13.3-inch Retina display arrives on MacBook Air"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Eighth-generation Intel Core i5, with up to 16GB of memory"
+		},
+		{
+			"symbol": "bolt.fill",
+			"text": "Two Thunderbolt 3 ports in place of the older ports"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 12 hours of wireless web and 13 hours of movie playback"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2018-10-31",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "31 October 2018"
+				}
+			]
+		},
+		"released": {
+			"value": "2018-11-07",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting on Wednesday, 7 November"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2019-07-09",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: July 9, 2019"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1849
+			},
+			"note": "Apple's Australian price is for the 128GB configuration.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Starting at a recommended retail price of A$1849 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook Air (Retina, 13-inch, 2018)"
+				}
+			]
+		},
+		"height": {
+			"value": 15.6,
+			"note": "Apple gives a tapered range of 4.1–15.6 mm; recorded height is the maximum.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 0.16–0.61 inch (0.41–1.56 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 304.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 11.97 inches (30.41 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 212.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 8.36 inches (21.24 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1250,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 2.75 pounds (1.25 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Integrated Touch ID sensor"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "individual LED-backlit keys"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control and pressure-sensing capabilities"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-8th-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.6GHz dual-core Intel Core i5"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention a separate wireless chip."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs page does not describe the cooling system."
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes the thermal system."
+		},
+		"centreStage": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+		},
+		"deskView": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+		},
+		"appleIntelligence": {
+			"value": null,
+			"note": "Not specified on this MacBook Air technical specifications page."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three microphones"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 13,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 13 hours iTunes movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 12 hours wireless web"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 50.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 50.3‑watt‑hour lithium‑polymer battery"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention fast charging."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention fast charging."
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention Thread."
+		},
+		"externalDisplays": {
+			"value": 2,
+			"note": "One external display can be up to 5120-by-2880 at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to two external displays with 4096-by-2304 resolution at up to 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 60 Hz",
+			"note": "Two displays at once. A single display can be up to 5K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to two external displays with 4096-by-2304 resolution at up to 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the available ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the available ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": false,
+			"note": "Apple lists the available ports and no MagSafe port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": null,
+			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphones."
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": null,
+			"note": "Apple shipped it with macOS Mojave (macOS 10.14), which the catalogue has no Systems file for."
+		},
+		"latestOS": {
+			"value": "macOS 14",
+			"note": "Apple names it macOS Sonoma.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS Sonoma"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookAir8,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: MacBookAir8,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2560,
+						1600
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 227,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's tech specs page does not state a refresh rate."
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple's tech specs page does not give display brightness."
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessOutdoor": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"antireflective": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": null,
+					"note": "Apple's tech specs page does not give a colour gamut."
+				},
+				"trueTone": {
+					"value": null,
+					"note": "Apple's tech specs page does not mention True Tone."
+				},
+				"cutout": {
+					"value": [
+						"Bezel"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "Apple does not publish a megapixel count for this camera."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "1-6ghz-dual-core-i5",
+			"name": "1.6GHz dual-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 2133MHz LPDDR3 onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 16GB of memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						128,
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128GB PCIe-based SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "256GB PCIe-based SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1536
+					],
+					"note": "Apple lists 1.5TB as 1.5TB; recorded as 1536GB.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 512GB or 1.5TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1849
+					},
+					"note": "The 128GB configuration.",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Starting at a recommended retail price of A$1849 inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						30
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "30W USB-C Power Adapter; USB-C power port"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "30W USB-C Power Adapter; USB-C power port"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "gold",
+			"name": "Gold",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gold"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminum enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Air is a line of consumer-oriented high-end notebook computers in the Mac series developed and manufactured by Apple since 2008. It features a thin, light structure in a machined aluminum case and either a 13 or 15 in (330 or 380 mm) screen.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Air",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387300966"
+	}
+}

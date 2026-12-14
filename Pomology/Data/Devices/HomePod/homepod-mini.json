@@ -1,0 +1,293 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "homepod-mini",
+	"category": "homepod",
+	"name": "HomePod mini",
+	"line": "mini",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/HomePod/HomePod mini/White"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/HomePod/HomePod mini/Space Grey"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "HomePod mini - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111914",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces HomePod mini: A powerful smart speaker with amazing sound",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/10/apple-introduces-homepod-mini-a-powerful-smart-speaker-with-amazing-sound/",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "HomePod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/HomePod",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "homepod",
+			"text": "A compact 84.3 mm speaker with 360º audio"
+		},
+		{
+			"symbol": "waveform",
+			"text": "Full-range driver and dual passive radiators"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Apple S5 chip runs the computational audio"
+		},
+		{
+			"symbol": "house",
+			"text": "Thread and Siri make it a smart home hub"
+		}
+	],
+	"notes": "Apple later sold it in yellow, orange and blue, then in midnight. It stopped selling it when HomePod mini 2 launched in October 2026.",
+	"specs": {
+		"announced": {
+			"value": "2020-10-14",
+			"note": "Australian date. It was 13 October in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 14 October 2020"
+				}
+			]
+		},
+		"released": {
+			"value": "2020-11-16",
+			"note": "Apple says the week beginning 16 November; this is the first day of that week.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability beginning the week of 16 November"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 149
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$149 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 84.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "84.3 mm high (3.3 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 97.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "97.9 mm wide (3.9 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 97.9,
+			"note": "Apple gives one width; the speaker is round.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "97.9 mm wide (3.9 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 345,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "345 grams (0.76 pound)"
+				}
+			]
+		},
+		"chip": {
+			"value": "s5",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the Apple S5 chip in HomePod mini"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.0"
+				}
+			]
+		},
+		"microphones": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four-microphone design for far-field Siri"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Temperature and humidity"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11n Wi-Fi"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": null,
+			"note": "Apple lists an Ultra Wideband chip for device proximity, but not which generation it is."
+		},
+		"woofer": {
+			"value": null,
+			"note": "Apple lists a full-range driver, not a woofer."
+		},
+		"tweeters": {
+			"value": 0,
+			"note": "Apple lists a full-range driver, not tweeters.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"fullRangeDrivers": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"passiveRadiators": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-range driver and dual passive radiators"
+				}
+			]
+		},
+		"spatialAudio": {
+			"value": null,
+			"note": "Apple's pages for this model don't list Spatial Audio."
+		},
+		"roomSensing": {
+			"value": null,
+			"note": "Apple's pages for this model don't list Room sensing."
+		},
+		"stereoPair": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo pair–capable"
+				}
+			]
+		},
+		"multiroomAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Multiroom audio with AirPlay"
+				}
+			]
+		},
+		"surroundSound": {
+			"value": null,
+			"note": "Apple's pages for this model don't describe a surround sound setup."
+		},
+		"soundRecognition": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sound Recognition for smoke and carbon monoxide alarm sounds"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": null,
+			"note": "Apple doesn't list Dolby Atmos for this model."
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple doesn't publish model numbers for HomePods."
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "available in white and space grey"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "available in white and space grey"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The HomePod is a series of smart speakers developed by Apple. Designed to work with the Apple Music subscription service, the HomePod incorporates beamforming and eight speakers and is sold in two colors: white and midnight. It is sold alongside the HomePod Mini, a smaller and less expensive variant introduced in 2020; and the HomeView, a smart display introduced in 2026.",
+		"url": "https://en.wikipedia.org/wiki/HomePod",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382773149"
+	}
+}

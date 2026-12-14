@@ -1,0 +1,274 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-4k-4th-generation",
+	"category": "appletv",
+	"name": "Apple TV 4K (4th generation)",
+	"line": "standard",
+	"predecessor": "apple-tv-4k-3rd-generation",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Apple TV/Apple TV 4K (4th generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV 4K (4th generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149359",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils the new Apple TV 4K, supercharged by Siri AI",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-13"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "microphone",
+			"text": "Three far-field microphones for hands-free Siri"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A19 chip with a dedicated AV1 decoder"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 7, Bluetooth 6, Thread and Gigabit Ethernet"
+		},
+		{
+			"symbol": "location.magnifyingglass",
+			"text": "Find My with Precision Finding on the remote"
+		},
+		{
+			"symbol": "hifispeaker.2",
+			"text": "Four-speaker surround with HomePod mini 2"
+		}
+	],
+	"notes": "Apple sells one version: 128GB, with Wi-Fi 7, Gigabit Ethernet and Thread.",
+	"specs": {
+		"announced": {
+			"value": "2026-10-14",
+			"note": "Australian date. Apple's US release is dated 13 October.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "14 October 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-11-13",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability in stores beginning Friday, 13 November"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 449
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$449 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 31,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "31.00 mm (1.22 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 93.24,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "93.24 mm (3.67 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 93.24,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "93.24 mm (3.67 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 217,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "217 grams (7.6 ounces)"
+				}
+			]
+		},
+		"chip": {
+			"value": null,
+			"note": "Apple lists an A19 chip but not which GPU version it has, and the A19 ships with a 4-core or a 5-core GPU. EveryMac reports five GPU cores."
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-microphone array with voice isolation"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				128
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "128GB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 7 (802.11be) with 2x2 MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "4K",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Standard SDR/HDR video rates up to 2160p, 60 fps"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [
+				"HDR10",
+				"HDR10+",
+				"Dolby Vision",
+				"HLG"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Vision (Profile 8.1 and 5), HDR10, HDR10+, HLG"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": "HDMI 2.1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI 2.1"
+				}
+			]
+		},
+		"remote": {
+			"value": "Siri Remote (4th generation)",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Siri Remote (4th generation)"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Atmos"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3593"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A3593"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Black"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391284289"
+	}
+}

@@ -58,7 +58,7 @@ struct DeviceTable: View {
 	}
 
 	private func name(_ group: DeviceGroup) -> some View {
-		NavigationLink(value: Route.device(group.primary.id)) {
+		RouteLink(route: .device(group.primary.id)) {
 			Text(group.name)
 				.font(.subheadline.weight(.semibold))
 				.lineLimit(2)

@@ -1,0 +1,773 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-15-inch-2018",
+	"category": "mac",
+	"name": "MacBook Pro (15-inch, 2018)",
+	"line": "macbook-pro",
+	"notes": "Configure-to-order processor: 2.9GHz six-core Intel Core i9, Turbo Boost up to 4.8GHz, with 12MB shared L3 cache.",
+	"images": [
+		{
+			"finish": "Silver",
+			"value": "https://as-images.apple.com/is/mbp15touch-silver-select-201807?wid=800&hei=800&fmt=png-alpha"
+		},
+		{
+			"finish": "Space Grey",
+			"value": "https://as-images.apple.com/is/mbp15touch-space-select-201807?wid=800&hei=800&fmt=png-alpha"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro (15-inch, 2018) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111949",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple updates MacBook Pro with faster performance and new features for pros",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/07/apple-updates-macbook-pro-with-faster-performance-and-new-features-for-pros/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-13"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Six-core Intel Core i7 and Core i9 processors"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 32GB of DDR4 memory"
+		},
+		{
+			"symbol": "display",
+			"text": "True Tone comes to the Retina display"
+		},
+		{
+			"symbol": "keyboard",
+			"text": "Third-generation keyboard for quieter typing"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 10 hours of wireless web"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2018-07-12",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "12 July 2018"
+				}
+			]
+		},
+		"released": {
+			"value": "2018-07-12",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "available today"
+				}
+			]
+		},
+		"discontinued": {
+			"value": null,
+			"note": "Apple's pages do not state when it was discontinued."
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 3499
+			},
+			"note": "The 15-inch model in the announcement, with the 2.2GHz processor and 256GB of storage.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$3,499"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook Pro (15-inch, 2018)"
+				}
+			]
+		},
+		"height": {
+			"value": 15.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 0.61 inch (1.55 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 349.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 13.75 inches (34.93 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 240.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 9.48 inches (24.07 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1830,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 4.02 pounds (1.83 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch Bar with integrated Touch ID sensor"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-size backlit keyboard with:"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control and pressure-sensing capabilities"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-8th-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.2GHz 6-core Intel Core i7"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention a separate wireless chip."
+		},
+		"fanless": {
+			"value": null,
+			"note": "Apple's tech specs page does not describe the cooling system."
+		},
+		"thermal": {
+			"value": null,
+			"note": "No source describes the thermal system."
+		},
+		"centreStage": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+		},
+		"deskView": {
+			"value": null,
+			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+		},
+		"appleIntelligence": {
+			"value": null,
+			"note": "Apple Intelligence needs Apple silicon, and Apple's tech specs page does not mention it for this Mac."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers with high dynamic range"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three microphones"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours iTunes movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours wireless web"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 83.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 83.6-watt-hour lithium-polymer battery"
+				}
+			]
+		},
+		"fastChargeTime": {
+			"value": null,
+			"note": "Apple's tech specs page gives no time."
+		},
+		"fastChargeAdapter": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention fast charging."
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": null,
+			"note": "Apple's tech specs page does not mention Thread."
+		},
+		"externalDisplays": {
+			"value": 4,
+			"note": "Four external displays at once. Two can be 5K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to four displays with 4096-by-2304 resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "5K at 60 Hz",
+			"note": "One display can be 5K at 60Hz; two can be 4K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to two displays with 5120-by-2880 resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the available ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the available ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": false,
+			"note": "Apple lists the available ports and no MagSafe port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": null,
+			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphones."
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": null,
+			"note": "Apple's tech specs page describes macOS Mojave, which the catalogue has no Systems file for."
+		},
+		"latestOS": {
+			"value": "macOS 15",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS Sequoia"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookPro15,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: MacBookPro15,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": null,
+			"note": "Apple's identify page gives part numbers, not A model numbers."
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 15.4,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "15.4-inch (diagonal) LED-backlit display with IPS technology; 2880-by-1800 native resolution at 220 pixels per inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2880,
+						1800
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2880-by-1800 native resolution at 220 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 220,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2880-by-1800 native resolution at 220 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": null,
+					"note": "Apple's tech specs page does not state a refresh rate."
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessOutdoor": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"brightnessMinimum": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"antireflective": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"nanoTexture": {
+					"value": null,
+					"note": "Apple's tech specs page does not state this display property."
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"cutout": {
+					"value": [
+						"Bezel"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "Apple does not publish a megapixel count for this camera."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "2-2ghz-six-core-i7",
+			"name": "2.2GHz six-core Intel Core i7",
+			"specs": {
+				"memory": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB of 2400MHz DDR4 onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 32GB of memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048,
+						4096
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 512GB, 1TB, 2TB, or 4TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 3499
+					},
+					"note": "The 256GB configuration.",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$3,499"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						87
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "87W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "87W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-6ghz-six-core-i7",
+			"name": "2.6GHz six-core Intel Core i7",
+			"specs": {
+				"memory": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB of 2400MHz DDR4 onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 32GB of memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						512
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 1TB, 2TB, or 4TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": null,
+					"note": "Apple's announcement gives one starting price for the 15-inch model."
+				},
+				"powerAdapter": {
+					"value": [
+						87
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "87W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "87W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Pro is a line of Mac-branded laptop computers developed and manufactured by Apple. Introduced in 2006, it is the high-end model of the MacBook family, sitting above the ultra-portable MacBook Air, the entry-level MacBook Neo, and previously the mid-range MacBook line. As of June 2026, it is currently sold with 14-and-16-inch (360 and 410 mm) screens, all using Apple M-series chips. Before the introduction of Apple silicon in 2020, all MacBook Pro models used Intel chips. The MacBook Pro is the first laptop made by Apple to use the Apple–Intel architecture, replacing the earlier PowerBook line for professional users. It is also the first Apple laptop to use the term \"MacBook\", whi",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391034363"
+	}
+}

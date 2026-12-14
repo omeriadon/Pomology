@@ -5,12 +5,18 @@
 	"type": "chip",
 	"name": "M2",
 	"predecessor": "m1",
-	"summary": "Apple's M-series chip used in Macs and iPads from 2022, with an 8-core CPU and 8- or 10-core GPU.",
+	"summary": "Apple's M-series chip used in Macs and iPads from 2022, with an 8-core CPU and 8-, 9- or 10-core GPU.",
 	"sources": {
 		"apple-macbook-air": {
 			"title": "MacBook Air (M2, 2022) - Tech Specs",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111867",
+			"checked": "2026-12-13"
+		},
+		"apple-ipad-air": {
+			"title": "iPad Air 13-inch (M2) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/119893",
 			"checked": "2026-12-13"
 		}
 	},
@@ -67,6 +73,39 @@
 						{
 							"source": "apple-macbook-air",
 							"quote": "8-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "8-core-cpu-9-core-gpu",
+			"name": "8-core CPU, 9-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-ipad-air",
+							"quote": "8-core CPU with four performance cores and four efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "4 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-ipad-air",
+							"quote": "8-core CPU with four performance cores and four efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 9,
+					"evidence": [
+						{
+							"source": "apple-ipad-air",
+							"quote": "9-core GPU"
 						}
 					]
 				}

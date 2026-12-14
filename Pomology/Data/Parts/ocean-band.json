@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "ocean-band",
+	"type": "band",
+	"name": "Ocean Band",
+	"summary": "A tubular silicone rubber band for Apple Watch Ultra, with a titanium buckle.",
+	"sources": {
+		"apple-store": {
+			"title": "Apple Watch Bands",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/watch/bands/ocean-band",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				40,
+				42,
+				46,
+				49
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "40-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "46-mm"
+				},
+				{
+					"source": "apple-store",
+					"quote": "49-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": null,
+			"note": "Apple's store description doesn't name the material."
+		}
+	},
+	"finishes": [
+		{
+			"id": "translucent-grey",
+			"name": "Translucent Grey",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Translucent Grey Ocean Band"
+				}
+			]
+		},
+		{
+			"id": "translucent-kelp",
+			"name": "Translucent Kelp",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Translucent Kelp Ocean Band"
+				}
+			]
+		},
+		{
+			"id": "translucent-black",
+			"name": "Translucent Black",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Translucent Black Ocean Band"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Translucent Grey",
+			"asset": "Devices/Watch/Bands/Ocean Band/Translucent Grey"
+		},
+		{
+			"finish": "Translucent Kelp",
+			"asset": "Devices/Watch/Bands/Ocean Band/Translucent Kelp"
+		},
+		{
+			"finish": "Translucent Black",
+			"asset": "Devices/Watch/Bands/Ocean Band/Translucent Black"
+		}
+	]
+}
