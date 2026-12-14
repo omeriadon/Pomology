@@ -30,5 +30,6 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 ## Checks
 
 - Data: `cd Tools && bun install && bun run validate && bun test`
+- Unknown values: `cd Tools && bun run unknowns` lists every `null` left, by property.
 - Quotes: `python3 Tools/check_quotes.py` and `swift Tools/check_symbols.swift`
 - App: don't build it from the command line. Leave building to the person you're working for.

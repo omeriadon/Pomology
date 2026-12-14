@@ -169,7 +169,30 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	}
 	checkSizeGroups(entries, byID, errors);
 	checkSystems(entries, errors);
+	const unknown = unknowns(files);
+	for (const p of properties.values()) {
+		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
+	}
 	return { errors, warnings };
+}
+
+/** Every unknown value in the catalogue, by property, with where it is. */
+export function unknowns(files: Files): Map<string, string[]> {
+	const found = new Map<string, string[]>();
+	const visit = (where: string, specs: Json) => {
+		for (const [key, spec] of Object.entries<Json>(specs ?? {})) {
+			if (spec?.value !== null) continue;
+			found.set(key, [...(found.get(key) ?? []), where]);
+		}
+	};
+	for (const f of Object.values(files)) {
+		if (f.kind !== "device" && f.kind !== "part") continue;
+		visit(f.id, f.specs);
+		for (const list of [f.variants, f.screens, f.cameras, f.configurations, f.cases, f.chargingCases]) {
+			for (const item of list ?? []) visit(`${f.id} ${item.id}`, item.specs);
+		}
+	}
+	return found;
 }
 
 /** Size options of the same device share one id and display name, with distinct size labels. */
@@ -464,6 +487,12 @@ if (import.meta.main) {
 	const { errors, warnings } = validate(files);
 	for (const w of warnings) console.log(`note   ${w}`);
 	for (const e of errors) console.error(`ERROR  ${e}`);
+	// --unknown lists what's still unknown, most common first.
+	if (process.argv.includes("--unknown")) {
+		const found = [...unknowns(files)].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+		for (const [key, places] of found) console.log(`unknown  ${key} (${places.length}): ${places.join(", ")}`);
+		console.log(`${found.reduce((total, [, places]) => total + places.length, 0)} unknown values in ${found.length} properties`);
+	}
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
 	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
