@@ -52,6 +52,12 @@ test("one outside source is enough", () => {
 });
 
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.
+// Fixtures leave most values unknown so they claim nothing about a real device, so they let every property be unknown.
+// The real catalogue still checks which properties can be.
+function allowUnknown(registry: any) {
+	for (const p of registry.properties) p.nullable = true;
+}
+
 // Every value it adds is unknown, so it claims nothing about any real iPad.
 const ipadPath = "Pomology/Data/Devices/iPad/test-ipad.json";
 const pencil = "Pomology/Data/Parts/apple-pencil-usb-c.json";
@@ -59,6 +65,7 @@ const pencil = "Pomology/Data/Parts/apple-pencil-usb-c.json";
 function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	allowUnknown(registry);
 	const ipad = structuredClone(files[phone]);
 	Object.assign(ipad, { id: "test-ipad", category: "ipad", name: "Test iPad (fixture)", line: "pro" });
 	delete ipad.predecessor;
@@ -109,6 +116,22 @@ test("True Tone, colour gamut and Centre Stage apply to iPhones too", () => {
 		p.screens[0].specs.trueTone = fixtureQuote(true);
 		p.screens[0].specs.wideColour = fixtureQuote("P3");
 		p.specs.centreStage = fixtureQuote(true);
+	});
+	expect(errors).toBe("");
+});
+
+test("a property that can't be unknown rejects null", () => {
+	expect(errorsAfter((p) => (p.specs.height = { value: null, note: "Test fixture." }))).toContain("specs.height: can't be unknown");
+});
+
+test("a nullable property can be unknown", () => {
+	expect(errorsAfter((p) => (p.specs.modelIdentifier = { value: null, note: "Test fixture." }))).toBe("");
+});
+
+test("a chip can be linked without its version when a note says Apple doesn't give it", () => {
+	const errors = errorsAfter((p) => {
+		delete p.specs.chip.variant;
+		p.specs.chip.note = "Apple doesn't say which version.";
 	});
 	expect(errors).toBe("");
 });
@@ -174,6 +197,7 @@ const macPath = "Pomology/Data/Devices/Mac/test-mac.json";
 function withMac(line: string, change: (mac: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	allowUnknown(registry);
 	const desktop = ["mac-mini", "mac-studio", "mac-pro"].includes(line);
 	const formFactor = desktop ? "Desktop" : line === "imac" ? "All-in-One" : "Laptop";
 	const mac = structuredClone(files[phone]);
@@ -358,6 +382,7 @@ const testBand = (sizes: number[]) => ({
 function withWatch(change: (watch: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	allowUnknown(registry);
 	const watch = structuredClone(files[phone]);
 	Object.assign(watch, { id: "test-watch", category: "watch", name: "Test Apple Watch (fixture)", line: "series" });
 	delete watch.predecessor;
@@ -533,6 +558,7 @@ const unknown = { value: null, note: "Test fixture." };
 function withAirPods(line: string, change: (airpods: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
+	allowUnknown(registry);
 	const airpods = structuredClone(files[phone]);
 	Object.assign(airpods, { id: "test-airpods", category: "airpods", name: "Test AirPods (fixture)", line, screens: [], cameras: [] });
 	delete airpods.predecessor;

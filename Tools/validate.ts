@@ -91,7 +91,10 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 				if (!scopes.includes(property.scope)) errors.push(`${at}: belongs on a ${property.scope}, not a ${scopes[0]}`);
 				const reason = doesNotApply(property);
 				if (reason) errors.push(`${at}: ${reason}`);
-				if (spec.value === null) continue;
+				if (spec.value === null) {
+					if (!property.nullable) errors.push(`${at}: can't be unknown. Find the value, or mark "${key}" nullable in properties.json if Apple doesn't publish it for every device`);
+					continue;
+				}
 				checkEvidence(at, spec.evidence);
 				const problem = typeProblem(property, spec.value);
 				if (problem) errors.push(`${at}: ${problem}`);
@@ -114,7 +117,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (!needsAll) return;
 			for (const p of properties.values()) {
 				if (scopes.includes(p.scope) && !p.optional && !doesNotApply(p) && !(p.key in specs)) {
-					errors.push(`${where}: "${p.key}" is missing. Use null with a note if it's unknown`);
+					errors.push(`${where}: "${p.key}" is missing.${p.nullable ? " Use null with a note if it's unknown" : ""}`);
 				}
 			}
 		};

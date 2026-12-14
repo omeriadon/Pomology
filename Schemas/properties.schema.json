@@ -155,6 +155,10 @@
 						"type": "boolean",
 						"description": "Lets a number be 0 and a list of numbers be empty, for counts such as ports and for configure-to-order options a Mac doesn't have."
 					},
+					"nullable": {
+						"type": "boolean",
+						"description": "Lets a value be null, meaning unknown, with a note saying why. Only for specs Apple doesn't publish for every device, or that wait on something the catalogue doesn't have yet. Leave out, so null is an error, whenever every device has a known value."
+					},
 					"help": {
 						"type": "string",
 						"minLength": 1

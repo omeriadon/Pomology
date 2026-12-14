@@ -103,7 +103,8 @@
 			"type": "date",
 			"scope": "device",
 			"section": "overview",
-			"level": "simple"
+			"level": "simple",
+			"nullable": true
 		},
 		{
 			"key": "discontinued",
@@ -113,6 +114,7 @@
 			"section": "overview",
 			"level": "advanced",
 			"optional": true,
+			"nullable": true,
 			"help": "Only for devices Apple no longer sells new."
 		},
 		{
@@ -123,6 +125,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
+			"nullable": true,
 			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with."
 		},
 		{
@@ -136,6 +139,7 @@
 				"ipad"
 			],
 			"better": "lower",
+			"nullable": true,
 			"help": "Starting price of the Wi-Fi + Cellular model on release, for the smallest storage size. Keyed by currency code."
 		},
 		{
@@ -327,6 +331,7 @@
 				"IP54",
 				"IP57"
 			],
+			"nullable": true,
 			"help": "The earbuds' rating. Each charging case has its own. Unknown when Apple gives none."
 		},
 		{
@@ -363,7 +368,8 @@
 				"Aluminium",
 				"Stainless Steel",
 				"Titanium"
-			]
+			],
+			"nullable": true
 		},
 		{
 			"key": "backMaterial",
@@ -392,7 +398,8 @@
 			"options": [
 				"IP67",
 				"IP68"
-			]
+			],
+			"nullable": true
 		},
 		{
 			"key": "waterDepth",
@@ -406,7 +413,8 @@
 				"ipad"
 			],
 			"better": "higher",
-			"unit": "m"
+			"unit": "m",
+			"nullable": true
 		},
 		{
 			"key": "waterResistance",
@@ -432,7 +440,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "diveCertified",
@@ -445,6 +454,7 @@
 				"watch"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Whether Apple says it's certified to EN 13319 as a dive accessory."
 		},
 		{
@@ -510,7 +520,8 @@
 			"formFactors": [
 				"Laptop"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "forceTouchTrackpad",
@@ -525,7 +536,8 @@
 			"formFactors": [
 				"Laptop"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "screenSize",
@@ -573,7 +585,8 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "ppi"
+			"unit": "ppi",
+			"nullable": true
 		},
 		{
 			"key": "refreshRate",
@@ -584,6 +597,7 @@
 			"level": "advanced",
 			"better": "higher",
 			"unit": "Hz",
+			"nullable": true,
 			"help": "Leave unknown where Apple gives no maximum. Don't assume 60. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
@@ -597,7 +611,8 @@
 				"iphone",
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "brightnessTypical",
@@ -613,7 +628,8 @@
 				"homeview"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"nullable": true
 		},
 		{
 			"key": "brightnessHDR",
@@ -628,7 +644,8 @@
 				"mac"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"nullable": true
 		},
 		{
 			"key": "brightnessOutdoor",
@@ -642,7 +659,8 @@
 				"mac"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"nullable": true
 		},
 		{
 			"key": "brightnessMinimum",
@@ -652,7 +670,8 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "lower",
-			"unit": "nits"
+			"unit": "nits",
+			"nullable": true
 		},
 		{
 			"key": "brightnessPeak",
@@ -678,7 +697,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "antireflective",
@@ -687,7 +707,8 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "cover",
@@ -699,6 +720,7 @@
 			"categories": [
 				"iphone"
 			],
+			"nullable": true,
 			"help": "What protects the screen, such as Ceramic Shield 2."
 		},
 		{
@@ -735,7 +757,8 @@
 				"sRGB",
 				"P3"
 			],
-			"optional": true
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "trueTone",
@@ -745,7 +768,8 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "higher",
-			"optional": true
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "fullyLaminated",
@@ -757,7 +781,8 @@
 			"categories": [
 				"ipad"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "nanoTexture",
@@ -771,6 +796,7 @@
 				"mac"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Whether any configuration offers it. Say which ones in note."
 		},
 		{
@@ -792,6 +818,7 @@
 				"Hole Punch",
 				"Bezel"
 			],
+			"nullable": true,
 			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
 		},
 		{
@@ -817,7 +844,8 @@
 				"watch"
 			],
 			"better": "higher",
-			"unit": "GB"
+			"unit": "GB",
+			"nullable": true
 		},
 		{
 			"key": "storage",
@@ -847,6 +875,7 @@
 				"ipad"
 			],
 			"linksTo": "modem",
+			"nullable": true,
 			"help": "iPads: the modem in the Wi-Fi + Cellular model."
 		},
 		{
@@ -863,6 +892,7 @@
 				"watch"
 			],
 			"linksTo": "wireless",
+			"nullable": true,
 			"help": "Apple's own networking chip, such as N1."
 		},
 		{
@@ -877,7 +907,8 @@
 				"watch",
 				"homepod"
 			],
-			"linksTo": "ultraWideband"
+			"linksTo": "ultraWideband",
+			"nullable": true
 		},
 		{
 			"key": "thermal",
@@ -891,7 +922,8 @@
 				"ipad",
 				"mac"
 			],
-			"linksTo": "thermal"
+			"linksTo": "thermal",
+			"nullable": true
 		},
 		{
 			"key": "fanless",
@@ -903,6 +935,7 @@
 			"categories": [
 				"mac"
 			],
+			"nullable": true,
 			"help": "True when Apple describes a fanless design."
 		},
 		{
@@ -918,7 +951,8 @@
 				"mac",
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "memory",
@@ -950,6 +984,7 @@
 			"section": "performance",
 			"level": "simple",
 			"unit": "GB",
+			"nullable": true,
 			"help": "Every SSD size in Apple's standard configurations with this chip. 1TB is 1024. Empty only for a chip version that's configure-to-order only.",
 			"allowNone": true
 		},
@@ -972,6 +1007,7 @@
 			"section": "performance",
 			"level": "simple",
 			"better": "lower",
+			"nullable": true,
 			"help": "Price on release of the cheapest standard configuration with this chip. Keyed by currency code."
 		},
 		{
@@ -994,7 +1030,8 @@
 			"section": "cameras",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "MP"
+			"unit": "MP",
+			"nullable": true
 		},
 		{
 			"key": "cameraVideo",
@@ -1039,7 +1076,8 @@
 				"iphone",
 				"ipad"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "macro",
@@ -1066,6 +1104,7 @@
 			],
 			"better": "higher",
 			"unit": "fps",
+			"nullable": true,
 			"help": "Highest standard 4K recording rate."
 		},
 		{
@@ -1079,7 +1118,8 @@
 				"iphone",
 				"ipad"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "spatialVideo",
@@ -1104,6 +1144,7 @@
 				"ipad"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Front camera on the long edge."
 		},
 		{
@@ -1124,7 +1165,8 @@
 				"All-in-One"
 			],
 			"better": "higher",
-			"optional": true
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "deskView",
@@ -1141,6 +1183,7 @@
 				"All-in-One"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Desk View from the built-in camera, as Apple lists under Camera. Desk View through an iPhone doesn't count."
 		},
 		{
@@ -1184,6 +1227,7 @@
 				"All-in-One"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists."
 		},
 		{
@@ -1208,6 +1252,7 @@
 			"categories": [
 				"airpods"
 			],
+			"nullable": true,
 			"help": "As Apple describes it, such as custom high dynamic range amplifier."
 		},
 		{
@@ -1449,6 +1494,7 @@
 			],
 			"better": "higher",
 			"unit": "hours",
+			"nullable": true,
 			"help": "Apple's figure for this model in Low Power Mode."
 		},
 		{
@@ -1463,6 +1509,7 @@
 			],
 			"better": "higher",
 			"unit": "mAh",
+			"nullable": true,
 			"help": "For the Australian model."
 		},
 		{
@@ -1482,6 +1529,7 @@
 			],
 			"better": "lower",
 			"unit": "min",
+			"nullable": true,
 			"help": "Fastest wired time Apple quotes."
 		},
 		{
@@ -1496,6 +1544,7 @@
 			],
 			"better": "lower",
 			"unit": "min",
+			"nullable": true,
 			"help": "Apple's fast-charge time from 0 to 80%."
 		},
 		{
@@ -1515,6 +1564,7 @@
 				"Laptop"
 			],
 			"unit": "W",
+			"nullable": true,
 			"help": "Smallest adapter needed for the time above."
 		},
 		{
@@ -1611,6 +1661,7 @@
 				"watch"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "The hardware only. Whether the feature is turned on depends on the region, so say so in note if Apple mentions it."
 		},
 		{
@@ -1625,7 +1676,8 @@
 				"homepod",
 				"homeview"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "depthGauge",
@@ -1637,7 +1689,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "depthGaugeRange",
@@ -1664,7 +1717,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "compass",
@@ -1676,7 +1730,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "altimeter",
@@ -1700,7 +1755,8 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "powerAdapter",
@@ -1757,6 +1813,7 @@
 			],
 			"better": "higher",
 			"unit": "hours",
+			"nullable": true,
 			"help": "Apple's figure on one charge."
 		},
 		{
@@ -1847,7 +1904,8 @@
 			"scope": "chargingCase",
 			"section": "chargingCase",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "chargingCaseUltraWideband",
@@ -1893,7 +1951,8 @@
 			"section": "chargingCase",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "hours"
+			"unit": "hours",
+			"nullable": true
 		},
 		{
 			"key": "chargingCaseWeight",
@@ -1961,6 +2020,7 @@
 				"airpods"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Detects when they're being worn. AirPods Max: Apple's optical and position sensors count."
 		},
 		{
@@ -1985,7 +2045,8 @@
 			"categories": [
 				"airpods"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "gyroscope",
@@ -1997,7 +2058,8 @@
 			"categories": [
 				"airpods"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "heartRateSensor",
@@ -2041,7 +2103,8 @@
 				"mac"
 			],
 			"better": "higher",
-			"unit": "Gbps"
+			"unit": "Gbps",
+			"nullable": true
 		},
 		{
 			"key": "wifi",
@@ -2088,6 +2151,7 @@
 				"airpods"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Nearby Apple devices can help find them, not only your own devices."
 		},
 		{
@@ -2120,7 +2184,8 @@
 				"appletv",
 				"homeview"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "sim",
@@ -2138,6 +2203,7 @@
 				"nano-SIM",
 				"eSIM"
 			],
+			"nullable": true,
 			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular model takes."
 		},
 		{
@@ -2155,6 +2221,7 @@
 				"L1",
 				"L1 and L5"
 			],
+			"nullable": true,
 			"help": "L1 and L5 is Apple's precision dual-frequency GPS."
 		},
 		{
@@ -2173,7 +2240,8 @@
 				"Roadside Assistance",
 				"Find My",
 				"Messages"
-			]
+			],
+			"nullable": true
 		},
 		{
 			"key": "externalDisplays",
@@ -2187,6 +2255,7 @@
 				"mac"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "How many external displays Apple says it supports at once. Macs: the most Apple lists for this chip, with the other arrangements in note."
 		},
 		{
@@ -2200,6 +2269,7 @@
 				"ipad",
 				"mac"
 			],
+			"nullable": true,
 			"help": "The highest Apple lists, such as 6K at 60 Hz."
 		},
 		{
@@ -2298,6 +2368,7 @@
 				"mac"
 			],
 			"optional": true,
+			"nullable": true,
 			"help": "Only with an HDMI port. The highest Apple lists, such as 8K at 60 Hz."
 		},
 		{
@@ -2350,6 +2421,7 @@
 				"mac"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Apple's advanced support for high-impedance headphones on the headphone jack."
 		},
 		{
@@ -2397,6 +2469,7 @@
 				"ipad"
 			],
 			"linksTo": "pencil",
+			"nullable": true,
 			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note."
 		},
 		{
@@ -2422,7 +2495,8 @@
 			"categories": [
 				"ipad"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "keyboards",
@@ -2435,6 +2509,7 @@
 				"ipad"
 			],
 			"linksTo": "keyboard",
+			"nullable": true,
 			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
 		},
 		{
@@ -2448,6 +2523,7 @@
 				"watch"
 			],
 			"linksTo": "band",
+			"nullable": true,
 			"help": "Every Apple band that Apple says fits this case size."
 		},
 		{
@@ -2478,7 +2554,8 @@
 				"iphone",
 				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "launchOS",
@@ -2493,6 +2570,7 @@
 				"mac",
 				"watch"
 			],
+			"nullable": true,
 			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1, iPadOS 26 or watchOS 26."
 		},
 		{
@@ -2523,6 +2601,7 @@
 				"mac",
 				"watch"
 			],
+			"nullable": true,
 			"help": "Such as iPhone18,1, iPad16,3 or Watch7,1."
 		},
 		{
@@ -2532,6 +2611,7 @@
 			"scope": "device",
 			"section": "more",
 			"level": "advanced",
+			"nullable": true,
 			"help": "Models sold in Australia. iPads: Wi-Fi and Wi-Fi + Cellular models together. Watches: every case in this size. AirPods: the earbuds or headphones. Each charging case has its own."
 		},
 		{
@@ -2580,6 +2660,7 @@
 				"Ceramic Shield 2",
 				"Sapphire Crystal"
 			],
+			"nullable": true,
 			"help": "What covers the display, such as Ion-X glass, Ceramic Shield 2 or sapphire crystal."
 		},
 		{
@@ -2599,6 +2680,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
+			"nullable": true,
 			"help": "Starting price on release for this case, with the cheapest band. Keyed by currency code."
 		},
 		{
@@ -2608,7 +2690,8 @@
 			"scope": "chip",
 			"section": "performance",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "cpuLayout",
@@ -2616,7 +2699,8 @@
 			"type": "text",
 			"scope": "chip",
 			"section": "performance",
-			"level": "advanced"
+			"level": "advanced",
+			"nullable": true
 		},
 		{
 			"key": "gpuCores",
@@ -2626,6 +2710,7 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher",
+			"nullable": true,
 			"help": "Put this on variants only if the same chip ships with different counts."
 		},
 		{
@@ -2634,7 +2719,8 @@
 			"type": "text",
 			"scope": "chip",
 			"section": "performance",
-			"level": "advanced"
+			"level": "advanced",
+			"nullable": true
 		},
 		{
 			"key": "rayTracing",
@@ -2643,7 +2729,8 @@
 			"scope": "chip",
 			"section": "performance",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "memoryBandwidth",
@@ -2653,7 +2740,8 @@
 			"section": "performance",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "GB/s"
+			"unit": "GB/s",
+			"nullable": true
 		},
 		{
 			"key": "pressureSensitivity",
@@ -2662,7 +2750,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "tiltSensitivity",
@@ -2671,7 +2760,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "hover",
@@ -2681,6 +2771,7 @@
 			"section": "pencil",
 			"level": "advanced",
 			"better": "higher",
+			"nullable": true,
 			"help": "The iPad has to support hover too."
 		},
 		{
@@ -2690,7 +2781,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "squeeze",
@@ -2699,7 +2791,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "barrelRoll",
@@ -2708,7 +2801,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "hapticFeedback",
@@ -2717,7 +2811,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "findMy",
@@ -2726,7 +2821,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "magneticAttachment",
@@ -2735,7 +2831,8 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "pencilCharging",
@@ -2776,6 +2873,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
+			"nullable": true,
 			"help": "As Apple describes it, such as replaceable tip."
 		},
 		{
@@ -2795,6 +2893,7 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"better": "higher",
+			"nullable": true,
 			"help": "Needs a trackpad."
 		},
 		{
@@ -2813,7 +2912,8 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "passThroughCharging",
@@ -2854,6 +2954,7 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
+			"nullable": true,
 			"help": "Every language layout Apple sells in Australia, as Apple names them."
 		},
 		{
@@ -2900,6 +3001,7 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
+			"nullable": true,
 			"help": "The outside, palm rest and keys, as Apple names them."
 		},
 		{
@@ -2910,6 +3012,7 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"unit": "mm",
+			"nullable": true,
 			"help": "Closed, without the iPad."
 		},
 		{
@@ -2920,6 +3023,7 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"unit": "mm",
+			"nullable": true,
 			"help": "Closed, without the iPad."
 		},
 		{
@@ -2930,6 +3034,7 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"unit": "mm",
+			"nullable": true,
 			"help": "Closed, without the iPad."
 		},
 		{
@@ -2948,7 +3053,8 @@
 			"type": "text",
 			"scope": "band",
 			"section": "bands",
-			"level": "advanced"
+			"level": "advanced",
+			"nullable": true
 		},
 		{
 			"key": "accessoryConnection",
@@ -2979,7 +3085,8 @@
 			"type": "date",
 			"scope": "product",
 			"section": "overview",
-			"level": "simple"
+			"level": "simple",
+			"nullable": true
 		},
 		{
 			"key": "productReleased",
@@ -2987,7 +3094,8 @@
 			"type": "date",
 			"scope": "product",
 			"section": "overview",
-			"level": "simple"
+			"level": "simple",
+			"nullable": true
 		},
 		{
 			"key": "productDiscontinued",
@@ -3007,6 +3115,7 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
+			"nullable": true,
 			"help": "Price on release. Keyed by currency code."
 		},
 		{
@@ -3017,7 +3126,8 @@
 			"section": "design",
 			"level": "advanced",
 			"better": "lower",
-			"unit": "g"
+			"unit": "g",
+			"nullable": true
 		},
 		{
 			"key": "productModelNumbers",
@@ -3026,6 +3136,7 @@
 			"scope": "product",
 			"section": "more",
 			"level": "advanced",
+			"nullable": true,
 			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
 		},
 		{
@@ -3039,6 +3150,7 @@
 				"homepod",
 				"homeview"
 			],
+			"nullable": true,
 			"help": "As Apple describes it, such as a 4-inch high-excursion woofer."
 		},
 		{
@@ -3096,7 +3208,8 @@
 				"homepod",
 				"homeview"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "roomSensing",
@@ -3109,6 +3222,7 @@
 				"homepod"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Adjusts the sound to where the speaker stands."
 		},
 		{
@@ -3148,6 +3262,7 @@
 				"homepod"
 			],
 			"better": "higher",
+			"nullable": true,
 			"help": "Works as a surround speaker with Apple TV 4K."
 		},
 		{
@@ -3176,7 +3291,8 @@
 				"homeview",
 				"appletv"
 			],
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "maxResolution",

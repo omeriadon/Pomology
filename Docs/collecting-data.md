@@ -29,13 +29,14 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomolog
 
 - Every known value needs evidence: a source from the file's `sources` list and the short, exact text that supports it. Don't reword quotes.
 - Unknown is `null` with a short `note` saying why. Never fill a gap from memory, or because a similar model has it.
+- Only properties marked `nullable` in `properties.json` can be unknown. Every other property needs a known value on every device it applies to, and the validator fails on `null`. Mark a property `nullable` only when Apple doesn't publish it for every device, and remove the mark once no file needs it.
 - `false` means a source shows the device doesn't have the feature. There's one shortcut: if a yes/no feature has its own row on Apple's compare page and this device's cell is blank, use `false` and quote it as `(blank) LiDAR Scanner`. A blank cell for anything other than a yes/no feature is unknown.
 - For links, `"none"` means a source shows the device doesn't have that part. Otherwise use `null`.
 - Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page. So is each iPad size, such as iPad Pro 11-inch (M5) and iPad Pro 13-inch (M5), and each Apple Watch case size.
 - Size options of the same device share a `sizeGroup` (`id`, `name`, `label` and optional `order`), so the app merges them into one device while keeping each size's own file, model identifier, tech specs page and hardware differences.
 - Use Australian models, prices and dates. If something differs by region, say so in `note`.
 - `1TB` is `1024` GB. "USB 2" is `0.48` Gbps and "USB 3 (up to 10 Gbps)" is `10`.
-- If the same chip ships with different CPU or GPU core counts, give it `variants` and name the right one in the device's `chip` value (Macs name it in `configurations` instead). Otherwise put the counts in the chip's own `specs`. Variant ids are `<n>-core-gpu` when only the GPU differs, and `<n>-core-cpu-<n>-core-gpu` otherwise, and always for M-series chips. Check the variants a part already has before adding one.
+- If the same chip ships with different CPU or GPU core counts, give it `variants` and name the right one in the device's `chip` value (Macs name it in `configurations` instead). Otherwise put the counts in the chip's own `specs`. Variant ids are `<n>-core-gpu` when only the GPU differs, and `<n>-core-cpu-<n>-core-gpu` otherwise, and always for M-series chips. Check the variants a part already has before adding one. If Apple names the chip but not which version a device has, link the chip without a `variant` and say so in `note`.
 - "Doesn't have it" still needs evidence. For a port or slot that isn't there, use `false`, `0` or `[]` and quote Apple's list of the ports it does have, with a `note`.
 - Apple gives some sizes in cm and kg. `height`, `width` and `depth` are mm, and `weight` is g. Quote the text as Apple prints it.
 - The enclosure material is often only in the environment section of a tech specs page, such as "100% recycled aluminium in the enclosure".
