@@ -1,15 +1,17 @@
 import Defaults
 import SwiftUI
 
-enum Route: Hashable {
+nonisolated enum Route: Hashable, Codable {
 	case device(String)
 	case part(String)
 	case system(String)
 	case settings
 	case about
+	/// A list of every part of one kind: chips, accessories or watch bands.
+	case kind(Part.Kind)
 }
 
-enum AppTab: Hashable {
+nonisolated enum AppTab: String, Hashable, Codable {
 	case devices, software, collection, more
 }
 
@@ -34,7 +36,16 @@ final class Browser {
 	static let maximumCompared = 3
 	private static let maximumRemembered = 50
 
-	var tab = AppTab.devices
+	/// The open tab. Saved on this device, so the app relaunches where you left it.
+	var tab = Defaults[.navigation].tab {
+		didSet { saveNavigation() }
+	}
+
+	/// What each tab has pushed, oldest first. Saved alongside the tab.
+	private var paths = Defaults[.navigation].paths {
+		didSet { saveNavigation() }
+	}
+
 	var sidebarSelection: SidebarDestination? = .category(Defaults[.deviceCategory]) {
 		didSet {
 			if case let .category(selected) = sidebarSelection { category = selected }
@@ -72,6 +83,18 @@ final class Browser {
 		history.append(place)
 		if history.count > Self.maximumRemembered { history.removeFirst(history.count - Self.maximumRemembered) }
 		historyPosition = history.count - 1
+	}
+
+	/// The stack for one tab. Pass it to a `NavigationStack`, and every link pushed there is kept.
+	func path(for tab: AppTab) -> Binding<[Route]> {
+		Binding(
+			get: { self.paths[tab] ?? [] },
+			set: { self.paths[tab] = $0.isEmpty ? nil : $0 }
+		)
+	}
+
+	private func saveNavigation() {
+		Defaults[.navigation] = SavedNavigation(tab: tab, paths: paths)
 	}
 
 	func goBack() {
@@ -114,6 +137,9 @@ final class Browser {
 				return current == column ? nil : column
 			case .settings, .about:
 				return current == .more ? nil : .more
+			case let .kind(kind):
+				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind)
+				return current == column ? nil : column
 		}
 	}
 

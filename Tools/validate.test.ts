@@ -54,7 +54,7 @@ test("one outside source is enough", () => {
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown, so it claims nothing about any real iPad.
 const ipadPath = "Pomology/Data/Devices/iPad/test-ipad.json";
-const pencil = "Pomology/Data/Parts/apple-pencil-usb-c.json";
+const pencil = "Pomology/Data/Parts/Pencils/apple-pencil-usb-c.json";
 
 function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
@@ -92,8 +92,9 @@ const testKeyboard = () => ({
 	type: "keyboard",
 	name: "Test Keyboard (fixture)",
 	summary: "Test fixture.",
-	sources: { "apple-specs": { title: "Test fixture", publisher: "Apple", url: "https://www.apple.com/au/", checked: "2026-12-12" } },
+			sources: { "apple-specs": { title: "Test fixture", publisher: "Apple", url: "https://www.apple.com/au/", checked: "2026-12-12" } },
 	specs: { trackpad: fixtureQuote(true) },
+	images: [{ asset: "Devices/Keyboards/Magic Keyboard for iPad Air 11-inch/White" }],
 });
 
 test("an iPad can list a keyboard", () => {
@@ -235,7 +236,7 @@ test("a Mac can have no USB-A ports and no Ethernet", () => {
 
 const macMistakes: [string, string, (mac: any, files: any) => void, string][] = [
 	["an iPhone-only property on a Mac", "macbook-air", (m) => (m.specs.magSafe = fixtureQuote(true)), "only for iphone, not mac"],
-	["iPhone, iPad and Apple Watch memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, watch, not mac"],
+	["iPhone, iPad, Apple Watch and Vision memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, watch, vision, not mac"],
 	["a laptop-only property on a desktop", "mac-mini", (m) => (m.specs.batteryEnergy = fixtureQuote(50)), "only for Laptop Macs, not Desktop"],
 	["a missing laptop property", "macbook-air", (m) => delete m.specs.batteryEnergy, '"batteryEnergy" is missing'],
 	["a missing Mac property", "mac-studio", (m) => delete m.specs.thunderboltPorts, '"thunderboltPorts" is missing'],
@@ -411,7 +412,7 @@ test("Wi-Fi 4 is a valid choice for an iPhone too", () => {
 
 const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	["an iPhone-only property on an Apple Watch", (w) => (w.specs.magSafe = fixtureQuote(true)), "only for iphone, not watch"],
-	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, not watch"],
+	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, homeview, not watch"],
 	["a missing Apple Watch property", (w) => delete w.specs.waterResistance, '"waterResistance" is missing'],
 	["a missing Apple Watch screen property", (w) => delete w.screens[0].specs.displayArea, '"displayArea" is missing'],
 	["a missing case property", (w) => delete w.cases[0].specs.caseWeight, '"caseWeight" is missing'],
@@ -475,6 +476,7 @@ function withKeyboard(change: (keyboard: any, ipad: any, files: any) => void) {
 			productModelNumbers: fixtureQuote(["A0000"]),
 		});
 		(keyboard as any).finishes = [{ id: "white", name: "White", evidence: [{ source: "apple-specs", quote: "Test fixture." }] }];
+		(keyboard as any).images = [{ finish: "White", asset: "Devices/Keyboards/Magic Keyboard for iPad Air 11-inch/White" }];
 		files[keyboardPath] = keyboard;
 		ipad.screens[0].specs.screenSize = fixtureQuote(11);
 		ipad.screens[0].specs.pixelDensity = { value: null, note: "Test fixture." };
@@ -495,6 +497,7 @@ test("an Apple Pencil can have product facts and colours", () => {
 			pencilDiameter: fixtureQuote(8),
 		});
 		files[pencil].finishes = [{ id: "white", name: "White", evidence: [{ source: "apple-specs", quote: "Test fixture." }] }];
+		files[pencil].images = [{ finish: "White", asset: "Devices/Pencils/Apple Pencil Pro/Product" }];
 	});
 	expect(errors).toBe("");
 });
@@ -508,7 +511,7 @@ const productMistakes: [string, (keyboard: any, ipad: any, files: any) => void, 
 	["a device property on a keyboard", (k) => (k.specs.released = fixtureQuote("2026-01-02")), "belongs on a device, not a keyboard"],
 	["a keyboard property on an Apple Pencil", (_, __, files) => (files[pencil].specs.keyTravel = fixtureQuote(1)), "belongs on a keyboard, not a pencil"],
 	["a colour with an unlisted source", (k) => (k.finishes[0].evidence[0].source = "nope"), 'no source called "nope"'],
-	["colours on a chip", (_, __, files) => (files["Pomology/Data/Parts/a19-pro.json"].finishes = [{ id: "white", name: "White", evidence: [{ source: "x", quote: "y" }] }]), "a19-pro.json"],
+	["colours on a chip", (_, __, files) => (files["Pomology/Data/Parts/Chips/a19-pro.json"].finishes = [{ id: "white", name: "White", evidence: [{ source: "x", quote: "y" }] }]), "a19-pro.json"],
 ];
 
 for (const [name, change, message] of productMistakes) {
@@ -589,7 +592,7 @@ const airpodsMistakes: [string, string, (a: any, files: any) => void, string][] 
 	["AirPods Max with a charging case", "max", (a) => (a.chargingCases = [{ id: "case", name: "Case", specs: {} }]), "AirPods Max have no charging case"],
 	["a screen on AirPods", "pro", (a, files) => (a.screens = structuredClone(files[phone].screens)), "/screens"],
 	["an iPhone line on AirPods", "pro", (a) => (a.line = "pro-max"), "/line"],
-	["an iPhone property on AirPods", "pro", (a) => (a.specs.ram = fixtureQuote(8)), "only for iphone, ipad, watch, not airpods"],
+	["an iPhone property on AirPods", "pro", (a) => (a.specs.ram = fixtureQuote(8)), "only for iphone, ipad, watch, vision, not airpods"],
 	["ear tips on open AirPods", "standard", (a) => (a.specs.earTipSizes = fixtureQuote(["M"])), "only for airpods pro, not airpods standard"],
 	["a charging port on AirPods with a case", "pro", (a) => (a.specs.chargingPort = fixtureQuote("USB-C")), "only for airpods max"],
 	["a missing charging case property", "pro", (a) => delete a.chargingCases[0].specs.chargingCaseMagSafe, '"chargingCaseMagSafe" is missing'],
@@ -716,3 +719,58 @@ test("catches two images for one finish", () => {
 	files[airpodsMax].images[1].finish = "Midnight";
 	expect(validate(files).errors.join("\n")).toContain("two images for one finish");
 });
+
+// Parts. Apple Pencils, keyboards and accessories each have a photo, and a keyboard has one for each colour.
+const pencilPart = "Pomology/Data/Parts/Pencils/apple-pencil-pro.json";
+const keyboardPart = "Pomology/Data/Parts/Keyboards/magic-keyboard-for-ipad-air-11-inch-m3.json";
+
+function errorsAfterPart(path: string, change: (part: any) => void) {
+	const files = structuredClone(original);
+	change(files[path]);
+	return validate(files).errors.join("\n");
+}
+
+test("catches a part with no photo", () => {
+	expect(errorsAfterPart(pencilPart, (p) => delete p.images)).toContain("no photo");
+});
+
+test("catches a part photo that isn't there", () => {
+	expect(errorsAfterPart(keyboardPart, (p) => (p.images[0].asset = "Devices/Keyboards/Nowhere/White"))).toContain("no imageset");
+});
+
+test("catches a colour with no part photo", () => {
+	expect(errorsAfterPart(keyboardPart, (p) => p.images.shift())).toContain("no image for the White finish");
+});
+
+test("catches a finish on a part sold in one colour", () => {
+	expect(errorsAfterPart(pencilPart, (p) => (p.images[0].finish = "White"))).toContain("isn't a finish");
+});
+
+test("catches two photos for one colourless part", () => {
+	expect(errorsAfterPart(pencilPart, (p) => p.images.push({ asset: "Devices/Pencils/Apple Pencil Pro/Product" }))).toContain(
+		"one image is enough when there are no finishes",
+	);
+});
+
+// Band families, as Tools/extract_bands.py writes them.
+const family = "Pomology/Data/Parts/Bands/Apple/sport-band.json";
+
+function errorsAfterChart(change: (part: any) => void) {
+	const files = structuredClone(original);
+	change(files[family]);
+	return validate(files).errors.join("\n");
+}
+
+const chartMistakes: [string, (p: any) => void, string][] = [
+	["a band image that isn't there", (p) => (p.chart.bands[0].image = "Devices/Watch/Bands/Chart/sport-band/nope"), "no imageset"],
+	["a store photo that isn't there", (p) => (p.images[0].asset = "Devices/Watch/Bands/Sport Band/Nope"), "no imageset"],
+	["two chart bands with one id", (p) => (p.chart.bands[1].id = p.chart.bands[0].id), "share an id"],
+	["a match to a colour that isn't there", (p) => (p.chart.bands[0].storeFinish = "nope"), "isn't a finish"],
+	["a chart without its source", (p) => delete p.sources.bandbreite, "no source called"],
+	["a band marked as not carbon neutral", (p) => (p.chart.bands[0].carbonNeutral = false), "carbonNeutral"],
+	["a chart on a part that isn't a band", (p) => (p.type = "accessory"), "must NOT"],
+];
+
+for (const [name, change, message] of chartMistakes) {
+	test(`catches ${name}`, () => expect(errorsAfterChart(change)).toContain(message));
+}

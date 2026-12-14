@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard-usb-c",
+	"type": "accessory",
+	"name": "Magic Keyboard (USB-C)",
+	"summary": "A wireless Mac keyboard with full-height function keys, a built-in battery and a USB-C port.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard (USB‑C) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121955",
+			"checked": "2026-12-13"
+		},
+		"apple-store": {
+			"title": "Magic Keyboard — US English",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MXCL3ZA/A/magic-keyboard-usb-c-us-english",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": null,
+			"note": "Apple's tech specs page gives only the year, 2024."
+		},
+		"productReleased": {
+			"value": null,
+			"note": "Apple's tech specs page gives only the year, 2024."
+		},
+		"productWeight": {
+			"value": 239,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 239 g (0.53 pound)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page gives no model numbers."
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth®"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB‑C port"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 149
+			},
+			"note": "Apple's price in December 2026.",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "A$149.00"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Keyboard (USB-C)/Product"
+		}
+	]
+}

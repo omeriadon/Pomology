@@ -17,6 +17,12 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (9th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -503,8 +509,15 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-10-2-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "support for Apple Pencil (1st generation) and Smart Keyboard"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 15",
@@ -572,8 +585,8 @@
 				},
 				"resolution": {
 					"value": [
-						2160,
-						1620
+						1620,
+						2160
 					],
 					"evidence": [
 						{
@@ -613,8 +626,13 @@
 					"note": "Apple doesn't list a minimum brightness for this iPad."
 				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's page for this iPad lists only a fingerprint-resistant oleophobic coating."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) Antireflective coating"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Retina",
@@ -626,8 +644,13 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't give a colour gamut."
+					"value": "sRGB",
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "sRGB"
+						}
+					]
 				},
 				"trueTone": {
 					"value": true,
@@ -639,8 +662,13 @@
 					]
 				},
 				"fullyLaminated": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't say whether the display is laminated."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) Fully laminated display"
+						}
+					]
 				},
 				"nanoTexture": {
 					"value": null,

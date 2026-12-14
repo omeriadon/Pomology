@@ -5,6 +5,7 @@
 	"category": "mac",
 	"name": "MacBook Air (13-inch, M1)",
 	"line": "macbook-air",
+	"predecessor": "macbook-air-13-inch-2020",
 	"images": [
 		{
 			"finish": "Gold",
@@ -457,8 +458,13 @@
 			"note": "Apple's identify page gives part numbers, not A model numbers."
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Not specified on the M1 MacBook Air technical specifications page."
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence is available in beta on all Mac models with M1 and later"
+				}
+			]
 		}
 	},
 	"screens": [

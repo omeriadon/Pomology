@@ -15,6 +15,16 @@ nonisolated extension Defaults.Keys {
 	static let showsRail = Key<Bool>("showsRail", default: true, iCloud: true)
 	static let showsWikipedia = Key<Bool>("showsWikipedia", default: true, iCloud: true)
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
+	static let bandsThreeAcross = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
+
+	/// Which tab is open and what each tab has pushed. Deliberately not iCloud, so it stays on this device.
+	static let navigation = Key<SavedNavigation>("navigation", default: SavedNavigation())
+}
+
+/// Restored at launch so the app comes back on the same tab, with each tab's screens still open.
+nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
+	var tab: AppTab = .devices
+	var paths: [AppTab: [Route]] = [:]
 }
 
 nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Serializable {

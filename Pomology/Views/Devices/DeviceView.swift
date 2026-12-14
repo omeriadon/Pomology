@@ -62,8 +62,7 @@ struct DeviceView: View {
 				}
 			}
 		}
-		.navigationTitle(group?.name ?? active.name)
-		.toolbarTitleDisplayMode(.inline)
+		.toolbarTitleView(group?.name ?? active.name)
 		.toolbar { actions }
 		.haptic(.selection, trigger: selectedID)
 		.sheet(item: $owningDevice) { device in

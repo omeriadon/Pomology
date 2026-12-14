@@ -1,0 +1,212 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard-for-ipad-pro-11-inch-a12z",
+	"type": "keyboard",
+	"name": "Magic Keyboard for iPad Pro 11-inch",
+	"summary": "Magic Keyboard with a floating design, backlit keys and a trackpad for the 11-inch iPad Pro and iPad Air.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard for iPad 11-inch - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111910",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new iPad Pro with breakthrough LiDAR Scanner and brings trackpad support to iPadOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/",
+			"checked": "2026-12-14"
+		},
+		"apple-availability": {
+			"title": "New Magic Keyboard for iPad Pro now available to order, begins arriving next week",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/04/new-magic-keyboard-for-ipad-pro-now-available-to-order-begins-arriving-next-week/",
+			"checked": "2026-12-14"
+		},
+		"apple-setup": {
+			"title": "Set up and use Magic Keyboard for iPad",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108762",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"trackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "a trackpad that opens up new ways to work with iPadOS"
+				}
+			]
+		},
+		"trackpadHaptics": {
+			"value": null,
+			"note": "Apple's pages don't say whether the trackpad gives haptic feedback."
+		},
+		"functionRow": {
+			"value": null,
+			"note": "Apple's pages for this keyboard don't mention a function row."
+		},
+		"backlitKeys": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Comfortable backlit keys"
+				}
+			]
+		},
+		"passThroughCharging": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C port for charging iPad Pro and iPad Air, freeing up the port on the iPad for other accessories."
+				}
+			]
+		},
+		"keyboardScreenSize": {
+			"value": 11,
+			"evidence": [
+				{
+					"source": "apple-availability",
+					"quote": "A$499 inc. GST for the 11-inch iPad Pro"
+				}
+			]
+		},
+		"keyboardConnection": {
+			"value": "Smart Connector",
+			"note": "Apple's setup page says there is nothing to pair or charge, which rules out Bluetooth.",
+			"evidence": [
+				{
+					"source": "apple-setup",
+					"quote": "you don't need to pair, turn on or charge your Magic Keyboard"
+				}
+			]
+		},
+		"keyboardLanguages": {
+			"value": null,
+			"note": "Apple says there are layouts for over 30 languages, but these pages don't list the ones sold in Australia."
+		},
+		"keyTravel": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-availability",
+					"quote": "a scissor mechanism that delivers 1mm travel"
+				}
+			]
+		},
+		"keyboardHinge": {
+			"value": "Floating cantilever design",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "a floating cantilever design"
+				}
+			]
+		},
+		"keyboardViewingAngles": {
+			"value": "Up to 130 degrees",
+			"evidence": [
+				{
+					"source": "apple-availability",
+					"quote": "smooth adjustments of the viewing angle up to 130 degrees"
+				}
+			]
+		},
+		"keyboardDetachable": {
+			"value": false,
+			"note": "It's one piece, with no separate back cover.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Folds into a case to provide front and back protection"
+				}
+			]
+		},
+		"keyboardMaterial": {
+			"value": null,
+			"note": "Apple's pages don't say what it's made of."
+		},
+		"keyboardHeight": {
+			"value": null,
+			"note": "Apple doesn't publish it on these pages."
+		},
+		"keyboardWidth": {
+			"value": null,
+			"note": "Apple doesn't publish it on these pages."
+		},
+		"keyboardDepth": {
+			"value": null,
+			"note": "Apple doesn't publish it on these pages."
+		},
+		"productAnnounced": {
+			"value": "2020-03-18",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "18 March 2020"
+				}
+			]
+		},
+		"productReleased": {
+			"value": null,
+			"note": "Apple's Australian update of 16 April 2020 says it begins arriving the following week, with no exact date."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 499
+			},
+			"evidence": [
+				{
+					"source": "apple-availability",
+					"quote": "recommended retail price of A$499 inc. GST for the 11-inch iPad Pro"
+				}
+			]
+		},
+		"productWeight": {
+			"value": null,
+			"note": "Apple doesn't publish it on these pages."
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't give them."
+		}
+	},
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Black"
+				}
+			]
+		},
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "White"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Keyboards/Magic Keyboard for iPad Pro 11-inch (2020)/Black"
+		},
+		{
+			"finish": "White",
+			"asset": "Devices/Keyboards/Magic Keyboard for iPad Pro 11-inch (2020)/White"
+		}
+	]
+}

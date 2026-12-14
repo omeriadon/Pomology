@@ -21,6 +21,18 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new 9.7-inch iPad with Apple Pencil support",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/03/apple-introduces-new-9-7-inch-ipad-with-apple-pencil-support",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (6th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -99,26 +111,26 @@
 		}
 	],
 	"specs": {
-		"announced": {
-			"value": "2018-03-27",
-			"note": "US date. Apple's Australian announcement is no longer online.",
-			"evidence": [
-				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
-				}
-			]
-		},
-		"released": {
-			"value": "2018-03-27",
-			"note": "EveryMac gives this one date for the introduction. Apple's Australian announcement is no longer online and gives no separate release date.",
-			"evidence": [
-				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
-				}
-			]
-		},
+					"announced": {
+				"value": "2018-03-28",
+				"note": "Australian date. The US announcement was on 27 March.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "PRESS RELEASE 28 March 2018"
+					}
+				]
+			},
+					"released": {
+				"value": "2018-03-28",
+				"note": "Apple opened orders on this date and said deliveries would start that week.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "iPad is available to order today and starts delivering to customers and arriving in stores later this week"
+					}
+				]
+			},
 		"discontinued": {
 			"value": "2019-09-10",
 			"evidence": [
@@ -128,14 +140,30 @@
 				}
 			]
 		},
-		"launchPrice": {
-			"value": null,
-			"note": "EveryMac gives the US price only (US$329 for 32GB). Apple's Australian announcement is no longer online."
-		},
-		"launchPriceCellular": {
-			"value": null,
-			"note": "EveryMac gives the US price only. Apple's Australian announcement is no longer online."
-		},
+					"launchPrice": {
+				"value": {
+					"AUD": 469
+				},
+				"note": "32GB Wi-Fi model.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "RRP A$469 inc. GST for the 32GB with Wi-Fi model"
+					}
+				]
+			},
+			"launchPriceCellular": {
+				"value": {
+					"AUD": 669
+				},
+				"note": "32GB Wi-Fi + Cellular model.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "RRP A$669 inc. GST for the 32GB Wi-Fi + Cellular model"
+					}
+				]
+			},
 		"height": {
 			"value": 240,
 			"evidence": [
@@ -470,8 +498,14 @@
 			"note": "Apple's tech specs page lists no Smart Connector for this iPad."
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [],
+			"note": "Apple's tech specs page lists only a Lightning connector, with no Smart Connector, so no Apple Smart Keyboard fits this iPad.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connector Lightning"
+				}
+			]
 		},
 		"launchOS": {
 			"value": null,
@@ -530,8 +564,8 @@
 				},
 				"resolution": {
 					"value": [
-						2048,
-						1536
+						1536,
+						2048
 					],
 					"evidence": [
 						{
@@ -554,8 +588,13 @@
 					"note": "Apple gives no refresh rate for this iPad."
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple gives no brightness figure for this iPad."
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "SDR brightness: 500 nits max"
+						}
+					]
 				},
 				"brightnessHDR": {
 					"value": null,
@@ -589,8 +628,13 @@
 					"note": "Apple's page for this iPad doesn't give a colour gamut."
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention True Tone."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": false,

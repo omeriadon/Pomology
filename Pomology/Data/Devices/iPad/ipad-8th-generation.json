@@ -21,6 +21,24 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces eighth-generation iPad with a huge jump in performance",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/09/apple-introduces-eighth-generation-ipad-with-a-huge-jump-in-performance",
+			"checked": "2026-12-14"
+		},
+		"apple-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (8th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -99,26 +117,25 @@
 		}
 	],
 	"specs": {
-		"announced": {
-			"value": "2020-09-15",
-			"note": "US date. Apple's Australian announcement is no longer online.",
-			"evidence": [
-				{
-					"source": "everymac",
-					"quote": "This model was announced on September 15, 2020, it first shipped on September 18, 2020."
-				}
-			]
-		},
-		"released": {
-			"value": "2020-09-18",
-			"note": "US date. Apple's Australian announcement is no longer online.",
-			"evidence": [
-				{
-					"source": "everymac",
-					"quote": "This model was announced on September 15, 2020, it first shipped on September 18, 2020."
-				}
-			]
-		},
+					"announced": {
+				"value": "2020-09-16",
+				"note": "Australian date. The US announcement was on 15 September.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "PRESS RELEASE 16 September 2020"
+					}
+				]
+			},
+					"released": {
+				"value": "2020-09-18",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "iPad will be available beginning Friday, 18 September"
+					}
+				]
+			},
 		"discontinued": {
 			"value": "2021-09-14",
 			"evidence": [
@@ -128,14 +145,30 @@
 				}
 			]
 		},
-		"launchPrice": {
-			"value": null,
-			"note": "EveryMac gives the US price only (US$329 for 32GB). Apple's Australian announcement is no longer online."
-		},
-		"launchPriceCellular": {
-			"value": null,
-			"note": "EveryMac gives the US price only. Apple's Australian announcement is no longer online."
-		},
+					"launchPrice": {
+				"value": {
+					"AUD": 499
+				},
+				"note": "32GB Wi-Fi model.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "starting price of RRP A$499 inc. GST for the Wi-Fi model"
+					}
+				]
+			},
+			"launchPriceCellular": {
+				"value": {
+					"AUD": 699
+				},
+				"note": "32GB Wi-Fi + Cellular model.",
+				"evidence": [
+					{
+						"source": "apple-announcement",
+						"quote": "RRP A$699 inc."
+					}
+				]
+			},
 		"height": {
 			"value": 250.6,
 			"evidence": [
@@ -485,8 +518,19 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-10-2-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "Smart Keyboard"
+				},
+				{
+					"source": "apple-guide",
+					"quote": "iPad (7th, 8th, and 9th generation)"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 14",
@@ -552,8 +596,8 @@
 				},
 				"resolution": {
 					"value": [
-						2160,
-						1620
+						1620,
+						2160
 					],
 					"evidence": [
 						{
@@ -616,8 +660,13 @@
 					"note": "Apple's page for this iPad doesn't give a colour gamut."
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention True Tone."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": false,

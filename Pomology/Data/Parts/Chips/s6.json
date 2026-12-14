@@ -1,0 +1,47 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s6",
+	"type": "chip",
+	"name": "S6",
+	"summary": "Apple's S6 chip for Apple Watch, with a 64-bit dual-core processor.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 6 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111918",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S6 SiP with 64-bit dual-core processor"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": null,
+			"note": "Apple doesn't split the cores by type."
+		},
+		"gpuCores": {
+			"value": null,
+			"note": "Apple doesn't say."
+		},
+		"neuralEngine": {
+			"value": null,
+			"note": "Apple doesn't say."
+		},
+		"rayTracing": {
+			"value": null,
+			"note": "Apple doesn't say."
+		},
+		"memoryBandwidth": {
+			"value": null,
+			"note": "Apple doesn't say."
+		}
+	}
+}

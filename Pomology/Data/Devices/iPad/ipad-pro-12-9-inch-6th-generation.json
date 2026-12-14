@@ -17,6 +17,18 @@
 		}
 	],
 	"sources": {
+		"apple-keyboard-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
+		"apple-keyboard-specs": {
+			"title": "Magic Keyboard for iPad Pro 12.9-inch (2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/111937",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad Pro, 12.9-inch (6th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -35,6 +47,12 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
+		"apple-pencil-compatibility": {
+			"title": "Apple Pencil compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108937",
+			"checked": "2026-12-14"
+		},
 		"apple-pencils": {
 			"title": "Apple Pencil",
 			"publisher": "Apple",
@@ -46,6 +64,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
 			"checked": "2026-12-13"
+		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-14"
 		},
 		"apple-ipados-26": {
 			"title": "iPad models compatible with iPadOS 26",
@@ -494,13 +518,21 @@
 		},
 		"pencils": {
 			"value": [
+				"apple-pencil-2nd-generation",
 				"apple-pencil-usb-c"
 			],
-			"note": "Also works with Apple Pencil (2nd generation), which isn't catalogued yet.",
 			"evidence": [
 				{
 					"source": "apple-pencils",
-					"quote": "iPad Pro 11-inch (1st-4th generation)"
+					"quote": "iPad Pro 12.9-inch (3rd-6th generation)"
+				},
+				{
+					"source": "apple-pencil-compatibility",
+					"quote": "you can use Apple Pencil (2nd generation) only with these iPad models"
+				},
+				{
+					"source": "apple-pencil-compatibility",
+					"quote": "iPad Pro 12.9-inch (3rd, 4th, 5th or 6th generation)"
 				}
 			]
 		},
@@ -524,8 +556,20 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a Magic Keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-folio-for-ipad-pro-12-9-inch-a12x",
+				"magic-keyboard-for-ipad-pro-12-9-inch-a12z"
+			],
+			"evidence": [
+				{
+					"source": "apple-keyboard-guide",
+					"quote": "iPad Pro 12.9-inch (3rd, 4th, 5th, and 6th generation)"
+				},
+				{
+					"source": "apple-keyboard-specs",
+					"quote": "iPad Pro 12.9-inch (6th generation)"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 16",
@@ -538,15 +582,14 @@
 			]
 		},
 		"latestOS": {
-			"value": "iPadOS 26",
-			"note": "Apple's iPadOS 27 list leaves this iPad out.",
+			"value": "iPadOS 27",
 			"evidence": [
 				{
-					"source": "apple-ipados-26",
-					"quote": "iPad models compatible with iPadOS 26"
+					"source": "apple-ipados",
+					"quote": "iPad models compatible with iPadOS 27"
 				},
 				{
-					"source": "apple-ipados-26",
+					"source": "apple-ipados",
 					"quote": "iPad Pro 12.9-inch (6th generation)"
 				}
 			]
@@ -600,8 +643,8 @@
 				},
 				"resolution": {
 					"value": [
-						2732,
-						2048
+						2048,
+						2732
 					],
 					"evidence": [
 						{

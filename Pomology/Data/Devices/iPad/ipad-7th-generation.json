@@ -21,6 +21,12 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (7th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -502,8 +508,15 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-10-2-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The Smart Keyboard is a full-size keyboard that connects to the 10.2-inch iPad with the Smart Connector."
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 13",
@@ -569,8 +582,8 @@
 				},
 				"resolution": {
 					"value": [
-						2160,
-						1620
+						1620,
+						2160
 					],
 					"evidence": [
 						{
@@ -633,8 +646,13 @@
 					"note": "Apple's page for this iPad doesn't give a colour gamut."
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention True Tone."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": false,

@@ -73,9 +73,7 @@ struct SystemView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
-		.scrollEdgeEffectStyle(.soft, for: .all)
-		.navigationTitle(system.title)
-		.toolbarTitleDisplayMode(.inline)
+		.toolbarTitleView(system.title)
 	}
 
 	private var header: some View {

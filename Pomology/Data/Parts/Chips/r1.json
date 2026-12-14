@@ -1,0 +1,41 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "r1",
+	"type": "chip",
+	"name": "R1",
+	"summary": "Apple's chip in Apple Vision Pro that works with the main chip, processing input from the cameras, sensors and microphones and showing the world on the displays within 12 milliseconds.",
+	"siblings": [
+		"m2",
+		"m5"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Vision Pro (M5) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125436",
+			"checked": "2026-12-14"
+		},
+		"apple-product": {
+			"title": "Apple Vision Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-vision-pro/",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"memoryBandwidth": {
+			"value": 256,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "256GB/s of memory bandwidth"
+				},
+				{
+					"source": "apple-product",
+					"quote": "the R1 chip is specifically dedicated to process input from the cameras, sensors and microphones"
+				}
+			]
+		}
+	}
+}

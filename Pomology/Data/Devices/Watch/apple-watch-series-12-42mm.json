@@ -15,35 +15,35 @@
 	"images": [
 		{
 			"finish": "Dark Bronze",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Dark%20Bronze.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Dark Bronze"
 		},
 		{
 			"finish": "Light Gold",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Light%20Gold.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Light Gold"
 		},
 		{
 			"finish": "Black",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Black.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Black"
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Space%20Gray.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Space Grey"
 		},
 		{
 			"finish": "Radiant Gold",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Titanium%20-%20Radiant%20Gold.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Radiant Gold"
 		},
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Titanium%20-%20Natural.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Natural"
 		},
 		{
 			"finish": "Pearl White",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Ceramic%20-%20Pearl%20White.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Pearl White"
 		},
 		{
 			"finish": "Night Blue",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Ceramic%20-%20Night%20Blue.png"
+			"asset" : "Devices/Watch/Apple Watch Series 12 (42mm)/Night Blue"
 		}
 	],
 	"sources": {
@@ -135,8 +135,16 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "The Australian sources for this watch gave the 46mm prices only, and Apple gives one starting price, for the 46mm aluminium GPS case."
+			"value": {
+				"AUD": 649
+			},
+			"note": "The cheapest case, the 42mm aluminium GPS model. Apple gives one starting price.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple Watch Series 12 starts at RRP A$649 inc. GST."
+				}
+			]
 		},
 		"height": {
 			"value": 42,
@@ -531,8 +539,8 @@
 				},
 				"resolution": {
 					"value": [
-						446,
-						374
+						374,
+						446
 					],
 					"evidence": [
 						{
@@ -664,8 +672,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 649
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Aluminium, GPS) $649"
+						}
+					]
 				}
 			}
 		},
@@ -720,8 +735,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 799
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Aluminium, GPS + Cellular) $799"
+						}
+					]
 				}
 			}
 		},
@@ -776,8 +798,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 1249
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Titanium, GPS + Cellular) $1,249"
+						}
+					]
 				}
 			}
 		},
@@ -833,8 +862,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 1599
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Ceramic, GPS + Cellular) $1,599"
+						}
+					]
 				}
 			}
 		}

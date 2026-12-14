@@ -69,6 +69,12 @@
 			"url": "https://www.apple.com/au/os/watchos/",
 			"checked": "2026-12-13"
 		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-13"
+		},
 		"wikipedia": {
 			"title": "Apple Watch",
 			"publisher": "Wikipedia",
@@ -187,8 +193,13 @@
 			]
 		},
 		"diveCertified": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't mention EN 13319 certification."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
@@ -369,8 +380,13 @@
 			]
 		},
 		"siren": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't list a siren. Only Apple Watch Ultra has one."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 4",
@@ -417,8 +433,17 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't list satellite features. Satellite arrived with the Ultra 3 and Series 11."
+			"value": [],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
+				}
+			]
 		},
 		"bands": {
 			"value": null,
@@ -493,8 +518,8 @@
 				},
 				"resolution": {
 					"value": [
-						496,
-						416
+						416,
+						496
 					],
 					"evidence": [
 						{

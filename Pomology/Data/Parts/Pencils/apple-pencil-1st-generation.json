@@ -1,0 +1,146 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-pencil-1st-generation",
+	"type": "pencil",
+	"name": "Apple Pencil (1st generation)",
+	"summary": "The first Apple Pencil, which pairs and charges through Lightning.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Pencil (1st generation) - Technical Specification",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111920",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Epic 12.9-inch iPad Pro Available to Order Online Thursday & Arrives in Stores Later This Week",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/11/09Epic-12-9-inch-iPad-Pro-Available-to-Order-Online-Thursday-Arrives-in-Stores-Later-This-Week/",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"pressureSensitivity": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "sensitive to pressure and tilt"
+				}
+			]
+		},
+		"tiltSensitivity": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "sensitive to pressure and tilt"
+				}
+			]
+		},
+		"hover": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"doubleTap": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"squeeze": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"barrelRoll": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"hapticFeedback": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"findMy": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"magneticAttachment": {
+			"value": null,
+			"note": "Apple's Pencil comparison no longer includes this model, and its tech specs page doesn't say."
+		},
+		"pencilCharging": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "pairs and charges via Lightning"
+				}
+			]
+		},
+		"pencilLength": {
+			"value": 175.7,
+			"note": "From tip to cap.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Length: 175.7 mm"
+				}
+			]
+		},
+		"pencilDiameter": {
+			"value": 8.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Diameter: 8.9 mm"
+				}
+			]
+		},
+		"pencilTip": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't describe it."
+		},
+		"productAnnounced": {
+			"value": null,
+			"note": "Announced 9 September 2015 in the US. There's no Australian article for that day."
+		},
+		"productReleased": {
+			"value": null,
+			"note": "Apple only says it would arrive later that week, in November 2015."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 165
+			},
+			"note": "The price in 2015.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple Pencil will be available for a recommended retail price of A$165 inc. GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 20.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 20.7 grams"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't give them."
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Pencils/Apple Pencil (1st generation)/Product"
+		}
+	]
+}

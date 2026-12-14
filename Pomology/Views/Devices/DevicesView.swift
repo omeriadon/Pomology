@@ -120,20 +120,40 @@ struct DeviceCategoryContentColumn: View {
 		}
 		#if os(iOS)
 		// Left out on Mac: the title becomes its own toolbar group, with a divider after it.
-		.navigationTitle(category.title)
+		.toolbarTitleView(category.title)
+
 		#endif
 		.toolbarTitleDisplayMode(.inline)
-		// One search field for the whole window. A second one anywhere in the split view makes AppKit
-		// throw "already contains an item with the identifier com.apple.SwiftUI.search".
-		.searchable(
-			text: mode == .compare ? $browser.compareSearch : $browser.search,
-			prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
-		)
-		.toolbar {
-			ToolbarItemGroup(placement: .primaryAction) {
-				FilterMenu(category: category)
-				SortMenu()
-			}
+		.modifier(DeviceListChrome(category: category, mode: mode, enabled: true))
+	}
+}
+
+/// The search field, filter and sort. Sits on the list column, or on the detail column when table and
+/// compare fill the window without one.
+private struct DeviceListChrome: ViewModifier {
+	@Environment(Browser.self) private var browser
+	let category: DeviceCategory
+	let mode: DevicesMode
+	let enabled: Bool
+
+	func body(content: Content) -> some View {
+		if enabled {
+			@Bindable var browser = browser
+			content
+				// One search field for the whole window. A second one anywhere in the split view makes AppKit
+				// throw "already contains an item with the identifier com.apple.SwiftUI.search".
+				.searchable(
+					text: mode == .compare ? $browser.compareSearch : $browser.search,
+					prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
+				)
+				.toolbar {
+					ToolbarItemGroup(placement: .primaryAction) {
+						FilterMenu(category: category)
+						SortMenu()
+					}
+				}
+		} else {
+			content
 		}
 	}
 }
@@ -147,6 +167,8 @@ struct DeviceCategoryDetailColumn: View {
 	@State private var path = NavigationPath()
 	let category: DeviceCategory
 	@Binding var selection: Route?
+	/// False when table or compare fill the window, so this column also carries the search and filter.
+	var hasListColumn = true
 
 	var body: some View {
 		@Bindable var browser = browser
@@ -166,14 +188,18 @@ struct DeviceCategoryDetailColumn: View {
 						}
 						.transition(.blurOpacity)
 					case .table:
-						DeviceTable(groups: groups, category: category)
-							.navigationTitle(category.title)
-							.toolbarTitleDisplayMode(.inline)
-							.transition(.blurOpacity)
+						Group {
+							if groups.isEmpty {
+								DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
+							} else {
+								DeviceTable(groups: groups, category: category)
+							}
+						}
+						.toolbarTitleView(category.title)
+						.transition(.blurOpacity)
 					case .compare:
 						CompareView(category: category)
-							.navigationTitle("Compare")
-							.toolbarTitleDisplayMode(.inline)
+							.toolbarTitleView("Compare")
 							.toolbar {
 								ToolbarItemGroup(placement: .primaryAction) {
 									CompareAddMenu(category: category)
@@ -188,6 +214,7 @@ struct DeviceCategoryDetailColumn: View {
 			.toolbar {
 				DeviceModePicker(mode: $mode)
 			}
+			.modifier(DeviceListChrome(category: category, mode: mode, enabled: !hasListColumn))
 			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 		.haptic(.selection, trigger: mode)

@@ -15,39 +15,39 @@
 	"images": [
 		{
 			"finish": "Silver",
-			"value": "https://as-images.apple.com/is/watch-40-alum-silver-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://as-images.apple.com/is/watch-40-alum-spacegray-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Space Grey"
 		},
 		{
 			"finish": "Gold",
-			"value": "https://as-images.apple.com/is/watch-40-alum-gold-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Gold"
 		},
 		{
 			"finish": "Blue",
-			"value": "https://as-images.apple.com/is/watch-40-alum-blue-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Blue"
 		},
 		{
 			"finish": "(PRODUCT)RED",
-			"value": "https://as-images.apple.com/is/watch-40-alum-red-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/(PRODUCT)RED"
 		},
 		{
 			"finish": "Silver Stainless Steel",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-silver-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Silver Stainless Steel"
 		},
 		{
 			"finish": "Graphite",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-graphite-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Graphite"
 		},
 		{
 			"finish": "Gold Stainless Steel",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-gold-cell-6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Gold Stainless Steel"
 		},
 		{
 			"finish": "Titanium",
-			"value": "https://as-images.apple.com/is/watch-40-titanium-light-cell-edition6s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 6 (40mm)/Titanium"
 		}
 	],
 	"sources": {
@@ -471,8 +471,8 @@
 				},
 				"resolution": {
 					"value": [
-						394,
-						324
+						324,
+						394
 					],
 					"evidence": [
 						{
@@ -689,8 +689,13 @@
 					]
 				},
 				"caseCrystal": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give the front crystal of the stainless steel case."
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
 				},
 				"caseBack": {
 					"value": "Ceramic",
@@ -741,8 +746,13 @@
 					]
 				},
 				"caseCrystal": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give the front crystal of the titanium case."
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
 				},
 				"caseBack": {
 					"value": "Ceramic",

@@ -1,0 +1,191 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-pencil-pro",
+	"type": "pencil",
+	"name": "Apple Pencil Pro",
+	"summary": "Apple Pencil with squeeze, barrel roll, haptic feedback and Find My. It pairs and charges magnetically.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Pencil Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/120123",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils stunning new iPad Pro with M4 chip and Apple Pencil Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"pressureSensitivity": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Pressure sensitivity"
+				}
+			]
+		},
+		"tiltSensitivity": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Tilt sensitivity"
+				}
+			]
+		},
+		"hover": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Pencil hover."
+				}
+			]
+		},
+		"doubleTap": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Double-tap."
+				}
+			]
+		},
+		"squeeze": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Squeeze."
+				}
+			]
+		},
+		"barrelRoll": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barrel roll."
+				}
+			]
+		},
+		"hapticFeedback": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Haptic feedback."
+				}
+			]
+		},
+		"findMy": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "locate it in the Find My app"
+				}
+			]
+		},
+		"magneticAttachment": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magnetically attaches, pairs and charges"
+				}
+			]
+		},
+		"pencilCharging": {
+			"value": "Wireless",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magnetically attaches, pairs and charges"
+				}
+			]
+		},
+		"pencilLength": {
+			"value": 166,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Length: 166 mm"
+				}
+			]
+		},
+		"pencilDiameter": {
+			"value": 8.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Diameter: 8.9 mm"
+				}
+			]
+		},
+		"pencilTip": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't describe it."
+		},
+		"productAnnounced": {
+			"value": "2024-05-08",
+			"note": "Australian date. It was 7 May in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "08 May 2024"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2024-05-15",
+			"note": "Apple's announcement gives one date, for the iPad Pro announced with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with availability in stores beginning Wednesday 15 May"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 219
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "It is available for RRP A$219 inc. GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 19.15,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 19.15 grams"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't give them."
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Pencils/Apple Pencil Pro/Product"
+		}
+	]
+}

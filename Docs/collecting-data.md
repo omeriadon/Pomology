@@ -2,24 +2,27 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones from the iPhone 11 (2019), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
+Scope: iPhones from the iPhone 11 (2019), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. AirTags, Apple displays and Apple TV remotes released in the last 15 years are in scope. Every Apple Vision Pro is in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
 
 ## Where things are
 
 - `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
 - Finished examples in `Pomology/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/`, `AirPods/`, `HomePod/`, `AppleTV/` and `HomeView/`. Copy the one for your kind of device:
 	- iPhone: `iPhone/iphone-17-pro.json`
-	- iPad: `iPad/ipad-pro-11-inch-m5.json`, with `apple-pencil-pro`, `apple-pencil-usb-c` and `magic-keyboard-for-ipad-pro-11-inch-m4` in `Parts/`
-	- Mac: `Mac/macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/`
-	- Apple Watch: `Watch/apple-watch-series-12-46mm.json`, with `s11` and `w3` in `Parts/`
-	- AirPods: `AirPods/airpods-pro-3.json`, with `h2` in `Parts/`
-	- HomePod: `HomePod/homepod-mini-2.json`, with `s10` in `Parts/`
+	- iPad: `iPad/ipad-pro-11-inch-m5.json`, with Apple Pencils in `Parts/Pencils/` and keyboards in `Parts/Keyboards/`
+	- Mac: `Mac/macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/Chips/`
+	- Apple Watch: `Watch/apple-watch-series-12-46mm.json`, with `s11` and `w3` in `Parts/Chips/` and bands in `Parts/Bands/`
+	- AirPods: `AirPods/airpods-pro-3.json`, with `h2` in `Parts/Chips/`
+	- HomePod: `HomePod/homepod-mini-2.json`, with `s10` in `Parts/Chips/`
 	- Apple TV: `AppleTV/apple-tv-4k-4th-generation.json`
 	- HomeView: `HomeView/apple-homeview.json`
-- `Pomology/Data/Parts/` holds chips, modems, wireless chips, Ultra Wideband chips, thermal systems, Apple Pencils, keyboards, Apple Watch bands and accessories. Devices link to these by ID.
+	- Apple Vision Pro: `Vision/apple-vision-pro-m5.json`, with `m5` and `r1` in `Parts/Chips/`
+- `Pomology/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `cd Tools && bun install && bun run validate`. It has to finish with 0 errors. It can't tell whether a value is true, only whether it makes sense.
+
+Then run `Tools/check_catalogue.sh`. It reads every file with the app's own decoding code, exactly as the app does at launch, and must finish with 0 errors. It catches a value the schema allows but the app can't read, such as an unknown scope.
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
@@ -38,6 +41,7 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomolog
 - If the same chip ships with different CPU or GPU core counts, give it `variants` and name the right one in the device's `chip` value (Macs name it in `configurations` instead). Otherwise put the counts in the chip's own `specs`. Variant ids are `<n>-core-gpu` when only the GPU differs, and `<n>-core-cpu-<n>-core-gpu` otherwise, and always for M-series chips. Check the variants a part already has before adding one.
 - "Doesn't have it" still needs evidence. For a port or slot that isn't there, use `false`, `0` or `[]` and quote Apple's list of the ports it does have, with a `note`.
 - Apple gives some sizes in cm and kg. `height`, `width` and `depth` are mm, and `weight` is g. Quote the text as Apple prints it.
+- `resolution` is `[x, y]` in pixels, always in that order, whichever side is longer. On a screen that stands upright, `x` is the narrower side, as on an iPhone, iPad or Apple Watch.
 - The enclosure material is often only in the environment section of a tech specs page, such as "100% recycled aluminium in the enclosure".
 - For a part Apple introduced after this phone, `"none"` can cite the announcement that introduced the part. Apple's N1 wireless chip arrived in September 2025, for example. `thermal` stays unknown unless a source describes the system.
 - `launchOS` is the version Apple says it shipped with. `latestOS` is the major version only.
@@ -165,6 +169,33 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - Apple sold the 3rd generation with two storage sizes, where only the larger one has Ethernet. Use one file and explain which is which in `note`.
 - An Apple TV with no built-in microphone leaves `microphones` unknown, because the property is a count and `0` needs `allowNone`.
 
+## AirTags
+
+Each AirTag is a part with `"type": "airtag"`, in `Parts/AirTags/`, and each file is checked against `Schemas/airtag.schema.json`.
+
+- `airtagDiameter` and `airtagThickness` are the round body's. `airtagBattery` is the battery Apple names, not a capacity Apple doesn't give.
+- `airtagUltraWideband` links to the Ultra Wideband part, such as `ultra-wideband-2`.
+- Apple sells one colour, so the photo has no finish.
+
+## Displays
+
+Each Apple display is a part with `"type": "display"`, in `Parts/Displays/`, and each file is checked against `Schemas/display.schema.json`.
+
+- One file per model. Two Studio Displays share a name, so the 2026 one is `studio-display-2026`.
+- `displaySize`, `displayResolution`, `displayPixelDensity`, `displayBrightness` and `displayColourGamut` describe the screen. `displayBrightnessHDR` is only for a display Apple rates for HDR.
+- `displayRefreshRate` stays unknown when Apple's page gives no figure. Don't assume 60.
+- `displayPorts` lists every port in Apple's words. `displayHostCharging` is the watts the display gives the Mac.
+- `productPartNumbers` holds Apple's part numbers from `https://support.apple.com/en-au/126265`, which gives part numbers but no model numbers. The tech specs page is still the source for the stand list.
+- A display with no built-in camera or speakers leaves those properties out.
+
+## Apple TV remotes
+
+Each Apple TV remote is a part with `"type": "remote"`, in `Parts/Remotes/`, and each file is checked against `Schemas/remote.schema.json`.
+
+- One file per generation, such as `siri-remote-4th-generation`. It takes the `product` facts and the `accessory` connection and charging facts.
+- `remoteInput`, `remoteSiri`, `remoteIR`, `remoteFindMy`, `remoteMaterial` and `remoteColour` are the remote's own hardware.
+- Every remote is one colour, so the photo has no finish.
+
 ## HomeViews
 
 - Each model is its own device, such as `apple-homeview` and `apple-homeview-wall-mounted`. `line` is `standard` or `wall-mount`.
@@ -172,6 +203,18 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `multiTouch`, `proximitySensing` and `wallMount` are its own properties. `wallMount` is false for the tabletop model, which uses a mount sold separately.
 - The tabletop model tilts, so Apple gives a range of heights and depths. Store one figure and give the range in `note`.
 - Audio and sensors work as on HomePods. The wall-mounted model has no woofer and no passive radiators, so use `null` and `0`.
+
+## Apple Vision Pro
+
+Apple Vision Pro devices have `"category": "vision"` and follow `Schemas/vision.schema.json`, which copies the Mac's shape with a few changes: one display, its cameras, one finish with a frame and no back, and no configurations.
+
+- `id` follows Apple's name, such as `apple-vision-pro` or `apple-vision-pro-m5`. `line` is always `standard`.
+- `chip` links to the main chip, and `coProcessor` to the chip Apple pairs with it, the R1. `r1` has no CPU or GPU of its own, so it holds only its memory bandwidth.
+- `eyesight` is whether the outward display shows the wearer's eyes. Apple never names the colour; the one finish is Silver, as Adon confirmed.
+- `straps` lists every Apple head strap that Apple says fits this device. They are names, not parts, because Apple sells them without a photo the catalogue can copy.
+- Apple publishes no dimensions, so `height`, `width` and `depth` come from Adon, confirmed in `note`. `weight` is the low end of Apple's range, with the rest in `note`.
+- The display has no brightness setting of its own, so `brightnessMinimum` is unknown even though the display has a known range.
+- Apple lists visionOS without a major version, and the catalogue has no visionOS files, so leave `launchOS` and `latestOS` out.
 
 ## Apple Watches
 
@@ -207,6 +250,29 @@ Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A b
 - `bandMaterial` is `null` with a note when Apple's store description doesn't name the material.
 - Apple's store lists only what it sells, so there's no record of a colour that Apple has stopped selling.
 
+### The Bandbreite chart
+
+Every band family and colour released up to 9 September 2024, including Nike's and Hermès', comes from the chart "Bandbreite — Every Apple Watch Band" by [Filip Chudzinski](https://bandbreite.watch), credited as the `bandbreite` source. Buy the PDF, keep it outside the repo and run:
+
+```
+uv run Tools/extract_bands.py <chart.pdf>
+```
+
+**Never edit a `chart` block or `Devices/Watch/Bands/Chart` by hand.** The script writes both, and running it again gives the same result. It writes nothing unless:
+
+- every family has as many cards as the number after its name, apart from the few in `MISCOUNTS`, where the chart itself is wrong
+- every card has a name, a date and either a photo or the chart's placeholder
+- every piece of text, drawing and image on the page is used, or ignored for a reason it prints
+- every extracted photo looks the same as its card when drawn over the page
+
+For a badge it doesn't know, it saves a picture of the badge in `.cache/bands` and stops. Name badges after what they look like unless the chart makes their meaning plain. It has no legend.
+
+In a part:
+
+- `chart` holds what the chart shows. Its shape is `Schemas/band.schema.json`. `null` means the chart doesn't say, so `carbonNeutral` and `hermesStoreOnly` are only ever `true` or `null`.
+- `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design.
+- A family that only the chart knows has `bandbreite` as its only source and no `specs`.
+
 ## Magic accessories
 
 Magic Keyboards for a Mac, and the Magic Mouse and Magic Trackpad, are parts with `"type": "accessory"`.
@@ -222,6 +288,12 @@ These apply to iPhones and iPads. They're optional for now, because the iPhone f
 ## Images
 
 Each device can have `images`, one copy of Apple's product photo for each finish in the app. They aren't specs, so they have no evidence.
+
+Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of them needs a photo**, and the validator fails when one is missing.
+
+- A part that comes in one colour has a single photo with no `finish`, such as `Devices/Pencils/Apple Pencil Pro/Product` or `Devices/Accessories/Magic Mouse (USB-C)/Product`.
+- A part that comes in more than one colour has one photo for each of its `finishes`, named after the finish, such as `Devices/Keyboards/Magic Keyboard for iPad Air 11-inch/White` and `.../Black`.
+- Take the photo from Apple's store, as `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/<SKU>?wid=1200&hei=1200&fmt=png-alpha`, and open the file to check it. A `note` says so when the photo shows a newer generation of the same part.
 
 - Make an imageset in `Special/Assets.xcassets/Devices/<category>` for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
 - Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.

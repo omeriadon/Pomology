@@ -1,0 +1,40 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "display.schema.json",
+	"title": "Display",
+	"description": "An Apple display part file. It is a part like any other, with the facts every Apple product has and the display's own screen, ports and stand.",
+	"type": "object",
+	"allOf": [
+		{
+			"$ref": "part.schema.json"
+		},
+		{
+			"properties": {
+				"type": {
+					"const": "display"
+				},
+				"specs": {
+					"required": [
+						"productAnnounced",
+						"productReleased",
+						"productPrice",
+						"productWeight",
+						"productHeight",
+						"productWidth",
+						"productDepth",
+						"productModelNumbers",
+						"displaySize",
+						"displayResolution",
+						"displayPixelDensity",
+						"displayBrightness",
+						"displayColourGamut",
+						"displayRefreshRate",
+						"displayNanoTexture",
+						"displayPorts",
+						"displayHostCharging"
+					]
+				}
+			}
+		}
+	]
+}

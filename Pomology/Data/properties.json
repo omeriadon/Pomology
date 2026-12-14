@@ -78,6 +78,11 @@
 			"symbol": "applewatch"
 		},
 		{
+			"id": "remote",
+			"title": "Remote",
+			"symbol": "av.remote"
+		},
+		{
 			"id": "worksWith",
 			"title": "Works With",
 			"symbol": "link"
@@ -351,7 +356,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"vision"
 			],
 			"options": [
 				"Aluminium",
@@ -450,7 +456,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"watch"
+				"watch",
+				"vision"
 			],
 			"options": [
 				"Home Button",
@@ -471,11 +478,13 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"vision"
 			],
 			"options": [
 				"Touch ID",
-				"Face ID"
+				"Face ID",
+				"Optic ID"
 			]
 		},
 		{
@@ -788,6 +797,19 @@
 			],
 			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
 		},
+{
+			"key": "eyesight",
+			"label": "EyeSight",
+			"type": "boolean",
+			"scope": "device",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"vision"
+			],
+			"better": "higher",
+			"help": "Whether the outward display shows the wearer's eyes to the people around them."
+		},
 		{
 			"key": "chip",
 			"label": "Chip",
@@ -797,6 +819,19 @@
 			"level": "simple",
 			"linksTo": "chip",
 			"help": "AirPods: the H-series chip."
+		},
+{
+			"key": "coProcessor",
+			"label": "Second Chip",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"vision"
+			],
+			"linksTo": "chip",
+			"help": "The chip Apple pairs with the main one to do a separate job, such as the R1, which handles input from the cameras and sensors."
 		},
 		{
 			"key": "ram",
@@ -808,7 +843,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"watch"
+				"watch",
+				"vision"
 			],
 			"better": "higher",
 			"unit": "GB"
@@ -824,7 +860,8 @@
 				"iphone",
 				"ipad",
 				"watch",
-				"appletv"
+				"appletv",
+				"vision"
 			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
@@ -1032,7 +1069,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"vision"
 			],
 			"better": "higher"
 		},
@@ -1172,7 +1210,8 @@
 				"airpods",
 				"homepod",
 				"appletv",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"formFactors": [
 				"Laptop",
@@ -1375,7 +1414,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"vision"
 			],
 			"formFactors": [
 				"Laptop"
@@ -2050,7 +2090,8 @@
 				"watch",
 				"homepod",
 				"appletv",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"better": "higher",
 			"options": [
@@ -2442,6 +2483,18 @@
 			],
 			"linksTo": "band",
 			"help": "Every Apple band that Apple says fits this case size."
+		},
+{
+			"key": "straps",
+			"label": "Head Straps",
+			"type": "texts",
+			"scope": "device",
+			"section": "bands",
+			"level": "simple",
+			"categories": [
+				"vision"
+			],
+			"help": "Every Apple head strap that Apple says fits this device."
 		},
 		{
 			"key": "accessories",
@@ -3013,6 +3066,37 @@
 			"unit": "g"
 		},
 		{
+			"key": "productHeight",
+			"label": "Height",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"unit": "mm"
+		},
+		{
+			"key": "productWidth",
+			"label": "Width",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"unit": "mm"
+		},
+		{
+			"key": "productDepth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"better": "lower",
+			"unit": "mm"
+		},
+		{
 			"key": "productModelNumbers",
 			"label": "Model Numbers",
 			"type": "texts",
@@ -3020,6 +3104,322 @@
 			"section": "more",
 			"level": "advanced",
 			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
+		},
+		{
+			"key": "productPartNumbers",
+			"label": "Part Numbers",
+			"type": "texts",
+			"scope": "product",
+			"section": "more",
+			"level": "advanced",
+			"optional": true,
+			"help": "Apple's part numbers, such as MMQA2xx/A. Displays list them on Apple's Identify your Apple display model page."
+		},
+		{
+			"key": "airtagDiameter",
+			"label": "Diameter",
+			"type": "number",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "airtagThickness",
+			"label": "Thickness",
+			"type": "number",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "mm"
+		},
+		{
+			"key": "airtagWaterRating",
+			"label": "Water & Dust Rating",
+			"type": "choice",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"IP67"
+			]
+		},
+		{
+			"key": "airtagBattery",
+			"label": "Battery",
+			"type": "text",
+			"scope": "airtag",
+			"section": "battery",
+			"level": "simple"
+		},
+		{
+			"key": "airtagBatteryLife",
+			"label": "Battery Life",
+			"type": "text",
+			"scope": "airtag",
+			"section": "battery",
+			"level": "simple"
+		},
+		{
+			"key": "airtagSpeaker",
+			"label": "Speaker",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "audio",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "airtagBluetooth",
+			"label": "Bluetooth",
+			"type": "text",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple"
+		},
+		{
+			"key": "airtagUltraWideband",
+			"label": "Ultra Wideband Chip",
+			"type": "link",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple",
+			"linksTo": "ultraWideband"
+		},
+		{
+			"key": "airtagPrecisionFinding",
+			"label": "Precision Finding",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple",
+			"better": "higher"
+		},
+		{
+			"key": "airtagNFC",
+			"label": "NFC",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "airtagSensors",
+			"label": "Sensors",
+			"type": "texts",
+			"scope": "airtag",
+			"section": "more",
+			"level": "advanced"
+		},
+		{
+			"key": "displaySize",
+			"label": "Screen Size",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "simple",
+			"unit": "in"
+		},
+		{
+			"key": "displayType",
+			"label": "Panel",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayResolution",
+			"label": "Resolution",
+			"type": "resolution",
+			"scope": "display",
+			"section": "display",
+			"level": "simple"
+		},
+		{
+			"key": "displayPixelDensity",
+			"label": "Pixel Density",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "ppi"
+		},
+		{
+			"key": "displayBrightness",
+			"label": "Brightness",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "simple",
+			"better": "higher",
+			"unit": "nits"
+		},
+		{
+			"key": "displayBrightnessHDR",
+			"label": "Peak Brightness (HDR)",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"optional": true,
+			"unit": "nits"
+		},
+		{
+			"key": "displayContrast",
+			"label": "Contrast Ratio",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayColourGamut",
+			"label": "Colour",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced"
+		},
+		{
+			"key": "displayRefreshRate",
+			"label": "Max Refresh Rate",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "Hz"
+		},
+		{
+			"key": "displayHDRFormats",
+			"label": "HDR Formats",
+			"type": "texts",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayNanoTexture",
+			"label": "Nano-Texture Glass Option",
+			"type": "boolean",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "displayCamera",
+			"label": "Camera",
+			"type": "text",
+			"scope": "display",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayAudio",
+			"label": "Speakers",
+			"type": "text",
+			"scope": "display",
+			"section": "audio",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayMicrophones",
+			"label": "Microphones",
+			"type": "text",
+			"scope": "display",
+			"section": "audio",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayPorts",
+			"label": "Ports",
+			"type": "texts",
+			"scope": "display",
+			"section": "ports",
+			"level": "simple"
+		},
+		{
+			"key": "displayHostCharging",
+			"label": "Host Charging",
+			"type": "number",
+			"scope": "display",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "W"
+		},
+		{
+			"key": "displayStands",
+			"label": "Stands",
+			"type": "texts",
+			"scope": "display",
+			"section": "design",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "remoteInput",
+			"label": "Input",
+			"type": "text",
+			"scope": "remote",
+			"section": "remote",
+			"level": "simple"
+		},
+		{
+			"key": "remoteSiri",
+			"label": "Siri",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "simple",
+			"better": "higher"
+		},
+		{
+			"key": "remoteIR",
+			"label": "IR Transmitter",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "remoteFindMy",
+			"label": "Find My",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "remoteMaterial",
+			"label": "Material",
+			"type": "text",
+			"scope": "remote",
+			"section": "design",
+			"level": "advanced"
+		},
+		{
+			"key": "remoteColour",
+			"label": "Colour",
+			"type": "text",
+			"scope": "remote",
+			"section": "design",
+			"level": "simple"
 		},
 		{
 			"key": "woofer",
@@ -3087,7 +3487,8 @@
 			"level": "simple",
 			"categories": [
 				"homepod",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"better": "higher"
 		},
