@@ -596,7 +596,7 @@
 			"better": "higher",
 			"unit": "Hz",
 			"nullable": true,
-			"help": "Leave unknown where Apple gives no maximum. Apple Watch and HomeView are 60, as Adon confirmed. A watch's 1Hz always-on refresh isn't a maximum."
+			"help": "Apple Watch and HomeView are 60, as Adon confirmed. iPhones before iPhone 13 Pro are 60. Leave unknown elsewhere where Apple gives no maximum. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
 			"key": "alwaysOn",
@@ -642,7 +642,8 @@
 			],
 			"better": "higher",
 			"unit": "nits",
-			"nullable": true
+			"nullable": true,
+			"help": "Peak brightness for HDR content. Unknown (null) means the display isn't HDR, so Apple gives no figure."
 		},
 		{
 			"key": "brightnessOutdoor",
@@ -657,7 +658,8 @@
 			],
 			"better": "higher",
 			"unit": "nits",
-			"nullable": true
+			"nullable": true,
+			"help": "Peak brightness outdoors in sunlight. Unknown (null) means the display has no outdoor boost, so Apple gives no figure."
 		},
 		{
 			"key": "brightnessMinimum",
@@ -724,7 +726,6 @@
 			"categories": [
 				"iphone"
 			],
-			"nullable": true,
 			"help": "What protects the screen, such as Ceramic Shield 2."
 		},
 		{
