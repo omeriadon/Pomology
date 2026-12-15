@@ -399,8 +399,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB transfer speed for Lightning."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Lightning on this iPad is USB 2.0, which runs at 480Mb/s.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "8-pin Lightning connector with USB 2.0"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
