@@ -1,6 +1,6 @@
 # Pomology
 
-A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting with the iPhone 11.
+A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting with the iPhone 8.
 
 ## Rules
 

@@ -95,6 +95,12 @@
 			"publisher": "TechInsights",
 			"url": "https://www.techinsights.com/blog/apple-iphone-11-pro-max-teardown",
 			"checked": "2026-12-14"
+		},
+		"macrumors-haptic": {
+			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/haptic-touch-vs-3d-touch-whats-the-difference",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -619,6 +625,15 @@
 						}
 					]
 				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
+						}
+					]
+				},
 				"resolution": {
 					"value": [
 						1242,
@@ -698,9 +713,7 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Notch"
-					],
+					"value": "Notch",
 					"evidence": [
 						{
 							"source": "wikipedia",
@@ -709,6 +722,16 @@
 						{
 							"source": "everymac",
 							"quote": "tucked in the \"notch\""
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
+						{
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				}
@@ -867,5 +890,6 @@
 		"text": "The iPhone 11 Pro and iPhone 11 Pro Max are smartphones developed and marketed by Apple. Serving as Apple's flagship models of the 13th generation of iPhones, they succeeded the iPhone XS and XS Max, respectively, upon their release. Apple CEO Tim Cook unveiled the devices alongside the standard model, the iPhone 11, on September 10, 2019, at the Steve Jobs Theater at Apple Park in Cupertino, California. Pre-orders began on September 13, 2019, and the phones went on sale on September 20.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_11_Pro",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388960397"
-	}
+	},
+	"predecessor": "iphone-xs-max"
 }

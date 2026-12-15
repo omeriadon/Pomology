@@ -200,21 +200,24 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var artSymbol: String {
 		switch (category, line) {
 			case ("iphone", _):
-				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-				if cutout.contains("Home Button Bezel") { return "iphone.gen1" }
-				if cutout.contains("Notch") { return "iphone.gen2" }
-				return "iphone.gen3"
+				switch screens.first?.specs["cutout"]?.value.string {
+					case "Square Display": return "iphone.gen1"
+					case "Notch", "Smaller Notch": return "iphone.gen2"
+					default: return "iphone.gen3"
+				}
 			case ("ipad", _):
-				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-				return cutout.contains("Home Button Bezel") ? "ipad.gen1" : "ipad.gen2"
+				let cutout = screens.first?.specs["cutout"]?.value.string
+				return cutout == "Home Button" ? "ipad.gen1" : "ipad.gen2"
 			case ("mac", "imac"): return "desktopcomputer"
 			case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
 			case ("mac", "mac-studio"): return "macstudio"
 			case ("mac", "mac-pro"): return "macpro.gen3"
 			case ("mac", _):
-				let cutout = screens.first?.specs["cutout"]?.value.strings ?? []
-				if cutout.contains("Bezel") { return "macbook.gen1" }
-				if cutout.contains("Notch") { return "macbook.gen2" }
+				switch screens.first?.specs["cutout"]?.value.string {
+					case "None": return "macbook.gen1"
+					case "Notch", "Dynamic Island": return "macbook.gen2"
+					default: break
+				}
 				let size = screens.first?.specs["screenSize"]?.value.number
 				return size == 13.3 ? "macbook.gen1" : "macbook.gen2"
 			case ("watch", _): return "applewatch"

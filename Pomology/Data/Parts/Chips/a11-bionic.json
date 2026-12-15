@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a11-bionic",
+	"type": "chip",
+	"name": "A11 Bionic",
+	"summary": "Apple's first chip with a Neural Engine and its own GPU, used in iPhone 8, iPhone 8 Plus and iPhone X.",
+	"sources": {
+		"apple-announcement": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone",
+			"checked": "2026-12-15"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "six-core CPU design with two performance cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "six-core CPU design with two performance cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple-designed GPU with a three-core design"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "2-core",
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2-core"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

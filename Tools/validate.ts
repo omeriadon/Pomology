@@ -491,14 +491,21 @@ function typeProblem(p: Json, value: Json): string | undefined {
 }
 
 /** Catches values that have the right type but can't be right. */
+// The cutout options differ by kind of device.
+const cutoutsByCategory: Record<string, string[]> = {
+	iphone: ["Square Display", "Notch", "Smaller Notch", "Dynamic Island", "Smaller Dynamic Island", "Side Dynamic Island", "Under Display"],
+	ipad: ["Home Button", "No Home Button"],
+	mac: ["None", "Notch", "Dynamic Island"],
+};
+
 function checkSense(path: string, f: Json, errors: string[]) {
 	const value = (key: string) => f.specs[key]?.value ?? undefined;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
-	// Macs start with the first Apple silicon Macs, iPhones with the iPhone 11, Apple Watches with the Series 4 and HomePods with the HomePod mini. Everything else starts in 2022.
-	const earliest = f.category === "mac" ? "2018-01-01" : f.category === "iphone" ? "2019-09-01" : f.category === "watch" ? "2018-09-01" : f.category === "homepod" ? "2020-01-01" : f.category === "ipad" ? "2015-01-01" : "2022-01-01";
+	// Macs start in 2018, iPhones with the iPhone 8, Apple Watches with the Series 4 and HomePods with the HomePod mini. Everything else starts in 2022.
+	const earliest = f.category === "mac" ? "2018-01-01" : f.category === "iphone" ? "2017-09-01" : f.category === "watch" ? "2018-09-01" : f.category === "homepod" ? "2020-01-01" : f.category === "ipad" ? "2015-01-01" : "2022-01-01";
 	if (value("released") < earliest) fail(`released before ${earliest}, which is out of scope`);
 	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
 	const weights: Record<string, number[]> = {
@@ -519,9 +526,13 @@ function checkSense(path: string, f: Json, errors: string[]) {
 
 	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
 	if (rear === 0 && ["iphone", "ipad"].includes(f.category)) fail("no rear camera");
-	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && rear < 3) fail("a Pro iPhone should have three rear cameras");
+	// iPhone X and XS had two rear cameras. Every Pro iPhone since the iPhone 11 Pro has three.
+	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && value("released") >= "2019-09-01" && rear < 3) fail("a Pro iPhone should have three rear cameras");
 
 	for (const { id, specs } of f.screens) {
+		const cutout = specs.cutout?.value;
+		const cutouts = cutoutsByCategory[f.category];
+		if (cutout && cutouts && !cutouts.includes(cutout)) fail(`screen ${id}: cutout "${cutout}" isn't one for ${f.category} (${cutouts.join(", ")})`);
 		const [size, pixels, ppi] = ["screenSize", "resolution", "pixelDensity"].map((k) => specs[k]?.value);
 		if (size && pixels && ppi) {
 			const expected = Math.hypot(...(pixels as [number, number])) / size;

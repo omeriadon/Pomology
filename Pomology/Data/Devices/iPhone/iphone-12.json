@@ -128,6 +128,12 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-s-iPhone-12-range-uses-Qualcomm-s-superseded-Snapdragon-X55-5G-modems.498878.0.html",
 			"checked": "2026-12-14"
+		},
+		"macrumors-haptic": {
+			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/haptic-touch-vs-3d-touch-whats-the-difference",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -650,6 +656,15 @@
 						}
 					]
 				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
+						}
+					]
+				},
 				"resolution": {
 					"value": [
 						1170,
@@ -732,9 +747,7 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Notch"
-					],
+					"value": "Notch",
 					"evidence": [
 						{
 							"source": "everymac",
@@ -743,6 +756,16 @@
 						{
 							"source": "apple-compare",
 							"quote": "(blank) Dynamic Island"
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
+						{
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				},

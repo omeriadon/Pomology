@@ -2,7 +2,7 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones from the iPhone 11 (2019), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. AirTags, Apple displays and Apple TV remotes released in the last 15 years are in scope. Every Apple Vision Pro is in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
+Scope: iPhones from the iPhone 8 (2017), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. AirTags, Apple displays and Apple TV remotes released in the last 15 years are in scope. Every Apple Vision Pro is in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
 
 ## Where things are
 
@@ -52,6 +52,8 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomolog
 - Apple's spec pages sometimes list the model numbers of two phones together. Use `https://support.apple.com/en-au/108044` to get the right one, or `https://support.apple.com/en-au/108043` for iPads.
 - If Apple's compare page and tech specs page disagree, use the compare page, because it covers every iPhone in one table. Say what the other page says in `note`.
 - `predecessor` is the previous model in the same line. Leave it out if there isn't a real one.
+- `cutout` says what the display gives up at the top. iPhones: `Square Display` (Home button below the display, no cutout), `Notch` (iPhone X to 12), `Smaller Notch` (iPhone 13 and later notched phones), `Dynamic Island`, `Smaller Dynamic Island` (iPhone 18 Pro), `Side Dynamic Island` (iPhone Duo's outer display) and `Under Display` (iPhone Duo's inner display). iPads: `Home Button` or `No Home Button`. Macs: `None`, `Notch` or `Dynamic Island`.
+- `threeDTouch` is the pressure-sensitive display on iPhone 6s to iPhone XS. iPhone XR and every iPhone since use Haptic Touch, a long press, so they're `false`.
 
 ## iPads
 
@@ -95,7 +97,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - MacBook Neo is `line` `macbook-neo`, a laptop. A Mac with no Thunderbolt has `thunderboltPorts` `0` and `thunderboltVersion` `None`.
 - Intel Macs link to a chip part for the processor generation, such as `core-8th-generation`, and each `configurations` entry is one of its variants, named by speed and cores, such as `2-3ghz-quad-core-i5`. Put a processor Apple only sells configure-to-order in the device's `notes`, not in a configuration of its own. Each Apple tech specs page is one file, so the 13-inch MacBook Pro with two Thunderbolt ports and the one with four are separate.
 - Desktops have no `screens` and no `cameras`. Laptops and iMacs have one screen and their built-in cameras, all `Front`. `cameraVideo` is the camera's highest video resolution, such as 1080p.
-- Display: `brightnessTypical` is Apple's SDR figure, `brightnessHDR` its peak HDR figure, and `brightnessOutdoor` its outdoor SDR figure where Apple gives one. `cutout` is `Notch`, or `Bezel` when the camera sits above the display. `refreshRate` is 120 with ProMotion and 60 on every other Mac.
+- Display: `brightnessTypical` is Apple's SDR figure, `brightnessHDR` its peak HDR figure, and `brightnessOutdoor` its outdoor SDR figure where Apple gives one. `cutout` is `Notch`, `Dynamic Island`, or `None` when the camera sits in the bezel above the display. `refreshRate` is 120 with ProMotion and 60 on every other Mac.
 - Ports come from the Charging and Expansion section of the tech specs page. Count every port, front and back. `thunderboltVersion` is the name Apple gives them, such as `Thunderbolt / USB 4` or `Thunderbolt 5`. `usbCPorts` counts USB-C ports that aren't Thunderbolt, with their speed in `note`. Use `0` when Apple lists none. `usbSpeed` is the fastest port's rate. `hdmiMax` is only for a Mac with an HDMI port. `ethernet` lists every speed offered, and is empty when there's no Ethernet port.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section. Give the most displays Apple lists at once, and the other arrangements in `note`.
 - Battery: `batteryEnergy` is the watt-hour figure, `videoPlayback` is Apple's video streaming figure (Apple TV app movie playback on older pages), and `wirelessWeb` is its wireless web figure.
