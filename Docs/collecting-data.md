@@ -56,17 +56,19 @@ Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above
 - `id` follows Apple's name, such as `ipad-pro-13-inch-m5`, `ipad-air-11-inch-m3`, `ipad-a16` or `ipad-mini-a17-pro`. `line` is `standard`, `air`, `pro` or `mini`.
 - Some iPads change CPU cores or memory with storage, such as iPad Pro (M5). Give `ram` and the chip `variant` for the smallest storage size, and the rest in `note`.
 - Apple now publishes memory on many iPad tech specs pages. Use Apple's figure where it does.
-- iPads have `waterRating` and `waterDepth`. Leave them unknown when Apple gives none.
+- iPads have `waterRating` and `waterDepth`. Leave them out when Apple gives none.
+- `refreshRate` is 120 on an iPad with ProMotion and 60 on every other iPad, even where Apple's page gives no rate.
+- Leave `maxFrameRate4K` out on an iPad that can't record 4K.
 - `zoomLevels` is `[1]` for an iPad with one rear camera, quoting that camera, with a `note` that any other zoom is digital.
 - Device-wide values describe the Wi-Fi model. `weightCellular`, `launchPriceCellular` and `webBrowsingCellular` describe the Wi-Fi + Cellular model, and so do `cellular`, `sim` and `modem`. `modelNumbers` lists both.
 - `videoPlayback` is Apple's "surfing the web on Wi-Fi or watching video" figure. `batteryEnergy` is the watt-hour figure on the tech specs page. iPads don't use `batteryCapacity`.
 - `displayName` is the name Apple gives the display, such as Liquid Retina or Ultra Retina XDR. `nanoTexture` is true when any configuration offers it. Say which in `note`.
 - `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
-- `pencils` lists every Apple Pencil on Apple's compatibility page for this iPad, `https://support.apple.com/en-au/108937`. If the iPad needs an adapter for one, say so in `note`.
+- `pencils` lists every Apple Pencil on Apple's compatibility page for this iPad, `https://support.apple.com/en-au/108937`. If the iPad needs an adapter for one, say so in `note`. Leave `pencils` out when no Apple Pencil works with the iPad.
 - `pencilHover` is whether the iPad supports Apple Pencil hover. It's the only Apple Pencil feature that depends on the iPad as well as the Pencil. Apple lists the iPads that support hover in a footnote on the Apple Pencil tech specs pages and on `https://www.apple.com/au/apple-pencil/`.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section of the tech specs page.
 - `fullExternalDisplay` is whether the iPad can use an external display as a second screen with Stage Manager, rather than only mirroring. Apple lists these iPads in a footnote to its iPadOS announcements on Newsroom. Stage Manager itself isn't recorded, because Apple ties it to the iPadOS version.
-- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size. Check `Parts/` first, because a keyboard often fits two generations. If Apple has no keyboard for an iPad, use `[]` and quote the compare page's blank keyboard row.
+- `keyboards` lists every Apple keyboard that Apple says fits this iPad, from `https://www.apple.com/au/ipad-keyboards/` and the keyboard's tech specs page. Each keyboard size is its own part, so list the one for this iPad's size. Check `Parts/` first, because a keyboard often fits two generations. If Apple has no keyboard for an iPad, use `[]` and quote the compare page's blank keyboard row. Leave `keyboards` out when the iPad's keyboards are ones Apple no longer sells.
 
 ## Macs
 
