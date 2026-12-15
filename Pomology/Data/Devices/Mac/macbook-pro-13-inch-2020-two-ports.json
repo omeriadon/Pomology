@@ -10,11 +10,11 @@
 	"images": [
 		{
 			"finish": "Silver",
-			"asset" : "Devices/Mac/MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)/Silver"
+			"asset": "Devices/Mac/MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"asset" : "Devices/Mac/MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)/Space Grey"
+			"asset": "Devices/Mac/MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)/Space Grey"
 		}
 	],
 	"sources": {
@@ -640,8 +640,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple does not publish a megapixel count for this camera."
+					"value": 0.9,
+					"note": "Apple gives only the 720p resolution; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "720p",

@@ -10,15 +10,15 @@
 	"images": [
 		{
 			"finish": "Gold",
-			"asset" : "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Gold"
+			"asset": "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Gold"
 		},
 		{
 			"finish": "Silver",
-			"asset" : "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Silver"
+			"asset": "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"asset" : "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Space Grey"
+			"asset": "Devices/Mac/MacBook Air (Retina, 13-inch, 2020)/Space Grey"
 		}
 	],
 	"sources": {
@@ -639,8 +639,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple does not publish a megapixel count for this camera."
+					"value": 0.9,
+					"note": "Apple gives only the 720p resolution; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "720p",
