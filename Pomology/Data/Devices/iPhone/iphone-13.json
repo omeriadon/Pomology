@@ -128,6 +128,12 @@
 			"publisher": "APH Networks",
 			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
 			"checked": "2026-12-14"
+		},
+		"macrumors-battery": {
+			"title": "iPhone 13 Teardowns Reveal Battery Capacities Across All Four Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2021/09/24/iphone-13-battery-capacities-in-mah/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -446,8 +452,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "The sources disagree: EveryMac says 3,227 mAh and GSMArena says 3,240 mAh. Apple publishes no figure for this model."
+			"value": 3227,
+			"note": "Apple doesn't publish it. EveryMac and MacRumors' teardown report agree. GSMArena says 3,240 mAh.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Lithium Ion (3227 mAh)"
+				},
+				{
+					"source": "macrumors-battery",
+					"quote": "iPhone 13: 3,227 mAh"
+				}
+			]
 		},
 		"fastChargeTime": {
 			"value": 30,
