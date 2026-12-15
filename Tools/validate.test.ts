@@ -28,6 +28,7 @@ const mistakes: [string, (p: any) => void, string][] = [
 	["source that isn't listed", (p) => (p.specs.weight.evidence[0].source = "nope"), 'no source called "nope"'],
 	["ppi that doesn't add up", (p) => (p.screens[0].specs.pixelDensity.value = 326), "ppi"],
 	["Pro with two cameras", (p) => p.cameras.splice(1, 1), "three rear cameras"],
+	["cutout from another category", (p) => (p.screens[0].specs.cutout.value = "Home Button"), "isn't one for iphone"],
 ];
 
 test("a broken file doesn't hide mistakes in other files", () => {
@@ -81,6 +82,7 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	fill(ipad.specs, "device");
 	ipad.screens = [ipad.screens[0]];
 	fill(ipad.screens[0].specs, "screen");
+	ipad.screens[0].specs.cutout = { value: "No Home Button", evidence: [{ source: "apple-specs", quote: "Test fixture." }] };
 	for (const camera of ipad.cameras) fill(camera.specs, "camera");
 	ipad.specs.weight = { value: null, note: "Test fixture." };
 	ipad.specs.pencils = { value: ["apple-pencil-usb-c"], evidence: [{ source: "apple-specs", quote: "Test fixture." }] };

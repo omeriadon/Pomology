@@ -736,6 +736,7 @@
 			"section": "display",
 			"level": "simple",
 			"categories": [
+				"iphone",
 				"ipad",
 				"mac",
 				"homeview"
@@ -743,7 +744,10 @@
 			"better": "higher",
 			"options": [
 				"Retina",
+				"Retina HD",
 				"Liquid Retina",
+				"Liquid Retina HD",
+				"Super Retina HD",
 				"Super Retina XDR",
 				"Liquid Retina XDR",
 				"Ultra Retina XDR"
@@ -808,24 +812,42 @@
 		},
 		{
 			"key": "cutout",
-			"label": "Front Camera Housing",
-			"type": "choices",
+			"label": "Cutout",
+			"type": "choice",
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
 			"categories": [
 				"iphone",
+				"ipad",
 				"mac"
 			],
 			"options": [
-				"Home Button Bezel",
+				"Square Display",
 				"Notch",
+				"Smaller Notch",
 				"Dynamic Island",
+				"Smaller Dynamic Island",
+				"Side Dynamic Island",
 				"Under Display",
-				"Hole Punch",
-				"Bezel"
+				"Home Button",
+				"No Home Button",
+				"None"
 			],
-			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
+			"help": "The shape the front camera takes on this screen. iPhones: Square Display with a Home button, Notch from iPhone X to 12, Smaller Notch from iPhone 13, then Dynamic Island, Smaller Dynamic Island, Side Dynamic Island or Under Display. iPads: Home Button or No Home Button. Macs: None when the camera sits in the bezel above the display, Notch or Dynamic Island."
+		},
+		{
+			"key": "threeDTouch",
+			"label": "3D Touch",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"help": "A pressure-sensitive display. Later iPhones use Haptic Touch, a long press, instead."
 		},
 		{
 			"key": "eyesight",

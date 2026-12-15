@@ -69,6 +69,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"macrumors-haptic": {
+			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/haptic-touch-vs-3d-touch-whats-the-difference",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -643,6 +649,15 @@
 						}
 					]
 				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
+						}
+					]
+				},
 				"resolution": {
 					"value": [
 						1878,
@@ -737,10 +752,8 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Under Display",
-						"Dynamic Island"
-					],
+					"value": "Under Display",
+					"note": "The FaceTime camera sits under the inner display, with no cutout. The Dynamic Island shows on screen beside it.",
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -749,10 +762,16 @@
 						{
 							"source": "apple-announcement",
 							"quote": "Beneath the inner display, a new FaceTime camera stays hidden when not in use"
-						},
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Dynamic Island"
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				}
@@ -769,6 +788,15 @@
 						{
 							"source": "apple-specs",
 							"quote": "5.4‑inch (diagonal) all‑screen OLED display"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
 						}
 					]
 				},
@@ -870,13 +898,21 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Dynamic Island"
-					],
+					"value": "Side Dynamic Island",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Dynamic Island"
+							"source": "apple-announcement",
+							"quote": "The Dynamic Island is also redesigned to fit vertically on the side of the outer and inner displays"
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
+						{
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				}

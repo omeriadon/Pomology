@@ -128,6 +128,12 @@
 			"publisher": "APH Networks",
 			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
 			"checked": "2026-12-14"
+		},
+		"macrumors-haptic": {
+			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/haptic-touch-vs-3d-touch-whats-the-difference",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -644,6 +650,15 @@
 						}
 					]
 				},
+				"displayName": {
+					"value": "Super Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Super Retina XDR display"
+						}
+					]
+				},
 				"resolution": {
 					"value": [
 						1080,
@@ -725,13 +740,22 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Notch"
-					],
+					"value": "Smaller Notch",
+					"note": "iPhone 13 brought a notch about 20 per cent smaller than the one from iPhone X to 12.",
 					"evidence": [
 						{
-							"source": "wikipedia",
-							"quote": "Apple Announces iPhone 13 and iPhone 13 Mini With Smaller Notch"
+							"source": "apple-announcement",
+							"quote": "a redesigned TrueDepth camera system is smaller while still packing in the same breakthrough technologies"
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
+						{
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				},

@@ -116,6 +116,12 @@
 			"publisher": "TechRadar",
 			"url": "https://www.techradar.com/reviews/apple-iphone-se-2022",
 			"checked": "2026-12-12"
+		},
+		"macrumors-haptic": {
+			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/haptic-touch-vs-3d-touch-whats-the-difference",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -626,6 +632,15 @@
 						}
 					]
 				},
+				"displayName": {
+					"value": "Retina HD",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina HD display"
+						}
+					]
+				},
 				"resolution": {
 					"value": [
 						750,
@@ -699,13 +714,21 @@
 					]
 				},
 				"cutout": {
-					"value": [
-						"Home Button Bezel"
-					],
+					"value": "Square Display",
 					"evidence": [
 						{
 							"source": "apple-announcement",
 							"quote": "familiar Home button with Touch ID"
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "Apple dropped 3D Touch with iPhone XR in 2018 and the iPhone 11 line in 2019. Later iPhones use Haptic Touch.",
+					"evidence": [
+						{
+							"source": "macrumors-haptic",
+							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
 				}
