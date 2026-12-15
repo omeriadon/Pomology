@@ -162,10 +162,6 @@
 				}
 			]
 		},
-		"sweatResistance": {
-			"value": null,
-			"note": "Apple gives no rating for AirPods Max 2."
-		},
 		"controls": {
 			"value": [
 				"Digital Crown",
@@ -360,8 +356,14 @@
 			]
 		},
 		"skinDetectSensor": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": true,
+			"note": "Apple's optical and position sensors detect when they're being worn.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"motionAccelerometer": {
 			"value": true,
@@ -374,8 +376,14 @@
 			]
 		},
 		"speechAccelerometer": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": false,
+			"note": "Apple lists only optical, position and case-detect sensors on AirPods Max.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"gyroscope": {
 			"value": true,

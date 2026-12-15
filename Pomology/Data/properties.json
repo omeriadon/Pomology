@@ -331,7 +331,8 @@
 				"IP57"
 			],
 			"nullable": true,
-			"help": "The earbuds' rating. Each charging case has its own. Unknown when Apple gives none."
+			"help": "The earbuds' rating. Each charging case has its own. Left out where Apple gives none, as on AirPods Max.",
+			"optional": true
 		},
 		{
 			"key": "controls",
@@ -2649,7 +2650,9 @@
 			"scope": "chip",
 			"section": "performance",
 			"level": "advanced",
-			"nullable": true
+			"nullable": true,
+			"optional": true,
+			"help": "Left out on chips without one."
 		},
 		{
 			"key": "rayTracing",

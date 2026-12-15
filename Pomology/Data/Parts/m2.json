@@ -18,6 +18,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/119893",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -31,8 +37,14 @@
 			]
 		},
 		"rayTracing": {
-			"value": null,
-			"note": "Apple's M2 tech specs do not state whether it supports hardware-accelerated ray tracing."
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"memoryBandwidth": {
 			"value": 100,

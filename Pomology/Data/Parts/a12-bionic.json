@@ -11,6 +11,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111939",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -31,8 +37,14 @@
 			"note": "Apple's page lists a Neural Engine but not its size or core count."
 		},
 		"rayTracing": {
-			"value": null,
-			"note": "The chip predates hardware ray tracing."
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		}
 	}
 }

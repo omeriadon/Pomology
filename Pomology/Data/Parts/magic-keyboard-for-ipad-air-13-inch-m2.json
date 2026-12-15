@@ -23,6 +23,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/03/apple-introduces-the-new-ipad-air-powered-by-m4/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -36,8 +42,14 @@
 			]
 		},
 		"trackpadHaptics": {
-			"value": null,
-			"note": "Apple's page doesn't say whether the trackpad gives haptic feedback."
+			"value": false,
+			"note": "Apple names haptic feedback only for the Magic Keyboard for iPad Pro (M4).",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"functionRow": {
 			"value": true,

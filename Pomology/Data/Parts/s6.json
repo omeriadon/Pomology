@@ -11,6 +11,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111918",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -36,8 +42,14 @@
 			"note": "Apple doesn't say."
 		},
 		"rayTracing": {
-			"value": null,
-			"note": "Apple doesn't say."
+			"value": false,
+			"note": "No Apple Watch chip has hardware-accelerated ray tracing.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"memoryBandwidth": {
 			"value": null,
