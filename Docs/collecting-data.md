@@ -128,9 +128,8 @@ The validator notes any value that's still missing, so a Pencil can be added bef
 Each Apple keyboard for iPad is a part with `"type": "keyboard"`, catalogued in full like a device.
 
 - **Each size is its own part**, like each iPad size is its own device, such as `magic-keyboard-for-ipad-air-11-inch-m3` and `magic-keyboard-for-ipad-air-13-inch-m3`. Name the id after Apple's name, the size and the chip of the first iPad it came with, such as `magic-keyboard-for-ipad-pro-11-inch-m4`. It stays one part when it also fits newer iPads. `keyboardScreenSize` is the iPad size in Apple's name, such as `11` or `13`, and the validator checks that an iPad only lists keyboards made for its size.
-- Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging, how it connects, key travel, hinge, viewing angles, whether the keyboard detaches, materials, languages and its closed dimensions, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page.
+- Its `specs` hold the trackpad, haptic trackpad, function row, backlit keys, pass-through charging, how it connects, key travel where Apple gives it, hinge, viewing angles, whether the keyboard detaches and materials, from `https://www.apple.com/au/ipad-keyboards/` and its tech specs page.
 - The `product` properties hold its dates, price, weight and model numbers, as for Apple Pencils. `productModelNumbers` lists the Australian English model first.
-- `keyboardLanguages` lists every layout Apple sells in Australia, as Apple names them.
 - `finishes` lists the colours sold in this size.
 
 ## AirPods

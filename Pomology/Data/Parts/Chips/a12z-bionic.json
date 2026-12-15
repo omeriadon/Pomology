@@ -29,6 +29,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_A12X",
 			"checked": "2026-12-15"
+		},
+		"wikichip-a12x": {
+			"title": "A12X - Apple",
+			"publisher": "WikiChip",
+			"url": "https://en.wikichip.org/wiki/A12X",
+			"checked": "2026-12-15"
+		},
+		"notebookcheck-a12x": {
+			"title": "Apple A12X Bionic SoC",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-A12X-Bionic-SoC.354571.0.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -62,8 +74,18 @@
 			]
 		},
 		"neuralEngine": {
-			"value": null,
-			"note": "Apple's page lists a Neural Engine but not its size or core count."
+			"value": "8-core",
+			"note": "The A12Z is the A12X with one more GPU core enabled, so its Neural Engine is the same.",
+			"evidence": [
+				{
+					"source": "wikichip-a12x",
+					"quote": "Apple states this is an 8-core design, an increase from the A11's dual-core NPU."
+				},
+				{
+					"source": "notebookcheck-a12x",
+					"quote": "a Neural Engine with 8 cores for up to 5 trillion operations per second"
+				}
+			]
 		},
 		"rayTracing": {
 			"value": false,

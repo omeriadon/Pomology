@@ -41,6 +41,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Keyboard.html",
 			"checked": "2026-12-15"
+		},
+		"digitec-weight": {
+			"title": "Can anyone tell me how heavy this keyboard is?",
+			"publisher": "Digitec",
+			"url": "https://www.digitec.ch/en/s1/questionandanswer/can-anyone-tell-me-how-heavy-this-keyboard-is-72894",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -112,10 +118,6 @@
 				}
 			]
 		},
-		"keyboardLanguages": {
-			"value": null,
-			"note": "Apple's pages don't list the layouts sold in Australia."
-		},
 		"keyboardHinge": {
 			"value": "Folds into a triangle",
 			"evidence": [
@@ -158,18 +160,6 @@
 				}
 			]
 		},
-		"keyboardHeight": {
-			"value": null,
-			"note": "Apple's pages don't publish it."
-		},
-		"keyboardWidth": {
-			"value": null,
-			"note": "Apple's pages don't publish it."
-		},
-		"keyboardDepth": {
-			"value": null,
-			"note": "Apple's pages don't publish it."
-		},
 		"productAnnounced": {
 			"value": "2019-09-11",
 			"note": "Australian date. It was 10 September in the US.",
@@ -202,8 +192,18 @@
 			]
 		},
 		"productWeight": {
-			"value": null,
-			"note": "Apple's pages don't publish it."
+			"value": 240,
+			"note": "Same A1829 keyboard as the 10.5-inch one, which one owner weighed at 240 g.",
+			"evidence": [
+				{
+					"source": "digitec-weight",
+					"quote": "240g"
+				},
+				{
+					"source": "appledb-keyboards",
+					"quote": "Smart Keyboard (10.5/10.2-inch): A1829"
+				}
+			]
 		},
 		"productModelNumbers": {
 			"value": [
