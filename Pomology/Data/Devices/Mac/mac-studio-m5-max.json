@@ -54,6 +54,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Macs.html",
 			"checked": "2026-12-14"
+		},
+		"everymac-studio-au": {
+			"title": "All MSRP Mac Studio prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -564,8 +570,16 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple prices only the 32-core version, and this one is configure-to-order only."
+					"value": {
+						"AUD": 5199
+					},
+					"note": "Configure-to-order only, so this is the cheapest build with this chip. Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-studio-au",
+							"quote": "A$5199"
+						}
+					]
 				}
 			}
 		}

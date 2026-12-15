@@ -309,7 +309,6 @@ function checkMac(path: string, f: Json, byID: Map<string, Json>, errors: string
 			// A chip version that's configure-to-order only has no standard sizes, so all of its sizes are to order.
 			if (value(standard)?.length === 0) {
 				if (value(toOrder)?.length === 0) fail(`configuration ${c.id}: "${standard}" and "${toOrder}" can't both be empty`);
-				if (value("startingPrice")) fail(`configuration ${c.id}: it has no standard ${standard}, so it has no starting price`);
 				continue;
 			}
 			if (!value(standard)) continue; // Unknown standard sizes, so there's nothing to compare with.

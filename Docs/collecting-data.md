@@ -78,9 +78,9 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - `id` follows Apple's name, such as `macbook-air-13-inch-m4`, `imac-24-inch-m4-four-ports`, `mac-mini-m4-pro` or `mac-studio-m3-ultra`. `line` is `macbook-air`, `macbook-pro`, `imac`, `mac-mini`, `mac-studio`, `mac-pro` or `macbook-neo`, and `formFactor` follows from it: MacBooks are `Laptop`, iMacs are `All-in-One`, and the rest are `Desktop`.
 - `chip` links to the chip family, such as `m4-pro`, with no `variant`. Mac chips are parts with `"type": "chip"`, like the A-series chips, plus `memoryBandwidth`.
 - `configurations` has one entry for each version of the chip this Mac is sold with, such as the 12-core and 14-core M4 Pro. When a chip has more than one version, give its part `variants`, and use each variant's `id` as the configuration's `id`. A chip with one version gets one configuration. Name each one the way Apple does, such as `12-core CPU, 16-core GPU`.
-- A version Apple only sells configure-to-order has `memory` and `storageOptions` as `[]`, everything in `memoryToOrder` and `storageToOrder`, and a `startingPrice` of `null`.
+- A version Apple only sells configure-to-order has `memory` and `storageOptions` as `[]`, everything in `memoryToOrder` and `storageToOrder`, and a `startingPrice` that is the cheapest build Apple sells with it.
 - The tech specs page often lists standard storage per chip, not per version. If Apple doesn't say which version comes with which, leave each version's `storageOptions` unknown, as `macbook-pro-14-inch-m5-pro.json` does. Don't use retailers for it.
-- Newsroom usually gives one starting price per chip family. Give it to the cheapest version and leave the other versions' `startingPrice` unknown.
+- Newsroom usually gives one starting price per chip family. Give it to the cheapest version, and take the other versions' prices from EveryMac's Australian price list.
 - `memoryBandwidth` that depends on the memory size, such as on M6, goes in as the base figure with the rest in `note`.
 - Each configuration holds what changes with the chip version:
 	- `memory` and `storageOptions` are the sizes in Apple's standard configurations, the first list on the tech specs page.

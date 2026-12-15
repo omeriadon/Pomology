@@ -285,7 +285,6 @@ const macMistakes: [string, string, (mac: any, files: any) => void, string][] = 
 		m.specs.thunderboltPorts = fixtureQuote(2);
 		m.specs.thunderboltVersion = fixtureQuote("None");
 	}, "can't be None"],
-	["an order-only chip version with a starting price", "macbook-air", (m) => (m.configurations[0].specs.memory = fixtureQuote([])), "has no starting price"],
 	["a configuration with no memory at all", "macbook-air", (m) => {
 		m.configurations[0].specs.memory = fixtureQuote([]);
 		m.configurations[0].specs.memoryToOrder = fixtureQuote([]);
