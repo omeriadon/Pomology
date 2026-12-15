@@ -35,6 +35,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Pencil",
 			"checked": "2026-12-15"
+		},
+		"applewiki-ipad": {
+			"title": "Models/iPad",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Models/iPad",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -159,8 +165,13 @@
 			"note": "Apple's tech specs page doesn't describe it."
 		},
 		"productAnnounced": {
-			"value": null,
-			"note": "Announced 9 September 2015 in the US. There's no Australian article for that day."
+			"value": "2015-09-09",
+			"evidence": [
+				{
+					"source": "wiki-pencil",
+					"quote": "The first-generation Apple Pencil was announced alongside the first iPad Pro on September 9, 2015."
+				}
+			]
 		},
 		"productReleased": {
 			"value": "2015-11-11",
@@ -193,8 +204,16 @@
 			]
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't give them."
+			"value": [
+				"A1603"
+			],
+			"note": "Only The Apple Wiki's iPad models page gives it.",
+			"evidence": [
+				{
+					"source": "applewiki-ipad",
+					"quote": "Apple Pencil | A1603 | BCGA1603"
+				}
+			]
 		}
 	},
 	"images": [
