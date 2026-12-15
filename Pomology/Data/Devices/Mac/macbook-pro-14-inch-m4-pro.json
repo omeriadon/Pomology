@@ -94,6 +94,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Mac16,8",
 			"checked": "2026-12-15"
+		},
+		"everymac-mbp-au": {
+			"title": "All MSRP MacBook Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -892,8 +898,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple's newsroom gives one starting price for the M4 Pro, which is the 12-core version's."
+					"value": {
+						"AUD": 3999
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M4 Pro\" 14 CPU/20 GPU 14\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$3999"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

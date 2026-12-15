@@ -139,7 +139,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `chip` links to the H-series chip, a `chip` part such as `h2`, which needs no chip specs.
 - `chargingCases` has one entry for each charging case the model has been sold with, such as the Lightning and USB-C cases of AirPods Pro 2. Each holds the case's port, MagSafe, Qi and Apple Watch charging, speaker, lanyard loop, Ultra Wideband chip, water rating, weight, dimensions, listening time with the case, the date it was first sold and its own model numbers. The first case's `chargingCaseReleased` is the AirPods' `released`. AirPods Max have no charging case, and `chargingPort` holds their port instead.
 - `listeningTime` is Apple's figure on one charge, with noise cancellation on where the AirPods have it. Give Apple's other figures, such as with Transparency or noise cancellation off, in `note`.
-- `sweatResistance` is the earbuds' rating, and `chargingCaseWaterRating` is the case's. Leave either unknown when Apple gives none.
+- `sweatResistance` is the earbuds' rating, left out where Apple gives none, as on AirPods Max. `chargingCaseWaterRating` is the case's, unknown when Apple gives none.
 - Sensors are recorded as hardware: skin-detect, motion- and speech-detecting accelerometers, gyroscope and heart rate. `controls` lists every control Apple names, such as force sensor or Digital Crown. `microphones` counts every microphone Apple lists in one earbud, or in AirPods Max.
 - Audio features stay when Apple's compare page, `https://www.apple.com/au/airpods/compare/`, lists them by model, because they need the AirPods' hardware and H-series chip as well as firmware: Adaptive Audio, Conversation Awareness, Voice Isolation, Personalised Volume, Adaptive EQ, Spatial Audio with head tracking, Lossless Audio, Live Translation, pressure equalisation and the hearing health features. Hearing Test and Hearing Aid also need approval in each country, so say in `note` whether Australia has them. A blank cell for one of these yes/no features on the compare page is `false`, as on the iPhone compare page.
 - Leave out what every AirPods model in scope has, such as automatic switching, Siri and audio sharing, and the firmware version.
@@ -154,7 +154,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `id` follows Apple's name, such as `homepod`, `homepod-mini-2` or `homepod-2nd-generation`. `line` is `standard` or `mini`.
 - HomePods have no screens and no cameras. They have no cases, configurations or charging cases.
 - `chip` links to the S-series chip, such as `s10`. Apple often names the chip without its core counts, so a part with no specs is enough.
-- Audio is hardware: `woofer`, `tweeters`, `fullRangeDrivers`, `passiveRadiators`, `spatialAudio`, `roomSensing`, `stereoPair`, `multiroomAudio`, `surroundSound`, `soundRecognition` and `dolbyAtmos`. Use `0` for a count Apple lists none of, and `null` for a text value Apple doesn't give, such as a woofer on a mini.
+- Audio is hardware: `woofer`, `tweeters`, `fullRangeDrivers`, `passiveRadiators`, `spatialAudio`, `roomSensing`, `stereoPair`, `multiroomAudio`, `surroundSound`, `soundRecognition` and `dolbyAtmos`. Use `0` for a count Apple lists none of, and leave out `woofer` on a speaker without one, such as the mini.
 - `temperatureSensor` is the temperature and humidity sensor. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
 - `height` and `width` are the speaker's own. A round model gives one diameter, so use it for `depth` too and say so in `note`.
 - Apple gives the mini's release as "the week of", so use the Monday and say so in `note`.
@@ -175,7 +175,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - A HomeView has one screen and one front camera. `screenSize` is the measured diagonal, so 6.98 inches where Apple calls it 7.
 - `multiTouch`, `proximitySensing` and `wallMount` are its own properties. `wallMount` is false for the tabletop model, which uses a mount sold separately.
 - The tabletop model tilts, so Apple gives a range of heights and depths. Store one figure and give the range in `note`.
-- Audio and sensors work as on HomePods. The wall-mounted model has no woofer and no passive radiators, so use `null` and `0`.
+- Audio and sensors work as on HomePods. The wall-mounted model has no woofer and no passive radiators, so leave `woofer` out and use `0`.
 
 ## Apple Watches
 

@@ -108,6 +108,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/List_of_MacBook_Airs",
 			"checked": "2026-12-14"
+		},
+		"everymac-mba-au": {
+			"title": "All MSRP MacBook Air prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-air-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -895,8 +901,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple's announcement gives one starting price for the 13-inch MacBook Air (M4), for the 8-core GPU configuration."
+					"value": {
+						"AUD": 1999
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mba-au",
+							"quote": "MacBook Air \"M4\" 10 CPU/10 GPU 13\""
+						},
+						{
+							"source": "everymac-mba-au",
+							"quote": "A$1999"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

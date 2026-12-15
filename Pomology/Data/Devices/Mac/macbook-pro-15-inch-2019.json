@@ -65,6 +65,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-identifiers.html",
 			"checked": "2026-12-15"
+		},
+		"wiki-mac-list": {
+			"title": "List of Mac models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
+			"checked": "2026-12-15"
+		},
+		"everymac-mbp-au": {
+			"title": "All MSRP MacBook Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -105,8 +117,13 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple's pages do not state when it was discontinued."
+			"value": "2019-11-13",
+			"evidence": [
+				{
+					"source": "wiki-mac-list",
+					"quote": "November 13, 2019"
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -786,8 +803,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple's announcement gives one starting price for the 15-inch model."
+					"value": {
+						"AUD": 4099
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"Core i9\" 2.3 15\" Bar/2019"
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$4099"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

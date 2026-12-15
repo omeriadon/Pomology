@@ -17,20 +17,42 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
 		"cpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A10 Fusion chip with 64-bit architecture\" and gives no core counts."
+			"value": 4,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "two high performance cores, and two smaller highly efficient cores"
+				}
+			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A10 Fusion chip with 64-bit architecture\" and gives no core counts."
+			"value": "2 performance, 2 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "two high performance cores, and two smaller highly efficient cores"
+				}
+			]
 		},
 		"gpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A10 Fusion chip with 64-bit architecture\" and gives no core counts."
+			"value": 6,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "6"
+				}
+			]
 		},
 		"rayTracing": {
 			"value": false,

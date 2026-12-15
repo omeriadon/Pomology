@@ -110,6 +110,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Watch6,4",
 			"checked": "2026-12-15"
+		},
+		"wiki-watch": {
+			"title": "Apple Watch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Watch_Series_6",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -155,8 +161,14 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple no longer sells it. No source checked gives the date it stopped."
+			"value": "2021-10-08",
+			"note": "Wikipedia's Apple Watch table gives the date without naming the model on each cell, so the model is read from the column order.",
+			"evidence": [
+				{
+					"source": "wiki-watch",
+					"quote": "October 8, 2021"
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {

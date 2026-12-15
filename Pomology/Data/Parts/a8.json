@@ -17,20 +17,43 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
 		"cpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A8 chip with 64-bit architecture\" and gives no core counts."
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "dual-core"
+				}
+			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A8 chip with 64-bit architecture\" and gives no core counts."
+			"value": "2 performance",
+			"note": "All its CPU cores are the same kind.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "dual-core"
+				}
+			]
 		},
 		"gpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A8 chip with 64-bit architecture\" and gives no core counts."
+			"value": 4,
+			"note": "Wikipedia describes the GPU as four clusters.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "in a four cluster configuration"
+				}
+			]
 		},
 		"rayTracing": {
 			"value": false,

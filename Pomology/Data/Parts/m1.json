@@ -23,6 +23,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"wiki-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -36,8 +42,14 @@
 			]
 		},
 		"memoryBandwidth": {
-			"value": null,
-			"note": "Apple's M1 MacBook Air specifications do not state the chip's memory bandwidth."
+			"value": 68.3,
+			"note": "Only Wikipedia gives it.",
+			"evidence": [
+				{
+					"source": "wiki-m1",
+					"quote": "68.3 GB/s"
+				}
+			]
 		},
 		"rayTracing": {
 			"value": false,

@@ -17,24 +17,52 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
 		"cpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A12 Bionic chip with 64-bit architecture\" and gives no core counts."
+			"value": 6,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "four high-efficiency cores"
+				}
+			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A12 Bionic chip with 64-bit architecture\" and gives no core counts."
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "two high-performance cores"
+				}
+			]
 		},
 		"gpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A12 Bionic chip with 64-bit architecture\" and gives no core counts."
+			"value": 4,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4"
+				}
+			]
 		},
 		"neuralEngine": {
-			"value": null,
-			"note": "Apple's page lists a Neural Engine but not its size or core count."
+			"value": "8-core",
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "8-core"
+				}
+			]
 		},
 		"rayTracing": {
 			"value": false,

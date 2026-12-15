@@ -114,7 +114,6 @@
 			"section": "overview",
 			"level": "advanced",
 			"optional": true,
-			"nullable": true,
 			"help": "Only for devices Apple no longer sells new."
 		},
 		{
@@ -125,7 +124,6 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"nullable": true,
 			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with."
 		},
 		{
@@ -330,7 +328,6 @@
 				"IP54",
 				"IP57"
 			],
-			"nullable": true,
 			"help": "The earbuds' rating. Each charging case has its own. Left out where Apple gives none, as on AirPods Max.",
 			"optional": true
 		},
@@ -1005,8 +1002,8 @@
 			"section": "performance",
 			"level": "simple",
 			"better": "lower",
-			"nullable": true,
-			"help": "Price on release of the cheapest standard configuration with this chip. Keyed by currency code."
+			"help": "Price on release of the cheapest standard configuration with this chip. Keyed by currency code.",
+			"nullable": true
 		},
 		{
 			"key": "cameraPosition",
@@ -1873,8 +1870,7 @@
 			"scope": "chargingCase",
 			"section": "chargingCase",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "chargingCaseUltraWideband",
@@ -1978,7 +1974,6 @@
 				"airpods"
 			],
 			"better": "higher",
-			"nullable": true,
 			"help": "Detects when they're being worn. AirPods Max: Apple's optical and position sensors count."
 		},
 		{
@@ -2003,8 +1998,7 @@
 			"categories": [
 				"airpods"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "gyroscope",
@@ -2661,8 +2655,7 @@
 			"scope": "chip",
 			"section": "performance",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "memoryBandwidth",
@@ -2682,8 +2675,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "tiltSensitivity",
@@ -2692,8 +2684,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "hover",
@@ -2703,7 +2694,6 @@
 			"section": "pencil",
 			"level": "advanced",
 			"better": "higher",
-			"nullable": true,
 			"help": "The iPad has to support hover too."
 		},
 		{
@@ -2713,8 +2703,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "squeeze",
@@ -2723,8 +2712,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "barrelRoll",
@@ -2733,8 +2721,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "hapticFeedback",
@@ -2743,8 +2730,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "findMy",
@@ -2762,8 +2748,7 @@
 			"scope": "pencil",
 			"section": "pencil",
 			"level": "advanced",
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "pencilCharging",
@@ -2824,7 +2809,6 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"better": "higher",
-			"nullable": true,
 			"help": "Needs a trackpad."
 		},
 		{
@@ -3025,8 +3009,7 @@
 			"type": "date",
 			"scope": "product",
 			"section": "overview",
-			"level": "simple",
-			"nullable": true
+			"level": "simple"
 		},
 		{
 			"key": "productDiscontinued",
@@ -3081,7 +3064,6 @@
 				"homepod",
 				"homeview"
 			],
-			"nullable": true,
 			"help": "As Apple describes it, such as a 4-inch high-excursion woofer. Left out on speakers with only a full-range driver, such as HomePod mini.",
 			"optional": true
 		},
