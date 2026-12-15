@@ -23,6 +23,18 @@
 			"publisher": "MacRumors",
 			"url": "https://macrumors.com/2024/10/28/apple-announces-usb-c-magic-accessories",
 			"checked": "2026-12-15"
+		},
+		"fcc-a3204": {
+			"title": "FCC ID BCGA3204",
+			"publisher": "FCC ID",
+			"url": "https://fccid.io/BCGA3204",
+			"checked": "2026-12-15"
+		},
+		"provantage-mouse": {
+			"title": "Apple Magic Mouse (USB-C)",
+			"publisher": "Provantage",
+			"url": "https://provantage.com/~7APLA06Y.htm",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -55,8 +67,19 @@
 			]
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's tech specs page gives no model numbers."
+			"value": [
+				"A3204"
+			],
+			"evidence": [
+				{
+					"source": "fcc-a3204",
+					"quote": "Wireless Mouse"
+				},
+				{
+					"source": "provantage-mouse",
+					"quote": "Magic Mouse Model A3204"
+				}
+			]
 		},
 		"accessoryConnection": {
 			"value": "Bluetooth",

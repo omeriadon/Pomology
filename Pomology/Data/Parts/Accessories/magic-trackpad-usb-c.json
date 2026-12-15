@@ -23,6 +23,18 @@
 			"publisher": "MacRumors",
 			"url": "https://macrumors.com/2024/10/28/apple-announces-usb-c-magic-accessories",
 			"checked": "2026-12-15"
+		},
+		"fcc-a3120": {
+			"title": "FCC ID BCGA3120",
+			"publisher": "FCC ID",
+			"url": "https://fccid.io/BCGA3120",
+			"checked": "2026-12-15"
+		},
+		"ebay-trackpad": {
+			"title": "Apple Magic Trackpad A3120 USB-C",
+			"publisher": "eBay",
+			"url": "https://ebay.com/itm/235965784628",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -55,8 +67,19 @@
 			]
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's tech specs page gives no model numbers."
+			"value": [
+				"A3120"
+			],
+			"evidence": [
+				{
+					"source": "fcc-a3120",
+					"quote": "Wireless Trackpad"
+				},
+				{
+					"source": "ebay-trackpad",
+					"quote": "Apple Magic Trackpad A3120 White USB-C"
+				}
+			]
 		},
 		"accessoryConnection": {
 			"value": "Bluetooth",
