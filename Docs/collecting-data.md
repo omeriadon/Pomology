@@ -156,7 +156,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `temperatureSensor` is the temperature and humidity sensor. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
 - `height` and `width` are the speaker's own. A round model gives one diameter, so use it for `depth` too and say so in `note`.
 - Apple gives the mini's release as "the week of", so use the Monday and say so in `note`.
-- Apple publishes no model numbers for HomePods. Leave them unknown unless a source you trust gives them.
+- Apple publishes no model numbers for HomePods. Take them from EveryMac, checked against The Apple Wiki.
 
 ## Apple TVs
 
