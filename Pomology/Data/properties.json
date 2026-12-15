@@ -764,8 +764,7 @@
 				"sRGB",
 				"P3"
 			],
-			"optional": true,
-			"nullable": true
+			"optional": true
 		},
 		{
 			"key": "trueTone",
@@ -1111,8 +1110,8 @@
 			],
 			"better": "higher",
 			"unit": "fps",
-			"nullable": true,
-			"help": "Highest standard 4K recording rate."
+			"help": "Highest standard 4K recording rate. Left out where the device can't record 4K.",
+			"optional": true
 		},
 		{
 			"key": "proRes",
@@ -2436,8 +2435,8 @@
 				"ipad"
 			],
 			"linksTo": "pencil",
-			"nullable": true,
-			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note."
+			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note. Left out where no Apple Pencil works with it.",
+			"optional": true
 		},
 		{
 			"key": "pencilHover",
@@ -2475,8 +2474,8 @@
 				"ipad"
 			],
 			"linksTo": "keyboard",
-			"nullable": true,
-			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
+			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad. Left out where Apple no longer sells a keyboard for it.",
+			"optional": true
 		},
 		{
 			"key": "accessories",

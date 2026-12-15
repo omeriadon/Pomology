@@ -311,10 +311,6 @@
 				}
 			]
 		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "This iPad records video up to 1080p, so Apple gives no 4K frame rate."
-		},
 		"proRes": {
 			"value": false,
 			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
@@ -431,8 +427,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "No standard iPad has Thread, so none carries it forward.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -499,10 +501,6 @@
 					"quote": "Smart Connector"
 				}
 			]
-		},
-		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
 		},
 		"launchOS": {
 			"value": "iPadOS 15",
@@ -636,8 +634,14 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't give a colour gamut."
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"trueTone": {
 					"value": true,

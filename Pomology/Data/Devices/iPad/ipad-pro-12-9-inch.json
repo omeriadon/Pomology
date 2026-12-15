@@ -354,10 +354,6 @@
 				}
 			]
 		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "The rear camera records 1080p HD video at 30 fps, not 4K."
-		},
 		"proRes": {
 			"value": false,
 			"note": "iPad Pro 12.9-inch (6th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
@@ -545,10 +541,6 @@
 				}
 			]
 		},
-		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
-		},
 		"launchOS": {
 			"value": "iOS 9",
 			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
@@ -676,8 +668,14 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't list a colour gamut."
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"trueTone": {
 					"value": false,
