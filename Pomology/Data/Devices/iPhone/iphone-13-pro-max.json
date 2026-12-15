@@ -6,12 +6,6 @@
 	"name": "iPhone 13 Pro Max",
 	"line": "pro-max",
 	"predecessor": "iphone-12-pro-max",
-	"sizeGroup": {
-		"id": "iphone-13-pro",
-		"name": "iPhone 13 Pro",
-		"label": "6.7″ Pro Max",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Graphite",
@@ -88,6 +82,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390825295",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"gsmarena-x60": {
+			"title": "iPhone 13 Pro teardown reveals 3,095mAh battery and Qualcomm X60 5G modem",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_13_pro_teardown_reveals_3095mah_battery_and_qualcomm_x60_5g_modem-news-51121.php",
+			"checked": "2026-12-14"
+		},
+		"aphnetworks-x60": {
+			"title": "Teardown Confirms Qualcomm Modems in the iPhone 13 Pro",
+			"publisher": "APH Networks",
+			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -197,8 +209,8 @@
 			"value": "Stainless Steel",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Textured matte glass back and stainless steel design"
+					"source": "apple-compare",
+					"quote": "textured matt glass back and stainless steel design"
 				},
 				{
 					"source": "apple-compare",
@@ -207,11 +219,12 @@
 			]
 		},
 		"backMaterial": {
-			"value": "Glass",
+			"value": "Textured matt glass",
+			"note": "The tech specs page spells it \"matte\".",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Textured matte glass back"
+					"source": "apple-compare",
+					"quote": "Ceramic Shield front, textured matt glass back and stainless steel design"
 				}
 			]
 		},
@@ -304,8 +317,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem, and the catalogue has no part for the Qualcomm X60 that teardowns report."
+			"value": "snapdragon-x60",
+			"note": "Apple doesn't name it. Teardowns of iPhone 13 Pro found the X60 across the iPhone 13 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x60",
+					"quote": "Apple also updated the 5G modem to Qualcomm's X60"
+				},
+				{
+					"source": "aphnetworks-x60",
+					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -326,10 +349,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system for this phone."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -612,8 +631,8 @@
 				},
 				"resolution": {
 					"value": [
-						2778,
-						1284
+						1284,
+						2778
 					],
 					"evidence": [
 						{
@@ -667,17 +686,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple lists a fingerprint-resistant oleophobic coating but no antireflective coating."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",
@@ -805,7 +822,7 @@
 			"id": "graphite",
 			"name": "Graphite",
 			"frame": "Stainless Steel",
-			"back": "Glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -821,7 +838,7 @@
 			"id": "gold",
 			"name": "Gold",
 			"frame": "Stainless Steel",
-			"back": "Glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -837,7 +854,7 @@
 			"id": "silver",
 			"name": "Silver",
 			"frame": "Stainless Steel",
-			"back": "Glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -853,7 +870,7 @@
 			"id": "sierra-blue",
 			"name": "Sierra Blue",
 			"frame": "Stainless Steel",
-			"back": "Glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -869,7 +886,7 @@
 			"id": "alpine-green",
 			"name": "Alpine Green",
 			"frame": "Stainless Steel",
-			"back": "Glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",

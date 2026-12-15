@@ -6,12 +6,6 @@
 	"name": "iPhone 13 mini",
 	"line": "mini",
 	"predecessor": "iphone-12-mini",
-	"sizeGroup": {
-		"id": "iphone-13",
-		"name": "iPhone 13",
-		"label": "5.4″",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Green",
@@ -116,6 +110,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1388874261",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"gsmarena-x60": {
+			"title": "iPhone 13 Pro teardown reveals 3,095mAh battery and Qualcomm X60 5G modem",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_13_pro_teardown_reveals_3095mah_battery_and_qualcomm_x60_5g_modem-news-51121.php",
+			"checked": "2026-12-14"
+		},
+		"aphnetworks-x60": {
+			"title": "Teardown Confirms Qualcomm Modems in the iPhone 13 Pro",
+			"publisher": "APH Networks",
+			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -325,8 +337,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem. The catalogue has no part for the Qualcomm modem this phone uses, so there's nothing to link to."
+			"value": "snapdragon-x60",
+			"note": "Apple doesn't name it. Teardowns of iPhone 13 Pro found the X60 across the iPhone 13 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x60",
+					"quote": "Apple also updated the 5G modem to Qualcomm's X60"
+				},
+				{
+					"source": "aphnetworks-x60",
+					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -347,10 +369,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system for this phone."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -628,8 +646,8 @@
 				},
 				"resolution": {
 					"value": [
-						2340,
-						1080
+						1080,
+						2340
 					],
 					"evidence": [
 						{
@@ -687,17 +705,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no outdoor brightness figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum brightness figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple lists only a fingerprint-resistant oleophobic coating, with no antireflective coating."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

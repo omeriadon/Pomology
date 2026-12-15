@@ -1,0 +1,18 @@
+#!/bin/sh
+# Builds the catalogue check from the app's own model files, then runs it.
+# Run from anywhere: Tools/check_catalogue.sh
+set -eu
+cd "$(dirname "$0")/.."
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+# The decoding types, which the app compiles too, plus the checker. No app-only frameworks are needed.
+swiftc -parse-as-library -o "$build/check-catalogue" \
+	Pomology/Model/JSONValue.swift \
+	Pomology/Model/Property.swift \
+	Pomology/Model/Device.swift \
+	Pomology/Model/BandChart.swift \
+	Pomology/Model/OperatingSystem.swift \
+	Pomology/Model/CatalogueRecord.swift \
+	Pomology/Model/CatalogueContents.swift \
+	Tools/check_catalogue.swift
+"$build/check-catalogue"

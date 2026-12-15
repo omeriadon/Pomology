@@ -1,0 +1,39 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "airtag.schema.json",
+	"title": "AirTag",
+	"description": "An AirTag part file. It is a part like any other, with the facts every Apple product has and the AirTag's own hardware.",
+	"type": "object",
+	"allOf": [
+		{
+			"$ref": "part.schema.json"
+		},
+		{
+			"properties": {
+				"type": {
+					"const": "airtag"
+				},
+				"specs": {
+					"required": [
+						"productAnnounced",
+						"productReleased",
+						"productPrice",
+						"productWeight",
+						"productModelNumbers",
+						"airtagDiameter",
+						"airtagThickness",
+						"airtagWaterRating",
+						"airtagBattery",
+						"airtagBatteryLife",
+						"airtagSpeaker",
+						"airtagBluetooth",
+						"airtagUltraWideband",
+						"airtagPrecisionFinding",
+						"airtagNFC",
+						"airtagSensors"
+					]
+				}
+			}
+		}
+	]
+}

@@ -97,6 +97,24 @@
 			"publisher": "Tom's Guide",
 			"url": "https://www.tomsguide.com/news/apple-just-discontinued-these-four-iphones-following-iphone-14-launch",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"macrumors-xmm": {
+			"title": "iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max Equipped With Intel Modems",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2019/09/17/iphone-11-models-intel-modems/",
+			"checked": "2026-12-14"
+		},
+		"techinsights-xmm": {
+			"title": "Apple iPhone 11 Pro Max Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-11-pro-max-teardown",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -308,8 +326,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name it, and Parts has no part for the Intel modem this phone used."
+			"value": "intel-xmm7660",
+			"note": "Apple doesn't name it. MacRumors and TechInsights both identify it as the XMM 7660, the same across the iPhone 11 line.",
+			"evidence": [
+				{
+					"source": "macrumors-xmm",
+					"quote": "the new iPhones are most likely equipped with the XMM 7660"
+				},
+				{
+					"source": "techinsights-xmm",
+					"quote": "The baseband processor is Intel PMB9960 which is likely the XMM7660 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -330,10 +358,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -611,8 +635,8 @@
 				},
 				"resolution": {
 					"value": [
-						1792,
-						828
+						828,
+						1792
 					],
 					"evidence": [
 						{
@@ -631,8 +655,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no maximum refresh rate, and no two independent sources agree on one."
+					"value": 60,
+					"note": "Apple gives no maximum. ProMotion arrived with iPhone 13 Pro, so earlier iPhones refresh at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,
@@ -652,21 +682,15 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "The display isn't HDR, so Apple gives no HDR figure."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Glass",

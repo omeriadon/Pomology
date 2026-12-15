@@ -6,12 +6,6 @@
 	"name": "iPhone 14",
 	"line": "standard",
 	"predecessor": "iphone-13",
-	"sizeGroup": {
-		"id": "iphone-14",
-		"name": "iPhone 14",
-		"label": "6.1″",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Midnight",
@@ -158,6 +152,12 @@
 			"publisher": "Tom's Guide",
 			"url": "https://www.tomsguide.com/reviews/iphone-14",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -397,10 +397,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system. It only says there's \"an updated internal design for better thermal performance\"."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -694,8 +690,8 @@
 				},
 				"resolution": {
 					"value": [
-						2532,
-						1170
+						1170,
+						2532
 					],
 					"evidence": [
 						{
@@ -753,17 +749,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

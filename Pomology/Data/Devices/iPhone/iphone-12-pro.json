@@ -6,12 +6,6 @@
 	"name": "iPhone 12 Pro",
 	"line": "pro",
 	"predecessor": "iphone-11-pro",
-	"sizeGroup": {
-		"id": "iphone-12-pro",
-		"name": "iPhone 12 Pro",
-		"label": "6.1″ Pro",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Silver",
@@ -108,6 +102,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390600186",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"gsmarena-x55": {
+			"title": "iPhone 12 teardown reveals Qualcomm X55 5G modem and 2,815 mAh battery",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_12_teardown_reveals_qualcomm_x55_5g_modem_2815_mah_battery-news-45914.php",
+			"checked": "2026-12-14"
+		},
+		"notebookcheck-x55": {
+			"title": "Apple's iPhone 12 range uses Qualcomm's superseded Snapdragon X55 5G modems",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-s-iPhone-12-range-uses-Qualcomm-s-superseded-Snapdragon-X55-5G-modems.498878.0.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -215,8 +227,8 @@
 			"value": "Stainless Steel",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Ceramic Shield front, textured matte glass back and stainless steel design"
+					"source": "apple-compare",
+					"quote": "Ceramic Shield front, textured matt glass back and stainless steel design"
 				},
 				{
 					"source": "apple-compare",
@@ -225,11 +237,11 @@
 			]
 		},
 		"backMaterial": {
-			"value": "Textured matte glass",
+			"value": "Textured matt glass",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Ceramic Shield front, textured matte glass back and stainless steel design"
+					"source": "apple-compare",
+					"quote": "Ceramic Shield front, textured matt glass back and stainless steel design"
 				}
 			]
 		},
@@ -312,8 +324,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem, and the catalogue has no part for the one this phone uses."
+			"value": "snapdragon-x55",
+			"note": "Apple doesn't name it. Teardowns found the X55 across the iPhone 12 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x55",
+					"quote": "This 5G modem has been identified as the Qualcomm X55."
+				},
+				{
+					"source": "notebookcheck-x55",
+					"quote": "Apple has fitted its shiny new iPhone 12 range with a Qualcomm-sourced second-gen Snapdragon X55 5G-capable modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -334,10 +356,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -622,8 +640,8 @@
 				},
 				"resolution": {
 					"value": [
-						2532,
-						1170
+						1170,
+						2532
 					],
 					"evidence": [
 						{
@@ -682,17 +700,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",
@@ -820,7 +836,7 @@
 			"id": "silver",
 			"name": "Silver",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -832,7 +848,7 @@
 			"id": "graphite",
 			"name": "Graphite",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -844,7 +860,7 @@
 			"id": "gold",
 			"name": "Gold",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -856,7 +872,7 @@
 			"id": "pacific-blue",
 			"name": "Pacific Blue",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",

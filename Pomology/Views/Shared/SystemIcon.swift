@@ -30,7 +30,7 @@ struct SystemIcon: View {
 			// Apple's artwork has a little space around it, so this does too.
 			.padding(size * 0.05)
 			.overlay {
-				Text(String(system.version))
+				Text(system.key.number)
 					.font(.system(size: size * 0.36, design: .monospaced))
 					.foregroundStyle(.secondary)
 			}

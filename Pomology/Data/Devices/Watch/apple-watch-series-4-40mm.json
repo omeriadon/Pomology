@@ -5,41 +5,35 @@
 	"category": "watch",
 	"name": "Apple Watch Series 4 (40mm)",
 	"line": "series",
-	"sizeGroup": {
-		"id": "apple-watch-series-4",
-		"name": "Apple Watch Series 4",
-		"label": "40mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Silver",
-			"value": "https://as-images.apple.com/is/watch-40-alum-silver-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Silver",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://as-images.apple.com/is/watch-40-alum-spacegray-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Space Grey",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		},
 		{
 			"finish": "Gold",
-			"value": "https://as-images.apple.com/is/watch-40-alum-gold-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Gold",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		},
 		{
 			"finish": "Silver Stainless Steel",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-silver-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Silver Stainless Steel",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		},
 		{
 			"finish": "Space Black Stainless Steel",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-spacegray-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Space Black Stainless Steel",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		},
 		{
 			"finish": "Gold Stainless Steel",
-			"value": "https://as-images.apple.com/is/watch-40-stainless-gold-cell-5s?wid=800&hei=800&fmt=png-alpha",
+			"asset": "Devices/Watch/Apple Watch Series 4 (40mm)/Gold Stainless Steel",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 5."
 		}
 	],
@@ -73,6 +67,36 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/watch/apd8b5deac7b/5.0/watchos/5.0",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch SE (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111853",
+			"checked": "2026-12-13"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"kym-watch-ram": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch-ram-size",
+			"checked": "2026-12-15"
+		},
+		"whistleout-s4": {
+			"title": "Apple Watch Series 4: new look, ECG",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/News/apple-watch-series-4-new-look-ecg",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -184,12 +208,24 @@
 			]
 		},
 		"dustResistant": {
-			"value": null,
-			"note": "Apple gave no dust rating for Apple Watch Series 4."
+			"value": false,
+			"note": "Apple Watch Series 7 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"diveCertified": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list EN 13319 certification."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
@@ -218,8 +254,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "1GB"
+				},
+				{
+					"source": "kym-watch-ram",
+					"quote": "1GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -246,12 +291,24 @@
 			]
 		},
 		"ultraWidebandChip": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list an Ultra Wideband chip."
+			"value": "none",
+			"note": "Ultra Wideband arrived on Apple Watch with Series 6, so earlier watches don't have it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple Intelligence arrived with watchOS 26, and this watch can't run that version."
+			"value": false,
+			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"batteryLife": {
 			"value": 18,
@@ -261,18 +318,6 @@
 					"quote": "Up to 18 hours"
 				}
 			]
-		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple gives no Low Power Mode figure for this watch."
-		},
-		"fastChargeTo80": {
-			"value": null,
-			"note": "Apple gave no fast-charge time for this watch."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gave no fast-charge time, so it names no adapter."
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -293,24 +338,54 @@
 			]
 		},
 		"bloodOxygenSensor": {
-			"value": null,
-			"note": "Apple's pages for this watch list no blood oxygen sensor."
+			"value": false,
+			"note": "Apple Watch Series 6 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"temperatureSensor": {
-			"value": null,
-			"note": "Apple's pages for this watch list no temperature sensor."
+			"value": false,
+			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"depthGauge": {
-			"value": null,
-			"note": "Apple's pages for this watch list no depth gauge."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"waterTemperatureSensor": {
-			"value": null,
-			"note": "Apple's pages for this watch list no water temperature sensor."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"compass": {
-			"value": null,
-			"note": "Apple's tech specs page for this watch lists no compass."
+			"value": false,
+			"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"altimeter": {
 			"value": true,
@@ -322,8 +397,14 @@
 			]
 		},
 		"siren": {
-			"value": null,
-			"note": "Apple's pages for this watch list no siren."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 4",
@@ -354,13 +435,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list Thread."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -372,16 +457,24 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch list no satellite features."
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
-			"value": null,
-			"note": "Apple's pages for this watch list no Crash Detection."
+			"value": false,
+			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "watchOS 5",
@@ -402,8 +495,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch4,1",
+			"note": "The Apple Wiki lists this line's identifiers in order, GPS models first and smaller size first.",
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch4,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -439,8 +538,8 @@
 				},
 				"resolution": {
 					"value": [
-						394,
-						324
+						324,
+						394
 					],
 					"evidence": [
 						{
@@ -450,20 +549,34 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch gives no pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch SE (2nd generation) (40mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no maximum refresh rate for this watch."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch lists an LTPO OLED Retina display and no Always-On."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch gives no minimum brightness."
+					"value": false,
+					"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessPeak": {
 					"value": 1000,
@@ -475,20 +588,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch doesn't say."
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch doesn't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch doesn't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch doesn't say."
+					"value": false,
+					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -682,8 +789,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gave no Australian price for the stainless steel case."
+					"value": {
+						"AUD": 1049
+					},
+					"note": "Only one Australian launch article gives this case's starting price.",
+					"evidence": [
+						{
+							"source": "whistleout-s4",
+							"quote": "Stainless Steel 40mm Apple Watch Series 4 4G: From $1,049"
+						}
+					]
 				}
 			}
 		}

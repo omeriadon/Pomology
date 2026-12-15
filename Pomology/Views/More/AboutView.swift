@@ -12,38 +12,55 @@ struct AboutView: View {
 
 	var body: some View {
 		List {
-			if let version {
-				Section {
-					LabeledContent("Version") {
-						Text(version).monospaced()
-					}
+			Section {
+				LabeledContent("Version") {
+					Text("\(Text(version).foregroundStyle(.secondary)) \(Text("(\(build))").foregroundStyle(.tertiary))")
+						.monospaced()
 				}
 			}
 
 			Section {
-				Text("Pomology isn't affiliated with Apple.")
-				Text("Wikipedia excerpts are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
+				VStack(alignment: .leading, spacing: 17) {
+					Text("Pomology isn't affiliated with or endorsed by Apple, Nike or Hermès.")
+					Text("Band data and images from [Bandbreite by Filip Chudzinski](https://bandbreite.watch).")
+					Text("Wikipedia excerpts are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
+				}
+				.fontDesign(nil)
+				.font(.system(.callout, design: .serif))
+			}
+
+			Section {
+				VStack(alignment: .leading, spacing: 17) {
+					Text("Apple, Apple Watch, iPad, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions.")
+					Text("The Nike name and Swoosh design are trademarks of Nike, Inc. © 2026 Nike, Inc. All rights reserved.")
+					Text("The Hermès name and logo are trademarks of Hermès International. © Hermès 2026. All rights reserved.")
+				}
+				.fontDesign(nil)
+				.font(.system(.callout, design: .serif))
 			}
 		}
 		.safeAreaBar(edge: .top) {
 			VStack(alignment: .leading, spacing: 6) {
 				Text("Pomology")
-					.font(.largeTitle.bold().scaled(by: 1.4))
+					.font(.custom("LibreCaslonText-Bold", size: 34, relativeTo: .largeTitle).scaled(by: 1.4))
 					.minimumScaleFactor(0.7)
-					.fontDesign(.monospaced)
+					// The window's monospaced design would otherwise swap the custom font for SF Mono.
+					.fontDesign(nil)
 			}
-			.padding(.top, 20)
+			.padding(.top, 10)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
 	}
 
-	private var version: String? {
+	private var build: String {
 		let info = Bundle.main.infoDictionary
-		guard let short = info?["CFBundleShortVersionString"] as? String else { return nil }
-		if let build = info?["CFBundleVersion"] as? String {
-			return "\(short) (\(build))"
-		}
-		return short
+
+		return info?["CFBundleVersion"] as? String ?? ""
+	}
+
+	private var version: String {
+		let info = Bundle.main.infoDictionary
+		return info?["CFBundleShortVersionString"] as? String ?? ""
 	}
 }
 

@@ -56,6 +56,30 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/HomePod",
 			"checked": "2026-12-13"
+		},
+		"everymac-homepod": {
+			"title": "All HomePod Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-identifier/all-homepod-model-numbers.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-homepod": {
+			"title": "Models/HomePod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Models/HomePod",
+			"checked": "2026-12-15"
+		},
+		"macrumors-mini": {
+			"title": "HomePod mini",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/roundup/homepod-mini",
+			"checked": "2026-12-15"
+		},
+		"apple-overview": {
+			"title": "HomePod mini 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/homepod-mini-2",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -200,12 +224,14 @@
 			]
 		},
 		"ultraWidebandChip": {
-			"value": null,
-			"note": "Apple lists an Ultra Wideband chip for device proximity, but not which generation it is."
-		},
-		"woofer": {
-			"value": null,
-			"note": "Apple lists a full-range driver, not a woofer."
+			"value": "ultra-wideband-1",
+			"note": "Apple names an Ultra Wideband chip without saying which. MacRumors is the only source that names it.",
+			"evidence": [
+				{
+					"source": "macrumors-mini",
+					"quote": "has a built-in U1 Ultra Wideband chip"
+				}
+			]
 		},
 		"tweeters": {
 			"value": 0,
@@ -290,12 +316,30 @@
 			]
 		},
 		"dolbyAtmos": {
-			"value": null,
-			"note": "Apple doesn't list Dolby Atmos for this model."
+			"value": false,
+			"note": "Apple lists Spatial Audio, which Dolby Atmos plays through, as not available.",
+			"evidence": [
+				{
+					"source": "apple-overview",
+					"quote": "Spatial Audio not applicable"
+				}
+			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple doesn't publish model numbers for HomePods."
+			"value": [
+				"A3374"
+			],
+			"note": "Apple doesn't publish it. EveryMac and The Apple Wiki agree.",
+			"evidence": [
+				{
+					"source": "everymac-homepod",
+					"quote": "A3374"
+				},
+				{
+					"source": "applewiki-homepod",
+					"quote": "A3374"
+				}
+			]
 		}
 	},
 	"screens": [],

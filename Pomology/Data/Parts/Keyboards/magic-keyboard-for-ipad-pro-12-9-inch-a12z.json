@@ -1,0 +1,260 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard-for-ipad-pro-12-9-inch-a12z",
+	"type": "keyboard",
+	"predecessor": "smart-keyboard-folio-for-ipad-pro-12-9-inch-a12x",
+	"name": "Magic Keyboard for iPad Pro 12.9-inch",
+	"summary": "The floating Magic Keyboard with a trackpad and a USB-C port for the 12.9-inch iPad Pro.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard for iPad Pro 12.9-inch (4th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/111936",
+			"checked": "2026-12-14"
+		},
+		"apple-specs-2021": {
+			"title": "Magic Keyboard for iPad Pro 12.9-inch (2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/111937",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new iPad Pro with LiDAR Scanner and trackpad support in iPadOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/",
+			"checked": "2026-12-14"
+		},
+		"apple-availability": {
+			"title": "New Magic Keyboard for iPad Pro now available to order, begins arriving next week",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/04/new-magic-keyboard-for-ipad-pro-now-available-to-order-begins-arriving-next-week/",
+			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"apple-setup": {
+			"title": "Set up and use Magic Keyboard for iPad",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108762",
+			"checked": "2026-12-14"
+		},
+		"macrumors-magic-keyboard": {
+			"title": "Testing Apple's New Magic Keyboard for iPad Pro",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2020/04/22/magic-keyboard-ipad-pro-hands-on",
+			"checked": "2026-12-15"
+		},
+		"9to5mac-review": {
+			"title": "Magic Keyboard for iPad Pro review",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2020/04/24/magic-keyboard-for-ipad-pro-review-top-features-best-ipad-accessory-ever-video/",
+			"checked": "2026-12-15"
+		},
+		"appledb-keyboards": {
+			"title": "Device Selection (Keyboard)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Keyboard.html",
+			"checked": "2026-12-15"
+		},
+		"9to5mac-weight": {
+			"title": "M4 iPad Pro Magic Keyboard weight",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/05/13/m4-ipad-pro-magic-keyboard-weight/",
+			"checked": "2026-12-15"
+		},
+		"macrumors-weight": {
+			"title": "iPad Pro Magic Keyboard accessory weight",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2024/05/14/ipad-pro-magic-keyboard-accessory-weight",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"trackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "a trackpad that opens up new ways to work with iPadOS"
+				}
+			]
+		},
+		"trackpadHaptics": {
+			"value": false,
+			"note": "Apple first describes a trackpad with haptic feedback on the Magic Keyboard for iPad Pro (M4), so this one has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"functionRow": {
+			"value": false,
+			"note": "Apple's first iPad keyboard with a function row is the Magic Keyboard for iPad Pro (M4), so this one has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"backlitKeys": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-size, backlit keys"
+				}
+			]
+		},
+		"passThroughCharging": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C port for charging iPad Pro"
+				}
+			]
+		},
+		"keyboardScreenSize": {
+			"value": 12.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magic Keyboard for iPad Pro 12.9-inch (4th generation)"
+				}
+			]
+		},
+		"keyboardConnection": {
+			"value": "Smart Connector",
+			"note": "Apple's setup page covers both sizes, and says there is nothing to pair or charge, which rules out Bluetooth.",
+			"evidence": [
+				{
+					"source": "apple-setup",
+					"quote": "you don't need to pair, turn on or charge your Magic Keyboard"
+				}
+			]
+		},
+		"keyTravel": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "1mm travel"
+				}
+			]
+		},
+		"keyboardHinge": {
+			"value": "Floating cantilever design",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "The Magic Keyboard has a floating cantilever design"
+				}
+			]
+		},
+		"keyboardViewingAngles": {
+			"value": "Up to 130 degrees",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "smooth adjustments of the viewing angle up to 130 degrees"
+				}
+			]
+		},
+		"keyboardDetachable": {
+			"value": false,
+			"note": "It's one piece, with no separate back cover.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Folds into a case to provide front and back protection"
+				}
+			]
+		},
+		"keyboardMaterial": {
+			"value": "Polyurethane exterior and aluminium hinge",
+			"evidence": [
+				{
+					"source": "macrumors-magic-keyboard",
+					"quote": "The Magic Keyboard is made from the same polyurethane material that Apple's Smart Keyboard Folio was made from"
+				},
+				{
+					"source": "macrumors-magic-keyboard",
+					"quote": "The hinge at the bottom of the case is made from aluminum"
+				},
+				{
+					"source": "9to5mac-review",
+					"quote": "the Magic Keyboard uses the same polyurethane material on the outside of the cover"
+				}
+			]
+		},
+		"productAnnounced": {
+			"value": "2020-03-18",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "18 March 2020"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2020-04-20",
+			"note": "Apple said May in March, then said on 16 April that orders were open and it would arrive the following week. 20 April is that Monday.",
+			"evidence": [
+				{
+					"source": "apple-availability",
+					"quote": "begins arriving to customers next week"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 589
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$589 inc. GST for the 12.9-inch iPad Pro"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 710,
+			"note": "Apple doesn't publish it. Owners and reviewers weighed it.",
+			"evidence": [
+				{
+					"source": "9to5mac-weight",
+					"quote": "which weighed ~710 grams"
+				},
+				{
+					"source": "macrumors-weight",
+					"quote": "which weighed around 710 grams"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1998"
+			],
+			"note": "Only AppleDB lists it; Apple's pages don't give it.",
+			"evidence": [
+				{
+					"source": "appledb-keyboards",
+					"quote": "Magic Keyboard for iPad Pro 12.9-inch (4th generation): A1998"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Keyboards/Magic Keyboard for iPad Pro 12.9-inch (2020)/Product"
+		}
+	]
+}

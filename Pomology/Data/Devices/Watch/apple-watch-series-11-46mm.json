@@ -6,12 +6,6 @@
 	"name": "Apple Watch Series 11 (46mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-10-46mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-11",
-		"name": "Apple Watch Series 11",
-		"label": "46mm",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Rose Gold",
@@ -131,6 +125,12 @@
 			"title": "About fast charge on Apple Watch",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
 		}
 	},
@@ -518,13 +518,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -547,10 +551,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -631,8 +631,8 @@
 				},
 				"resolution": {
 					"value": [
-						496,
-						416
+						416,
+						496
 					],
 					"evidence": [
 						{
@@ -652,8 +652,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple doesn't give a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -690,18 +696,6 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}

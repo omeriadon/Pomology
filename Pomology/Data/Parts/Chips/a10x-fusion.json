@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a10x-fusion",
+	"type": "chip",
+	"name": "A10X Fusion",
+	"summary": "Apple's 64-bit chip with the M10 motion coprocessor, used in iPad Pro (10.5-inch) and iPad Pro 12.9-inch (2nd generation).",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro (10.5-inch) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111927",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "6"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "3 performance, 3 efficiency",
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3 performance, 3 efficiency"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 12,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "12"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

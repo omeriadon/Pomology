@@ -51,6 +51,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/HomeView",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -154,8 +160,14 @@
 			]
 		},
 		"chip": {
-			"value": null,
-			"note": "Apple lists an A18 chip but not which GPU version it has. The A18 part in the catalogue has 4-core and 5-core GPU variants, so neither can be named."
+			"value": "a18",
+			"note": "Apple doesn't say which GPU version of the chip it has, so no version is named.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A18 chip"
+				}
+			]
 		},
 		"microphones": {
 			"value": 4,
@@ -165,10 +177,6 @@
 					"quote": "Four-microphone design for far-field Siri"
 				}
 			]
-		},
-		"woofer": {
-			"value": null,
-			"note": "Apple lists only two full-range drivers for this model. The woofer is in the tabletop model's base."
 		},
 		"fullRangeDrivers": {
 			"value": 2,
@@ -383,12 +391,24 @@
 					]
 				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple lists a fingerprint-resistant oleophobic coating, not an antireflective one."
+					"value": false,
+					"note": "Adon confirmed it has none.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "60 and none"
+						}
+					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple doesn't give a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "60 and none"
+						}
+					]
 				}
 			}
 		}

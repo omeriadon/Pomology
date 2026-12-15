@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s10",
+	"type": "chip",
+	"name": "S10",
+	"summary": "Apple's S10 chip for Apple Watch, with a 64-bit dual-core processor and a 4-core Neural Engine.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 11 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125093",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S10 chip with 64‑bit dual-core processor"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 efficiency",
+			"note": "Both cores are the efficiency cores of an A-series chip.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "It is the final CPU to utilize the energy-efficient 'little' Sawtooth cores of the A16 Bionic"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "all chips every always had one gpu core"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "4-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "4-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "No Apple Watch chip has hardware-accelerated ray tracing.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

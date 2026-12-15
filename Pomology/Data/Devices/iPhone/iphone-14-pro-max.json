@@ -6,12 +6,6 @@
 	"name": "iPhone 14 Pro Max",
 	"line": "pro-max",
 	"predecessor": "iphone-13-pro-max",
-	"sizeGroup": {
-		"id": "iphone-14-pro",
-		"name": "iPhone 14 Pro",
-		"label": "6.7″ Pro Max",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Space Black",
@@ -120,6 +114,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/iphone-14-pro/",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -233,8 +233,8 @@
 			"value": "Stainless Steel",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Ceramic Shield front, Textured matte glass back and stainless steel design"
+					"source": "apple-compare",
+					"quote": "Ceramic Shield front, textured matt glass back and stainless steel design"
 				},
 				{
 					"source": "apple-compare",
@@ -243,11 +243,11 @@
 			]
 		},
 		"backMaterial": {
-			"value": "Textured matte glass",
+			"value": "Textured matt glass",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Ceramic Shield front, Textured matte glass back and stainless steel design"
+					"source": "apple-compare",
+					"quote": "Ceramic Shield front, textured matt glass back and stainless steel design"
 				}
 			]
 		},
@@ -364,10 +364,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -670,8 +666,8 @@
 				},
 				"resolution": {
 					"value": [
-						2796,
-						1290
+						1290,
+						2796
 					],
 					"evidence": [
 						{
@@ -734,13 +730,15 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",
@@ -868,7 +866,7 @@
 			"id": "space-black",
 			"name": "Space Black",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -880,7 +878,7 @@
 			"id": "silver",
 			"name": "Silver",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -892,7 +890,7 @@
 			"id": "gold",
 			"name": "Gold",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",
@@ -904,7 +902,7 @@
 			"id": "deep-purple",
 			"name": "Deep Purple",
 			"frame": "Stainless Steel",
-			"back": "Textured matte glass",
+			"back": "Textured matt glass",
 			"evidence": [
 				{
 					"source": "apple-compare",

@@ -6,12 +6,6 @@
 	"name": "iPad Air 11-inch (M4)",
 	"line": "air",
 	"predecessor": "ipad-air-11-inch-m3",
-	"sizeGroup": {
-		"id": "ipad-air-m4",
-		"name": "iPad Air (M4)",
-		"label": "11-inch",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Blue",
@@ -90,6 +84,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/device/iPad16,9",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -215,14 +215,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -298,10 +290,6 @@
 					"quote": "Apple N1 wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -404,14 +392,6 @@
 					"quote": "Up to 9 hours of surfing the web using a mobile data network"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's compare page leaves fast charging blank for this iPad Air, and its tech specs page gives no fast-charge time."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this model, so no adapter either."
 		},
 		"batteryEnergy": {
 			"value": 28.93,
@@ -641,8 +621,8 @@
 				},
 				"resolution": {
 					"value": [
-						2360,
-						1640
+						1640,
+						2360
 					],
 					"evidence": [
 						{
@@ -661,8 +641,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for iPad Air, and its compare page leaves ProMotion blank."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -672,14 +658,6 @@
 							"quote": "500 nits brightness"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for iPad Air."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for iPad Air."
 				},
 				"antireflective": {
 					"value": true,

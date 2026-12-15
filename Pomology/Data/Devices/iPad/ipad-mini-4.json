@@ -79,6 +79,42 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1384601891",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-15"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
+		},
+		"everymac-au-prices": {
+			"title": "All MSRP iPad mini Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-ipad-mini-prices-in-australia.html",
+			"checked": "2026-12-15"
+		},
+		"delimiter": {
+			"title": "Australia gets quite the raw deal in expensive Apple iPhone, TV, iPad launch",
+			"publisher": "Delimiter",
+			"url": "https://delimiter.com.au/2015/09/10/australia-gets-quite-the-raw-deal-in-expensive-apple-iphone-tv-ipad-launch/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -134,12 +170,32 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple's Australian announcement for this model is no longer online. EveryMac gives the US price, US$399 for the 16GB Wi-Fi model."
+			"value": {
+				"AUD": 569
+			},
+			"note": "For the 16GB Wi-Fi model.",
+			"evidence": [
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad mini 4 (Wi-Fi Only) A$569, A$699, A$829"
+				},
+				{
+					"source": "delimiter",
+					"quote": "the new iPad mini 4 will start at $569"
+				}
+			]
 		},
 		"launchPriceCellular": {
-			"value": null,
-			"note": "Apple's Australian announcement for this model is no longer online. EveryMac gives the US price, US$529 for the 16GB Wi-Fi + Cellular model."
+			"value": {
+				"AUD": 729
+			},
+			"note": "For the 16GB Wi-Fi + Cellular model. Only EveryMac gives it.",
+			"evidence": [
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad mini 4 (Wi-Fi/Cellular) A$729, A$859, A$989"
+				}
+			]
 		},
 		"height": {
 			"value": 203.2,
@@ -206,14 +262,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -233,8 +281,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish memory for this iPad. EveryMac says 2 GB, but no second independent source confirms it."
+			"value": 2,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "2 GB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "2 GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -263,16 +321,24 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem for this iPad."
+			"value": "qualcomm-mdm9625",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "MDM9625"
+				}
+			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple introduced wireless chips with the N1 in September 2025, and names none for this iPad."
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
+			"value": "none",
+			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -297,20 +363,34 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page for this iPad doesn't mention a LiDAR Scanner, and doesn't list the features it lacks."
-		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "This iPad records video at up to 1080p, so it has no 4K frame rate."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page for this iPad doesn't mention ProRes, and doesn't list the features it lacks."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
-			"value": null,
-			"note": "Apple's pages don't say the front camera sits on the landscape edge."
+			"value": false,
+			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
 			"value": false,
@@ -358,14 +438,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 19.1,
 			"evidence": [
@@ -385,8 +457,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB transfer speed for the Lightning connector."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Wikipedia lists it by model.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "Up to 480 Mbit/s transmission speeds (USB 2.0)"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
@@ -417,8 +495,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's page doesn't mention Thread."
+			"value": false,
+			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -433,12 +517,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple doesn't say how many external displays this iPad supports, only that it can mirror video."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's page gives no external display resolution."
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
@@ -449,10 +545,6 @@
 					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
 				}
 			]
-		},
-		"pencils": {
-			"value": null,
-			"note": "Apple's Apple Pencil page doesn't list iPad mini 4 as compatible with any Apple Pencil."
 		},
 		"pencilHover": {
 			"value": false,
@@ -465,16 +557,34 @@
 			]
 		},
 		"smartConnector": {
-			"value": null,
-			"note": "Apple's list of buttons and connectors for this iPad has no Smart Connector. Apple's page doesn't say so directly."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [],
+			"note": "No iPad mini has a Smart Connector, so no Apple keyboard fits.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"launchOS": {
-			"value": null,
-			"note": "Launched with iOS 9.0. iPadOS 13 was the first iPadOS, and the catalogue has no iOS file."
+			"value": "iOS 9",
+			"note": "Adon's rule would give iOS 8, because iOS 9 came out a week after it, but it went on sale with iOS 9 installed.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
 		},
 		"latestOS": {
 			"value": "iPadOS 15",
@@ -533,8 +643,8 @@
 				},
 				"resolution": {
 					"value": [
-						2048,
-						1536
+						1536,
+						2048
 					],
 					"evidence": [
 						{
@@ -553,20 +663,24 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's page gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple's page gives no brightness figure for this iPad."
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR brightness figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for this iPad."
+					"value": 400,
+					"note": "Apple's page gives no figure. Wikipedia's list of iPad models is the only source found.",
+					"evidence": [
+						{
+							"source": "wikipedia-list",
+							"quote": "400"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -587,12 +701,24 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page doesn't name the colour gamut for this iPad."
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page doesn't list True Tone for this iPad."
+					"value": false,
+					"note": "iPad mini (5th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": true,
@@ -604,8 +730,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page doesn't mention nano-texture glass for this iPad."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

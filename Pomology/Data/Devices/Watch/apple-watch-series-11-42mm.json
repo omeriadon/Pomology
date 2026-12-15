@@ -6,40 +6,34 @@
 	"name": "Apple Watch Series 11 (42mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-10-42mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-11",
-		"name": "Apple Watch Series 11",
-		"label": "42mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Rose Gold",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Rose%20Gold.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Rose Gold"
 		},
 		{
 			"finish": "Silver",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Silver.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Space%20Gray.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Space Grey"
 		},
 		{
 			"finish": "Jet Black",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Jet%20Black.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Jet Black"
 		},
 		{
 			"finish": "Gold",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Gold.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Gold"
 		},
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Natural.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Natural"
 		},
 		{
 			"finish": "Slate",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Slate.png"
+			"asset": "Devices/Watch/Apple Watch Series 11 (42mm)/Slate"
 		}
 	],
 	"sources": {
@@ -126,6 +120,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102454",
 			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
+		},
+		"ozbargain-s11": {
+			"title": "Apple Watch Series 11 [GPS + Cellular, 42mm] Slate Titanium with Sport Band (RRP $1,249) @ Amazon AU",
+			"publisher": "OzBargain",
+			"url": "https://www.ozbargain.com.au/product/apple-watch-series-11",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -512,13 +524,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -541,10 +557,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -625,8 +637,8 @@
 				},
 				"resolution": {
 					"value": [
-						446,
-						374
+						374,
+						446
 					],
 					"evidence": [
 						{
@@ -646,8 +658,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple doesn't give a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -684,18 +702,6 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}
@@ -822,8 +828,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price only, for the cheapest case."
+					"value": {
+						"AUD": 849
+					},
+					"note": "Only EveryMac's Australian price list gives it. Its lowest cellular price is the aluminium case.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$849"
+						}
+					]
 				}
 			}
 		},
@@ -878,8 +892,20 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price only, for the cheapest case."
+					"value": {
+						"AUD": 1249
+					},
+					"note": "Series 12 charges the same for its 42mm titanium case. One other OzBargain listing gives A$1,339, which is the 46mm price.",
+					"evidence": [
+						{
+							"source": "ozbargain-s11",
+							"quote": "Apple Watch Series 11 [GPS + Cellular, 42mm] Slate Titanium with Sport Band $737.52 (RRP $1,249) Delivered @ Amazon AU"
+						},
+						{
+							"source": "owner",
+							"quote": "the price steps are decently consistent across generations"
+						}
+					]
 				}
 			}
 		}

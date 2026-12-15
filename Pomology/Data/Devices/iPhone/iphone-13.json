@@ -6,12 +6,6 @@
 	"name": "iPhone 13",
 	"line": "standard",
 	"predecessor": "iphone-12",
-	"sizeGroup": {
-		"id": "iphone-13",
-		"name": "iPhone 13",
-		"label": "6.1″",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Green",
@@ -110,6 +104,30 @@
 			"publisher": "Macworld",
 			"url": "https://www.macworld.com/article/544579/iphone-13-review.html",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"gsmarena-x60": {
+			"title": "iPhone 13 Pro teardown reveals 3,095mAh battery and Qualcomm X60 5G modem",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_13_pro_teardown_reveals_3095mah_battery_and_qualcomm_x60_5g_modem-news-51121.php",
+			"checked": "2026-12-14"
+		},
+		"aphnetworks-x60": {
+			"title": "Teardown Confirms Qualcomm Modems in the iPhone 13 Pro",
+			"publisher": "APH Networks",
+			"url": "https://aphnetworks.com/index.php/news/24462-teardown-confirms-qualcomm-modems-iphone-13-pro",
+			"checked": "2026-12-14"
+		},
+		"macrumors-battery": {
+			"title": "iPhone 13 Teardowns Reveal Battery Capacities Across All Four Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2021/09/24/iphone-13-battery-capacities-in-mah/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -319,8 +337,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem, and the catalogue has no part for it."
+			"value": "snapdragon-x60",
+			"note": "Apple doesn't name it. Teardowns of iPhone 13 Pro found the X60 across the iPhone 13 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x60",
+					"quote": "Apple also updated the 5G modem to Qualcomm's X60"
+				},
+				{
+					"source": "aphnetworks-x60",
+					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -341,10 +369,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system for this phone."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -422,8 +446,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "The sources disagree: EveryMac says 3,227 mAh and GSMArena says 3,240 mAh. Apple publishes no figure for this model."
+			"value": 3227,
+			"note": "Apple doesn't publish it. EveryMac and MacRumors' teardown report agree. GSMArena says 3,240 mAh.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Lithium Ion (3227 mAh)"
+				},
+				{
+					"source": "macrumors-battery",
+					"quote": "iPhone 13: 3,227 mAh"
+				}
+			]
 		},
 		"fastChargeTime": {
 			"value": 30,
@@ -613,8 +647,8 @@
 				},
 				"resolution": {
 					"value": [
-						2532,
-						1170
+						1170,
+						2532
 					],
 					"evidence": [
 						{
@@ -673,17 +707,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple lists only a fingerprint-resistant oleophobic coating."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

@@ -1,0 +1,39 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "remote.schema.json",
+	"title": "Apple TV remote",
+	"description": "An Apple TV remote part file. It is a part like any other, with the facts every Apple product has and the remote's own controls and connection.",
+	"type": "object",
+	"allOf": [
+		{
+			"$ref": "part.schema.json"
+		},
+		{
+			"properties": {
+				"type": {
+					"const": "remote"
+				},
+				"specs": {
+					"required": [
+						"productAnnounced",
+						"productReleased",
+						"productPrice",
+						"productWeight",
+						"productHeight",
+						"productWidth",
+						"productDepth",
+						"productModelNumbers",
+						"accessoryConnection",
+						"accessoryCharging",
+						"remoteInput",
+						"remoteSiri",
+						"remoteIR",
+						"remoteFindMy",
+						"remoteMaterial",
+						"remoteColour"
+					]
+				}
+			}
+		}
+	]
+}

@@ -25,7 +25,10 @@
 				"pencil",
 				"keyboard",
 				"accessory",
-				"band"
+				"band",
+				"airtag",
+				"display",
+				"remote"
 			]
 		},
 		"name": {
@@ -81,8 +84,12 @@
 			}
 		},
 		"images": {
-			"description": "A band's photos, one for each of its colours.",
+			"description": "A photo of the part, one for each of its colours, or one with no finish for a part sold in one colour.",
 			"$ref": "common.schema.json#/$defs/images"
+		},
+		"chart": {
+			"description": "A band family's colours from the Bandbreite chart, written by Tools/extract_bands.py.",
+			"$ref": "band.schema.json"
 		},
 		"finishes": {
 			"type": "array",
@@ -130,6 +137,24 @@
 	],
 	"additionalProperties": false,
 	"allOf": [
+		{
+			"if": {
+				"properties": {
+					"type": {
+						"not": {
+							"const": "band"
+						}
+					}
+				}
+			},
+			"then": {
+				"not": {
+					"required": [
+						"chart"
+					]
+				}
+			}
+		},
 		{
 			"if": {
 				"properties": {

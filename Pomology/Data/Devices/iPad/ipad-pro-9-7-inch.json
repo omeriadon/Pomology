@@ -95,6 +95,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(1st_generation)",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -240,14 +258,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -302,8 +312,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem, and no two sources name the exact part."
+			"value": "qualcomm-mdm9635",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "MDM9635"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -314,10 +330,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -342,8 +354,14 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page lists no LiDAR Scanner. LiDAR arrived with the 2020 iPad Pro."
+			"value": false,
+			"note": "iPad Pro 11-inch (2nd generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"maxFrameRate4K": {
 			"value": 30,
@@ -355,8 +373,14 @@
 			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page doesn't mention ProRes, which arrived with later iPads."
+			"value": false,
+			"note": "iPad Pro 12.9-inch (6th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
@@ -414,14 +438,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 27.5,
 			"evidence": [
@@ -441,8 +457,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB speed for this iPad."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Wikipedia lists it by model.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "Up to 0.48 Gbit/s transmission speeds (USB 2.0)"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
@@ -473,8 +495,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -489,12 +517,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple's page has no Display Support section for this iPad."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's page has no Display Support section for this iPad."
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
@@ -538,12 +578,25 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-9-7-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A new Smart Keyboard is custom-designed for the 9.7-inch iPad Pro"
+				}
+			]
 		},
 		"launchOS": {
-			"value": null,
-			"note": "Launched with iOS 9.3. iPadOS 13 was the first iPadOS, and the catalogue has no iOS file."
+			"value": "iOS 9",
+			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
 		},
 		"latestOS": {
 			"value": "iPadOS 16",
@@ -604,8 +657,8 @@
 				},
 				"resolution": {
 					"value": [
-						2048,
-						1536
+						1536,
+						2048
 					],
 					"evidence": [
 						{
@@ -624,20 +677,24 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's page gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple gives no brightness figure for this iPad."
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for this iPad."
+					"value": 500,
+					"note": "Apple's page gives no figure. Wikipedia's list of iPad models is the only source found.",
+					"evidence": [
+						{
+							"source": "wikipedia-list",
+							"quote": "500"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -685,8 +742,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention nano-texture glass."
+					"value": false,
+					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

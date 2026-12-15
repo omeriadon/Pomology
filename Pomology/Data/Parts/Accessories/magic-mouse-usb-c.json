@@ -1,0 +1,136 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-mouse-usb-c",
+	"type": "accessory",
+	"name": "Magic Mouse (USB-C)",
+	"summary": "A wireless Mac mouse with a Multi-Touch surface, a built-in battery and a USB-C port.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Mouse (USB‑C) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121931",
+			"checked": "2026-12-13"
+		},
+		"apple-store": {
+			"title": "Magic Mouse (USB‑C) — White Multi-Touch Surface",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MXK53ZA/A/magic-mouse-usb-c-white-multi-touch-surface",
+			"checked": "2026-12-13"
+		},
+		"macrumors-magic": {
+			"title": "Apple Updates Magic Mouse, Magic Keyboard, and Magic Trackpad With USB-C Ports",
+			"publisher": "MacRumors",
+			"url": "https://macrumors.com/2024/10/28/apple-announces-usb-c-magic-accessories",
+			"checked": "2026-12-15"
+		},
+		"fcc-a3204": {
+			"title": "FCC ID BCGA3204",
+			"publisher": "FCC ID",
+			"url": "https://fccid.io/BCGA3204",
+			"checked": "2026-12-15"
+		},
+		"provantage-mouse": {
+			"title": "Apple Magic Mouse (USB-C)",
+			"publisher": "Provantage",
+			"url": "https://provantage.com/~7APLA06Y.htm",
+			"checked": "2026-12-15"
+		},
+		"jbhifi-mouse": {
+			"title": "Apple Magic Mouse Multi-Touch Surface (USB-C) White",
+			"publisher": "JB Hi-Fi",
+			"url": "https://www.jbhifi.com.au/products/apple-magic-mouse-multi-touch-surface-usb-c-white",
+			"checked": "2026-12-15"
+		},
+		"apple-store-black": {
+			"title": "Magic Mouse (USB‑C) — Black Multi-Touch Surface",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au_kiosk_5000004/shop/product/mxk63za/a/magic-mouse-usb%E2%80%91c-black-multi-touch-surface",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2024-10-28",
+			"evidence": [
+				{
+					"source": "macrumors-magic",
+					"quote": "The updated accessories can be ordered today."
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2024-10-28",
+			"note": "Apple sold them from the day it announced them.",
+			"evidence": [
+				{
+					"source": "macrumors-magic",
+					"quote": "The updated accessories can be ordered today."
+				}
+			]
+		},
+		"productWeight": {
+			"value": 99,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 99 g (0.22 pound)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3204"
+			],
+			"evidence": [
+				{
+					"source": "fcc-a3204",
+					"quote": "Wireless Mouse"
+				},
+				{
+					"source": "provantage-mouse",
+					"quote": "Magic Mouse Model A3204"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth®"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB‑C port"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 119
+			},
+			"note": "JB Hi-Fi's price for the white mouse, model MXK53ZA/A; Apple's Australian page for the white model shows no price. Apple sells the black mouse for A$149.",
+			"evidence": [
+				{
+					"source": "jbhifi-mouse",
+					"quote": "Price: $119"
+				},
+				{
+					"source": "apple-store-black",
+					"quote": "A$149.00"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Mouse (USB-C)/Product"
+		}
+	]
+}

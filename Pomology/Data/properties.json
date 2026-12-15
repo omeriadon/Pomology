@@ -78,6 +78,11 @@
 			"symbol": "applewatch"
 		},
 		{
+			"id": "remote",
+			"title": "Remote",
+			"symbol": "av.remote"
+		},
+		{
 			"id": "worksWith",
 			"title": "Works With",
 			"symbol": "link"
@@ -209,8 +214,10 @@
 			"categories": [
 				"iphone"
 			],
+			"lines": [
+				"duo"
+			],
 			"unit": "mm",
-			"optional": true,
 			"help": "Folding devices only."
 		},
 		{
@@ -223,8 +230,10 @@
 			"categories": [
 				"iphone"
 			],
+			"lines": [
+				"duo"
+			],
 			"unit": "mm",
-			"optional": true,
 			"help": "Folding devices only."
 		},
 		{
@@ -237,8 +246,10 @@
 			"categories": [
 				"iphone"
 			],
+			"lines": [
+				"duo"
+			],
 			"unit": "mm",
-			"optional": true,
 			"help": "Folding devices only."
 		},
 		{
@@ -321,7 +332,8 @@
 				"IP54",
 				"IP57"
 			],
-			"help": "The earbuds' rating. Each charging case has its own. Unknown when Apple gives none."
+			"help": "The earbuds' rating. Each charging case has its own. Left out where Apple gives none, as on AirPods Max.",
+			"optional": true
 		},
 		{
 			"key": "controls",
@@ -351,7 +363,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"vision"
 			],
 			"options": [
 				"Aluminium",
@@ -386,7 +399,9 @@
 			"options": [
 				"IP67",
 				"IP68"
-			]
+			],
+			"optional": true,
+			"help": "Left out where Apple gives no rating."
 		},
 		{
 			"key": "waterDepth",
@@ -400,7 +415,9 @@
 				"ipad"
 			],
 			"better": "higher",
-			"unit": "m"
+			"unit": "m",
+			"optional": true,
+			"help": "Left out where Apple gives no rating."
 		},
 		{
 			"key": "waterResistance",
@@ -450,7 +467,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"watch"
+				"watch",
+				"vision"
 			],
 			"options": [
 				"Home Button",
@@ -471,11 +489,13 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"vision"
 			],
 			"options": [
 				"Touch ID",
-				"Face ID"
+				"Face ID",
+				"Optic ID"
 			]
 		},
 		{
@@ -578,7 +598,7 @@
 			"level": "advanced",
 			"better": "higher",
 			"unit": "Hz",
-			"help": "Leave unknown where Apple gives no maximum. Don't assume 60. A watch's 1Hz always-on refresh isn't a maximum."
+			"help": "Apple Watch and HomeView are 60, as Adon confirmed. iPhones before iPhone 13 Pro are 60. Leave unknown elsewhere where Apple gives no maximum. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
 			"key": "alwaysOn",
@@ -622,7 +642,9 @@
 				"mac"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"help": "Peak brightness for HDR content. Unknown (null) means the display isn't HDR, so Apple gives no figure. Left out where the display isn't HDR.",
+			"optional": true
 		},
 		{
 			"key": "brightnessOutdoor",
@@ -636,7 +658,9 @@
 				"mac"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"help": "Peak brightness outdoors in sunlight. Unknown (null) means the display has no outdoor boost, so Apple gives no figure. Left out where the display has no outdoor boost.",
+			"optional": true
 		},
 		{
 			"key": "brightnessMinimum",
@@ -646,7 +670,9 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "lower",
-			"unit": "nits"
+			"unit": "nits",
+			"help": "The lowest level a display with low-brightness technology can dim to, such as 1. Unknown (null) means the display has no such technology, so Apple gives no figure. Left out where the display has no low-brightness technology.",
+			"optional": true
 		},
 		{
 			"key": "brightnessPeak",
@@ -681,6 +707,13 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"homeview",
+				"vision"
+			],
 			"better": "higher"
 		},
 		{
@@ -738,6 +771,12 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac",
+				"homeview"
+			],
 			"better": "higher",
 			"optional": true
 		},
@@ -789,6 +828,19 @@
 			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
 		},
 		{
+			"key": "eyesight",
+			"label": "EyeSight",
+			"type": "boolean",
+			"scope": "device",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"vision"
+			],
+			"better": "higher",
+			"help": "Whether the outward display shows the wearer's eyes to the people around them."
+		},
+		{
 			"key": "chip",
 			"label": "Chip",
 			"type": "link",
@@ -797,6 +849,19 @@
 			"level": "simple",
 			"linksTo": "chip",
 			"help": "AirPods: the H-series chip."
+		},
+		{
+			"key": "coProcessor",
+			"label": "Second Chip",
+			"type": "link",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"vision"
+			],
+			"linksTo": "chip",
+			"help": "The chip Apple pairs with the main one to do a separate job, such as the R1, which handles input from the cameras and sensors."
 		},
 		{
 			"key": "ram",
@@ -808,7 +873,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"watch"
+				"watch",
+				"vision"
 			],
 			"better": "higher",
 			"unit": "GB"
@@ -824,7 +890,8 @@
 				"iphone",
 				"ipad",
 				"watch",
-				"appletv"
+				"appletv",
+				"vision"
 			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
@@ -882,10 +949,11 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad",
-				"mac"
+				"ipad"
 			],
-			"linksTo": "thermal"
+			"linksTo": "thermal",
+			"optional": true,
+			"help": "A heatsink or vapour chamber Apple names, such as iPhone 17 Pro's. Left out on devices without one. Macs use fanless instead."
 		},
 		{
 			"key": "fanless",
@@ -966,7 +1034,7 @@
 			"section": "performance",
 			"level": "simple",
 			"better": "lower",
-			"help": "Price on release of the cheapest standard configuration with this chip. Keyed by currency code."
+			"help": "Price on release of the cheapest standard configuration with this chip, or of the cheapest build where the chip is only sold configured to order. Keyed by currency code."
 		},
 		{
 			"key": "cameraPosition",
@@ -1031,7 +1099,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"vision"
 			],
 			"better": "higher"
 		},
@@ -1060,7 +1129,8 @@
 			],
 			"better": "higher",
 			"unit": "fps",
-			"help": "Highest standard 4K recording rate."
+			"help": "Highest standard 4K recording rate. Left out where the device can't record 4K.",
+			"optional": true
 		},
 		{
 			"key": "proRes",
@@ -1171,14 +1241,16 @@
 				"airpods",
 				"homepod",
 				"appletv",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"formFactors": [
 				"Laptop",
 				"All-in-One"
 			],
 			"better": "higher",
-			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists."
+			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists. 0 when only the remote has one, as on Apple TV 4K (3rd generation).",
+			"allowNone": true
 		},
 		{
 			"key": "driver",
@@ -1374,7 +1446,8 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"mac"
+				"mac",
+				"vision"
 			],
 			"formFactors": [
 				"Laptop"
@@ -1410,9 +1483,11 @@
 			"categories": [
 				"iphone"
 			],
+			"lines": [
+				"duo"
+			],
 			"better": "higher",
 			"unit": "hours",
-			"optional": true,
 			"help": "Folding devices only."
 		},
 		{
@@ -1441,7 +1516,8 @@
 			],
 			"better": "higher",
 			"unit": "hours",
-			"help": "Apple's figure for this model in Low Power Mode."
+			"help": "Apple's figure for this model in Low Power Mode. Left out where Apple gives no Low Power Mode figure.",
+			"optional": true
 		},
 		{
 			"key": "batteryCapacity",
@@ -1466,15 +1542,12 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad",
-				"mac"
-			],
-			"formFactors": [
-				"Laptop"
+				"ipad"
 			],
 			"better": "lower",
 			"unit": "min",
-			"help": "Fastest wired time Apple quotes."
+			"help": "Fastest wired time Apple quotes. Left out where Apple quotes none, as on every Mac.",
+			"optional": true
 		},
 		{
 			"key": "fastChargeTo80",
@@ -1488,7 +1561,8 @@
 			],
 			"better": "lower",
 			"unit": "min",
-			"help": "Apple's fast-charge time from 0 to 80%."
+			"help": "Apple's fast-charge time from 0 to 80%. Left out on watches that don't fast charge.",
+			"optional": true
 		},
 		{
 			"key": "fastChargeAdapter",
@@ -1507,7 +1581,8 @@
 				"Laptop"
 			],
 			"unit": "W",
-			"help": "Smallest adapter needed for the time above."
+			"help": "Smallest adapter needed for the time above. Left out on iPads and Macs Apple doesn't call fast-charge capable.",
+			"optional": true
 		},
 		{
 			"key": "wirelessCharging",
@@ -1644,7 +1719,7 @@
 			"better": "higher",
 			"unit": "m",
 			"optional": true,
-			"help": "Only for watches with a depth gauge. The deepest it measures, such as 6 or 40."
+			"help": "Only for watches with a depth gauge, and left out on the rest. The deepest it measures, such as 6 or 40."
 		},
 		{
 			"key": "waterTemperatureSensor",
@@ -1736,20 +1811,6 @@
 			"better": "higher",
 			"unit": "hours",
 			"help": "Apple's figure on one charge. With noise cancellation on where the AirPods have it. Give Apple's other figures in note."
-		},
-		{
-			"key": "talkTime",
-			"label": "Talk Time",
-			"type": "number",
-			"scope": "device",
-			"section": "battery",
-			"level": "advanced",
-			"categories": [
-				"airpods"
-			],
-			"better": "higher",
-			"unit": "hours",
-			"help": "Apple's figure on one charge."
 		},
 		{
 			"key": "quickCharge",
@@ -1876,16 +1937,6 @@
 			"better": "higher",
 			"unit": "hours",
 			"help": "Apple's total with the case's charges."
-		},
-		{
-			"key": "talkTimeWithCase",
-			"label": "Talk Time with Case",
-			"type": "number",
-			"scope": "chargingCase",
-			"section": "chargingCase",
-			"level": "advanced",
-			"better": "higher",
-			"unit": "hours"
 		},
 		{
 			"key": "chargingCaseWeight",
@@ -2049,7 +2100,8 @@
 				"watch",
 				"homepod",
 				"appletv",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"better": "higher",
 			"options": [
@@ -2107,7 +2159,6 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"watch",
 				"homepod",
 				"appletv",
 				"homeview"
@@ -2130,7 +2181,7 @@
 				"nano-SIM",
 				"eSIM"
 			],
-			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular model takes."
+			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular cases take, which is eSIM; GPS cases have none."
 		},
 		{
 			"key": "gps",
@@ -2389,7 +2440,8 @@
 				"ipad"
 			],
 			"linksTo": "pencil",
-			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note."
+			"help": "Every Apple Pencil on Apple's compatibility page for this iPad. Mention any adapter in note. Left out where no Apple Pencil works with it.",
+			"optional": true
 		},
 		{
 			"key": "pencilHover",
@@ -2427,20 +2479,20 @@
 				"ipad"
 			],
 			"linksTo": "keyboard",
-			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad."
+			"help": "Every Apple keyboard that Apple says works with this iPad. Each keyboard size is its own part, so list the size that fits this iPad. An empty list means no Apple keyboard fits it.",
+			"optional": true
 		},
 		{
-			"key": "bands",
-			"label": "Bands",
-			"type": "links",
+			"key": "straps",
+			"label": "Head Straps",
+			"type": "texts",
 			"scope": "device",
 			"section": "bands",
 			"level": "simple",
 			"categories": [
-				"watch"
+				"vision"
 			],
-			"linksTo": "band",
-			"help": "Every Apple band that Apple says fits this case size."
+			"help": "Every Apple head strap that Apple says fits this device."
 		},
 		{
 			"key": "accessories",
@@ -2485,7 +2537,7 @@
 				"mac",
 				"watch"
 			],
-			"help": "The version Apple says it shipped with, such as iOS 26, iOS 27.1, iPadOS 26 or watchOS 26."
+			"help": "The version it shipped with, such as iOS 26, iOS 27.1, iPadOS 26, macOS 10.15 or watchOS 26: the one released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version."
 		},
 		{
 			"key": "latestOS",
@@ -2626,7 +2678,9 @@
 			"type": "text",
 			"scope": "chip",
 			"section": "performance",
-			"level": "advanced"
+			"level": "advanced",
+			"optional": true,
+			"help": "Left out on chips without one."
 		},
 		{
 			"key": "rayTracing",
@@ -2840,15 +2894,6 @@
 			]
 		},
 		{
-			"key": "keyboardLanguages",
-			"label": "Languages",
-			"type": "texts",
-			"scope": "keyboard",
-			"section": "keyboard",
-			"level": "advanced",
-			"help": "Every language layout Apple sells in Australia, as Apple names them."
-		},
-		{
 			"key": "keyTravel",
 			"label": "Key Travel",
 			"type": "number",
@@ -2856,7 +2901,9 @@
 			"section": "keyboard",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "mm"
+			"unit": "mm",
+			"optional": true,
+			"help": "Left out on the fabric Smart Keyboards, which Apple never gave a key travel for."
 		},
 		{
 			"key": "keyboardHinge",
@@ -2892,37 +2939,7 @@
 			"scope": "keyboard",
 			"section": "keyboard",
 			"level": "advanced",
-			"help": "The outside, palm rest and keys, as Apple names them."
-		},
-		{
-			"key": "keyboardHeight",
-			"label": "Height",
-			"type": "number",
-			"scope": "keyboard",
-			"section": "keyboard",
-			"level": "advanced",
-			"unit": "mm",
-			"help": "Closed, without the iPad."
-		},
-		{
-			"key": "keyboardWidth",
-			"label": "Width",
-			"type": "number",
-			"scope": "keyboard",
-			"section": "keyboard",
-			"level": "advanced",
-			"unit": "mm",
-			"help": "Closed, without the iPad."
-		},
-		{
-			"key": "keyboardDepth",
-			"label": "Depth",
-			"type": "number",
-			"scope": "keyboard",
-			"section": "keyboard",
-			"level": "advanced",
-			"unit": "mm",
-			"help": "Closed, without the iPad."
+			"help": "The outside, palm rest and keys."
 		},
 		{
 			"key": "bandCaseSizes",
@@ -3012,6 +3029,37 @@
 			"unit": "g"
 		},
 		{
+			"key": "productHeight",
+			"label": "Height",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"unit": "mm"
+		},
+		{
+			"key": "productWidth",
+			"label": "Width",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"unit": "mm"
+		},
+		{
+			"key": "productDepth",
+			"label": "Depth",
+			"type": "number",
+			"scope": "product",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"better": "lower",
+			"unit": "mm"
+		},
+		{
 			"key": "productModelNumbers",
 			"label": "Model Numbers",
 			"type": "texts",
@@ -3019,6 +3067,322 @@
 			"section": "more",
 			"level": "advanced",
 			"help": "Models sold in Australia. Keyboards: the Australian English model first, then the others Apple lists."
+		},
+		{
+			"key": "productPartNumbers",
+			"label": "Part Numbers",
+			"type": "texts",
+			"scope": "product",
+			"section": "more",
+			"level": "advanced",
+			"optional": true,
+			"help": "Apple's part numbers, such as MMQA2xx/A. Displays list them on Apple's Identify your Apple display model page."
+		},
+		{
+			"key": "airtagDiameter",
+			"label": "Diameter",
+			"type": "number",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"unit": "mm"
+		},
+		{
+			"key": "airtagThickness",
+			"label": "Thickness",
+			"type": "number",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"better": "lower",
+			"unit": "mm"
+		},
+		{
+			"key": "airtagWaterRating",
+			"label": "Water & Dust Rating",
+			"type": "choice",
+			"scope": "airtag",
+			"section": "design",
+			"level": "advanced",
+			"better": "higher",
+			"options": [
+				"IP67"
+			]
+		},
+		{
+			"key": "airtagBattery",
+			"label": "Battery",
+			"type": "text",
+			"scope": "airtag",
+			"section": "battery",
+			"level": "simple"
+		},
+		{
+			"key": "airtagBatteryLife",
+			"label": "Battery Life",
+			"type": "text",
+			"scope": "airtag",
+			"section": "battery",
+			"level": "simple"
+		},
+		{
+			"key": "airtagSpeaker",
+			"label": "Speaker",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "audio",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "airtagBluetooth",
+			"label": "Bluetooth",
+			"type": "text",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple"
+		},
+		{
+			"key": "airtagUltraWideband",
+			"label": "Ultra Wideband Chip",
+			"type": "link",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple",
+			"linksTo": "ultraWideband"
+		},
+		{
+			"key": "airtagPrecisionFinding",
+			"label": "Precision Finding",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "simple",
+			"better": "higher"
+		},
+		{
+			"key": "airtagNFC",
+			"label": "NFC",
+			"type": "boolean",
+			"scope": "airtag",
+			"section": "connectivity",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "airtagSensors",
+			"label": "Sensors",
+			"type": "texts",
+			"scope": "airtag",
+			"section": "more",
+			"level": "advanced"
+		},
+		{
+			"key": "displaySize",
+			"label": "Screen Size",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "simple",
+			"unit": "in"
+		},
+		{
+			"key": "displayType",
+			"label": "Panel",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayResolution",
+			"label": "Resolution",
+			"type": "resolution",
+			"scope": "display",
+			"section": "display",
+			"level": "simple"
+		},
+		{
+			"key": "displayPixelDensity",
+			"label": "Pixel Density",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "ppi"
+		},
+		{
+			"key": "displayBrightness",
+			"label": "Brightness",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "simple",
+			"better": "higher",
+			"unit": "nits"
+		},
+		{
+			"key": "displayBrightnessHDR",
+			"label": "Peak Brightness (HDR)",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"optional": true,
+			"unit": "nits"
+		},
+		{
+			"key": "displayContrast",
+			"label": "Contrast Ratio",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayColourGamut",
+			"label": "Colour",
+			"type": "text",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced"
+		},
+		{
+			"key": "displayRefreshRate",
+			"label": "Max Refresh Rate",
+			"type": "number",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "Hz"
+		},
+		{
+			"key": "displayHDRFormats",
+			"label": "HDR Formats",
+			"type": "texts",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayNanoTexture",
+			"label": "Nano-Texture Glass Option",
+			"type": "boolean",
+			"scope": "display",
+			"section": "display",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "displayCamera",
+			"label": "Camera",
+			"type": "text",
+			"scope": "display",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayAudio",
+			"label": "Speakers",
+			"type": "text",
+			"scope": "display",
+			"section": "audio",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayMicrophones",
+			"label": "Microphones",
+			"type": "text",
+			"scope": "display",
+			"section": "audio",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "displayPorts",
+			"label": "Ports",
+			"type": "texts",
+			"scope": "display",
+			"section": "ports",
+			"level": "simple"
+		},
+		{
+			"key": "displayHostCharging",
+			"label": "Host Charging",
+			"type": "number",
+			"scope": "display",
+			"section": "battery",
+			"level": "advanced",
+			"better": "higher",
+			"unit": "W"
+		},
+		{
+			"key": "displayStands",
+			"label": "Stands",
+			"type": "texts",
+			"scope": "display",
+			"section": "design",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "remoteInput",
+			"label": "Input",
+			"type": "text",
+			"scope": "remote",
+			"section": "remote",
+			"level": "simple"
+		},
+		{
+			"key": "remoteSiri",
+			"label": "Siri",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "simple",
+			"better": "higher"
+		},
+		{
+			"key": "remoteIR",
+			"label": "IR Transmitter",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "remoteFindMy",
+			"label": "Find My",
+			"type": "boolean",
+			"scope": "remote",
+			"section": "remote",
+			"level": "advanced",
+			"better": "higher"
+		},
+		{
+			"key": "remoteMaterial",
+			"label": "Material",
+			"type": "text",
+			"scope": "remote",
+			"section": "design",
+			"level": "advanced"
+		},
+		{
+			"key": "remoteColour",
+			"label": "Colour",
+			"type": "text",
+			"scope": "remote",
+			"section": "design",
+			"level": "simple"
 		},
 		{
 			"key": "woofer",
@@ -3031,7 +3395,8 @@
 				"homepod",
 				"homeview"
 			],
-			"help": "As Apple describes it, such as a 4-inch high-excursion woofer."
+			"help": "As Apple describes it, such as a 4-inch high-excursion woofer. Left out on speakers with only a full-range driver, such as HomePod mini.",
+			"optional": true
 		},
 		{
 			"key": "tweeters",
@@ -3086,7 +3451,8 @@
 			"level": "simple",
 			"categories": [
 				"homepod",
-				"homeview"
+				"homeview",
+				"vision"
 			],
 			"better": "higher"
 		},

@@ -79,6 +79,30 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1382946229",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-15"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -217,14 +241,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -244,8 +260,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish memory for this iPad. EveryMac says 3 GB, but no second independent source confirms it."
+			"value": 3,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "3 GB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "3 GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -264,16 +290,24 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem for this iPad."
+			"value": "intel-xmm7560",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "PMB9955 X-Gold 756"
+				}
+			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple names no wireless chip for this iPad."
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
+			"value": "none",
+			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -298,20 +332,34 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page for this iPad doesn't mention a LiDAR Scanner, and doesn't list the features it lacks."
-		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "This iPad records video at up to 1080p, so it has no 4K frame rate."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page for this iPad doesn't mention ProRes, and doesn't list the features it lacks."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
-			"value": null,
-			"note": "Apple's pages don't say the front camera sits on the landscape edge."
+			"value": false,
+			"note": "iPad Air 13-inch (M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
 			"value": false,
@@ -359,14 +407,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 30.2,
 			"evidence": [
@@ -386,8 +426,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB transfer speed for the Lightning connector."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Wikipedia lists it by model.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "Up to 0.48 Gbit/s transmission speeds (USB 2.0)"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
@@ -418,8 +464,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's page doesn't mention Thread."
+			"value": false,
+			"note": "iPad Air 13-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -439,12 +491,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple doesn't say how many external displays this iPad supports, only that it can mirror video."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's page gives no external display resolution."
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
@@ -491,12 +555,25 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-pro-10-5-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The Smart Keyboard for the 10.5-inch iPad Air is available for purchase separately for RRP A$235 inc. GST"
+				}
+			]
 		},
 		"launchOS": {
-			"value": null,
-			"note": "Launched with iOS 12.2. iPadOS 13 was the first iPadOS, and the catalogue has no iOS file."
+			"value": "iOS 12",
+			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
 		},
 		"latestOS": {
 			"value": "iPadOS 26",
@@ -557,8 +634,8 @@
 				},
 				"resolution": {
 					"value": [
-						2224,
-						1668
+						1668,
+						2224
 					],
 					"evidence": [
 						{
@@ -577,8 +654,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's page gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -588,14 +671,6 @@
 							"quote": "500 nits brightness"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR brightness figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for this iPad."
 				},
 				"antireflective": {
 					"value": true,
@@ -643,8 +718,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page doesn't mention nano-texture glass for this iPad."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

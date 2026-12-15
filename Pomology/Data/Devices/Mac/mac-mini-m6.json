@@ -48,6 +48,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mini": {
+			"title": "All Mac mini Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-mini-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -193,13 +211,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -331,8 +351,14 @@
 			]
 		},
 		"hdmiMax": {
-			"value": null,
-			"note": "Apple's M6 page gives HDMI only inside multi-display arrangements (4K at 60Hz), so it lists no single maximum for the port."
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"note": "Adon confirmed the port is HDMI 2.1. The figure is what Apple lists for HDMI 2.1 on the M4 Mac mini and Mac Studio.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "2.1"
+				}
+			]
 		},
 		"sdCard": {
 			"value": false,
@@ -434,8 +460,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3534"
+			],
+			"note": "AppleDB lists A3535 and A3534 for M6 and M5 Pro together. EveryMac gives A3534 to M6.",
+			"evidence": [
+				{
+					"source": "everymac-mini",
+					"quote": "A3534"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3534"
+				}
+			]
 		}
 	},
 	"screens": [],

@@ -60,6 +60,30 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390912206",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mini": {
+			"title": "All Mac mini Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-mini-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"everymac-mini-m4": {
+			"title": "Apple Mac mini \"M4\" 10 CPU/10 GPU 2024 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-10-core-cpu-10-core-gpu-2024-specs.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -216,13 +240,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -271,8 +297,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't list Thread for this Mac."
+			"value": false,
+			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 3,
@@ -448,12 +480,30 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac16,10 and Mac16,11 for the M4 and M4 Pro models together."
+			"value": "Mac16,10",
+			"note": "Mac16,11 is the M4 Pro model.",
+			"evidence": [
+				{
+					"source": "everymac-mini-m4",
+					"quote": "Mac16,10"
+				}
+			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3238"
+			],
+			"note": "AppleDB lists A3238 and A3239 for M4 and M4 Pro together. EveryMac gives A3238 to M4.",
+			"evidence": [
+				{
+					"source": "everymac-mini",
+					"quote": "A3238"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3238"
+				}
+			]
 		}
 	},
 	"screens": [],

@@ -6,12 +6,6 @@
 	"name": "iPhone 15 Plus",
 	"line": "plus",
 	"predecessor": "iphone-14-plus",
-	"sizeGroup": {
-		"id": "iphone-15",
-		"name": "iPhone 15",
-		"label": "6.7″ Plus",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Black",
@@ -124,6 +118,12 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_iphone_15_plus-review-2621.php",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -367,10 +367,6 @@
 					"quote": "Second-generation Ultra Wideband chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -681,8 +677,8 @@
 				},
 				"resolution": {
 					"value": [
-						2796,
-						1290
+						1290,
+						2796
 					],
 					"evidence": [
 						{
@@ -749,13 +745,15 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

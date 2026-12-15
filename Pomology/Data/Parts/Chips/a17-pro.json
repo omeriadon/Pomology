@@ -1,0 +1,113 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a17-pro",
+	"type": "chip",
+	"name": "A17 Pro",
+	"summary": "Apple's chip with a 6-core CPU, 16-core Neural Engine and hardware-accelerated ray tracing. iPhone has a 6-core GPU, and iPad mini a 5-core GPU.",
+	"predecessor": "a16-bionic",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 15 Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111829",
+			"checked": "2026-12-12"
+		},
+		"apple-compare": {
+			"title": "Compare iPhone models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/iphone/compare/",
+			"checked": "2026-12-12"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils iPhone 15 Pro and iPhone 15 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
+			"checked": "2026-12-12"
+		},
+		"apple-ipad-mini": {
+			"title": "iPad mini (A17 Pro) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121456",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "New 6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "New 6‑core CPU with two performance cores and four efficiency cores"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "New 16‑core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "Hardware-accelerated ray tracing"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "Now with hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "5-core-gpu",
+			"name": "5-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-ipad-mini",
+							"quote": "5-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6-core-gpu",
+			"name": "6-core GPU",
+			"specs": {
+				"gpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "New 6‑core GPU"
+						},
+						{
+							"source": "apple-compare",
+							"quote": "6-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

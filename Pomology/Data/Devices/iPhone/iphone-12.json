@@ -6,12 +6,6 @@
 	"name": "iPhone 12",
 	"line": "standard",
 	"predecessor": "iphone-11",
-	"sizeGroup": {
-		"id": "iphone-12",
-		"name": "iPhone 12",
-		"label": "6.1″",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Black",
@@ -116,6 +110,24 @@
 			"publisher": "CNET",
 			"url": "https://www.cnet.com/tech/mobile/iphone-12-vs-iphone-11-all-the-differences/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"gsmarena-x55": {
+			"title": "iPhone 12 teardown reveals Qualcomm X55 5G modem and 2,815 mAh battery",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/iphone_12_teardown_reveals_qualcomm_x55_5g_modem_2815_mah_battery-news-45914.php",
+			"checked": "2026-12-14"
+		},
+		"notebookcheck-x55": {
+			"title": "Apple's iPhone 12 range uses Qualcomm's superseded Snapdragon X55 5G modems",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-s-iPhone-12-range-uses-Qualcomm-s-superseded-Snapdragon-X55-5G-modems.498878.0.html",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -322,8 +334,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't name the modem. A teardown found the Qualcomm X55, but there's no part for it in the catalogue yet."
+			"value": "snapdragon-x55",
+			"note": "Apple doesn't name it. Teardowns found the X55 across the iPhone 12 line.",
+			"evidence": [
+				{
+					"source": "gsmarena-x55",
+					"quote": "This 5G modem has been identified as the Qualcomm X55."
+				},
+				{
+					"source": "notebookcheck-x55",
+					"quote": "Apple has fitted its shiny new iPhone 12 range with a Qualcomm-sourced second-gen Snapdragon X55 5G-capable modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -344,10 +366,6 @@
 					"quote": "Ultra Wideband chip for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -634,8 +652,8 @@
 				},
 				"resolution": {
 					"value": [
-						2532,
-						1170
+						1170,
+						2532
 					],
 					"evidence": [
 						{
@@ -694,17 +712,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

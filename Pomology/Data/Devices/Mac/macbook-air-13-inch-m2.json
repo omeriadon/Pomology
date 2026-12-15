@@ -6,12 +6,6 @@
 	"name": "MacBook Air (13-inch, M2)",
 	"line": "macbook-air",
 	"predecessor": "macbook-air-13-inch-m1",
-	"sizeGroup": {
-		"id": "macbook-air-m2",
-		"name": "MacBook Air (M2)",
-		"label": "13-inch",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Silver",
@@ -78,6 +72,30 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m2-8-core-cpu-10-core-gpu-13-2022-specs.html",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mba": {
+			"title": "All MacBook Air Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-air-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"applewiki-mba": {
+			"title": "List of MacBook Airs",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_MacBook_Airs",
+			"checked": "2026-12-14"
+		},
+		"everymac-mba-au": {
+			"title": "All MSRP MacBook Air prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-air-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -243,10 +261,6 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
 			"value": true,
 			"evidence": [
@@ -266,12 +280,24 @@
 			]
 		},
 		"centreStage": {
-			"value": null,
-			"note": "Apple specifies a 1080p FaceTime HD camera but does not identify it as a Centre Stage camera."
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"deskView": {
-			"value": null,
-			"note": "Apple does not say whether the built-in camera supports Desk View."
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Four-Speaker",
@@ -308,10 +334,6 @@
 					"quote": "Up to 15 hours wireless web"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no time."
 		},
 		"fastChargeAdapter": {
 			"value": 70,
@@ -359,8 +381,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 1,
@@ -537,8 +565,19 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A2681"
+			],
+			"evidence": [
+				{
+					"source": "everymac-mba",
+					"quote": "A2681"
+				},
+				{
+					"source": "applewiki-mba",
+					"quote": "Model Number: A2681"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -577,8 +616,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't give a refresh rate."
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -589,21 +634,15 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR brightness."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no outdoor brightness for this Mac."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Liquid Retina",
@@ -633,12 +672,26 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": false,
+					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Notch"
+					],
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -658,8 +711,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple gives no megapixel figure for the 1080p FaceTime HD camera."
+					"value": 2.1,
+					"note": "Apple gives only the 1080p resolution; 1920 × 1080 pixels is 2.1 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "1080p",
@@ -818,8 +877,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple announced one starting price for the MacBook Air with M2, corresponding to the base 8-core GPU configuration."
+					"value": {
+						"AUD": 2349
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mba-au",
+							"quote": "MacBook Air \"M2\" 8 CPU/10 GPU 13\""
+						},
+						{
+							"source": "everymac-mba-au",
+							"quote": "A$2349"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

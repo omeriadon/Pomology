@@ -39,6 +39,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/HomePod",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-homepod": {
+			"title": "All HomePod Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-identifier/all-homepod-model-numbers.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-homepod": {
+			"title": "Models/HomePod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Models/HomePod",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -183,8 +201,14 @@
 			]
 		},
 		"ultraWidebandChip": {
-			"value": null,
-			"note": "Apple lists an Ultra Wideband chip for device proximity, but not which generation it is."
+			"value": "ultra-wideband-1",
+			"note": "Apple names an Ultra Wideband chip without saying which. Adon confirmed it's U1.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "U1 on the mini and the 2nd generation"
+				}
+			]
 		},
 		"woofer": {
 			"value": "4-inch high-excursion woofer",
@@ -288,8 +312,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple doesn't publish model numbers for HomePods."
+			"value": [
+				"A2825"
+			],
+			"note": "Apple doesn't publish it. EveryMac and The Apple Wiki agree.",
+			"evidence": [
+				{
+					"source": "everymac-homepod",
+					"quote": "A2825"
+				},
+				{
+					"source": "applewiki-homepod",
+					"quote": "A2825"
+				}
+			]
 		}
 	},
 	"screens": [],

@@ -42,6 +42,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/airpods-pro/feature-availability/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -353,10 +359,6 @@
 				}
 			]
 		},
-		"talkTime": {
-			"value": null,
-			"note": "Apple doesn't give a figure."
-		},
 		"quickCharge": {
 			"value": "5 minutes in the case for about 1 hour of listening",
 			"evidence": [
@@ -394,8 +396,14 @@
 			]
 		},
 		"gyroscope": {
-			"value": null,
-			"note": "Apple's pages for these don't say."
+			"value": true,
+			"note": "Head tracking for Spatial Audio needs one.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "any airpod that has spatial audio has that"
+				}
+			]
 		},
 		"heartRateSensor": {
 			"value": true,
@@ -416,8 +424,14 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": null,
-			"note": "Apple's pages mention Find My only for the case's speaker, not the Find My network."
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -520,10 +534,6 @@
 							"quote": "Up to 24 hours of listening time with Active Noise Cancellation enabled"
 						}
 					]
-				},
-				"talkTimeWithCase": {
-					"value": null,
-					"note": "Apple doesn't give a figure."
 				},
 				"chargingCaseWeight": {
 					"value": 43.99,

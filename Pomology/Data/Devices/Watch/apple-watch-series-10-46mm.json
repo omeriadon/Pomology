@@ -6,12 +6,6 @@
 	"name": "Apple Watch Series 10 (46mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-9-45mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-10",
-		"name": "Apple Watch Series 10",
-		"label": "46mm",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Jet Black",
@@ -69,6 +63,12 @@
 			"url": "https://www.apple.com/au/os/watchos/",
 			"checked": "2026-12-13"
 		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-13"
+		},
 		"wikipedia": {
 			"title": "Apple Watch",
 			"publisher": "Wikipedia",
@@ -110,6 +110,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
 			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"bosshunting-s10": {
+			"title": "Apple Watch Series 10 release date and price in Australia",
+			"publisher": "Boss Hunting",
+			"url": "https://bosshunting.com.au/lifestyle/technology/apple-watch-series-10-release-date-price-australia",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -239,8 +251,13 @@
 			]
 		},
 		"diveCertified": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't mention EN 13319 certification."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
@@ -402,8 +419,13 @@
 			]
 		},
 		"depthGaugeRange": {
-			"value": null,
-			"note": "Apple's tech specs page lists a depth gauge but gives no depth range for it."
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The new depth gauge can measure down to 6 metres"
+				}
+			]
 		},
 		"waterTemperatureSensor": {
 			"value": true,
@@ -433,8 +455,13 @@
 			]
 		},
 		"siren": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't list a siren. Only Apple Watch Ultra has one."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 4",
@@ -463,13 +490,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -481,12 +512,17 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's Series 10 pages don't list satellite features. Satellite arrived with the Ultra 3 and Series 11."
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
+			"value": [],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": true,
@@ -571,8 +607,8 @@
 				},
 				"resolution": {
 					"value": [
-						496,
-						416
+						416,
+						496
 					],
 					"evidence": [
 						{
@@ -592,8 +628,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple says only that the refresh rate is faster than the Series 9's, with no figure."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -630,18 +672,6 @@
 							"quote": "Wide-angle OLED"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}
@@ -774,8 +804,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price only, for the 42mm aluminium GPS case."
+					"value": {
+						"AUD": 859
+					},
+					"note": "Only EveryMac's Australian price list gives it. Its lowest cellular price is the aluminium case.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$859"
+						}
+					]
 				}
 			}
 		},
@@ -829,8 +867,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price only, for the 42mm aluminium GPS case."
+					"value": {
+						"AUD": 1279
+					},
+					"note": "Only one Australian launch article gives it.",
+					"evidence": [
+						{
+							"source": "bosshunting-s10",
+							"quote": "Titanium (46mm) – from $1,279"
+						}
+					]
 				}
 			}
 		}

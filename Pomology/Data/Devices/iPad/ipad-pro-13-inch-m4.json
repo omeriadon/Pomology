@@ -6,12 +6,6 @@
 	"name": "iPad Pro 13-inch (M4)",
 	"line": "pro",
 	"predecessor": "ipad-pro-12-9-inch-6th-generation",
-	"sizeGroup": {
-		"id": "ipad-pro-m4",
-		"name": "iPad Pro (M4)",
-		"label": "13-inch",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Silver",
@@ -106,6 +100,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390570220",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
+		},
+		"ifixit-chip-id": {
+			"title": "iPad Pro 13-Inch Chip ID",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPad+Pro+13-Inch+Chip+ID/172901",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -249,14 +261,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Face ID",
 			"evidence": [
@@ -318,8 +322,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name the cellular modem, and no second independent source names it."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. The Apple Wiki and iFixit's chip ID agree.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				},
+				{
+					"source": "ifixit-chip-id",
+					"quote": "Qualcomm SDX70M-000 Snapdragon X70 modem"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -330,10 +344,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -437,14 +447,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's tech specs page gives no fast-charge figure for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 38.99,
 			"evidence": [
@@ -504,8 +506,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't list Thread for this iPad."
+			"value": false,
+			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -661,8 +669,8 @@
 				},
 				"resolution": {
 					"value": [
-						2752,
-						2064
+						2064,
+						2752
 					],
 					"evidence": [
 						{
@@ -706,10 +714,6 @@
 							"quote": "1,600 nits peak (HDR content only)"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs page for the 13-inch model doesn't list a minimum brightness."
 				},
 				"antireflective": {
 					"value": true,

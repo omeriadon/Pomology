@@ -35,6 +35,18 @@
 			"url": "https://support.apple.com/en-au/111887",
 			"checked": "2026-12-13"
 		},
+		"apple-keyboards-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
+		"apple-magic-keyboard": {
+			"title": "Magic Keyboard for iPad 11-inch - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111910",
+			"checked": "2026-12-14"
+		},
 		"apple-announcement": {
 			"title": "Apple introduces the most powerful and versatile iPad Air ever",
 			"publisher": "Apple",
@@ -59,6 +71,12 @@
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
 			"checked": "2026-12-13"
 		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-14"
+		},
 		"apple-ipados-26": {
 			"title": "iPad models compatible with iPadOS 26",
 			"publisher": "Apple",
@@ -76,6 +94,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iPad13,16.json",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -201,14 +231,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -264,8 +286,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem for this iPad, and no two sources name the exact part."
+			"value": "snapdragon-x60",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX60M"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -276,10 +304,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -303,8 +327,14 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's tech specs page for this iPad doesn't list a LiDAR Scanner."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"maxFrameRate4K": {
 			"value": 60,
@@ -316,12 +346,24 @@
 			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's tech specs page for this iPad doesn't list ProRes recording."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
-			"value": null,
-			"note": "Apple's page doesn't say which edge the front camera sits on."
+			"value": false,
+			"note": "iPad Air 13-inch (M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
 			"value": true,
@@ -358,14 +400,6 @@
 					"quote": "Up to 10 hours of surfing the web on Wi-Fi or watching video"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
 		},
 		"batteryEnergy": {
 			"value": 28.6,
@@ -426,8 +460,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "iPad Air 13-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -478,9 +518,9 @@
 		},
 		"pencils": {
 			"value": [
+				"apple-pencil-2nd-generation",
 				"apple-pencil-usb-c"
 			],
-			"note": "Also works with Apple Pencil (2nd generation), which isn't catalogued yet.",
 			"evidence": [
 				{
 					"source": "apple-pencils",
@@ -508,8 +548,20 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a Magic Keyboard for this iPad, so none is recorded."
+			"value": [
+				"magic-keyboard-for-ipad-pro-11-inch-a12z",
+				"smart-keyboard-folio-for-ipad-pro-11-inch-a12x"
+			],
+			"evidence": [
+				{
+					"source": "apple-magic-keyboard",
+					"quote": "iPad Air (5th generation)"
+				},
+				{
+					"source": "apple-keyboards-guide",
+					"quote": "iPad Air (4th and 5th generation)"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 15",
@@ -521,15 +573,14 @@
 			]
 		},
 		"latestOS": {
-			"value": "iPadOS 26",
-			"note": "Apple's iPadOS 27 list leaves this iPad out.",
+			"value": "iPadOS 27",
 			"evidence": [
 				{
-					"source": "apple-ipados-26",
-					"quote": "iPad models compatible with iPadOS 26"
+					"source": "apple-ipados",
+					"quote": "iPad models compatible with iPadOS 27"
 				},
 				{
-					"source": "apple-ipados-26",
+					"source": "apple-ipados",
 					"quote": "iPad Air (5th generation)"
 				}
 			]
@@ -579,8 +630,8 @@
 				},
 				"resolution": {
 					"value": [
-						2360,
-						1640
+						1640,
+						2360
 					],
 					"evidence": [
 						{
@@ -599,8 +650,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate, and its pages leave ProMotion out for iPad Air."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -610,14 +667,6 @@
 							"quote": "500 nits brightness"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR brightness for this display."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum brightness for this display."
 				},
 				"antireflective": {
 					"value": true,
@@ -665,8 +714,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "No configuration of this iPad offers nano-texture glass."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

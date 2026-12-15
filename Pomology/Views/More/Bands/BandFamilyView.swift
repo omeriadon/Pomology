@@ -1,0 +1,161 @@
+import Defaults
+import SwiftUI
+
+/// One band family's page: its heading, then a card for every colour.
+struct BandFamilyView: View {
+	@Environment(Browser.self) private var browser
+	@Environment(\.screenScope) private var scope
+	let part: Part
+	let chart: BandChart
+	@State private var selected: ChartBand?
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 30) {
+			VStack(alignment: .leading, spacing: 12) {
+				HStack(spacing: 10) {
+					MakerLogo(maker: chart.maker, height: 20)
+					if let wordmark = chart.wordmark {
+						Text(wordmark).font(.subheadline.weight(.medium))
+					}
+				}
+				Text(part.name)
+					.font(.largeTitle.bold())
+					.accessibilityAddTraits(.isHeader)
+				if let section = chart.section {
+					Text(section)
+						.font(.subheadline)
+						.foregroundStyle(.secondary)
+				}
+				Text(chart.description)
+					.fontDesign(.serif)
+					.lineSpacing(4)
+					.textSelection(.enabled)
+				ForEach(chart.notes, id: \.self) { note in
+					Text(note)
+						.fontDesign(.serif)
+						.foregroundStyle(.secondary)
+						.textSelection(.enabled)
+				}
+				if let sizes = chart.caseSizes {
+					Label(sizeText(sizes), systemImage: "applewatch")
+						.font(.subheadline.monospaced())
+						.foregroundStyle(.secondary)
+				}
+			}
+
+			BandGridFade { columns in
+				LazyVGrid(columns: columns, spacing: 16) {
+					ForEach(chart.bands) { band in
+						Button {
+							selected = band
+						} label: {
+							BandCardView(band: band)
+						}
+						.buttonStyle(.plain)
+					}
+				}
+			}
+
+			let store = part.storeOnlyFinishes
+			if !store.isEmpty {
+				VStack(alignment: .leading, spacing: 14) {
+					Text("Also From Apple's Store")
+						.font(.title2.bold())
+						.accessibilityAddTraits(.isHeader)
+					BandGridFade { columns in
+						LazyVGrid(columns: columns, spacing: 16) {
+							ForEach(store) { finish in
+								VStack(spacing: 6) {
+									BandPhoto(asset: part.images?.first { $0.finish == finish.name }?.asset)
+										.aspectRatio(1, contentMode: .fit)
+									Text(finish.name)
+										.font(.subheadline)
+										.multilineTextAlignment(.center)
+								}
+								.accessibilityElement(children: .combine)
+							}
+						}
+					}
+				}
+			}
+		}
+		.toolbar {
+			ToolbarItem(placement: .primaryAction) {
+				BandColumnsButton()
+			}
+		}
+		.sheet(item: $selected) { band in
+			BandDetail(band: band, family: part.name)
+		}
+		.onAppear {
+			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {
+				selected = chart.bands.first { $0.id == sheet.item }
+			}
+		}
+		.onChange(of: selected?.id) { _, newValue in
+			browser.setSheet(newValue, on: "\(scope)/part.\(part.id)")
+		}
+	}
+}
+
+/// One colour on a family's page. Same look as the family cards on the bands list.
+private struct BandCardView: View {
+	let band: ChartBand
+
+	var body: some View {
+		let badges = BandBadge.badges(for: band)
+		VStack(spacing: 8) {
+			Color.clear
+				.aspectRatio(1, contentMode: .fit)
+				.overlay {
+					BandPhoto(asset: band.image)
+				}
+				.overlay(alignment: .bottomTrailing) {
+					// Badges sit on the photo's bottom-right corner and grow leftwards.
+					if !badges.isEmpty {
+						HStack(spacing: 4) {
+							ForEach(badges) { badge in
+								badge.icon
+									.font(.caption)
+									.foregroundStyle(badge.style)
+									.frame(minWidth: badge.isStriped ? 26 : 16, minHeight: badge.isStriped ? 26 : 16)
+									.padding(badge.isStriped ? 0 : 5)
+									.background {
+										Capsule().fill(.background)
+									}
+									.accessibilityLabel(badge.label)
+							}
+						}
+						.padding(6)
+					}
+				}
+			VStack(spacing: 4) {
+				Text(band.name)
+					.font(.subheadline.weight(.medium))
+				if let subtitle = band.subtitle {
+					Text(subtitle)
+						.font(.caption)
+						.foregroundStyle(.secondary)
+				}
+				if let release = band.release {
+					Text(release)
+						.font(.caption)
+						.foregroundStyle(.secondary)
+				}
+				if let sizes = band.caseSizes {
+					Text(figuresMonospaced(sizeText(sizes), font: .caption2))
+						.foregroundStyle(.secondary)
+				}
+			}
+			.padding(.horizontal, 8)
+			Spacer(minLength: 0)
+		}
+		.fontDesign(.default)
+		.multilineTextAlignment(.center)
+		.padding(.bottom, 4)
+		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+		.contentShape(.rect)
+		.bandCardChrome()
+		.accessibilityElement(children: .combine)
+	}
+}

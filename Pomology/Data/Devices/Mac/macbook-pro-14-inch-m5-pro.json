@@ -6,12 +6,6 @@
 	"name": "MacBook Pro (14-inch, M5 Pro)",
 	"line": "macbook-pro",
 	"predecessor": "macbook-pro-14-inch-m4-pro",
-	"sizeGroup": {
-		"id": "macbook-pro-m5-pro",
-		"name": "MacBook Pro (M5 Pro)",
-		"label": "14-inch",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Space Black",
@@ -46,6 +40,36 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108052",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
+		},
+		"applewiki-mac17-9": {
+			"title": "MacBook Pro (14-inch, M5 Pro or M5 Max)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Mac17,9",
+			"checked": "2026-12-15"
+		},
+		"everymac-mbp-au": {
+			"title": "All MSRP MacBook Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -196,13 +220,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -266,10 +292,6 @@
 					"quote": "Up to 14 hours wireless web"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no time."
 		},
 		"fastChargeAdapter": {
 			"value": 96,
@@ -494,12 +516,30 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac17,7 and Mac17,9 for the M5 Pro and M5 Max models together."
+			"value": "Mac17,9",
+			"note": "Mac17,7 is the M5 Max model.",
+			"evidence": [
+				{
+					"source": "applewiki-mac17-9",
+					"quote": "Mac17,9"
+				}
+			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3426"
+			],
+			"note": "AppleDB lists A3426 and A3427 for the M5 Pro and M5 Max models together. EveryMac gives A3426 to M5 Pro.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A3426"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A3426"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -547,8 +587,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple only gives SDR brightness for outdoors."
+					"value": 600,
+					"note": "Apple's pages only give the outdoor figure.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+						}
+					]
 				},
 				"brightnessHDR": {
 					"value": 1600,
@@ -568,13 +614,15 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Liquid Retina XDR",
@@ -614,8 +662,16 @@
 					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Notch"
+					],
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -683,12 +739,28 @@
 					]
 				},
 				"storageOptions": {
-					"value": null,
-					"note": "Apple lists 1TB or 2TB as standard for M5 Pro without saying which chip version comes with which."
+					"value": [
+						1024,
+						2048
+					],
+					"note": "Apple lists both sizes as standard for M5 Pro, and EveryMac gives this chip version two standard prices, A$3,499 and A$4,099.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB or 2TB SSD"
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M5 Pro\" 15 CPU/16 GPU 14\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$4099"
+						}
+					]
 				},
 				"storageToOrder": {
 					"value": [
-						2048,
 						4096
 					],
 					"evidence": [
@@ -765,8 +837,14 @@
 					]
 				},
 				"storageOptions": {
-					"value": null,
-					"note": "Apple lists 1TB or 2TB as standard for M5 Pro without saying which chip version comes with which."
+					"value": [],
+					"note": "Apple sells this chip version only as a build-to-order upgrade.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to: M5 Pro with 18‑core CPU and 20‑core GPU"
+						}
+					]
 				},
 				"storageToOrder": {
 					"value": [
@@ -780,8 +858,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple's announcement gives no Australian price for this chip version."
+					"value": {
+						"AUD": 4499
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M5 Pro\" 18 CPU/20 GPU 14\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$4499"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

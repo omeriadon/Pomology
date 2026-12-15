@@ -9,11 +9,11 @@
 	"images": [
 		{
 			"finish": "Silver",
-			"value": "https://as-images.apple.com/is/mbp13touch-silver-select-201807?wid=800&hei=800&fmt=png-alpha"
+			"asset": "Devices/Mac/MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://as-images.apple.com/is/mbp13touch-space-select-201807?wid=800&hei=800&fmt=png-alpha"
+			"asset": "Devices/Mac/MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)/Space Grey"
 		}
 	],
 	"sources": {
@@ -34,6 +34,36 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108052",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"wiki-mac-list": {
+			"title": "List of Mac models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -74,8 +104,13 @@
 			]
 		},
 		"discontinued": {
-			"value": null,
-			"note": "Apple's pages do not state when it was discontinued."
+			"value": "2019-05-21",
+			"evidence": [
+				{
+					"source": "wiki-mac-list",
+					"quote": "May 21, 2019"
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -180,28 +215,54 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's tech specs page does not mention a separate wireless chip."
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
 		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs page does not describe the cooling system."
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes the thermal system."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not state Centre Stage support."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"deskView": {
-			"value": null,
-			"note": "Apple lists a 720p FaceTime HD camera and does not mention Desk View."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple Intelligence needs Apple silicon, and Apple's tech specs page does not mention it for this Mac."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",
@@ -248,14 +309,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no time."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's tech specs page does not mention fast charging."
-		},
 		"usbSpeed": {
 			"value": 40,
 			"evidence": [
@@ -284,8 +337,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page does not mention Thread."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 2,
@@ -298,12 +357,12 @@
 			]
 		},
 		"externalDisplayMax": {
-			"value": "4K at 60 Hz",
-			"note": "One display, over Thunderbolt 3.",
+			"value": "5K at 60 Hz",
+			"note": "Two 4K displays at once instead.",
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Up to two displays with 4096-by-2304 resolution at 60Hz"
+					"quote": "One display with 5120-by-2880 resolution at 60Hz at over a billion colors"
 				}
 			]
 		},
@@ -385,8 +444,14 @@
 			]
 		},
 		"highImpedanceHeadphones": {
-			"value": null,
-			"note": "Apple lists a 3.5 mm headphone jack but does not mention high-impedance headphones."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"ethernet": {
 			"value": [],
@@ -399,8 +464,14 @@
 			]
 		},
 		"launchOS": {
-			"value": null,
-			"note": "Apple's tech specs page describes macOS Mojave, which the catalogue has no Systems file for."
+			"value": "macOS 10.13",
+			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
 		},
 		"latestOS": {
 			"value": "macOS 15",
@@ -421,8 +492,19 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A1989"
+			],
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A1989"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A1989"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -461,8 +543,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's tech specs page does not state a refresh rate."
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -473,25 +561,25 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's tech specs page does not state this display property."
+					"value": false,
+					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Retina",
@@ -549,8 +637,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple does not publish a megapixel count for this camera."
+					"value": 0.9,
+					"note": "Apple gives only the 720p resolution; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "720p",

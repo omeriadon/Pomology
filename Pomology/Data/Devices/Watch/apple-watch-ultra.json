@@ -8,7 +8,7 @@
 	"images": [
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch6,18/Titanium%20-%20Natural.png"
+			"asset": "Devices/Watch/Apple Watch Ultra/Natural"
 		}
 	],
 	"sources": {
@@ -71,6 +71,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch Ultra 2 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111832",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -272,8 +278,14 @@
 			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple Intelligence needs Apple Watch Series 9 or later, Ultra 2 or later and SE 3, so not this watch; no page states it for the Ultra."
+			"value": false,
+			"note": "Apple Watch Ultra 2 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"batteryLife": {
 			"value": 36,
@@ -342,11 +354,11 @@
 		},
 		"temperatureSensor": {
 			"value": true,
-			"note": "The tech specs page lists only the water temperature sensor; the announcement describes wrist temperature sensing.",
+			"note": "The tech specs page lists no temperature sensor, but the announcement describes it.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
-					"quote": "Temperature sensing also enables improved period predictions"
+					"quote": "features innovative new temperature-sensing capabilities"
 				}
 			]
 		},
@@ -396,8 +408,14 @@
 			]
 		},
 		"siren": {
-			"value": null,
-			"note": "Apple's Australian tech specs page for this watch doesn't list a siren."
+			"value": true,
+			"note": "The tech specs page doesn't list it, but the announcement describes it.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "An 86-decibel siren is designed for emergencies"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 4",
@@ -426,13 +444,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1 and L5",
@@ -444,12 +466,14 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Satellite features arrived with the Ultra 3. Apple's pages for this watch don't mention them."
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": true,
@@ -522,8 +546,8 @@
 				},
 				"resolution": {
 					"value": [
-						502,
-						410
+						410,
+						502
 					],
 					"evidence": [
 						{
@@ -533,12 +557,24 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's Australian tech specs page for this watch doesn't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch Ultra 2, which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for this watch."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -548,10 +584,6 @@
 							"quote": "Always-on Retina display"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give a minimum brightness."
 				},
 				"brightnessPeak": {
 					"value": 2000,
@@ -563,20 +595,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Apple Watch Ultra 3 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

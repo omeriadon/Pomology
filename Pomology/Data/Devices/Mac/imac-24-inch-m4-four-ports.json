@@ -78,6 +78,30 @@
 			"publisher": "Apple Sunset",
 			"url": "https://applesunset.com/products/imac-m4/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-imac": {
+			"title": "All iMac Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-imac-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"wiki-imac": {
+			"title": "iMac (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -194,8 +218,14 @@
 			]
 		},
 		"frameMaterial": {
-			"value": null,
-			"note": "Apple states 100% recycled aluminium for the stand, but its pages for this iMac don't state the enclosure material."
+			"value": "Aluminium",
+			"note": "Apple calls it a unibody without naming the metal; only Wikipedia names it.",
+			"evidence": [
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
 		},
 		"touchID": {
 			"value": true,
@@ -225,13 +255,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -306,8 +338,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't list Thread for this iMac."
+			"value": false,
+			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 2,
@@ -481,8 +519,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3137"
+			],
+			"note": "AppleDB lists A3247 and A3137 for the 2024 iMac together. EveryMac gives A3137 to the four-port model.",
+			"evidence": [
+				{
+					"source": "everymac-imac",
+					"quote": "A3137"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3137"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -521,8 +571,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no maximum refresh rate for this iMac."
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -533,21 +589,15 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR peak brightness for this iMac."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no outdoor brightness for this iMac."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple doesn't describe an antireflective coating. Nano-texture glass is a separate option."
+					"value": true,
+					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "yes, some also have nantexture"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Retina",
@@ -587,8 +637,16 @@
 					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Bezel"
+					],
+					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

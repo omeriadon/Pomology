@@ -36,6 +36,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102231",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio": {
+			"title": "All Mac Studio Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-studio-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio-au": {
+			"title": "All MSRP Mac Studio prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -178,13 +202,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -262,8 +288,14 @@
 			]
 		},
 		"hdmiMax": {
-			"value": null,
-			"note": "Apple gives no maximum for the HDMI port itself. Its only HDMI figure is 5K at 60Hz, for the third or fifth display."
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"note": "Adon confirmed the port is HDMI 2.1. The figure is what Apple lists for HDMI 2.1 on the M4 Mac mini and Mac Studio.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "2.1"
+				}
+			]
 		},
 		"sdCard": {
 			"value": true,
@@ -399,8 +431,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3545"
+			],
+			"note": "AppleDB lists A3545 and A3546 for M5 Max and M5 Ultra together. EveryMac gives A3545 to M5 Max.",
+			"evidence": [
+				{
+					"source": "everymac-studio",
+					"quote": "A3545"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3545"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -532,8 +576,16 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple prices only the 32-core version, and this one is configure-to-order only."
+					"value": {
+						"AUD": 5199
+					},
+					"note": "Configure-to-order only, so this is the cheapest build with this chip. Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-studio-au",
+							"quote": "A$5199"
+						}
+					]
 				}
 			}
 		}

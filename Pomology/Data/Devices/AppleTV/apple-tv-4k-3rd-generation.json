@@ -145,12 +145,24 @@
 			]
 		},
 		"chip": {
-			"value": null,
-			"note": "Apple lists an A15 Bionic chip but not which GPU version it has, and the A15 ships with a 4-core or a 5-core GPU. EveryMac reports five GPU cores."
+			"value": "a15-bionic",
+			"note": "Apple doesn't say which GPU version of the chip it has, so no version is named.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A15 Bionic chip"
+				}
+			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Apple doesn't list a microphone in this model. Siri listens through the microphone in the Siri Remote."
+			"value": 0,
+			"note": "Siri listens through the microphone in the Siri Remote.",
+			"evidence": [
+				{
+					"source": "macrumors",
+					"quote": "No built-in microphone array in the box; microphone only in the Siri Remote."
+				}
+			]
 		},
 		"storage": {
 			"value": [

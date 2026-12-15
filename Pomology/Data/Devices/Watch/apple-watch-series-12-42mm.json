@@ -6,44 +6,38 @@
 	"name": "Apple Watch Series 12 (42mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-11-42mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-12",
-		"name": "Apple Watch Series 12",
-		"label": "42mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Dark Bronze",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Dark%20Bronze.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Dark Bronze"
 		},
 		{
 			"finish": "Light Gold",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Light%20Gold.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Light Gold"
 		},
 		{
 			"finish": "Black",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Black.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Black"
 		},
 		{
 			"finish": "Space Grey",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Space%20Gray.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Space Grey"
 		},
 		{
 			"finish": "Radiant Gold",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Titanium%20-%20Radiant%20Gold.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Radiant Gold"
 		},
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Titanium%20-%20Natural.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Natural"
 		},
 		{
 			"finish": "Pearl White",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Ceramic%20-%20Pearl%20White.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Pearl White"
 		},
 		{
 			"finish": "Night Blue",
-			"value": "https://img.appledb.dev/device@main/Watch8,4/Ceramic%20-%20Night%20Blue.png"
+			"asset": "Devices/Watch/Apple Watch Series 12 (42mm)/Night Blue"
 		}
 	],
 	"sources": {
@@ -94,6 +88,36 @@
 			"publisher": "TelcoNews Australia",
 			"url": "https://telconews.com.au/story/hands-on-review-apple-watch-series-12-46mm-cellular",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-current-watches": {
+			"title": "All current Apple Watch models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/all-current-apple-watch-models.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -135,8 +159,16 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "The Australian sources for this watch gave the 46mm prices only, and Apple gives one starting price, for the 46mm aluminium GPS case."
+			"value": {
+				"AUD": 649
+			},
+			"note": "The cheapest case, the 42mm aluminium GPS model. Apple gives one starting price.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Apple Watch Series 12 starts at RRP A$649 inc. GST."
+				}
+			]
 		},
 		"height": {
 			"value": 42,
@@ -239,8 +271,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 4,
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "4 GB*"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "4GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -308,8 +349,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -428,13 +475,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -457,10 +508,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -490,8 +537,18 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch8,2",
+			"note": "This is the GPS model's identifier.",
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "Watch8,2"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch8,2"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -527,8 +584,8 @@
 				},
 				"resolution": {
 					"value": [
-						446,
-						374
+						374,
+						446
 					],
 					"evidence": [
 						{
@@ -548,8 +605,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple only gives the 1Hz always-on refresh."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -586,18 +649,6 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}
@@ -660,8 +711,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 649
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Aluminium, GPS) $649"
+						}
+					]
 				}
 			}
 		},
@@ -716,8 +774,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 799
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Aluminium, GPS + Cellular) $799"
+						}
+					]
 				}
 			}
 		},
@@ -772,8 +837,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 1249
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Titanium, GPS + Cellular) $1,249"
+						}
+					]
 				}
 			}
 		},
@@ -829,8 +901,15 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "The Australian sources for this watch gave the 46mm prices only."
+					"value": {
+						"AUD": 1599
+					},
+					"evidence": [
+						{
+							"source": "finder",
+							"quote": "Apple Watch Series 12 42mm (Ceramic, GPS + Cellular) $1,599"
+						}
+					]
 				}
 			}
 		}

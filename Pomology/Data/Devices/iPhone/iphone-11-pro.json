@@ -5,12 +5,6 @@
 	"category": "iphone",
 	"name": "iPhone 11 Pro",
 	"line": "pro",
-	"sizeGroup": {
-		"id": "iphone-11-pro",
-		"name": "iPhone 11 Pro",
-		"label": "5.8″ Pro",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Midnight Green",
@@ -83,6 +77,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1388960397",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"macrumors-xmm": {
+			"title": "iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max Equipped With Intel Modems",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2019/09/17/iphone-11-models-intel-modems/",
+			"checked": "2026-12-14"
+		},
+		"techinsights-xmm": {
+			"title": "Apple iPhone 11 Pro Max Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-11-pro-max-teardown",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -129,8 +141,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2020-10-13",
-			"note": "Wikipedia and EveryMac give the US date. Apple announced the iPhone 12 Pro on 14 October 2020 in Australia.",
+			"value": "2020-10-14",
+			"note": "Australian date. Wikipedia and EveryMac give 13 October, the US date.",
 			"evidence": [
 				{
 					"source": "wikipedia",
@@ -294,8 +306,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple doesn't publish it, and the catalogue has no part for the Intel modem this phone uses."
+			"value": "intel-xmm7660",
+			"note": "Apple doesn't name it. MacRumors and TechInsights both identify it as the XMM 7660, the same across the iPhone 11 line.",
+			"evidence": [
+				{
+					"source": "macrumors-xmm",
+					"quote": "the new iPhones are most likely equipped with the XMM 7660"
+				},
+				{
+					"source": "techinsights-xmm",
+					"quote": "The baseband processor is Intel PMB9960 which is likely the XMM7660 modem."
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -320,10 +342,6 @@
 					"quote": "The new Apple-designed U1 chip uses Ultra Wideband technology, the first ever in a smartphone, for spatial awareness"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -498,7 +516,7 @@
 			]
 		},
 		"cellular": {
-			"value": "Gigabit-class LTE with 4x4 MIMO",
+			"value": "Gigabit-class LTE with 4x4 MIMO and LAA",
 			"note": "The iPhone 11 Pro has no 5G.",
 			"evidence": [
 				{
@@ -617,8 +635,8 @@
 				},
 				"resolution": {
 					"value": [
-						2436,
-						1125
+						1125,
+						2436
 					],
 					"evidence": [
 						{
@@ -637,8 +655,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no maximum refresh rate, and no two independent sources agree on one."
+					"value": 60,
+					"note": "Apple gives no maximum. ProMotion arrived with iPhone 13 Pro, so earlier iPhones refresh at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,
@@ -667,17 +691,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple lists only a fingerprint-resistant oleophobic coating, and the compare page has no row for an antireflective coating."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"wideColour": {
 					"value": "P3",
@@ -698,8 +720,14 @@
 					]
 				},
 				"cover": {
-					"value": null,
-					"note": "Apple names no cover glass. Ceramic Shield arrived with iPhone 12."
+					"value": "Glass",
+					"note": "Apple names no cover glass. Ceramic Shield arrived with iPhone 12, and on the SE line with iPhone 16e.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cutout": {
 					"value": [

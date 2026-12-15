@@ -5,12 +5,6 @@
 	"category": "ipad",
 	"name": "iPad Air 13-inch (M2)",
 	"line": "air",
-	"sizeGroup": {
-		"id": "ipad-air-m2",
-		"name": "iPad Air (M2)",
-		"label": "13-inch",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Blue",
@@ -95,6 +89,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1382946345",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -234,14 +240,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -301,8 +299,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name the modem."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -313,10 +317,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -420,14 +420,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no fast-charge time for this iPad Air."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this model, so no adapter either."
-		},
 		"batteryEnergy": {
 			"value": 36.59,
 			"evidence": [
@@ -487,8 +479,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't mention Thread for this model."
+			"value": false,
+			"note": "iPad Air 13-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -639,8 +637,8 @@
 				},
 				"resolution": {
 					"value": [
-						2732,
-						2048
+						2048,
+						2732
 					],
 					"evidence": [
 						{
@@ -659,8 +657,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for iPad Air, and its compare page leaves ProMotion blank."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 600,
@@ -670,14 +674,6 @@
 							"quote": "600 nits brightness"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for iPad Air."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for iPad Air."
 				},
 				"antireflective": {
 					"value": true,

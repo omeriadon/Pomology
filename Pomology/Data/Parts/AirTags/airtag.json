@@ -1,0 +1,185 @@
+{
+	"$schema": "../../../../Schemas/airtag.schema.json",
+	"kind": "part",
+	"id": "airtag",
+	"type": "airtag",
+	"name": "AirTag",
+	"summary": "A round item finder that you attach to keys, bags and other things, and track in the Find My app.",
+	"sources": {
+		"apple-specs": {
+			"title": "AirTag - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111847",
+			"checked": "2026-12-14"
+		},
+		"apple-newsroom": {
+			"title": "Apple introduces AirTag",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/04/apple-introduces-airtag",
+			"checked": "2026-12-14"
+		},
+		"apple-models": {
+			"title": "How to find the model or serial number of an AirTag",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102170",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2021-04-21",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "PRESS RELEASE 21 April 2021"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2021-04-30",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "will be available beginning Friday, 30 April"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 45
+			},
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "RRP A$45 inc. GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 11,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 11 grams (0.39 ounce)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2187"
+			],
+			"evidence": [
+				{
+					"source": "apple-models",
+					"quote": "The model number is A2187 for AirTag and A2937 for AirTag (2nd generation)."
+				}
+			]
+		},
+		"airtagDiameter": {
+			"value": 31.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Diameter: 31.9 mm (1.26 inches) diameter"
+				}
+			]
+		},
+		"airtagThickness": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 8.00 mm (0.31 inch) thick"
+				}
+			]
+		},
+		"airtagWaterRating": {
+			"value": "IP67",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Rated IP67 (maximum depth of 1 metre for up to 30 minutes) under IEC standard 60529"
+				}
+			]
+		},
+		"airtagBattery": {
+			"value": "User-replaceable CR2032 coin cell battery",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "User-replaceable CR2032 coin cell battery"
+				}
+			]
+		},
+		"airtagBatteryLife": {
+			"value": "Over a year",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "AirTag is designed for over a year's worth of battery life with everyday use"
+				}
+			]
+		},
+		"airtagSpeaker": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"airtagBluetooth": {
+			"value": "Bluetooth for proximity finding",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth for proximity finding"
+				}
+			]
+		},
+		"airtagUltraWideband": {
+			"value": "ultra-wideband-1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple-designed U1 chip for Ultra Wideband and Precision Finding"
+				}
+			]
+		},
+		"airtagPrecisionFinding": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple-designed U1 chip for Ultra Wideband and Precision Finding"
+				}
+			]
+		},
+		"airtagNFC": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC tap for Lost Mode"
+				}
+			]
+		},
+		"airtagSensors": {
+			"value": [
+				"Accelerometer"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/AirTags/AirTag/Product"
+		}
+	]
+}

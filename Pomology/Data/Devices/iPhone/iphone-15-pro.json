@@ -6,12 +6,6 @@
 	"name": "iPhone 15 Pro",
 	"line": "pro",
 	"predecessor": "iphone-14-pro",
-	"sizeGroup": {
-		"id": "iphone-15-pro",
-		"name": "iPhone 15 Pro",
-		"label": "6.1″ Pro",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Black Titanium",
@@ -120,6 +114,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/iphone-15-pro/",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -363,10 +363,6 @@
 					"quote": "Second-generation Ultra Wideband chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -688,8 +684,8 @@
 				},
 				"resolution": {
 					"value": [
-						2556,
-						1179
+						1179,
+						2556
 					],
 					"evidence": [
 						{
@@ -752,13 +748,15 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

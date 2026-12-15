@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s6",
+	"type": "chip",
+	"name": "S6",
+	"summary": "Apple's S6 chip for Apple Watch, with a 64-bit dual-core processor.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 6 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111918",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S6 SiP with 64-bit dual-core processor"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 efficiency",
+			"note": "Both cores are the efficiency cores of an A-series chip.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "The dual-cores in the S6 are based on the A13 Bionic's energy-efficient 'little' Thunder cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "all chips every always had one gpu core"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "2-core",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok from s4 to 29 its 2"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "No Apple Watch chip has hardware-accelerated ray tracing.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

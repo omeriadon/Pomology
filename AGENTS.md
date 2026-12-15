@@ -6,12 +6,12 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 
 - Never build with `xcodebuild`.
 - Never run `xcodegen` or any other project generator. Edit `Pomology.xcodeproj` the way Xcode would. New files inside `Pomology/` are picked up automatically.
-- Never invent a spec. Unknown is `null`, never `false`.
+- Never invent a spec. Unknown is `null`, never `false`, and only properties marked `nullable` in `properties.json` can be unknown.
 - Device photos always live in the repo, as imagesets in `Special/Assets.xcassets`. Never link an image to an outside site.
 - Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift.
 - Use tabs and Australian spelling in text people see.
 - iPhone, iPad and Mac share one interface. Adapt to the width of the window, never the kind of device.
-- No visionOS. No native Mac window tabs.
+- No visionOS: the app doesn't support visionOS. This is about the app's platforms only, not the catalogue, so Apple products like Vision Pro can still be catalogued. No native Mac window tabs.
 
 ## Replies
 
@@ -30,5 +30,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 ## Checks
 
 - Data: `cd Tools && bun install && bun run validate && bun test`
+- Unknown values: `cd Tools && bun run unknowns` lists every `null` left, by property.
+- Catalogue decoding: `Tools/check_catalogue.sh`. Run it after every change to `Pomology/Data`, before you finish. It reads the catalogue with the app's own model files, so a file the app can't read fails here first.
 - Quotes: `python3 Tools/check_quotes.py` and `swift Tools/check_symbols.swift`
 - App: don't build it from the command line. Leave building to the person you're working for.

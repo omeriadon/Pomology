@@ -6,20 +6,14 @@
 	"name": "Apple Watch SE 3 (40mm)",
 	"line": "se",
 	"predecessor": "apple-watch-se-2nd-generation-40mm",
-	"sizeGroup": {
-		"id": "apple-watch-se-3rd-generation",
-		"name": "Apple Watch SE (3rd generation)",
-		"label": "40mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Midnight",
-			"value": "https://img.appledb.dev/device@main/Watch7,13/Midnight.png"
+			"asset" : "Devices/Watch/Apple Watch SE 3 (40mm)/Midnight"
 		},
 		{
 			"finish": "Starlight",
-			"value": "https://img.appledb.dev/device@main/Watch7,13/Starlight.png"
+			"asset" : "Devices/Watch/Apple Watch SE 3 (40mm)/Starlight"
 		}
 	],
 	"sources": {
@@ -82,6 +76,18 @@
 			"publisher": "PhoneArena",
 			"url": "https://www.phonearena.com/phones/compare/Apple-Watch-Ultra-2,Apple-Watch-SE-3-44mm/phones/12192,12832",
 			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -372,10 +378,6 @@
 				}
 			]
 		},
-		"depthGaugeRange": {
-			"value": null,
-			"note": "No depth gauge."
-		},
 		"waterTemperatureSensor": {
 			"value": false,
 			"evidence": [
@@ -439,13 +441,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -468,10 +474,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -552,8 +554,8 @@
 				},
 				"resolution": {
 					"value": [
-						394,
-						324
+						324,
+						394
 					],
 					"evidence": [
 						{
@@ -572,8 +574,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -603,20 +611,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -669,12 +671,12 @@
 					]
 				},
 				"caseBack": {
-					"value": "Nylon composite",
-					"note": "The Identify your Apple Watch page says aluminium back instead. The tech specs page doesn't say.",
+					"value": "Aluminium",
+					"note": "Apple's compare page says \"Nylon composite and sapphire crystal back\" instead. The tech specs page doesn't say.",
 					"evidence": [
 						{
-							"source": "apple-compare",
-							"quote": "Nylon composite and sapphire crystal back"
+							"source": "apple-identify",
+							"quote": "Ion-X glass, Retina display and aluminium back"
 						}
 					]
 				},
@@ -732,18 +734,26 @@
 					]
 				},
 				"caseBack": {
-					"value": "Nylon composite",
-					"note": "The Identify your Apple Watch page says aluminium back instead. The tech specs page doesn't say.",
+					"value": "Aluminium",
+					"note": "Apple's compare page says \"Nylon composite and sapphire crystal back\" instead. The tech specs page doesn't say.",
 					"evidence": [
 						{
-							"source": "apple-compare",
-							"quote": "Nylon composite and sapphire crystal back"
+							"source": "apple-identify",
+							"quote": "Ion-X glass, Retina display and aluminium back"
 						}
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the aluminium GPS model."
+					"value": {
+						"AUD": 489
+					},
+					"note": "Only EveryMac's Australian price list gives the cellular price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$489"
+						}
+					]
 				}
 			}
 		}

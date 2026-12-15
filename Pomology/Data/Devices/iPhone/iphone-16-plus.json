@@ -6,12 +6,6 @@
 	"name": "iPhone 16 Plus",
 	"line": "plus",
 	"predecessor": "iphone-15-plus",
-	"sizeGroup": {
-		"id": "iphone-16",
-		"name": "iPhone 16",
-		"label": "6.7″ Plus",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Ultramarine",
@@ -380,10 +374,6 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system. It only says the internal design was reengineered \"to better dissipate heat\"."
-		},
 		"appleIntelligence": {
 			"value": true,
 			"evidence": [
@@ -678,8 +668,8 @@
 				},
 				"resolution": {
 					"value": [
-						2796,
-						1290
+						1290,
+						2796
 					],
 					"evidence": [
 						{
@@ -756,8 +746,14 @@
 					]
 				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page shows nothing for it."
+					"value": false,
+					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

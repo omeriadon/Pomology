@@ -6,12 +6,6 @@
 	"name": "MacBook Pro (14-inch, M4 Pro)",
 	"line": "macbook-pro",
 	"predecessor": "macbook-pro-14-inch-m3-pro",
-	"sizeGroup": {
-		"id": "macbook-pro-m4-pro",
-		"name": "MacBook Pro (M4 Pro)",
-		"label": "14-inch",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Space Black",
@@ -70,6 +64,36 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2026/03/03/apple-has-discontinued-seven-products-this-week-with-one-more-likely/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
+		},
+		"applewiki-mac16-8": {
+			"title": "MacBook Pro (14-inch, Nov 2024)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Mac16,8",
+			"checked": "2026-12-15"
+		},
+		"everymac-mbp-au": {
+			"title": "All MSRP MacBook Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -244,13 +268,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -315,10 +341,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's tech specs page gives no time."
-		},
 		"fastChargeAdapter": {
 			"value": 96,
 			"evidence": [
@@ -365,8 +387,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't mention Thread."
+			"value": false,
+			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 2,
@@ -538,12 +566,30 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac16,6 and Mac16,8 for the M4 Pro and M4 Max models together."
+			"value": "Mac16,8",
+			"note": "Mac16,6 is the M4 Max model.",
+			"evidence": [
+				{
+					"source": "applewiki-mac16-8",
+					"quote": "MacBook Pro (14-inch, Nov 2024)"
+				}
+			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3401"
+			],
+			"note": "AppleDB lists A3112, A3185 and A3401 for every 14-inch M4 model together. EveryMac gives A3401 to M4 Pro.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A3401"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A3401"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -591,8 +637,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple only gives SDR brightness for outdoors."
+					"value": 600,
+					"note": "Apple's pages only give the outdoor figure.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+						}
+					]
 				},
 				"brightnessHDR": {
 					"value": 1600,
@@ -612,13 +664,15 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Liquid Retina XDR",
@@ -658,8 +712,16 @@
 					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Notch"
+					],
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -836,8 +898,20 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple's newsroom gives one starting price for the M4 Pro, which is the 12-core version's."
+					"value": {
+						"AUD": 3999
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M4 Pro\" 14 CPU/20 GPU 14\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$3999"
+						}
+					]
 				},
 				"powerAdapter": {
 					"value": [

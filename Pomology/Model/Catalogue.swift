@@ -21,88 +21,51 @@ nonisolated struct Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
 	let devices: [Device]
-	let groups: [DeviceGroup]
 	let parts: [String: Part]
 	/// Newest year first, then by platform.
 	let systems: [OperatingSystem]
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
-	private let groupsByID: [String: DeviceGroup]
-	private let groupByDeviceID: [String: DeviceGroup]
 	private let rowsByDevice: [String: [SpecRow]]
 	private let rowLookup: [String: [String: SpecRow]]
 	private let deviceIDsByPart: [String: [String]]
 	/// The kinds of device in the catalogue, such as `iphone`.
 	private let categories: Set<String>
 
-	static let bundled = Catalogue(files: Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+	static let bundled = Catalogue(files: bundledFiles())
+
+	private static func bundledFiles() -> [URL] {
+		guard let resources = Bundle.main.resourceURL,
+		      let files = FileManager.default.enumerator(at: resources, includingPropertiesForKeys: nil)
+		else {
+			return []
+		}
+		return files.compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
+	}
 
 	init(files: [URL]) {
-		struct Header: Decodable { let kind: String? }
-
-		let decoder = JSONDecoder()
-		var list = PropertyList(sections: [], properties: [])
-		var devices: [Device] = []
-		var parts: [String: Part] = [:]
-		var systems: [OperatingSystem] = []
-		for file in files {
-			do {
-				let data = try Data(contentsOf: file)
-				switch try decoder.decode(Header.self, from: data).kind {
-					case "properties": list = try decoder.decode(PropertyList.self, from: data)
-					case "device": try devices.append(decoder.decode(Device.self, from: data))
-					case "part":
-						let part = try decoder.decode(Part.self, from: data)
-						parts[part.id] = part
-					case "system": try systems.append(decoder.decode(OperatingSystem.self, from: data))
-					default: break
-				}
-			} catch {
-				Logger(subsystem: "Pomology", category: "Catalogue").fault("Couldn't read \(file.lastPathComponent): \(error)")
-				assertionFailure("Couldn't read \(file.lastPathComponent): \(error)")
-			}
+		let contents = CatalogueContents(files: files)
+		for problem in contents.unreadable {
+			Logger(subsystem: "Pomology", category: "Catalogue").fault("Couldn't read \(problem.file.lastPathComponent): \(problem.error)")
+			assertionFailure("Couldn't read \(problem.file.lastPathComponent): \(problem.error)")
 		}
 
-		sections = list.sections
-		properties = list.properties
-		self.parts = parts
+		sections = contents.list.sections
+		properties = contents.list.properties
+		parts = contents.parts
 		let order = OperatingSystem.Platform.allCases
-		self.systems = systems.sorted {
+		systems = contents.systems.sorted {
 			($1.year ?? 0, order.firstIndex(of: $0.platform)!) < ($0.year ?? 0, order.firstIndex(of: $1.platform)!)
 		}
-		systemsByID = Dictionary(uniqueKeysWithValues: systems.map { ($0.id, $0) })
-		self.devices = devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
-		devicesByID = Dictionary(uniqueKeysWithValues: devices.map { ($0.id, $0) })
+		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
+		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
+		devicesByID = Dictionary(uniqueKeysWithValues: contents.devices.map { ($0.id, $0) })
 		categories = Set(devices.map(\.category))
-
-		let groupedDevices = Dictionary(grouping: self.devices, by: \.groupID)
-		var builtGroups: [DeviceGroup] = []
-		var byGroupID: [String: DeviceGroup] = [:]
-		var byMemberID: [String: DeviceGroup] = [:]
-		for (_, members) in groupedDevices {
-			let sorted = members.sorted {
-				let leftSize = $0.screens.first?.specs["screenSize"]?.value.number ?? $0.specs["caseSize"]?.value.number ?? 0
-				let rightSize = $1.screens.first?.specs["screenSize"]?.value.number ?? $1.specs["caseSize"]?.value.number ?? 0
-				return ($0.sizeOrder, leftSize, $0.name) < ($1.sizeOrder, rightSize, $1.name)
-			}
-			let primary = sorted[0]
-			let id = sorted.count > 1 ? primary.groupID : primary.id
-			let name = sorted.count > 1 ? (primary.sizeGroup?.name ?? primary.name) : primary.name
-			let group = DeviceGroup(id: id, name: name, variants: sorted)
-			builtGroups.append(group)
-			byGroupID[group.id] = group
-			for variant in sorted {
-				byMemberID[variant.id] = group
-			}
-		}
-		groups = builtGroups.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
-		groupsByID = byGroupID
-		groupByDeviceID = byMemberID
 
 		var rows: [String: [SpecRow]] = [:]
 		var users: [String: [String]] = [:]
-		for device in self.devices {
-			let deviceRows = Self.makeRows(for: device, properties: list.properties, parts: parts)
+		for device in devices {
+			let deviceRows = Self.makeRows(for: device, properties: properties, parts: parts)
 			rows[device.id] = deviceRows
 			for row in deviceRows where row.property.type == .link || row.property.type == .links {
 				for id in row.value.strings where id != "none" { users[id, default: []].append(device.id) }
@@ -123,22 +86,18 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func device(_ id: String) -> Device? { devicesByID[id] }
-	func group(_ id: String) -> DeviceGroup? { groupsByID[id] ?? groupByDeviceID[id] }
 	func devices(in category: DeviceCategory) -> [Device] { devices.filter { $0.category == category.rawValue } }
-	func groups(in category: DeviceCategory) -> [DeviceGroup] { groups.filter { $0.category == category.rawValue } }
 	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
 	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
-	func groupEntries(using part: Part) -> [(group: DeviceGroup, matching: [Device])] {
-		let matchedIDs = Set(deviceIDsByPart[part.id] ?? [])
-		return groups.compactMap { group in
-			let matching = group.variants.filter { matchedIDs.contains($0.id) }
-			return matching.isEmpty ? nil : (group, matching)
-		}
-	}
 
 	func parts(_ kind: Part.Kind) -> [Part] {
-		parts.values.filter { $0.type == kind }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
+		let matching = parts.values.filter { $0.type == kind }
+		// Band families keep the chart's order, which groups them by maker.
+		if kind == .band {
+			return matching.sorted { ($0.chart?.order ?? .max, $0.name) < ($1.chart?.order ?? .max, $1.name) }
+		}
+		return matching.sorted { $0.name.localizedStandardCompare($1.name) == .orderedDescending }
 	}
 
 	func parts(in kinds: [Part.Kind]) -> [Part] {
@@ -162,26 +121,18 @@ nonisolated struct Catalogue: Sendable {
 		devices.filter { version("launchOS", of: $0) == system.key }
 	}
 
-	/// Grouped devices where any size shipped with this version.
-	func groups(debutingWith system: OperatingSystem) -> [DeviceGroup] {
-		groups.filter { group in
-			group.variants.contains { version("launchOS", of: $0) == system.key }
-		}
-	}
-
 	/// The devices whose range from `launchOS` to `latestOS` includes this version.
 	func devices(supporting system: OperatingSystem) -> [Device] {
 		devices.filter { device in
-			guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-			return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
+			runs(system, device: device)
 		}
 	}
 
 	/// One supported range per product family (for example, "iPhone 14 Pro and later").
 	nonisolated struct SupportedFamily: Identifiable, Hashable, Sendable {
 		let id: String
-		let earliest: DeviceGroup
-		let latest: DeviceGroup
+		let earliest: Device
+		let latest: Device
 		let count: Int
 		let includesLatestInFamily: Bool
 
@@ -192,11 +143,8 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func supportedFamilies(for system: OperatingSystem) -> [SupportedFamily] {
-		let supported = groups.filter { group in
-			group.variants.contains { device in
-				guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-				return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
-			}
+		let supported = devices.filter { device in
+			runs(system, device: device)
 		}
 		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
 		let categories = DeviceCategory.allCases
@@ -204,7 +152,7 @@ nonisolated struct Catalogue: Sendable {
 		let families = grouped.compactMap { key, members -> SupportedFamily? in
 			let sortedSupported = members.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
 			guard let earliest = sortedSupported.first, let latest = sortedSupported.last else { return nil }
-			let allInFamily = groups
+			let allInFamily = devices
 				.filter { $0.category == earliest.category && $0.family == earliest.family }
 				.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
 			let includesLatest = latest.id == allInFamily.last?.id
@@ -229,6 +177,20 @@ nonisolated struct Catalogue: Sendable {
 			if leftFamIndex != rightFamIndex { return leftFamIndex < rightFamIndex }
 			return lhs.earliest.family.localizedStandardCompare(rhs.earliest.family) == .orderedAscending
 		}
+	}
+
+	/// Whether this version falls between the device's `launchOS` and `latestOS`.
+	/// iPads ran iOS until iPadOS 13 took over its numbering, so an iPad that launched with iOS 12 runs iOS 12 and iPadOS 13 on.
+	private func runs(_ system: OperatingSystem, device: Device) -> Bool {
+		guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
+		let key = system.key
+		let platformMatches: Bool
+		if launch.platform == .iOS, latest.platform == .iPadOS {
+			platformMatches = key.platform == (key.major < 13 ? .iOS : .iPadOS)
+		} else {
+			platformMatches = key.platform == launch.platform
+		}
+		return platformMatches && (launch.rank ... max(launch.rank, latest.rank)).contains(key.rank)
 	}
 
 	private func version(_ key: String, of device: Device) -> OperatingSystem.Version? {
@@ -276,7 +238,7 @@ nonisolated struct Catalogue: Sendable {
 							rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
 						}
 					}
-				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .watchCase, .product, .chargingCase:
+				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .airtag, .display, .remote, .accessory, .watchCase, .product, .chargingCase:
 					continue
 			}
 		}

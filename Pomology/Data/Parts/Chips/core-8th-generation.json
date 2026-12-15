@@ -1,0 +1,133 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-8th-generation",
+	"type": "chip",
+	"name": "Intel Core (8th generation)",
+	"summary": "Intel's eighth-generation Core processors in the MacBook Air (2018) and MacBook Pro (2018 to 2020), with two, four or six cores.",
+	"sources": {
+		"apple-macbook-air-2018": {
+			"title": "MacBook Air (Retina, 13-inch, 2018) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111933",
+			"checked": "2026-12-13"
+		},
+		"apple-macbook-pro-13-2018": {
+			"title": "MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111925",
+			"checked": "2026-12-13"
+		},
+		"apple-macbook-pro-13-2019-four": {
+			"title": "MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111997",
+			"checked": "2026-12-13"
+		},
+		"apple-macbook-pro-13-2019-two": {
+			"title": "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111945",
+			"checked": "2026-12-13"
+		},
+		"apple-macbook-pro-15-2018": {
+			"title": "MacBook Pro (15-inch, 2018) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111949",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-6ghz-dual-core-i5",
+			"name": "1.6GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-2018",
+							"quote": "1.6GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-quad-core-i5",
+			"name": "2.3GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2018",
+							"quote": "2.3GHz quad-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-quad-core-i5",
+			"name": "2.4GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-four",
+							"quote": "2.4GHz quad-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-4ghz-quad-core-i5",
+			"name": "1.4GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-two",
+							"quote": "1.4GHz quad-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-2ghz-six-core-i7",
+			"name": "2.2GHz six-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.2GHz 6-core Intel Core i7"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-6ghz-six-core-i7",
+			"name": "2.6GHz six-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				}
+			}
+		}
+	]
+}

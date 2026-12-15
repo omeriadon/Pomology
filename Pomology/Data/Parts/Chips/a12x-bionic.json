@@ -1,0 +1,93 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a12x-bionic",
+	"type": "chip",
+	"name": "A12X Bionic",
+	"summary": "The faster version of A12 Bionic used in iPad Pro 11-inch and iPad Pro 12.9-inch (3rd generation).",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro 11-inch - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111974",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		},
+		"wikichip-a12x": {
+			"title": "A12X - Apple",
+			"publisher": "WikiChip",
+			"url": "https://en.wikichip.org/wiki/A12X",
+			"checked": "2026-12-15"
+		},
+		"notebookcheck-a12x": {
+			"title": "Apple A12X Bionic SoC",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-A12X-Bionic-SoC.354571.0.html",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "four high-performance cores and four high-efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "4 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "four high-performance cores and four high-efficiency cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 7,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "7"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "8-core",
+			"evidence": [
+				{
+					"source": "wikichip-a12x",
+					"quote": "Apple states this is an 8-core design, an increase from the A11's dual-core NPU."
+				},
+				{
+					"source": "notebookcheck-a12x",
+					"quote": "a Neural Engine with 8 cores for up to 5 trillion operations per second"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

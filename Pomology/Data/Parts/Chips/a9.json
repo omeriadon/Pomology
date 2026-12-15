@@ -1,0 +1,69 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a9",
+	"type": "chip",
+	"name": "A9",
+	"summary": "Apple's 64-bit chip with the M9 motion coprocessor, used in iPad (5th generation).",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad (5th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111960",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Dual-core"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance",
+			"note": "All its CPU cores are the same kind.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Dual-core"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 6,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "6"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

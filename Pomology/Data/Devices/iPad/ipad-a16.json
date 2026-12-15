@@ -108,6 +108,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2022/10/apple-unveils-completely-redesigned-ipad-in-four-vibrant-colors/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -234,14 +246,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -305,8 +309,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem, and no two sources name the exact part for this model."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -317,10 +327,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -424,14 +430,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge figure for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 28.93,
 			"evidence": [
@@ -492,8 +490,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "No standard iPad has Thread, so none carries it forward.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -655,8 +659,8 @@
 				},
 				"resolution": {
 					"value": [
-						2360,
-						1640
+						1640,
+						2360
 					],
 					"evidence": [
 						{
@@ -675,8 +679,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -686,14 +696,6 @@
 							"quote": "SDR brightness: 500 nits max"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum brightness."
 				},
 				"antireflective": {
 					"value": false,

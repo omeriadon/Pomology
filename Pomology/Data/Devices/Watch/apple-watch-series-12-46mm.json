@@ -6,12 +6,6 @@
 	"name": "Apple Watch Series 12 (46mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-11-46mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-12",
-		"name": "Apple Watch Series 12",
-		"label": "46mm",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Dark Bronze",
@@ -88,6 +82,30 @@
 			"publisher": "TelcoNews Australia",
 			"url": "https://telconews.com.au/story/hands-on-review-apple-watch-series-12-46mm-cellular",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-current-watches": {
+			"title": "All current Apple Watch models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/all-current-apple-watch-models.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -132,7 +150,7 @@
 			"value": {
 				"AUD": 739
 			},
-			"note": "Apple's Australian store page showed the same price on 13 December 2026: https://www.apple.com/au/shop/buy-watch/apple-watch",
+			"note": "The cheapest case in this size. Apple's A$649 starting price is for the 42mm.",
 			"evidence": [
 				{
 					"source": "finder",
@@ -246,8 +264,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 4,
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "4 GB*"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "4GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -315,8 +342,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -435,13 +468,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -464,10 +501,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -497,8 +530,18 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch8,3",
+			"note": "This is the GPS model's identifier.",
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "Watch8,3"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch8,3"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -534,8 +577,8 @@
 				},
 				"resolution": {
 					"value": [
-						496,
-						416
+						416,
+						496
 					],
 					"evidence": [
 						{
@@ -554,8 +597,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple only gives the 1Hz always-on refresh."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -592,18 +641,6 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}

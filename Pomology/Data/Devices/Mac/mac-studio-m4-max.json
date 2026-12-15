@@ -66,6 +66,30 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/guide/2025-vs-2026-mac-studio/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio": {
+			"title": "All Mac Studio Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-studio-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio-au": {
+			"title": "All MSRP Mac Studio prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -236,13 +260,15 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
-		},
 		"fanless": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -403,8 +429,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Neither Apple's tech specs page nor its compare page lists Thread."
+			"value": false,
+			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 5,
@@ -458,8 +490,20 @@
 			]
 		},
 		"modelNumbers": {
-			"value": null,
-			"note": "Apple's identify page gives part numbers, not A model numbers."
+			"value": [
+				"A3143"
+			],
+			"note": "AppleDB lists A3389 and A3143 for M3 Ultra and M4 Max together. EveryMac gives A3143 to M4 Max.",
+			"evidence": [
+				{
+					"source": "everymac-studio",
+					"quote": "A3143"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3143"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -591,8 +635,16 @@
 					]
 				},
 				"startingPrice": {
-					"value": null,
-					"note": "Apple prices only the 14-core CPU and 32-core GPU version, and this one is configure-to-order only."
+					"value": {
+						"AUD": 4249
+					},
+					"note": "Configure-to-order only, so this is the cheapest build with this chip. Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-studio-au",
+							"quote": "A$4249"
+						}
+					]
 				}
 			}
 		}

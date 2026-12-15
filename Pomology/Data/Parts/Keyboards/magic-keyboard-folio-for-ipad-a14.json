@@ -1,0 +1,232 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard-folio-for-ipad-a14",
+	"type": "keyboard",
+	"name": "Magic Keyboard Folio for iPad",
+	"summary": "Two-piece keyboard with a trackpad, function row and back cover for iPad (10th generation) and iPad (A16).",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard Folio for iPad - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111845",
+			"checked": "2026-12-13"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils completely redesigned iPad in four vibrant colours",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/10/apple-unveils-completely-redesigned-ipad-in-four-vibrant-colors/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"appledb-keyboards": {
+			"title": "Device Selection (Keyboard)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Keyboard.html",
+			"checked": "2026-12-15"
+		},
+		"macrumors-guide": {
+			"title": "iPad Keyboards Buyer's Guide",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/roundup/ipad-keyboards/",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"trackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Large click-anywhere trackpad"
+				}
+			]
+		},
+		"trackpadHaptics": {
+			"value": false,
+			"note": "Apple names haptic feedback only for the Magic Keyboard for iPad Pro (M4).",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"functionRow": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "14-key function row"
+				}
+			]
+		},
+		"backlitKeys": {
+			"value": false,
+			"note": "Blank in the iPad (A16) and (10th generation) columns of Apple's iPad compare page.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Backlit keys"
+				}
+			]
+		},
+		"passThroughCharging": {
+			"value": false,
+			"note": "Blank in the iPad (A16) and (10th generation) columns of Apple's iPad compare page.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) USB‑C connector for pass-through charging"
+				}
+			]
+		},
+		"keyboardScreenSize": {
+			"value": 10.9,
+			"note": "It also fits iPad (A16), which Apple calls 11-inch.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "10.9-inch Liquid Retina display"
+				}
+			]
+		},
+		"keyboardConnection": {
+			"value": "Smart Connector",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The keyboard magnetically attaches to the Smart Connector"
+				}
+			]
+		},
+		"keyTravel": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "a scissor mechanism with 1 millimetre of travel"
+				}
+			]
+		},
+		"keyboardHinge": {
+			"value": "Adjustable stand",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adjustable stand for flexible viewing angles"
+				}
+			]
+		},
+		"keyboardViewingAngles": {
+			"value": "Adjustable",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adjustable stand for flexible viewing angles"
+				}
+			]
+		},
+		"keyboardDetachable": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "detachable keyboard"
+				}
+			]
+		},
+		"keyboardMaterial": {
+			"value": "Silicone top case",
+			"note": "Only MacRumors names it; Apple doesn't.",
+			"evidence": [
+				{
+					"source": "macrumors-guide",
+					"quote": "Silicone top case"
+				}
+			]
+		},
+		"productAnnounced": {
+			"value": "2022-10-19",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "19 October 2022"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2022-10-26",
+			"note": "Apple's announcement gives one date, for the iPad announced with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability in store beginning Wednesday, 26 October"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "is available for RRP A$399 inc. GST and comes in white"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 381,
+			"note": "Apple doesn't publish it, and only MacRumors gives it.",
+			"evidence": [
+				{
+					"source": "macrumors-guide",
+					"quote": "0.84 pounds (381 grams)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2695"
+			],
+			"note": "Only AppleDB lists it; Apple's pages don't give it.",
+			"evidence": [
+				{
+					"source": "appledb-keyboards",
+					"quote": "Magic Keyboard Folio for iPad (10th generation): A2695"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "comes in white"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/Keyboards/Magic Keyboard Folio for iPad/White"
+		}
+	]
+}

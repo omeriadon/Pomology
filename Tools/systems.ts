@@ -2,11 +2,30 @@
 
 type Json = any;
 
-/** "iOS 27.1" is iOS 27. */
-export function parseOS(text: string): { platform: string; version: number } | undefined {
-	const match = /^(iOS|iPadOS|macOS|watchOS) (\d+)(\.\d+)*$/.exec(text);
-	return match ? { platform: match[1], version: Number(match[2]) } : undefined;
+type OS = { platform: string; version: number; minor?: number };
+
+/** "iOS 27.1" is iOS 27. Before macOS 11, the second number was the major one, so "macOS 10.14.6" is macOS 10.14. */
+export function parseOS(text: string): OS | undefined {
+	const match = /^(iOS|iPadOS|macOS|watchOS) (\d+)((?:\.\d+)*)$/.exec(text);
+	if (!match) return undefined;
+	const os: OS = { platform: match[1], version: Number(match[2]) };
+	if (os.platform === "macOS" && os.version === 10) {
+		const minor = match[3].split(".")[1];
+		if (minor === undefined) return undefined;
+		os.minor = Number(minor);
+	}
+	return os;
 }
+
+/** How two versions of one line compare: macOS 10.15 comes before macOS 11. */
+const rank = (os: OS) => os.version * 100 + (os.minor ?? 0);
+
+/** The number a file is known by, such as 18 or 10.14. */
+const number = (os: OS) => (os.minor === undefined ? `${os.version}` : `${os.version}.${os.minor}`);
+
+/** iPads ran iOS until iPadOS 13 took over its numbering. */
+const sameLine = (launch: OS, latest: OS) =>
+	launch.platform === latest.platform || (launch.platform === "iOS" && latest.platform === "iPadOS" && launch.version < 13);
 
 export function checkSystems(entries: [string, Json][], errors: string[]) {
 	const systems = entries.filter(([, f]) => f.kind === "system");
@@ -15,9 +34,11 @@ export function checkSystems(entries: [string, Json][], errors: string[]) {
 
 	for (const [path, f] of systems) {
 		const fail = (message: string) => errors.push(`${path}: ${message}`);
-		const id = `${f.platform.toLowerCase()}-${f.version}`;
+		const os: OS = { platform: f.platform, version: f.version, minor: f.minor };
+		const id = `${f.platform.toLowerCase()}-${number(os).replace(".", "-")}`;
 		if (f.id !== id) fail(`the id should be "${id}"`);
-		found.add(`${f.platform} ${f.version}`);
+		if ((f.platform === "macOS" && f.version === 10) !== (f.minor !== undefined)) fail('only macOS 10 has a "minor" version');
+		found.add(`${f.platform} ${number(os)}`);
 
 		for (const key of ["name", "introduced", "released"]) {
 			for (const e of f[key]?.evidence ?? []) {
@@ -44,13 +65,13 @@ export function checkSystems(entries: [string, Json][], errors: string[]) {
 			if (typeof value !== "string") return undefined;
 			const os = parseOS(value);
 			if (!os) errors.push(`${path} specs.${key}: "${value}" isn't an OS version, such as "iOS 27"`);
-			else if (!found.has(`${os.platform} ${os.version}`)) errors.push(`${path} specs.${key}: there's no file in Data/Systems for ${os.platform} ${os.version}`);
+			else if (!found.has(`${os.platform} ${number(os)}`)) errors.push(`${path} specs.${key}: there's no file in Data/Systems for ${os.platform} ${number(os)}`);
 			return os;
 		});
 		const [launch, latest] = versions;
 		if (launch && latest) {
-			if (launch.platform !== latest.platform) errors.push(`${path}: launchOS is ${launch.platform}, but latestOS is ${latest.platform}`);
-			else if (launch.version > latest.version) errors.push(`${path}: launched with ${launch.platform} ${launch.version}, which is after its latestOS`);
+			if (!sameLine(launch, latest)) errors.push(`${path}: launchOS is ${launch.platform}, but latestOS is ${latest.platform}`);
+			else if (rank(launch) > rank(latest)) errors.push(`${path}: launched with ${launch.platform} ${launch.version}, which is after its latestOS`);
 		}
 	}
 }

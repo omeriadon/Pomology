@@ -6,12 +6,40 @@
 	"name": "Apple Watch Series 9 (45mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-8-45mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-9",
-		"name": "Apple Watch Series 9",
-		"label": "45mm",
-		"order": 1
-	},
+	"images": [
+		{
+			"finish": "Pink",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Pink"
+		},
+		{
+			"finish": "Midnight",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Midnight"
+		},
+		{
+			"finish": "Starlight",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Starlight"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Silver"
+		},
+		{
+			"finish": "(PRODUCT)RED",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/(PRODUCT)RED"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Gold"
+		},
+		{
+			"finish": "Silver Stainless Steel",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Silver Stainless Steel"
+		},
+		{
+			"finish": "Graphite",
+			"asset": "Devices/Watch/Apple Watch Series 9 (45mm)/Graphite"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "Apple Watch Series 9 - Tech Specs",
@@ -41,6 +69,12 @@
 			"title": "watchOS 27",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
 			"checked": "2026-12-13"
 		},
 		"wikipedia": {
@@ -213,8 +247,13 @@
 			]
 		},
 		"diveCertified": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say, and it isn't on the compare page."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
@@ -347,10 +386,10 @@
 		},
 		"bloodOxygenSensor": {
 			"value": true,
-			"note": "The Australian tech specs page leaves it out; the United States page lists the Blood Oxygen app, which needs the sensor.",
+			"note": "The tech specs pages leave it out; the compare page lists the Blood Oxygen app.",
 			"evidence": [
 				{
-					"source": "apple-specs-us",
+					"source": "apple-compare",
 					"quote": "Blood Oxygen app"
 				}
 			]
@@ -365,16 +404,22 @@
 			]
 		},
 		"depthGauge": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list a depth gauge."
-		},
-		"depthGaugeRange": {
-			"value": null,
-			"note": "No depth gauge."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Depth gauge to 6 m"
+				}
+			]
 		},
 		"waterTemperatureSensor": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list a water temperature sensor."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Water temperature sensor"
+				}
+			]
 		},
 		"compass": {
 			"value": true,
@@ -395,8 +440,13 @@
 			]
 		},
 		"siren": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list a siren."
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 4",
@@ -425,13 +475,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -443,12 +497,17 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list satellite features."
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
+			"value": [],
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": true,
@@ -534,8 +593,8 @@
 				},
 				"resolution": {
 					"value": [
-						484,
-						396
+						396,
+						484
 					],
 					"note": "The Australian tech specs page leaves this out; the United States page gives it.",
 					"evidence": [
@@ -556,8 +615,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple only gives the Always-On Retina display, not a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -587,20 +652,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -735,8 +794,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the 41mm aluminium GPS case."
+					"value": {
+						"AUD": 859
+					},
+					"note": "Only EveryMac's Australian price list gives it. Its lowest cellular price is the aluminium case.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$859"
+						}
+					]
 				}
 			}
 		},
@@ -791,8 +858,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the 41mm aluminium GPS case."
+					"value": {
+						"AUD": 1279
+					},
+					"note": "Inferred: every other Series 9 price matches Series 10, where titanium took the stainless steel case's place at the same 41/42mm price, so this matches the Series 10 46mm titanium case.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "if all the other watch prices for all the variants that you do have is the same as the generation before or after, those variants themselves are probably the same too"
+						}
+					]
 				}
 			}
 		}
@@ -920,7 +995,7 @@
 		},
 		{
 			"id": "silver-stainless-steel",
-			"name": "Silver",
+			"name": "Silver Stainless Steel",
 			"frame": "Stainless Steel",
 			"back": "Ceramic",
 			"evidence": [

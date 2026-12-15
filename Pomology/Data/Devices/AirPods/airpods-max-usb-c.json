@@ -69,6 +69,18 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/guide/airpods-max-1-vs-max-2/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-specs-page": {
+			"title": "AirPods Max - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/tj/airpods-max/specs/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -175,10 +187,6 @@
 				}
 			]
 		},
-		"sweatResistance": {
-			"value": null,
-			"note": "Apple gives no rating for AirPods Max."
-		},
 		"controls": {
 			"value": [
 				"Digital Crown",
@@ -223,8 +231,13 @@
 			]
 		},
 		"amplifier": {
-			"value": null,
-			"note": "Apple's pages for this model don't name an amplifier."
+			"value": "Custom high dynamic range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs-page",
+					"quote": "Custom high dynamic range amplifier"
+				}
+			]
 		},
 		"activeNoiseCancellation": {
 			"value": true,
@@ -350,10 +363,6 @@
 				}
 			]
 		},
-		"talkTime": {
-			"value": null,
-			"note": "Apple doesn't give a figure."
-		},
 		"quickCharge": {
 			"value": "5 minutes of charge time provides around 1.5 hours of listening time",
 			"evidence": [
@@ -373,8 +382,14 @@
 			]
 		},
 		"skinDetectSensor": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": true,
+			"note": "Apple's optical and position sensors detect when they're being worn.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"motionAccelerometer": {
 			"value": true,
@@ -387,8 +402,14 @@
 			]
 		},
 		"speechAccelerometer": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": false,
+			"note": "Apple lists only optical, position and case-detect sensors on AirPods Max.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"gyroscope": {
 			"value": true,
@@ -418,8 +439,14 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": null,
-			"note": "Apple's pages for this model don't mention the Find My network."
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

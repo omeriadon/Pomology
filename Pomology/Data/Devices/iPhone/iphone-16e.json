@@ -105,6 +105,12 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_iphone_16e-review-2805.php",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -341,10 +347,6 @@
 					"quote": "(blank) Apple second-generation Ultra Wideband chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system. It only mentions an \"all-new internal design\"."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -633,8 +635,8 @@
 				},
 				"resolution": {
 					"value": [
-						2532,
-						1170
+						1170,
+						2532
 					],
 					"evidence": [
 						{
@@ -692,17 +694,15 @@
 						}
 					]
 				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page shows nothing for it."
+					"value": false,
+					"note": "iPhone 17e was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

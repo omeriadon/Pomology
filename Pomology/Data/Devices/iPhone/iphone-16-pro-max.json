@@ -6,12 +6,6 @@
 	"name": "iPhone 16 Pro Max",
 	"line": "pro-max",
 	"predecessor": "iphone-15-pro-max",
-	"sizeGroup": {
-		"id": "iphone-16-pro",
-		"name": "iPhone 16 Pro",
-		"label": "6.9″ Pro Max",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Black Titanium",
@@ -126,6 +120,12 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2025/09/09/apples-new-iphone-17-lineup-breakdown-in-full/",
 			"checked": "2026-12-12"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -369,10 +369,6 @@
 					"quote": "Second-generation Ultra Wideband chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system. It only says a new mechanical architecture \"improves heat dissipation and efficiency\"."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -669,8 +665,8 @@
 				},
 				"resolution": {
 					"value": [
-						2868,
-						1320
+						1320,
+						2868
 					],
 					"evidence": [
 						{
@@ -743,8 +739,14 @@
 					]
 				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
 					"value": "Ceramic Shield",

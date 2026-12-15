@@ -108,6 +108,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1386560655",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -247,14 +259,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -315,8 +319,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name the cellular modem, and no second independent source names it."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -327,10 +337,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
 		},
 		"appleIntelligence": {
 			"value": true,
@@ -381,8 +387,14 @@
 			]
 		},
 		"landscapeFrontCamera": {
-			"value": null,
-			"note": "Apple's pages don't say the front camera sits on the landscape edge."
+			"value": false,
+			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"centreStage": {
 			"value": true,
@@ -428,14 +440,6 @@
 					"quote": "Up to 9 hours of surfing the web using a mobile data network"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple's pages don't state a fast-charge figure for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's pages don't state a fast-charge figure for this iPad."
 		},
 		"batteryEnergy": {
 			"value": 19.3,
@@ -496,8 +500,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't list Thread for this iPad."
+			"value": false,
+			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -652,8 +662,8 @@
 				},
 				"resolution": {
 					"value": [
-						2266,
-						1488
+						1488,
+						2266
 					],
 					"evidence": [
 						{
@@ -672,8 +682,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no maximum refresh rate. Its compare page leaves ProMotion blank."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -683,14 +699,6 @@
 							"quote": "SDR brightness: 500 nits max"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR brightness figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's pages given don't list a minimum brightness for this iPad."
 				},
 				"antireflective": {
 					"value": true,

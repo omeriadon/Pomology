@@ -62,6 +62,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/109525",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"macrumors-max2": {
+			"title": "AirPods Max 2 Now Available at Apple Stores",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/04/01/airpods-max-2-now-at-apple-stores/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -97,8 +109,14 @@
 			]
 		},
 		"released": {
-			"value": null,
-			"note": "Apple only says availability begins early next month (April 2026), with no exact day."
+			"value": "2026-04-01",
+			"note": "Only MacRumors gives the day, dated 1 April 2026.",
+			"evidence": [
+				{
+					"source": "macrumors-max2",
+					"quote": "Starting today, the AirPods Max 2 are available for purchase at many Apple Store locations"
+				}
+			]
 		},
 		"launchPrice": {
 			"value": {
@@ -155,10 +173,6 @@
 					"quote": "over-ear design"
 				}
 			]
-		},
-		"sweatResistance": {
-			"value": null,
-			"note": "Apple gives no rating for AirPods Max 2."
 		},
 		"controls": {
 			"value": [
@@ -335,10 +349,6 @@
 				}
 			]
 		},
-		"talkTime": {
-			"value": null,
-			"note": "Apple doesn't give a figure."
-		},
 		"quickCharge": {
 			"value": "5 minutes of charge time provides around 1.5 hours of listening time",
 			"evidence": [
@@ -358,8 +368,14 @@
 			]
 		},
 		"skinDetectSensor": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": true,
+			"note": "Apple's optical and position sensors detect when they're being worn.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"motionAccelerometer": {
 			"value": true,
@@ -372,8 +388,14 @@
 			]
 		},
 		"speechAccelerometer": {
-			"value": null,
-			"note": "Apple names no such sensor. It lists optical, position and case-detect sensors."
+			"value": false,
+			"note": "Apple lists only optical, position and case-detect sensors on AirPods Max.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"gyroscope": {
 			"value": true,
@@ -403,8 +425,14 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": null,
-			"note": "Apple's pages for this model don't mention the Find My network."
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

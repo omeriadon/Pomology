@@ -1,0 +1,101 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a12z-bionic",
+	"type": "chip",
+	"name": "A12Z Bionic",
+	"summary": "The version of A12X with more graphics cores, used in iPad Pro 11-inch (2nd generation) and iPad Pro 12.9-inch (4th generation).",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro 11-inch (2nd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118452",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		},
+		"wiki-a12x": {
+			"title": "Apple A12X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A12X",
+			"checked": "2026-12-15"
+		},
+		"wikichip-a12x": {
+			"title": "A12X - Apple",
+			"publisher": "WikiChip",
+			"url": "https://en.wikichip.org/wiki/A12X",
+			"checked": "2026-12-15"
+		},
+		"notebookcheck-a12x": {
+			"title": "Apple A12X Bionic SoC",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-A12X-Bionic-SoC.354571.0.html",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 8,
+			"note": "The A12Z is an A12X with one more GPU core, so it has the same CPU.",
+			"evidence": [
+				{
+					"source": "wiki-a12x",
+					"quote": "four high-performance cores called Vortex and four energy-efficient cores called Tempest"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "4 performance, 4 efficiency",
+			"note": "The A12Z is an A12X with one more GPU core, so it has the same CPU.",
+			"evidence": [
+				{
+					"source": "wiki-a12x",
+					"quote": "four high-performance cores called Vortex and four energy-efficient cores called Tempest"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "It adds an additional GPU core, compared to the A12X"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "8-core",
+			"note": "The A12Z is the A12X with one more GPU core enabled, so its Neural Engine is the same.",
+			"evidence": [
+				{
+					"source": "wikichip-a12x",
+					"quote": "Apple states this is an 8-core design, an increase from the A11's dual-core NPU."
+				},
+				{
+					"source": "notebookcheck-a12x",
+					"quote": "a Neural Engine with 8 cores for up to 5 trillion operations per second"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

@@ -356,10 +356,6 @@
 				}
 			]
 		},
-		"thermal": {
-			"value": null,
-			"note": "Apple names no thermal system."
-		},
 		"appleIntelligence": {
 			"value": false,
 			"evidence": [
@@ -632,8 +628,8 @@
 				},
 				"resolution": {
 					"value": [
-						1334,
-						750
+						750,
+						1334
 					],
 					"evidence": [
 						{
@@ -682,25 +678,25 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no figure."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's spec page doesn't mention it and the compare page has no row for it."
+					"value": false,
+					"note": "iPhone 17e was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cover": {
-					"value": null,
-					"note": "Apple doesn't name the cover glass. It calls it \"the toughest glass in a smartphone\"."
+					"value": "Glass",
+					"note": "Apple names no cover glass. Ceramic Shield arrived with iPhone 12, and on the SE line with iPhone 16e.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cutout": {
 					"value": [

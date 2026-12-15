@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a9x",
+	"type": "chip",
+	"name": "A9X",
+	"summary": "Apple's 64-bit chip with the M9 motion coprocessor, used in the first iPad Pro models.",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Pro (12.9-inch) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112024",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		},
+		"wiki-a9x": {
+			"title": "Apple A9X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A9X",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-a9x",
+					"quote": "an Apple-designed 64-bit ARMv8-A dual-core CPU called \"Twister\""
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance",
+			"note": "All its CPU cores are the same kind.",
+			"evidence": [
+				{
+					"source": "wiki-a9x",
+					"quote": "an Apple-designed 64-bit ARMv8-A dual-core CPU called \"Twister\""
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 12,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "12"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

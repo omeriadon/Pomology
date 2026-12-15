@@ -21,6 +21,18 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new 9.7-inch iPad with Apple Pencil support",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/03/apple-introduces-new-9-7-inch-ipad-with-apple-pencil-support",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (6th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -74,6 +86,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-9-7-inch-6th-gen-early-2018-a1954-cellular-lte-gps-specs.html",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-15"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
+		},
+		"apple-announcement-au": {
+			"title": "Apple introduces new 9.7-inch iPad with Apple Pencil support",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/03/apple-introduces-new-9-7-inch-ipad-with-apple-pencil-support",
+			"checked": "2026-12-15"
+		},
+		"everymac-au-prices": {
+			"title": "All MSRP Regular Full-Size iPad Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-regular-full-size-ipad-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -100,22 +148,22 @@
 	],
 	"specs": {
 		"announced": {
-			"value": "2018-03-27",
-			"note": "US date. Apple's Australian announcement is no longer online.",
+			"value": "2018-03-28",
+			"note": "Australian date. The US announcement was on 27 March.",
 			"evidence": [
 				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 28 March 2018"
 				}
 			]
 		},
 		"released": {
-			"value": "2018-03-27",
-			"note": "EveryMac gives this one date for the introduction. Apple's Australian announcement is no longer online and gives no separate release date.",
+			"value": "2018-03-28",
+			"note": "Apple opened orders on this date and said deliveries would start that week.",
 			"evidence": [
 				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
+					"source": "apple-announcement",
+					"quote": "iPad is available to order today and starts delivering to customers and arriving in stores later this week"
 				}
 			]
 		},
@@ -129,12 +177,28 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "EveryMac gives the US price only (US$329 for 32GB). Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 469
+			},
+			"note": "32GB Wi-Fi model.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$469 inc. GST for the 32GB with Wi-Fi model"
+				}
+			]
 		},
 		"launchPriceCellular": {
-			"value": null,
-			"note": "EveryMac gives the US price only. Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 669
+			},
+			"note": "32GB Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$669 inc. GST for the 32GB Wi-Fi + Cellular model"
+				}
+			]
 		},
 		"height": {
 			"value": 240,
@@ -202,14 +266,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -229,8 +285,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish memory for this iPad. EveryMac gives 2GB, but one source isn't enough."
+			"value": 2,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "2 GB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "2 GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -249,8 +315,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem, and no two sources name the exact part for this iPad."
+			"value": "qualcomm-mdm9635",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "MDM9635"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -261,10 +333,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -289,16 +357,24 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page lists no LiDAR Scanner. LiDAR arrived with the 2020 iPad Pro."
-		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "This iPad records video up to 1080p, so Apple gives no 4K frame rate."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page doesn't mention ProRes."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
@@ -330,8 +406,13 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Apple's page for this iPad doesn't give a microphone count."
+			"value": 1,
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "1 each"
+				}
+			]
 		},
 		"videoPlayback": {
 			"value": 10,
@@ -350,14 +431,6 @@
 					"quote": "Up to 9 hours of surfing the web using cellular data network"
 				}
 			]
-		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
 		},
 		"batteryEnergy": {
 			"value": 32.4,
@@ -378,8 +451,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB transfer speed for Lightning."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Lightning on this iPad is USB 2.0, which runs at 480Mb/s.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "8-pin Lightning connector with USB 2.0"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
@@ -410,8 +489,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "No standard iPad has Thread, so none carries it forward.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -426,12 +511,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple's page has no Display Support section for this iPad."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's page has no Display Support section for this iPad."
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
@@ -466,16 +563,34 @@
 			]
 		},
 		"smartConnector": {
-			"value": null,
-			"note": "Apple's tech specs page lists no Smart Connector for this iPad."
+			"value": false,
+			"note": "iPad (7th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [],
+			"note": "Apple's tech specs page lists only a Lightning connector, with no Smart Connector, so no Apple Smart Keyboard fits this iPad.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connector Lightning"
+				}
+			]
 		},
 		"launchOS": {
-			"value": null,
-			"note": "Apple's page lists iOS 12 and EveryMac gives iOS 11.4 at release. iPadOS 13 was the first iPadOS, and the catalogue has no iOS file."
+			"value": "iOS 11",
+			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
 		},
 		"latestOS": {
 			"value": "iPadOS 17",
@@ -530,8 +645,8 @@
 				},
 				"resolution": {
 					"value": [
-						2048,
-						1536
+						1536,
+						2048
 					],
 					"evidence": [
 						{
@@ -550,20 +665,23 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple gives no brightness figure for this iPad."
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for this iPad."
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "SDR brightness: 500 nits max"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -585,12 +703,23 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't give a colour gamut."
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"trueTone": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention True Tone."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
+						}
+					]
 				},
 				"fullyLaminated": {
 					"value": false,
@@ -603,8 +732,14 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention nano-texture glass."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

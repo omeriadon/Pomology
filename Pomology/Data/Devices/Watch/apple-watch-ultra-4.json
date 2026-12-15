@@ -46,6 +46,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/os/watchos/",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-current-watches": {
+			"title": "All current Apple Watch models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/all-current-apple-watch-models.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -200,8 +224,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 4,
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "4 GB*"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "4GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -269,8 +302,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -390,13 +429,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1 and L5",
@@ -422,10 +465,6 @@
 					"quote": "Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -455,8 +494,17 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch8,1",
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "Watch8,1"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch8,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -487,8 +535,8 @@
 				},
 				"resolution": {
 					"value": [
-						514,
-						422
+						422,
+						514
 					],
 					"evidence": [
 						{
@@ -507,8 +555,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple only gives the 1Hz always-on refresh."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": true,
@@ -545,18 +599,6 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
 				}
 			}
 		}

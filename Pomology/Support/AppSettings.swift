@@ -15,6 +15,58 @@ nonisolated extension Defaults.Keys {
 	static let showsRail = Key<Bool>("showsRail", default: true, iCloud: true)
 	static let showsWikipedia = Key<Bool>("showsWikipedia", default: true, iCloud: true)
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
+	static let bandsThreeAcross = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
+
+	/// The tabs pinned to the bar, by `AppTab.identifier`, in order. Syncs like the other settings.
+	static let pinnedTabs = Key<[String]>("pinnedTabs", default: ["devices", "software", "collection"], iCloud: true)
+
+	/// Where you are in the app. Deliberately not iCloud, so it stays on this device.
+	static let navigation = Key<SavedNavigation>("navigation", default: SavedNavigation())
+}
+
+/// Restored at launch so the app comes back exactly where it was quit.
+nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
+	var tab: AppTab = .devices
+	var paths: [AppTab: [Route]] = [:]
+	/// The last two tabs picked from All, oldest first. The recent tab is the newest of them that isn't pinned.
+	var picks: [AppTab] = []
+	var sidebar: SidebarDestination?
+	var detail: Route?
+	var collection: CollectionSection = .owned
+	var showsAll = false
+	var customisesAll = false
+	var sheet: OpenSheet?
+	var search = ""
+	var compareSearch = ""
+	var families: Set<String> = []
+	var sortRow = "released"
+	var sortAscending = false
+	var compared: [DeviceCategory: [String]] = [:]
+
+	init() {}
+
+	/// Anything missing, as in a save from an older version, takes its default.
+	init(from decoder: any Decoder) throws {
+		let values = try decoder.container(keyedBy: CodingKeys.self)
+		func read<Value: Decodable>(_ key: CodingKeys, or fallback: Value) -> Value {
+			(try? values.decode(Value.self, forKey: key)) ?? fallback
+		}
+		tab = read(.tab, or: tab)
+		paths = read(.paths, or: paths)
+		picks = read(.picks, or: picks)
+		sidebar = read(.sidebar, or: sidebar)
+		detail = read(.detail, or: detail)
+		collection = read(.collection, or: collection)
+		showsAll = read(.showsAll, or: showsAll)
+		customisesAll = read(.customisesAll, or: customisesAll)
+		sheet = read(.sheet, or: sheet)
+		search = read(.search, or: search)
+		compareSearch = read(.compareSearch, or: compareSearch)
+		families = read(.families, or: families)
+		sortRow = read(.sortRow, or: sortRow)
+		sortAscending = read(.sortAscending, or: sortAscending)
+		compared = read(.compared, or: compared)
+	}
 }
 
 nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Serializable {
@@ -55,6 +107,8 @@ extension Transition where Self == BlurOpacityTransition {
 
 extension EnvironmentValues {
 	@Entry var catalogue = Catalogue.bundled
+	/// Which stack a page is in, so the same page in two tabs is remembered separately.
+	@Entry var screenScope = "window"
 }
 
 extension View {

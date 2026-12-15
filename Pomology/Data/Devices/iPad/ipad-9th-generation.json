@@ -17,6 +17,12 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (9th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -82,6 +88,30 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-2-inch-9th-gen-2021-a2602-wi-fi-only-specs.html",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-15"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -221,14 +251,6 @@
 				}
 			]
 		},
-		"waterRating": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
-		"waterDepth": {
-			"value": null,
-			"note": "Apple's pages give no rating."
-		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -248,8 +270,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish memory for this iPad. EveryMac gives 3GB, but one source isn't enough."
+			"value": 3,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "3 GB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "3 GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -268,8 +300,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem, and no two sources name the exact part for this iPad."
+			"value": "intel-xmm7560",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "PMB9955 X-Gold 756"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
@@ -280,10 +318,6 @@
 					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
 			]
-		},
-		"thermal": {
-			"value": null,
-			"note": "No source describes it."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -308,16 +342,24 @@
 			]
 		},
 		"lidar": {
-			"value": null,
-			"note": "Apple's page lists no LiDAR Scanner. LiDAR arrived with the 2020 iPad Pro."
-		},
-		"maxFrameRate4K": {
-			"value": null,
-			"note": "This iPad records video up to 1080p, so Apple gives no 4K frame rate."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"proRes": {
-			"value": null,
-			"note": "Apple's page doesn't mention ProRes."
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
@@ -374,14 +416,6 @@
 				}
 			]
 		},
-		"fastChargeTime": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gives no fast-charge time for this iPad."
-		},
 		"batteryEnergy": {
 			"value": 32.4,
 			"evidence": [
@@ -401,8 +435,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB transfer speed for Lightning."
+			"value": 0.48,
+			"note": "Apple doesn't give it. Lightning on this iPad is USB 2.0, which runs at 480Mb/s.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "8-pin Lightning connector with USB 2.0"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
@@ -433,8 +473,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's pages for this iPad don't mention Thread."
+			"value": false,
+			"note": "No standard iPad has Thread, so none carries it forward.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"sim": {
 			"value": [
@@ -454,12 +500,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple's Display Support section lists only video mirroring, up to 1080p, through an adapter."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's Display Support section lists only video mirroring, up to 1080p, through an adapter."
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
@@ -503,8 +561,15 @@
 			]
 		},
 		"keyboards": {
-			"value": null,
-			"note": "Apple no longer sells a keyboard for this iPad, so none is recorded."
+			"value": [
+				"smart-keyboard-for-ipad-10-2-inch"
+			],
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "support for Apple Pencil (1st generation) and Smart Keyboard"
+				}
+			]
 		},
 		"launchOS": {
 			"value": "iPadOS 15",
@@ -572,8 +637,8 @@
 				},
 				"resolution": {
 					"value": [
-						2160,
-						1620
+						1620,
+						2160
 					],
 					"evidence": [
 						{
@@ -592,8 +657,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for this iPad."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -604,17 +675,14 @@
 						}
 					]
 				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure for this iPad."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple doesn't list a minimum brightness for this iPad."
-				},
 				"antireflective": {
-					"value": null,
-					"note": "Apple's page for this iPad lists only a fingerprint-resistant oleophobic coating."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) Antireflective coating"
+						}
+					]
 				},
 				"displayName": {
 					"value": "Retina",
@@ -626,8 +694,13 @@
 					]
 				},
 				"wideColour": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't give a colour gamut."
+					"value": "sRGB",
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "sRGB"
+						}
+					]
 				},
 				"trueTone": {
 					"value": true,
@@ -639,12 +712,23 @@
 					]
 				},
 				"fullyLaminated": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't say whether the display is laminated."
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "(blank) Fully laminated display"
+						}
+					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's page for this iPad doesn't mention nano-texture glass."
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

@@ -6,24 +6,18 @@
 	"name": "Apple Watch SE (2nd generation) (40mm)",
 	"line": "se",
 	"predecessor": "apple-watch-se-44mm",
-	"sizeGroup": {
-		"id": "apple-watch-se-2nd-generation",
-		"name": "Apple Watch SE (2nd generation)",
-		"label": "40mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Midnight",
-			"value": "https://img.appledb.dev/device@main/Watch6,10/Midnight.png"
+			"asset" : "Devices/Watch/Apple Watch SE (2nd generation) (40mm)/Midnight"
 		},
 		{
 			"finish": "Starlight",
-			"value": "https://img.appledb.dev/device@main/Watch6,10/Starlight.png"
+			"asset" : "Devices/Watch/Apple Watch SE (2nd generation) (40mm)/Starlight"
 		},
 		{
 			"finish": "Silver",
-			"value": "https://img.appledb.dev/device@main/Watch6,10/Silver.png"
+			"asset" : "Devices/Watch/Apple Watch SE (2nd generation) (40mm)/Silver"
 		}
 	],
 	"sources": {
@@ -104,6 +98,18 @@
 			"publisher": "Know Your Mobile",
 			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch/apple-watch-ram-size/",
 			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -312,8 +318,14 @@
 			]
 		},
 		"appleIntelligence": {
-			"value": null,
-			"note": "Apple's pages conflict. The compare page shows \"Apple Intelligence\" for this watch but leaves Siri AI blank, while the watchOS 27 page and support.apple.com/en-au/121115 list only Series 9 or later, Ultra 2 or later and SE 3."
+			"value": false,
+			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"batteryLife": {
 			"value": 18,
@@ -324,10 +336,6 @@
 				}
 			]
 		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a Low Power Mode figure."
-		},
 		"fastChargeTo80": {
 			"value": 90,
 			"note": "Apple gives 1.5 hours.",
@@ -337,10 +345,6 @@
 					"quote": "Up to 80% charge in about 1.5 hours"
 				}
 			]
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's fast charge page doesn't list this watch among the models that fast charge."
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -372,8 +376,14 @@
 			]
 		},
 		"temperatureSensor": {
-			"value": null,
-			"note": "Apple's compare page lists a temperature sensor, but its tech specs page doesn't, the same page shows no wrist temperature sensing, and the SE 3 tech specs footnote leaves SE 2 out of temperature sensing."
+			"value": false,
+			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"depthGauge": {
 			"value": false,
@@ -383,10 +393,6 @@
 					"quote": "(blank) Depth gauge to 6 m"
 				}
 			]
-		},
-		"depthGaugeRange": {
-			"value": null,
-			"note": "No depth gauge."
 		},
 		"waterTemperatureSensor": {
 			"value": false,
@@ -451,13 +457,17 @@
 				}
 			]
 		},
-		"thread": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
-		},
 		"sim": {
-			"value": null,
-			"note": "Apple's pages for this watch don't say."
+			"value": [
+				"eSIM"
+			],
+			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "obviously"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -480,10 +490,6 @@
 					"quote": "(blank) Find My via satellite"
 				}
 			]
-		},
-		"bands": {
-			"value": null,
-			"note": "Apple Watch bands are in the catalogue, but this watch doesn't list them yet."
 		},
 		"crashDetection": {
 			"value": true,
@@ -564,8 +570,8 @@
 				},
 				"resolution": {
 					"value": [
-						394,
-						324
+						324,
+						394
 					],
 					"evidence": [
 						{
@@ -584,8 +590,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give a refresh rate."
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
 				},
 				"alwaysOn": {
 					"value": false,
@@ -597,10 +609,6 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple's pages for this watch don't give a minimum brightness."
-				},
 				"brightnessPeak": {
 					"value": 1000,
 					"evidence": [
@@ -611,20 +619,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"antireflective": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"wideColour": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
-				},
-				"trueTone": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -750,8 +752,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the aluminium GPS model."
+					"value": {
+						"AUD": 479
+					},
+					"note": "Only EveryMac's Australian price list gives the cellular price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$479"
+						}
+					]
 				}
 			}
 		}
