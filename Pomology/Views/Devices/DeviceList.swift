@@ -7,7 +7,7 @@ struct DeviceList: View {
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	let groups: [DeviceGroup]
+	let devices: [Device]
 	var selection: Binding<Route?>?
 
 	var body: some View {
@@ -29,15 +29,13 @@ struct DeviceList: View {
 
 	@ViewBuilder private func rows(selectable: Bool) -> some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		ForEach(groups) { group in
-			let preferred = saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
-			let isBookmarked = saved.isBookmarked(group)
-			let isOwned = saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID)
-			let isCurrent = group.variants.contains { $0.id == currentDeviceID }
-			let selectionRoute = Route.device(group.primary.id)
-			let linkRoute = Route.device(preferred.id)
+		ForEach(devices) { device in
+			let isBookmarked = saved.isBookmarked(device)
+			let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
+			let isCurrent = device.id == currentDeviceID
+			let route = Route.device(device.id)
 			let row = DeviceRow(
-				group: group,
+				device: device,
 				isBookmarked: isBookmarked,
 				isOwned: isOwned,
 				isCurrentDevice: isCurrent
@@ -46,23 +44,23 @@ struct DeviceList: View {
 				if selectable {
 					row
 				} else {
-					NavigationLink(value: linkRoute) { row }
+					NavigationLink(value: route) { row }
 				}
 			}
 			.swipeActions(edge: .trailing) {
 				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
-					saved.toggleBookmark(for: group, in: context)
+					saved.toggleBookmark(for: device, in: context)
 				}
 				.tint(.orange)
 			}
 			.swipeActions(edge: .leading) {
-				let isCompared = browser.isCompared(preferred)
-				Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(preferred) }
+				let isCompared = browser.isCompared(device)
+				Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
 					.tint(.blue)
-					.disabled(!browser.canCompareMore(for: preferred) && !isCompared)
+					.disabled(!browser.canCompareMore(for: device) && !isCompared)
 			}
-			.contextMenu { DeviceActions(group: group) }
-			.selectionTag(selectionRoute, enabled: selectable)
+			.contextMenu { DeviceActions(device: device) }
+			.selectionTag(route, enabled: selectable)
 		}
 	}
 }
@@ -81,22 +79,20 @@ struct DeviceRow: View {
 	@Environment(\.catalogue) private var catalogue
 	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.units) private var units
-	let group: DeviceGroup
-	var titleOverride: String?
+	let device: Device
 	var isBookmarked = false
 	var isOwned = false
 	var isCurrentDevice = false
 
 	var body: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
-		let chipNames = group.variants.compactMap { $0.chipID.flatMap { catalogue.parts[$0]?.name } }
-			.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+		let chipName = device.chipID.flatMap { catalogue.parts[$0]?.name }
 		HStack(spacing: 14) {
-			DeviceArt(device: group.primary)
+			DeviceArt(device: device)
 				.frame(width: 64, height: 54)
 			VStack(alignment: .leading, spacing: 3) {
 				HStack(spacing: 6) {
-					Text(titleOverride ?? group.name).font(.headline)
+					Text(device.name).font(.headline)
 					if isOwned {
 						Image(systemName: "checkmark.seal.fill")
 							.font(.caption)
@@ -116,13 +112,8 @@ struct DeviceRow: View {
 					}
 				}
 				HStack(spacing: 10) {
-					if let year = group.year { Text(String(year)).monospaced() }
-					if !chipNames.isEmpty {
-						Text(chipNames.joined(separator: " / "))
-					}
-					if titleOverride == nil, group.hasMultipleSizes {
-						Text(group.variants.compactMap(\.sizeLabel).joined(separator: " · "))
-					}
+					if let year = device.year { Text(String(year)).monospaced() }
+					if let chipName { Text(chipName) }
 				}
 				.font(.subheadline)
 				.foregroundStyle(.secondary)
@@ -141,10 +132,9 @@ struct DeviceRow: View {
 
 	private func details(_ formatter: SpecFormatter) -> some View {
 		ForEach(["screen.0.screenSize", "ram", "weight", "videoPlayback"], id: \.self) { id in
-			if group.variants.contains(where: { catalogue.row(id, for: $0)?.isKnown == true }) {
-				let label = catalogue.row(id, for: group.primary)?.label ?? id
-				formatter.text(rowID: id, for: group)
-					.accessibilityLabel("\(label): \(formatter.plain(rowID: id, for: group))")
+			if let row = catalogue.row(id, for: device), row.isKnown {
+				formatter.text(row)
+					.accessibilityLabel("\(row.label): \(formatter.plain(row))")
 			}
 		}
 	}
@@ -183,49 +173,31 @@ struct DeviceActions: View {
 	@Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
 	@Environment(Browser.self) private var browser
 	@Query private var saved: [SavedDevice]
-	let group: DeviceGroup
-	var focusedDevice: Device?
+	let device: Device
 
 	var body: some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		let target = focusedDevice ?? saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
-		let isBookmarked = saved.isBookmarked(group)
+		let isBookmarked = saved.isBookmarked(device)
 		Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
-			saved.toggleBookmark(for: group, in: context)
+			saved.toggleBookmark(for: device, in: context)
 		}
-		if let focusedDevice {
-			ownButton(for: focusedDevice, currentDeviceID: currentDeviceID)
-			compareButton(for: focusedDevice)
-		} else if group.hasMultipleSizes {
-			Menu("Devices I Own", systemImage: "checkmark.seal") {
-				ForEach(group.variants) { variant in
-					ownButton(for: variant, label: variant.sizeLabel ?? variant.name, currentDeviceID: currentDeviceID)
-				}
-			}
-			Menu("Compare", systemImage: "square.split.2x1") {
-				ForEach(group.variants) { variant in
-					compareButton(for: variant, label: variant.sizeLabel ?? variant.name)
-				}
-			}
-		} else {
-			ownButton(for: target, currentDeviceID: currentDeviceID)
-			compareButton(for: target)
-		}
+		ownButton(currentDeviceID: currentDeviceID)
+		compareButton()
 		if supportsMultipleWindows {
 			Button("Open in New Window", systemImage: "macwindow.badge.plus") {
-				openWindow(id: "device", value: target.id)
+				openWindow(id: "device", value: device.id)
 			}
 		}
 	}
 
-	@ViewBuilder private func ownButton(for device: Device, label: String? = nil, currentDeviceID: String?) -> some View {
+	@ViewBuilder private func ownButton(currentDeviceID: String?) -> some View {
 		let isCurrent = device.id == currentDeviceID
 		let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
 		if isCurrent {
-			Button(label.map { "\($0) (This Device)" } ?? "This Device", systemImage: "checkmark.seal.fill") {}
+			Button("This Device", systemImage: "checkmark.seal.fill") {}
 				.disabled(true)
 		} else {
-			let title = label ?? (isOwned ? "I Don't Own This" : "I Own This")
+			let title = isOwned ? "I Don't Own This" : "I Own This"
 			let symbol = isOwned ? "checkmark.seal.fill" : "checkmark.seal"
 			Button(title, systemImage: symbol) {
 				saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
@@ -233,11 +205,10 @@ struct DeviceActions: View {
 		}
 	}
 
-	@ViewBuilder private func compareButton(for device: Device, label: String? = nil) -> some View {
+	@ViewBuilder private func compareButton() -> some View {
 		let isCompared = browser.isCompared(device)
-		let title = label ?? (isCompared ? "Remove from Compare" : "Add to Compare")
-		let symbol = label != nil ? (isCompared ? "checkmark" : "square.split.2x1") : "square.split.2x1"
-		Button(title, systemImage: symbol) {
+		let title = isCompared ? "Remove from Compare" : "Add to Compare"
+		Button(title, systemImage: "square.split.2x1") {
 			browser.toggleCompared(device)
 		}
 		.disabled(!isCompared && !browser.canCompareMore(for: device))

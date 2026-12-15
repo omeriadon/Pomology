@@ -36,15 +36,15 @@ private struct DevicesContent: View {
 	var body: some View {
 		@Bindable var browser = browser
 		let category = browser.category
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let devices = browser.results(in: catalogue, saved: saved, category: category)
 		ZStack {
 			ZStack {
 				switch mode {
 					case .list:
-						deviceContent(groups) { DeviceList(groups: groups) }
+						deviceContent(devices) { DeviceList(devices: devices) }
 							.transition(.blurOpacity)
 					case .table:
-						deviceContent(groups) { DeviceTable(groups: groups, category: category) }
+						deviceContent(devices) { DeviceTable(devices: devices, category: category) }
 							.transition(.blurOpacity)
 					case .compare:
 						CompareView(category: category)
@@ -64,8 +64,8 @@ private struct DevicesContent: View {
 		.haptic(.selection, trigger: mode)
 	}
 
-	@ViewBuilder private func deviceContent(_ groups: [DeviceGroup], @ViewBuilder content: () -> some View) -> some View {
-		if groups.isEmpty {
+	@ViewBuilder private func deviceContent(_ devices: [Device], @ViewBuilder content: () -> some View) -> some View {
+		if devices.isEmpty {
 			DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 		} else {
 			content()
@@ -110,12 +110,12 @@ struct DeviceCategoryContentColumn: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let devices = browser.results(in: catalogue, saved: saved, category: category)
 		Group {
-			if groups.isEmpty {
+			if devices.isEmpty {
 				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 			} else {
-				DeviceList(groups: groups, selection: $selection)
+				DeviceList(devices: devices, selection: $selection)
 			}
 		}
 		#if os(iOS)
@@ -172,8 +172,8 @@ struct DeviceCategoryDetailColumn: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
-		let selected = resolvedDevice(in: groups)
+		let devices = browser.results(in: catalogue, saved: saved, category: category)
+		let selected = resolvedDevice(in: devices)
 		NavigationStack(path: $path) {
 			ZStack {
 				switch mode {
@@ -181,7 +181,7 @@ struct DeviceCategoryDetailColumn: View {
 						Group {
 							if let selected {
 								DeviceView(device: selected)
-									.id(catalogue.group(selected.id)?.id ?? selected.id)
+									.id(selected.id)
 							} else {
 								ContentUnavailableView("Select a Device", systemImage: category.symbol)
 							}
@@ -189,10 +189,10 @@ struct DeviceCategoryDetailColumn: View {
 						.transition(.blurOpacity)
 					case .table:
 						Group {
-							if groups.isEmpty {
+							if devices.isEmpty {
 								DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 							} else {
-								DeviceTable(groups: groups, category: category)
+								DeviceTable(devices: devices, category: category)
 							}
 						}
 						.toolbarTitleView(category.title)
@@ -225,15 +225,11 @@ struct DeviceCategoryDetailColumn: View {
 		}
 	}
 
-	private func resolvedDevice(in groups: [DeviceGroup]) -> Device? {
-		let currentDeviceID = catalogue.currentDevice?.id
-		if case let .device(id) = selection, let group = catalogue.group(id), group.category == category.rawValue {
-			if id != group.primary.id, let exact = group.variant(id: id) {
-				return exact
-			}
-			return saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
+	private func resolvedDevice(in devices: [Device]) -> Device? {
+		if case let .device(id) = selection, let device = catalogue.device(id), device.category == category.rawValue {
+			return device
 		}
-		return groups.first.map { saved.preferredVariant(in: $0, currentDeviceID: currentDeviceID) }
+		return devices.first
 	}
 }
 

@@ -116,34 +116,6 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 	}
 }
 
-nonisolated struct SizeGroup: Decodable, Hashable, Sendable {
-	let id: String
-	let name: String
-	let label: String
-	let order: Int?
-}
-
-/// One device entry in the catalogue, combining size options (such as Pro and Pro Max) when grouped.
-nonisolated struct DeviceGroup: Hashable, Identifiable, Sendable {
-	let id: String
-	let name: String
-	let variants: [Device]
-
-	var primary: Device { variants[0] }
-	var hasMultipleSizes: Bool { variants.count > 1 }
-	var category: String { primary.category }
-	var deviceCategory: DeviceCategory? { primary.deviceCategory }
-	var family: String { primary.family }
-	var released: String? { variants.compactMap(\.released).min() ?? primary.released }
-	var year: Int? { variants.compactMap(\.year).min() ?? primary.year }
-	var chipIDs: Set<String> { Set(variants.compactMap(\.chipID)) }
-	var artSymbol: String { primary.artSymbol }
-
-	func variant(id: String) -> Device? {
-		variants.first { $0.id == id }
-	}
-}
-
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	/// `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `homepod`, `appletv` or `homeview`.
@@ -152,7 +124,6 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
 	let line: String?
 	let predecessor: String?
-	let sizeGroup: SizeGroup?
 	/// One photo for each finish.
 	let images: [DeviceImage]?
 	let sources: [String: Source]
@@ -175,9 +146,6 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var chipID: String? { specs["chip"]?.value.string }
 	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
 	var family: String { line ?? "standard" }
-	var groupID: String { sizeGroup?.id ?? id }
-	var sizeOrder: Int { sizeGroup?.order ?? Int.max }
-	var sizeLabel: String? { sizeGroup?.label }
 	var imageURL: URL? { images?.first?.value }
 	var imageAsset: String? { images?.first?.asset }
 

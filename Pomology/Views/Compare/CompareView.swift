@@ -107,39 +107,11 @@ struct CompareView: View {
 	private func deviceHeader(_ devices: [Device]) -> some View {
 		HStack(alignment: .top, spacing: 12) {
 			ForEach(devices) { device in
-				let group = catalogue.group(device.id)
 				VStack(alignment: .leading, spacing: 4) {
 					RouteLink(route: .device(device.id)) {
-						Text(group?.name ?? device.name).font(.headline).multilineTextAlignment(.leading)
+						Text(device.name).font(.headline).multilineTextAlignment(.leading)
 					}
 					.buttonStyle(.plain)
-					if let group, group.hasMultipleSizes {
-						Menu {
-							ForEach(group.variants) { variant in
-								Button {
-									browser.replaceCompared(device, with: variant)
-								} label: {
-									if variant.id == device.id {
-										Label(variant.sizeLabel ?? variant.name, systemImage: "checkmark")
-									} else {
-										Text(variant.sizeLabel ?? variant.name)
-									}
-								}
-								.disabled(variant.id != device.id && browser.isCompared(variant))
-							}
-						} label: {
-							HStack(spacing: 3) {
-								Text(device.sizeLabel ?? device.name)
-								Image(systemName: "chevron.up.chevron.down")
-									.imageScale(.small)
-							}
-							.font(.caption)
-							.foregroundStyle(.secondary)
-						}
-						#if os(macOS)
-						.menuStyle(.borderlessButton)
-						#endif
-					}
 					Button("Remove", systemImage: "xmark.circle.fill") { browser.toggleCompared(device) }
 						.labelStyle(.iconOnly)
 						.buttonStyle(.plain)
@@ -206,19 +178,8 @@ struct CompareAddMenu: View {
 
 	var body: some View {
 		Menu("Add Device", systemImage: "plus") {
-			ForEach(catalogue.groups(in: category)) { group in
-				let available = group.variants.filter { !browser.isCompared($0) }
-				if !available.isEmpty {
-					if group.hasMultipleSizes {
-						Menu(group.name) {
-							ForEach(available) { variant in
-								Button(variant.sizeLabel ?? variant.name) { browser.toggleCompared(variant) }
-							}
-						}
-					} else {
-						Button(group.name) { browser.toggleCompared(available[0]) }
-					}
-				}
+			ForEach(catalogue.devices(in: category).filter { !browser.isCompared($0) }) { device in
+				Button(device.name) { browser.toggleCompared(device) }
 			}
 		}
 	}

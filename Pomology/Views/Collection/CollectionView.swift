@@ -11,7 +11,7 @@ struct CollectionView: View {
 	var body: some View {
 		let currentDeviceID = catalogue.currentDevice?.id
 		let owned = catalogue.devices.filter { saved.isOwned($0, currentDeviceID: currentDeviceID) }
-		let bookmarked = catalogue.groups.filter { saved.isBookmarked($0) }
+		let bookmarked = catalogue.devices.filter { saved.isBookmarked($0) }
 		Group {
 			if owned.isEmpty, bookmarked.isEmpty {
 				ContentUnavailableView(
@@ -43,24 +43,16 @@ struct CollectionView: View {
 		}
 	}
 
-	@ViewBuilder private func sections(owned: [Device], bookmarked: [DeviceGroup], currentDeviceID: String?, selectable: Bool) -> some View {
+	@ViewBuilder private func sections(owned: [Device], bookmarked: [Device], currentDeviceID: String?, selectable: Bool) -> some View {
 		if !owned.isEmpty {
 			Section("Devices I Own") {
 				ForEach(owned) { device in
-					let isCurrent = device.id == currentDeviceID
-					let single = DeviceGroup(id: device.id, name: device.name, variants: [device])
-					let parentGroup = catalogue.group(device.id) ?? single
 					row(
-						rowGroup: single,
-						actionGroup: parentGroup,
-						focusedDevice: device,
-						compareDevice: device,
-						linkDevice: device,
-						tagRoute: Route.device(device.id),
-						isBookmarked: saved.isBookmarked(parentGroup),
-						isCurrentDevice: isCurrent,
+						device: device,
+						isBookmarked: saved.isBookmarked(device),
+						isCurrentDevice: device.id == currentDeviceID,
 						selectable: selectable,
-						trailingTitle: isCurrent ? nil : "I Don't Own This",
+						trailingTitle: device.id == currentDeviceID ? nil : "I Don't Own This",
 						trailingSymbol: "checkmark.seal",
 						trailingTint: .red
 					) {
@@ -71,23 +63,17 @@ struct CollectionView: View {
 		}
 		if !bookmarked.isEmpty {
 			Section("Bookmarks") {
-				ForEach(bookmarked) { group in
-					let preferred = saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
+				ForEach(bookmarked) { device in
 					row(
-						rowGroup: group,
-						actionGroup: group,
-						focusedDevice: nil,
-						compareDevice: preferred,
-						linkDevice: preferred,
-						tagRoute: Route.device(group.primary.id),
-						isOwned: saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID),
-						isCurrentDevice: group.variants.contains { $0.id == currentDeviceID },
+						device: device,
+						isOwned: saved.isOwned(device, currentDeviceID: currentDeviceID),
+						isCurrentDevice: device.id == currentDeviceID,
 						selectable: selectable,
 						trailingTitle: "Remove Bookmark",
 						trailingSymbol: "bookmark.slash",
 						trailingTint: .orange
 					) {
-						saved.toggleBookmark(for: group, in: context)
+						saved.toggleBookmark(for: device, in: context)
 					}
 				}
 			}
@@ -95,12 +81,7 @@ struct CollectionView: View {
 	}
 
 	private func row(
-		rowGroup: DeviceGroup,
-		actionGroup: DeviceGroup,
-		focusedDevice: Device?,
-		compareDevice: Device,
-		linkDevice: Device,
-		tagRoute: Route,
+		device: Device,
 		isBookmarked: Bool = false,
 		isOwned: Bool = false,
 		isCurrentDevice: Bool = false,
@@ -110,12 +91,12 @@ struct CollectionView: View {
 		trailingTint: Color,
 		onTrailing: @escaping () -> Void
 	) -> some View {
-		let rowContent = DeviceRow(group: rowGroup, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
+		let rowContent = DeviceRow(device: device, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
 		return Group {
 			if selectable {
 				rowContent
 			} else {
-				NavigationLink(value: Route.device(linkDevice.id)) { rowContent }
+				NavigationLink(value: Route.device(device.id)) { rowContent }
 			}
 		}
 		.swipeActions(edge: .trailing) {
@@ -125,12 +106,12 @@ struct CollectionView: View {
 			}
 		}
 		.swipeActions(edge: .leading) {
-			let isCompared = browser.isCompared(compareDevice)
-			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(compareDevice) }
+			let isCompared = browser.isCompared(device)
+			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
 				.tint(.blue)
-				.disabled(!browser.canCompareMore(for: compareDevice) && !isCompared)
+				.disabled(!browser.canCompareMore(for: device) && !isCompared)
 		}
-		.contextMenu { DeviceActions(group: actionGroup, focusedDevice: focusedDevice) }
-		.selectionTag(tagRoute, enabled: selectable)
+		.contextMenu { DeviceActions(device: device) }
+		.selectionTag(.device(device.id), enabled: selectable)
 	}
 }

@@ -51,7 +51,7 @@ struct PartRows: View {
 					PartFamilyRow(part: part)
 				} else {
 					LabeledContent {
-						Text(catalogue.groupEntries(using: part).count, format: .number).monospaced()
+						Text(catalogue.devices(using: part).count, format: .number).monospaced()
 					} label: {
 						HStack(spacing: 10) {
 							if Part.Kind.chipKinds.contains(part.type) {
@@ -164,7 +164,7 @@ struct PartView: View {
 	let part: Part
 
 	var body: some View {
-		let usedEntries = catalogue.groupEntries(using: part)
+		let usedEntries = catalogue.devices(using: part)
 		ScrollView {
 			VStack(alignment: .leading, spacing: 30) {
 				if let chart = part.chart {
@@ -253,22 +253,11 @@ struct PartView: View {
 		.toolbarTitleView(part.name)
 	}
 
-	private func usedInLinks(for entries: [(group: DeviceGroup, matching: [Device])]) -> [(name: String, route: Route)] {
-		var result: [(name: String, route: Route)] = []
-		for (group, matching) in entries {
-			if !group.hasMultipleSizes || matching.count == group.variants.count {
-				let variantNames = Set(matching.compactMap { versionName(for: $0) })
-				let label = variantNames.count == 1 ? "\(group.name) (\(variantNames[variantNames.startIndex]))" : group.name
-				result.append((label, .device(group.primary.id)))
-			} else {
-				for device in matching {
-					let base = "\(group.name) (\(device.sizeLabel ?? device.name))"
-					let label = versionName(for: device).map { "\(base) (\($0))" } ?? base
-					result.append((label, .device(device.id)))
-				}
-			}
+	private func usedInLinks(for devices: [Device]) -> [(name: String, route: Route)] {
+		devices.map { device in
+			let label = versionName(for: device).map { "\(device.name) (\($0))" } ?? device.name
+			return (label, .device(device.id))
 		}
-		return result
 	}
 
 	private func versionName(for device: Device) -> String? {
