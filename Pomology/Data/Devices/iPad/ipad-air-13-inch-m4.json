@@ -88,6 +88,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/device/iPad16,11",
 			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -635,8 +641,14 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple gives no refresh rate for iPad Air, and its compare page leaves ProMotion blank."
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 600,
