@@ -503,12 +503,24 @@
 			]
 		},
 		"externalDisplays": {
-			"value": null,
-			"note": "Apple doesn't say how many external displays this iPad supports, only that it can mirror video."
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 4K through USB-C Digital AV Multiport Adapter"
+				}
+			]
 		},
 		"externalDisplayMax": {
-			"value": null,
-			"note": "Apple's page gives no external display resolution."
+			"value": "4K",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 4K through USB-C Digital AV Multiport Adapter"
+				}
+			]
 		},
 		"fullExternalDisplay": {
 			"value": false,
