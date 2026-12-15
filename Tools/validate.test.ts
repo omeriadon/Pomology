@@ -125,7 +125,10 @@ test("a property that can't be unknown rejects null", () => {
 });
 
 test("a nullable property can be unknown", () => {
-	expect(errorsAfterPart(keyboardPart, (p) => (p.specs.productWeight = { value: null, note: "Test fixture." }))).toBe("");
+	const files = structuredClone(original);
+	files["Pomology/Data/properties.json"].properties.find((p: any) => p.key === "productWeight").nullable = true;
+	files[keyboardPart].specs.productWeight = { value: null, note: "Test fixture." };
+	expect(validate(files).errors.join("\n")).toBe("");
 });
 
 test("a chip can be linked without its version when a note says Apple doesn't give it", () => {
