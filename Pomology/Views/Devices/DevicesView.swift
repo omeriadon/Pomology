@@ -30,13 +30,12 @@ private struct DevicesContent: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
 	@Default(.devicesMode) private var mode
 
 	var body: some View {
 		@Bindable var browser = browser
 		let category = browser.category
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let groups = browser.results(in: catalogue, category: category)
 		ZStack {
 			ZStack {
 				switch mode {
@@ -103,14 +102,13 @@ private struct DevicesSortOrOptions: View {
 struct DeviceCategoryContentColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
 	@Default(.devicesMode) private var mode
 	let category: DeviceCategory
 	@Binding var selection: Route?
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let groups = browser.results(in: catalogue, category: category)
 		Group {
 			if groups.isEmpty {
 				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
@@ -172,7 +170,7 @@ struct DeviceCategoryDetailColumn: View {
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let groups = browser.results(in: catalogue, category: category)
 		let selected = resolvedDevice(in: groups)
 		NavigationStack(path: $path) {
 			ZStack {
@@ -372,8 +370,6 @@ private struct SortMenu: View {
 	private static let options = [
 		SpecComparator(rowID: "released", order: .reverse),
 		SpecComparator(rowID: "released", order: .forward),
-		SpecComparator(rowID: "name", order: .forward),
-		SpecComparator(rowID: "name", order: .reverse),
 	]
 
 	@Environment(Browser.self) private var browser
@@ -390,12 +386,7 @@ private struct SortMenu: View {
 	}
 
 	private func title(_ comparator: SpecComparator?) -> String {
-		switch (comparator?.rowID, comparator?.order) {
-			case ("released", .reverse): "Newest First"
-			case ("released", _): "Oldest First"
-			case ("name", .forward): "Name (A–Z)"
-			default: "Name (Z–A)"
-		}
+		comparator?.order == .forward ? "Oldest First" : "Newest First"
 	}
 }
 
@@ -433,24 +424,11 @@ private struct FilterMenu: View {
 	let category: DeviceCategory
 
 	var body: some View {
-		@Bindable var browser = browser
-		let categoryDevices = catalogue.devices(in: category)
-		let chipIDs = Set(categoryDevices.compactMap(\.chipID))
+		let families = category.orderedFamilies(Set(catalogue.groups(in: category).flatMap { $0.variants.map(\.family) }))
 		Menu {
-			Toggle("Devices I Own", systemImage: "checkmark.seal", isOn: $browser.ownedOnly)
-			Menu("Year", systemImage: "calendar") {
-				ForEach(Set(categoryDevices.compactMap(\.year)).sorted(by: >), id: \.self) { year in
-					Toggle(String(year), isOn: membership(of: year, in: \.years))
-				}
-			}
-			Menu("Chip", systemImage: "cpu") {
-				ForEach(catalogue.parts(.chip).filter { chipIDs.contains($0.id) }) { chip in
-					Toggle(chip.name, isOn: membership(of: chip.id, in: \.chips))
-				}
-			}
-			Menu("Features", systemImage: "checklist") {
-				ForEach(catalogue.properties.filter { $0.type == .boolean && $0.scope == .device && $0.applies(to: category.rawValue) }) { property in
-					Toggle(property.label, isOn: membership(of: property.key, in: \.features))
+			Section("Family") {
+				ForEach(families, id: \.self) { family in
+					Toggle(category.familyTitle(family), isOn: membership(of: family))
 				}
 			}
 			if browser.isFiltering {
@@ -465,11 +443,11 @@ private struct FilterMenu: View {
 		#endif
 	}
 
-	private func membership<Value>(of value: Value, in set: ReferenceWritableKeyPath<Browser, Set<Value>>) -> Binding<Bool> {
+	private func membership(of family: String) -> Binding<Bool> {
 		Binding {
-			browser[keyPath: set].contains(value)
+			browser.families.contains(family)
 		} set: { isOn in
-			if isOn { browser[keyPath: set].insert(value) } else { browser[keyPath: set].remove(value) }
+			if isOn { browser.families.insert(family) } else { browser.families.remove(family) }
 		}
 	}
 }

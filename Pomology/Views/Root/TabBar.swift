@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 #if os(iOS)
+	import QuartzCore
 	import UIKit
 #endif
 
@@ -87,7 +88,7 @@ extension AppTab {
 			TabSection(title: "Devices", tabs: [.devices]),
 			TabSection(title: "Catalogue", tabs: [.software, .chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
-			TabSection(title: "Library", tabs: [.collection]),
+			TabSection(title: "Collection", tabs: [.collection]),
 			TabSection(title: "Settings", tabs: [.settings, .about]),
 		]
 	}
@@ -103,6 +104,7 @@ struct TabScreen: View {
 			content
 				.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
+		.environment(\.screenScope, tab.identifier)
 		.windowStyle()
 	}
 
@@ -120,8 +122,7 @@ struct TabScreen: View {
 }
 
 #if os(iOS)
-	/// The compact tab bar. It's UIKit's, so All can be a panel that sits under the bar, and the bar can refuse
-	/// tab changes while the panel is open.
+	/// The compact tab bar. It's UIKit's, lifted into its own window so the All sheet can slide up under it.
 	struct TabBarHost: UIViewControllerRepresentable {
 		let tab: AppTab
 		let tabs: [AppTab]
@@ -134,14 +135,19 @@ struct TabScreen: View {
 		}
 
 		func makeUIViewController(context: Context) -> UITabBarController {
-			let controller = UITabBarController()
+			let controller = TabController()
 			controller.delegate = context.coordinator
 			sync(controller, coordinator: context.coordinator)
+			context.coordinator.attach(to: controller)
 			return controller
 		}
 
 		func updateUIViewController(_ controller: UITabBarController, context: Context) {
 			sync(controller, coordinator: context.coordinator)
+		}
+
+		static func dismantleUIViewController(_: UITabBarController, coordinator: TabBarCoordinator) {
+			coordinator.tearDown()
 		}
 
 		/// Brings the bar in line with the pins, the recent tab and the open tab.
@@ -150,26 +156,45 @@ struct TabScreen: View {
 			coordinator.isSyncing = true
 			defer { coordinator.isSyncing = false }
 			if controller.tabs.map(\.identifier) != wanted {
-				controller.setTabs(coordinator.tabs(for: tabs), animated: false)
+				// Animated once the bar exists, so a new recent tab fades in. The first build stays still.
+				controller.setTabs(coordinator.tabs(for: tabs), animated: !controller.tabs.isEmpty)
 			}
 			controller.prominentTabIdentifier = TabBarCoordinator.allIdentifier
-			if controller.selectedTab?.identifier != tab.identifier, let selected = controller.tab(forIdentifier: tab.identifier) {
+			// While the All sheet is up, All stays the selected tab.
+			let open = coordinator.isPanelOpen ? TabBarCoordinator.allIdentifier : tab.identifier
+			if controller.selectedTab?.identifier != open, let selected = controller.tab(forIdentifier: open) {
 				controller.selectedTab = selected
 			}
 		}
 	}
 
-	@MainActor final class TabBarCoordinator: NSObject, UITabBarControllerDelegate {
+	@MainActor final class TabBarCoordinator: NSObject, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate {
 		static let allIdentifier = "all"
 
 		let browser: Browser
 		let catalogue: Catalogue
 		let modelContext: ModelContext
-		/// Set while the bar is being brought up to date, so the lock on tab changes doesn't apply to it.
+		/// Set while the selection is being changed from code, so it isn't taken for a tap.
 		var isSyncing = false
 		private var tabsByIdentifier: [String: UITab] = [:]
-		private lazy var allTab = UITab(title: "All", image: UIImage(systemName: "square.grid.3x3"), identifier: TabBarCoordinator.allIdentifier) { _ in
-			UIViewController()
+		private weak var tabController: TabController?
+		/// The window the tab bar lives in. It sits above the main window, so the All sheet slides up under the bar.
+		private var barWindow: PassthroughWindow?
+		/// The All sheet, from when it's asked for until it starts to leave.
+		private var panel: UIViewController?
+		private weak var leavingPanel: UIViewController?
+		/// What All shows behind its sheet: a picture of the page you were on. So All can be the selected tab while
+		/// your page still appears to be there.
+		private let allPage = AllPageController()
+		private weak var pageBeneath: UIViewController?
+		private var hasRestoredPanel = false
+		private weak var reorderPress: UILongPressGestureRecognizer?
+		/// The pinned slot a held tab is in, while it's being dragged.
+		private var reorderingFrom: Int?
+		var isPanelOpen: Bool { panel != nil }
+
+		private lazy var allTab = UITab(title: "All", image: UIImage(systemName: "chevron.up"), identifier: TabBarCoordinator.allIdentifier) { [unowned self] _ in
+			allPage
 		}
 
 		init(browser: Browser, catalogue: Catalogue, modelContext: ModelContext) {
@@ -205,47 +230,281 @@ struct TabScreen: View {
 			return UIHostingController(rootView: screen)
 		}
 
-		/// The All button opens a sheet over the tabs. While it's up, the bar can't change tabs.
-		func tabBarController(_ tabBarController: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
+		/// All opens and closes its sheet. Any other tab closes the sheet and opens as usual.
+		func tabBarController(_ controller: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
 			if isSyncing { return true }
-			if tab.identifier == TabBarCoordinator.allIdentifier {
-				if tabBarController.presentedViewController != nil {
-					tabBarController.dismiss(animated: true)
-				} else {
-					presentAll(from: tabBarController)
+			// Customise is for arranging the bar, so taps on it do nothing until Done.
+			if browser.customisesAll { return false }
+			let isAll = tab.identifier == TabBarCoordinator.allIdentifier
+			if isPanelOpen {
+				if isAll {
+					// Selecting the page's tab from inside this call would be undone as the tap is turned down.
+					Task { closePanel() }
+					return false
 				}
-				return false
+				dismissPanel()
+				return true
 			}
-			return tabBarController.presentedViewController == nil
+			// Another screen's own sheet is modal, so the bar waits until it's gone.
+			guard controller.presentedViewController == nil || controller.presentedViewController === leavingPanel else { return false }
+			if isAll { openPanel(animated: true) }
+			return true
 		}
 
-		private func presentAll(from tabBarController: UITabBarController) {
-			let panel = AllPanel()
+		func attach(to controller: TabController) {
+			tabController = controller
+			controller.onLayout = { [weak self] in
+				self?.liftTabBar()
+				self?.restorePanel()
+			}
+			installReordering(on: controller.tabBar)
+		}
+
+		/// Holding a pinned tab in Customise and dragging it along the bar moves it. Taps are off in Customise,
+		/// so the hold doesn't select anything.
+		private func installReordering(on bar: UITabBar) {
+			guard reorderPress == nil else { return }
+			let press = UILongPressGestureRecognizer(target: self, action: #selector(handleReorder(_:)))
+			press.minimumPressDuration = 0.25
+			press.cancelsTouchesInView = false
+			bar.addGestureRecognizer(press)
+			reorderPress = press
+		}
+
+		@objc private func handleReorder(_ press: UILongPressGestureRecognizer) {
+			guard browser.customisesAll, let bar = press.view, let count = tabController?.tabs.count, count > 0 else {
+				reorderingFrom = nil
+				return
+			}
+			let pinned = browser.pinnedTabs.count
+			let slot = bar.bounds.width / CGFloat(count)
+			let index = min(max(Int(press.location(in: bar).x / slot), 0), count - 1)
+			switch press.state {
+				case .began:
+					reorderingFrom = index < pinned ? index : nil
+				case .changed:
+					guard let from = reorderingFrom else { return }
+					let to = min(index, pinned - 1)
+					if to != from {
+						browser.movePin(from: from, to: to)
+						reorderingFrom = to
+					}
+				default:
+					reorderingFrom = nil
+			}
+		}
+
+		func tearDown() {
+			tabController?.onLayout = nil
+			dismissPanel()
+			barWindow?.isHidden = true
+			barWindow = nil
+		}
+
+		/// Moves the tab bar into its own window above the main one, and keeps it at the bottom as the layout changes.
+		private func liftTabBar() {
+			guard let controller = tabController, let window = controller.view.window, let scene = window.windowScene else { return }
+			if barWindow == nil {
+				let overlay = PassthroughWindow(windowScene: scene)
+				overlay.windowLevel = .normal + 1
+				overlay.backgroundColor = .clear
+				let root = UIViewController()
+				root.view.backgroundColor = .clear
+				overlay.rootViewController = root
+				barWindow = overlay
+				overlay.isHidden = false
+			}
+			guard let overlay = barWindow, let root = overlay.rootViewController?.view else { return }
+			overlay.frame = window.bounds
+			let bar = controller.tabBar
+			if bar.superview !== root {
+				let frame = bar.convert(bar.bounds, to: window)
+				bar.removeFromSuperview()
+				root.addSubview(bar)
+				bar.frame = frame
+			}
+			bar.frame = CGRect(x: 0, y: root.bounds.height - bar.frame.height, width: root.bounds.width, height: bar.frame.height)
+		}
+
+		/// Puts the All sheet back up if it was up when the app was quit.
+		private func restorePanel() {
+			guard !hasRestoredPanel, tabController?.view.window != nil else { return }
+			hasRestoredPanel = true
+			guard browser.showsAll else { return }
+			Task {
+				openPanel(animated: false)
+				select(allTab)
+			}
+		}
+
+		private func openPanel(animated: Bool) {
+			guard let controller = tabController, panel == nil else { return }
+			if let page = controller.selectedViewController, page !== allPage {
+				pageBeneath = page
+				allPage.view.frame = controller.view.bounds
+				allPage.show(page.view.snapshotView(afterScreenUpdates: !animated))
+			}
+
+			let barHeight = controller.tabBar.frame.height - (controller.view.window?.safeAreaInsets.bottom ?? 0)
+			let content = AllPanel(bottomSpace: max(barHeight, 49) + 8, close: { [weak self] in self?.closePanel() })
 				.environment(browser)
 				.environment(\.catalogue, catalogue)
-			let host = UIHostingController(rootView: panel)
+			let host = UIHostingController(rootView: content)
 			if let sheet = host.sheetPresentationController {
-				sheet.detents = [.medium(), .large()]
-				sheet.prefersGrabberVisible = true
+				sheet.detents = [.large()]
+				sheet.prefersGrabberVisible = false
+				// Keeps the sheet glass even though it's large.
+				sheet.backgroundEffect = UIGlassEffect(style: .clear)
 			}
-			tabBarController.present(host, animated: true)
+			host.presentationController?.delegate = self
+			panel = host
+			browser.showsAll = true
+			setAllIcon(open: true)
+
+			// The last sheet may still be on its way down.
+			if let leaving = controller.presentedViewController, leaving === leavingPanel, let coordinator = leaving.transitionCoordinator {
+				coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+					guard self?.panel === host else { return }
+					controller.present(host, animated: animated)
+				}
+			} else {
+				controller.present(host, animated: animated)
+			}
+		}
+
+		/// Closes the sheet and selects the tab for the page that's showing, or the one just picked from All.
+		func closePanel() {
+			guard isPanelOpen else { return }
+			dismissPanel()
+			reselectPage()
+		}
+
+		private func dismissPanel() {
+			guard let host = panel else { return }
+			forgetPanel()
+			host.dismiss(animated: true)
+		}
+
+		private func forgetPanel() {
+			leavingPanel = panel
+			panel = nil
+			browser.showsAll = false
+			browser.customisesAll = false
+			setAllIcon(open: false)
+		}
+
+		/// Swaps the All tab's chevron, animating the symbol on the bar's own image view where it can be found.
+		private func setAllIcon(open: Bool) {
+			let image = UIImage(systemName: open ? "chevron.down" : "chevron.up")?.withRenderingMode(.alwaysTemplate)
+			if let image, let view = allTabImageView() {
+				view.setSymbolImage(image, withContentTransition: NSSymbolReplaceContentTransition.replaceDownUpTransition())
+			}
+			allTab.image = image
+		}
+
+		/// All is the last item in the bar, so its image is the rightmost one.
+		private func allTabImageView() -> UIImageView? {
+			guard let bar = tabController?.tabBar else { return nil }
+			var found: [UIImageView] = []
+			func collect(_ view: UIView) {
+				for subview in view.subviews {
+					if let image = subview as? UIImageView, image.image != nil { found.append(image) }
+					collect(subview)
+				}
+			}
+			collect(bar)
+			return found.max { $0.convert($0.bounds, to: bar).midX < $1.convert($1.bounds, to: bar).midX }
+		}
+
+		private func reselectPage() {
+			// A tab that isn't in the bar yet is selected when the bar catches up.
+			guard let tab = tabController?.tab(forIdentifier: browser.tab.identifier) else { return }
+			select(tab)
+		}
+
+		private func select(_ tab: UITab) {
+			guard let controller = tabController, controller.selectedTab !== tab else { return }
+			isSyncing = true
+			controller.selectedTab = tab
+			isSyncing = false
+		}
+
+		/// Swiping the sheet down selects the page's tab as soon as the finger lifts, not when the sheet has gone.
+		func presentationControllerWillDismiss(_ presentationController: UIPresentationController) {
+			presentationController.presentedViewController.transitionCoordinator?.notifyWhenInteractionChanges { [weak self] context in
+				if !context.isCancelled { self?.finishSwipe() }
+			}
+		}
+
+		func presentationControllerDidDismiss(_: UIPresentationController) {
+			finishSwipe()
+		}
+
+		private func finishSwipe() {
+			guard isPanelOpen else { return }
+			forgetPanel()
+			reselectPage()
 		}
 
 		/// A tap on the bar opens that tab. It doesn't count as a pick from All.
 		func tabBarController(_: UITabBarController, didSelectTab selectedTab: UITab, previousTab _: UITab?) {
-			guard let chosen = AppTab(identifier: selectedTab.identifier), browser.tab != chosen else { return }
+			guard !isSyncing, let chosen = AppTab(identifier: selectedTab.identifier), browser.tab != chosen else { return }
 			browser.tab = chosen
 		}
 
-		/// Switching tabs fades and blurs the old page out and the new one in.
-		func tabBarController(_: UITabBarController, animationControllerForTransitionFrom _: UIViewController, to _: UIViewController) -> UIViewControllerAnimatedTransitioning? {
-			TabFadeTransition()
+		/// Switching tabs blurs from the old page to the new one.
+		func tabBarController(_: UITabBarController, animationControllerForTransitionFrom fromController: UIViewController, to toController: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+			// All shows a picture of the page you're on, so going to it and back again isn't a change.
+			if toController === allPage || (fromController === allPage && toController === pageBeneath) { return nil }
+			return TabFadeTransition()
 		}
 	}
 
-	/// Fades and blurs the outgoing tab away, and brings the incoming one in from the same blur.
+	/// A window that passes touches through everywhere except the tab bar, so the pages underneath stay usable.
+	final class PassthroughWindow: UIWindow {
+		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+			guard let hitView = super.hitTest(point, with: event) else { return nil }
+			// The class-name check should be re-checked after major iOS updates.
+			if hitView == rootViewController?.view || String(describing: type(of: hitView)).contains("UITransitionView") {
+				return nil
+			}
+			return hitView
+		}
+	}
+
+	/// The tab bar controller. It says when its layout changes, so the lifted bar can be kept in place.
+	final class TabController: UITabBarController {
+		var onLayout: (() -> Void)?
+
+		override func viewDidLayoutSubviews() {
+			super.viewDidLayoutSubviews()
+			onLayout?()
+		}
+	}
+
+	/// The All tab's page: a still picture of the page behind the sheet.
+	final class AllPageController: UIViewController {
+		private var picture: UIView?
+
+		override func viewDidLoad() {
+			super.viewDidLoad()
+			view.backgroundColor = .systemBackground
+		}
+
+		func show(_ snapshot: UIView?) {
+			picture?.removeFromSuperview()
+			picture = snapshot
+			guard let snapshot else { return }
+			snapshot.frame = view.bounds
+			snapshot.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+			view.addSubview(snapshot)
+		}
+	}
+
+	/// Cross-fades two tabs' pages while a blur over both swells and clears.
 	final class TabFadeTransition: NSObject, UIViewControllerAnimatedTransitioning {
-		private let duration: TimeInterval = 0.3
+		private let duration: TimeInterval = 0.24
+		private let radius: CGFloat = 3
 
 		func transitionDuration(using _: UIViewControllerContextTransitioning?) -> TimeInterval {
 			duration
@@ -253,88 +512,125 @@ struct TabScreen: View {
 
 		func animateTransition(using transitionContext: UIViewControllerContextTransitioning) {
 			guard
-				let fromVC = transitionContext.viewController(forKey: .from),
-				let toVC = transitionContext.viewController(forKey: .to),
-				let fromView = fromVC.view,
-				let toView = toVC.view
+				let fromView = transitionContext.viewController(forKey: .from)?.view,
+				let toController = transitionContext.viewController(forKey: .to),
+				let toView = toController.view
 			else {
 				transitionContext.completeTransition(!transitionContext.transitionWasCancelled)
 				return
 			}
-			toView.frame = transitionContext.finalFrame(for: toVC)
-			transitionContext.containerView.addSubview(toView)
-
-			let blurOut = blurOverlay(on: fromView, effect: nil)
-			let blurIn = blurOverlay(on: toView, effect: UIBlurEffect(style: .systemThinMaterial))
+			// The pages fade inside the container, and the blur goes over the two of them together.
+			let container = transitionContext.containerView
+			let background = container.backgroundColor
+			container.backgroundColor = .systemBackground
+			toView.frame = transitionContext.finalFrame(for: toController)
 			toView.alpha = 0
+			container.addSubview(toView)
+			blur(container.layer)
 
-			let animator = UIViewPropertyAnimator(duration: duration, curve: .easeOut) {
+			UIView.animate(withDuration: duration, delay: 0, options: .curveEaseInOut) {
 				fromView.alpha = 0
-				blurOut.effect = UIBlurEffect(style: .systemThinMaterial)
 				toView.alpha = 1
-				blurIn.effect = nil
-			}
-			animator.addCompletion { _ in
-				blurOut.removeFromSuperview()
-				blurIn.removeFromSuperview()
+			} completion: { _ in
+				container.layer.removeAnimation(forKey: "blur")
+				container.layer.filters = nil
+				container.backgroundColor = background
 				fromView.alpha = 1
-				toView.alpha = 1
 				transitionContext.completeTransition(!transitionContext.transitionWasCancelled)
 			}
-			animator.startAnimation()
 		}
 
-		private func blurOverlay(on view: UIView, effect: UIVisualEffect?) -> UIVisualEffectView {
-			let overlay = UIVisualEffectView(effect: effect)
-			overlay.frame = view.bounds
-			overlay.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-			view.addSubview(overlay)
-			return overlay
+		/// Animates the radius of a blur on the layer, from sharp to blurred and back. Core Animation's filter isn't
+		/// public API, but nothing public can animate a radius here. Without it, the pages just cross-fade.
+		private func blur(_ layer: CALayer) {
+			let selector = NSSelectorFromString("filterWithType:")
+			guard
+				let filterClass = NSClassFromString("CAFilter") as? NSObject.Type,
+				let filter = filterClass.perform(selector, with: "gaussianBlur")?.takeUnretainedValue() as? NSObject
+			else { return }
+			filter.setValue("gaussianBlur", forKey: "name")
+			filter.setValue(0, forKey: "inputRadius")
+			// Keeps the edges solid rather than fading to clear.
+			filter.setValue(true, forKey: "inputNormalizeEdges")
+			layer.filters = [filter]
+
+			let animation = CAKeyframeAnimation(keyPath: "filters.gaussianBlur.inputRadius")
+			// The fade gets going first, then the blur.
+			animation.values = [0, 0, radius, 0]
+			animation.keyTimes = [0, 0.1, 0.5, 1]
+			animation.timingFunctions = [
+				CAMediaTimingFunction(name: .linear),
+				CAMediaTimingFunction(name: .easeIn),
+				CAMediaTimingFunction(name: .easeOut),
+			]
+			animation.duration = duration
+			layer.add(animation, forKey: "blur")
 		}
 	}
 
-	/// Every screen in one list, shown in a native sheet. Tap a screen to open it. Customise pins up to three of them to the bar.
+	/// Every screen in one list, in the glass sheet under the tab bar. Tap a screen to open it. Customise pins up to
+	/// three of them to the bar.
 	private struct AllPanel: View {
 		@Environment(\.catalogue) private var catalogue
-		@Environment(\.dismiss) private var dismiss
 		@Environment(Browser.self) private var browser
-		@State private var isCustomising = false
+		/// Room for the tab bar at the end of the list.
+		let bottomSpace: CGFloat
+		let close: () -> Void
 
 		var body: some View {
+			let isCustomising = browser.customisesAll
 			NavigationStack {
 				List {
 					ForEach(AppTab.sections(in: catalogue)) { section in
-						Section(section.title) {
+						Section {
 							ForEach(section.tabs) { tab in
-								row(for: tab)
-									.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+								Group {
+									// Collection is one tab to pin, but each of its lists opens from here.
+									if tab == .collection, !isCustomising {
+										ForEach(CollectionSection.allCases) { list in
+											row(for: list)
+										}
+									} else {
+										row(for: tab)
+									}
+								}
+								.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 							}
+						} header: {
+							sectionHeader(section, isCustomising: isCustomising)
 						}
 					}
+					Section {
+						Color.clear
+							.frame(height: bottomSpace)
+							.listRowBackground(Color.clear)
+							.listRowSeparator(.hidden)
+							.accessibilityHidden(true)
+					}
 				}
-				// Turning customise on or off swaps the rows, which shouldn't animate.
-				.animation(nil, value: isCustomising)
-				.toolbarTitleView("All")
+				// Turning customise on or off adds and removes the switches, which animate in place.
+				.animation(.smooth(duration: 0.3), value: isCustomising)
+				.keepsScrollPosition("root.all")
+				.navigationBarTitleDisplayMode(.inline)
+				.windowStyle()
 				.toolbar {
-					ToolbarItem(placement: .topBarLeading) {
-						ZStack {
-							if isCustomising {
-								Button("Done") {
-									isCustomising = false
-								}
-								.transition(.blurOpacity)
-							} else {
-								Button("Customise") {
-									isCustomising = true
-								}
-								.transition(.blurOpacity)
+					// Two separate buttons, so the toolbar morphs one out and the other in.
+					if isCustomising {
+						ToolbarItem(placement: .topBarLeading) {
+							Button("Done") {
+								withAnimation { browser.customisesAll = false }
 							}
 						}
-						.animation(.easeOut(duration: 0.2), value: isCustomising)
+					} else {
+						ToolbarItem(placement: .topBarLeading) {
+							Button("Customise") {
+								withAnimation { browser.customisesAll = true }
+							}
+						}
 					}
 					ToolbarItem(placement: .topBarTrailing) {
 						Button("Close", systemImage: "xmark", role: .close) {
-							dismiss()
+							close()
 						}
 					}
 				}
@@ -345,7 +641,7 @@ struct TabScreen: View {
 		@ViewBuilder private func row(for tab: AppTab) -> some View {
 			let isPinned = browser.pinnedTabs.contains(tab)
 			let isFull = browser.pinnedTabs.count >= Browser.maximumPinned
-			if isCustomising {
+			if browser.customisesAll {
 				Toggle(isOn: Binding(get: { isPinned }, set: { _ in browser.togglePin(tab) })) {
 					Label {
 						Text(tab.title)
@@ -355,26 +651,56 @@ struct TabScreen: View {
 				}
 				.disabled(!isPinned && isFull)
 			} else {
-				Button {
+				openButton(isPinned: isPinned) {
 					browser.choose(tab)
-					dismiss()
 				} label: {
-					HStack {
-						Label {
-							Text(tab.title)
-						} icon: {
-							tab.icon(in: catalogue)
-						}
-						Spacer()
-						if isPinned {
-							Image(systemName: "pin.fill")
-								.foregroundStyle(.secondary)
-						}
+					Label {
+						Text(tab.title)
+					} icon: {
+						tab.icon(in: catalogue)
 					}
-					.contentShape(.rect)
 				}
-				.buttonStyle(.plain)
 			}
 		}
+
+		/// Collection's header shows the pin, since its lists are what's listed underneath.
+		@ViewBuilder private func sectionHeader(_ section: TabSection, isCustomising: Bool) -> some View {
+			if section.tabs == [.collection], !isCustomising, browser.pinnedTabs.contains(.collection) {
+				HStack(spacing: 4) {
+					Text(section.title)
+					Image(systemName: "pin.fill")
+				}
+				.monospaced()
+			} else {
+				Text(section.title)
+			}
+		}
+
+		private func row(for list: CollectionSection) -> some View {
+			openButton(isPinned: false) {
+				browser.showCollection(list)
+			} label: {
+				Label(list.title, systemImage: list.symbol)
+			}
+		}
+
+		private func openButton(isPinned: Bool, open: @escaping () -> Void, @ViewBuilder label: () -> some View) -> some View {
+			Button {
+				open()
+				close()
+			} label: {
+				HStack {
+					label()
+					Spacer()
+					if isPinned {
+						Image(systemName: "pin.fill")
+							.foregroundStyle(.secondary)
+					}
+				}
+				.contentShape(.rect)
+			}
+			.buttonStyle(.plain)
+		}
 	}
+
 #endif

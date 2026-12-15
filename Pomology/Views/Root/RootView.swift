@@ -292,7 +292,7 @@ struct RootView: View {
 	private func defaultDetailSelection(for destination: SidebarDestination) -> Route? {
 		switch destination {
 			case let .category(category):
-				return browser.results(in: catalogue, saved: saved, category: category).first.map { .device($0.primary.id) }
+				return browser.results(in: catalogue, category: category).first.map { .device($0.primary.id) }
 			case .software:
 				return catalogue.systems.first.map { .system($0.id) }
 			case .chips:
@@ -301,9 +301,11 @@ struct RootView: View {
 				return catalogue.parts(kind).first.map { .part($0.id) }
 			case .collection:
 				let currentDeviceID = catalogue.currentDevice?.id
-				let owned = catalogue.devices.first { saved.isOwned($0, currentDeviceID: currentDeviceID) }
-				let bookmarked = catalogue.groups.first { saved.isBookmarked($0) }?.primary
-				return (owned ?? bookmarked).map { .device($0.id) }
+				let first = switch browser.collectionSection {
+					case .owned: catalogue.devices.first { saved.isOwned($0, currentDeviceID: currentDeviceID) }
+					case .bookmarks: catalogue.groups.first { saved.isBookmarked($0) }?.primary
+				}
+				return first.map { .device($0.id) }
 			case .more:
 				return .settings
 		}

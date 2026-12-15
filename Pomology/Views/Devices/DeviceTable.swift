@@ -38,6 +38,7 @@ struct DeviceTable: View {
 			}
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
+		.keepsScrollPosition("root.table.\(category.rawValue)")
 		.onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) {
 			visibleWidth = $1
 		}

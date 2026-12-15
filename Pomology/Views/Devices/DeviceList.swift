@@ -1,4 +1,3 @@
-import Defaults
 import SwiftData
 import SwiftUI
 
@@ -25,46 +24,79 @@ struct DeviceList: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
+		.keepsScrollPosition("root.devices.\(browser.category.rawValue)")
+	}
+
+	/// The devices grouped by year of release, in the order they're sorted.
+	private var yearSections: [YearSection] {
+		var sections: [YearSection] = []
+		for group in groups {
+			if let index = sections.firstIndex(where: { $0.year == group.year }) {
+				sections[index].groups.append(group)
+			} else {
+				sections.append(YearSection(year: group.year, groups: [group]))
+			}
+		}
+		return sections
 	}
 
 	@ViewBuilder private func rows(selectable: Bool) -> some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		ForEach(groups) { group in
-			let preferred = saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
-			let isBookmarked = saved.isBookmarked(group)
-			let isOwned = saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID)
-			let isCurrent = group.variants.contains { $0.id == currentDeviceID }
-			let selectionRoute = Route.device(group.primary.id)
-			let linkRoute = Route.device(preferred.id)
-			let row = DeviceRow(
-				group: group,
-				isBookmarked: isBookmarked,
-				isOwned: isOwned,
-				isCurrentDevice: isCurrent
-			)
-			Group {
-				if selectable {
-					row
-				} else {
-					NavigationLink(value: linkRoute) { row }
+		ForEach(yearSections) { section in
+			Section {
+				ForEach(section.groups) { group in
+					listRow(group, selectable: selectable, currentDeviceID: currentDeviceID)
 				}
+			} header: {
+				Text(section.title)
 			}
-			.swipeActions(edge: .trailing) {
-				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
-					saved.toggleBookmark(for: group, in: context)
-				}
-				.tint(.orange)
-			}
-			.swipeActions(edge: .leading) {
-				let isCompared = browser.isCompared(preferred)
-				Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(preferred) }
-					.tint(.blue)
-					.disabled(!browser.canCompareMore(for: preferred) && !isCompared)
-			}
-			.contextMenu { DeviceActions(group: group) }
-			.selectionTag(selectionRoute, enabled: selectable)
 		}
 	}
+
+	@ViewBuilder private func listRow(_ group: DeviceGroup, selectable: Bool, currentDeviceID: String?) -> some View {
+		let preferred = saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
+		let isBookmarked = saved.isBookmarked(group)
+		let isOwned = saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID)
+		let isCurrent = group.variants.contains { $0.id == currentDeviceID }
+		let selectionRoute = Route.device(group.primary.id)
+		let linkRoute = Route.device(preferred.id)
+		let row = DeviceRow(
+			group: group,
+			isBookmarked: isBookmarked,
+			isOwned: isOwned,
+			isCurrentDevice: isCurrent
+		)
+		Group {
+			if selectable {
+				row
+			} else {
+				NavigationLink(value: linkRoute) { row }
+			}
+		}
+		.swipeActions(edge: .trailing) {
+			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
+				saved.toggleBookmark(for: group, in: context)
+			}
+			.tint(.orange)
+		}
+		.swipeActions(edge: .leading) {
+			let isCompared = browser.isCompared(preferred)
+			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(preferred) }
+				.tint(.blue)
+				.disabled(!browser.canCompareMore(for: preferred) && !isCompared)
+		}
+		.contextMenu { DeviceActions(group: group) }
+		.selectionTag(selectionRoute, enabled: selectable)
+	}
+}
+
+/// The devices released in one year, shown under that year's heading.
+private struct YearSection: Identifiable {
+	let year: Int?
+	var groups: [DeviceGroup]
+
+	var id: Int? { year }
+	var title: String { year.map { String($0) } ?? "Unknown Year" }
 }
 
 extension View {
@@ -79,8 +111,6 @@ extension View {
 
 struct DeviceRow: View {
 	@Environment(\.catalogue) private var catalogue
-	@Default(.showsAdvanced) private var showsAdvanced
-	@Default(.units) private var units
 	let group: DeviceGroup
 	var titleOverride: String?
 	var isBookmarked = false
@@ -88,7 +118,6 @@ struct DeviceRow: View {
 	var isCurrentDevice = false
 
 	var body: some View {
-		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let chipNames = group.variants.compactMap { $0.chipID.flatMap { catalogue.parts[$0]?.name } }
 			.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
 		HStack(spacing: 14) {
@@ -115,38 +144,14 @@ struct DeviceRow: View {
 							.foregroundStyle(.secondary)
 					}
 				}
-				HStack(spacing: 10) {
-					if let year = group.year { Text(String(year)).monospaced() }
-					if !chipNames.isEmpty {
-						Text(chipNames.joined(separator: " / "))
-					}
-					if titleOverride == nil, group.hasMultipleSizes {
-						Text(group.variants.compactMap(\.sizeLabel).joined(separator: " · "))
-					}
-				}
-				.font(.subheadline)
-				.foregroundStyle(.secondary)
-				if showsAdvanced {
-					ViewThatFits(in: .horizontal) {
-						HStack(spacing: 10) { details(formatter) }
-						VStack(alignment: .leading, spacing: 2) { details(formatter) }
-					}
-					.font(.caption)
-					.foregroundStyle(.secondary)
+				if !chipNames.isEmpty {
+					Text(chipNames.joined(separator: " / "))
+						.font(.subheadline)
+						.foregroundStyle(.secondary)
 				}
 			}
 		}
 		.padding(.vertical, 4)
-	}
-
-	private func details(_ formatter: SpecFormatter) -> some View {
-		ForEach(["screen.0.screenSize", "ram", "weight", "videoPlayback"], id: \.self) { id in
-			if group.variants.contains(where: { catalogue.row(id, for: $0)?.isKnown == true }) {
-				let label = catalogue.row(id, for: group.primary)?.label ?? id
-				formatter.text(rowID: id, for: group)
-					.accessibilityLabel("\(label): \(formatter.plain(rowID: id, for: group))")
-			}
-		}
 	}
 }
 

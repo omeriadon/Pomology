@@ -13,6 +13,7 @@ struct DeviceView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
+	@Environment(\.screenScope) private var scope
 	@Namespace private var art
 	@Query private var saved: [SavedDevice]
 	@Default(.showsRail) private var showsRail
@@ -29,6 +30,7 @@ struct DeviceView: View {
 
 	private var group: DeviceGroup? { catalogue.group(device.id) }
 	private var active: Device { group?.variant(id: selectedID) ?? device }
+	private var pageKey: String { "\(scope)/device.\(device.id)" }
 
 	var body: some View {
 		let sections = visibleSections
@@ -50,6 +52,7 @@ struct DeviceView: View {
 				}
 				.scrollPosition(id: $currentSection, anchor: .top)
 				.scrollEdgeEffectStyle(.soft, for: .all)
+				.keepsScrollPosition("device.\(device.id)")
 
 				if showsRail {
 					SectionRail(sections: sections, current: currentSection) { id in
@@ -70,6 +73,20 @@ struct DeviceView: View {
 		}
 		.onChange(of: device.id) { _, newValue in
 			selectedID = newValue
+		}
+		.onAppear {
+			if let size = browser.pageSizes[pageKey], group?.variant(id: size) != nil {
+				selectedID = size
+			}
+			if let sheet = browser.openSheet, sheet.page == pageKey {
+				owningDevice = catalogue.device(sheet.item)
+			}
+		}
+		.onChange(of: selectedID) { _, newValue in
+			browser.pageSizes[pageKey] = newValue == device.id ? nil : newValue
+		}
+		.onChange(of: owningDevice?.id) { _, newValue in
+			browser.setSheet(newValue, on: pageKey)
 		}
 	}
 

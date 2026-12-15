@@ -11,6 +11,48 @@ nonisolated enum Route: Hashable, Codable {
 	case kind(Part.Kind)
 }
 
+extension Route {
+	/// Names a page within its stack, for what's remembered about it.
+	nonisolated var pageName: String {
+		switch self {
+			case let .device(id): "device.\(id)"
+			case let .part(id): "part.\(id)"
+			case let .system(id): "system.\(id)"
+			case .settings: "root.settings"
+			case .about: "root.about"
+			case let .kind(kind): "root.accessory.\(kind.rawValue)"
+		}
+	}
+}
+
+/// The two lists on the Collection screen.
+nonisolated enum CollectionSection: String, Codable, CaseIterable, Identifiable {
+	case owned, bookmarks
+
+	var id: Self { self }
+	var title: String {
+		switch self {
+			case .owned: "My Devices"
+			case .bookmarks: "Bookmarks"
+		}
+	}
+
+	var symbol: String {
+		switch self {
+			case .owned: "checkmark.seal"
+			case .bookmarks: "bookmark"
+		}
+	}
+}
+
+/// A sheet that's up on a page, so it can be put back after a relaunch.
+nonisolated struct OpenSheet: Codable, Hashable {
+	/// The page it's on.
+	var page: String
+	/// What it's showing.
+	var item: String
+}
+
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	case devices, software, chips, collection, settings, about
@@ -45,7 +87,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	static let resting: [AppTab] = [.settings, .about, .chips, .software, .collection, .devices]
 }
 
-enum SidebarDestination: Hashable {
+nonisolated enum SidebarDestination: Hashable, Codable {
 	case category(DeviceCategory)
 	case software
 	case chips
@@ -67,16 +109,52 @@ final class Browser {
 	private static let maximumRemembered = 50
 
 	static let maximumPinned = 3
+	/// Where you were when the app was last quit.
+	private static let restored = Defaults[.navigation]
 
-	/// The open tab. Saved on this device, so the app relaunches where you left it.
-	var tab = Defaults[.navigation].tab {
+	/// The open tab. Saved on this device, as is everything here about where you are, so the app relaunches where you left it.
+	var tab = Browser.restored.tab {
 		didSet { saveNavigation() }
 	}
 
 	/// What each tab has pushed, oldest first. Saved alongside the tab.
-	private var paths = Defaults[.navigation].paths {
+	private var paths = Browser.restored.paths {
+		didSet {
+			for tab in Set(oldValue.keys).union(paths.keys) where oldValue[tab] != paths[tab] {
+				forgetPages(in: tab.identifier, keeping: paths[tab] ?? [])
+			}
+			saveNavigation()
+		}
+	}
+
+	/// Which list the Collection screen shows.
+	var collectionSection = Browser.restored.collection {
 		didSet { saveNavigation() }
 	}
+
+	/// Whether the All sheet is up.
+	var showsAll = Browser.restored.showsAll {
+		didSet { saveNavigation() }
+	}
+
+	var customisesAll = Browser.restored.customisesAll {
+		didSet { saveNavigation() }
+	}
+
+	private(set) var openSheet = Browser.restored.sheet {
+		didSet { saveNavigation() }
+	}
+
+	/// The size picked on each device page that isn't showing its usual one.
+	var pageSizes = Browser.restored.sizes {
+		didSet { saveNavigation() }
+	}
+
+	/// How far down each page is scrolled. Nothing redraws when these change.
+	@ObservationIgnored private var scrollPositions = Defaults[.scrollPositions]
+	/// The positions from last time that no page has taken back yet.
+	@ObservationIgnored private var unrestoredScrolls = Defaults[.scrollPositions]
+	@ObservationIgnored private var scrollSave: Task<Void, Never>?
 
 	/// The tabs pinned to the bar, in order. Saved to iCloud with the other settings.
 	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:)).prefix(Browser.maximumPinned)) {
@@ -84,7 +162,7 @@ final class Browser {
 	}
 
 	/// The last two tabs picked from All, oldest first.
-	private var picks = Defaults[.navigation].picks {
+	private var picks = Browser.restored.picks {
 		didSet { saveNavigation() }
 	}
 
@@ -98,9 +176,10 @@ final class Browser {
 	/// What the bar shows, left to right, before the All button.
 	var barTabs: [AppTab] { pinnedTabs + [recentTab] }
 
-	var sidebarSelection: SidebarDestination? = .category(Defaults[.deviceCategory]) {
+	var sidebarSelection: SidebarDestination? = Browser.restored.sidebar ?? .category(Defaults[.deviceCategory]) {
 		didSet {
 			if case let .category(selected) = sidebarSelection { category = selected }
+			saveNavigation()
 		}
 	}
 
@@ -109,15 +188,34 @@ final class Browser {
 		didSet { Defaults[.deviceCategory] = category }
 	}
 
-	var detailSelection: Route?
-	var search = ""
-	var compareSearch = ""
-	var years: Set<Int> = []
-	var chips: Set<String> = []
-	var features: Set<String> = []
-	var ownedOnly = false
-	var sortOrder = [SpecComparator(rowID: "released", order: .reverse)]
-	private(set) var comparedIDsByCategory: [DeviceCategory: [String]] = [:]
+	var detailSelection = Browser.restored.detail {
+		didSet {
+			if oldValue != detailSelection { forgetPages(in: "window", keeping: detailSelection.map { [$0] } ?? []) }
+			saveNavigation()
+		}
+	}
+
+	var search = Browser.restored.search {
+		didSet { saveNavigation() }
+	}
+
+	var compareSearch = Browser.restored.compareSearch {
+		didSet { saveNavigation() }
+	}
+
+	/// The product families to show. Empty shows them all.
+	var families = Browser.restored.families {
+		didSet { saveNavigation() }
+	}
+
+	var sortOrder = [SpecComparator(rowID: Browser.restored.sortRow, order: Browser.restored.sortAscending ? .forward : .reverse)] {
+		didSet { saveNavigation() }
+	}
+
+	private(set) var comparedIDsByCategory = Browser.restored.compared {
+		didSet { saveNavigation() }
+	}
+
 	private(set) var history: [BrowseLocation] = []
 	private(set) var historyPosition = 0
 
@@ -146,7 +244,75 @@ final class Browser {
 	}
 
 	private func saveNavigation() {
-		Defaults[.navigation] = SavedNavigation(tab: tab, paths: paths, picks: picks)
+		var saved = SavedNavigation()
+		saved.tab = tab
+		saved.paths = paths
+		saved.picks = picks
+		saved.sidebar = sidebarSelection
+		saved.detail = detailSelection
+		saved.collection = collectionSection
+		saved.showsAll = showsAll
+		saved.customisesAll = customisesAll
+		saved.sheet = openSheet
+		saved.sizes = pageSizes
+		saved.search = search
+		saved.compareSearch = compareSearch
+		saved.families = families
+		saved.sortRow = sortOrder.first?.rowID ?? "released"
+		saved.sortAscending = sortOrder.first?.order == .forward
+		saved.compared = comparedIDsByCategory
+		Defaults[.navigation] = saved
+	}
+
+	/// Records the sheet showing on a page, or with nothing, that the page's sheet has gone.
+	func setSheet(_ item: String?, on page: String) {
+		if let item {
+			openSheet = OpenSheet(page: page, item: item)
+		} else if openSheet?.page == page {
+			openSheet = nil
+		}
+	}
+
+	/// Where a page was scrolled to last time. Only given once, so a page you open afresh starts at the top.
+	func takeScroll(_ page: String) -> Double? {
+		unrestoredScrolls.removeValue(forKey: page)
+	}
+
+	func keepScroll(_ offset: Double, for page: String) {
+		scrollPositions[page] = offset
+		unrestoredScrolls[page] = nil
+		// Saved once scrolling settles, not on every frame.
+		scrollSave?.cancel()
+		scrollSave = Task {
+			try? await Task.sleep(for: .milliseconds(300))
+			guard !Task.isCancelled else { return }
+			Defaults[.scrollPositions] = scrollPositions
+		}
+	}
+
+	/// Drops what's remembered about pages that have left a stack. `root.` pages are never dropped.
+	private func forgetPages(in scope: String, keeping routes: [Route]) {
+		let kept = Set(routes.map(\.pageName))
+		func isGone(_ page: String) -> Bool {
+			guard page.hasPrefix(scope + "/") else { return false }
+			let name = String(page.dropFirst(scope.count + 1))
+			return !name.hasPrefix("root.") && !kept.contains(name)
+		}
+		for page in scrollPositions.keys where isGone(page) {
+			scrollPositions[page] = nil
+			unrestoredScrolls[page] = nil
+		}
+		Defaults[.scrollPositions] = scrollPositions
+		for page in pageSizes.keys where isGone(page) {
+			pageSizes[page] = nil
+		}
+	}
+
+	/// Opens one of the Collection screen's lists, from anywhere.
+	func showCollection(_ section: CollectionSection) {
+		collectionSection = section
+		paths[.collection] = nil
+		choose(.collection)
 	}
 
 	/// Opens a tab the user picked from All, and makes it the recent tab unless it's pinned.
@@ -164,6 +330,13 @@ final class Browser {
 		} else {
 			choose(destination)
 		}
+	}
+
+	/// Moves a pinned tab to another place in the bar. The bar follows the order it's saved in.
+	func movePin(from: Int, to: Int) {
+		guard pinnedTabs.indices.contains(from), pinnedTabs.indices.contains(to), from != to else { return }
+		let moved = pinnedTabs.remove(at: from)
+		pinnedTabs.insert(moved, at: to)
 	}
 
 	/// Pins or unpins a tab. Unpinning the open tab keeps it open, as the recent tab.
@@ -222,24 +395,15 @@ final class Browser {
 		}
 	}
 
-	var isFiltering: Bool { ownedOnly || !(years.isEmpty && chips.isEmpty && features.isEmpty) }
+	var isFiltering: Bool { !families.isEmpty }
 
 	func clearFilters() {
-		years = []
-		chips = []
-		features = []
-		ownedOnly = false
+		families = []
 	}
 
-	func results(in catalogue: Catalogue, saved: [SavedDevice], category: DeviceCategory) -> [DeviceGroup] {
-		let currentID = catalogue.currentDevice?.id
-		return catalogue.groups(in: category).filter { group in
-			(years.isEmpty || group.variants.contains { $0.year.map(years.contains) == true })
-				&& (chips.isEmpty || group.variants.contains { $0.chipID.map(chips.contains) == true })
-				&& features.allSatisfy { key in
-					group.variants.contains { catalogue.row(key, for: $0)?.value.bool == true }
-				}
-				&& (!ownedOnly || saved.isAnyOwned(in: group, currentDeviceID: currentID))
+	func results(in catalogue: Catalogue, category: DeviceCategory) -> [DeviceGroup] {
+		catalogue.groups(in: category).filter { group in
+			(families.isEmpty || group.variants.contains { families.contains($0.family) })
 				&& matchesSearch(group, catalogue)
 		}
 		.sorted { left, right in

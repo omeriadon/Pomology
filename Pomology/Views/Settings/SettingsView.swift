@@ -16,6 +16,7 @@ struct SettingsView: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.formStyle(.grouped)
+		.keepsScrollPosition("root.settings")
 		.toolbarTitleView("Settings")
 		.toolbarTitleDisplayMode(.inline)
 	}

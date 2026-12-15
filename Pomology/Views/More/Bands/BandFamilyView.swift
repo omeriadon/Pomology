@@ -3,6 +3,8 @@ import SwiftUI
 
 /// One band family's page: its heading, then a card for every colour.
 struct BandFamilyView: View {
+	@Environment(Browser.self) private var browser
+	@Environment(\.screenScope) private var scope
 	let part: Part
 	let chart: BandChart
 	@State private var selected: ChartBand?
@@ -84,6 +86,14 @@ struct BandFamilyView: View {
 		}
 		.sheet(item: $selected) { band in
 			BandDetail(band: band, family: part.name)
+		}
+		.onAppear {
+			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {
+				selected = chart.bands.first { $0.id == sheet.item }
+			}
+		}
+		.onChange(of: selected?.id) { _, newValue in
+			browser.setSheet(newValue, on: "\(scope)/part.\(part.id)")
 		}
 	}
 }

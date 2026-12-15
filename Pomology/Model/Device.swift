@@ -101,9 +101,53 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 		}
 	}
 
+	/// The name of a product family, such as "MacBook Air" for `macbook-air`.
+	func familyTitle(_ line: String) -> String {
+		switch (self, line) {
+			case (.iphone, "standard"): "iPhone"
+			case (.iphone, "mini"): "iPhone mini"
+			case (.iphone, "plus"): "iPhone Plus"
+			case (.iphone, "pro"): "iPhone Pro"
+			case (.iphone, "pro-max"): "iPhone Pro Max"
+			case (.iphone, "air"): "iPhone Air"
+			case (.iphone, "duo"): "iPhone Duo"
+			case (.iphone, "e"): "iPhone e"
+			case (.iphone, "se"): "iPhone SE"
+			case (.ipad, "standard"): "iPad"
+			case (.ipad, "air"): "iPad Air"
+			case (.ipad, "pro"): "iPad Pro"
+			case (.ipad, "mini"): "iPad mini"
+			case (.mac, "macbook-air"): "MacBook Air"
+			case (.mac, "macbook-pro"): "MacBook Pro"
+			case (.mac, "macbook-neo"): "MacBook Neo"
+			case (.mac, "imac"): "iMac"
+			case (.mac, "mac-mini"): "Mac mini"
+			case (.mac, "mac-studio"): "Mac Studio"
+			case (.mac, "mac-pro"): "Mac Pro"
+			case (.watch, "series"): "Apple Watch Series"
+			case (.watch, "ultra"): "Apple Watch Ultra"
+			case (.watch, "se"): "Apple Watch SE"
+			case (.vision, _): "Apple Vision Pro"
+			case (.airpods, "standard"): "AirPods"
+			case (.airpods, "pro"): "AirPods Pro"
+			case (.airpods, "max"): "AirPods Max"
+			case (.homepod, "standard"): "HomePod"
+			case (.homepod, "mini"): "HomePod mini"
+			case (.appletv, _): "Apple TV"
+			case (.homeview, "standard"): "HomeView"
+			case (.homeview, "wall-mount"): "HomeView Wall Mount"
+			default: line
+		}
+	}
+
+	/// The families in this kind of device, in the order they're listed, with any unrecognised ones last.
+	func orderedFamilies(_ families: Set<String>) -> [String] {
+		familyOrder.filter(families.contains) + families.subtracting(familyOrder).sorted()
+	}
+
 	var familyOrder: [String] {
 		switch self {
-			case .iphone: ["standard", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
+			case .iphone: ["standard", "mini", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
 			case .ipad: ["pro", "air", "standard", "mini"]
 			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
 			case .watch: ["series", "ultra", "se"]
