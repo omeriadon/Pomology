@@ -58,6 +58,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"applewiki": {
+			"title": "iPad mini (A20 Pro)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/IPad_mini_(A20_Pro)",
+			"checked": "2026-12-15"
+		},
+		"everymac": {
+			"title": "Apple iPad mini \"A20 Pro\" 5 CPU/7 GPU Wi-Fi Only 128 GB, 256 GB Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-mini-a20-pro-5-core-cpu-7-core-gpu-2026-wifi-only-specs.html",
+			"checked": "2026-12-15"
+		},
+		"everymac-cellular": {
+			"title": "Apple iPad mini \"A20 Pro\" 5 CPU/7 GPU Wi-Fi/Cell 128 GB, 256 GB Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-mini-a20-pro-5-core-cpu-7-core-gpu-2026-wifi-cellular-specs.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -231,8 +249,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it. Xcode 27.2 is reported to list 12GB, but every report traces back to that one listing."
+			"value": 12,
+			"note": "Apple doesn't publish it. Both sources rest on software analysis.",
+			"evidence": [
+				{
+					"source": "applewiki",
+					"quote": "12 GB"
+				},
+				{
+					"source": "everymac-cellular",
+					"quote": "the iPad mini \"A20 Pro\" models have 12 GB of integrated RAM"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -563,8 +591,18 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two sources give it yet."
+			"value": "iPad19,1",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad19,2.",
+			"evidence": [
+				{
+					"source": "applewiki",
+					"quote": "iPad19,1"
+				},
+				{
+					"source": "everymac",
+					"quote": "iPad19,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
