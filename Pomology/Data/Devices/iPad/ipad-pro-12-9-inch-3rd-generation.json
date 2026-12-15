@@ -17,6 +17,18 @@
 		}
 	],
 	"sources": {
+		"apple-keyboard-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
+		"apple-keyboard-specs": {
+			"title": "Magic Keyboard for iPad Pro 12.9-inch (2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/111937",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad Pro 12.9-inch (3rd generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -530,13 +542,17 @@
 		},
 		"pencils": {
 			"value": [
+				"apple-pencil-2nd-generation",
 				"apple-pencil-usb-c"
 			],
-			"note": "Apple Pencil (2nd generation) also works with this iPad, but it isn't in the catalogue yet.",
 			"evidence": [
 				{
 					"source": "apple-pencils",
 					"quote": "iPad Pro 12.9-inch (3rd, 4th, 5th or 6th generation)"
+				},
+				{
+					"source": "apple-pencils",
+					"quote": "you can use Apple Pencil (2nd generation) only with these iPad models"
 				}
 			]
 		},
@@ -556,6 +572,22 @@
 				{
 					"source": "apple-specs",
 					"quote": "Smart Connector"
+				}
+			]
+		},
+		"keyboards": {
+			"value": [
+				"smart-keyboard-folio-for-ipad-pro-12-9-inch-a12x",
+				"magic-keyboard-for-ipad-pro-12-9-inch-a12z"
+			],
+			"evidence": [
+				{
+					"source": "apple-keyboard-guide",
+					"quote": "iPad Pro 12.9-inch (3rd, 4th, 5th, and 6th generation)"
+				},
+				{
+					"source": "apple-keyboard-specs",
+					"quote": "iPad Pro 12.9-inch (3rd generation)"
 				}
 			]
 		},
@@ -628,8 +660,8 @@
 				},
 				"resolution": {
 					"value": [
-						2732,
-						2048
+						2048,
+						2732
 					],
 					"evidence": [
 						{

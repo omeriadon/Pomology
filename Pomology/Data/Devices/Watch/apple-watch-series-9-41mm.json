@@ -6,12 +6,40 @@
 	"name": "Apple Watch Series 9 (41mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-8-41mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-9",
-		"name": "Apple Watch Series 9",
-		"label": "41mm",
-		"order": 0
-	},
+	"images": [
+		{
+			"finish": "Pink",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Pink"
+		},
+		{
+			"finish": "Midnight",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Midnight"
+		},
+		{
+			"finish": "Starlight",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Starlight"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Silver"
+		},
+		{
+			"finish": "(PRODUCT)RED",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/(PRODUCT)RED"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Gold"
+		},
+		{
+			"finish": "Silver Stainless Steel",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Silver Stainless Steel"
+		},
+		{
+			"finish": "Graphite",
+			"asset": "Devices/Watch/Apple Watch Series 9 (41mm)/Graphite"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "Apple Watch Series 9 - Tech Specs",
@@ -41,6 +69,12 @@
 			"title": "watchOS 27",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
 			"checked": "2026-12-13"
 		},
 		"wikipedia": {
@@ -206,11 +240,10 @@
 		},
 		"diveCertified": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
 				}
 			]
 		},
@@ -345,10 +378,10 @@
 		},
 		"bloodOxygenSensor": {
 			"value": true,
-			"note": "The Australian tech specs page leaves it out; the United States page lists the Blood Oxygen app, which needs the sensor.",
+			"note": "The tech specs pages leave it out; the compare page lists the Blood Oxygen app.",
 			"evidence": [
 				{
-					"source": "apple-specs-us",
+					"source": "apple-compare",
 					"quote": "Blood Oxygen app"
 				}
 			]
@@ -364,21 +397,19 @@
 		},
 		"depthGauge": {
 			"value": false,
-			"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Depth gauge to 6 m"
 				}
 			]
 		},
 		"waterTemperatureSensor": {
 			"value": false,
-			"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Water temperature sensor"
 				}
 			]
 		},
@@ -402,11 +433,10 @@
 		},
 		"siren": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
 				}
 			]
 		},
@@ -460,11 +490,14 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
@@ -552,8 +585,8 @@
 				},
 				"resolution": {
 					"value": [
-						430,
-						352
+						352,
+						430
 					],
 					"note": "The Australian tech specs page leaves this out; the United States page gives it.",
 					"evidence": [
@@ -946,7 +979,7 @@
 		},
 		{
 			"id": "silver-stainless-steel",
-			"name": "Silver",
+			"name": "Silver Stainless Steel",
 			"frame": "Stainless Steel",
 			"back": "Ceramic",
 			"evidence": [

@@ -35,6 +35,18 @@
 			"url": "https://support.apple.com/en-au/111887",
 			"checked": "2026-12-13"
 		},
+		"apple-keyboards-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
+		"apple-magic-keyboard": {
+			"title": "Magic Keyboard for iPad 11-inch - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111910",
+			"checked": "2026-12-14"
+		},
 		"apple-announcement": {
 			"title": "Apple introduces the most powerful and versatile iPad Air ever",
 			"publisher": "Apple",
@@ -58,6 +70,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
 			"checked": "2026-12-13"
+		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-14"
 		},
 		"apple-ipados-26": {
 			"title": "iPad models compatible with iPadOS 26",
@@ -500,9 +518,9 @@
 		},
 		"pencils": {
 			"value": [
+				"apple-pencil-2nd-generation",
 				"apple-pencil-usb-c"
 			],
-			"note": "Also works with Apple Pencil (2nd generation), which isn't catalogued yet.",
 			"evidence": [
 				{
 					"source": "apple-pencils",
@@ -529,6 +547,22 @@
 				}
 			]
 		},
+		"keyboards": {
+			"value": [
+				"magic-keyboard-for-ipad-pro-11-inch-a12z",
+				"smart-keyboard-folio-for-ipad-pro-11-inch-a12x"
+			],
+			"evidence": [
+				{
+					"source": "apple-magic-keyboard",
+					"quote": "iPad Air (5th generation)"
+				},
+				{
+					"source": "apple-keyboards-guide",
+					"quote": "iPad Air (4th and 5th generation)"
+				}
+			]
+		},
 		"launchOS": {
 			"value": "iPadOS 15",
 			"evidence": [
@@ -539,15 +573,14 @@
 			]
 		},
 		"latestOS": {
-			"value": "iPadOS 26",
-			"note": "Apple's iPadOS 27 list leaves this iPad out.",
+			"value": "iPadOS 27",
 			"evidence": [
 				{
-					"source": "apple-ipados-26",
-					"quote": "iPad models compatible with iPadOS 26"
+					"source": "apple-ipados",
+					"quote": "iPad models compatible with iPadOS 27"
 				},
 				{
-					"source": "apple-ipados-26",
+					"source": "apple-ipados",
 					"quote": "iPad Air (5th generation)"
 				}
 			]
@@ -597,8 +630,8 @@
 				},
 				"resolution": {
 					"value": [
-						2360,
-						1640
+						1640,
+						2360
 					],
 					"evidence": [
 						{

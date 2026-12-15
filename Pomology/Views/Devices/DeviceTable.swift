@@ -11,7 +11,7 @@ struct DeviceTable: View {
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
 	@State private var visibleWidth: CGFloat = 0
-	let groups: [DeviceGroup]
+	let devices: [Device]
 	let category: DeviceCategory
 
 	var body: some View {
@@ -27,11 +27,11 @@ struct DeviceTable: View {
 				.pinnedToTop()
 				.zIndex(1)
 
-				ForEach(groups) { group in
+				ForEach(devices) { device in
 					row {
-						name(group)
+						name(device)
 					} values: {
-						ForEach(columns) { value($0, for: group, formatter: formatter) }
+						ForEach(columns) { value($0, for: device, formatter: formatter) }
 					}
 					.hidden(underTop: rowHeight, overhang: visibleWidth)
 				}
@@ -57,27 +57,27 @@ struct DeviceTable: View {
 		.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
 	}
 
-	private func name(_ group: DeviceGroup) -> some View {
-		RouteLink(route: .device(group.primary.id)) {
-			Text(group.name)
+	private func name(_ device: Device) -> some View {
+		RouteLink(route: .device(device.id)) {
+			Text(device.name)
 				.font(.subheadline.weight(.semibold))
 				.lineLimit(2)
 				.cell(width: columnWidth, height: rowHeight)
 		}
 		.buttonStyle(.plain)
-		.contextMenu { DeviceActions(group: group) }
+		.contextMenu { DeviceActions(device: device) }
 	}
 
-	private func value(_ property: Property, for group: DeviceGroup, formatter: SpecFormatter) -> some View {
-		let rowID = Catalogue.columnRowID(for: property)
-		let plain = formatter.plain(rowID: rowID, for: group)
-		return formatter.text(rowID: rowID, for: group)
+	private func value(_ property: Property, for device: Device, formatter: SpecFormatter) -> some View {
+		let row = catalogue.row(Catalogue.columnRowID(for: property), for: device)
+		let plain = formatter.plain(row)
+		return formatter.text(row)
 			.font(.subheadline)
 			.lineLimit(2)
 			.minimumScaleFactor(0.8)
 			.cell(width: columnWidth, height: rowHeight)
 			.help(plain)
-			.accessibilityLabel("\(group.name), \(property.label): \(plain)")
+			.accessibilityLabel("\(device.name), \(property.label): \(plain)")
 	}
 
 	private func header(_ title: String, id: String) -> some View {

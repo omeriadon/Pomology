@@ -6,41 +6,35 @@
 	"name": "Apple Watch Series 10 (42mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-9-41mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-10",
-		"name": "Apple Watch Series 10",
-		"label": "42mm",
-		"order": 0
-	},
 	"images": [
 		{
 			"finish": "Jet Black",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Jet%20Black.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Jet Black",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		},
 		{
 			"finish": "Rose Gold",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Rose%20Gold.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Rose Gold",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		},
 		{
 			"finish": "Silver",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Silver.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Silver",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		},
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Natural.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Natural",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		},
 		{
 			"finish": "Gold",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Gold.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Gold",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		},
 		{
 			"finish": "Slate",
-			"value": "https://img.appledb.dev/device@main/Watch7,19/Titanium%20-%20Slate.png",
+			"asset": "Devices/Watch/Apple Watch Series 10 (42mm)/Slate",
 			"note": "The case is the same size and shape as this model. The photo shows the Apple Watch Series 11."
 		}
 	],
@@ -67,6 +61,12 @@
 			"title": "watchOS 27",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
 			"checked": "2026-12-13"
 		},
 		"wikipedia": {
@@ -231,11 +231,10 @@
 		},
 		"diveCertified": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
 				}
 			]
 		},
@@ -436,11 +435,10 @@
 		},
 		"siren": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
 				}
 			]
 		},
@@ -494,11 +492,14 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
@@ -585,8 +586,8 @@
 				},
 				"resolution": {
 					"value": [
-						446,
-						374
+						374,
+						446
 					],
 					"evidence": [
 						{

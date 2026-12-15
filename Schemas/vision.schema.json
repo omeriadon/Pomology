@@ -1,0 +1,69 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "vision.schema.json",
+	"title": "Vision device",
+	"description": "Apple Vision Pro devices, which have the shape of a device with a few differences from a Mac: one display, its cameras, one aluminium finish, and values for EyeSight and the head straps.",
+	"$ref": "device.schema.json",
+	"allOf": [
+		{
+			"properties": {
+				"category": {
+					"const": "vision"
+				},
+				"line": {
+					"enum": [
+						"standard"
+					]
+				},
+				"screens": {
+					"minItems": 1,
+					"maxItems": 1
+				},
+				"cameras": {
+					"minItems": 1
+				},
+				"finishes": {
+					"items": {
+						"required": [
+							"frame"
+						]
+					}
+				},
+				"specs": {
+					"required": [
+						"eyesight",
+						"straps",
+						"coProcessor"
+					]
+				}
+			},
+			"required": [
+				"category",
+				"line",
+				"screens",
+				"cameras",
+				"finishes",
+				"specs"
+			],
+			"not": {
+				"anyOf": [
+					{
+						"required": [
+							"configurations"
+						]
+					},
+					{
+						"required": [
+							"cases"
+						]
+					},
+					{
+						"required": [
+							"chargingCases"
+						]
+					}
+				]
+			}
+		}
+	]
+}

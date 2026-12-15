@@ -1,0 +1,68 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a10-fusion",
+	"type": "chip",
+	"name": "A10 Fusion",
+	"summary": "Apple's 64-bit chip with the M10 motion coprocessor, used in iPad (6th and 7th generation).",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad (7th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111911",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "two high performance cores, and two smaller highly efficient cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 2 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "two high performance cores, and two smaller highly efficient cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 6,
+			"note": "From Wikipedia's Apple silicon spec table.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "6"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

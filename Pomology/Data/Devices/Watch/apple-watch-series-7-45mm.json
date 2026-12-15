@@ -6,52 +6,46 @@
 	"name": "Apple Watch Series 7 (45mm)",
 	"line": "series",
 	"predecessor": "apple-watch-series-6-44mm",
-	"sizeGroup": {
-		"id": "apple-watch-series-7",
-		"name": "Apple Watch Series 7",
-		"label": "45mm",
-		"order": 1
-	},
 	"images": [
 		{
 			"finish": "Midnight",
-			"value": "https://as-images.apple.com/is/watch-45-alum-midnight-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Midnight"
 		},
 		{
 			"finish": "Starlight",
-			"value": "https://as-images.apple.com/is/watch-45-alum-starlight-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Starlight"
 		},
 		{
 			"finish": "Green",
-			"value": "https://as-images.apple.com/is/watch-45-alum-green-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Green"
 		},
 		{
 			"finish": "Blue",
-			"value": "https://as-images.apple.com/is/watch-45-alum-blue-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Blue"
 		},
 		{
 			"finish": "(PRODUCT)RED",
-			"value": "https://as-images.apple.com/is/watch-45-alum-red-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/(PRODUCT)RED"
 		},
 		{
 			"finish": "Silver",
-			"value": "https://as-images.apple.com/is/watch-45-stainless-silver-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Silver"
 		},
 		{
 			"finish": "Graphite",
-			"value": "https://as-images.apple.com/is/watch-45-stainless-graphite-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Graphite"
 		},
 		{
 			"finish": "Gold",
-			"value": "https://as-images.apple.com/is/watch-45-stainless-gold-cell-7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Gold"
 		},
 		{
 			"finish": "Natural",
-			"value": "https://as-images.apple.com/is/watch-45-titanium-light-cell-edition7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Natural"
 		},
 		{
 			"finish": "Space Black",
-			"value": "https://as-images.apple.com/is/watch-45-titanium-dark-cell-edition7s?wid=800&hei=800&fmt=png-alpha"
+			"asset" : "Devices/Watch/Apple Watch Series 7 (45mm)/Space Black"
 		}
 	],
 	"sources": {
@@ -89,6 +83,12 @@
 			"title": "Use buttons and gestures to interact with Apple Watch",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/watch/apd1d9d7efca/watchos/26",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
 			"checked": "2026-12-13"
 		},
 		"wikipedia": {
@@ -592,8 +592,8 @@
 				},
 				"resolution": {
 					"value": [
-						484,
-						396
+						396,
+						484
 					],
 					"evidence": [
 						{
@@ -684,7 +684,7 @@
 				},
 				"caseWeight": {
 					"value": 38.8,
-					"note": "Apple gives one aluminium weight for the GPS and GPS + Cellular cases.",
+					"note": "The aluminium GPS case.",
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -752,12 +752,12 @@
 					]
 				},
 				"caseWeight": {
-					"value": 38.8,
-					"note": "Apple gives one aluminium weight for the GPS and GPS + Cellular cases.",
+					"value": 39.1,
+					"note": "The aluminium GPS + Cellular case. Apple's tech specs page gives one aluminium weight, but its compare page weighs this case separately.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Aluminum: 38.8g"
+							"source": "apple-compare",
+							"quote": "39.1 grams (aluminium, GPS + Cellular)"
 						}
 					]
 				},

@@ -20,37 +20,22 @@ extension [SavedDevice] {
 		contains { $0.deviceID == device.id && $0[keyPath: flag] }
 	}
 
-	func isBookmarked(_ group: DeviceGroup) -> Bool {
-		group.variants.contains { isOn(\.isBookmarked, for: $0) }
+	func isBookmarked(_ device: Device) -> Bool {
+		isOn(\.isBookmarked, for: device)
 	}
 
-	func toggleBookmark(for group: DeviceGroup, in context: ModelContext) {
-		if isBookmarked(group) {
-			let ids = Set(group.variants.map(\.id))
-			for record in self where ids.contains(record.deviceID) {
+	func toggleBookmark(for device: Device, in context: ModelContext) {
+		if isBookmarked(device) {
+			for record in self where record.deviceID == device.id {
 				record.isBookmarked = false
 			}
 		} else {
-			toggle(\.isBookmarked, for: group.primary, in: context)
+			toggle(\.isBookmarked, for: device, in: context)
 		}
 	}
 
 	func isOwned(_ device: Device, currentDeviceID: String?) -> Bool {
 		device.id == currentDeviceID || isOn(\.isOwned, for: device)
-	}
-
-	func isAnyOwned(in group: DeviceGroup, currentDeviceID: String?) -> Bool {
-		group.variants.contains { isOwned($0, currentDeviceID: currentDeviceID) }
-	}
-
-	func preferredVariant(in group: DeviceGroup, currentDeviceID: String?) -> Device {
-		if let currentDeviceID, let current = group.variant(id: currentDeviceID) {
-			return current
-		}
-		if let owned = group.variants.first(where: { isOwned($0, currentDeviceID: currentDeviceID) }) {
-			return owned
-		}
-		return group.primary
 	}
 
 	func toggleOwned(for device: Device, currentDeviceID: String?, in context: ModelContext) {

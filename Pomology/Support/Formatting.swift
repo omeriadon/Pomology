@@ -39,38 +39,6 @@ struct SpecFormatter {
 		}
 	}
 
-	func plain(rowID: String, for group: DeviceGroup) -> String {
-		let rows = uniqueRows(rowID: rowID, for: group)
-		guard rows.count > 1 else { return plain(rows.first ?? nil) }
-		return rows.map { plain($0) }.joined(separator: " / ")
-	}
-
-	func text(rowID: String, for group: DeviceGroup) -> Text {
-		let rows = uniqueRows(rowID: rowID, for: group)
-		guard rows.count > 1 else { return text(rows.first ?? nil) }
-		var result = Text(verbatim: "")
-		for (index, row) in rows.enumerated() {
-			if index > 0 {
-				result = Text("\(result)\(Text(verbatim: " / ").foregroundStyle(.tertiary))")
-			}
-			result = Text("\(result)\(text(row))")
-		}
-		return result
-	}
-
-	private func uniqueRows(rowID: String, for group: DeviceGroup) -> [SpecRow?] {
-		var seen = Set<String>()
-		var result: [SpecRow?] = []
-		for variant in group.variants {
-			let row = catalogue.row(rowID, for: variant)
-			let formatted = plain(row)
-			if seen.insert(formatted).inserted {
-				result.append(row)
-			}
-		}
-		return result
-	}
-
 	private func pieces(_ row: SpecRow?) -> [Piece] {
 		guard let row, row.isKnown else { return [Piece(text: "—")] }
 		let property = row.property

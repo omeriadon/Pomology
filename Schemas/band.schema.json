@@ -1,0 +1,268 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "band.schema.json",
+	"title": "Band family as the Bandbreite chart shows it",
+	"description": "Written by Tools/extract_bands.py. Never edit by hand. null means the chart doesn't say, never no.",
+	"type": "object",
+	"properties": {
+		"source": {
+			"const": "bandbreite"
+		},
+		"order": {
+			"type": "integer",
+			"minimum": 0,
+			"description": "Where the family comes on the chart, in reading order."
+		},
+		"maker": {
+			"enum": [
+				"apple",
+				"nike",
+				"hermes"
+			]
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"section": {
+			"type": [
+				"string",
+				"null"
+			],
+			"description": "The page heading the family sits under, verbatim."
+		},
+		"wordmark": {
+			"enum": [
+				"Apple Watch",
+				"Apple Watch | Nike",
+				"Apple Watch | Hermès",
+				"Apple Watch Edition",
+				null
+			],
+			"description": "The logo line printed over the family's name."
+		},
+		"description": {
+			"type": "string",
+			"minLength": 1
+		},
+		"notes": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			}
+		},
+		"caseSizes": {
+			"$ref": "#/$defs/caseSizes"
+		},
+		"count": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "The number of band cards visibly assigned to this family."
+		},
+		"bands": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"$ref": "#/$defs/band"
+			}
+		}
+	},
+	"required": [
+		"source",
+		"order",
+		"maker",
+		"name",
+		"section",
+		"wordmark",
+		"description",
+		"notes",
+		"caseSizes",
+		"count",
+		"bands"
+	],
+	"additionalProperties": false,
+	"$defs": {
+		"caseSizes": {
+			"type": [
+				"array",
+				"null"
+			],
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "integer",
+				"minimum": 30,
+				"maximum": 60
+			}
+		},
+		"band": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "string",
+					"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+				},
+				"name": {
+					"type": "string",
+					"minLength": 1
+				},
+				"subtitle": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"season": {
+					"description": "null where the chart prints the placeholder \"Season/Year\".",
+					"enum": [
+						"Spring",
+						"Summer",
+						"Fall",
+						"Winter",
+						null
+					]
+				},
+				"year": {
+					"type": [
+						"integer",
+						"null"
+					],
+					"minimum": 2015
+				},
+				"models": {
+					"type": [
+						"array",
+						"null"
+					],
+					"minItems": 1,
+					"items": {
+						"type": "string",
+						"pattern": "^(H[0-9A-Z]{10}|[A-Z0-9]{5}t?)$"
+					}
+				},
+				"sizeCount": {
+					"type": [
+						"integer",
+						"null"
+					],
+					"minimum": 1,
+					"description": "Printed instead of model numbers when the band comes in several lengths."
+				},
+				"caseSizes": {
+					"$ref": "#/$defs/caseSizes",
+					"description": "Size pills on this band's own card."
+				},
+				"symbols": {
+					"type": "array",
+					"uniqueItems": true,
+					"items": {
+						"enum": [
+							"activity-rings",
+							"apple-watch-edition-series-2",
+							"apple-watch-edition-series-3",
+							"apple-watch-edition-series-5",
+							"circled-plus",
+							"hermes-logo",
+							"nike-swoosh",
+							"nikelab",
+							"pride-circle",
+							"product-red",
+							"squiggle",
+							"star",
+							"watch-outline",
+							"watch-outline-with-clock",
+							"watch-outline-with-extra-strap",
+							"watch-outline-with-extra-strap-and-clock"
+						]
+					}
+				},
+				"award": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"dotColours": {
+					"type": [
+						"array",
+						"null"
+					],
+					"minItems": 1,
+					"items": {
+						"type": "string",
+						"pattern": "^#[0-9A-F]{6}$"
+					},
+					"description": "The coloured dots on the card, top first."
+				},
+				"carbonNeutral": {
+					"enum": [
+						true,
+						null
+					]
+				},
+				"hermesStoreOnly": {
+					"enum": [
+						true,
+						null
+					],
+					"description": "The chart's asterisk: introduced only in Hermès stores."
+				},
+				"image": {
+					"type": [
+						"string",
+						"null"
+					],
+					"description": "The name of the imageset. null when the chart only draws a placeholder."
+				},
+				"storeFinish": {
+					"type": [
+						"string",
+						"null"
+					],
+					"description": "The id of the part's finish for the same colour, so it's only shown once."
+				},
+				"page": {
+					"type": ["object", "null"],
+					"properties": {
+						"url": {"type": "string", "pattern": "^https://bands\\.bandbreite\\.watch/"},
+						"name": {"type": "string", "minLength": 1},
+						"family": {"type": "string", "minLength": 1},
+						"gallery": {"type": "array", "items": {"type": "string", "pattern": "^https://images\\.bandbreite\\.watch/"}},
+						"galleryAlt": {"type": "array", "items": {"type": "string"}},
+						"caseSizes": {"$ref": "#/$defs/caseSizes"},
+						"introduced": {"type": ["string", "null"]},
+						"colorGroup": {"type": ["string", "null"]},
+						"fit": {"type": ["string", "null"]},
+						"material": {"type": ["string", "null"]},
+						"price": {"type": ["string", "null"]},
+						"description": {"type": ["string", "null"]},
+						"discontinued": {"type": ["boolean", "null"]},
+						"modelNumbers": {"type": "object", "additionalProperties": {"type": "string"}},
+						"additionalDetails": {"type": "object", "additionalProperties": {"type": "string"}}
+					},
+					"required": ["url", "name", "family", "gallery", "galleryAlt", "caseSizes", "introduced", "colorGroup", "fit", "material", "price", "description", "discontinued", "modelNumbers", "additionalDetails"],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"id",
+				"name",
+				"subtitle",
+				"season",
+				"year",
+				"models",
+				"sizeCount",
+				"caseSizes",
+				"symbols",
+				"award",
+				"dotColours",
+				"carbonNeutral",
+				"hermesStoreOnly",
+				"image",
+				"storeFinish"
+			],
+			"additionalProperties": false
+		}
+	}
+}

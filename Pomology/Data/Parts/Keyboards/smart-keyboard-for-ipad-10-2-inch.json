@@ -1,0 +1,214 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "smart-keyboard-for-ipad-10-2-inch",
+	"type": "keyboard",
+	"name": "Smart Keyboard (10.2-inch)",
+	"summary": "Folding keyboard and cover for the 10.2-inch iPad, with no trackpad.",
+	"sources": {
+		"apple-announcement": {
+			"title": "Apple introduces new version of the most popular iPad starting at RRP A$529 inc. GST",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/apple-introduces-new-version-of-the-most-popular-ipad-starting-at-329/",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement-2017": {
+			"title": "iPad Pro, in 10.5-inch and 12.9-inch models, introduces the world's most advanced display and breakthrough performance",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/ipad-pro-10-5-and-12-9-inch-models-introduces-worlds-most-advanced-display-breakthrough-performance/",
+			"checked": "2026-12-14"
+		},
+		"apple-support": {
+			"title": "Connect and use your Smart Keyboard Folio or Smart Keyboard with your iPad",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108361",
+			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"trackpad": {
+			"value": false,
+			"note": "Apple's first iPad keyboard with a trackpad is the Magic Keyboard for iPad Pro (2020), so this one has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"trackpadHaptics": {
+			"value": false,
+			"note": "It has no trackpad.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"functionRow": {
+			"value": false,
+			"note": "Apple's first iPad keyboard with a function row is the Magic Keyboard for iPad Pro (M4), so this one has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"backlitKeys": {
+			"value": false,
+			"note": "Apple's first iPad keyboard with backlit keys is the Magic Keyboard for iPad Pro (2020), so this one has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"passThroughCharging": {
+			"value": false,
+			"note": "It has no port of its own to charge the iPad through. Apple's first iPad keyboard with one is the Magic Keyboard for iPad Pro (2020).",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"keyboardScreenSize": {
+			"value": 10.2,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The Smart Keyboard is a full-size keyboard that connects to the 10.2-inch iPad with the Smart Connector."
+				}
+			]
+		},
+		"keyboardConnection": {
+			"value": "Smart Connector",
+			"evidence": [
+				{
+					"source": "apple-support",
+					"quote": "Connect your Smart Keyboard to your compatible iPad with the Smart Connector"
+				}
+			]
+		},
+		"keyboardLanguages": {
+			"value": null,
+			"note": "Apple's pages don't list the layouts sold in Australia."
+		},
+		"keyTravel": {
+			"value": null,
+			"note": "Apple's pages don't give it."
+		},
+		"keyboardHinge": {
+			"value": "Folds into a triangle",
+			"evidence": [
+				{
+					"source": "apple-support",
+					"quote": "Fold the Smart Keyboard into a triangle with the keyboard in front of your iPad"
+				}
+			]
+		},
+		"keyboardViewingAngles": {
+			"value": "One angle",
+			"note": "The iPad sits in the groove above the number keys.",
+			"evidence": [
+				{
+					"source": "apple-support",
+					"quote": "To use the keyboard, your iPad needs to be in the groove above the number keys and folded in the type position."
+				}
+			]
+		},
+		"keyboardDetachable": {
+			"value": false,
+			"note": "The keyboard folds into the cover, so there's no separate back cover to leave on the iPad.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "easily foldable into a protective Smart Cover"
+				}
+			]
+		},
+		"keyboardMaterial": {
+			"value": null,
+			"note": "Apple's pages don't say what it's made of."
+		},
+		"keyboardHeight": {
+			"value": null,
+			"note": "Apple's pages don't publish it."
+		},
+		"keyboardWidth": {
+			"value": null,
+			"note": "Apple's pages don't publish it."
+		},
+		"keyboardDepth": {
+			"value": null,
+			"note": "Apple's pages don't publish it."
+		},
+		"productAnnounced": {
+			"value": "2019-09-11",
+			"note": "Australian date. It was 10 September in the US.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 11 September 2019"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2019-09-30",
+			"note": "Apple gave one date for the iPad it shipped with.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "in stores starting Monday, 30 September"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 235
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "It is available for purchase separately for RRP A$235 inc. GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": null,
+			"note": "Apple's pages don't publish it."
+		},
+		"productModelNumbers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't give them."
+		}
+	},
+	"finishes": [
+		{
+			"id": "charcoal-grey",
+			"name": "Charcoal Grey",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "The Smart Keyboard is available in charcoal grey"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Charcoal Grey",
+			"asset": "Devices/Keyboards/Smart Keyboard (10.2-inch)/Charcoal Grey"
+		}
+	]
+}

@@ -23,6 +23,18 @@
 			"url": "https://support.apple.com/en-au/111842",
 			"checked": "2026-12-13"
 		},
+		"apple-keyboards-guide": {
+			"title": "iPad Magic Keyboard and Smart Keyboard",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/guide/ipad/ipad-magic-keyboard-and-smart-keyboard-ipad4b92bd12/ipados",
+			"checked": "2026-12-14"
+		},
+		"apple-magic-keyboard": {
+			"title": "Magic Keyboard for iPad 11-inch - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111910",
+			"checked": "2026-12-14"
+		},
 		"apple-announcement": {
 			"title": "Apple introduces next-generation iPad Pro, supercharged by the M2 chip",
 			"publisher": "Apple",
@@ -35,6 +47,12 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
+		"apple-pencil-compatibility": {
+			"title": "Apple Pencil compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108937",
+			"checked": "2026-12-14"
+		},
 		"apple-pencils": {
 			"title": "Apple Pencil",
 			"publisher": "Apple",
@@ -46,6 +64,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
 			"checked": "2026-12-13"
+		},
+		"apple-ipados": {
+			"title": "iPad models compatible with iPadOS 27",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
+			"checked": "2026-12-14"
 		},
 		"apple-ipados-26": {
 			"title": "iPad models compatible with iPadOS 26",
@@ -504,13 +528,21 @@
 		},
 		"pencils": {
 			"value": [
+				"apple-pencil-2nd-generation",
 				"apple-pencil-usb-c"
 			],
-			"note": "Also works with Apple Pencil (2nd generation), which isn't catalogued yet.",
 			"evidence": [
 				{
 					"source": "apple-pencils",
 					"quote": "iPad Pro 11-inch (1st-4th generation)"
+				},
+				{
+					"source": "apple-pencil-compatibility",
+					"quote": "you can use Apple Pencil (2nd generation) only with these iPad models"
+				},
+				{
+					"source": "apple-pencil-compatibility",
+					"quote": "iPad Pro 11-inch (1st, 2nd, 3rd or 4th generation)"
 				}
 			]
 		},
@@ -533,6 +565,22 @@
 				}
 			]
 		},
+		"keyboards": {
+			"value": [
+				"magic-keyboard-for-ipad-pro-11-inch-a12z",
+				"smart-keyboard-folio-for-ipad-pro-11-inch-a12x"
+			],
+			"evidence": [
+				{
+					"source": "apple-magic-keyboard",
+					"quote": "iPad Pro 11-inch (4th generation)"
+				},
+				{
+					"source": "apple-keyboards-guide",
+					"quote": "(1st, 2nd, 3rd, and 4th generation)"
+				}
+			]
+		},
 		"launchOS": {
 			"value": "iPadOS 16",
 			"note": "Shipped with iPadOS 16.",
@@ -544,15 +592,14 @@
 			]
 		},
 		"latestOS": {
-			"value": "iPadOS 26",
-			"note": "Apple's iPadOS 27 list leaves this iPad out.",
+			"value": "iPadOS 27",
 			"evidence": [
 				{
-					"source": "apple-ipados-26",
-					"quote": "iPad models compatible with iPadOS 26"
+					"source": "apple-ipados",
+					"quote": "iPad models compatible with iPadOS 27"
 				},
 				{
-					"source": "apple-ipados-26",
+					"source": "apple-ipados",
 					"quote": "iPad Pro 11-inch (4th generation)"
 				}
 			]
@@ -606,8 +653,8 @@
 				},
 				"resolution": {
 					"value": [
-						2388,
-						1668
+						1668,
+						2388
 					],
 					"evidence": [
 						{

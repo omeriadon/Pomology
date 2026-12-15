@@ -1,50 +1,18 @@
 import SwiftUI
 
+/// The More section of the wide sidebar: Settings and About. Narrow windows reach them from All.
 struct MoreView: View {
-	var selection: Binding<Route?>?
+	var selection: Binding<Route?>
 
 	var body: some View {
-		Group {
-			if let selection {
-				List(selection: selection) {
-					Label("Settings", systemImage: "gearshape")
-						.tag(Route.settings)
-					Label("About", systemImage: "info.circle")
-						.tag(Route.about)
-				}
-			} else {
-				List {
-					Section {
-						NavigationLink {
-							ChipsView()
-						} label: {
-							Label("Chips", systemImage: "cpu")
-						}
-						NavigationLink {
-							AccessoriesView()
-						} label: {
-							Label("Accessories", systemImage: "puzzlepiece")
-						}
-					}
-					Section {
-						NavigationLink {
-							SettingsView()
-						} label: {
-							Label("Settings", systemImage: "gearshape")
-						}
-						NavigationLink {
-							AboutView()
-						} label: {
-							Label("About", systemImage: "info.circle")
-						}
-					}
-				}
-			}
+		List(selection: selection) {
+			Label("Settings", systemImage: "gearshape")
+				.tag(Route.settings)
+			Label("About", systemImage: "info.circle")
+				.tag(Route.about)
 		}
 		.scrollContentBackground(.hidden)
-		.listStyle(.inset)
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.navigationTitle("More")
-		.toolbarTitleDisplayMode(.inline)
+		.toolbarTitleView("More")
 	}
 }

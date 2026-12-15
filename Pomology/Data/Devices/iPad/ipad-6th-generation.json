@@ -21,6 +21,18 @@
 		}
 	],
 	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new 9.7-inch iPad with Apple Pencil support",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/03/apple-introduces-new-9-7-inch-ipad-with-apple-pencil-support",
+			"checked": "2026-12-14"
+		},
 		"apple-specs": {
 			"title": "iPad (6th generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -136,22 +148,22 @@
 	],
 	"specs": {
 		"announced": {
-			"value": "2018-03-27",
-			"note": "US date. Apple's Australian announcement is no longer online.",
+			"value": "2018-03-28",
+			"note": "Australian date. The US announcement was on 27 March.",
 			"evidence": [
 				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
+					"source": "apple-announcement",
+					"quote": "PRESS RELEASE 28 March 2018"
 				}
 			]
 		},
 		"released": {
-			"value": "2018-03-27",
-			"note": "EveryMac gives this one date for the introduction. Apple's Australian announcement is no longer online and gives no separate release date.",
+			"value": "2018-03-28",
+			"note": "Apple opened orders on this date and said deliveries would start that week.",
 			"evidence": [
 				{
-					"source": "everymac",
-					"quote": "Introduction Date: March 27, 2018"
+					"source": "apple-announcement",
+					"quote": "iPad is available to order today and starts delivering to customers and arriving in stores later this week"
 				}
 			]
 		},
@@ -168,14 +180,11 @@
 			"value": {
 				"AUD": 469
 			},
+			"note": "32GB Wi-Fi model.",
 			"evidence": [
 				{
-					"source": "apple-announcement-au",
-					"quote": "starts at an Apple retail price of RRP A$469 inc. GST for the 32GB with Wi-Fi model"
-				},
-				{
-					"source": "everymac-au-prices",
-					"quote": "iPad 9.7\" 6th Gen (Wi-Fi Only) A$469, A$599"
+					"source": "apple-announcement",
+					"quote": "RRP A$469 inc. GST for the 32GB with Wi-Fi model"
 				}
 			]
 		},
@@ -183,14 +192,11 @@
 			"value": {
 				"AUD": 669
 			},
+			"note": "32GB Wi-Fi + Cellular model.",
 			"evidence": [
 				{
-					"source": "apple-announcement-au",
+					"source": "apple-announcement",
 					"quote": "RRP A$669 inc. GST for the 32GB Wi-Fi + Cellular model"
-				},
-				{
-					"source": "everymac-au-prices",
-					"quote": "iPad 9.7\" 6th Gen (Wi-Fi/Cellular) A$669, A$799"
 				}
 			]
 		},
@@ -561,6 +567,16 @@
 				}
 			]
 		},
+		"keyboards": {
+			"value": [],
+			"note": "Apple's tech specs page lists only a Lightning connector, with no Smart Connector, so no Apple Smart Keyboard fits this iPad.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connector Lightning"
+				}
+			]
+		},
 		"launchOS": {
 			"value": "iOS 11",
 			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
@@ -624,8 +640,8 @@
 				},
 				"resolution": {
 					"value": [
-						2048,
-						1536
+						1536,
+						2048
 					],
 					"evidence": [
 						{
@@ -654,8 +670,13 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple gives no brightness figure for this iPad."
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-compare",
+							"quote": "SDR brightness: 500 nits max"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -688,11 +709,10 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad (9th generation) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
 						}
 					]
 				},

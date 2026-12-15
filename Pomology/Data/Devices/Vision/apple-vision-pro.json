@@ -1,0 +1,431 @@
+{
+	"$schema": "../../../../Schemas/vision.schema.json",
+	"kind": "device",
+	"id": "apple-vision-pro",
+	"category": "vision",
+	"name": "Apple Vision Pro",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Vision/Apple Vision Pro/Silver",
+			"note": "Apple's photo of the current model. The first Apple Vision Pro looks the same, so both generations show this one."
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Vision Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/117810",
+			"checked": "2026-12-14"
+		},
+		"apple-product": {
+			"title": "Apple Vision Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-vision-pro/",
+			"checked": "2026-12-14"
+		},
+		"apple-newsroom": {
+			"title": "Apple Vision Pro is available to pre-order in Australia",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/06/apple-vision-pro-is-available-to-pre-order",
+			"checked": "2026-12-14"
+		},
+		"apple-announcement": {
+			"title": "Introducing Apple Vision Pro: Apple's first spatial computer",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/introducing-apple-vision-pro",
+			"checked": "2026-12-14"
+		},
+		"apple-band": {
+			"title": "How to remove or attach your Apple Vision Pro head band",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118499",
+			"checked": "2026-12-14"
+		},
+		"wikipedia": {
+			"title": "Apple Vision Pro",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Vision_Pro",
+			"checked": "2026-12-14"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "visionpro",
+			"text": "Apple's first spatial computer, run with your eyes, hands and voice"
+		},
+		{
+			"symbol": "eye",
+			"text": "EyeSight shows the people around you when you're using apps"
+		},
+		{
+			"symbol": "cpu",
+			"text": "M2 works with the R1 chip, which shows the world in 12 milliseconds"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "The external battery gives up to 2 hours of general use"
+		},
+		{
+			"symbol": "camera",
+			"text": "A stereoscopic camera records spatial photos and video"
+		}
+	],
+	"notes": "Apple announces no dimensions and never names the colour. Adon confirmed the measurements and the silver finish.",
+	"specs": {
+		"announced": {
+			"value": "2023-06-05",
+			"note": "The date on Apple's Australian press release. It was announced at WWDC in the US on the same day.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "05 June 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2024-07-12",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "beginning Friday, July 12"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 5999
+			},
+			"note": "For 256GB. The Australian release announced one starting price.",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "RRP A$5,999 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 89,
+			"note": "8.9 cm tall. Apple publishes no dimensions for Apple Vision Pro. Adon confirmed 8.9 × 15.9 × 24.8 cm, in the order height, width and depth.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "8.9 × 15.9 × 24.8 cm"
+				}
+			]
+		},
+		"width": {
+			"value": 159,
+			"note": "15.9 cm wide. Apple publishes no dimensions for Apple Vision Pro. Adon confirmed 8.9 × 15.9 × 24.8 cm, in the order height, width and depth.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "8.9 × 15.9 × 24.8 cm"
+				}
+			]
+		},
+		"depth": {
+			"value": 248,
+			"note": "24.8 cm deep. Apple publishes no dimensions for Apple Vision Pro. Adon confirmed 8.9 × 15.9 × 24.8 cm, in the order height, width and depth.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "8.9 × 15.9 × 24.8 cm"
+				}
+			]
+		},
+		"weight": {
+			"value": 600,
+			"note": "Apple gives 600–650 g, because the Light Seal and the band change it. 650 g is the heaviest. The battery is separate and weighs 353 g.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "600–650 g (21.2–22.9 ounces)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminum in the frame and battery enclosure"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Digital Crown"
+			],
+			"note": "Apple also lists a top button, which isn't one of the catalogue's options.",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Press the Digital Crown to bring up the Home View"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "Optic ID",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Iris‑based biometric authentication"
+				}
+			]
+		},
+		"chip": {
+			"value": "m2",
+			"variant": "8-core-cpu-10-core-gpu",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8‑core CPU with four performance cores and four efficiency cores"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "10‑core GPU"
+				}
+			]
+		},
+		"coProcessor": {
+			"value": "r1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple R1 Chip"
+				}
+			]
+		},
+		"eyesight": {
+			"value": true,
+			"note": "Apple's product page now describes the M5 model, which keeps EyeSight from the first generation.",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "EyeSight lets those nearby know when you're using apps or fully immersed in an experience."
+				}
+			]
+		},
+		"straps": {
+			"value": [
+				"Solo Knit Band",
+				"Dual Loop Band",
+				"Dual Knit Band"
+			],
+			"note": "It came with the Solo Knit Band and the Dual Loop Band. The Dual Knit Band arrived with the M5 model and fits this one too.",
+			"evidence": [
+				{
+					"source": "apple-band",
+					"quote": "Apple Vision Pro (M2) included the Solo Knit Band and Dual Loop Band"
+				},
+				{
+					"source": "apple-band",
+					"quote": "All three bands can also be purchased separately"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				256,
+				512,
+				1024
+			],
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "with 256GB, 512GB, and 1TB storage capacities"
+				}
+			]
+		},
+		"ram": {
+			"value": 16,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16GB unified memory"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 2.5,
+			"note": "Apple also gives up to 2 hours of general use.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video watching up to 2.5 hours"
+				}
+			]
+		},
+		"microphones": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Six‑mic array with directional beamforming"
+				}
+			]
+		},
+		"spatialAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi‑Fi 6 (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			]
+		},
+		"lidar": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "LiDAR Scanner"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2117"
+			],
+			"note": "Apple doesn't publish model numbers for Apple Vision Pro. Adon confirmed this one.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "A2117 for the original M2 model"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "display",
+			"name": "Display",
+			"specs": {
+				"resolution": {
+					"value": [
+						3660,
+						3200
+					],
+					"note": "For one eye. Apple gives 23 million pixels for the two displays together.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "3,660 × 3,200 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 3386,
+					"note": "For one eye.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "3,386 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 100,
+					"note": "Apple also supports 90Hz and 96Hz.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Supported refresh rates: 90 Hz, 96 Hz, 100 Hz"
+						}
+					]
+				},
+				"antireflective": {
+					"value": false,
+					"note": "The display has no antireflective coating. Apple lists none.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "no antireflective coating"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "92% DCI‑P3"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "main",
+			"name": "Main",
+			"specs": {
+				"megapixels": {
+					"value": 6.5,
+					"note": "Apple calls it 6.5 stereo megapixels, for the pair of cameras together.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6.5 stereo megapixels"
+						}
+					]
+				},
+				"cameraPosition": {
+					"value": "Front",
+					"note": "Apple calls it the main camera, not a front or rear one. It faces out from the front of the headset, away from the wearer.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Stereoscopic 3D main camera system"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "the color is silver"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Apple Vision Pro is a head-worn computer developed by Apple. It was announced on June 5, 2023, at Apple's Worldwide Developers Conference (WWDC) and was released first in the US, then in global territories throughout 2024. Apple Vision Pro uses 3D tracking and camera passthrough to give an augmented reality (also known as mixed reality) experience of the user's environment. Apple Vision Pro is Apple's first new major product category since the release of the Apple Watch in 2015.",
+		"url": "https://en.wikipedia.org/wiki/Apple_Vision_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1384555953"
+	}
+}

@@ -1,5 +1,4 @@
 import Defaults
-import SwiftData
 import SwiftUI
 
 /// The Devices tab in narrow windows. Wide windows pick the device type in the sidebar.
@@ -30,21 +29,20 @@ private struct DevicesContent: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
 	@Default(.devicesMode) private var mode
 
 	var body: some View {
 		@Bindable var browser = browser
 		let category = browser.category
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let devices = browser.results(in: catalogue, category: category)
 		ZStack {
 			ZStack {
 				switch mode {
 					case .list:
-						deviceContent(groups) { DeviceList(groups: groups) }
+						deviceContent(devices) { DeviceList(devices: devices) }
 							.transition(.blurOpacity)
 					case .table:
-						deviceContent(groups) { DeviceTable(groups: groups, category: category) }
+						deviceContent(devices) { DeviceTable(devices: devices, category: category) }
 							.transition(.blurOpacity)
 					case .compare:
 						CompareView(category: category)
@@ -64,8 +62,8 @@ private struct DevicesContent: View {
 		.haptic(.selection, trigger: mode)
 	}
 
-	@ViewBuilder private func deviceContent(_ groups: [DeviceGroup], @ViewBuilder content: () -> some View) -> some View {
-		if groups.isEmpty {
+	@ViewBuilder private func deviceContent(_ devices: [Device], @ViewBuilder content: () -> some View) -> some View {
+		if devices.isEmpty {
 			DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 		} else {
 			content()
@@ -103,37 +101,56 @@ private struct DevicesSortOrOptions: View {
 struct DeviceCategoryContentColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
 	@Default(.devicesMode) private var mode
 	let category: DeviceCategory
 	@Binding var selection: Route?
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
+		let devices = browser.results(in: catalogue, category: category)
 		Group {
-			if groups.isEmpty {
+			if devices.isEmpty {
 				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 			} else {
-				DeviceList(groups: groups, selection: $selection)
+				DeviceList(devices: devices, selection: $selection)
 			}
 		}
 		#if os(iOS)
 		// Left out on Mac: the title becomes its own toolbar group, with a divider after it.
-		.navigationTitle(category.title)
+		.toolbarTitleView(category.title)
+
 		#endif
 		.toolbarTitleDisplayMode(.inline)
-		// One search field for the whole window. A second one anywhere in the split view makes AppKit
-		// throw "already contains an item with the identifier com.apple.SwiftUI.search".
-		.searchable(
-			text: mode == .compare ? $browser.compareSearch : $browser.search,
-			prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
-		)
-		.toolbar {
-			ToolbarItemGroup(placement: .primaryAction) {
-				FilterMenu(category: category)
-				SortMenu()
-			}
+		.modifier(DeviceListChrome(category: category, mode: mode, enabled: true))
+	}
+}
+
+/// The search field, filter and sort. Sits on the list column, or on the detail column when table and
+/// compare fill the window without one.
+private struct DeviceListChrome: ViewModifier {
+	@Environment(Browser.self) private var browser
+	let category: DeviceCategory
+	let mode: DevicesMode
+	let enabled: Bool
+
+	func body(content: Content) -> some View {
+		if enabled {
+			@Bindable var browser = browser
+			content
+				// One search field for the whole window. A second one anywhere in the split view makes AppKit
+				// throw "already contains an item with the identifier com.apple.SwiftUI.search".
+				.searchable(
+					text: mode == .compare ? $browser.compareSearch : $browser.search,
+					prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
+				)
+				.toolbar {
+					ToolbarItemGroup(placement: .primaryAction) {
+						FilterMenu(category: category)
+						SortMenu()
+					}
+				}
+		} else {
+			content
 		}
 	}
 }
@@ -142,16 +159,17 @@ struct DeviceCategoryDetailColumn: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
 	@Default(.devicesMode) private var mode
 	@State private var path = NavigationPath()
 	let category: DeviceCategory
 	@Binding var selection: Route?
+	/// False when table or compare fill the window, so this column also carries the search and filter.
+	var hasListColumn = true
 
 	var body: some View {
 		@Bindable var browser = browser
-		let groups = browser.results(in: catalogue, saved: saved, category: category)
-		let selected = resolvedDevice(in: groups)
+		let devices = browser.results(in: catalogue, category: category)
+		let selected = resolvedDevice(in: devices)
 		NavigationStack(path: $path) {
 			ZStack {
 				switch mode {
@@ -159,21 +177,25 @@ struct DeviceCategoryDetailColumn: View {
 						Group {
 							if let selected {
 								DeviceView(device: selected)
-									.id(catalogue.group(selected.id)?.id ?? selected.id)
+									.id(selected.id)
 							} else {
 								ContentUnavailableView("Select a Device", systemImage: category.symbol)
 							}
 						}
 						.transition(.blurOpacity)
 					case .table:
-						DeviceTable(groups: groups, category: category)
-							.navigationTitle(category.title)
-							.toolbarTitleDisplayMode(.inline)
-							.transition(.blurOpacity)
+						Group {
+							if devices.isEmpty {
+								DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
+							} else {
+								DeviceTable(devices: devices, category: category)
+							}
+						}
+						.toolbarTitleView(category.title)
+						.transition(.blurOpacity)
 					case .compare:
 						CompareView(category: category)
-							.navigationTitle("Compare")
-							.toolbarTitleDisplayMode(.inline)
+							.toolbarTitleView("Compare")
 							.toolbar {
 								ToolbarItemGroup(placement: .primaryAction) {
 									CompareAddMenu(category: category)
@@ -188,6 +210,7 @@ struct DeviceCategoryDetailColumn: View {
 			.toolbar {
 				DeviceModePicker(mode: $mode)
 			}
+			.modifier(DeviceListChrome(category: category, mode: mode, enabled: !hasListColumn))
 			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 		.haptic(.selection, trigger: mode)
@@ -198,15 +221,11 @@ struct DeviceCategoryDetailColumn: View {
 		}
 	}
 
-	private func resolvedDevice(in groups: [DeviceGroup]) -> Device? {
-		let currentDeviceID = catalogue.currentDevice?.id
-		if case let .device(id) = selection, let group = catalogue.group(id), group.category == category.rawValue {
-			if id != group.primary.id, let exact = group.variant(id: id) {
-				return exact
-			}
-			return saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
+	private func resolvedDevice(in devices: [Device]) -> Device? {
+		if case let .device(id) = selection, let device = catalogue.device(id), device.category == category.rawValue {
+			return device
 		}
-		return groups.first.map { saved.preferredVariant(in: $0, currentDeviceID: currentDeviceID) }
+		return devices.first
 	}
 }
 
@@ -345,8 +364,6 @@ private struct SortMenu: View {
 	private static let options = [
 		SpecComparator(rowID: "released", order: .reverse),
 		SpecComparator(rowID: "released", order: .forward),
-		SpecComparator(rowID: "name", order: .forward),
-		SpecComparator(rowID: "name", order: .reverse),
 	]
 
 	@Environment(Browser.self) private var browser
@@ -363,12 +380,7 @@ private struct SortMenu: View {
 	}
 
 	private func title(_ comparator: SpecComparator?) -> String {
-		switch (comparator?.rowID, comparator?.order) {
-			case ("released", .reverse): "Newest First"
-			case ("released", _): "Oldest First"
-			case ("name", .forward): "Name (A–Z)"
-			default: "Name (Z–A)"
-		}
+		comparator?.order == .forward ? "Oldest First" : "Newest First"
 	}
 }
 
@@ -406,24 +418,11 @@ private struct FilterMenu: View {
 	let category: DeviceCategory
 
 	var body: some View {
-		@Bindable var browser = browser
-		let categoryDevices = catalogue.devices(in: category)
-		let chipIDs = Set(categoryDevices.compactMap(\.chipID))
+		let families = category.orderedFamilies(Set(catalogue.devices(in: category).map(\.family)))
 		Menu {
-			Toggle("Devices I Own", systemImage: "checkmark.seal", isOn: $browser.ownedOnly)
-			Menu("Year", systemImage: "calendar") {
-				ForEach(Set(categoryDevices.compactMap(\.year)).sorted(by: >), id: \.self) { year in
-					Toggle(String(year), isOn: membership(of: year, in: \.years))
-				}
-			}
-			Menu("Chip", systemImage: "cpu") {
-				ForEach(catalogue.parts(.chip).filter { chipIDs.contains($0.id) }) { chip in
-					Toggle(chip.name, isOn: membership(of: chip.id, in: \.chips))
-				}
-			}
-			Menu("Features", systemImage: "checklist") {
-				ForEach(catalogue.properties.filter { $0.type == .boolean && $0.scope == .device && $0.applies(to: category.rawValue) }) { property in
-					Toggle(property.label, isOn: membership(of: property.key, in: \.features))
+			Section("Family") {
+				ForEach(families, id: \.self) { family in
+					Toggle(category.familyTitle(family), isOn: membership(of: family))
 				}
 			}
 			if browser.isFiltering {
@@ -438,11 +437,11 @@ private struct FilterMenu: View {
 		#endif
 	}
 
-	private func membership<Value>(of value: Value, in set: ReferenceWritableKeyPath<Browser, Set<Value>>) -> Binding<Bool> {
+	private func membership(of family: String) -> Binding<Bool> {
 		Binding {
-			browser[keyPath: set].contains(value)
+			browser.families.contains(family)
 		} set: { isOn in
-			if isOn { browser[keyPath: set].insert(value) } else { browser[keyPath: set].remove(value) }
+			if isOn { browser.families.insert(family) } else { browser.families.remove(family) }
 		}
 	}
 }

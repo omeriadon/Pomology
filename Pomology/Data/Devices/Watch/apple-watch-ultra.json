@@ -8,7 +8,7 @@
 	"images": [
 		{
 			"finish": "Natural",
-			"value": "https://img.appledb.dev/device@main/Watch6,18/Titanium%20-%20Natural.png"
+			"asset": "Devices/Watch/Apple Watch Ultra/Natural"
 		}
 	],
 	"sources": {
@@ -354,11 +354,11 @@
 		},
 		"temperatureSensor": {
 			"value": true,
-			"note": "The tech specs page lists only the water temperature sensor; the announcement describes wrist temperature sensing.",
+			"note": "The tech specs page lists no temperature sensor, but the announcement describes it.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
-					"quote": "Temperature sensing also enables improved period predictions"
+					"quote": "features innovative new temperature-sensing capabilities"
 				}
 			]
 		},
@@ -409,11 +409,11 @@
 		},
 		"siren": {
 			"value": true,
-			"note": "The first Apple Watch Ultra introduced the siren. Adon's rule: a feature carries to every later device in its line.",
+			"note": "The tech specs page doesn't list it, but the announcement describes it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "An 86-decibel siren is designed for emergencies"
 				}
 			]
 		},
@@ -546,8 +546,8 @@
 				},
 				"resolution": {
 					"value": [
-						502,
-						410
+						410,
+						502
 					],
 					"evidence": [
 						{

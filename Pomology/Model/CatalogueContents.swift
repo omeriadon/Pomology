@@ -1,0 +1,32 @@
+import Foundation
+
+/// Every file of the bundled catalogue, read with the types the app shows.
+/// `Catalogue` uses this at launch, and so does `Tools/check_catalogue.swift`,
+/// so the check runs the app's own reading code instead of a copy of it.
+nonisolated struct CatalogueContents {
+	/// The one property list. A second one replaces the first, which the validator rules out.
+	var list = PropertyList(sections: [], properties: [])
+	var devices: [Device] = []
+	var parts: [String: Part] = [:]
+	var systems: [OperatingSystem] = []
+	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
+	var unreadable: [(file: URL, error: any Error)] = []
+	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
+	var unknown: [URL] = []
+
+	init(files: [URL], using decoder: JSONDecoder = JSONDecoder()) {
+		for file in files {
+			do {
+				switch try CatalogueRecord.decode(Data(contentsOf: file), using: decoder) {
+					case let .properties(list): self.list = list
+					case let .device(device): devices.append(device)
+					case let .part(part): parts[part.id] = part
+					case let .system(system): systems.append(system)
+					case .other: unknown.append(file)
+				}
+			} catch {
+				unreadable.append((file, error))
+			}
+		}
+	}
+}

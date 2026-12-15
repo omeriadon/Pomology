@@ -2,6 +2,7 @@
 // Run with: cd Tools && bun install && bun run validate
 import Ajv2020 from "ajv/dist/2020";
 import { Glob } from "bun";
+import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { checkSystems } from "./systems";
 
@@ -20,8 +21,11 @@ export async function loadCatalogue(): Promise<Files> {
 	return files;
 }
 
+/** Devices of a kind with their own shape, such as Apple Vision Pro. Every other device used device.schema.json. */
+const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
+
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "part", "system"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -32,7 +36,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	// A file with the wrong shape is reported, then left out of the deeper checks below.
 	const entries: [string, Json][] = [];
 	for (const [path, file] of Object.entries(files)) {
-		const check = ["properties", "device", "part", "system"].includes(file.kind) && ajv.getSchema(`${file.kind}.schema.json`);
+		const schema = file.kind === "device"
+			? deviceSchemas[file.category] ?? "device.schema.json"
+			: file.kind === "part"
+				? partSchemas[file.type] ?? "part.schema.json"
+				: `${file.kind}.schema.json`;
+		const check = ["properties", "device", "part", "system"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -139,10 +148,18 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			for (const finish of f.finishes ?? []) checkEvidence(`${path} finish ${finish.id}`, finish.evidence);
 			if (f.finishes && new Set(f.finishes.map((i: Json) => i.id)).size !== f.finishes.length) errors.push(`${path}: repeated id in a list`);
 			checkImages(path, f, errors);
+			checkAssets(path, (f.images ?? []).map((i: Json) => i.asset).filter(Boolean), errors);
+			// Apple Pencils, keyboards and every other stand-alone accessory are products, so each one has a photo.
+			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote"].includes(f.type) && !f.images?.length) {
+				errors.push(`${path}: no photo. An Apple Pencil, keyboard or other accessory needs one`);
+			}
+			if (f.type === "band") checkChart(path, f, errors, warnings);
 			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
-			if (["pencil", "keyboard", "band"].includes(f.type)) {
+			if (["pencil", "keyboard", "band", "airtag", "display", "remote"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
-				if (missing.length) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
+				// Families that only the chart knows have no store page to quote.
+				const chartOnly = f.chart && Object.keys(f.sources).join() === "bandbreite";
+				if (missing.length && !chartOnly) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
 				if (f.type !== "band") checkProduct(path, f, errors);
 			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
@@ -167,7 +184,6 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkAirPods(path, f, errors);
 		checkImages(path, f, errors);
 	}
-	checkSizeGroups(entries, byID, errors);
 	checkSystems(entries, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
@@ -195,31 +211,52 @@ export function unknowns(files: Files): Map<string, string[]> {
 	return found;
 }
 
-/** Size options of the same device share one id and display name, with distinct size labels. */
-function checkSizeGroups(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
-	const groups = new Map<string, [string, Json][]>();
-	for (const entry of entries) {
-		const f = entry[1];
-		if (f.kind !== "device" || !f.sizeGroup) continue;
-		const list = groups.get(f.sizeGroup.id) ?? [];
-		list.push(entry);
-		groups.set(f.sizeGroup.id, list);
-	}
-	for (const [groupID, members] of groups) {
-		const existing = byID.get(groupID);
-		if (existing && existing.sizeGroup?.id !== groupID) {
-			errors.push(`${members[0][0]}: sizeGroup "${groupID}" collides with another record's id`);
+let assetNames: Set<string> | undefined;
+
+/** Every imageset's name as the app asks for it. A folder only adds to the name when it provides a namespace. */
+function assets(): Set<string> {
+	if (assetNames) return assetNames;
+	const catalogue = join(root, "Special/Assets.xcassets");
+	const namespaces = new Map<string, boolean>();
+	const namespaced = (folder: string) => {
+		if (!namespaces.has(folder)) {
+			let provides = false;
+			try {
+				provides = JSON.parse(readFileSync(join(catalogue, folder, "Contents.json"), "utf8")).properties?.["provides-namespace"] === true;
+			} catch {}
+			namespaces.set(folder, provides);
 		}
-		const categories = new Set(members.map(([, f]) => f.category));
-		const names = new Set(members.map(([, f]) => f.sizeGroup.name));
-		const labels = new Set<string>();
-		for (const [path, f] of members) {
-			if (categories.size > 1) errors.push(`${path}: sizeGroup "${groupID}" mixes categories`);
-			if (names.size > 1) errors.push(`${path}: sizeGroup "${groupID}" mixes names`);
-			if (labels.has(f.sizeGroup.label)) errors.push(`${path}: duplicate sizeGroup label "${f.sizeGroup.label}" in "${groupID}"`);
-			labels.add(f.sizeGroup.label);
-		}
+		return namespaces.get(folder)!;
+	};
+	assetNames = new Set();
+	for (const path of new Glob("**/*.imageset/Contents.json").scanSync(catalogue)) {
+		const parts = path.split("/").slice(0, -1);
+		const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
+		assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
 	}
+	return assetNames;
+}
+
+function checkAssets(path: string, names: string[], errors: string[]) {
+	for (const name of names) if (!assets().has(name)) errors.push(`${path}: no imageset called "${name}"`);
+}
+
+/** A band family's colours from the chart. */
+function checkChart(path: string, f: Json, errors: string[], warnings: string[]) {
+	const chart = f.chart;
+	if (!chart) return;
+	const fail = (message: string) => errors.push(`${path}: ${message}`);
+	if (!f.sources[chart.source]) fail(`no source called "${chart.source}"`);
+	if (chart.count !== chart.bands.length) fail(`counts ${chart.count} bands but contains ${chart.bands.length} cards`);
+	const ids = chart.bands.map((b: Json) => b.id);
+	if (new Set(ids).size !== ids.length) fail("two bands on the chart share an id");
+	const images = chart.bands.map((b: Json) => b.image).filter(Boolean);
+	if (new Set(images).size !== images.length) fail("two bands on the chart share an image");
+	checkAssets(path, images, errors);
+	const finishes = new Set((f.finishes ?? []).map((x: Json) => x.id));
+	const matched = chart.bands.map((b: Json) => b.storeFinish).filter(Boolean);
+	for (const id of matched) if (!finishes.has(id)) fail(`the chart matches "${id}", which isn't a finish`);
+	if (new Set(matched).size !== matched.length) fail("two bands on the chart match one finish");
 }
 
 /** The scopes a part's specs can use. Apple Pencils, keyboards and accessories are sold on their own, so they also take the "product" facts. */
@@ -229,6 +266,16 @@ const partScopes: Record<string, string[]> = {
 	keyboard: ["keyboard", "product"],
 	band: ["band"],
 	accessory: ["accessory", "product"],
+	airtag: ["airtag", "product"],
+	display: ["display", "product"],
+	remote: ["remote", "accessory", "product"],
+};
+
+/** The extra schema each kind of part has, beyond the part schema. */
+const partSchemas: Record<string, string> = {
+	airtag: "airtag.schema.json",
+	display: "display.schema.json",
+	remote: "remote.schema.json",
 };
 
 /** Catches Apple Pencil and keyboard values that have the right type but can't be right. */
@@ -237,7 +284,13 @@ function checkProduct(path: string, f: Json, errors: string[]) {
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 	if (value("productAnnounced") > value("productReleased")) fail("released before it was announced");
 	if (value("productReleased") > value("productDiscontinued")) fail("discontinued before it was released");
-	const [lightest, heaviest] = f.type === "pencil" ? [5, 50] : [100, 1000];
+	const ranges: Record<string, number[]> = {
+		pencil: [5, 50],
+		airtag: [5, 50],
+		remote: [20, 200],
+		display: [3000, 20000],
+	};
+	const [lightest, heaviest] = ranges[f.type] ?? [100, 1000];
 	if (value("productWeight") < lightest || value("productWeight") > heaviest) fail(`a weight of ${value("productWeight")} g isn't believable`);
 	if (value("trackpadHaptics") === true && value("trackpad") === false) fail("has a haptic trackpad but no trackpad");
 }
@@ -396,14 +449,18 @@ function checkAirPods(path: string, f: Json, errors: string[]) {
 	}
 }
 
-/** A device with photos has exactly one for each of its finishes. */
+/** A product with photos has exactly one for each of its finishes, or one with no finish when it has none. */
 function checkImages(path: string, f: Json, errors: string[]) {
 	if (!f.images) return;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 	const finishes = (f.finishes ?? []).map((x: Json) => x.name);
-	const images = f.images.map((x: Json) => x.finish);
+	const images = f.images.map((x: Json) => x.finish ?? null);
 	for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
-	for (const finish of images) if (!finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
+	for (const finish of images) {
+		if (finish && !finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
+		else if (!finish && finishes.length) fail("an image with no finish, but this has finishes");
+	}
+	if (!finishes.length && images.length > 1) fail("one image is enough when there are no finishes");
 	if (new Set(images).size !== images.length) fail("two images for one finish");
 }
 
@@ -421,7 +478,7 @@ function typeProblem(p: Json, value: Json): string | undefined {
 		choices: () => isList((v) => p.options.includes(v)),
 		date: () => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value).toISOString().startsWith(value),
 		money: () => value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length > 0 && Object.entries(value).every(([k, v]) => /^[A-Z]{3}$/.test(k) && isNumber(v)),
-		resolution: () => isList(isNumber) && value.length === 2 && value[0] >= value[1],
+		resolution: () => isList(isNumber) && value.length === 2 && value.every((side) => side > 0),
 		link: () => isText(value),
 		links: () => isList(isText),
 	};
@@ -453,6 +510,7 @@ function checkSense(path: string, f: Json, errors: string[]) {
 		homepod: [300, 3000],
 		appletv: [100, 400],
 		homeview: [200, 1500],
+		vision: [500, 1200],
 	};
 	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {

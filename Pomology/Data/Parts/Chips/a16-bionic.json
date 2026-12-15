@@ -1,0 +1,112 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a16-bionic",
+	"type": "chip",
+	"name": "A16 Bionic",
+	"summary": "Apple's chip with a 16-core Neural Engine. iPhone has a 6-core CPU and 5-core GPU, and iPad (A16) a 5-core CPU and 4-core GPU.",
+	"predecessor": "a15-bionic",
+	"sources": {
+		"apple-specs": {
+			"title": "iPhone 14 Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111849",
+			"checked": "2026-12-12"
+		},
+		"apple-compare": {
+			"title": "Compare iPhone models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/iphone/compare/",
+			"checked": "2026-12-12"
+		},
+		"apple-ipad": {
+			"title": "iPad (A16) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122240",
+			"checked": "2026-12-13"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16‑core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "5-core-cpu-4-core-gpu",
+			"name": "5-core CPU, 4-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-ipad",
+							"quote": "5-core CPU"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": null,
+					"note": "Apple's iPad (A16) page doesn't split the cores."
+				},
+				"gpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-ipad",
+							"quote": "4-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6-core-cpu-5-core-gpu",
+			"name": "6-core CPU, 5-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6‑core CPU with 2 performance and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "6‑core CPU with 2 performance and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5‑core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

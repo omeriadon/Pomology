@@ -1,0 +1,76 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a14-bionic",
+	"type": "chip",
+	"name": "A14 Bionic",
+	"summary": "Apple's chip with a 6-core CPU, 4-core GPU and 16-core Neural Engine, used in iPad (10th generation).",
+	"sources": {
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "iPad (10th generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111840",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-15"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "6-core CPU with 2 performance cores and 4 efficiency cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 4 efficiency",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "6-core CPU with 2 performance cores and 4 efficiency cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "4-core GPU"
+				}
+			]
+		},
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}
