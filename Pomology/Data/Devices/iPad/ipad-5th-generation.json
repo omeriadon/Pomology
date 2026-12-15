@@ -97,6 +97,18 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"apple-announcement-au": {
+			"title": "New 9.7-inch iPad Features Stunning Retina Display & Incredible Performance",
+			"publisher": "Apple Newsroom",
+			"url": "https://www.apple.com/au/newsroom/2017/03/21New-9-7-inch-iPad-Features-Stunning-Retina-Display-Incredible-Performance/",
+			"checked": "2026-12-15"
+		},
+		"everymac-au-prices": {
+			"title": "All MSRP Regular Full-Size iPad Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-regular-full-size-ipad-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -152,12 +164,34 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "EveryMac gives the US price only (US$329 for 32GB). Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 469
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement-au",
+					"quote": "starts at recommended retail price (RRP) A$469 inc. GST for the 32GB with Wi-Fi model"
+				},
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad 9.7\" 5th Gen (Wi-Fi Only) A$469, A$599"
+				}
+			]
 		},
 		"launchPriceCellular": {
-			"value": null,
-			"note": "EveryMac gives the US price only. Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 669
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement-au",
+					"quote": "RRP A$669 inc. GST for the 32GB Wi-Fi + Cellular model"
+				},
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad 9.7\" 5th Gen (Wi-Fi/Cellular) A$669, A$799"
+				}
+			]
 		},
 		"height": {
 			"value": 240,

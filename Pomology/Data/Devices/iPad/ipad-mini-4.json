@@ -103,6 +103,18 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"everymac-au-prices": {
+			"title": "All MSRP iPad mini Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-ipad-mini-prices-in-australia.html",
+			"checked": "2026-12-15"
+		},
+		"delimiter": {
+			"title": "Australia gets quite the raw deal in expensive Apple iPhone, TV, iPad launch",
+			"publisher": "Delimiter",
+			"url": "https://delimiter.com.au/2015/09/10/australia-gets-quite-the-raw-deal-in-expensive-apple-iphone-tv-ipad-launch/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -158,12 +170,32 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple's Australian announcement for this model is no longer online. EveryMac gives the US price, US$399 for the 16GB Wi-Fi model."
+			"value": {
+				"AUD": 569
+			},
+			"note": "For the 16GB Wi-Fi model.",
+			"evidence": [
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad mini 4 (Wi-Fi Only) A$569, A$699, A$829"
+				},
+				{
+					"source": "delimiter",
+					"quote": "the new iPad mini 4 will start at $569"
+				}
+			]
 		},
 		"launchPriceCellular": {
-			"value": null,
-			"note": "Apple's Australian announcement for this model is no longer online. EveryMac gives the US price, US$529 for the 16GB Wi-Fi + Cellular model."
+			"value": {
+				"AUD": 729
+			},
+			"note": "For the 16GB Wi-Fi + Cellular model. Only EveryMac gives it.",
+			"evidence": [
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad mini 4 (Wi-Fi/Cellular) A$729, A$859, A$989"
+				}
+			]
 		},
 		"height": {
 			"value": 203.2,

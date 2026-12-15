@@ -98,6 +98,18 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"apple-announcement-au": {
+			"title": "Apple introduces eighth-generation iPad with a huge jump in performance",
+			"publisher": "Apple Newsroom",
+			"url": "https://www.apple.com/au/newsroom/2020/09/apple-introduces-eighth-generation-ipad-with-a-huge-jump-in-performance/",
+			"checked": "2026-12-15"
+		},
+		"everymac-au-prices": {
+			"title": "All MSRP Regular Full-Size iPad Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-regular-full-size-ipad-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -153,12 +165,34 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "EveryMac gives the US price only (US$329 for 32GB). Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 499
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement-au",
+					"quote": "with a starting price of RRP A$499 inc. GST for the Wi-Fi model"
+				},
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad 10.2\" 8th Gen (Wi-Fi Only) A$499, A$649"
+				}
+			]
 		},
 		"launchPriceCellular": {
-			"value": null,
-			"note": "EveryMac gives the US price only. Apple's Australian announcement is no longer online."
+			"value": {
+				"AUD": 699
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement-au",
+					"quote": "RRP A$699 inc. GST for the Wi-Fi + Cellular model"
+				},
+				{
+					"source": "everymac-au-prices",
+					"quote": "iPad 10.2\" 8th Gen (Wi-Fi/Cellular, Global) A$699, A$849"
+				}
+			]
 		},
 		"height": {
 			"value": 250.6,
