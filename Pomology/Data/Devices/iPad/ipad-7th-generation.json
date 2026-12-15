@@ -98,6 +98,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
 			"checked": "2026-12-15"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -286,8 +292,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple names no modem, and no two sources name the exact part for this iPad."
+			"value": "intel-xmm7560",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "PMB9955 X-Gold 756"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",

@@ -112,6 +112,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
+		},
+		"ifixit-chip-id": {
+			"title": "iPad Pro 13-Inch Chip ID",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPad+Pro+13-Inch+Chip+ID/172901",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -316,8 +328,18 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name the cellular modem, and no second independent source names it."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. The Apple Wiki and iFixit's chip ID agree.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				},
+				{
+					"source": "ifixit-chip-id",
+					"quote": "Qualcomm SDX70M-000 Snapdragon X70 modem"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",

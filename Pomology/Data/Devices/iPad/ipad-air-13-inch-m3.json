@@ -106,6 +106,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -300,8 +306,14 @@
 			]
 		},
 		"modem": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name the modem."
+			"value": "snapdragon-x70",
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "SDX70M"
+				}
+			]
 		},
 		"wirelessChip": {
 			"value": "none",
