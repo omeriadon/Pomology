@@ -104,6 +104,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -449,8 +455,14 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives no USB speed for this iPad."
+			"value": 5,
+			"note": "Apple doesn't give it. Wikipedia lists it alongside the 10.5-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "Up to 5 Gbit/s transmission speeds (USB 3.0)"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",
