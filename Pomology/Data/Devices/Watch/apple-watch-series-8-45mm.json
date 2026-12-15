@@ -122,6 +122,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch Series 9 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111833",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -596,8 +602,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's Series 8 pages don't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch Series 9 (45mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -617,10 +629,6 @@
 							"quote": "Always-On Retina display"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"brightnessPeak": {
 					"value": 1000,
@@ -774,8 +782,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the 41mm aluminium GPS model."
+					"value": {
+						"AUD": 839
+					},
+					"note": "Only EveryMac's Australian price list gives it. Its lowest cellular price is the aluminium case.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$839"
+						}
+					]
 				}
 			}
 		},

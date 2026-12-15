@@ -67,6 +67,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch SE (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111853",
+			"checked": "2026-12-13"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -108,8 +126,16 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple gave one Australian starting price for the range, for the 40mm GPS model."
+			"value": {
+				"AUD": 479
+			},
+			"note": "Only EveryMac's Australian price list gives the 44 mm GPS price.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "A$479"
+				}
+			]
 		},
 		"height": {
 			"value": 44,
@@ -261,18 +287,6 @@
 				}
 			]
 		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "No Low Power Mode existed when Apple published this page."
-		},
-		"fastChargeTo80": {
-			"value": null,
-			"note": "Apple's page for this watch doesn't give a time to 80 per cent."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple doesn't name an adapter."
-		},
 		"heartSensorOptical": {
 			"value": true,
 			"evidence": [
@@ -411,8 +425,14 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list satellite features."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": false,
@@ -443,8 +463,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch5,10",
+			"note": "The Apple Wiki lists this line's identifiers in order, GPS models first and smaller size first.",
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch5,10"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -491,8 +517,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch doesn't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch SE (2nd generation) (44mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -514,10 +546,6 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
-				},
 				"brightnessPeak": {
 					"value": 1000,
 					"evidence": [
@@ -528,8 +556,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -591,8 +625,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gave one Australian starting price for the range, for the 40mm GPS model."
+					"value": {
+						"AUD": 479
+					},
+					"note": "Only EveryMac's Australian price list gives the 44 mm GPS price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$479"
+						}
+					]
 				}
 			}
 		},
@@ -646,8 +688,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gave one Australian starting price for the range, for the 40mm GPS model."
+					"value": {
+						"AUD": 549
+					},
+					"note": "Only EveryMac's Australian price list gives the cellular price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$549"
+						}
+					]
 				}
 			}
 		}

@@ -92,6 +92,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch SE (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111853",
+			"checked": "2026-12-13"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"applewiki-watch6-4": {
+			"title": "Apple Watch Series 6",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Watch6,4",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -306,18 +324,6 @@
 				}
 			]
 		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a Low Power Mode figure."
-		},
-		"fastChargeTo80": {
-			"value": null,
-			"note": "Apple gives a full charge in under 1.5 hours, not a 0 to 80 per cent time."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple doesn't give a minimum adapter."
-		},
 		"heartSensorOptical": {
 			"value": true,
 			"evidence": [
@@ -444,12 +450,24 @@
 			]
 		},
 		"gps": {
-			"value": null,
-			"note": "Apple's page gives only GPS/GNSS, without the frequencies."
+			"value": "L1",
+			"note": "Dual-frequency L5 is only on the Ultra line, so this watch has L1 alone.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list satellite features."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": false,
@@ -480,8 +498,17 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch6,1",
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch6,1"
+				},
+				{
+					"source": "applewiki-watch6-4",
+					"quote": "Watch6,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -528,8 +555,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's page for this watch doesn't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch SE (2nd generation) (40mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -549,10 +582,6 @@
 							"quote": "Always-On Retina LTPO OLED display"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"brightnessPeak": {
 					"value": 1000,

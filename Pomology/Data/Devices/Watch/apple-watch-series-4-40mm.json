@@ -79,6 +79,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch SE (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111853",
+			"checked": "2026-12-13"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"kym-watch-ram": {
+			"title": "Apple Watch RAM size",
+			"publisher": "Know Your Mobile",
+			"url": "https://www.knowyourmobile.com/wearable-technology/apple-watch-ram-size",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -236,8 +254,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "1GB"
+				},
+				{
+					"source": "kym-watch-ram",
+					"quote": "1GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -291,18 +318,6 @@
 					"quote": "Up to 18 hours"
 				}
 			]
-		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple gives no Low Power Mode figure for this watch."
-		},
-		"fastChargeTo80": {
-			"value": null,
-			"note": "Apple gave no fast-charge time for this watch."
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple gave no fast-charge time, so it names no adapter."
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -442,8 +457,14 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch list no satellite features."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": false,
@@ -474,8 +495,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch4,1",
+			"note": "The Apple Wiki lists this line's identifiers in order, GPS models first and smaller size first.",
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch4,1"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -522,8 +549,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's tech specs page for this watch gives no pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch SE (2nd generation) (40mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -544,10 +577,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"brightnessPeak": {
 					"value": 1000,

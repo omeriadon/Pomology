@@ -71,6 +71,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch Ultra 2 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111832",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -460,8 +466,14 @@
 			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Satellite features arrived with the Ultra 3. Apple's pages for this watch don't mention them."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": true,
@@ -545,8 +557,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's Australian tech specs page for this watch doesn't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch Ultra 2, which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -566,10 +584,6 @@
 							"quote": "Always-on Retina display"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"brightnessPeak": {
 					"value": 2000,

@@ -94,6 +94,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-current-watches": {
+			"title": "All current Apple Watch models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/all-current-apple-watch-models.html",
+			"checked": "2026-12-15"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
 		}
 	},
 	"whatChanged": [
@@ -252,8 +270,17 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 4,
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "4 GB*"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "4GB"
+				}
+			]
 		},
 		"storage": {
 			"value": [
@@ -321,8 +348,14 @@
 			]
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -503,8 +536,18 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch8,3",
+			"note": "This is the GPS model's identifier.",
+			"evidence": [
+				{
+					"source": "everymac-current-watches",
+					"quote": "Watch8,3"
+				},
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch8,3"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

@@ -110,6 +110,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -336,10 +342,6 @@
 				}
 			]
 		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a Low Power Mode figure."
-		},
 		"fastChargeTo80": {
 			"value": 90,
 			"note": "Apple gives 1.5 hours.",
@@ -349,10 +351,6 @@
 					"quote": "Up to 80% charge in about 1.5 hours"
 				}
 			]
-		},
-		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple's fast charge page doesn't list this watch among the models that fast charge."
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -617,10 +615,6 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
-				},
 				"brightnessPeak": {
 					"value": 1000,
 					"evidence": [
@@ -631,8 +625,14 @@
 					]
 				},
 				"wideAngleOLED": {
-					"value": null,
-					"note": "Apple's pages for this watch don't say."
+					"value": false,
+					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
@@ -758,8 +758,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price, for the aluminium GPS model."
+					"value": {
+						"AUD": 479
+					},
+					"note": "Only EveryMac's Australian price list gives the cellular price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$479"
+						}
+					]
 				}
 			}
 		}

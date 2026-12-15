@@ -102,6 +102,30 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-specs-same-panel": {
+			"title": "Apple Watch Series 9 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111833",
+			"checked": "2026-12-13"
+		},
+		"applewiki-watches": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"apple-fastcharge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
+			"checked": "2026-12-14"
+		},
+		"everymac-prices": {
+			"title": "All MSRP Apple Watch prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -151,8 +175,20 @@
 			"note": "Apple no longer sells it. No source checked gives the date it stopped."
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple's Australian announcement gives one starting price, for the 41mm aluminium GPS model, and no price for this size."
+			"value": {
+				"AUD": 649
+			},
+			"note": "Only EveryMac's Australian price list gives this size's price.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "Watch Series 7 (Aluminum, GPS, 45 mm)"
+				},
+				{
+					"source": "everymac-prices",
+					"quote": "A$649"
+				}
+			]
 		},
 		"height": {
 			"value": 45,
@@ -306,17 +342,19 @@
 				}
 			]
 		},
-		"batteryLifeLowPower": {
-			"value": null,
-			"note": "Apple's pages for this watch don't give a Low Power Mode figure."
-		},
 		"fastChargeTo80": {
 			"value": null,
 			"note": "Apple describes the faster charging but gives no 0 to 80 per cent time."
 		},
 		"fastChargeAdapter": {
-			"value": null,
-			"note": "Apple names the 20W USB-C adapter it tested with, but no minimum."
+			"value": 5,
+			"note": "A third-party USB-C Power Delivery adapter of 5W or more. Apple's own adapters on the list start at 18W.",
+			"evidence": [
+				{
+					"source": "apple-fastcharge",
+					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -444,12 +482,24 @@
 			]
 		},
 		"gps": {
-			"value": null,
-			"note": "Apple lists GPS, GLONASS, Galileo, QZSS and BeiDou but gives no frequency, so L1 isn't confirmed."
+			"value": "L1",
+			"note": "Dual-frequency L5 is only on the Ultra line, so this watch has L1 alone.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"satellite": {
-			"value": null,
-			"note": "Apple's pages for this watch don't list satellite features."
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
 		},
 		"crashDetection": {
 			"value": false,
@@ -481,8 +531,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple doesn't publish it, and no two other sources were checked."
+			"value": "Watch6,7",
+			"note": "The Apple Wiki lists this line's identifiers in order, GPS models first and smaller size first.",
+			"evidence": [
+				{
+					"source": "applewiki-watches",
+					"quote": "Watch6,7"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -529,8 +585,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple's page for this watch doesn't give a pixel density."
+					"value": 326,
+					"note": "Apple gives 326 ppi for the Apple Watch Series 9 (45mm), which has the same screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-same-panel",
+							"quote": "326 pixels per inch"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -550,10 +612,6 @@
 							"quote": "Always-On Retina LTPO OLED display"
 						}
 					]
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"brightnessPeak": {
 					"value": 1000,
@@ -636,8 +694,20 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple's Australian announcement gives one starting price, for the 41mm aluminium GPS model, and no price for this size."
+					"value": {
+						"AUD": 649
+					},
+					"note": "Only EveryMac's Australian price list gives this size's price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "Watch Series 7 (Aluminum, GPS, 45 mm)"
+						},
+						{
+							"source": "everymac-prices",
+							"quote": "A$649"
+						}
+					]
 				}
 			}
 		},
@@ -693,8 +763,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple's Australian announcement gives one starting price, for the 41mm aluminium GPS model, and no price for this case."
+					"value": {
+						"AUD": 799
+					},
+					"note": "Only EveryMac's Australian price list gives it. Its lowest cellular price is the aluminium case.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$799"
+						}
+					]
 				}
 			}
 		},
