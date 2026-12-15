@@ -17,6 +17,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"macrumors-s11": {
+			"title": "Leaked S11 Chip Details Reveal No Major Performance Upgrades for 2025 Apple Watches",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/08/13/apple-watch-s11-chip-info/",
+			"checked": "2026-12-15"
+		},
+		"macobserver-s11": {
+			"title": "Apple Watch's New S11 Chip: What Changed in the Silicon, and What Did Not",
+			"publisher": "The Mac Observer",
+			"url": "https://www.macobserver.com/news/apple-watch-s11-chip-hardware-explained/",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -30,8 +42,18 @@
 			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple doesn't split the cores by type."
+			"value": "2 efficiency",
+			"note": "Same two cores as the S9 and S10, which are the A16 Bionic's efficiency cores. MacRumors calls them performance cores.",
+			"evidence": [
+				{
+					"source": "macrumors-s11",
+					"quote": "will have the same T8310 architecture as the S9 and S10 chips"
+				},
+				{
+					"source": "macobserver-s11",
+					"quote": "64-bit dual-core"
+				}
+			]
 		},
 		"gpuCores": {
 			"value": 1,

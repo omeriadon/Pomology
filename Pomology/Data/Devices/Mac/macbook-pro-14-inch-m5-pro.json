@@ -739,12 +739,28 @@
 					]
 				},
 				"storageOptions": {
-					"value": null,
-					"note": "Apple lists 1TB or 2TB as standard for M5 Pro without saying which chip version comes with which."
+					"value": [
+						1024,
+						2048
+					],
+					"note": "Apple lists both sizes as standard for M5 Pro, and EveryMac gives this chip version two standard prices, A$3,499 and A$4,099.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB or 2TB SSD"
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M5 Pro\" 15 CPU/16 GPU 14\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$4099"
+						}
+					]
 				},
 				"storageToOrder": {
 					"value": [
-						2048,
 						4096
 					],
 					"evidence": [
@@ -821,8 +837,14 @@
 					]
 				},
 				"storageOptions": {
-					"value": null,
-					"note": "Apple lists 1TB or 2TB as standard for M5 Pro without saying which chip version comes with which."
+					"value": [],
+					"note": "Apple sells this chip version only as a build-to-order upgrade.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to: M5 Pro with 18‑core CPU and 20‑core GPU"
+						}
+					]
 				},
 				"storageToOrder": {
 					"value": [

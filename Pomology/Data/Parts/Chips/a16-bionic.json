@@ -24,6 +24,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/122240",
 			"checked": "2026-12-13"
+		},
+		"macrumors-ipad": {
+			"title": "iPad 10 vs. iPad 11 Buyer's Guide",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/ipad-10-vs-ipad-11/",
+			"checked": "2026-12-15"
+		},
+		"lowendmac-a16": {
+			"title": "Apple A16 Chip Specs",
+			"publisher": "Low End Mac",
+			"url": "https://lowendmac.com/2026/apple-a16-chip-specs/",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -61,8 +73,17 @@
 					]
 				},
 				"cpuLayout": {
-					"value": null,
-					"note": "Apple's iPad (A16) page doesn't split the cores."
+					"value": "2 performance, 3 efficiency",
+					"evidence": [
+						{
+							"source": "macrumors-ipad",
+							"quote": "5-core CPU (2 performance cores and 3 efficiency cores)"
+						},
+						{
+							"source": "lowendmac-a16",
+							"quote": "# of Efficiency Cores: 3"
+						}
+					]
 				},
 				"gpuCores": {
 					"value": 4,

@@ -35,6 +35,18 @@
 			"publisher": "Provantage",
 			"url": "https://provantage.com/~7APLA06Y.htm",
 			"checked": "2026-12-15"
+		},
+		"jbhifi-mouse": {
+			"title": "Apple Magic Mouse Multi-Touch Surface (USB-C) White",
+			"publisher": "JB Hi-Fi",
+			"url": "https://www.jbhifi.com.au/products/apple-magic-mouse-multi-touch-surface-usb-c-white",
+			"checked": "2026-12-15"
+		},
+		"apple-store-black": {
+			"title": "Magic Mouse (USB‑C) — Black Multi-Touch Surface",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au_kiosk_5000004/shop/product/mxk63za/a/magic-mouse-usb%E2%80%91c-black-multi-touch-surface",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -100,8 +112,20 @@
 			]
 		},
 		"productPrice": {
-			"value": null,
-			"note": "Apple's Australian page for it doesn't show a price the catalogue can quote."
+			"value": {
+				"AUD": 119
+			},
+			"note": "JB Hi-Fi's price for the white mouse, model MXK53ZA/A; Apple's Australian page for the white model shows no price. Apple sells the black mouse for A$149.",
+			"evidence": [
+				{
+					"source": "jbhifi-mouse",
+					"quote": "Price: $119"
+				},
+				{
+					"source": "apple-store-black",
+					"quote": "A$149.00"
+				}
+			]
 		}
 	},
 	"images": [
