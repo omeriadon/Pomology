@@ -57,6 +57,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Air.html",
 			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
 		}
 	},
 	"whatChanged": [
@@ -205,8 +211,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's tech specs page does not mention a separate wireless chip."
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
 		},
 		"fanless": {
 			"value": false,
@@ -526,24 +538,18 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's tech specs page does not state a refresh rate."
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": null,
 					"note": "Apple's tech specs page does not give display brightness."
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure, so this display isn't HDR."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no outdoor figure, so this display has no outdoor boost."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"antireflective": {
 					"value": null,

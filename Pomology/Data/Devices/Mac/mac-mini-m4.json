@@ -78,6 +78,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Macs.html",
 			"checked": "2026-12-14"
+		},
+		"everymac-mini-m4": {
+			"title": "Apple Mac mini \"M4\" 10 CPU/10 GPU 2024 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-10-core-cpu-10-core-gpu-2024-specs.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -474,8 +480,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac16,10 and Mac16,11 for the M4 and M4 Pro models together."
+			"value": "Mac16,10",
+			"note": "Mac16,11 is the M4 Pro model.",
+			"evidence": [
+				{
+					"source": "everymac-mini-m4",
+					"quote": "Mac16,10"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

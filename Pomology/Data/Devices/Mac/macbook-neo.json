@@ -65,6 +65,36 @@
 			"publisher": "TechInsights",
 			"url": "https://www.techinsights.com/ko/node/61679",
 			"checked": "2026-12-14"
+		},
+		"macrumors-neo": {
+			"title": "MacBook Neo compromises",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/03/04/macbook-neo-compromises/",
+			"checked": "2026-12-15"
+		},
+		"techradar-neo": {
+			"title": "7 features the MacBook Neo is missing",
+			"publisher": "TechRadar",
+			"url": "https://www.techradar.com/computing/macbooks/7-features-the-macbook-neo-is-missing-from-display-downgrades-to-connectivity-caveats",
+			"checked": "2026-12-15"
+		},
+		"ifixit-neo": {
+			"title": "MacBook Neo Chip ID",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/MacBook+Neo+Chip+ID/213457",
+			"checked": "2026-12-15"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-neo": {
+			"title": "MacBook Neo",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/MacBook_Neo",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -185,12 +215,22 @@
 			]
 		},
 		"backlitKeyboard": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "There is no backlight for the keyboard."
+				}
+			]
 		},
 		"forceTouchTrackpad": {
-			"value": null,
-			"note": "Apple describes a Multi-Touch trackpad and doesn't name Force Touch."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "There isn't a Force Touch trackpad"
+				}
+			]
 		},
 		"chip": {
 			"value": "a18-pro",
@@ -202,8 +242,18 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't name a wireless networking chip."
+			"value": "none",
+			"note": "It uses MediaTek's MT7932 for Wi-Fi and Bluetooth.",
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "Apple did not include its new N1 networking chip"
+				},
+				{
+					"source": "ifixit-neo",
+					"quote": "MediaTek MT7932EEA Wi-Fi 6E & Bluetooth 6 controller"
+				}
+			]
 		},
 		"fanless": {
 			"value": true,
@@ -224,12 +274,22 @@
 			]
 		},
 		"centreStage": {
-			"value": null,
-			"note": "Apple lists only a 1080p FaceTime HD camera, and doesn't mention Center Stage."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "There is no Center Stage or Desk View."
+				}
+			]
 		},
 		"deskView": {
-			"value": null,
-			"note": "Apple lists only a 1080p FaceTime HD camera, and doesn't mention Desk View."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "There is no Center Stage or Desk View."
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",
@@ -306,8 +366,14 @@
 			]
 		},
 		"thread": {
-			"value": null,
-			"note": "Apple's tech specs and compare pages don't mention Thread."
+			"value": false,
+			"note": "Macs get Thread from the N1 chip, which this one lacks.",
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "Apple did not include its new N1 networking chip"
+				}
+			]
 		},
 		"externalDisplays": {
 			"value": 1,
@@ -447,8 +513,13 @@
 			]
 		},
 		"highImpedanceHeadphones": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't say."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-neo",
+					"quote": "it does not have support for high-impedance headphones"
+				}
+			]
 		},
 		"ethernet": {
 			"value": [],
@@ -495,8 +566,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple has no identify page for MacBook Neo."
+			"value": "Mac17,5",
+			"note": "Only The Apple Wiki gives it.",
+			"evidence": [
+				{
+					"source": "applewiki-neo",
+					"quote": "Mac17,5"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -550,8 +627,13 @@
 					]
 				},
 				"refreshRate": {
-					"value": null,
-					"note": "Apple's tech specs page doesn't give a refresh rate."
+					"value": 60,
+					"evidence": [
+						{
+							"source": "macrumors-neo",
+							"quote": "the MacBook Neo is limited to a 60Hz refresh rate"
+						}
+					]
 				},
 				"brightnessTypical": {
 					"value": 500,
@@ -561,18 +643,6 @@
 							"quote": "500 nits brightness"
 						}
 					]
-				},
-				"brightnessHDR": {
-					"value": null,
-					"note": "Apple gives no HDR figure, so this display isn't HDR."
-				},
-				"brightnessOutdoor": {
-					"value": null,
-					"note": "Apple gives no outdoor figure, so this display has no outdoor boost."
-				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
 				},
 				"antireflective": {
 					"value": true,
@@ -612,12 +682,29 @@
 					]
 				},
 				"nanoTexture": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't mention a nano-texture option."
+					"value": false,
+					"note": "Apple offers nano-texture glass only on MacBook Pro, iMac and its displays, and lists no such option for MacBook Neo.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Bezel"
+					],
+					"evidence": [
+						{
+							"source": "macrumors-neo",
+							"quote": "There is no notch on the Neo"
+						},
+						{
+							"source": "techradar-neo",
+							"quote": "the 1080p FaceTime webcam is embedded in the top bezel"
+						}
+					]
 				}
 			}
 		}

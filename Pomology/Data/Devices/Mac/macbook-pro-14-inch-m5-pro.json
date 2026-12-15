@@ -64,6 +64,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
 			"checked": "2026-12-14"
+		},
+		"applewiki-mac17-9": {
+			"title": "MacBook Pro (14-inch, M5 Pro or M5 Max)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Mac17,9",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -510,8 +516,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac17,7 and Mac17,9 for the M5 Pro and M5 Max models together."
+			"value": "Mac17,9",
+			"note": "Mac17,7 is the M5 Max model.",
+			"evidence": [
+				{
+					"source": "applewiki-mac17-9",
+					"quote": "Mac17,9"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -596,10 +608,6 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
-				},
 				"antireflective": {
 					"value": null,
 					"note": "Apple's tech specs and compare pages don't say."
@@ -642,8 +650,16 @@
 					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Notch"
+					],
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}

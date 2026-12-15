@@ -88,6 +88,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
 			"checked": "2026-12-14"
+		},
+		"applewiki-mac16-8": {
+			"title": "MacBook Pro (14-inch, Nov 2024)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Mac16,8",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -560,8 +566,14 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": null,
-			"note": "Apple lists Mac16,6 and Mac16,8 for the M4 Pro and M4 Max models together."
+			"value": "Mac16,8",
+			"note": "Mac16,6 is the M4 Max model.",
+			"evidence": [
+				{
+					"source": "applewiki-mac16-8",
+					"quote": "MacBook Pro (14-inch, Nov 2024)"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
@@ -646,10 +658,6 @@
 						}
 					]
 				},
-				"brightnessMinimum": {
-					"value": null,
-					"note": "Apple gives no minimum, so this display has no low-brightness technology."
-				},
 				"antireflective": {
 					"value": null,
 					"note": "Apple's tech specs and compare pages don't say."
@@ -692,8 +700,16 @@
 					]
 				},
 				"cutout": {
-					"value": null,
-					"note": "Apple's tech specs and compare pages don't say."
+					"value": [
+						"Notch"
+					],
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
 				}
 			}
 		}
