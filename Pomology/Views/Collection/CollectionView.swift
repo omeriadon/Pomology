@@ -32,9 +32,11 @@ struct CollectionView: View {
 
 	@ViewBuilder private func content(for section: CollectionSection) -> some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		let owned = section == .owned ? catalogue.devices.filter { saved.isOwned($0, currentDeviceID: currentDeviceID) } : []
-		let bookmarked = section == .bookmarks ? catalogue.groups.filter { saved.isBookmarked($0) } : []
-		if owned.isEmpty, bookmarked.isEmpty {
+		let devices = switch section {
+			case .owned: catalogue.devices.filter { saved.isOwned($0, currentDeviceID: currentDeviceID) }
+			case .bookmarks: catalogue.devices.filter { saved.isBookmarked($0) }
+		}
+		if devices.isEmpty {
 			ContentUnavailableView(
 				section == .owned ? "No Devices Yet" : "No Bookmarks",
 				systemImage: section.symbol,
@@ -44,11 +46,11 @@ struct CollectionView: View {
 			Group {
 				if let selection {
 					List(selection: selection) {
-						rows(owned: owned, bookmarked: bookmarked, currentDeviceID: currentDeviceID, selectable: true)
+						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: true)
 					}
 				} else {
 					List {
-						rows(owned: owned, bookmarked: bookmarked, currentDeviceID: currentDeviceID, selectable: false)
+						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: false)
 					}
 				}
 			}
@@ -60,56 +62,30 @@ struct CollectionView: View {
 		}
 	}
 
-	@ViewBuilder private func rows(owned: [Device], bookmarked: [DeviceGroup], currentDeviceID: String?, selectable: Bool) -> some View {
-		ForEach(owned) { device in
+	@ViewBuilder private func rows(devices: [Device], section: CollectionSection, currentDeviceID: String?, selectable: Bool) -> some View {
+		let isOwned = section == .owned
+		ForEach(devices) { device in
 			let isCurrent = device.id == currentDeviceID
-			let single = DeviceGroup(id: device.id, name: device.name, variants: [device])
-			let parentGroup = catalogue.group(device.id) ?? single
 			row(
-				rowGroup: single,
-				actionGroup: parentGroup,
-				focusedDevice: device,
-				compareDevice: device,
-				linkDevice: device,
-				tagRoute: Route.device(device.id),
-				isBookmarked: saved.isBookmarked(parentGroup),
+				device: device,
+				isBookmarked: isOwned && saved.isBookmarked(device),
+				isOwned: !isOwned && saved.isOwned(device, currentDeviceID: currentDeviceID),
 				isCurrentDevice: isCurrent,
 				selectable: selectable,
-				trailingTitle: isCurrent ? nil : "I Don't Own This",
-				trailingSymbol: "checkmark.seal",
-				trailingTint: .red
+				trailingTitle: isOwned ? (isCurrent ? nil : "I Don't Own This") : "Remove Bookmark",
+				trailingSymbol: isOwned ? "checkmark.seal" : "bookmark.slash",
+				trailingTint: isOwned ? .red : .orange
 			) {
-				saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
-			}
-		}
-		ForEach(bookmarked) { group in
-			let preferred = saved.preferredVariant(in: group, currentDeviceID: currentDeviceID)
-			row(
-				rowGroup: group,
-				actionGroup: group,
-				focusedDevice: nil,
-				compareDevice: preferred,
-				linkDevice: preferred,
-				tagRoute: Route.device(group.primary.id),
-				isOwned: saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID),
-				isCurrentDevice: group.variants.contains { $0.id == currentDeviceID },
-				selectable: selectable,
-				trailingTitle: "Remove Bookmark",
-				trailingSymbol: "bookmark.slash",
-				trailingTint: .orange
-			) {
-				saved.toggleBookmark(for: group, in: context)
+				switch section {
+					case .owned: saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+					case .bookmarks: saved.toggleBookmark(for: device, in: context)
+				}
 			}
 		}
 	}
 
 	private func row(
-		rowGroup: DeviceGroup,
-		actionGroup: DeviceGroup,
-		focusedDevice: Device?,
-		compareDevice: Device,
-		linkDevice: Device,
-		tagRoute: Route,
+		device: Device,
 		isBookmarked: Bool = false,
 		isOwned: Bool = false,
 		isCurrentDevice: Bool = false,
@@ -119,12 +95,12 @@ struct CollectionView: View {
 		trailingTint: Color,
 		onTrailing: @escaping () -> Void
 	) -> some View {
-		let rowContent = DeviceRow(group: rowGroup, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
+		let rowContent = DeviceRow(device: device, isBookmarked: isBookmarked, isOwned: isOwned, isCurrentDevice: isCurrentDevice)
 		return Group {
 			if selectable {
 				rowContent
 			} else {
-				NavigationLink(value: Route.device(linkDevice.id)) { rowContent }
+				NavigationLink(value: Route.device(device.id)) { rowContent }
 			}
 		}
 		.swipeActions(edge: .trailing) {
@@ -134,13 +110,13 @@ struct CollectionView: View {
 			}
 		}
 		.swipeActions(edge: .leading) {
-			let isCompared = browser.isCompared(compareDevice)
-			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(compareDevice) }
+			let isCompared = browser.isCompared(device)
+			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
 				.tint(.blue)
-				.disabled(!browser.canCompareMore(for: compareDevice) && !isCompared)
+				.disabled(!browser.canCompareMore(for: device) && !isCompared)
 		}
-		.contextMenu { DeviceActions(group: actionGroup, focusedDevice: focusedDevice) }
-		.selectionTag(tagRoute, enabled: selectable)
+		.contextMenu { DeviceActions(device: device) }
+		.selectionTag(.device(device.id), enabled: selectable)
 	}
 }
 

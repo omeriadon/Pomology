@@ -6,7 +6,7 @@ struct SystemView: View {
 
 	var body: some View {
 		let equivalents = catalogue.equivalents(of: system)
-		let debuted = catalogue.groups(debutingWith: system)
+		let debuted = catalogue.devices(debutingWith: system)
 		let families = catalogue.supportedFamilies(for: system)
 		ScrollView {
 			VStack(alignment: .leading, spacing: 30) {
@@ -46,9 +46,9 @@ struct SystemView: View {
 					} else {
 						VStack(alignment: .leading, spacing: 0) {
 							ForEach(families) { family in
-								RouteLink(route: .device(family.earliest.primary.id)) {
+								RouteLink(route: .device(family.earliest.id)) {
 									HStack(spacing: 12) {
-										DeviceArt(device: family.earliest.primary)
+										DeviceArt(device: family.earliest)
 											.frame(width: 24, height: 32)
 										Text(family.label)
 										Spacer()
@@ -60,7 +60,7 @@ struct SystemView: View {
 								.buttonStyle(.plain)
 								.contextMenu {
 									if family.count == 1 {
-										DeviceActions(group: family.earliest)
+										DeviceActions(device: family.earliest)
 									}
 								}
 								if family != families.last { Divider() }
@@ -110,14 +110,14 @@ struct SystemView: View {
 		Text(text).foregroundStyle(.secondary)
 	}
 
-	private func deviceList(_ groups: [DeviceGroup]) -> some View {
+	private func deviceList(_ devices: [Device]) -> some View {
 		VStack(alignment: .leading, spacing: 0) {
-			ForEach(groups) { group in
-				RouteLink(route: .device(group.primary.id)) {
+			ForEach(devices) { device in
+				RouteLink(route: .device(device.id)) {
 					HStack(spacing: 12) {
-						DeviceArt(device: group.primary)
+						DeviceArt(device: device)
 							.frame(width: 24, height: 32)
-						Text(group.name)
+						Text(device.name)
 						Spacer()
 						Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 					}
@@ -125,8 +125,8 @@ struct SystemView: View {
 					.contentShape(.rect)
 				}
 				.buttonStyle(.plain)
-				.contextMenu { DeviceActions(group: group) }
-				if group != groups.last { Divider() }
+				.contextMenu { DeviceActions(device: device) }
+				if device != devices.last { Divider() }
 			}
 		}
 	}

@@ -145,11 +145,6 @@ final class Browser {
 		didSet { saveNavigation() }
 	}
 
-	/// The size picked on each device page that isn't showing its usual one.
-	var pageSizes = Browser.restored.sizes {
-		didSet { saveNavigation() }
-	}
-
 	/// How far down each page is scrolled. Nothing redraws when these change.
 	@ObservationIgnored private var scrollPositions = Defaults[.scrollPositions]
 	/// The positions from last time that no page has taken back yet.
@@ -254,7 +249,6 @@ final class Browser {
 		saved.showsAll = showsAll
 		saved.customisesAll = customisesAll
 		saved.sheet = openSheet
-		saved.sizes = pageSizes
 		saved.search = search
 		saved.compareSearch = compareSearch
 		saved.families = families
@@ -303,9 +297,6 @@ final class Browser {
 			unrestoredScrolls[page] = nil
 		}
 		Defaults[.scrollPositions] = scrollPositions
-		for page in pageSizes.keys where isGone(page) {
-			pageSizes[page] = nil
-		}
 	}
 
 	/// Opens one of the Collection screen's lists, from anywhere.
@@ -401,10 +392,10 @@ final class Browser {
 		families = []
 	}
 
-	func results(in catalogue: Catalogue, category: DeviceCategory) -> [DeviceGroup] {
-		catalogue.groups(in: category).filter { group in
-			(families.isEmpty || group.variants.contains { families.contains($0.family) })
-				&& matchesSearch(group, catalogue)
+	func results(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
+		catalogue.devices(in: category).filter { device in
+			(families.isEmpty || families.contains(device.family))
+				&& matchesSearch(device, catalogue)
 		}
 		.sorted { left, right in
 			for comparator in sortOrder {
@@ -415,14 +406,13 @@ final class Browser {
 		}
 	}
 
-	private func matchesSearch(_ group: DeviceGroup, _ catalogue: Catalogue) -> Bool {
+	private func matchesSearch(_ device: Device, _ catalogue: Catalogue) -> Bool {
 		let text = search.trimmingCharacters(in: .whitespaces)
 		guard !text.isEmpty else { return true }
-		let chipNames = group.variants.compactMap { $0.chipID.flatMap { catalogue.parts[$0]?.name } }
-		let finishNames = group.variants.flatMap { $0.finishes.map(\.name) }
-		let variantNames = group.variants.map(\.name) + group.variants.compactMap(\.sizeLabel)
-		let modelIDs = group.variants.flatMap { $0.specs["modelIdentifier"]?.value.strings ?? [] }
-		let searchable = ([group.name] + variantNames + chipNames + finishNames + modelIDs).joined(separator: " ")
+		let chipNames = [device.chipID.flatMap { catalogue.parts[$0]?.name }].compactMap(\.self)
+		let finishNames = device.finishes.map(\.name)
+		let modelIDs = device.specs["modelIdentifier"]?.value.strings ?? []
+		let searchable = ([device.name] + chipNames + finishNames + modelIDs).joined(separator: " ")
 		return text.split(separator: " ").allSatisfy { searchable.localizedStandardContains($0) }
 	}
 
@@ -455,14 +445,6 @@ final class Browser {
 		comparedIDsByCategory[category] = ids
 	}
 
-	func replaceCompared(_ old: Device, with new: Device) {
-		guard let category = old.deviceCategory, old.id != new.id else { return }
-		var ids = comparedIDsByCategory[category] ?? []
-		guard let index = ids.firstIndex(of: old.id), !ids.contains(new.id) else { return }
-		ids[index] = new.id
-		comparedIDsByCategory[category] = ids
-	}
-
 	func clearCompared(for category: DeviceCategory) {
 		comparedIDsByCategory[category] = []
 	}
@@ -473,27 +455,13 @@ struct SpecComparator: SortComparator, Hashable {
 	let rowID: String
 	var order: SortOrder = .forward
 
-	func compare(_ lhs: DeviceGroup, _ rhs: DeviceGroup) -> ComparisonResult {
+	func compare(_ lhs: Device, _ rhs: Device) -> ComparisonResult {
 		if rowID == "name" {
 			let result = lhs.name.localizedStandardCompare(rhs.name)
 			guard order == .reverse, result != .orderedSame else { return result }
 			return result == .orderedAscending ? .orderedDescending : .orderedAscending
 		}
 		let catalogue = Catalogue.bundled
-		return SpecRow.compare(representativeRow(for: lhs, in: catalogue), representativeRow(for: rhs, in: catalogue), order: order)
-	}
-
-	private func representativeRow(for group: DeviceGroup, in catalogue: Catalogue) -> SpecRow? {
-		let rows = group.variants.compactMap { catalogue.row(rowID, for: $0) }
-		let known = rows.filter(\.isKnown)
-		guard !known.isEmpty else { return rows.first ?? catalogue.row(rowID, for: group.primary) }
-		let ranked = known.compactMap { row in row.rank.map { (row, $0) } }
-		if ranked.count == known.count {
-			let best = order == .forward
-				? ranked.min { $0.1 < $1.1 }
-				: ranked.max { $0.1 < $1.1 }
-			return best?.0
-		}
-		return known.first
+		return SpecRow.compare(catalogue.row(rowID, for: lhs), catalogue.row(rowID, for: rhs), order: order)
 	}
 }

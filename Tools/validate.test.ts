@@ -62,7 +62,6 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	const ipad = structuredClone(files[phone]);
 	Object.assign(ipad, { id: "test-ipad", category: "ipad", name: "Test iPad (fixture)", line: "pro" });
 	delete ipad.predecessor;
-	delete ipad.sizeGroup;
 	delete ipad.wikipedia;
 	delete ipad.images;
 	const fill = (specs: any, scope: string) => {
@@ -180,7 +179,6 @@ function withMac(line: string, change: (mac: any, files: any) => void = () => {}
 	const mac = structuredClone(files[phone]);
 	Object.assign(mac, { id: "test-mac", category: "mac", name: "Test Mac (fixture)", line });
 	delete mac.predecessor;
-	delete mac.sizeGroup;
 	delete mac.wikipedia;
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
@@ -362,7 +360,6 @@ function withWatch(change: (watch: any, files: any) => void = () => {}) {
 	const watch = structuredClone(files[phone]);
 	Object.assign(watch, { id: "test-watch", category: "watch", name: "Test Apple Watch (fixture)", line: "series" });
 	delete watch.predecessor;
-	delete watch.sizeGroup;
 	delete watch.wikipedia;
 	delete watch.images;
 	const fill = (specs: any, scope: string) => {
@@ -537,7 +534,6 @@ function withAirPods(line: string, change: (airpods: any, files: any) => void = 
 	const airpods = structuredClone(files[phone]);
 	Object.assign(airpods, { id: "test-airpods", category: "airpods", name: "Test AirPods (fixture)", line, screens: [], cameras: [] });
 	delete airpods.predecessor;
-	delete airpods.sizeGroup;
 	delete airpods.wikipedia;
 	for (const finish of airpods.finishes) {
 		delete finish.frame;
@@ -650,54 +646,6 @@ test("a charging case on an iPhone is caught", () => {
 	expect(errorsAfter((p) => (p.chargingCases = [{ id: "case", name: "Case", specs: {} }]))).toContain("iphone-17-pro.json");
 });
 
-const proMaxPhone = "Pomology/Data/Devices/iPhone/iphone-17-pro-max.json";
-
-function errorsWithSizeGroup(change: (files: any) => void) {
-	const files = structuredClone(original);
-	files[phone].sizeGroup = { id: "iphone-17-pro", name: "iPhone 17 Pro", label: "6.3″ Pro", order: 0 };
-	files[proMaxPhone].sizeGroup = { id: "iphone-17-pro", name: "iPhone 17 Pro", label: "6.9″ Pro Max", order: 1 };
-	change(files);
-	return validate(files).errors.join("\n");
-}
-
-test("valid two-size sizeGroup passes", () => {
-	expect(errorsWithSizeGroup(() => {})).toBe("");
-});
-
-test("catches sizeGroup mixing categories", () => {
-	const ipad = structuredClone(original["Pomology/Data/Devices/iPad/ipad-pro-11-inch-m5.json"]);
-	expect(
-		errorsWithSizeGroup((files) => {
-			ipad.sizeGroup = { id: "iphone-17-pro", name: "iPhone 17 Pro", label: "11-inch", order: 2 };
-			files[ipadPath] = ipad;
-		}),
-	).toContain("mixes categories");
-});
-
-test("catches sizeGroup mixing names", () => {
-	expect(
-		errorsWithSizeGroup((files) => {
-			files[proMaxPhone].sizeGroup.name = "iPhone 17 Pro Max";
-		}),
-	).toContain("mixes names");
-});
-
-test("catches duplicate sizeGroup labels", () => {
-	expect(
-		errorsWithSizeGroup((files) => {
-			files[proMaxPhone].sizeGroup.label = "6.3″ Pro";
-		}),
-	).toContain("duplicate sizeGroup label");
-});
-
-test("catches sizeGroup colliding with unrelated id", () => {
-	expect(
-		errorsWithSizeGroup((files) => {
-			files[phone].sizeGroup.id = "iphone-air";
-			files[proMaxPhone].sizeGroup.id = "iphone-air";
-		}),
-	).toContain("collides with another record's id");
-});
 
 // Images. Each photo shows one finish, and there's one for every finish.
 const airpodsMax = "Pomology/Data/Devices/AirPods/airpods-max-usb-c.json";

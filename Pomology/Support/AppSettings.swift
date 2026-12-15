@@ -41,7 +41,6 @@ nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
 	var showsAll = false
 	var customisesAll = false
 	var sheet: OpenSheet?
-	var sizes: [String: String] = [:]
 	var search = ""
 	var compareSearch = ""
 	var families: Set<String> = []
@@ -66,7 +65,6 @@ nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
 		showsAll = read(.showsAll, or: showsAll)
 		customisesAll = read(.customisesAll, or: customisesAll)
 		sheet = read(.sheet, or: sheet)
-		sizes = read(.sizes, or: sizes)
 		search = read(.search, or: search)
 		compareSearch = read(.compareSearch, or: compareSearch)
 		families = read(.families, or: families)

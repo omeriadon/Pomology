@@ -278,9 +278,9 @@ struct RootView: View {
 			case let (.accessory(kind), .part(id)):
 				return catalogue.parts[id]?.type == kind ? current : nil
 			case let (.collection, .device(id)):
-				guard let group = catalogue.group(id) else { return nil }
+				guard let device = catalogue.device(id) else { return nil }
 				let currentDeviceID = catalogue.currentDevice?.id
-				let isSaved = saved.isAnyOwned(in: group, currentDeviceID: currentDeviceID) || saved.isBookmarked(group)
+				let isSaved = saved.isOwned(device, currentDeviceID: currentDeviceID) || saved.isBookmarked(device)
 				return isSaved ? current : nil
 			case (.more, .settings), (.more, .about):
 				return current
@@ -292,7 +292,7 @@ struct RootView: View {
 	private func defaultDetailSelection(for destination: SidebarDestination) -> Route? {
 		switch destination {
 			case let .category(category):
-				return browser.results(in: catalogue, category: category).first.map { .device($0.primary.id) }
+				return browser.results(in: catalogue, category: category).first.map { .device($0.id) }
 			case .software:
 				return catalogue.systems.first.map { .system($0.id) }
 			case .chips:
@@ -303,7 +303,7 @@ struct RootView: View {
 				let currentDeviceID = catalogue.currentDevice?.id
 				let first = switch browser.collectionSection {
 					case .owned: catalogue.devices.first { saved.isOwned($0, currentDeviceID: currentDeviceID) }
-					case .bookmarks: catalogue.groups.first { saved.isBookmarked($0) }?.primary
+					case .bookmarks: catalogue.devices.first { saved.isBookmarked($0) }
 				}
 				return first.map { .device($0.id) }
 			case .more:

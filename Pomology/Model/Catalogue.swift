@@ -21,14 +21,11 @@ nonisolated struct Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
 	let devices: [Device]
-	let groups: [DeviceGroup]
 	let parts: [String: Part]
 	/// Newest year first, then by platform.
 	let systems: [OperatingSystem]
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
-	private let groupsByID: [String: DeviceGroup]
-	private let groupByDeviceID: [String: DeviceGroup]
 	private let rowsByDevice: [String: [SpecRow]]
 	private let rowLookup: [String: [String: SpecRow]]
 	private let deviceIDsByPart: [String: [String]]
@@ -65,30 +62,6 @@ nonisolated struct Catalogue: Sendable {
 		devicesByID = Dictionary(uniqueKeysWithValues: contents.devices.map { ($0.id, $0) })
 		categories = Set(devices.map(\.category))
 
-		let groupedDevices = Dictionary(grouping: devices, by: \.groupID)
-		var builtGroups: [DeviceGroup] = []
-		var byGroupID: [String: DeviceGroup] = [:]
-		var byMemberID: [String: DeviceGroup] = [:]
-		for (_, members) in groupedDevices {
-			let sorted = members.sorted {
-				let leftSize = $0.screens.first?.specs["screenSize"]?.value.number ?? $0.specs["caseSize"]?.value.number ?? 0
-				let rightSize = $1.screens.first?.specs["screenSize"]?.value.number ?? $1.specs["caseSize"]?.value.number ?? 0
-				return ($0.sizeOrder, leftSize, $0.name) < ($1.sizeOrder, rightSize, $1.name)
-			}
-			let primary = sorted[0]
-			let id = sorted.count > 1 ? primary.groupID : primary.id
-			let name = sorted.count > 1 ? (primary.sizeGroup?.name ?? primary.name) : primary.name
-			let group = DeviceGroup(id: id, name: name, variants: sorted)
-			builtGroups.append(group)
-			byGroupID[group.id] = group
-			for variant in sorted {
-				byMemberID[variant.id] = group
-			}
-		}
-		groups = builtGroups.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
-		groupsByID = byGroupID
-		groupByDeviceID = byMemberID
-
 		var rows: [String: [SpecRow]] = [:]
 		var users: [String: [String]] = [:]
 		for device in devices {
@@ -113,19 +86,10 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func device(_ id: String) -> Device? { devicesByID[id] }
-	func group(_ id: String) -> DeviceGroup? { groupsByID[id] ?? groupByDeviceID[id] }
 	func devices(in category: DeviceCategory) -> [Device] { devices.filter { $0.category == category.rawValue } }
-	func groups(in category: DeviceCategory) -> [DeviceGroup] { groups.filter { $0.category == category.rawValue } }
 	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
 	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
-	func groupEntries(using part: Part) -> [(group: DeviceGroup, matching: [Device])] {
-		let matchedIDs = Set(deviceIDsByPart[part.id] ?? [])
-		return groups.compactMap { group in
-			let matching = group.variants.filter { matchedIDs.contains($0.id) }
-			return matching.isEmpty ? nil : (group, matching)
-		}
-	}
 
 	func parts(_ kind: Part.Kind) -> [Part] {
 		let matching = parts.values.filter { $0.type == kind }
@@ -157,13 +121,6 @@ nonisolated struct Catalogue: Sendable {
 		devices.filter { version("launchOS", of: $0) == system.key }
 	}
 
-	/// Grouped devices where any size shipped with this version.
-	func groups(debutingWith system: OperatingSystem) -> [DeviceGroup] {
-		groups.filter { group in
-			group.variants.contains { version("launchOS", of: $0) == system.key }
-		}
-	}
-
 	/// The devices whose range from `launchOS` to `latestOS` includes this version.
 	func devices(supporting system: OperatingSystem) -> [Device] {
 		devices.filter { device in
@@ -175,8 +132,8 @@ nonisolated struct Catalogue: Sendable {
 	/// One supported range per product family (for example, "iPhone 14 Pro and later").
 	nonisolated struct SupportedFamily: Identifiable, Hashable, Sendable {
 		let id: String
-		let earliest: DeviceGroup
-		let latest: DeviceGroup
+		let earliest: Device
+		let latest: Device
 		let count: Int
 		let includesLatestInFamily: Bool
 
@@ -187,11 +144,9 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func supportedFamilies(for system: OperatingSystem) -> [SupportedFamily] {
-		let supported = groups.filter { group in
-			group.variants.contains { device in
-				guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-				return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
-			}
+		let supported = devices.filter { device in
+			guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
+			return launch.platform == system.platform && (launch.major ... max(launch.major, latest.major)).contains(system.version)
 		}
 		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
 		let categories = DeviceCategory.allCases
@@ -199,7 +154,7 @@ nonisolated struct Catalogue: Sendable {
 		let families = grouped.compactMap { key, members -> SupportedFamily? in
 			let sortedSupported = members.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
 			guard let earliest = sortedSupported.first, let latest = sortedSupported.last else { return nil }
-			let allInFamily = groups
+			let allInFamily = devices
 				.filter { $0.category == earliest.category && $0.family == earliest.family }
 				.sorted { ($0.released ?? "", $0.name) < ($1.released ?? "", $1.name) }
 			let includesLatest = latest.id == allInFamily.last?.id
