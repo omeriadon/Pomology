@@ -9,43 +9,43 @@
 	"images": [
 		{
 			"finish": "Midnight",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Midnight"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Midnight"
 		},
 		{
 			"finish": "Starlight",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Starlight"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Starlight"
 		},
 		{
 			"finish": "Green",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Green"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Green"
 		},
 		{
 			"finish": "Blue",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Blue"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Blue"
 		},
 		{
 			"finish": "(PRODUCT)RED",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/(PRODUCT)RED"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/(PRODUCT)RED"
 		},
 		{
 			"finish": "Silver",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Silver"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Silver"
 		},
 		{
 			"finish": "Graphite",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Graphite"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Graphite"
 		},
 		{
 			"finish": "Gold",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Gold"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Gold"
 		},
 		{
 			"finish": "Natural",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Natural"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Natural"
 		},
 		{
 			"finish": "Space Black",
-			"asset" : "Devices/Watch/Apple Watch Series 7 (41mm)/Space Black"
+			"asset": "Devices/Watch/Apple Watch Series 7 (41mm)/Space Black"
 		}
 	],
 	"sources": {
@@ -125,6 +125,12 @@
 			"title": "Apple Watch",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch_Series_6",
+			"checked": "2026-12-15"
+		},
+		"apple-fast-charge": {
+			"title": "About fast charge on Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102454",
 			"checked": "2026-12-15"
 		}
 	},
@@ -351,8 +357,13 @@
 			]
 		},
 		"fastChargeTo80": {
-			"value": null,
-			"note": "Apple describes the faster charging but gives no 0 to 80 per cent time."
+			"value": 45,
+			"evidence": [
+				{
+					"source": "apple-fast-charge",
+					"quote": "Apple Watch Series 7, Series 8, and Series 9 charge from 0 percent to 80 percent in about 45 minutes."
+				}
+			]
 		},
 		"fastChargeAdapter": {
 			"value": 5,
