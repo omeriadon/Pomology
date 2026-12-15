@@ -138,8 +138,19 @@ final class Browser {
 	}
 
 	var customisesAll = Browser.restored.customisesAll {
-		didSet { saveNavigation() }
+		didSet {
+			saveNavigation()
+			if !customisesAll { editingTab = nil }
+		}
 	}
+
+	/// The bar tab Customise is editing. Not saved; cleared when Customise ends or the editor closes.
+	var editingTab: AppTab? {
+		didSet { if editingTab == nil { editingSlot = nil } }
+	}
+
+	/// The bar slot the editor is for. It stays the same when the tab in the slot changes.
+	var editingSlot: Int?
 
 	private(set) var openSheet = Browser.restored.sheet {
 		didSet { saveNavigation() }
@@ -293,13 +304,6 @@ final class Browser {
 		} else {
 			choose(destination)
 		}
-	}
-
-	/// Moves a pinned tab to another place in the bar. The bar follows the order it's saved in.
-	func movePin(from: Int, to: Int) {
-		guard pinnedTabs.indices.contains(from), pinnedTabs.indices.contains(to), from != to else { return }
-		let moved = pinnedTabs.remove(at: from)
-		pinnedTabs.insert(moved, at: to)
 	}
 
 	/// Puts a tab into a pinned slot, in place of the one there. A tab that's already pinned can't go in twice.

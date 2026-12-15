@@ -184,11 +184,10 @@ nonisolated struct Catalogue: Sendable {
 	private func runs(_ system: OperatingSystem, device: Device) -> Bool {
 		guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
 		let key = system.key
-		let platformMatches: Bool
-		if launch.platform == .iOS, latest.platform == .iPadOS {
-			platformMatches = key.platform == (key.major < 13 ? .iOS : .iPadOS)
+		let platformMatches: Bool = if launch.platform == .iOS, latest.platform == .iPadOS {
+			key.platform == (key.major < 13 ? .iOS : .iPadOS)
 		} else {
-			platformMatches = key.platform == launch.platform
+			key.platform == launch.platform
 		}
 		return platformMatches && (launch.rank ... max(launch.rank, latest.rank)).contains(key.rank)
 	}

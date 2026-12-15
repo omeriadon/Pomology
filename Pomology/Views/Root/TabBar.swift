@@ -1,4 +1,3 @@
-import Observation
 import SwiftData
 import SwiftUI
 #if os(iOS)
@@ -138,34 +137,18 @@ struct TabScreen: View {
 		func makeUIViewController(context: Context) -> UITabBarController {
 			let controller = TabController()
 			controller.delegate = context.coordinator
-			sync(controller, coordinator: context.coordinator)
 			context.coordinator.attach(to: controller)
+			context.coordinator.updateBar()
 			return controller
 		}
 
-		func updateUIViewController(_ controller: UITabBarController, context: Context) {
-			sync(controller, coordinator: context.coordinator)
+		/// Runs when `tab` or `tabs` changes.
+		func updateUIViewController(_: UITabBarController, context: Context) {
+			context.coordinator.updateBar()
 		}
 
 		static func dismantleUIViewController(_: UITabBarController, coordinator: TabBarCoordinator) {
 			coordinator.tearDown()
-		}
-
-		/// Brings the bar in line with the pins, the recent tab and the open tab.
-		private func sync(_ controller: UITabBarController, coordinator: TabBarCoordinator) {
-			let wanted = tabs.map(\.identifier) + [TabBarCoordinator.allIdentifier]
-			coordinator.isSyncing = true
-			defer { coordinator.isSyncing = false }
-			if controller.tabs.map(\.identifier) != wanted {
-				// Animated once the bar exists, so a new recent tab fades in. The first build stays still.
-				controller.setTabs(coordinator.tabs(for: tabs), animated: !controller.tabs.isEmpty)
-			}
-			controller.prominentTabIdentifier = TabBarCoordinator.allIdentifier
-			// While the All sheet is up, All stays the selected tab.
-			let open = coordinator.isPanelOpen ? TabBarCoordinator.allIdentifier : tab.identifier
-			if controller.selectedTab?.identifier != open, let selected = controller.tab(forIdentifier: open) {
-				controller.selectedTab = selected
-			}
 		}
 	}
 
@@ -189,11 +172,20 @@ struct TabScreen: View {
 		private let allPage = AllPageController()
 		private weak var pageBeneath: UIViewController?
 		private var hasRestoredPanel = false
-		/// The transparent buttons laid over the bar's tabs while Customise is open. Each one opens its tab's menu.
-		private var editButtons: [UIButton] = []
+		/// Stand-ins for the bar's tabs during Customise. They look the same, but their pages are all the same picture,
+		/// so selecting one is instant and nothing changes behind the sheet.
+		private var standIns: [AppTab: UITab] = [:]
+		private var showsStandIns = false
+		/// How far the All tab's chevron has turned: 0 points up, 1 points down.
+		private var chevronTurn: CGFloat = 0
+		private var chevronGoal: CGFloat = 0
+		/// How far the All tab has faded to grey for Customise: 0 on, 1 off.
+		private var chevronOff: CGFloat = 0
+		private var chevronOffGoal: CGFloat = 0
+		private var chevronLink: CADisplayLink?
 		var isPanelOpen: Bool { panel != nil }
 
-		private lazy var allTab = UITab(title: "All", image: UIImage(systemName: "chevron.up"), identifier: TabBarCoordinator.allIdentifier) { [unowned self] _ in
+		private lazy var allTab = UITab(title: "All", image: chevronImage(), identifier: TabBarCoordinator.allIdentifier) { [unowned self] _ in
 			allPage
 		}
 
@@ -234,13 +226,12 @@ struct TabScreen: View {
 		func tabBarController(_ controller: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
 			if isSyncing { return true }
 			let isAll = tab.identifier == TabBarCoordinator.allIdentifier
-			// Customise is for editing the bar, so only All gets through. The tabs are edited from their own buttons.
-			// Pins are saved as they change, so tapping All finishes Customise and closes the sheet.
-			if browser.customisesAll {
-				guard isAll else { return false }
-				browser.customisesAll = false
-				Task { closePanel() }
-				return false
+			// In Customise, a tap picks the tab to edit. All is off until it's done.
+			if isPanelOpen, browser.customisesAll {
+				guard let picked = standIns.first(where: { $0.value === tab })?.key else { return false }
+				browser.editingSlot = browser.barTabs.firstIndex(of: picked)
+				browser.editingTab = picked
+				return true
 			}
 			if isPanelOpen {
 				if isAll {
@@ -263,111 +254,92 @@ struct TabScreen: View {
 				self?.liftTabBar()
 				self?.restorePanel()
 			}
-			watchCustomising()
+			watchBar()
 		}
 
-		/// Follows the Customise setting, so the tab buttons appear and go with it.
-		private func watchCustomising() {
+		/// Keeps the bar in step with Customise, which SwiftUI doesn't pass to the host.
+		private func watchBar() {
 			withObservationTracking {
 				_ = browser.customisesAll
+				_ = browser.editingTab
+				_ = browser.barTabs
 			} onChange: { [weak self] in
-				Task { @MainActor in
-					self?.refreshEditing()
-					self?.watchCustomising()
+				Task { @MainActor [weak self] in
+					self?.updateBar()
+					self?.watchBar()
 				}
 			}
 		}
 
-		/// Lays a transparent button over each editable tab in the bar. Tapping one opens its menu from that spot.
-		private func refreshEditing() {
-			editButtons.forEach { $0.removeFromSuperview() }
-			editButtons = []
-			guard browser.customisesAll, let controller = tabController, let root = barWindow?.rootViewController?.view else { return }
-			let bar = controller.tabBar
-			bar.layoutIfNeeded()
-			let frames = tabFrames(in: bar, count: controller.tabs.count)
-			// The All tab is last and has no button, so its taps still open and close the sheet.
-			for (index, tab) in browser.barTabs.enumerated() where frames.indices.contains(index) {
-				let button = UIButton(type: .custom)
-				button.frame = bar.convert(frames[index], to: root)
-				button.showsMenuAsPrimaryAction = true
-				button.menu = editMenu(for: tab, slot: index < browser.pinnedTabs.count ? index : nil)
-				button.accessibilityLabel = "Edit \(tab.title)"
-				root.addSubview(button)
-				editButtons.append(button)
-			}
-		}
-
-		/// Where each tab sits in the bar, in the bar's own coordinates. Reads the items UIKit draws, and falls back
-		/// to equal widths if they can't be found.
-		private func tabFrames(in bar: UITabBar, count: Int) -> [CGRect] {
-			var items: [UIControl] = []
-			func collect(_ view: UIView) {
-				for subview in view.subviews {
-					if let control = subview as? UIControl {
-						items.append(control)
-					} else {
-						collect(subview)
-					}
-				}
-			}
-			collect(bar)
-			let frames = items
-				.map { $0.convert($0.bounds, to: bar) }
-				.filter { $0.width > 0 }
-				.sorted { $0.midX < $1.midX }
-			if frames.count == count { return frames }
-			let slot = bar.bounds.width / CGFloat(max(count, 1))
-			return (0 ..< count).map { CGRect(x: CGFloat($0) * slot, y: 0, width: slot, height: bar.bounds.height) }
-		}
-
-		/// A pinned tab's menu lists what the slot can show, with Move and Remove. The recent tab can't be edited.
-		private func editMenu(for tab: AppTab, slot: Int?) -> UIMenu {
-			guard let slot else {
-				let note = UIAction(title: "This tab shows your most recent tab. You can't edit this.", attributes: .disabled) { _ in }
-				return UIMenu(children: [note])
-			}
-			let pinned = browser.pinnedTabs
-			let moveLeft = UIAction(title: "Move Left", image: UIImage(systemName: "arrow.left"), attributes: slot == 0 ? .disabled : []) { [weak self] _ in
-				self?.browser.movePin(from: slot, to: slot - 1)
-				self?.applyBar()
-			}
-			let moveRight = UIAction(title: "Move Right", image: UIImage(systemName: "arrow.right"), attributes: slot >= pinned.count - 1 ? .disabled : []) { [weak self] _ in
-				self?.browser.movePin(from: slot, to: slot + 1)
-				self?.applyBar()
-			}
-			let remove = UIAction(title: "Remove", image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
-				self?.browser.togglePin(tab)
-				self?.applyBar()
-			}
-			let choices: [UIMenu] = AppTab.sections(in: catalogue).compactMap { section in
-				let options = section.tabs.filter { !pinned.contains($0) }.map { choice in
-					UIAction(title: choice.title, image: UIImage(systemName: choice.symbol(in: catalogue))) { [weak self] _ in
-						self?.browser.replacePin(at: slot, with: choice)
-						self?.applyBar()
-					}
-				}
-				return options.isEmpty ? nil : UIMenu(title: section.title, options: .displayInline, children: options)
-			}
-			return UIMenu(children: [UIMenu(options: .displayInline, children: [moveLeft, moveRight])]
-				+ choices
-				+ [UIMenu(options: .displayInline, children: [remove])])
-		}
-
-		/// Puts the bar in step with the pins. It's not animated, so the bar matches at once, then the tab buttons follow.
-		private func applyBar() {
+		/// Brings the bar in line with the pins, the recent tab, the open tab and Customise.
+		func updateBar() {
 			guard let controller = tabController else { return }
+			let wasSyncing = isSyncing
 			isSyncing = true
-			controller.setTabs(tabs(for: browser.barTabs), animated: false)
-			isSyncing = false
-			refreshEditing()
+			defer { isSyncing = wasSyncing }
+
+			let bar = browser.barTabs
+			let isEditing = isPanelOpen && browser.customisesAll
+			let wasEditing = showsStandIns
+			let wanted = isEditing ? bar.map { standIn(for: $0) } + [allTab] : nil
+			let names = wanted?.map(\.identifier) ?? bar.map(\.identifier) + [TabBarCoordinator.allIdentifier]
+			if controller.tabs.map(\.identifier) != names {
+				// All is in both sets of tabs, so it holds the selection while they swap.
+				if isEditing || wasEditing { selectAll(in: controller) }
+				// A changed tab fades in. The first build and the swap to and from stand-ins stay still.
+				let animated = !controller.tabs.isEmpty && isEditing == wasEditing
+				// The same timing as Customise: a short, critically damped ease with no bounce.
+				UIView.animate(withDuration: 0.4, delay: 0, options: .curveEaseInOut) {
+					controller.setTabs(wanted ?? tabs(for: bar), animated: animated)
+				}
+				showsStandIns = isEditing
+			}
+			controller.prominentTabIdentifier = TabBarCoordinator.allIdentifier
+
+			// While the All sheet is up, All is selected, or the tab being edited.
+			var open: UITab? = allTab
+			if isEditing {
+				if let editing = browser.editingTab, bar.contains(editing) { open = standIn(for: editing) }
+			} else if !isPanelOpen {
+				open = controller.tab(forIdentifier: browser.tab.identifier)
+			}
+			if open === allTab {
+				selectAll(in: controller)
+			} else if let open, controller.selectedTab !== open {
+				controller.selectedTab = open
+			}
+			if allTab.isEnabled == isEditing {
+				allTab.isEnabled = !isEditing
+				fadeChevron(off: isEditing)
+			}
+		}
+
+		/// All is off during Customise, and a tab that's off might refuse the selection, so it's turned on first.
+		/// `updateBar` turns it off again.
+		private func selectAll(in controller: UITabBarController) {
+			guard controller.selectedTab !== allTab else { return }
+			allTab.isEnabled = true
+			controller.selectedTab = allTab
+		}
+
+		private func standIn(for appTab: AppTab) -> UITab {
+			if let existing = standIns[appTab] { return existing }
+			let page = AllPageController()
+			// Whatever is selected now already shows the picture.
+			if let shown = tabController?.selectedViewController?.view {
+				page.view.frame = shown.bounds
+				page.show(shown.snapshotView(afterScreenUpdates: false))
+			}
+			let tab = UITab(title: appTab.title, image: appTab.barImage(in: catalogue), identifier: "edit.\(appTab.identifier)") { _ in page }
+			standIns[appTab] = tab
+			return tab
 		}
 
 		func tearDown() {
 			tabController?.onLayout = nil
 			dismissPanel()
-			editButtons.forEach { $0.removeFromSuperview() }
-			editButtons = []
+			chevronLink?.invalidate()
+			chevronLink = nil
 			barWindow?.isHidden = true
 			barWindow = nil
 		}
@@ -404,7 +376,7 @@ struct TabScreen: View {
 			guard browser.showsAll else { return }
 			Task {
 				openPanel(animated: false)
-				select(allTab)
+				updateBar()
 			}
 		}
 
@@ -430,7 +402,7 @@ struct TabScreen: View {
 			host.presentationController?.delegate = self
 			panel = host
 			browser.showsAll = true
-			setAllIcon(open: true)
+			turnChevron(down: true)
 
 			// The last sheet may still be on its way down.
 			if let leaving = controller.presentedViewController, leaving === leavingPanel, let coordinator = leaving.transitionCoordinator {
@@ -461,30 +433,93 @@ struct TabScreen: View {
 			panel = nil
 			browser.showsAll = false
 			browser.customisesAll = false
-			setAllIcon(open: false)
+			// The real tabs have to be back before one can be selected.
+			if showsStandIns { updateBar() }
+			standIns = [:]
+			turnChevron(down: false)
 		}
 
-		/// Swaps the All tab's chevron, animating the symbol on the bar's own image view where it can be found.
-		private func setAllIcon(open: Bool) {
-			let image = UIImage(systemName: open ? "chevron.down" : "chevron.up")?.withRenderingMode(.alwaysTemplate)
-			if let image, let view = allTabImageView() {
-				view.setSymbolImage(image, contentTransition: .replace.downUp)
+		/// Flips the All tab's chevron. UIKit swaps a tab's image without animating, so each frame is its own image.
+		private func turnChevron(down: Bool) {
+			chevronGoal = down ? 1 : 0
+			if UIAccessibility.isReduceMotionEnabled {
+				chevronTurn = chevronGoal
+				allTab.image = chevronImage()
+			} else {
+				startChevronLink()
 			}
-			allTab.image = image
 		}
 
-		/// All is the last item in the bar, so its image is the rightmost one.
-		private func allTabImageView() -> UIImageView? {
-			guard let bar = tabController?.tabBar else { return nil }
-			var found: [UIImageView] = []
-			func collect(_ view: UIView) {
-				for subview in view.subviews {
-					if let image = subview as? UIImageView, image.image != nil { found.append(image) }
-					collect(subview)
+		/// Fades the All tab's chevron to grey, or back, on the same timing as the turn.
+		private func fadeChevron(off: Bool) {
+			chevronOffGoal = off ? 1 : 0
+			if UIAccessibility.isReduceMotionEnabled {
+				chevronOff = chevronOffGoal
+				allTab.image = chevronImage()
+			} else {
+				startChevronLink()
+			}
+		}
+
+		private func startChevronLink() {
+			guard chevronLink == nil, chevronTurn != chevronGoal || chevronOff != chevronOffGoal else { return }
+			let link = CADisplayLink(target: self, selector: #selector(stepChevron(_:)))
+			link.add(to: .main, forMode: .common)
+			chevronLink = link
+		}
+
+		@objc private func stepChevron(_ link: CADisplayLink) {
+			let step = min(link.targetTimestamp - link.timestamp, 1.0 / 30) / 0.3
+			chevronTurn = Self.move(chevronTurn, toward: chevronGoal, by: step)
+			chevronOff = Self.move(chevronOff, toward: chevronOffGoal, by: step)
+			allTab.image = chevronImage()
+			if chevronTurn == chevronGoal, chevronOff == chevronOffGoal {
+				link.invalidate()
+				chevronLink = nil
+			}
+		}
+
+		private static func move(_ value: CGFloat, toward goal: CGFloat, by step: CGFloat) -> CGFloat {
+			goal > value ? min(value + step, goal) : max(value - step, goal)
+		}
+
+		/// The chevron as far as it has turned, easing in and out. It's faint grey while All is off.
+		private func chevronImage() -> UIImage {
+			let eased = chevronTurn * chevronTurn * (3 - 2 * chevronTurn)
+			let size = CGSize(width: 55, height: 55)
+			// A smaller chevron, centred in the disc.
+			let centre: CGFloat = size.width / 2
+			let half: CGFloat = 11.75
+			let reach: CGFloat = 5.9 * (1 - 2 * eased)
+			// Sits a little higher when pointing up and lower when pointing down, so it looks centred.
+			let lift: CGFloat = 1.5 * (1 - 2 * eased)
+			let mid = centre - lift
+			let off = chevronOff
+			// The disc fades in with the chevron's turn, and the chevron is cut out of it.
+			let disc = eased * (1 - off)
+			let image = UIGraphicsImageRenderer(size: size).image { context in
+				let cg = context.cgContext
+				if disc > 0 {
+					UIColor.label.withAlphaComponent(disc).setFill()
+					UIBezierPath(ovalIn: CGRect(origin: .zero, size: size)).fill()
 				}
+				let path = UIBezierPath()
+				path.move(to: CGPoint(x: centre - half, y: mid + reach))
+				path.addLine(to: CGPoint(x: centre, y: mid - reach))
+				path.addLine(to: CGPoint(x: centre + half, y: mid + reach))
+				path.lineWidth = 3
+				path.lineCapStyle = .round
+				path.lineJoinStyle = .round
+				// Clearing removes the disc under the chevron; the chevron itself fades in where the disc has gone.
+				cg.saveGState()
+				cg.setBlendMode(.clear)
+				cg.setAlpha(disc)
+				path.stroke()
+				cg.restoreGState()
+				UIColor.label.withAlphaComponent((1 - disc) * (1 - 0.6 * off)).setStroke()
+				path.stroke()
 			}
-			collect(bar)
-			return found.max { $0.convert($0.bounds, to: bar).midX < $1.convert($1.bounds, to: bar).midX }
+			return image.withRenderingMode(.alwaysOriginal)
 		}
 
 		private func reselectPage() {
@@ -498,6 +533,11 @@ struct TabScreen: View {
 			isSyncing = true
 			controller.selectedTab = tab
 			isSyncing = false
+		}
+
+		/// Customise stops the sheet being swiped away, so a change can't be dropped by accident.
+		func presentationControllerShouldDismiss(_: UIPresentationController) -> Bool {
+			!browser.customisesAll
 		}
 
 		/// Swiping the sheet down selects the page's tab as soon as the finger lifts, not when the sheet has gone.
@@ -526,7 +566,7 @@ struct TabScreen: View {
 		/// Switching tabs blurs from the old page to the new one.
 		func tabBarController(_: UITabBarController, animationControllerForTransitionFrom fromController: UIViewController, to toController: UIViewController) -> UIViewControllerAnimatedTransitioning? {
 			// All shows a picture of the page you're on, so going to it and back again isn't a change.
-			if toController === allPage || (fromController === allPage && toController === pageBeneath) { return nil }
+			if toController is AllPageController || (fromController === allPage && toController === pageBeneath) { return nil }
 			return TabFadeTransition()
 		}
 	}
@@ -639,6 +679,39 @@ struct TabScreen: View {
 		}
 	}
 
+	/// Turns Customise on and off: a pencil that becomes a tick, on glass that fills in.
+	///
+	/// The toolbar turns a standard button into a UIKit bar button, which drops SwiftUI's animations. This draws its
+	/// own glass and keeps one size, so it stays a SwiftUI view that the bar never swaps or lays out again.
+	private struct CustomiseButton: View {
+		@Environment(Browser.self) private var browser
+
+		var body: some View {
+			let isOn = browser.customisesAll
+			Button {
+				browser.customisesAll.toggle()
+			} label: {
+				Image(systemName: isOn ? "checkmark" : "pencil")
+					.font(.system(size: 19, weight: .medium))
+					.foregroundStyle(isOn ? Color(uiColor: .systemBackground) : Color.primary)
+					.contentTransition(.symbolEffect(.replace))
+					.frame(width: 44, height: 44)
+					.contentShape(.circle)
+			}
+			.buttonStyle(StillButtonStyle())
+			.glassEffect(.regular.tint(isOn ? Color.primary : nil).interactive(), in: .circle)
+			.animation(.smooth(duration: 0.3), value: isOn)
+			.accessibilityLabel(isOn ? "Done" : "Customise")
+		}
+	}
+
+	/// Keeps the label still while a finger is down.
+	private struct StillButtonStyle: ButtonStyle {
+		func makeBody(configuration: Configuration) -> some View {
+			configuration.label
+		}
+	}
+
 	/// Every screen in one list, in the glass sheet under the tab bar. Tap a screen to open it. Customise swaps the
 	/// list for a hint: tap a tab in the bar to edit it.
 	private struct AllPanel: View {
@@ -658,30 +731,28 @@ struct TabScreen: View {
 							.multilineTextAlignment(.center)
 							.frame(maxWidth: .infinity, maxHeight: .infinity)
 							.padding(.bottom, bottomSpace)
+							.opacity(browser.editingTab == nil ? 1 : 0)
 							.transition(.opacity)
 					} else {
 						listContent
 							.transition(.opacity)
 					}
 				}
-				.animation(.smooth(duration: 0.3), value: isCustomising)
+				.animation(.smooth(duration: 0.18), value: isCustomising)
+				.overlay {
+					if let slot = browser.editingSlot {
+						TabEditor(slot: slot, bottomSpace: bottomSpace)
+							.transition(.opacity)
+					}
+				}
+				.animation(.smooth(duration: 0.3), value: browser.editingTab)
 				.navigationBarTitleDisplayMode(.inline)
 				.windowStyle()
 				.toolbar {
-					// Two separate buttons, so the toolbar morphs one out and the other in.
-					if isCustomising {
-						ToolbarItem(placement: .topBarLeading) {
-							Button("Done") {
-								withAnimation { browser.customisesAll = false }
-							}
-						}
-					} else {
-						ToolbarItem(placement: .topBarLeading) {
-							Button("Customise") {
-								withAnimation { browser.customisesAll = true }
-							}
-						}
+					ToolbarItem(placement: .topBarLeading) {
+						CustomiseButton()
 					}
+					.sharedBackgroundVisibility(.hidden)
 					ToolbarItem(placement: .topBarTrailing) {
 						Button("Close", systemImage: "xmark", role: .close) {
 							close()
@@ -773,6 +844,80 @@ struct TabScreen: View {
 				.contentShape(.rect)
 			}
 			.buttonStyle(.plain)
+		}
+	}
+
+	/// The editor for one bar slot, straight on the sheet. The slot's tab is shown inverted. Picking another fills the
+	/// slot and the editor stays open. The recent tab can't be edited.
+	private struct TabEditor: View {
+		@Environment(\.catalogue) private var catalogue
+		@Environment(Browser.self) private var browser
+		let slot: Int
+		let bottomSpace: CGFloat
+
+		private var tab: AppTab? { browser.barTabs.indices.contains(slot) ? browser.barTabs[slot] : nil }
+
+		var body: some View {
+			if let tab, slot < browser.pinnedTabs.count {
+				List {
+					ForEach(AppTab.sections(in: catalogue)) { section in
+						let choices = section.tabs.filter { $0 == tab || !browser.pinnedTabs.contains($0) }
+						if !choices.isEmpty {
+							Section {
+								ForEach(choices) { choice in
+									row(for: choice, current: tab)
+								}
+							} header: {
+								Text(section.title)
+									.monospaced()
+							}
+						}
+					}
+				}
+				.scrollContentBackground(.hidden)
+				.scrollEdgeEffectStyle(.hard, for: [.top, .bottom])
+			} else if tab != nil {
+				Text("This tab shows your most recent tab. You can't edit this.")
+					.foregroundStyle(.secondary)
+					.multilineTextAlignment(.center)
+					.padding(.horizontal, 20)
+					.padding(.bottom, bottomSpace)
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
+			}
+		}
+
+		/// The slot's current tab is shown inverted. Picking another puts it in the slot and keeps the editor open.
+		private func row(for choice: AppTab, current: AppTab) -> some View {
+			let isSelected = choice == current
+			return Button {
+				browser.replacePin(at: slot, with: choice)
+				browser.editingTab = choice
+			} label: {
+				// One label view whose colour changes, so the outgoing row animates too.
+				label(for: choice)
+					.foregroundStyle(isSelected ? Color(uiColor: .systemBackground) : Color.primary)
+					.frame(maxWidth: .infinity, alignment: .leading)
+					.contentShape(.rect)
+					.animation(.easeInOut(duration: 0.1), value: isSelected)
+			}
+			.buttonStyle(StillButtonStyle())
+			.accessibilityAddTraits(isSelected ? .isSelected : [])
+			.listRowBackground(
+				// Material always sits underneath; the solid fill fades in and out over it.
+				ZStack {
+					Rectangle().fill(.ultraThinMaterial)
+					Rectangle().fill(Color.primary).opacity(isSelected ? 1 : 0)
+				}
+				.animation(.easeInOut(duration: 0.1), value: isSelected)
+			)
+		}
+
+		private func label(for choice: AppTab) -> some View {
+			Label {
+				Text(choice.title)
+			} icon: {
+				choice.icon(in: catalogue)
+			}
 		}
 	}
 
