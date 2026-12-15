@@ -35,6 +35,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Siri_Remote",
 			"checked": "2026-12-15"
+		},
+		"applewiki-atv": {
+			"title": "Models/Apple TV",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Models/Apple_TV",
+			"checked": "2026-12-15"
+		},
+		"wikipedia-siri-remote": {
+			"title": "Siri Remote",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Siri_Remote",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -98,8 +110,25 @@
 			]
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's pages for it give no model number."
+			"value": [
+				"A1513",
+				"A1962"
+			],
+			"note": "A1962 is the 2017 revision sold with Apple TV 4K.",
+			"evidence": [
+				{
+					"source": "applewiki-atv",
+					"quote": "Siri Remote | A1513 | BCGA1513 | B239AP | ATVRemote1,1 | MLLC2"
+				},
+				{
+					"source": "applewiki-atv",
+					"quote": "Siri Remote (Rev A) | A1962 | BCGA1962 | B439AP | ATVRemote1,2 | MQGD2"
+				},
+				{
+					"source": "wikipedia-siri-remote",
+					"quote": "A1962"
+				}
+			]
 		},
 		"accessoryConnection": {
 			"value": "Bluetooth 4.0",

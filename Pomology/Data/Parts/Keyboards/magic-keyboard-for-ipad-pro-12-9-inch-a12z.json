@@ -42,6 +42,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108762",
 			"checked": "2026-12-14"
+		},
+		"macrumors-magic-keyboard": {
+			"title": "Testing Apple's New Magic Keyboard for iPad Pro",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2020/04/22/magic-keyboard-ipad-pro-hands-on",
+			"checked": "2026-12-15"
+		},
+		"9to5mac-review": {
+			"title": "Magic Keyboard for iPad Pro review",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2020/04/24/magic-keyboard-for-ipad-pro-review-top-features-best-ipad-accessory-ever-video/",
+			"checked": "2026-12-15"
+		},
+		"appledb-keyboards": {
+			"title": "Device Selection (Keyboard)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Keyboard.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -153,8 +171,21 @@
 			]
 		},
 		"keyboardMaterial": {
-			"value": null,
-			"note": "Apple's pages don't say what it's made of."
+			"value": "Polyurethane exterior and aluminium hinge",
+			"evidence": [
+				{
+					"source": "macrumors-magic-keyboard",
+					"quote": "The Magic Keyboard is made from the same polyurethane material that Apple's Smart Keyboard Folio was made from"
+				},
+				{
+					"source": "macrumors-magic-keyboard",
+					"quote": "The hinge at the bottom of the case is made from aluminum"
+				},
+				{
+					"source": "9to5mac-review",
+					"quote": "the Magic Keyboard uses the same polyurethane material on the outside of the cover"
+				}
+			]
 		},
 		"keyboardHeight": {
 			"value": null,
@@ -203,8 +234,16 @@
 			"note": "Apple doesn't publish it."
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's pages don't give the Australian model numbers."
+			"value": [
+				"A1998"
+			],
+			"note": "Only AppleDB lists it; Apple's pages don't give it.",
+			"evidence": [
+				{
+					"source": "appledb-keyboards",
+					"quote": "Magic Keyboard for iPad Pro 12.9-inch (4th generation): A1998"
+				}
+			]
 		}
 	},
 	"images": [

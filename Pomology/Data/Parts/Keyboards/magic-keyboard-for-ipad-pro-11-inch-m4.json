@@ -35,6 +35,18 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2024/05/14/ipad-pro-magic-keyboard-accessory-weight",
 			"checked": "2026-12-15"
+		},
+		"apple-store-au": {
+			"title": "Magic Keyboard for iPad Pro 11‑inch (M5) — US English — Black",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mwr23za/a/magic-keyboard-for-ipad-pro-11%E2%80%91inch-m5-us-english-black",
+			"checked": "2026-12-15"
+		},
+		"appledb-keyboards": {
+			"title": "Device Selection (Keyboard)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Keyboard.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -102,8 +114,22 @@
 			]
 		},
 		"keyboardLanguages": {
-			"value": null,
-			"note": "Apple says there are layouts for over 30 languages, but these pages don't list the ones sold in Australia."
+			"value": [
+				"Arabic",
+				"British English",
+				"Chinese (Pinyin)",
+				"Japanese",
+				"Korean",
+				"Thai",
+				"US English"
+			],
+			"note": "Apple's Australian store now names it for the M5 iPad Pro.",
+			"evidence": [
+				{
+					"source": "apple-store-au",
+					"quote": "Arabic, British English, Chinese (Pinyin), Japanese, Korean, Thai, US English"
+				}
+			]
 		},
 		"keyTravel": {
 			"value": 1,
@@ -213,8 +239,16 @@
 			]
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't give them."
+			"value": [
+				"A2975"
+			],
+			"note": "Only AppleDB lists it; Apple's pages don't give it.",
+			"evidence": [
+				{
+					"source": "appledb-keyboards",
+					"quote": "Magic Keyboard for iPad Pro 11-inch (M4): A2975"
+				}
+			]
 		}
 	},
 	"finishes": [

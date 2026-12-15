@@ -29,6 +29,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"apple-store-au": {
+			"title": "Magic Keyboard Folio for iPad (A16) — US English",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mqdp3za/a/magic-keyboard-folio-for-ipad-a16-us-english",
+			"checked": "2026-12-15"
+		},
+		"appledb-keyboards": {
+			"title": "Device Selection (Keyboard)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Keyboard.html",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -100,8 +112,22 @@
 			]
 		},
 		"keyboardLanguages": {
-			"value": null,
-			"note": "Apple's pages don't list the layouts sold in Australia."
+			"value": [
+				"Arabic",
+				"British English",
+				"Chinese (Pinyin)",
+				"Japanese",
+				"Korean",
+				"Thai",
+				"US English"
+			],
+			"note": "Apple's Australian store now names it for the A16 iPad.",
+			"evidence": [
+				{
+					"source": "apple-store-au",
+					"quote": "Arabic, British English, Chinese (Pinyin), Japanese, Korean, Thai, US English"
+				}
+			]
 		},
 		"keyTravel": {
 			"value": 1,
@@ -191,8 +217,16 @@
 			"note": "Apple doesn't publish it on these pages."
 		},
 		"productModelNumbers": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't give them."
+			"value": [
+				"A2695"
+			],
+			"note": "Only AppleDB lists it; Apple's pages don't give it.",
+			"evidence": [
+				{
+					"source": "appledb-keyboards",
+					"quote": "Magic Keyboard Folio for iPad (10th generation): A2695"
+				}
+			]
 		}
 	},
 	"finishes": [
