@@ -84,6 +84,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Macs.html",
 			"checked": "2026-12-14"
+		},
+		"wiki-imac": {
+			"title": "iMac (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -187,8 +193,14 @@
 			]
 		},
 		"frameMaterial": {
-			"value": null,
-			"note": "Apple states 100% recycled aluminium for the stand, but its pages for this iMac don't state the enclosure material."
+			"value": "Aluminium",
+			"note": "Apple calls it a unibody without naming the metal; only Wikipedia names it.",
+			"evidence": [
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
 		},
 		"touchID": {
 			"value": true,

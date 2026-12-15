@@ -8,15 +8,15 @@
 	"images": [
 		{
 			"finish": "Silver",
-			"asset" : "Devices/Watch/Apple Watch SE (40mm)/Silver"
+			"asset": "Devices/Watch/Apple Watch SE (40mm)/Silver"
 		},
 		{
 			"finish": "Space Grey",
-			"asset" : "Devices/Watch/Apple Watch SE (40mm)/Space Grey"
+			"asset": "Devices/Watch/Apple Watch SE (40mm)/Space Grey"
 		},
 		{
 			"finish": "Gold",
-			"asset" : "Devices/Watch/Apple Watch SE (40mm)/Gold"
+			"asset": "Devices/Watch/Apple Watch SE (40mm)/Gold"
 		}
 	],
 	"sources": {
@@ -72,6 +72,18 @@
 			"title": "List of Apple Watches",
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-15"
+		},
+		"everymac-se": {
+			"title": "Apple Watch SE (GPS, 40 mm) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-se-gps-40mm-a2351.html",
+			"checked": "2026-12-15"
+		},
+		"gsmarena-se": {
+			"title": "Apple Watch SE",
+			"publisher": "GSMArena",
+			"url": "https://m.gsmarena.com/apple_watch_se-10446.php",
 			"checked": "2026-12-15"
 		}
 	},
@@ -222,8 +234,18 @@
 			]
 		},
 		"ram": {
-			"value": null,
-			"note": "Apple doesn't publish it."
+			"value": 1,
+			"note": "Apple doesn't publish it; both sizes use the same S5 chip.",
+			"evidence": [
+				{
+					"source": "everymac-se",
+					"quote": "Onboard RAM: | 1 GB"
+				},
+				{
+					"source": "gsmarena-se",
+					"quote": "32GB 1GB RAM"
+				}
+			]
 		},
 		"storage": {
 			"value": [
