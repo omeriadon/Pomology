@@ -125,7 +125,7 @@ test("a property that can't be unknown rejects null", () => {
 });
 
 test("a nullable property can be unknown", () => {
-	expect(errorsAfter((p) => (p.specs.modelIdentifier = { value: null, note: "Test fixture." }))).toBe("");
+	expect(errorsAfter((p) => (p.specs.ram = { value: null, note: "Test fixture." }))).toBe("");
 });
 
 test("a chip can be linked without its version when a note says Apple doesn't give it", () => {

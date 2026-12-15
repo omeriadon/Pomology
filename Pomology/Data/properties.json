@@ -519,8 +519,7 @@
 			"formFactors": [
 				"Laptop"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "forceTouchTrackpad",
@@ -535,8 +534,7 @@
 			"formFactors": [
 				"Laptop"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "screenSize",
@@ -584,8 +582,7 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "ppi",
-			"nullable": true
+			"unit": "ppi"
 		},
 		{
 			"key": "refreshRate",
@@ -596,7 +593,6 @@
 			"level": "advanced",
 			"better": "higher",
 			"unit": "Hz",
-			"nullable": true,
 			"help": "Apple Watch and HomeView are 60, as Adon confirmed. iPhones before iPhone 13 Pro are 60. Leave unknown elsewhere where Apple gives no maximum. A watch's 1Hz always-on refresh isn't a maximum."
 		},
 		{
@@ -643,8 +639,8 @@
 			],
 			"better": "higher",
 			"unit": "nits",
-			"nullable": true,
-			"help": "Peak brightness for HDR content. Unknown (null) means the display isn't HDR, so Apple gives no figure."
+			"help": "Peak brightness for HDR content. Unknown (null) means the display isn't HDR, so Apple gives no figure. Left out where the display isn't HDR.",
+			"optional": true
 		},
 		{
 			"key": "brightnessOutdoor",
@@ -659,8 +655,8 @@
 			],
 			"better": "higher",
 			"unit": "nits",
-			"nullable": true,
-			"help": "Peak brightness outdoors in sunlight. Unknown (null) means the display has no outdoor boost, so Apple gives no figure."
+			"help": "Peak brightness outdoors in sunlight. Unknown (null) means the display has no outdoor boost, so Apple gives no figure. Left out where the display has no outdoor boost.",
+			"optional": true
 		},
 		{
 			"key": "brightnessMinimum",
@@ -671,8 +667,8 @@
 			"level": "advanced",
 			"better": "lower",
 			"unit": "nits",
-			"nullable": true,
-			"help": "The lowest level a display with low-brightness technology can dim to, such as 1. Unknown (null) means the display has no such technology, so Apple gives no figure."
+			"help": "The lowest level a display with low-brightness technology can dim to, such as 1. Unknown (null) means the display has no such technology, so Apple gives no figure. Left out where the display has no low-brightness technology.",
+			"optional": true
 		},
 		{
 			"key": "brightnessPeak",
@@ -698,8 +694,7 @@
 			"categories": [
 				"watch"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "antireflective",
@@ -805,7 +800,6 @@
 				"mac"
 			],
 			"better": "higher",
-			"nullable": true,
 			"help": "Whether any configuration offers it. Say which ones in note."
 		},
 		{
@@ -827,7 +821,6 @@
 				"Hole Punch",
 				"Bezel"
 			],
-			"nullable": true,
 			"help": "Everything Apple lists for this screen. Macs: Notch, or Bezel when the camera sits above the display."
 		},
 		{
@@ -900,7 +893,6 @@
 				"watch"
 			],
 			"linksTo": "wireless",
-			"nullable": true,
 			"help": "Apple's own networking chip, such as N1."
 		},
 		{
@@ -1167,8 +1159,7 @@
 				"All-in-One"
 			],
 			"better": "higher",
-			"optional": true,
-			"nullable": true
+			"optional": true
 		},
 		{
 			"key": "deskView",
@@ -1185,7 +1176,6 @@
 				"All-in-One"
 			],
 			"better": "higher",
-			"nullable": true,
 			"help": "Desk View from the built-in camera, as Apple lists under Camera. Desk View through an iPhone doesn't count."
 		},
 		{
@@ -1497,8 +1487,8 @@
 			],
 			"better": "higher",
 			"unit": "hours",
-			"nullable": true,
-			"help": "Apple's figure for this model in Low Power Mode."
+			"help": "Apple's figure for this model in Low Power Mode. Left out where Apple gives no Low Power Mode figure.",
+			"optional": true
 		},
 		{
 			"key": "batteryCapacity",
@@ -1543,7 +1533,8 @@
 			"better": "lower",
 			"unit": "min",
 			"nullable": true,
-			"help": "Apple's fast-charge time from 0 to 80%."
+			"help": "Apple's fast-charge time from 0 to 80%. Left out on watches that don't fast charge.",
+			"optional": true
 		},
 		{
 			"key": "fastChargeAdapter",
@@ -1562,7 +1553,6 @@
 				"Laptop"
 			],
 			"unit": "W",
-			"nullable": true,
 			"help": "Smallest adapter needed for the time above. Left out on iPads and Macs Apple doesn't call fast-charge capable.",
 			"optional": true
 		},
@@ -2149,8 +2139,7 @@
 				"appletv",
 				"homeview"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "sim",
@@ -2185,7 +2174,6 @@
 				"L1",
 				"L1 and L5"
 			],
-			"nullable": true,
 			"help": "L1 and L5 is Apple's precision dual-frequency GPS."
 		},
 		{
@@ -2204,8 +2192,7 @@
 				"Roadside Assistance",
 				"Find My",
 				"Messages"
-			],
-			"nullable": true
+			]
 		},
 		{
 			"key": "externalDisplays",
@@ -2383,7 +2370,6 @@
 				"mac"
 			],
 			"better": "higher",
-			"nullable": true,
 			"help": "Apple's advanced support for high-impedance headphones on the headphone jack."
 		},
 		{
@@ -2546,7 +2532,6 @@
 				"mac",
 				"watch"
 			],
-			"nullable": true,
 			"help": "Such as iPhone18,1, iPad16,3 or Watch7,1."
 		},
 		{
