@@ -112,6 +112,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"wikipedia-list-usb": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -452,8 +458,13 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives the connector but no transfer speed."
+			"value": 10,
+			"evidence": [
+				{
+					"source": "wikipedia-list-usb",
+					"quote": "Up to 10 Gbit/s transmission speeds (USB 3.1 Gen 2)"
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 6",

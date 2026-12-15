@@ -23,16 +23,33 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"wiki-a9x": {
+			"title": "Apple A9X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A9X",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
 		"cpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A9X chip with 64-bit architecture\" and gives no core counts."
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-a9x",
+					"quote": "an Apple-designed 64-bit ARMv8-A dual-core CPU called \"Twister\""
+				}
+			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A9X chip with 64-bit architecture\" and gives no core counts."
+			"value": "2 performance",
+			"note": "All its CPU cores are the same kind.",
+			"evidence": [
+				{
+					"source": "wiki-a9x",
+					"quote": "an Apple-designed 64-bit ARMv8-A dual-core CPU called \"Twister\""
+				}
+			]
 		},
 		"gpuCores": {
 			"value": 12,

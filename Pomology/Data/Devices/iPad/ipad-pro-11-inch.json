@@ -105,6 +105,18 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"cultofmac-usbc": {
+			"title": "How to use the iPad Pro's USB-C port",
+			"publisher": "Cult of Mac",
+			"url": "https://www.cultofmac.com/how-to/ipad-pro-usb-c",
+			"checked": "2026-12-15"
+		},
+		"cdm-usbc": {
+			"title": "The new iPad Pro has a USB-C port. So what can it do exactly?",
+			"publisher": "CDM",
+			"url": "https://cdm.link/2018/12/the-new-ipad-pro-has-a-usb-c-port-so-what-can-it-do-exactly/",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -452,8 +464,17 @@
 			]
 		},
 		"usbSpeed": {
-			"value": null,
-			"note": "Apple's page gives the connector but no transfer speed."
+			"value": 10,
+			"evidence": [
+				{
+					"source": "cultofmac-usbc",
+					"quote": "The iPad Pro uses the latest USB 3.1 gen 2, which can transfer data at up to 10 Gbps."
+				},
+				{
+					"source": "cdm-usbc",
+					"quote": "Apple says the new iPad Pro does support “USB 3.1 Gen 2”."
+				}
+			]
 		},
 		"wifi": {
 			"value": "Wi-Fi 5",

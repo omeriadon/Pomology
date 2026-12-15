@@ -75,6 +75,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-15"
+		},
+		"wiki-mba-intel": {
+			"title": "MacBook Air (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -560,8 +566,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple's tech specs page does not give display brightness."
+					"value": 400,
+					"note": "Only Wikipedia's Retina MacBook Air table gives it, once for all three Retina models.",
+					"evidence": [
+						{
+							"source": "wiki-mba-intel",
+							"quote": "400"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

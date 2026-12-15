@@ -17,6 +17,12 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
@@ -30,8 +36,14 @@
 			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple doesn't split the cores by type."
+			"value": "2 efficiency",
+			"note": "Both cores are the efficiency cores of an A-series chip.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "It is the final CPU to utilize the energy-efficient 'little' Sawtooth cores of the A16 Bionic"
+				}
+			]
 		},
 		"gpuCores": {
 			"value": null,

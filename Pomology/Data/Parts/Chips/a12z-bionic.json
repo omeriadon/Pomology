@@ -23,16 +23,34 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"wiki-a12x": {
+			"title": "Apple A12X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A12X",
+			"checked": "2026-12-15"
 		}
 	},
 	"specs": {
 		"cpuCores": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A12Z Bionic chip with 64-bit architecture\" and gives no core counts."
+			"value": 8,
+			"note": "The A12Z is an A12X with one more GPU core, so it has the same CPU.",
+			"evidence": [
+				{
+					"source": "wiki-a12x",
+					"quote": "four high-performance cores called Vortex and four energy-efficient cores called Tempest"
+				}
+			]
 		},
 		"cpuLayout": {
-			"value": null,
-			"note": "Apple's page for this chip says \"A12Z Bionic chip with 64-bit architecture\" and gives no core counts."
+			"value": "4 performance, 4 efficiency",
+			"note": "The A12Z is an A12X with one more GPU core, so it has the same CPU.",
+			"evidence": [
+				{
+					"source": "wiki-a12x",
+					"quote": "four high-performance cores called Vortex and four energy-efficient cores called Tempest"
+				}
+			]
 		},
 		"gpuCores": {
 			"value": 8,
