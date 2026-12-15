@@ -24,7 +24,6 @@ struct DeviceList: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
-		.keepsScrollPosition("root.devices.\(browser.category.rawValue)")
 	}
 
 	/// The devices grouped by year of release, in the order they're sorted.

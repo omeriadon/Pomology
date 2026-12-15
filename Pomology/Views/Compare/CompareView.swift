@@ -102,7 +102,6 @@ struct CompareView: View {
 			.frame(maxWidth: .infinity)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.keepsScrollPosition("root.compare.\(category.rawValue)")
 	}
 
 	private func deviceHeader(_ devices: [Device]) -> some View {

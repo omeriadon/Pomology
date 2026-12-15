@@ -73,7 +73,6 @@ struct SystemView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
-		.keepsScrollPosition("system.\(system.id)")
 		.toolbarTitleView(system.title)
 	}
 

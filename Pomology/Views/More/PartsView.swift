@@ -103,7 +103,6 @@ struct ChipsView: View {
 		ChipSectionsList(selection: selection)
 			.scrollContentBackground(.hidden)
 			.listStyle(.inset)
-			.keepsScrollPosition("root.chips")
 			.toolbarTitleView("Chips")
 	}
 }
@@ -156,7 +155,6 @@ struct AccessoryCategoryView: View {
 				.scrollContentBackground(.hidden)
 				.listStyle(.inset)
 				.scrollEdgeEffectStyle(.soft, for: .all)
-				.keepsScrollPosition("root.accessory.\(kind.rawValue)")
 			}
 		}
 		.toolbarTitleView(kind.title)
@@ -258,7 +256,6 @@ struct PartView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
-		.keepsScrollPosition("part.\(part.id)")
 		.toolbarTitleView(part.name)
 	}
 

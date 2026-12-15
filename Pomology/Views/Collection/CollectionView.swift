@@ -58,7 +58,6 @@ struct CollectionView: View {
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.top, 0, for: .scrollContent)
 			.listStyle(.inset)
-			.keepsScrollPosition("root.collection.\(section.rawValue)")
 		}
 	}
 

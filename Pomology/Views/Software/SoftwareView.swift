@@ -20,7 +20,6 @@ struct SoftwareView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
 		.contentMargins(.top, 0, for: .scrollContent)
-		.keepsScrollPosition("root.software")
 		#if os(iOS)
 			.toolbarVisibility(.hidden, for: .navigationBar)
 		#endif

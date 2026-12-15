@@ -1,3 +1,4 @@
+import Observation
 import SwiftData
 import SwiftUI
 #if os(iOS)
@@ -188,9 +189,8 @@ struct TabScreen: View {
 		private let allPage = AllPageController()
 		private weak var pageBeneath: UIViewController?
 		private var hasRestoredPanel = false
-		private weak var reorderPress: UILongPressGestureRecognizer?
-		/// The pinned slot a held tab is in, while it's being dragged.
-		private var reorderingFrom: Int?
+		/// The transparent buttons laid over the bar's tabs while Customise is open. Each one opens its tab's menu.
+		private var editButtons: [UIButton] = []
 		var isPanelOpen: Bool { panel != nil }
 
 		private lazy var allTab = UITab(title: "All", image: UIImage(systemName: "chevron.up"), identifier: TabBarCoordinator.allIdentifier) { [unowned self] _ in
@@ -233,9 +233,15 @@ struct TabScreen: View {
 		/// All opens and closes its sheet. Any other tab closes the sheet and opens as usual.
 		func tabBarController(_ controller: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
 			if isSyncing { return true }
-			// Customise is for arranging the bar, so taps on it do nothing until Done.
-			if browser.customisesAll { return false }
 			let isAll = tab.identifier == TabBarCoordinator.allIdentifier
+			// Customise is for editing the bar, so only All gets through. The tabs are edited from their own buttons.
+			// Pins are saved as they change, so tapping All finishes Customise and closes the sheet.
+			if browser.customisesAll {
+				guard isAll else { return false }
+				browser.customisesAll = false
+				Task { closePanel() }
+				return false
+			}
 			if isPanelOpen {
 				if isAll {
 					// Selecting the page's tab from inside this call would be undone as the tap is turned down.
@@ -257,46 +263,111 @@ struct TabScreen: View {
 				self?.liftTabBar()
 				self?.restorePanel()
 			}
-			installReordering(on: controller.tabBar)
+			watchCustomising()
 		}
 
-		/// Holding a pinned tab in Customise and dragging it along the bar moves it. Taps are off in Customise,
-		/// so the hold doesn't select anything.
-		private func installReordering(on bar: UITabBar) {
-			guard reorderPress == nil else { return }
-			let press = UILongPressGestureRecognizer(target: self, action: #selector(handleReorder(_:)))
-			press.minimumPressDuration = 0.25
-			press.cancelsTouchesInView = false
-			bar.addGestureRecognizer(press)
-			reorderPress = press
-		}
-
-		@objc private func handleReorder(_ press: UILongPressGestureRecognizer) {
-			guard browser.customisesAll, let bar = press.view, let count = tabController?.tabs.count, count > 0 else {
-				reorderingFrom = nil
-				return
+		/// Follows the Customise setting, so the tab buttons appear and go with it.
+		private func watchCustomising() {
+			withObservationTracking {
+				_ = browser.customisesAll
+			} onChange: { [weak self] in
+				Task { @MainActor in
+					self?.refreshEditing()
+					self?.watchCustomising()
+				}
 			}
-			let pinned = browser.pinnedTabs.count
-			let slot = bar.bounds.width / CGFloat(count)
-			let index = min(max(Int(press.location(in: bar).x / slot), 0), count - 1)
-			switch press.state {
-				case .began:
-					reorderingFrom = index < pinned ? index : nil
-				case .changed:
-					guard let from = reorderingFrom else { return }
-					let to = min(index, pinned - 1)
-					if to != from {
-						browser.movePin(from: from, to: to)
-						reorderingFrom = to
+		}
+
+		/// Lays a transparent button over each editable tab in the bar. Tapping one opens its menu from that spot.
+		private func refreshEditing() {
+			editButtons.forEach { $0.removeFromSuperview() }
+			editButtons = []
+			guard browser.customisesAll, let controller = tabController, let root = barWindow?.rootViewController?.view else { return }
+			let bar = controller.tabBar
+			bar.layoutIfNeeded()
+			let frames = tabFrames(in: bar, count: controller.tabs.count)
+			// The All tab is last and has no button, so its taps still open and close the sheet.
+			for (index, tab) in browser.barTabs.enumerated() where frames.indices.contains(index) {
+				let button = UIButton(type: .custom)
+				button.frame = bar.convert(frames[index], to: root)
+				button.showsMenuAsPrimaryAction = true
+				button.menu = editMenu(for: tab, slot: index < browser.pinnedTabs.count ? index : nil)
+				button.accessibilityLabel = "Edit \(tab.title)"
+				root.addSubview(button)
+				editButtons.append(button)
+			}
+		}
+
+		/// Where each tab sits in the bar, in the bar's own coordinates. Reads the items UIKit draws, and falls back
+		/// to equal widths if they can't be found.
+		private func tabFrames(in bar: UITabBar, count: Int) -> [CGRect] {
+			var items: [UIControl] = []
+			func collect(_ view: UIView) {
+				for subview in view.subviews {
+					if let control = subview as? UIControl {
+						items.append(control)
+					} else {
+						collect(subview)
 					}
-				default:
-					reorderingFrom = nil
+				}
 			}
+			collect(bar)
+			let frames = items
+				.map { $0.convert($0.bounds, to: bar) }
+				.filter { $0.width > 0 }
+				.sorted { $0.midX < $1.midX }
+			if frames.count == count { return frames }
+			let slot = bar.bounds.width / CGFloat(max(count, 1))
+			return (0 ..< count).map { CGRect(x: CGFloat($0) * slot, y: 0, width: slot, height: bar.bounds.height) }
+		}
+
+		/// A pinned tab's menu lists what the slot can show, with Move and Remove. The recent tab can't be edited.
+		private func editMenu(for tab: AppTab, slot: Int?) -> UIMenu {
+			guard let slot else {
+				let note = UIAction(title: "This tab shows your most recent tab. You can't edit this.", attributes: .disabled) { _ in }
+				return UIMenu(children: [note])
+			}
+			let pinned = browser.pinnedTabs
+			let moveLeft = UIAction(title: "Move Left", image: UIImage(systemName: "arrow.left"), attributes: slot == 0 ? .disabled : []) { [weak self] _ in
+				self?.browser.movePin(from: slot, to: slot - 1)
+				self?.applyBar()
+			}
+			let moveRight = UIAction(title: "Move Right", image: UIImage(systemName: "arrow.right"), attributes: slot >= pinned.count - 1 ? .disabled : []) { [weak self] _ in
+				self?.browser.movePin(from: slot, to: slot + 1)
+				self?.applyBar()
+			}
+			let remove = UIAction(title: "Remove", image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
+				self?.browser.togglePin(tab)
+				self?.applyBar()
+			}
+			let choices: [UIMenu] = AppTab.sections(in: catalogue).compactMap { section in
+				let options = section.tabs.filter { !pinned.contains($0) }.map { choice in
+					UIAction(title: choice.title, image: UIImage(systemName: choice.symbol(in: catalogue))) { [weak self] _ in
+						self?.browser.replacePin(at: slot, with: choice)
+						self?.applyBar()
+					}
+				}
+				return options.isEmpty ? nil : UIMenu(title: section.title, options: .displayInline, children: options)
+			}
+			return UIMenu(children: [UIMenu(options: .displayInline, children: [moveLeft, moveRight])]
+				+ choices
+				+ [UIMenu(options: .displayInline, children: [remove])])
+		}
+
+		/// Puts the bar in step with the pins. It's not animated, so the bar matches at once, then the tab buttons follow.
+		private func applyBar() {
+			guard let controller = tabController else { return }
+			isSyncing = true
+			controller.setTabs(tabs(for: browser.barTabs), animated: false)
+			isSyncing = false
+			refreshEditing()
 		}
 
 		func tearDown() {
 			tabController?.onLayout = nil
 			dismissPanel()
+			editButtons.forEach { $0.removeFromSuperview() }
+			editButtons = []
 			barWindow?.isHidden = true
 			barWindow = nil
 		}
@@ -397,7 +468,7 @@ struct TabScreen: View {
 		private func setAllIcon(open: Bool) {
 			let image = UIImage(systemName: open ? "chevron.down" : "chevron.up")?.withRenderingMode(.alwaysTemplate)
 			if let image, let view = allTabImageView() {
-				view.setSymbolImage(image, withContentTransition: NSSymbolReplaceContentTransition.replaceDownUpTransition())
+				view.setSymbolImage(image, contentTransition: .replace.downUp)
 			}
 			allTab.image = image
 		}
@@ -568,8 +639,8 @@ struct TabScreen: View {
 		}
 	}
 
-	/// Every screen in one list, in the glass sheet under the tab bar. Tap a screen to open it. Customise pins up to
-	/// three of them to the bar.
+	/// Every screen in one list, in the glass sheet under the tab bar. Tap a screen to open it. Customise swaps the
+	/// list for a hint: tap a tab in the bar to edit it.
 	private struct AllPanel: View {
 		@Environment(\.catalogue) private var catalogue
 		@Environment(Browser.self) private var browser
@@ -580,37 +651,20 @@ struct TabScreen: View {
 		var body: some View {
 			let isCustomising = browser.customisesAll
 			NavigationStack {
-				List {
-					ForEach(AppTab.sections(in: catalogue)) { section in
-						Section {
-							ForEach(section.tabs) { tab in
-								Group {
-									// Collection is one tab to pin, but each of its lists opens from here.
-									if tab == .collection, !isCustomising {
-										ForEach(CollectionSection.allCases) { list in
-											row(for: list)
-										}
-									} else {
-										row(for: tab)
-									}
-								}
-								.listRowBackground(Rectangle().fill(.ultraThinMaterial))
-							}
-						} header: {
-							sectionHeader(section, isCustomising: isCustomising)
-						}
-					}
-					Section {
-						Color.clear
-							.frame(height: bottomSpace)
-							.listRowBackground(Color.clear)
-							.listRowSeparator(.hidden)
-							.accessibilityHidden(true)
+				Group {
+					if isCustomising {
+						Text("Tap a tab below to edit it.")
+							.foregroundStyle(.secondary)
+							.multilineTextAlignment(.center)
+							.frame(maxWidth: .infinity, maxHeight: .infinity)
+							.padding(.bottom, bottomSpace)
+							.transition(.opacity)
+					} else {
+						listContent
+							.transition(.opacity)
 					}
 				}
-				// Turning customise on or off adds and removes the switches, which animate in place.
 				.animation(.smooth(duration: 0.3), value: isCustomising)
-				.keepsScrollPosition("root.all")
 				.navigationBarTitleDisplayMode(.inline)
 				.windowStyle()
 				.toolbar {
@@ -637,43 +691,62 @@ struct TabScreen: View {
 			}
 		}
 
-		/// While customising, each row is a switch that pins the tab. Otherwise it opens the tab.
-		@ViewBuilder private func row(for tab: AppTab) -> some View {
-			let isPinned = browser.pinnedTabs.contains(tab)
-			let isFull = browser.pinnedTabs.count >= Browser.maximumPinned
-			if browser.customisesAll {
-				Toggle(isOn: Binding(get: { isPinned }, set: { _ in browser.togglePin(tab) })) {
-					Label {
-						Text(tab.title)
-					} icon: {
-						tab.icon(in: catalogue)
+		private var listContent: some View {
+			List {
+				ForEach(AppTab.sections(in: catalogue)) { section in
+					Section {
+						ForEach(section.tabs) { tab in
+							Group {
+								// Collection is one tab to pin, but each of its lists opens from here.
+								if tab == .collection {
+									ForEach(CollectionSection.allCases) { list in
+										row(for: list)
+									}
+								} else {
+									row(for: tab)
+								}
+							}
+							.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+						}
+					} header: {
+						sectionHeader(section)
 					}
 				}
-				.disabled(!isPinned && isFull)
-			} else {
-				openButton(isPinned: isPinned) {
-					browser.choose(tab)
-				} label: {
-					Label {
-						Text(tab.title)
-					} icon: {
-						tab.icon(in: catalogue)
-					}
+				Section {
+					Color.clear
+						.frame(height: bottomSpace)
+						.listRowBackground(Color.clear)
+						.listRowSeparator(.hidden)
+						.accessibilityHidden(true)
+				}
+			}
+		}
+
+		private func row(for tab: AppTab) -> some View {
+			openButton(isPinned: browser.pinnedTabs.contains(tab)) {
+				browser.choose(tab)
+			} label: {
+				Label {
+					Text(tab.title)
+				} icon: {
+					tab.icon(in: catalogue)
 				}
 			}
 		}
 
 		/// Collection's header shows the pin, since its lists are what's listed underneath.
-		@ViewBuilder private func sectionHeader(_ section: TabSection, isCustomising: Bool) -> some View {
-			if section.tabs == [.collection], !isCustomising, browser.pinnedTabs.contains(.collection) {
-				HStack(spacing: 4) {
-					Text(section.title)
-					Image(systemName: "pin.fill")
-				}
-				.monospaced()
-			} else {
+		@ViewBuilder private func sectionHeader(_ section: TabSection) -> some View {
+			let showsPin = section.tabs == [.collection] && browser.pinnedTabs.contains(.collection)
+			HStack(spacing: 4) {
 				Text(section.title)
+				if showsPin {
+					Image(systemName: "pin.fill")
+						.imageScale(.small)
+						.transition(.opacity)
+				}
 			}
+			.monospaced()
+			.animation(.smooth(duration: 0.3), value: showsPin)
 		}
 
 		private func row(for list: CollectionSection) -> some View {

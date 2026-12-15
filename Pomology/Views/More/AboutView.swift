@@ -50,7 +50,6 @@ struct AboutView: View {
 			.padding(.top, 10)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.keepsScrollPosition("root.about")
 	}
 
 	private var build: String {

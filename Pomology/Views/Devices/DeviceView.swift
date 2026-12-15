@@ -44,7 +44,6 @@ struct DeviceView: View {
 				}
 				.scrollPosition(id: $currentSection, anchor: .top)
 				.scrollEdgeEffectStyle(.soft, for: .all)
-				.keepsScrollPosition("device.\(device.id)")
 
 				if showsRail {
 					SectionRail(sections: sections, current: currentSection) { id in

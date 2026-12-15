@@ -145,12 +145,6 @@ final class Browser {
 		didSet { saveNavigation() }
 	}
 
-	/// How far down each page is scrolled. Nothing redraws when these change.
-	@ObservationIgnored private var scrollPositions = Defaults[.scrollPositions]
-	/// The positions from last time that no page has taken back yet.
-	@ObservationIgnored private var unrestoredScrolls = Defaults[.scrollPositions]
-	@ObservationIgnored private var scrollSave: Task<Void, Never>?
-
 	/// The tabs pinned to the bar, in order. Saved to iCloud with the other settings.
 	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:)).prefix(Browser.maximumPinned)) {
 		didSet { Defaults[.pinnedTabs] = pinnedTabs.map(\.identifier) }
@@ -267,23 +261,6 @@ final class Browser {
 		}
 	}
 
-	/// Where a page was scrolled to last time. Only given once, so a page you open afresh starts at the top.
-	func takeScroll(_ page: String) -> Double? {
-		unrestoredScrolls.removeValue(forKey: page)
-	}
-
-	func keepScroll(_ offset: Double, for page: String) {
-		scrollPositions[page] = offset
-		unrestoredScrolls[page] = nil
-		// Saved once scrolling settles, not on every frame.
-		scrollSave?.cancel()
-		scrollSave = Task {
-			try? await Task.sleep(for: .milliseconds(300))
-			guard !Task.isCancelled else { return }
-			Defaults[.scrollPositions] = scrollPositions
-		}
-	}
-
 	/// Drops what's remembered about pages that have left a stack. `root.` pages are never dropped.
 	private func forgetPages(in scope: String, keeping routes: [Route]) {
 		let kept = Set(routes.map(\.pageName))
@@ -292,11 +269,6 @@ final class Browser {
 			let name = String(page.dropFirst(scope.count + 1))
 			return !name.hasPrefix("root.") && !kept.contains(name)
 		}
-		for page in scrollPositions.keys where isGone(page) {
-			scrollPositions[page] = nil
-			unrestoredScrolls[page] = nil
-		}
-		Defaults[.scrollPositions] = scrollPositions
 	}
 
 	/// Opens one of the Collection screen's lists, from anywhere.
@@ -328,6 +300,15 @@ final class Browser {
 		guard pinnedTabs.indices.contains(from), pinnedTabs.indices.contains(to), from != to else { return }
 		let moved = pinnedTabs.remove(at: from)
 		pinnedTabs.insert(moved, at: to)
+	}
+
+	/// Puts a tab into a pinned slot, in place of the one there. A tab that's already pinned can't go in twice.
+	func replacePin(at index: Int, with choice: AppTab) {
+		guard pinnedTabs.indices.contains(index), !pinnedTabs.contains(choice) else { return }
+		let replaced = pinnedTabs[index]
+		pinnedTabs[index] = choice
+		// If the open tab was the one replaced, it stays open as the recent tab.
+		if tab == replaced { choose(replaced) }
 	}
 
 	/// Pins or unpins a tab. Unpinning the open tab keeps it open, as the recent tab.

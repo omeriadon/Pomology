@@ -47,7 +47,6 @@ struct BandListView: View {
 				.padding(16)
 			}
 			.scrollIndicators(.visible)
-			.keepsScrollPosition("root.bands")
 		}
 		.toolbar {
 			ToolbarItem(placement: .primaryAction) {
