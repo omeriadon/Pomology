@@ -51,6 +51,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Models/HomePod",
 			"checked": "2026-12-15"
+		},
+		"macrumors-compare": {
+			"title": "HomePod mini vs. HomePod",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/homepod-mini-vs-homepod",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -205,10 +211,6 @@
 				}
 			]
 		},
-		"woofer": {
-			"value": null,
-			"note": "Apple lists a full-range driver, not a woofer."
-		},
 		"tweeters": {
 			"value": 0,
 			"note": "Apple lists a full-range driver, not tweeters.",
@@ -295,8 +297,13 @@
 			]
 		},
 		"dolbyAtmos": {
-			"value": null,
-			"note": "Apple doesn't list Dolby Atmos for this model."
+			"value": false,
+			"evidence": [
+				{
+					"source": "macrumors-compare",
+					"quote": "Only the full-size HomePod supports Spatial Audio with Dolby Atmos."
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [

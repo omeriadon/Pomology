@@ -1232,7 +1232,8 @@
 			],
 			"better": "higher",
 			"nullable": true,
-			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists."
+			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists. 0 when only the remote has one, as on Apple TV 4K (3rd generation).",
+			"allowNone": true
 		},
 		{
 			"key": "driver",
@@ -3099,7 +3100,8 @@
 				"homeview"
 			],
 			"nullable": true,
-			"help": "As Apple describes it, such as a 4-inch high-excursion woofer."
+			"help": "As Apple describes it, such as a 4-inch high-excursion woofer. Left out on speakers with only a full-range driver, such as HomePod mini.",
+			"optional": true
 		},
 		{
 			"key": "tweeters",
@@ -3236,8 +3238,7 @@
 				"homeview",
 				"appletv"
 			],
-			"better": "higher",
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "maxResolution",

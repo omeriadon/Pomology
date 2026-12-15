@@ -74,6 +74,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/homepod-mini",
 			"checked": "2026-12-15"
+		},
+		"apple-overview": {
+			"title": "HomePod mini 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/homepod-mini-2",
+			"checked": "2026-12-15"
 		}
 	},
 	"whatChanged": [
@@ -227,10 +233,6 @@
 				}
 			]
 		},
-		"woofer": {
-			"value": null,
-			"note": "Apple lists a full-range driver, not a woofer."
-		},
 		"tweeters": {
 			"value": 0,
 			"note": "Apple lists a full-range driver, not tweeters.",
@@ -314,8 +316,14 @@
 			]
 		},
 		"dolbyAtmos": {
-			"value": null,
-			"note": "Apple doesn't list Dolby Atmos for this model."
+			"value": false,
+			"note": "Apple lists Spatial Audio, which Dolby Atmos plays through, as not available.",
+			"evidence": [
+				{
+					"source": "apple-overview",
+					"quote": "Spatial Audio not applicable"
+				}
+			]
 		},
 		"modelNumbers": {
 			"value": [
