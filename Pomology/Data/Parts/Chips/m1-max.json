@@ -1,0 +1,132 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m1-max",
+	"type": "chip",
+	"name": "M1 Max",
+	"summary": "Apple's high-end chip for the 2021 MacBook Pro and Mac Studio, with a 10-core CPU and a 24- or 32-core GPU.",
+	"siblings": [
+		"m1",
+		"m1-pro"
+	],
+	"sources": {
+		"apple-specs-16": {
+			"title": "MacBook Pro (16-inch, 2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111901",
+			"checked": "2026-12-16"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 400,
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "400GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "10-core-cpu-24-core-gpu",
+			"name": "10-core CPU, 24-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "M1 Max with 10-core CPU and 24-core GPU"
+						},
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 2 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "M1 Max with 10-core CPU and 24-core GPU"
+						},
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "M1 Max with 10-core CPU and 24-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "10-core-cpu-32-core-gpu",
+			"name": "10-core CPU, 32-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 2 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 32,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "32-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

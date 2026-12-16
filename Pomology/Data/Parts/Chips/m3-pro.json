@@ -1,0 +1,118 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m3-pro",
+	"type": "chip",
+	"name": "M3 Pro",
+	"summary": "Apple's mid-tier M3 chip for the late 2023 MacBook Pro, with an 11- or 12-core CPU and a 14- or 18-core GPU.",
+	"predecessor": "m2-pro",
+	"siblings": [
+		"m3",
+		"m3-max"
+	],
+	"sources": {
+		"apple-specs-14": {
+			"title": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/117736",
+			"checked": "2026-12-16"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 150,
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "150GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "11-core-cpu-14-core-gpu",
+			"name": "11-core CPU, 14-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 11,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "11-core CPU with five performance cores and six efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "5 performance, 6 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "11-core CPU with five performance cores and six efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 14,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "14-core GPU, 18-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "12-core-cpu-18-core-gpu",
+			"name": "12-core CPU, 18-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with six performance cores and six efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "6 performance, 6 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with six performance cores and six efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 18,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "14-core GPU, 18-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

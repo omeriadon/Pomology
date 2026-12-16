@@ -1,0 +1,131 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m2-max",
+	"type": "chip",
+	"name": "M2 Max",
+	"summary": "Apple's high-end M2 chip for the 2023 MacBook Pro and Mac Studio, with a 12-core CPU and a 30- or 38-core GPU.",
+	"predecessor": "m1-max",
+	"siblings": [
+		"m2",
+		"m2-pro"
+	],
+	"sources": {
+		"apple-specs-14": {
+			"title": "MacBook Pro (14-inch, 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111340",
+			"checked": "2026-12-16"
+		},
+		"apple-specs-16": {
+			"title": "MacBook Pro (16-inch, 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111838",
+			"checked": "2026-12-16"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 400,
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "400GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "12-core-cpu-30-core-gpu",
+			"name": "12-core CPU, 30-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "30-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "12-core-cpu-38-core-gpu",
+			"name": "12-core CPU, 38-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 38,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "38-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

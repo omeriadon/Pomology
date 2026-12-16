@@ -1,0 +1,127 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m3-max",
+	"type": "chip",
+	"name": "M3 Max",
+	"summary": "Apple's high-end M3 chip for the late 2023 MacBook Pro, with a 14- or 16-core CPU and a 30- or 40-core GPU.",
+	"predecessor": "m2-max",
+	"siblings": [
+		"m3",
+		"m3-pro"
+	],
+	"sources": {
+		"apple-specs-16": {
+			"title": "MacBook Pro (16-inch, Nov 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/117737",
+			"checked": "2026-12-16"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "14-core-cpu-30-core-gpu",
+			"name": "14-core CPU, 30-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 14,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "14-core CPU with 10 performance cores and four efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "10 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "14-core CPU with 10 performance cores and four efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "30-core GPU, 40-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 300,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "M3 Max with 14-core CPU and 30-core GPU (300GB/s memory bandwidth)"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "16-core-cpu-40-core-gpu",
+			"name": "16-core CPU, 40-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 16,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "16-core CPU with 12 performance cores and four efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "12 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "16-core CPU with 12 performance cores and four efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 40,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "30-core GPU, 40-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 400,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "M3 Max with 16-core CPU and 40-core GPU (400GB/s memory bandwidth)"
+						}
+					]
+				}
+			}
+		}
+	]
+}
