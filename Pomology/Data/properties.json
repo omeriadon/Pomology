@@ -750,7 +750,8 @@
 				"Super Retina HD",
 				"Super Retina XDR",
 				"Liquid Retina XDR",
-				"Ultra Retina XDR"
+				"Ultra Retina XDR",
+				"PROLED XDR"
 			],
 			"help": "The name Apple gives the display."
 		},
@@ -764,7 +765,8 @@
 			"better": "higher",
 			"options": [
 				"sRGB",
-				"P3"
+				"P3",
+				"P3 + Adobe RGB"
 			],
 			"optional": true
 		},
@@ -809,6 +811,20 @@
 			],
 			"better": "higher",
 			"help": "Whether any configuration offers it. Say which ones in note."
+		},
+		{
+			"key": "touchscreen",
+			"label": "Touchscreen",
+			"type": "boolean",
+			"scope": "screen",
+			"section": "display",
+			"level": "simple",
+			"categories": [
+				"mac"
+			],
+			"better": "higher",
+			"help": "Whether the display takes touch input. Left out on Macs without one.",
+			"optional": true
 		},
 		{
 			"key": "cutout",

@@ -1,0 +1,171 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m1-pro",
+	"type": "chip",
+	"name": "M1 Pro",
+	"summary": "Apple's first pro chip for the Mac, used in the 2021 MacBook Pro, with an 8- or 10-core CPU and a 14- or 16-core GPU.",
+	"siblings": [
+		"m1",
+		"m1-max"
+	],
+	"sources": {
+		"apple-specs-14": {
+			"title": "MacBook Pro (14-inch, 2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111902",
+			"checked": "2026-12-16"
+		},
+		"apple-specs-16": {
+			"title": "MacBook Pro (16-inch, 2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111901",
+			"checked": "2026-12-16"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 200,
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "200GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "8-core-cpu-14-core-gpu",
+			"name": "8-core CPU, 14-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "8-core CPU with 6 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "6 performance, 2 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "8-core CPU with 6 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 14,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "14-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "10-core-cpu-14-core-gpu",
+			"name": "10-core CPU, 14-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "M1 Pro with 10-core CPU and 14-core GPU"
+						},
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 2 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "M1 Pro with 10-core CPU and 14-core GPU"
+						},
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 14,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "M1 Pro with 10-core CPU and 14-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "10-core-cpu-16-core-gpu",
+			"name": "10-core CPU, 16-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 2 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "10-core CPU with 8 performance cores and 2 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 16,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "16-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

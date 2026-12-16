@@ -1,0 +1,125 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m2-pro",
+	"type": "chip",
+	"name": "M2 Pro",
+	"summary": "Apple's mid-tier M2 chip for the 2023 MacBook Pro and Mac mini, with a 10- or 12-core CPU and a 16- or 19-core GPU.",
+	"predecessor": "m1-pro",
+	"siblings": [
+		"m2",
+		"m2-max"
+	],
+	"sources": {
+		"apple-specs-14": {
+			"title": "MacBook Pro (14-inch, 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111340",
+			"checked": "2026-12-16"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "16-core",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "16-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 200,
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "200GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "10-core-cpu-16-core-gpu",
+			"name": "10-core CPU, 16-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 10,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "10-core CPU with 6 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "6 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "10-core CPU with 6 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 16,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "16-core GPU,19-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "12-core-cpu-19-core-gpu",
+			"name": "12-core CPU, 19-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "8 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "12-core CPU with 8 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 19,
+					"evidence": [
+						{
+							"source": "apple-specs-14",
+							"quote": "16-core GPU,19-core GPU"
+						}
+					]
+				}
+			}
+		}
+	]
+}

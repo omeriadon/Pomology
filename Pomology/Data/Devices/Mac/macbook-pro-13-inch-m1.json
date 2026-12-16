@@ -1,0 +1,793 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-13-inch-m1",
+	"category": "mac",
+	"name": "MacBook Pro (13-inch, M1)",
+	"line": "macbook-pro",
+	"predecessor": "macbook-pro-13-inch-2020-two-ports",
+	"notes": "Configure-to-order processor: 1.7GHz quad-core 8th-generation Intel Core i7, Turbo Boost up to 4.5GHz, with 128MB of eDRAM.",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Pro (13-inch, M1)/Silver"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/Mac/MacBook Pro (13-inch, M1)/Space Grey"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro (13-inch, M1, 2020) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111893",
+			"checked": "2026-12-16"
+		},
+		"apple-announcement": {
+			"title": "Introducing the next generation of Mac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/11/introducing-the-next-generation-of-mac/",
+			"checked": "2026-12-16"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"wiki-mac-list": {
+			"title": "List of Mac models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
+			"checked": "2026-12-15"
+		},
+		"everymac-mbp-list": {
+			"title": "All Apple Silicon MacBook Pro Models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
+			"checked": "2026-12-16"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M1 replaces Intel Core, with an 8-core CPU and 8-core GPU"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 20 hours of battery life"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6"
+		},
+		{
+			"symbol": "display.2",
+			"text": "One external display up to 6K, down from two"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2020-11-11",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "11 November 2020"
+				}
+			]
+		},
+		"released": {
+			"value": "2020-11-17",
+			"note": "Apple's article says only that it would arrive the following week.",
+			"evidence": [
+				{
+					"source": "wiki-mac-list",
+					"quote": "November 17, 2020"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the new 13-inch MacBook Pro starts at RRP A$1,999 inc"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2022-06-07",
+			"note": "Australian date. It was 6 June in the US.",
+			"evidence": [
+				{
+					"source": "wiki-mac-list",
+					"quote": "June 6, 2022"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "MacBook Pro (13-inch, M1, 2020)"
+				}
+			]
+		},
+		"height": {
+			"value": 15.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 0.61 inch (1.56 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 304.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 11.97 inches (30.41 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 212.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 8.36 inches (21.24 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1400,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 3.0 pounds (1.4 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Enclosure made with recyclable, low-carbon aluminum"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch ID sensor"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Backlit Magic Keyboard with:"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control"
+				}
+			]
+		},
+		"chip": {
+			"value": "m1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M1 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers with high dynamic range"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Studio-quality three-mic array"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 20 hours Apple TV app movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 17,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 17 hours wireless web"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 58.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 58.2-watt-hour lithium-polymer battery"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 3 (up to 40Gb/s)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ax Wi-Fi 6 wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt / USB 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the available ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the available ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": false,
+			"note": "Apple lists the available ports and no MagSafe port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 11",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "All new Macs come with Big Sur"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookPro17,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "MacBookPro17,1"
+				},
+				{
+					"source": "everymac-mbp-list",
+					"quote": "MacBookPro17,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2338"
+			],
+			"note": "EveryMac and AppleDB give A2338 to both the M1 and M2 13-inch models.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A2338"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A2338"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2560,
+						1600
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 227,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600 native resolution at 227 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.9,
+					"note": "Apple gives only the 720p resolution; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "8-core-cpu-8-core-gpu",
+			"name": "8-core CPU, 8-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB, or 2TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "the new 13-inch MacBook Pro starts at RRP A$1,999 inc"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						61
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "61W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"note": "Apple lists no other adapter for this version.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "61W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Enclosure made with recyclable, low-carbon aluminum"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Enclosure made with recyclable, low-carbon aluminum"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Pro is a line of Mac-branded laptop computers developed and manufactured by Apple. Introduced in 2006, it is the high-end model of the MacBook family, sitting above the ultra-portable MacBook Air, the entry-level MacBook Neo, and previously the mid-range MacBook line. As of June 2026, it is currently sold with 14-and-16-inch (360 and 410 mm) screens, all using Apple M-series chips. Before the introduction of Apple silicon in 2020, all MacBook Pro models used Intel chips. The MacBook Pro is the first laptop made by Apple to use the Apple–Intel architecture, replacing the earlier PowerBook line for professional users. It is also the first Apple laptop to use the term \"MacBook\", whi",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391034363"
+	}
+}

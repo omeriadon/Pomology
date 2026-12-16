@@ -1,0 +1,833 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-16-inch-m5-pro",
+	"category": "mac",
+	"name": "MacBook Pro (16-inch, M5 Pro)",
+	"line": "macbook-pro",
+	"predecessor": "macbook-pro-16-inch-m4-pro",
+	"images": [
+		{
+			"finish": "Space Black",
+			"asset": "Devices/Mac/MacBook Pro (16-inch, M5 Pro)/Space Black"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Pro (16-inch, M5 Pro)/Silver"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/macbook-pro/liquid-retina-xdr-display/specs/",
+			"checked": "2026-12-16"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces MacBook Pro with all-new M5 Pro and M5 Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-14"
+		},
+		"applewiki-mac17-8": {
+			"title": "MacBook Pro (16-inch, M5 Pro or M5 Max)",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Mac17,8",
+			"checked": "2026-12-16"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M5 Pro replaces M4 Pro, with 18 CPU cores"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "1TB of storage as standard, with read and write speeds up to twice as fast"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Memory bandwidth rises to 307GB/s"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Apple's N1 chip adds Wi-Fi 7, Bluetooth 6 and Thread"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-03-04",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "04 March 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-03-11",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "starting Wednesday, 11 March"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 4299
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the 16‑inch MacBook Pro with M5 Pro starts at RRP A$4,299 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16-inch MacBook Pro"
+				}
+			]
+		},
+		"height": {
+			"value": 16.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.68 cm (0.66 inch)"
+				}
+			]
+		},
+		"width": {
+			"value": 355.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "35.57 cm (14.01 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 248.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "24.81 cm (9.77 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 2140,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M5 Pro):"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "2.14 kg (4.7 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch ID"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Backlit Magic Keyboard"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad"
+				}
+			]
+		},
+		"chip": {
+			"value": "m5-pro",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M5 Pro chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Center Stage camera"
+				}
+			]
+		},
+		"deskView": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Center Stage camera with support for Desk View"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Six-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-fidelity six-speaker sound system"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Studio-quality three-mic array"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 24 hours video streaming"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 17,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 17 hours wireless web"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 140,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Fast-charge–capable with 140W or higher USB PD power source"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 100,
+			"note": "Apple gives the actual rating as 99.6 watt-hours.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100-watt-hour lithium-polymer battery"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 120,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 5 (up to 120 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 7 (802.11be)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 3,
+			"note": "Three displays at up to 6K at 60 Hz or 4K at 144 Hz, or two if one is 8K at 60 Hz, 5K at 120 Hz or 4K at 240 Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports up to three external displays over any combination of Thunderbolt and HDMI ports:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz, 5K at 120 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8K at 60Hz or 5K at 120Hz or 4K at 240Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 5 (USB-C) ports"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 5 (USB-C) ports"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 5 (USB-C) ports"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 5 (USB-C) ports"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "8K",
+			"note": "Apple gives no refresh rate for the HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "HDMI that supports up to 8K resolution"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 5 (USB-C) ports"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 26",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "An Unrivalled Experience with macOS Tahoe"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "macOS Tahoe 26"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac17,8",
+			"note": "Mac17,6 is the M5 Max model.",
+			"evidence": [
+				{
+					"source": "applewiki-mac17-8",
+					"quote": "Mac17,8"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "Mac17,8"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3428"
+			],
+			"note": "AppleDB lists A3428 and A3429 for the M5 Pro and M5 Max models together. EveryMac gives A3428 to M5 Pro.",
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A3428"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A3428"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 16.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16.2-inch (diagonal) Liquid Retina XDR display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						3456,
+						2234
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "3456-by-2234 native resolution at 254 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 254,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "3456-by-2234 native resolution at 254 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ProMotion technology with adaptive refresh rates up to 120Hz"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 600,
+					"note": "Apple's pages only give the outdoor figure.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": 1600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1,600 nits peak (HDR content only)"
+						}
+					]
+				},
+				"brightnessOutdoor": {
+					"value": 1000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SDR brightness: up to 1,000 nits (outdoor)"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina XDR display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "P3 wide colour gamut"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": true,
+					"note": "Configure-to-order.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Nano-texture display"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Notch",
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Center Stage camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Center Stage camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "18-core-cpu-20-core-gpu",
+			"name": "18-core CPU, 20-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						24
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24GB, 48GB or 64GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						48,
+						64
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24GB, 48GB or 64GB unified memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 4299
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "the 16‑inch MacBook Pro with M5 Pro starts at RRP A$4,299 inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						140
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-black",
+			"name": "Space Black",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Black"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100% recycled aluminium in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Pro with Apple silicon is a line of notebook computers in the Mac series introduced in November 2020 by Apple. It is Apple's professional notebook, sitting above the entry-level MacBook Neo and mid-range MacBook Air.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391034001"
+	}
+}
