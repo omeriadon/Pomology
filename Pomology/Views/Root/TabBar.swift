@@ -396,6 +396,7 @@ struct TabScreen: View {
 			if let sheet = host.sheetPresentationController {
 				sheet.detents = [.large()]
 				sheet.prefersGrabberVisible = false
+				sheet.preferredCornerRadius = 44 / 2 + 16
 				// Keeps the sheet glass even though it's large.
 				sheet.backgroundEffect = UIGlassEffect(style: .clear)
 			}
@@ -679,29 +680,57 @@ struct TabScreen: View {
 		}
 	}
 
-	/// Turns Customise on and off: a pencil that becomes a tick, on glass that fills in.
+	/// The All sheet's own top bar: Customise (or Done) on the left, Close on the right.
 	///
-	/// The toolbar turns a standard button into a UIKit bar button, which drops SwiftUI's animations. This draws its
-	/// own glass and keeps one size, so it stays a SwiftUI view that the bar never swaps or lays out again.
-	private struct CustomiseButton: View {
+	/// Customise and Done are two separate buttons in one glass container, so the glass morphs from one to the other.
+	private struct PanelBar: View {
 		@Environment(Browser.self) private var browser
+		@Namespace private var glass
+		let close: () -> Void
 
 		var body: some View {
-			let isOn = browser.customisesAll
-			Button {
-				browser.customisesAll.toggle()
-			} label: {
-				Image(systemName: isOn ? "checkmark" : "pencil")
+			let isCustomising = browser.customisesAll
+			HStack {
+				GlassEffectContainer(spacing: 8) {
+					if isCustomising {
+						PanelButton(title: "Done", symbol: "checkmark", isFilled: true) {
+							withAnimation(.smooth(duration: 0.3)) { browser.customisesAll = false }
+						}
+						.glassEffectID("toggle", in: glass)
+					} else {
+						PanelButton(title: "Customise", symbol: "pencil", isFilled: false) {
+							withAnimation(.smooth(duration: 0.3)) { browser.customisesAll = true }
+						}
+						.glassEffectID("toggle", in: glass)
+					}
+				}
+				Spacer()
+				PanelButton(title: "Close", symbol: "xmark", isFilled: false, action: close)
+			}
+			.padding(16)
+		}
+	}
+
+	/// A round glass button with one symbol. Filled, it's solid with the symbol knocked out.
+	private struct PanelButton: View {
+		static let size: CGFloat = 44
+
+		let title: String
+		let symbol: String
+		let isFilled: Bool
+		let action: () -> Void
+
+		var body: some View {
+			Button(action: action) {
+				Image(systemName: symbol)
 					.font(.system(size: 19, weight: .medium))
-					.foregroundStyle(isOn ? Color(uiColor: .systemBackground) : Color.primary)
-					.contentTransition(.symbolEffect(.replace))
-					.frame(width: 44, height: 44)
+					.foregroundStyle(isFilled ? Color(uiColor: .systemBackground) : Color.primary)
+					.frame(width: Self.size, height: Self.size)
 					.contentShape(.circle)
 			}
 			.buttonStyle(StillButtonStyle())
-			.glassEffect(.regular.tint(isOn ? Color.primary : nil).interactive(), in: .circle)
-			.animation(.smooth(duration: 0.3), value: isOn)
-			.accessibilityLabel(isOn ? "Done" : "Customise")
+			.glassEffect(isFilled ? .regular.tint(Color.primary).interactive() : .regular.interactive(), in: .circle)
+			.accessibilityLabel(title)
 		}
 	}
 
@@ -723,43 +752,32 @@ struct TabScreen: View {
 
 		var body: some View {
 			let isCustomising = browser.customisesAll
-			NavigationStack {
-				Group {
-					if isCustomising {
-						Text("Tap a tab below to edit it.")
-							.foregroundStyle(.secondary)
-							.multilineTextAlignment(.center)
-							.frame(maxWidth: .infinity, maxHeight: .infinity)
-							.padding(.bottom, bottomSpace)
-							.opacity(browser.editingTab == nil ? 1 : 0)
-							.transition(.opacity)
-					} else {
-						listContent
-							.transition(.opacity)
-					}
-				}
-				.animation(.smooth(duration: 0.18), value: isCustomising)
-				.overlay {
-					if let slot = browser.editingSlot {
-						TabEditor(slot: slot, bottomSpace: bottomSpace)
-							.transition(.opacity)
-					}
-				}
-				.animation(.smooth(duration: 0.3), value: browser.editingTab)
-				.navigationBarTitleDisplayMode(.inline)
-				.windowStyle()
-				.toolbar {
-					ToolbarItem(placement: .topBarLeading) {
-						CustomiseButton()
-					}
-					.sharedBackgroundVisibility(.hidden)
-					ToolbarItem(placement: .topBarTrailing) {
-						Button("Close", systemImage: "xmark", role: .close) {
-							close()
-						}
-					}
+			Group {
+				if isCustomising {
+					Text("Tap a tab below to edit it.")
+						.foregroundStyle(.secondary)
+						.multilineTextAlignment(.center)
+						.frame(maxWidth: .infinity, maxHeight: .infinity)
+						.padding(.bottom, bottomSpace)
+						.opacity(browser.editingTab == nil ? 1 : 0)
+						.transition(.opacity)
+				} else {
+					listContent
+						.transition(.opacity)
 				}
 			}
+			.animation(.smooth(duration: 0.18), value: isCustomising)
+			.overlay {
+				if let slot = browser.editingSlot {
+					TabEditor(slot: slot, bottomSpace: bottomSpace)
+						.transition(.opacity)
+				}
+			}
+			.animation(.smooth(duration: 0.3), value: browser.editingTab)
+			.safeAreaBar(edge: .top, spacing: 0) {
+				PanelBar(close: close)
+			}
+			.windowStyle()
 		}
 
 		private var listContent: some View {
@@ -791,6 +809,7 @@ struct TabScreen: View {
 						.accessibilityHidden(true)
 				}
 			}
+			.scrollContentBackground(.hidden)
 		}
 
 		private func row(for tab: AppTab) -> some View {
