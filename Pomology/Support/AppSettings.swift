@@ -40,8 +40,8 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 	var showsAll = false
 	var customisesAll = false
 	var sheet: OpenSheet?
-	var search = ""
-	var compareSearch = ""
+	var searches: [DeviceCategory: String] = [:]
+	var compareSearches: [DeviceCategory: String] = [:]
 	var families: Set<String> = []
 	var sortRow = "released"
 	var sortAscending = false
@@ -64,8 +64,8 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 		showsAll = read(.showsAll, or: showsAll)
 		customisesAll = read(.customisesAll, or: customisesAll)
 		sheet = read(.sheet, or: sheet)
-		search = read(.search, or: search)
-		compareSearch = read(.compareSearch, or: compareSearch)
+		searches = read(.searches, or: searches)
+		compareSearches = read(.compareSearches, or: compareSearches)
 		families = read(.families, or: families)
 		sortRow = read(.sortRow, or: sortRow)
 		sortAscending = read(.sortAscending, or: sortAscending)

@@ -2,8 +2,7 @@ import SwiftUI
 
 struct BandDetail: View {
 	@Environment(\.dismiss) private var dismiss
-	let band: ChartBand
-	let part: Part
+	let band: Band
 
 	var body: some View {
 		NavigationStack {
@@ -12,7 +11,7 @@ struct BandDetail: View {
 					BandPhoto(asset: band.image)
 						.aspectRatio(1, contentMode: .fit)
 						.frame(maxWidth: 288)
-					if let gallery = band.page?.gallery, !gallery.isEmpty {
+					if let gallery = card?.page?.gallery, !gallery.isEmpty {
 						ScrollView(.horizontal) {
 							LazyHStack(spacing: 12) {
 								ForEach(Array(gallery.enumerated()), id: \.element) { index, url in
@@ -23,7 +22,7 @@ struct BandDetail: View {
 									.frame(width: 120, height: 120)
 									.background(.white)
 									.clipShape(.rect(cornerRadius: 8, style: .continuous))
-									.accessibilityLabel(band.page?.galleryAlt.indices.contains(index) == true ? band.page?.galleryAlt[index] ?? "Band gallery image" : "Band gallery image")
+									.accessibilityLabel(card?.page?.galleryAlt.indices.contains(index) == true ? card?.page?.galleryAlt[index] ?? "Band gallery image" : "Band gallery image")
 								}
 							}
 						}
@@ -32,18 +31,18 @@ struct BandDetail: View {
 						Text(band.name)
 							.font(.title.bold())
 							.accessibilityAddTraits(.isHeader)
-						if let subtitle = band.subtitle {
+						if let subtitle = card?.subtitle {
 							Text(subtitle).foregroundStyle(.secondary)
 						}
 					}
 					.multilineTextAlignment(.center)
 
 					VStack(spacing: 0) {
-						row("Family", part.name)
-						row("Released", band.release)
-						row("Model Numbers", band.models?.joined(separator: "\n"))
-						row("Case Sizes", band.caseSizes.map(sizeText))
-						if let page = band.page {
+						row("Family", band.part.name)
+						row("Released", card?.release)
+						row("Model Numbers", card?.models?.joined(separator: "\n"))
+						row("Case Sizes", card?.caseSizes.map(sizeText))
+						if let page = card?.page {
 							row("Fit", page.fit)
 							row("Material", page.material)
 							row("Price", page.price)
@@ -58,7 +57,7 @@ struct BandDetail: View {
 					}
 
 					VStack(alignment: .leading, spacing: 10) {
-						ForEach(BandBadge.badges(for: band)) { badge in
+						ForEach(card.map { BandBadge.badges(for: $0) } ?? []) { badge in
 							Label {
 								Text(badge.label)
 							} icon: {
@@ -75,11 +74,17 @@ struct BandDetail: View {
 				.frame(maxWidth: .infinity)
 			}
 			.scrollIndicators(.visible)
+			// Pinned, so they're there without scrolling. A Mac sheet leaves out most toolbar buttons.
+			.safeAreaBar(edge: .bottom) {
+				HStack(spacing: 12) {
+					BandActions(band: band)
+				}
+				.buttonStyle(.glass)
+				.controlSize(.large)
+				.padding(12)
+			}
 			.toolbarTitleView(band.name)
 			.toolbar {
-				ToolbarItem(placement: .primaryAction) {
-					ColourOwnButton(part: part, colour: part.colour(of: band))
-				}
 				ToolbarItem(placement: .confirmationAction) {
 					Button("Done") { dismiss() }
 				}
@@ -87,6 +92,8 @@ struct BandDetail: View {
 		}
 		.frame(minWidth: 320, minHeight: 480)
 	}
+
+	private var card: ChartBand? { band.card }
 
 	@ViewBuilder private func row(_ label: String, _ value: String?) -> some View {
 		if let value {

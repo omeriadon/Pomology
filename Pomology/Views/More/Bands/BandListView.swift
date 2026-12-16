@@ -22,22 +22,18 @@ struct BandListView: View {
 									ForEach(families) { part in
 										let route = Route.part(part.id)
 										let tile = BandFamilyCardView(part: part)
-										// The menu goes on the button or link, not the card inside it.
-										Group {
-											if let selection {
-												Button {
-													selection.wrappedValue = route
-												} label: {
-													tile
-												}
-												.buttonStyle(.plain)
-											} else {
-												RouteLink(route: route) {
-													tile
-												}
+										if let selection {
+											Button {
+												selection.wrappedValue = route
+											} label: {
+												tile
+											}
+											.buttonStyle(.plain)
+										} else {
+											RouteLink(route: route) {
+												tile
 											}
 										}
-										.accessoryMenu(part)
 									}
 								}
 							}
@@ -118,6 +114,11 @@ struct BandGridFade<Content: View>: View {
 			// A narrow window's page is the whole window, such as a wide iPhone on its side.
 			.onGeometryChange(for: Bool.self) { $0.size.width >= 600 } action: { hasRoom = $0 }
 			.onChange(of: isDense) { _, new in
+				// The list beside the sidebar keeps its count, so it has nothing to fade for.
+				guard !isColumn else {
+					showsDense = new
+					return
+				}
 				withAnimation(.easeOut(duration: 0.15)) { opacity = 0 }
 				Task {
 					try? await Task.sleep(for: .milliseconds(160))

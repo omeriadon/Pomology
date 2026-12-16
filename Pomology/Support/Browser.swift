@@ -202,12 +202,34 @@ final class Browser {
 		}
 	}
 
-	var search = Browser.restored.search {
+	private var searchByCategory = Browser.restored.searches {
 		didSet { saveNavigation() }
 	}
 
-	var compareSearch = Browser.restored.compareSearch {
+	private var compareSearchByCategory = Browser.restored.compareSearches {
 		didSet { saveNavigation() }
+	}
+
+	func search(for category: DeviceCategory) -> String {
+		searchByCategory[category] ?? ""
+	}
+
+	func searchBinding(for category: DeviceCategory) -> Binding<String> {
+		Binding(
+			get: { self.searchByCategory[category] ?? "" },
+			set: { self.searchByCategory[category] = $0.isEmpty ? nil : $0 }
+		)
+	}
+
+	func compareSearch(for category: DeviceCategory) -> String {
+		compareSearchByCategory[category] ?? ""
+	}
+
+	func compareSearchBinding(for category: DeviceCategory) -> Binding<String> {
+		Binding(
+			get: { self.compareSearchByCategory[category] ?? "" },
+			set: { self.compareSearchByCategory[category] = $0.isEmpty ? nil : $0 }
+		)
 	}
 
 	/// The product families to show. Empty shows them all.
@@ -261,8 +283,8 @@ final class Browser {
 		saved.showsAll = showsAll
 		saved.customisesAll = customisesAll
 		saved.sheet = openSheet
-		saved.search = search
-		saved.compareSearch = compareSearch
+		saved.searches = searchByCategory
+		saved.compareSearches = compareSearchByCategory
 		saved.families = families
 		saved.sortRow = sortOrder.first?.rowID ?? "released"
 		saved.sortAscending = sortOrder.first?.order == .forward
@@ -452,18 +474,19 @@ final class Browser {
 	@ObservationIgnored private var lastResults: (key: ResultsKey, devices: [Device])?
 
 	func results(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
-		let key = ResultsKey(category: category, families: families, search: search, sortOrder: sortOrder)
+		let query = search(for: category)
+		let key = ResultsKey(category: category, families: families, search: query, sortOrder: sortOrder)
 		if let lastResults, lastResults.key == key { return lastResults.devices }
-		let devices = sortedResults(in: catalogue, category: category)
+		let devices = sortedResults(in: catalogue, category: category, query: query)
 		lastResults = (key, devices)
 		return devices
 	}
 
-	private func sortedResults(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
+	private func sortedResults(in catalogue: Catalogue, category: DeviceCategory, query: String) -> [Device] {
 		let filtered = catalogue.devices(in: category).filter { device in
 			families.isEmpty || families.contains(device.family)
 		}
-		let scores = DeviceSearch.scores(for: filtered, query: search, in: catalogue)
+		let scores = DeviceSearch.scores(for: filtered, query: query, in: catalogue)
 		let matched = scores.map { scores in filtered.filter { scores[$0.id] != nil } } ?? filtered
 
 		return matched.sorted { left, right in

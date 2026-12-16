@@ -7,7 +7,7 @@ struct BandFamilyView: View {
 	@Environment(\.screenScope) private var scope
 	let part: Part
 	let chart: BandChart
-	@State private var selected: ChartBand?
+	@State private var selected: Band?
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 30) {
@@ -43,26 +43,23 @@ struct BandFamilyView: View {
 				}
 			}
 
+			let bands = part.bands
 			BandGridFade { columns in
 				LazyVGrid(columns: columns, spacing: 16) {
-					ForEach(chart.bands) { band in
-						Button {
-							selected = band
-						} label: {
-							BandCardView(band: band)
-								.overlay(alignment: .topTrailing) {
-									OwnedColourMark(part: part, colour: part.colour(of: band))
-								}
-						}
-						.buttonStyle(.plain)
-						.contextMenu {
-							ColourOwnButton(part: part, colour: part.colour(of: band))
+					ForEach(bands) { band in
+						if let card = band.card {
+							button(for: band) {
+								BandCardView(band: card)
+									.overlay(alignment: .topTrailing) {
+										BandMarks(band: band)
+									}
+							}
 						}
 					}
 				}
 			}
 
-			let store = part.storeOnlyFinishes
+			let store = bands.filter { $0.card == nil }
 			if !store.isEmpty {
 				VStack(alignment: .leading, spacing: 14) {
 					Text("Also From Apple's Store")
@@ -70,20 +67,20 @@ struct BandFamilyView: View {
 						.accessibilityAddTraits(.isHeader)
 					BandGridFade { columns in
 						LazyVGrid(columns: columns, spacing: 16) {
-							ForEach(store) { finish in
-								VStack(spacing: 6) {
-									BandPhoto(asset: part.images?.first { $0.finish == finish.name }?.asset)
-										.aspectRatio(1, contentMode: .fit)
-										.overlay(alignment: .topTrailing) {
-											OwnedColourMark(part: part, colour: finish)
-										}
-									Text(finish.name)
-										.font(.subheadline)
-										.multilineTextAlignment(.center)
-								}
-								.accessibilityElement(children: .combine)
-								.contextMenu {
-									ColourOwnButton(part: part, colour: finish)
+							ForEach(store) { band in
+								button(for: band) {
+									VStack(spacing: 6) {
+										BandPhoto(asset: band.image)
+											.aspectRatio(1, contentMode: .fit)
+											.overlay(alignment: .topTrailing) {
+												BandMarks(band: band)
+											}
+										Text(band.name)
+											.font(.subheadline)
+											.multilineTextAlignment(.center)
+									}
+									.contentShape(.rect)
+									.accessibilityElement(children: .combine)
 								}
 							}
 						}
@@ -97,16 +94,27 @@ struct BandFamilyView: View {
 			}
 		}
 		.sheet(item: $selected) { band in
-			BandDetail(band: band, part: part)
+			BandDetail(band: band)
 		}
 		.onAppear {
 			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {
-				selected = chart.bands.first { $0.id == sheet.item }
+				selected = part.bands.first { $0.colour.id == sheet.item }
 			}
 		}
-		.onChange(of: selected?.id) { _, newValue in
+		.onChange(of: selected?.colour.id) { _, newValue in
 			browser.setSheet(newValue, on: "\(scope)/part.\(part.id)")
 		}
+	}
+
+	/// A card that opens its band's sheet.
+	private func button(for band: Band, @ViewBuilder label: () -> some View) -> some View {
+		Button {
+			selected = band
+		} label: {
+			label()
+		}
+		.buttonStyle(.plain)
+		.contextMenu { BandActions(band: band) }
 	}
 }
 

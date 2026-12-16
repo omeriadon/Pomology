@@ -380,7 +380,12 @@ private struct DetailColumn: View {
 					Label { Text("No \(kind.title) Yet") } icon: { kind.icon }
 				}
 			case let .collection(section):
-				ContentUnavailableView(section == .owned ? "No Devices Yet" : "No Bookmarks", systemImage: section.symbol)
+				// Bands open in a sheet, so a list of nothing but bands leaves this column empty.
+				if library.bands(in: section, of: catalogue).isEmpty {
+					ContentUnavailableView(section == .owned ? "No Devices Yet" : "No Bookmarks", systemImage: section.symbol)
+				} else {
+					ContentUnavailableView("Select an Item", systemImage: "sidebar.left")
+				}
 			default:
 				ContentUnavailableView("Select an Item", systemImage: "sidebar.left")
 		}

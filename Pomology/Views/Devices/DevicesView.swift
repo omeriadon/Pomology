@@ -32,7 +32,6 @@ private struct DevicesContent: View {
 	@Default(.devicesMode) private var mode
 
 	var body: some View {
-		@Bindable var browser = browser
 		let category = browser.category
 		let devices = browser.results(in: catalogue, category: category)
 		ZStack {
@@ -55,7 +54,7 @@ private struct DevicesContent: View {
 		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: mode)
 		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: category)
 		.searchable(
-			text: mode == .compare ? $browser.compareSearch : $browser.search,
+			text: mode == .compare ? browser.compareSearchBinding(for: category) : browser.searchBinding(for: category),
 			prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 		)
 		.haptic(.selection, trigger: category)
@@ -136,12 +135,11 @@ private struct DeviceListChrome: ViewModifier {
 
 	func body(content: Content) -> some View {
 		if enabled {
-			@Bindable var browser = browser
 			content
 				// One search field for the whole window. A second one anywhere in the split view makes AppKit
 				// throw "already contains an item with the identifier com.apple.SwiftUI.search".
 				.searchable(
-					text: mode == .compare ? $browser.compareSearch : $browser.search,
+					text: mode == .compare ? browser.compareSearchBinding(for: category) : browser.searchBinding(for: category),
 					prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 				)
 				.toolbar {

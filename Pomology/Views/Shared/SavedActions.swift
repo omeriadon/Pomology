@@ -22,19 +22,13 @@ struct OwnActions<Item: Ownable>: View {
 	var body: some View {
 		let colours = item.colours
 		let owned = saved.colours(ownedOf: item)
-		if item.ownsSeveralColours, colours.count > 1 {
-			Menu("I Own This", systemImage: owned.isEmpty ? "checkmark.seal" : "checkmark.seal.fill") {
-				ForEach(colours) { colour in
-					toggle(colour, owned: owned)
-				}
-			}
-		} else if isCurrentDevice {
+		if isCurrentDevice {
 			Button("This Device", systemImage: "checkmark.seal.fill") {}
 				.disabled(true)
 			if colours.count > 1 {
 				Menu("Colour", systemImage: "paintpalette") {
 					ForEach(colours) { colour in
-						toggle(colour, owned: owned, canRemove: false)
+						toggle(colour, owned: owned)
 					}
 				}
 			}
@@ -52,15 +46,12 @@ struct OwnActions<Item: Ownable>: View {
 		}
 	}
 
-	private func toggle(_ colour: Finish, owned: Set<String>, canRemove: Bool = true) -> some View {
+	/// Picks a colour. It can't be cleared here: this device is yours in some colour.
+	private func toggle(_ colour: Finish, owned: Set<String>) -> some View {
 		Toggle(colour.name, isOn: Binding {
 			owned.contains(colour.id)
 		} set: { isOn in
-			if isOn {
-				saved.own(item, in: colour)
-			} else if canRemove {
-				saved.disown(item, colour: colour)
-			}
+			if isOn { saved.own(item, in: colour) }
 		})
 	}
 }
@@ -86,45 +77,48 @@ struct SavedMarks: View {
 	}
 }
 
-/// Owning the one colour it's on, such as a band's card.
-struct ColourOwnButton: View {
+/// Own and bookmark for one band, for its menus and its sheet.
+struct BandActions: View {
 	@Environment(SavedLibrary.self) private var saved
-	let part: Part
-	let colour: Finish
+	let band: Band
 
 	var body: some View {
-		let isOwned = saved.colours(ownedOf: part).contains(colour.id)
+		let isOwned = saved.isOwned(band)
+		let isBookmarked = saved.isBookmarked(band)
 		Button(isOwned ? "I Don't Own This" : "I Own This", systemImage: isOwned ? "checkmark.seal.fill" : "checkmark.seal") {
-			if isOwned {
-				saved.disown(part, colour: colour)
-			} else {
-				saved.own(part, in: colour)
-			}
+			saved.toggleOwned(band)
+		}
+		Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
+			saved.toggleBookmark(for: band)
 		}
 	}
 }
 
-/// The seal in the corner of a colour you own.
-struct OwnedColourMark: View {
+/// The marks in the corner of a band you own or have bookmarked.
+struct BandMarks: View {
 	@Environment(SavedLibrary.self) private var saved
-	let part: Part
-	let colour: Finish
+	let band: Band
 
 	var body: some View {
-		if saved.colours(ownedOf: part).contains(colour.id) {
-			SavedMarks(isOwned: true)
-				.padding(5)
-				.background(.background, in: .circle)
-				.padding(6)
+		let isOwned = saved.isOwned(band)
+		let isBookmarked = saved.isBookmarked(band)
+		if isOwned || isBookmarked {
+			HStack(spacing: 4) {
+				SavedMarks(isOwned: isOwned, isBookmarked: isBookmarked)
+			}
+			.padding(5)
+			.background(.background, in: .capsule)
+			.padding(6)
 		}
 	}
 }
 
 extension View {
-	/// Bookmark and own, on an accessory's row or card. Chips and modems get no menu.
+	/// Bookmark and own, on an accessory's row or card. Chips get no menu, and neither does a band family:
+	/// bands are saved one at a time.
 	func accessoryMenu(_ part: Part) -> some View {
 		contextMenu {
-			if part.isAccessory {
+			if part.isAccessory, part.type != .band {
 				BookmarkButton(item: part)
 				OwnActions(item: part)
 			}

@@ -8,6 +8,7 @@ struct CollectionView: View {
 	@Environment(Browser.self) private var browser
 	@Environment(SavedLibrary.self) private var saved
 	var selection: Binding<Route?>?
+	@State private var shownBand: Band?
 
 	var body: some View {
 		let section = browser.collectionSection
@@ -26,6 +27,7 @@ struct CollectionView: View {
 				}
 			}
 		}
+		.sheet(item: $shownBand) { BandDetail(band: $0) }
 		.toolbarTitleDisplayMode(.inline)
 		.fontDesign(.monospaced)
 		.haptic(.selection, trigger: section)
@@ -38,7 +40,8 @@ struct CollectionView: View {
 		let currentDeviceID = catalogue.currentDevice?.id
 		let devices = saved.devices(in: section, of: catalogue)
 		let parts = saved.accessories(in: section, of: catalogue)
-		if devices.isEmpty, parts.isEmpty {
+		let bands = saved.bands(in: section, of: catalogue)
+		if devices.isEmpty, parts.isEmpty, bands.isEmpty {
 			ContentUnavailableView(
 				section == .owned ? "No Devices Yet" : "No Bookmarks",
 				systemImage: section.symbol,
@@ -50,11 +53,13 @@ struct CollectionView: View {
 					PromptList(selection: selection) {
 						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: true)
 						accessoryRows(parts, section: section, selectable: true)
+						bandRows(bands, section: section)
 					}
 				} else {
 					List {
 						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: false)
 						accessoryRows(parts, section: section, selectable: false)
+						bandRows(bands, section: section)
 					}
 				}
 			}
@@ -62,6 +67,7 @@ struct CollectionView: View {
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.top, 0, for: .scrollContent)
 			.listStyle(.inset)
+			.headersScroll()
 		}
 	}
 
@@ -91,6 +97,44 @@ struct CollectionView: View {
 		if !parts.isEmpty {
 			Section("Accessories") {
 				PartRows(parts: parts, selectable: selectable, section: section)
+			}
+		}
+	}
+
+	/// Each band on its own. They open the same sheet as on their family's page.
+	@ViewBuilder private func bandRows(_ bands: [Band], section: CollectionSection) -> some View {
+		if !bands.isEmpty {
+			Section("Watch Bands") {
+				ForEach(bands) { band in
+					Button {
+						shownBand = band
+					} label: {
+						HStack(spacing: 10) {
+							BandPhoto(asset: band.image)
+								.frame(width: 44, height: 44)
+							VStack(alignment: .leading, spacing: 2) {
+								Text(band.name)
+								Text(band.part.name)
+									.font(.caption)
+									.foregroundStyle(.secondary)
+							}
+						}
+						.frame(maxWidth: .infinity, alignment: .leading)
+						.contentShape(.rect)
+					}
+					.buttonStyle(.plain)
+					.swipeActions(edge: .trailing) {
+						switch section {
+							case .owned:
+								Button("I Don't Own This", systemImage: "checkmark.seal") { saved.toggleOwned(band) }
+									.tint(.red)
+							case .bookmarks:
+								Button("Remove Bookmark", systemImage: "bookmark.slash") { saved.toggleBookmark(for: band) }
+									.tint(.orange)
+						}
+					}
+					.contextMenu { BandActions(band: band) }
+				}
 			}
 		}
 	}

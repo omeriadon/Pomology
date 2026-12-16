@@ -58,7 +58,8 @@ struct CompareView: View {
 		let hiddenCount = all.filter { $0.isDifferent && $0.property.level == .advanced }.count
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
-		let tokens = browser.compareSearch.trimmingCharacters(in: .whitespaces).split(separator: " ")
+		let compareSearch = browser.compareSearch(for: category)
+		let tokens = compareSearch.trimmingCharacters(in: .whitespaces).split(separator: " ")
 		let filtered = tokens.isEmpty ? visible : visible.filter { line in
 			let values = line.rows.map { formatter.plain($0) }
 			let searchable = ([line.label, sectionTitles[line.property.section] ?? ""] + values).joined(separator: " ")
@@ -68,7 +69,7 @@ struct CompareView: View {
 			LazyVStack(alignment: .leading, spacing: 26, pinnedViews: .sectionHeaders) {
 				Section {
 					if !tokens.isEmpty, filtered.isEmpty {
-						ContentUnavailableView.search(text: browser.compareSearch)
+						ContentUnavailableView.search(text: compareSearch)
 							.padding(.top, 24)
 					} else {
 						ForEach(catalogue.sections) { section in

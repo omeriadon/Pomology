@@ -1,3 +1,6 @@
+import Combine
+import CoreData
+import Foundation
 import SwiftData
 import SwiftUI
 
@@ -14,6 +17,10 @@ final class SavedLibrary {
 
 	init(context: ModelContext) {
 		self.context = context
+		refresh()
+	}
+
+	func refresh() {
 		update(to: Snapshot(
 			(try? context.fetch(FetchDescriptor<SavedDevice>())) ?? [],
 			owned: (try? context.fetch(FetchDescriptor<OwnedColour>())) ?? []
@@ -50,6 +57,10 @@ final class SavedLibrary {
 
 	func isOwned(_ part: Part) -> Bool { ownedColours[part.id] != nil }
 
+	func isOwned(_ band: Band) -> Bool { colours(ownedOf: band.part).contains(band.colour.id) }
+
+	func isBookmarked(_ band: Band) -> Bool { bookmarked.contains(band.id) }
+
 	func contains(_ device: Device, in section: CollectionSection, currentDeviceID: String?) -> Bool {
 		switch section {
 			case .owned: isOwned(device, currentDeviceID: currentDeviceID)
@@ -57,11 +68,24 @@ final class SavedLibrary {
 		}
 	}
 
+	/// Never true of a band family: its bands are listed one by one.
 	func contains(_ part: Part, in section: CollectionSection) -> Bool {
-		switch section {
+		guard part.type != .band else { return false }
+		return switch section {
 			case .owned: isOwned(part)
 			case .bookmarks: isBookmarked(part)
 		}
+	}
+
+	func contains(_ band: Band, in section: CollectionSection) -> Bool {
+		switch section {
+			case .owned: isOwned(band)
+			case .bookmarks: isBookmarked(band)
+		}
+	}
+
+	func bands(in section: CollectionSection, of catalogue: Catalogue) -> [Band] {
+		catalogue.parts(.band).flatMap(\.bands).filter { contains($0, in: section) }
 	}
 
 	func devices(in section: CollectionSection, of catalogue: Catalogue) -> [Device] {
@@ -74,7 +98,22 @@ final class SavedLibrary {
 	}
 
 	func toggleBookmark(for item: some Ownable) {
-		let id = item.id
+		toggleBookmark(id: item.id)
+	}
+
+	func toggleBookmark(for band: Band) {
+		toggleBookmark(id: band.id)
+	}
+
+	func toggleOwned(_ band: Band) {
+		if isOwned(band) {
+			disown(band.part, colour: band.colour)
+		} else {
+			own(band.part, in: band.colour)
+		}
+	}
+
+	private func toggleBookmark(id: String) {
 		let isOn = !bookmarked.contains(id)
 		var records = (try? context.fetch(FetchDescriptor<SavedDevice>(predicate: #Predicate { $0.deviceID == id }))) ?? []
 		if records.isEmpty {
@@ -83,6 +122,7 @@ final class SavedLibrary {
 			records = [record]
 		}
 		for record in records { record.isBookmarked = isOn }
+		try? context.save()
 		if isOn { bookmarked.insert(id) } else { bookmarked.remove(id) }
 	}
 
@@ -98,6 +138,7 @@ final class SavedLibrary {
 			owned.insert(colour.id)
 		}
 		ownedColours[item.id] = owned
+		try? context.save()
 	}
 
 	/// Stops owning one colour, or with no colour, all of it.
@@ -108,6 +149,7 @@ final class SavedLibrary {
 		var owned = colours(ownedOf: item)
 		if let colour { owned.remove(colour.id) } else { owned = [] }
 		ownedColours[item.id] = owned.isEmpty ? nil : owned
+		try? context.save()
 	}
 
 	private func records(of id: String) -> [OwnedColour] {
@@ -132,6 +174,12 @@ private struct SavedDevicesFollower: View {
 		Color.clear
 			.onChange(of: SavedLibrary.Snapshot(records, owned: owned), initial: true) { _, snapshot in
 				library.update(to: snapshot)
+			}
+			.onReceive(
+				NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+					.receive(on: RunLoop.main)
+			) { _ in
+				library.refresh()
 			}
 			.accessibilityHidden(true)
 	}

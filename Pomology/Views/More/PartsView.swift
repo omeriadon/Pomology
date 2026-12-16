@@ -27,7 +27,7 @@ struct PartFamilyRow: View {
 				VStack(alignment: .leading, spacing: 2) {
 					HStack(spacing: 6) {
 						Text(part.name)
-						SavedMarks(isOwned: saved.isOwned(part), isBookmarked: saved.isBookmarked(part))
+						SavedMarks(isOwned: saved.isOwned(part))
 					}
 					// Tells apart families that share a name.
 					if let sizes = part.chart?.caseSizes {
@@ -356,7 +356,7 @@ struct PartView: View {
 		.returnsToTop(for: part.id)
 		.toolbarTitleView(part.name)
 		.toolbar {
-			if part.isAccessory {
+			if part.isAccessory, part.type != .band {
 				ToolbarItemGroup(placement: .primaryAction) {
 					OwnActions(item: part)
 					BookmarkButton(item: part)
