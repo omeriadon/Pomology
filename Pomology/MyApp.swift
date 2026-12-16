@@ -3,18 +3,20 @@ import SwiftUI
 
 @main struct MyApp: App {
 	@State private var browser = Browser()
+	@State private var library: SavedLibrary
 	/// Syncs through iCloud. Every window has to share this one, or they'd sync separately.
 	private let savedDevices: ModelContainer = {
 		do {
-			return try ModelContainer(for: SavedDevice.self, configurations: ModelConfiguration("Pomology"))
+			return try ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: ModelConfiguration("Pomology"))
 		} catch {
 			// The catalogue still works without saved devices, so don't crash over them.
 			let temporary = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-			return try! ModelContainer(for: SavedDevice.self, configurations: temporary)
+			return try! ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: temporary)
 		}
 	}()
 
 	init() {
+		_library = State(initialValue: SavedLibrary(context: savedDevices.mainContext))
 		#if os(macOS)
 			NSWindow.allowsAutomaticWindowTabbing = false
 		#endif
@@ -28,7 +30,9 @@ import SwiftUI
 		WindowGroup {
 			RootView()
 				.windowStyle()
+				.followsSavedDevices()
 				.environment(browser)
+				.environment(library)
 			#if os(macOS)
 				.frame(minWidth: 941, minHeight: 589)
 			#endif
@@ -37,6 +41,9 @@ import SwiftUI
 		#if os(macOS)
 			.defaultSize(width: 1100, height: 720)
 			.windowResizability(.contentMinSize)
+			.commands {
+				CommandGroup(replacing: .appInfo) { AboutCommand() }
+			}
 		#endif
 
 		WindowGroup("Device", id: "device", for: String.self) { $deviceID in
@@ -47,7 +54,9 @@ import SwiftUI
 				}
 			}
 			.windowStyle()
+			.followsSavedDevices()
 			.environment(browser)
+			.environment(library)
 		}
 		.modelContainer(savedDevices)
 		#if os(macOS)
@@ -55,6 +64,15 @@ import SwiftUI
 		#endif
 
 		#if os(macOS)
+			Window("About Pomology", id: "about") {
+				AboutView()
+					.windowStyle()
+					.frame(width: 440, height: 520)
+			}
+			.windowResizability(.contentSize)
+			.restorationBehavior(.disabled)
+			.commandsRemoved()
+
 			Settings {
 				MacSettingsView()
 					.windowStyle()

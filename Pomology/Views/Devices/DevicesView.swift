@@ -56,7 +56,7 @@ private struct DevicesContent: View {
 		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: category)
 		.searchable(
 			text: mode == .compare ? $browser.compareSearch : $browser.search,
-			prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
+			prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 		)
 		.haptic(.selection, trigger: category)
 		.haptic(.selection, trigger: mode)
@@ -103,7 +103,6 @@ struct DeviceCategoryContentColumn: View {
 	@Environment(Browser.self) private var browser
 	@Default(.devicesMode) private var mode
 	let category: DeviceCategory
-	@Binding var selection: Route?
 
 	var body: some View {
 		@Bindable var browser = browser
@@ -112,7 +111,9 @@ struct DeviceCategoryContentColumn: View {
 			if devices.isEmpty {
 				DevicesEmptyView(isFiltering: browser.isFiltering, clearFilters: browser.clearFilters)
 			} else {
-				DeviceList(devices: devices, selection: $selection)
+				DeviceList(devices: devices, selection: $browser.detailSelection)
+					// Starts each device type at the top of its list, without remaking the toolbar around it.
+					.id(category)
 			}
 		}
 		#if os(iOS)
@@ -141,13 +142,26 @@ private struct DeviceListChrome: ViewModifier {
 				// throw "already contains an item with the identifier com.apple.SwiftUI.search".
 				.searchable(
 					text: mode == .compare ? $browser.compareSearch : $browser.search,
-					prompt: Text(mode == .compare ? "Search specs" : "Name, chip or colour")
+					prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 				)
 				.toolbar {
+					#if os(macOS)
+						// Stays over the list in every mode, even with the list folded away.
+						DeviceModePicker(placement: .primaryAction)
+						ToolbarSpacer(.flexible, placement: .primaryAction)
+					#endif
 					ToolbarItemGroup(placement: .primaryAction) {
 						FilterMenu(category: category)
 						SortMenu()
 					}
+					#if os(macOS)
+						// Here rather than on Compare itself. Buttons from a second column split the toolbar while the list is
+						// folded away, and the Mac then draws a hard edge under it.
+						if mode == .compare {
+							ToolbarSpacer(.fixed, placement: .primaryAction)
+							CompareButtons(category: category)
+						}
+					#endif
 				}
 		} else {
 			content
@@ -162,14 +176,14 @@ struct DeviceCategoryDetailColumn: View {
 	@Default(.devicesMode) private var mode
 	@State private var path = NavigationPath()
 	let category: DeviceCategory
-	@Binding var selection: Route?
 	/// False when table or compare fill the window, so this column also carries the search and filter.
 	var hasListColumn = true
 
 	var body: some View {
 		@Bindable var browser = browser
 		let devices = browser.results(in: catalogue, category: category)
-		let selected = resolvedDevice(in: devices)
+		let location = browser.location
+		let selected = resolvedDevice(location.route, in: devices)
 		NavigationStack(path: $path) {
 			ZStack {
 				switch mode {
@@ -177,7 +191,6 @@ struct DeviceCategoryDetailColumn: View {
 						Group {
 							if let selected {
 								DeviceView(device: selected)
-									.id(selected.id)
 							} else {
 								ContentUnavailableView("Select a Device", systemImage: category.symbol)
 							}
@@ -196,44 +209,55 @@ struct DeviceCategoryDetailColumn: View {
 					case .compare:
 						CompareView(category: category)
 							.toolbarTitleView("Compare")
-							.toolbar {
-								ToolbarItemGroup(placement: .primaryAction) {
-									CompareAddMenu(category: category)
-										.disabled(!browser.canCompareMore(for: category))
-									CompareOptionsMenu(category: category)
-								}
-							}
+						#if os(iOS)
+							.toolbar { CompareButtons(category: category) }
+						#endif
 							.transition(.blurOpacity)
 				}
 			}
+			#if os(iOS)
 			.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: mode)
-			.toolbar {
-				DeviceModePicker(mode: $mode)
-			}
+			.toolbar { DeviceModePicker(placement: .navigation) }
+			#endif
 			.modifier(DeviceListChrome(category: category, mode: mode, enabled: !hasListColumn))
 			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 		.haptic(.selection, trigger: mode)
-		.onChange(of: selection) { _, newValue in
-			guard case .device = newValue else { return }
-			path = NavigationPath()
-			if mode != .list { mode = .list }
+		.onChange(of: location) { old, new in
+			guard case .device = new.route else { return }
+			if !path.isEmpty { path = NavigationPath() }
+			// Picking another type in the sidebar also changes the device, but keeps the table or comparison open.
+			if mode != .list, old.destination == new.destination { mode = .list }
 		}
 	}
 
-	private func resolvedDevice(in devices: [Device]) -> Device? {
-		if case let .device(id) = selection, let device = catalogue.device(id), device.category == category.rawValue {
+	private func resolvedDevice(_ route: Route?, in devices: [Device]) -> Device? {
+		if case let .device(id) = route, let device = catalogue.device(id), device.category == category.rawValue {
 			return device
 		}
 		return devices.first
 	}
 }
 
-private struct DeviceModePicker: ToolbarContent {
-	@Binding var mode: DevicesMode
+private struct CompareButtons: ToolbarContent {
+	@Environment(Browser.self) private var browser
+	let category: DeviceCategory
 
 	var body: some ToolbarContent {
-		ToolbarItem(placement: .navigation) {
+		ToolbarItemGroup(placement: .primaryAction) {
+			CompareAddMenu(category: category)
+				.disabled(!browser.canCompareMore(for: category))
+			CompareOptionsMenu(category: category)
+		}
+	}
+}
+
+private struct DeviceModePicker: ToolbarContent {
+	@Default(.devicesMode) private var mode
+	let placement: ToolbarItemPlacement
+
+	var body: some ToolbarContent {
+		ToolbarItem(placement: placement) {
 			Picker("View", selection: $mode) {
 				ForEach(DevicesMode.allCases) { option in
 					Label(option.title, systemImage: option.symbol).tag(option)

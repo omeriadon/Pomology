@@ -1,6 +1,5 @@
 import Darwin
 import Foundation
-import SwiftData
 #if os(iOS)
 	import UIKit
 #endif
@@ -30,8 +29,13 @@ nonisolated enum CurrentDevice {
 	}()
 
 	static func device(in catalogue: Catalogue) -> Device? {
+		catalogue.currentDevice
+	}
+
+	/// Finds the device for this machine. The catalogue calls this once, when it loads.
+	static func match(in devices: [Device]) -> Device? {
 		guard let identifier else { return nil }
-		if let exact = catalogue.devices.first(where: { device in
+		if let exact = devices.first(where: { device in
 			device.specs["modelIdentifier"]?.value.strings.contains {
 				$0.caseInsensitiveCompare(identifier) == .orderedSame
 			} == true
@@ -41,7 +45,7 @@ nonisolated enum CurrentDevice {
 		let escaped = NSRegularExpression.escapedPattern(for: identifier)
 		let pattern = "(?<![A-Za-z0-9,])\(escaped)(?![A-Za-z0-9,])"
 		guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return nil }
-		let matches = catalogue.devices.filter { device in
+		let matches = devices.filter { device in
 			guard let spec = device.specs["modelIdentifier"] else { return false }
 			let texts = [spec.note].compactMap(\.self) + (spec.evidence?.map(\.quote) ?? [])
 			return texts.contains { text in
@@ -66,22 +70,6 @@ nonisolated enum CurrentDevice {
 		#else
 			return UIDevice.current.userInterfaceIdiom == .pad ? "ipad.gen2" : "iphone.gen3"
 		#endif
-	}
-
-	@MainActor static func ensureOwned(in catalogue: Catalogue, context: ModelContext) {
-		guard let device = device(in: catalogue) else { return }
-		let id = device.id
-		let descriptor = FetchDescriptor<SavedDevice>(predicate: #Predicate { $0.deviceID == id })
-		let existing = (try? context.fetch(descriptor)) ?? []
-		if existing.isEmpty {
-			let record = SavedDevice(deviceID: id)
-			record.isOwned = true
-			context.insert(record)
-		} else if !existing.contains(where: \.isOwned) {
-			for record in existing {
-				record.isOwned = true
-			}
-		}
 	}
 
 	private static func symbol(for identifier: String) -> String? {

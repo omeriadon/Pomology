@@ -80,7 +80,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 		}
 		let prefix = "accessory."
 		guard identifier.hasPrefix(prefix), let kind = Part.Kind(rawValue: String(identifier.dropFirst(prefix.count))) else { return nil }
-		self = .accessory(kind)
+		self = .accessory(kind.sidebarKind)
 	}
 
 	/// What the recent tab shows before anything is picked, in order of preference.
@@ -92,7 +92,7 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case software
 	case chips
 	case accessory(Part.Kind)
-	case collection
+	case collection(CollectionSection)
 	case more
 }
 
@@ -111,6 +111,8 @@ final class Browser {
 	static let maximumPinned = 3
 	/// Where you were when the app was last quit.
 	private static let restored = Defaults[.navigation]
+	/// What was last written to Defaults, so an unchanged save is skipped rather than encoded and written again.
+	@ObservationIgnored private var lastSaved = Browser.restored
 
 	/// The open tab. Saved on this device, as is everything here about where you are, so the app relaunches where you left it.
 	var tab = Browser.restored.tab {
@@ -178,14 +180,19 @@ final class Browser {
 
 	var sidebarSelection: SidebarDestination? = Browser.restored.sidebar ?? .category(Defaults[.deviceCategory]) {
 		didSet {
+			// Setting the same value again still calls this, so stop here rather than save and refresh for nothing.
+			guard oldValue != sidebarSelection else { return }
 			if case let .category(selected) = sidebarSelection { category = selected }
+			if case let .collection(section) = sidebarSelection { collectionSection = section }
 			saveNavigation()
 		}
 	}
 
 	/// The device type last looked at, kept while other screens are open.
 	private(set) var category = Defaults[.deviceCategory] {
-		didSet { Defaults[.deviceCategory] = category }
+		didSet {
+			if category != oldValue { Defaults[.deviceCategory] = category }
+		}
 	}
 
 	var detailSelection = Browser.restored.detail {
@@ -260,6 +267,9 @@ final class Browser {
 		saved.sortRow = sortOrder.first?.rowID ?? "released"
 		saved.sortAscending = sortOrder.first?.order == .forward
 		saved.compared = comparedIDsByCategory
+		// Most changes repeat what's already saved.
+		guard saved != lastSaved else { return }
+		lastSaved = saved
 		Defaults[.navigation] = saved
 	}
 
@@ -285,6 +295,7 @@ final class Browser {
 	/// Opens one of the Collection screen's lists, from anywhere.
 	func showCollection(_ section: CollectionSection) {
 		collectionSection = section
+		if case .collection = sidebarSelection { sidebarSelection = .collection(section) }
 		paths[.collection] = nil
 		choose(.collection)
 	}
@@ -342,9 +353,61 @@ final class Browser {
 		if detailSelection != place.route { detailSelection = place.route }
 	}
 
+	/// Opens a sidebar item along with the page that goes beside its list. Both change together, so the window
+	/// is only drawn once.
+	func select(_ destination: SidebarDestination, in catalogue: Catalogue, library: SavedLibrary) {
+		show(BrowseLocation(destination: destination, route: detail(for: destination, in: catalogue, library: library)))
+	}
+
+	/// The page to show beside a list: the one that's open if it's in the list, otherwise the first.
+	func detail(for destination: SidebarDestination, in catalogue: Catalogue, library: SavedLibrary) -> Route? {
+		if let detailSelection, isListed(detailSelection, in: destination, catalogue: catalogue, library: library) {
+			return detailSelection
+		}
+		switch destination {
+			case let .category(category):
+				return results(in: catalogue, category: category).first.map { .device($0.id) }
+			case .software:
+				return catalogue.systems.first.map { .system($0.id) }
+			case .chips:
+				return Part.Kind.chipKinds.lazy.flatMap { catalogue.parts($0) }.first.map { .part($0.id) }
+			case let .accessory(kind):
+				return catalogue.listedParts(kind).first.map { .part($0.id) }
+			case let .collection(section):
+				return library.devices(in: section, of: catalogue).first.map { .device($0.id) }
+					?? library.accessories(in: section, of: catalogue).first.map { .part($0.id) }
+			case .more:
+				return .settings
+		}
+	}
+
+	func isListed(_ route: Route, in destination: SidebarDestination, catalogue: Catalogue, library: SavedLibrary) -> Bool {
+		switch (destination, route) {
+			case let (.category(category), .device(id)):
+				return catalogue.device(id)?.category == category.rawValue
+			case let (.software, .system(id)):
+				return catalogue.system(id) != nil
+			case let (.chips, .part(id)):
+				return catalogue.parts[id].map { Part.Kind.chipKinds.contains($0.type) } == true
+			case let (.accessory(kind), .part(id)):
+				return catalogue.parts[id]?.type.sidebarKind == kind
+			case let (.collection(section), .device(id)):
+				guard let device = catalogue.device(id) else { return false }
+				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
+			case let (.collection(section), .part(id)):
+				return catalogue.parts[id].map { library.contains($0, in: section) } == true
+			case (.more, .settings), (.more, .about):
+				return true
+			default:
+				return false
+		}
+	}
+
 	/// Puts a route in the detail column in place of what's there, and moves the sidebar to the
 	/// column it belongs to.
 	func open(_ route: Route, in catalogue: Catalogue) {
+		// Table and compare fill the window, so a device's page needs the list to open beside.
+		if case .device = route, Defaults[.devicesMode] != .list { Defaults[.devicesMode] = .list }
 		if let column = column(for: route, in: catalogue), sidebarSelection != column {
 			sidebarSelection = column
 		}
@@ -361,12 +424,12 @@ final class Browser {
 				return catalogue.system(id) != nil && current != .software ? .software : nil
 			case let .part(id):
 				guard let part = catalogue.parts[id] else { return nil }
-				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type)
+				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type.sidebarKind)
 				return current == column ? nil : column
 			case .settings, .about:
 				return current == .more ? nil : .more
 			case let .kind(kind):
-				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind)
+				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)
 				return current == column ? nil : column
 		}
 	}
@@ -377,28 +440,46 @@ final class Browser {
 		families = []
 	}
 
+	/// What a list of devices depends on, besides the catalogue.
+	private struct ResultsKey: Hashable {
+		let category: DeviceCategory
+		let families: Set<String>
+		let search: String
+		let sortOrder: [SpecComparator]
+	}
+
+	/// The last list, since the list column, the page beside it and the sidebar all ask for the same one.
+	@ObservationIgnored private var lastResults: (key: ResultsKey, devices: [Device])?
+
 	func results(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
-		catalogue.devices(in: category).filter { device in
-			(families.isEmpty || families.contains(device.family))
-				&& matchesSearch(device, catalogue)
+		let key = ResultsKey(category: category, families: families, search: search, sortOrder: sortOrder)
+		if let lastResults, lastResults.key == key { return lastResults.devices }
+		let devices = sortedResults(in: catalogue, category: category)
+		lastResults = (key, devices)
+		return devices
+	}
+
+	private func sortedResults(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
+		let filtered = catalogue.devices(in: category).filter { device in
+			families.isEmpty || families.contains(device.family)
 		}
-		.sorted { left, right in
+		let scores = DeviceSearch.scores(for: filtered, query: search, in: catalogue)
+		let matched = scores.map { scores in filtered.filter { scores[$0.id] != nil } } ?? filtered
+
+		return matched.sorted { left, right in
+			if let scores,
+			   let leftScore = scores[left.id],
+			   let rightScore = scores[right.id],
+			   leftScore != rightScore
+			{
+				return leftScore > rightScore
+			}
 			for comparator in sortOrder {
 				let result = comparator.compare(left, right)
 				if result != .orderedSame { return result == .orderedAscending }
 			}
 			return left.name.localizedStandardCompare(right.name) == .orderedAscending
 		}
-	}
-
-	private func matchesSearch(_ device: Device, _ catalogue: Catalogue) -> Bool {
-		let text = search.trimmingCharacters(in: .whitespaces)
-		guard !text.isEmpty else { return true }
-		let chipNames = [device.chipID.flatMap { catalogue.parts[$0]?.name }].compactMap(\.self)
-		let finishNames = device.finishes.map(\.name)
-		let modelIDs = device.specs["modelIdentifier"]?.value.strings ?? []
-		let searchable = ([device.name] + chipNames + finishNames + modelIDs).joined(separator: " ")
-		return text.split(separator: " ").allSatisfy { searchable.localizedStandardContains($0) }
 	}
 
 	func comparedIDs(for category: DeviceCategory) -> [String] {

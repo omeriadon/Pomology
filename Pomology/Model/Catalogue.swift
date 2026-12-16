@@ -21,6 +21,8 @@ nonisolated struct Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
 	let devices: [Device]
+	/// The device this Mac or iPhone is, if the catalogue has it.
+	let currentDevice: Device?
 	let parts: [String: Part]
 	/// Newest year first, then by platform.
 	let systems: [OperatingSystem]
@@ -29,6 +31,12 @@ nonisolated struct Catalogue: Sendable {
 	private let rowsByDevice: [String: [SpecRow]]
 	private let rowLookup: [String: [String: SpecRow]]
 	private let deviceIDsByPart: [String: [String]]
+	/// Worked out once, because lists ask for these every time they're drawn.
+	private let devicesByCategory: [String: [Device]]
+	private let partsByKind: [Part.Kind: [Part]]
+	/// The first and last OS each device runs.
+	private let supportByDevice: [String: Support]
+	private let devicesBySystem: [String: [Device]]
 	/// The kinds of device in the catalogue, such as `iphone`.
 	private let categories: Set<String>
 
@@ -59,8 +67,19 @@ nonisolated struct Catalogue: Sendable {
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
+		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
+		currentDevice = CurrentDevice.match(in: devices)
 		devicesByID = Dictionary(uniqueKeysWithValues: contents.devices.map { ($0.id, $0) })
 		categories = Set(devices.map(\.category))
+		devicesByCategory = Dictionary(grouping: devices, by: \.category)
+		partsByKind = Dictionary(grouping: parts.values, by: \.type).reduce(into: [:]) { $0[$1.key] = Self.sorted($1.value, kind: $1.key) }
+		let support = devices.reduce(into: [String: Support]()) { $0[$1.id] = Support($1) }
+		supportByDevice = support
+		// A closure can't read `devices` from `self` until every property is set, so it gets its own copy.
+		let allDevices = devices
+		devicesBySystem = systems.reduce(into: [:]) { result, system in
+			result[system.id] = allDevices.filter { support[$0.id]?.includes(system) == true }
+		}
 
 		var rows: [String: [SpecRow]] = [:]
 		var users: [String: [String]] = [:]
@@ -76,8 +95,6 @@ nonisolated struct Catalogue: Sendable {
 		deviceIDsByPart = users
 	}
 
-	var currentDevice: Device? { CurrentDevice.device(in: self) }
-
 	/// Every photo the app shows from the web, for fetching them all at startup.
 	var imageURLs: [URL] {
 		let photos = devices.flatMap { $0.images ?? [] }.compactMap(\.value)
@@ -86,13 +103,14 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func device(_ id: String) -> Device? { devicesByID[id] }
-	func devices(in category: DeviceCategory) -> [Device] { devices.filter { $0.category == category.rawValue } }
+	func devices(in category: DeviceCategory) -> [Device] { devicesByCategory[category.rawValue] ?? [] }
 	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
 	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }
 
-	func parts(_ kind: Part.Kind) -> [Part] {
-		let matching = parts.values.filter { $0.type == kind }
+	func parts(_ kind: Part.Kind) -> [Part] { partsByKind[kind] ?? [] }
+
+	private static func sorted(_ matching: [Part], kind: Part.Kind) -> [Part] {
 		// Band families keep the chart's order, which groups them by maker.
 		if kind == .band {
 			return matching.sorted { ($0.chart?.order ?? .max, $0.name) < ($1.chart?.order ?? .max, $1.name) }
@@ -118,14 +136,12 @@ nonisolated struct Catalogue: Sendable {
 
 	/// The devices that shipped with this version.
 	func devices(debutingWith system: OperatingSystem) -> [Device] {
-		devices.filter { version("launchOS", of: $0) == system.key }
+		devices.filter { supportByDevice[$0.id]?.launch == system.key }
 	}
 
 	/// The devices whose range from `launchOS` to `latestOS` includes this version.
 	func devices(supporting system: OperatingSystem) -> [Device] {
-		devices.filter { device in
-			runs(system, device: device)
-		}
+		devicesBySystem[system.id] ?? []
 	}
 
 	/// One supported range per product family (for example, "iPhone 14 Pro and later").
@@ -143,10 +159,7 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func supportedFamilies(for system: OperatingSystem) -> [SupportedFamily] {
-		let supported = devices.filter { device in
-			runs(system, device: device)
-		}
-		let grouped = Dictionary(grouping: supported) { "\($0.category).\($0.family)" }
+		let grouped = Dictionary(grouping: devices(supporting: system)) { "\($0.category).\($0.family)" }
 		let categories = DeviceCategory.allCases
 
 		let families = grouped.compactMap { key, members -> SupportedFamily? in
@@ -179,21 +192,30 @@ nonisolated struct Catalogue: Sendable {
 		}
 	}
 
-	/// Whether this version falls between the device's `launchOS` and `latestOS`.
-	/// iPads ran iOS until iPadOS 13 took over its numbering, so an iPad that launched with iOS 12 runs iOS 12 and iPadOS 13 on.
-	private func runs(_ system: OperatingSystem, device: Device) -> Bool {
-		guard let launch = version("launchOS", of: device), let latest = version("latestOS", of: device) else { return false }
-		let key = system.key
-		let platformMatches: Bool = if launch.platform == .iOS, latest.platform == .iPadOS {
-			key.platform == (key.major < 13 ? .iOS : .iPadOS)
-		} else {
-			key.platform == launch.platform
-		}
-		return platformMatches && (launch.rank ... max(launch.rank, latest.rank)).contains(key.rank)
-	}
+	/// The versions from a device's `launchOS` to its `latestOS`.
+	private nonisolated struct Support: Sendable {
+		let launch: OperatingSystem.Version?
+		let latest: OperatingSystem.Version?
 
-	private func version(_ key: String, of device: Device) -> OperatingSystem.Version? {
-		device.specs[key]?.value.string.flatMap(OperatingSystem.Version.init)
+		init(_ device: Device) {
+			func version(_ key: String) -> OperatingSystem.Version? {
+				device.specs[key]?.value.string.flatMap(OperatingSystem.Version.init)
+			}
+			launch = version("launchOS")
+			latest = version("latestOS")
+		}
+
+		/// iPads ran iOS until iPadOS 13 took over its numbering, so an iPad that launched with iOS 12 runs iOS 12 and iPadOS 13 on.
+		func includes(_ system: OperatingSystem) -> Bool {
+			guard let launch, let latest else { return false }
+			let key = system.key
+			let platformMatches: Bool = if launch.platform == .iOS, latest.platform == .iPadOS {
+				key.platform == (key.major < 13 ? .iOS : .iPadOS)
+			} else {
+				key.platform == launch.platform
+			}
+			return platformMatches && (launch.rank ... max(launch.rank, latest.rank)).contains(key.rank)
+		}
 	}
 
 	/// Whether any device in the catalogue can have this property, so iPad-only ones stay hidden until there are iPads.

@@ -3,6 +3,8 @@ import SwiftUI
 
 /// Label and value rows, split up when a device has more than one screen.
 struct SpecRows: View {
+	/// Read once here, not by every row.
+	@Default(.units) private var units
 	let rows: [SpecRow]
 
 	var body: some View {
@@ -15,8 +17,8 @@ struct SpecRows: View {
 					}
 					let groupRows = rows.filter { $0.group == group }
 					ForEach(groupRows) { row in
-						SpecRowView(row: row)
-						if row != groupRows.last { Divider() }
+						SpecRowView(row: row, units: units)
+						if row.id != groupRows.last?.id { Divider() }
 					}
 				}
 			}
@@ -26,8 +28,8 @@ struct SpecRows: View {
 
 struct SpecRowView: View {
 	@Environment(\.catalogue) private var catalogue
-	@Default(.units) private var units
 	let row: SpecRow
+	let units: UnitSystem
 
 	var body: some View {
 		HStack(alignment: .firstTextBaseline, spacing: 16) {
@@ -57,7 +59,7 @@ struct SpecRowView: View {
 		if links.isEmpty {
 			SpecFormatter(units: units, catalogue: catalogue).text(row)
 				.foregroundStyle(row.isKnown ? .primary : .tertiary)
-				.textSelection(.enabled)
+				.modifier(SelectableOnReach())
 				// Selectable text on Mac cuts off with "…" instead of wrapping without this.
 				.fixedSize(horizontal: false, vertical: true)
 				.accessibilityLabel(row.isKnown ? SpecFormatter(units: units, catalogue: catalogue).plain(row) : "Unknown")
@@ -75,4 +77,27 @@ struct SpecRowView: View {
 			}
 		}
 	}
+}
+
+/// Lets text be selected. On Mac that's set up once the pointer reaches it, because selectable text is slow to make
+/// and a page has dozens of values. It then stays selectable, so moving away doesn't lose a selection.
+private struct SelectableOnReach: ViewModifier {
+	#if os(macOS)
+		@State private var isReached = false
+
+		func body(content: Content) -> some View {
+			Group {
+				if isReached {
+					content.textSelection(.enabled)
+				} else {
+					content
+				}
+			}
+			.onHover { if $0 { isReached = true } }
+		}
+	#else
+		func body(content: Content) -> some View {
+			content.textSelection(.enabled)
+		}
+	#endif
 }

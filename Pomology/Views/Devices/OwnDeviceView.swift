@@ -1,16 +1,13 @@
 #if canImport(UIKit)
 	import Portal
 #endif
-import SwiftData
 import SwiftUI
 
 /// Confirms that you own a device, and which finish you have.
 /// The image at the top of the device page flies into this sheet.
 struct OwnDeviceView: View {
-	@Environment(\.catalogue) private var catalogue
 	@Environment(\.dismiss) private var dismiss
-	@Environment(\.modelContext) private var context
-	@Query private var saved: [SavedDevice]
+	@Environment(SavedLibrary.self) private var saved
 	/// Two photos trade places. The hidden one takes the new finish, then the
 	/// two fade past each other, so only the photos change.
 	@State private var photoA: Finish?
@@ -42,6 +39,11 @@ struct OwnDeviceView: View {
 			preview
 			finishes
 			Spacer(minLength: 0)
+		}
+		// Starts on the colour already owned.
+		.onAppear {
+			let owned = saved.colours(ownedOf: device)
+			if let finish = device.finishes.first(where: { owned.contains($0.id) }) { choose(finish) }
 		}
 		.padding(.top, 24)
 		.padding(.horizontal, 20)
@@ -182,10 +184,7 @@ struct OwnDeviceView: View {
 	}
 
 	private func confirm() {
-		let currentDeviceID = catalogue.currentDevice?.id
-		if !saved.isOwned(device, currentDeviceID: currentDeviceID) {
-			saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
-		}
+		if let selected { saved.own(device, in: selected) }
 		dismiss()
 	}
 }

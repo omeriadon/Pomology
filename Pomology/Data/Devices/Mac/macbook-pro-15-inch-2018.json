@@ -70,6 +70,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -272,6 +278,42 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1209,
+			"note": "For 2.2GHz six-core Intel Core i7. 2.6GHz six-core Intel Core i7: 1228. 2.9GHz six-core Intel Core i9: 1272.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i7-8750H @ 2.2 GHz (6 cores)\", \"samples\": 213, \"score\": 1209, \"multicore_score\": 4812"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i7-8850H @ 2.6 GHz (6 cores)\", \"samples\": 244, \"score\": 1228, \"multicore_score\": 4881"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i9-8950HK @ 2.9 GHz (6 cores)\", \"samples\": 143, \"score\": 1272, \"multicore_score\": 4955"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 4812,
+			"note": "For 2.2GHz six-core Intel Core i7. 2.6GHz six-core Intel Core i7: 4881. 2.9GHz six-core Intel Core i9: 4955.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i7-8750H @ 2.2 GHz (6 cores)\", \"samples\": 213, \"score\": 1209, \"multicore_score\": 4812"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i7-8850H @ 2.6 GHz (6 cores)\", \"samples\": 244, \"score\": 1228, \"multicore_score\": 4881"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2018)\", \"description\": \"Intel Core i9-8950HK @ 2.9 GHz (6 cores)\", \"samples\": 143, \"score\": 1272, \"multicore_score\": 4955"
 				}
 			]
 		},

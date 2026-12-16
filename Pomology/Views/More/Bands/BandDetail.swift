@@ -3,7 +3,7 @@ import SwiftUI
 struct BandDetail: View {
 	@Environment(\.dismiss) private var dismiss
 	let band: ChartBand
-	let family: String
+	let part: Part
 
 	var body: some View {
 		NavigationStack {
@@ -39,7 +39,7 @@ struct BandDetail: View {
 					.multilineTextAlignment(.center)
 
 					VStack(spacing: 0) {
-						row("Family", family)
+						row("Family", part.name)
 						row("Released", band.release)
 						row("Model Numbers", band.models?.joined(separator: "\n"))
 						row("Case Sizes", band.caseSizes.map(sizeText))
@@ -77,6 +77,9 @@ struct BandDetail: View {
 			.scrollIndicators(.visible)
 			.toolbarTitleView(band.name)
 			.toolbar {
+				ToolbarItem(placement: .primaryAction) {
+					ColourOwnButton(part: part, colour: part.colour(of: band))
+				}
 				ToolbarItem(placement: .confirmationAction) {
 					Button("Done") { dismiss() }
 				}

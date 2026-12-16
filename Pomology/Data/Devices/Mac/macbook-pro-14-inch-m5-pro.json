@@ -70,6 +70,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -236,6 +242,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3680,
+			"note": "For 15-core CPU. 18-core CPU: 3678.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 2347, \"score\": 3680, \"multicore_score\": 29525"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 1159, \"score\": 3678, \"multicore_score\": 33475"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 29525,
+			"note": "For 15-core CPU. 18-core CPU: 33475.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 2347, \"score\": 3680, \"multicore_score\": 29525"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 1159, \"score\": 3678, \"multicore_score\": 33475"
 				}
 			]
 		},

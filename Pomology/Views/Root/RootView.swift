@@ -3,314 +3,414 @@ import SwiftData
 import SwiftUI
 
 /// The same screens everywhere. Adapts to window size between a split view and a tab bar.
+///
+/// Each column is a view of its own that reads only what it shows, so picking a device redraws the device's page
+/// and not the sidebar, the list and the toolbar with it. Don't read where you are in the app in this view's body.
 struct RootView: View {
+	var body: some View {
+		Group {
+			#if os(macOS)
+				WideWindow(width: 0)
+			#else
+				GeometryReader { proxy in
+					if proxy.size.width >= 670, proxy.size.height >= 500 {
+						WideWindow(width: proxy.size.width)
+					} else {
+						NarrowWindow()
+					}
+				}
+			#endif
+		}
+		.background { NavigationKeeper() }
+	}
+}
+
+/// Keeps the sidebar, the open tab and the history agreeing with each other. Draws nothing: it's separate so that
+/// following every change doesn't redraw the window.
+private struct NavigationKeeper: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var modelContext
 	@Environment(Browser.self) private var browser
+	@Environment(SavedLibrary.self) private var library
 	@Environment(\.scenePhase) private var scenePhase
-	@Query private var saved: [SavedDevice]
-	@Default(.devicesMode) private var mode
-	#if os(macOS)
-		@State private var columnVisibility: NavigationSplitViewVisibility = .all
-	#else
-		@State private var columnVisibility: NavigationSplitViewVisibility = .automatic
-	#endif
 
 	var body: some View {
-		@Bindable var browser = browser
-		GeometryReader { proxy in
-			#if os(macOS)
-				let isWide = true
-			#else
-				let isWide = proxy.size.width >= 670 && proxy.size.height >= 500
-			#endif
-			Group {
-				if isWide {
-					splitView(width: proxy.size.width)
-				} else {
-					tabView
+		Color.clear
+			.accessibilityHidden(true)
+			.task {
+				showTab(browser.tab)
+				ensureDetail()
+				browser.remember(browser.location)
+				await CloudSync.keepFresh(context: modelContext)
+			}
+			.onChange(of: browser.location) { old, new in
+				// The sidebar picks its page as it changes. Links and the narrow window's menus may not have.
+				if old.destination != new.destination {
+					ensureDetail()
+					revealTab(for: new.destination)
+				}
+				browser.remember(browser.location)
+			}
+			.onChange(of: scenePhase) { _, newValue in
+				if newValue == .active {
+					Task { await CloudSync.nudge(context: modelContext) }
 				}
 			}
-		}
-		.task {
-			showTab(browser.tab)
-			CurrentDevice.ensureOwned(in: catalogue, context: modelContext)
-			ensureDetailSelection(for: browser.sidebarSelection ?? .category(browser.category))
-			browser.remember(browser.location)
-			await CloudSync.keepFresh(context: modelContext)
-		}
-		.onChange(of: browser.location) { _, newValue in
-			browser.remember(newValue)
-		}
-		.onChange(of: scenePhase) { _, newValue in
-			if newValue == .active {
-				Task { await CloudSync.nudge(context: modelContext) }
+			.onChange(of: browser.tab) { _, newValue in
+				showTab(newValue)
 			}
-		}
-		.onChange(of: browser.sidebarSelection) { _, newValue in
-			let destination = newValue ?? .category(browser.category)
-			ensureDetailSelection(for: destination)
-			switch destination {
-				case .category: browser.reveal(.devices)
-				case .software: browser.reveal(.software)
-				case .collection: browser.reveal(.collection)
-				case .chips: browser.reveal(.chips)
-				case let .accessory(kind): browser.reveal(.accessory(kind))
-				case .more: if browser.tab != .about { browser.reveal(.settings) }
-			}
-		}
-		.onChange(of: browser.tab) { _, newValue in
-			showTab(newValue)
+	}
+
+	private func ensureDetail() {
+		let detail = browser.detail(for: browser.location.destination, in: catalogue, library: library)
+		if browser.detailSelection != detail { browser.detailSelection = detail }
+	}
+
+	private func revealTab(for destination: SidebarDestination) {
+		switch destination {
+			case .category: browser.reveal(.devices)
+			case .software: browser.reveal(.software)
+			case .collection: browser.reveal(.collection)
+			case .chips: browser.reveal(.chips)
+			case let .accessory(kind): browser.reveal(.accessory(kind))
+			case .more: if browser.tab != .about { browser.reveal(.settings) }
 		}
 	}
 
 	/// Moves the sidebar to the column a tab shows, so a restored tab and the wide window agree.
 	private func showTab(_ tab: AppTab) {
+		let destination: SidebarDestination
 		switch tab {
 			case .devices:
 				if case .category = browser.sidebarSelection { return }
-				browser.sidebarSelection = .category(browser.category)
+				destination = .category(browser.category)
 			case .software:
-				browser.sidebarSelection = .software
+				destination = .software
 			case .chips:
-				browser.sidebarSelection = .chips
+				destination = .chips
 			case let .accessory(kind):
-				browser.sidebarSelection = .accessory(kind)
+				destination = .accessory(kind)
 			case .collection:
-				browser.sidebarSelection = .collection
+				destination = .collection(browser.collectionSection)
 			case .settings, .about:
-				if browser.sidebarSelection != .more { browser.sidebarSelection = .more }
+				#if os(macOS)
+					// The wide Mac window has no page for these: they're in the menu bar.
+					destination = .category(browser.category)
+				#else
+					destination = .more
+				#endif
 		}
+		if browser.sidebarSelection != destination { browser.sidebarSelection = destination }
+	}
+}
+
+// MARK: Wide windows
+
+private struct WideWindow: View {
+	@Environment(Browser.self) private var browser
+	@Default(.devicesMode) private var mode
+	#if os(iOS)
+		@State private var columnVisibility: NavigationSplitViewVisibility = .automatic
+	#endif
+	/// Only used on iPad, to decide how many columns fit.
+	let width: CGFloat
+
+	private var destination: SidebarDestination { browser.sidebarSelection ?? .category(browser.category) }
+
+	/// Table and compare fill the window, beside the sidebar, without the list.
+	private var fillsWindow: Bool {
+		if case .category = destination { mode != .list } else { false }
 	}
 
-	/// Table and compare fill the window, so they drop the list column and sit beside the sidebar.
-	@ViewBuilder private func splitView(width: CGFloat) -> some View {
-		let destination = browser.sidebarSelection ?? .category(browser.category)
-		if case .category = destination, mode != .list {
-			splitChrome(width: width) {
-				NavigationSplitView(columnVisibility: $columnVisibility) {
-					sidebar
-				} detail: {
-					detailColumn(for: destination, showsListColumn: false)
-						.toolbar { historyButtons }
-						// Links swap this column rather than pushing another page onto it.
-						.environment(\.replacesDetail, true)
-				}
-			}
-		} else {
-			splitChrome(width: width) {
-				NavigationSplitView(columnVisibility: $columnVisibility) {
-					sidebar
-				} content: {
-					contentColumn(for: destination)
-						.navigationSplitViewColumnWidth(min: 334, ideal: 360, max: 460)
-						.toolbar { historyButtons }
-				} detail: {
-					detailColumn(for: destination, showsListColumn: true)
-						// Links swap this column rather than pushing another page onto it.
-						.environment(\.replacesDetail, true)
-				}
-			}
-		}
-	}
-
-	private func splitChrome(width: CGFloat, @ViewBuilder _ split: () -> some View) -> some View {
-		split()
+	var body: some View {
+		columns
 			.navigationSplitViewStyle(.balanced)
+			.environment(\.isWideWindow, true)
 		#if os(macOS)
 			// No title in the toolbar: it splits the buttons into groups with a divider between them.
 			.toolbar(removing: .title)
-		#endif
-		#if os(iOS)
-		.onAppear {
-			updateSplitVisibility(width: width)
-		}
-		.onChange(of: width >= 1000) { _, _ in
-			updateSplitVisibility(width: width)
-		}
+		#else
+			.onChange(of: width >= 1000, initial: true) { _, isRoomy in
+				let target: NavigationSplitViewVisibility = isRoomy ? .all : .doubleColumn
+				if columnVisibility != target { columnVisibility = target }
+			}
 		#endif
 	}
 
-	@ViewBuilder private var sidebar: some View {
-		@Bindable var browser = browser
-		List(selection: $browser.sidebarSelection) {
+	#if os(macOS)
+		/// One split view for everything. Switching to another takes seconds, so the list column folds away instead.
+		private var columns: some View {
+			NavigationSplitView(columnVisibility: .constant(.all)) {
+				SidebarColumn()
+					.staysOpen(width: SidebarColumn.width)
+					.toolbar(removing: .sidebarToggle)
+					.toolbar { HistoryButtons() }
+			} content: {
+				ContentColumn(destination: destination)
+					.foldsColumn(fillsWindow, minimumWidth: Self.listWidth)
+					.navigationSplitViewColumnWidth(min: Self.listWidth, ideal: 360, max: 460)
+			} detail: {
+				DetailColumn(destination: destination, showsListColumn: true)
+					// With the list folded, this column runs on under the sidebar.
+					.padding(.leading, fillsWindow ? SidebarColumn.width : 0)
+					// Links swap this column rather than pushing another page onto it.
+					.environment(\.replacesDetail, true)
+			}
+		}
+
+		private static let listWidth: CGFloat = 274
+	#else
+		/// iPad can't fold the list column, so it swaps to a split view without one.
+		@ViewBuilder private var columns: some View {
+			if fillsWindow {
+				NavigationSplitView(columnVisibility: $columnVisibility) {
+					SidebarColumn()
+						.toolbar { if isSidebarShown { HistoryButtons() } }
+				} detail: {
+					DetailColumn(destination: destination, showsListColumn: false)
+						.toolbar { if !isSidebarShown { HistoryButtons() } }
+						.environment(\.replacesDetail, true)
+				}
+			} else {
+				NavigationSplitView(columnVisibility: $columnVisibility) {
+					SidebarColumn()
+						.toolbar { if isSidebarShown { HistoryButtons() } }
+				} content: {
+					ContentColumn(destination: destination)
+						.navigationSplitViewColumnWidth(min: 334, ideal: 360, max: 460)
+						.toolbar { if !isSidebarShown { HistoryButtons() } }
+				} detail: {
+					DetailColumn(destination: destination, showsListColumn: true)
+						.environment(\.replacesDetail, true)
+				}
+			}
+		}
+
+		/// Back and forward live over the sidebar, and move to the next column when it's hidden.
+		private var isSidebarShown: Bool {
+			columnVisibility != .doubleColumn && columnVisibility != .detailOnly
+		}
+	#endif
+}
+
+private struct SidebarColumn: View {
+	// Back and forward have to fit above it. When they don't, the Mac moves them to the next column.
+	#if os(macOS)
+		static let width: CGFloat = 182
+	#else
+		static let width: CGFloat = 225
+	#endif
+
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	@Environment(SavedLibrary.self) private var library
+
+	/// Picks the page beside the list at the same time, so a click draws the window once.
+	private var selection: Binding<SidebarDestination?> {
+		Binding {
+			browser.sidebarSelection
+		} set: { destination in
+			guard let destination else { return }
+			browser.select(destination, in: catalogue, library: library)
+		}
+	}
+
+	var body: some View {
+		PromptList(selection: selection) {
 			Section("Devices") {
 				ForEach(DeviceCategory.allCases) { category in
-					Label(category.title, systemImage: category.symbol)
-						.tag(SidebarDestination.category(category))
+					row(category.title, .category(category)) { Image(systemName: category.symbol) }
 				}
 			}
 			Section("Catalogue") {
-				Label("Software", systemImage: "square.stack.3d.up")
-					.tag(SidebarDestination.software)
-				Label("Chips", systemImage: "cpu")
-					.tag(SidebarDestination.chips)
+				row("Software", .software) { Image(systemName: "square.stack.3d.up") }
+				row("Chips", .chips) { Image(systemName: "cpu") }
 			}
 			Section("Accessories") {
-				ForEach(visibleAccessoryKinds) { kind in
-					Label { Text(kind.title) } icon: { kind.icon }
-						.tag(SidebarDestination.accessory(kind))
+				ForEach(Part.Kind.visibleAccessoryKinds(in: catalogue)) { kind in
+					row(kind.title, .accessory(kind)) { kind.icon }
 				}
 			}
 			Section("Library") {
-				Label("Collection", systemImage: "rectangle.stack")
-					.tag(SidebarDestination.collection)
+				ForEach(CollectionSection.allCases) { section in
+					row(section.title, .collection(section)) { Image(systemName: section.symbol) }
+				}
 			}
-			Section("More") {
-				Label("More", systemImage: "ellipsis")
-					.tag(SidebarDestination.more)
-			}
+			// The Mac has Settings and About in its menu bar.
+			#if os(iOS)
+				Section("More") {
+					row("More", .more) { Image(systemName: "ellipsis") }
+				}
+			#endif
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		#if os(iOS)
 			.toolbarTitleView("Pomology")
 		#endif
-			.navigationSplitViewColumnWidth(min: 180, ideal: 205, max: 250)
+			.navigationSplitViewColumnWidth(Self.width)
 	}
 
-	/// Back and forward, which sit next to the sidebar toggle.
-	private var historyButtons: some ToolbarContent {
-		ToolbarItemGroup(placement: .navigation) {
-			Button("Back", systemImage: "chevron.backward") { browser.goBack() }
-				.disabled(!browser.canGoBack)
-			Button("Forward", systemImage: "chevron.forward") { browser.goForward() }
-				.disabled(!browser.canGoForward)
+	private func row(_ title: String, _ destination: SidebarDestination, @ViewBuilder icon: () -> some View) -> some View {
+		SidebarRow(title: title, destination: destination, icon: icon())
+			.pickable(destination)
+	}
+}
+
+/// A sidebar item. The system tints the icons, so the open one sets its colours itself to stay readable on the accent.
+private struct SidebarRow<Icon: View>: View {
+	@Environment(\.pickedRow) private var pickedRow
+	/// The opposite of the window's for the open item.
+	@Environment(\.colorScheme) private var scheme
+	let title: String
+	let destination: SidebarDestination
+	let icon: Icon
+
+	var body: some View {
+		let ink = pickedRow == AnyHashable(destination) ? AnyShapeStyle(scheme.ink) : AnyShapeStyle(.foreground)
+		Label {
+			Text(title).foregroundStyle(ink)
+		} icon: {
+			icon.foregroundStyle(ink)
 		}
 	}
+}
 
-	@ViewBuilder private func contentColumn(for destination: SidebarDestination) -> some View {
+/// Back and forward, which sit above the sidebar.
+private struct HistoryButtons: ToolbarContent {
+	var body: some ToolbarContent {
+		#if os(macOS)
+			// Pushes them to the trailing edge of the sidebar.
+			ToolbarSpacer(.flexible, placement: .primaryAction)
+		#endif
+		ToolbarItemGroup(placement: .primaryAction) {
+			BackButton()
+			ForwardButton()
+		}
+	}
+}
+
+private struct BackButton: View {
+	@Environment(Browser.self) private var browser
+
+	var body: some View {
+		Button("Back", systemImage: "chevron.backward") { browser.goBack() }
+			.disabled(!browser.canGoBack)
+	}
+}
+
+private struct ForwardButton: View {
+	@Environment(Browser.self) private var browser
+
+	var body: some View {
+		Button("Forward", systemImage: "chevron.forward") { browser.goForward() }
+			.disabled(!browser.canGoForward)
+	}
+}
+
+/// The list beside the sidebar.
+private struct ContentColumn: View {
+	@Environment(Browser.self) private var browser
+	let destination: SidebarDestination
+
+	var body: some View {
 		@Bindable var browser = browser
 		switch destination {
 			case let .category(category):
-				DeviceCategoryContentColumn(category: category, selection: $browser.detailSelection)
-					.id(category)
+				DeviceCategoryContentColumn(category: category)
 			case .software:
 				SoftwareView(selection: $browser.detailSelection)
+					.holdsToolbarSection()
 			case .chips:
 				ChipsView(selection: $browser.detailSelection)
+					.holdsToolbarSection()
 			case let .accessory(kind):
 				AccessoryCategoryView(kind: kind, selection: $browser.detailSelection)
 					.id(kind)
-			case .collection:
+					.holdsToolbarSection()
+			case let .collection(section):
 				CollectionView(selection: $browser.detailSelection)
+					.toolbarTitleView(section.title)
+					.holdsToolbarSection()
 			case .more:
 				MoreView(selection: $browser.detailSelection)
 		}
 	}
+}
 
-	@ViewBuilder private func detailColumn(for destination: SidebarDestination, showsListColumn: Bool) -> some View {
-		@Bindable var browser = browser
-		switch destination {
-			case let .category(category):
-				DeviceCategoryDetailColumn(category: category, selection: $browser.detailSelection, hasListColumn: showsListColumn)
-					.id(category)
-			default:
-				if let selected = validDetailSelection(for: destination) {
-					NavigationStack {
-						DestinationView(route: selected)
-							.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
-					}
-					.id(selected)
-				} else {
-					emptyDetail(for: destination)
-				}
+private extension View {
+	/// A Mac column with nothing in its part of the toolbar gets the next column's buttons over it. This takes up
+	/// that part, so they stay over their own page.
+	func holdsToolbarSection() -> some View {
+		#if os(macOS)
+			toolbar { ToolbarSpacer(.flexible, placement: .primaryAction) }
+		#else
+			self
+		#endif
+	}
+}
+
+/// The page for what's picked in the list.
+private struct DetailColumn: View {
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	@Environment(SavedLibrary.self) private var library
+	let destination: SidebarDestination
+	let showsListColumn: Bool
+
+	var body: some View {
+		if case let .category(category) = destination {
+			DeviceCategoryDetailColumn(category: category, hasListColumn: showsListColumn)
+		} else if let selected = browser.detailSelection,
+		          browser.isListed(selected, in: destination, catalogue: catalogue, library: library)
+		{
+			// Keeps its place in the window as the page changes, so the page is updated rather than made again.
+			NavigationStack {
+				DestinationView(route: selected)
+					.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
+			}
+		} else {
+			emptyDetail
 		}
 	}
 
-	@ViewBuilder private func emptyDetail(for destination: SidebarDestination) -> some View {
+	@ViewBuilder private var emptyDetail: some View {
 		switch destination {
 			case let .accessory(kind):
 				ContentUnavailableView {
 					Label { Text("No \(kind.title) Yet") } icon: { kind.icon }
 				}
-			case .collection:
-				ContentUnavailableView("No Saved Devices", systemImage: "rectangle.stack")
+			case let .collection(section):
+				ContentUnavailableView(section == .owned ? "No Devices Yet" : "No Bookmarks", systemImage: section.symbol)
 			default:
 				ContentUnavailableView("Select an Item", systemImage: "sidebar.left")
 		}
 	}
+}
 
-	private var tabView: some View {
-		#if os(iOS)
+// MARK: Narrow windows
+
+#if os(iOS)
+	private struct NarrowWindow: View {
+		@Environment(\.catalogue) private var catalogue
+		@Environment(\.modelContext) private var modelContext
+		@Environment(Browser.self) private var browser
+		@Environment(SavedLibrary.self) private var library
+
+		var body: some View {
 			// Reads the tab and bar here so the bar updates when either changes.
 			TabBarHost(
 				tab: browser.tab,
 				tabs: browser.barTabs,
 				browser: browser,
 				catalogue: catalogue,
-				modelContext: modelContext
+				modelContext: modelContext,
+				library: library
 			)
 			// The tab controller lays out its own safe areas. Inside SwiftUI's, the screen had black bars top and bottom.
 			.ignoresSafeArea()
-		#else
-			EmptyView()
-		#endif
-	}
-
-	private var visibleAccessoryKinds: [Part.Kind] {
-		Part.Kind.visibleAccessoryKinds(in: catalogue)
-	}
-
-	#if os(iOS)
-		private func updateSplitVisibility(width: CGFloat) {
-			let target: NavigationSplitViewVisibility = width >= 1000 ? .all : .doubleColumn
-			if columnVisibility != target {
-				columnVisibility = target
-			}
-		}
-	#endif
-
-	private func ensureDetailSelection(for destination: SidebarDestination) {
-		if validDetailSelection(for: destination) == nil {
-			browser.detailSelection = defaultDetailSelection(for: destination)
 		}
 	}
-
-	private func validDetailSelection(for destination: SidebarDestination) -> Route? {
-		guard let current = browser.detailSelection else { return nil }
-		switch (destination, current) {
-			case let (.category(category), .device(id)):
-				return catalogue.device(id)?.category == category.rawValue ? current : nil
-			case let (.software, .system(id)):
-				return catalogue.system(id) != nil ? current : nil
-			case let (.chips, .part(id)):
-				return catalogue.parts[id].map { Part.Kind.chipKinds.contains($0.type) } == true ? current : nil
-			case let (.accessory(kind), .part(id)):
-				return catalogue.parts[id]?.type == kind ? current : nil
-			case let (.collection, .device(id)):
-				guard let device = catalogue.device(id) else { return nil }
-				let currentDeviceID = catalogue.currentDevice?.id
-				let isSaved = saved.isOwned(device, currentDeviceID: currentDeviceID) || saved.isBookmarked(device)
-				return isSaved ? current : nil
-			case (.more, .settings), (.more, .about):
-				return current
-			default:
-				return nil
-		}
-	}
-
-	private func defaultDetailSelection(for destination: SidebarDestination) -> Route? {
-		switch destination {
-			case let .category(category):
-				return browser.results(in: catalogue, category: category).first.map { .device($0.id) }
-			case .software:
-				return catalogue.systems.first.map { .system($0.id) }
-			case .chips:
-				return Part.Kind.chipKinds.lazy.flatMap { catalogue.parts($0) }.first.map { .part($0.id) }
-			case let .accessory(kind):
-				return catalogue.parts(kind).first.map { .part($0.id) }
-			case .collection:
-				let currentDeviceID = catalogue.currentDevice?.id
-				let first = switch browser.collectionSection {
-					case .owned: catalogue.devices.first { saved.isOwned($0, currentDeviceID: currentDeviceID) }
-					case .bookmarks: catalogue.devices.first { saved.isBookmarked($0) }
-				}
-				return first.map { .device($0.id) }
-			case .more:
-				return .settings
-		}
-	}
-}
+#endif
 
 struct DestinationView: View {
 	@Environment(\.catalogue) private var catalogue

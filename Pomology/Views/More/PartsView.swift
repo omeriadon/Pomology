@@ -14,6 +14,7 @@ func partSections(_ kinds: [Part.Kind], in catalogue: Catalogue, selectable: Boo
 
 /// A row in the list of band families.
 struct PartFamilyRow: View {
+	@Environment(SavedLibrary.self) private var saved
 	let part: Part
 
 	var body: some View {
@@ -24,7 +25,10 @@ struct PartFamilyRow: View {
 				BandPhoto(asset: part.chart?.bands.lazy.compactMap(\.image).first ?? part.images?.first?.asset)
 					.frame(width: 36, height: 36)
 				VStack(alignment: .leading, spacing: 2) {
-					Text(part.name)
+					HStack(spacing: 6) {
+						Text(part.name)
+						SavedMarks(isOwned: saved.isOwned(part), isBookmarked: saved.isBookmarked(part))
+					}
 					// Tells apart families that share a name.
 					if let sizes = part.chart?.caseSizes {
 						Text(sizeText(sizes))
@@ -40,8 +44,13 @@ struct PartFamilyRow: View {
 /// The rows for some parts. Tagged for a sidebar selection, or links that push a part's page.
 struct PartRows: View {
 	@Environment(\.catalogue) private var catalogue
+	@Environment(SavedLibrary.self) private var saved
 	let parts: [Part]
 	let selectable: Bool
+	/// Set in My Devices and Bookmarks, where a swipe takes a row off the list.
+	var section: CollectionSection?
+	/// How many devices use each part, on the right. Chips show it, accessories don't.
+	var showsCount = true
 
 	var body: some View {
 		ForEach(parts) { part in
@@ -50,26 +59,66 @@ struct PartRows: View {
 				if part.chart != nil {
 					PartFamilyRow(part: part)
 				} else {
-					LabeledContent {
-						Text(catalogue.devices(using: part).count, format: .number).monospaced()
-					} label: {
-						HStack(spacing: 10) {
-							if Part.Kind.chipKinds.contains(part.type) {
-								ChipArtwork(name: part.name, height: 30)
-							} else {
-								PartArt(part: part)
-									.frame(width: 30, height: 30)
-							}
-							Text(part.name)
+					let label = HStack(spacing: 10) {
+						if Part.Kind.chipKinds.contains(part.type) {
+							ChipArtwork(name: part.name, height: 30)
+						} else {
+							PartArt(part: part)
+								.frame(width: 30, height: 30)
 						}
+						HStack(spacing: 6) {
+							Text(part.name)
+							SavedMarks(isOwned: saved.isOwned(part), isBookmarked: saved.isBookmarked(part))
+						}
+					}
+					if showsCount {
+						LabeledContent {
+							Text(catalogue.devices(using: part).count, format: .number).monospaced()
+						} label: {
+							label
+						}
+					} else {
+						label
 					}
 				}
 			}
-			if selectable {
-				row.tag(route)
-			} else {
-				NavigationLink(value: route) { row }
+			let labelled = VStack(alignment: .leading, spacing: 4) {
+				row
+				if section == .owned {
+					ownedNames(of: part)
+				}
 			}
+			Group {
+				if selectable {
+					labelled
+				} else {
+					NavigationLink(value: route) { labelled }
+				}
+			}
+			.swipeActions(edge: .trailing) {
+				switch section {
+					case .owned?:
+						Button("I Don't Own This", systemImage: "checkmark.seal") { saved.disown(part) }
+							.tint(.red)
+					case .bookmarks?:
+						Button("Remove Bookmark", systemImage: "bookmark.slash") { saved.toggleBookmark(for: part) }
+							.tint(.orange)
+					case nil:
+						EmptyView()
+				}
+			}
+			.accessoryMenu(part)
+			.pickable(route, enabled: selectable)
+		}
+	}
+
+	@ViewBuilder private func ownedNames(of part: Part) -> some View {
+		let owned = saved.colours(ownedOf: part)
+		let names = part.colours.filter { owned.contains($0.id) && $0 != .standard }.map(\.name)
+		if !names.isEmpty {
+			Text(names.joined(separator: "  ·  "))
+				.font(.caption)
+				.foregroundStyle(.secondary)
 		}
 	}
 }
@@ -113,7 +162,7 @@ private struct ChipSectionsList: View {
 
 	var body: some View {
 		if let selection {
-			List(selection: selection) {
+			PromptList(selection: selection) {
 				partSections(Part.Kind.chipKinds, in: catalogue, selectable: true)
 			}
 		} else {
@@ -128,9 +177,12 @@ struct AccessoryCategoryView: View {
 	@Environment(\.catalogue) private var catalogue
 	let kind: Part.Kind
 	var selection: Binding<Route?>?
+	/// The kinds of input device to show. Empty shows them all.
+	@State private var inputs: Set<Part.InputKind> = []
 
 	var body: some View {
-		let parts = catalogue.parts(kind)
+		let sections = catalogue.partSections(for: kind, inputs: inputs)
+		let parts = sections.flatMap(\.parts)
 		Group {
 			if parts.isEmpty {
 				ContentUnavailableView {
@@ -143,25 +195,69 @@ struct AccessoryCategoryView: View {
 			} else {
 				Group {
 					if let selection {
-						List(selection: selection) {
-							rows(parts, selectable: true)
+						PromptList(selection: selection) {
+							rows(sections, selectable: true)
 						}
 					} else {
 						List {
-							rows(parts, selectable: false)
+							rows(sections, selectable: false)
 						}
 					}
 				}
 				.scrollContentBackground(.hidden)
 				.listStyle(.inset)
+				.headersScroll()
 				.scrollEdgeEffectStyle(.soft, for: .all)
 			}
 		}
 		.toolbarTitleView(kind.title)
+		.toolbar {
+			if kind.sidebarKind == .keyboard {
+				ToolbarItem(placement: .primaryAction) {
+					InputFilterMenu(inputs: $inputs)
+				}
+			}
+		}
 	}
 
-	private func rows(_ parts: [Part], selectable: Bool) -> some View {
-		PartRows(parts: parts, selectable: selectable)
+	private func rows(_ sections: [PartSection], selectable: Bool) -> some View {
+		ForEach(sections) { section in
+			Section(section.title) {
+				PartRows(parts: section.parts, selectable: selectable, showsCount: false)
+			}
+		}
+	}
+}
+
+/// Picks which kinds of input device the list shows.
+private struct InputFilterMenu: View {
+	@Binding var inputs: Set<Part.InputKind>
+
+	var body: some View {
+		Menu {
+			Section("Kind") {
+				ForEach(Part.InputKind.allCases) { input in
+					Toggle(input.title, isOn: membership(of: input))
+				}
+			}
+			if !inputs.isEmpty {
+				Divider()
+				Button("Clear Filters", systemImage: "xmark", role: .destructive) { inputs = [] }
+			}
+		} label: {
+			Label("Filter", systemImage: inputs.isEmpty ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill")
+		}
+		#if os(iOS)
+		.menuActionDismissBehavior(.disabled)
+		#endif
+	}
+
+	private func membership(of input: Part.InputKind) -> Binding<Bool> {
+		Binding {
+			inputs.contains(input)
+		} set: { isOn in
+			if isOn { inputs.insert(input) } else { inputs.remove(input) }
+		}
 	}
 }
 
@@ -175,6 +271,7 @@ struct PartView: View {
 			VStack(alignment: .leading, spacing: 30) {
 				if let chart = part.chart {
 					BandFamilyView(part: part, chart: chart)
+						.id(part.id)
 				} else {
 					VStack(alignment: .leading, spacing: 12) {
 						if Part.Kind.chipKinds.contains(part.type) {
@@ -256,7 +353,16 @@ struct PartView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
+		.returnsToTop(for: part.id)
 		.toolbarTitleView(part.name)
+		.toolbar {
+			if part.isAccessory {
+				ToolbarItemGroup(placement: .primaryAction) {
+					OwnActions(item: part)
+					BookmarkButton(item: part)
+				}
+			}
+		}
 	}
 
 	private func usedInLinks(for devices: [Device]) -> [(name: String, route: Route)] {

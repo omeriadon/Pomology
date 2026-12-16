@@ -6,7 +6,7 @@ struct CollectionView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
-	@Query private var saved: [SavedDevice]
+	@Environment(SavedLibrary.self) private var saved
 	var selection: Binding<Route?>?
 
 	var body: some View {
@@ -16,10 +16,14 @@ struct CollectionView: View {
 				.id(section)
 				.transition(.blurOpacity)
 		}
-		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: section)
+		// Only where the menu swaps the list. A wide window's sidebar changes columns at once.
+		.animation(reduceMotion || selection != nil ? nil : .smooth(duration: 0.28), value: section)
 		.toolbar {
-			ToolbarItem(placement: .navigation) {
-				CollectionSectionMenu()
+			// In a wide window the sidebar lists each one.
+			if selection == nil {
+				ToolbarItem(placement: .navigation) {
+					CollectionSectionMenu()
+				}
 			}
 		}
 		.toolbarTitleDisplayMode(.inline)
@@ -32,25 +36,25 @@ struct CollectionView: View {
 
 	@ViewBuilder private func content(for section: CollectionSection) -> some View {
 		let currentDeviceID = catalogue.currentDevice?.id
-		let devices = switch section {
-			case .owned: catalogue.devices.filter { saved.isOwned($0, currentDeviceID: currentDeviceID) }
-			case .bookmarks: catalogue.devices.filter { saved.isBookmarked($0) }
-		}
-		if devices.isEmpty {
+		let devices = saved.devices(in: section, of: catalogue)
+		let parts = saved.accessories(in: section, of: catalogue)
+		if devices.isEmpty, parts.isEmpty {
 			ContentUnavailableView(
 				section == .owned ? "No Devices Yet" : "No Bookmarks",
 				systemImage: section.symbol,
-				description: Text(section == .owned ? "Devices you own show up here." : "Devices you bookmark show up here.")
+				description: Text(section == .owned ? "Devices and accessories you own show up here." : "Devices and accessories you bookmark show up here.")
 			)
 		} else {
 			Group {
 				if let selection {
-					List(selection: selection) {
+					PromptList(selection: selection) {
 						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: true)
+						accessoryRows(parts, section: section, selectable: true)
 					}
 				} else {
 					List {
 						rows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: false)
+						accessoryRows(parts, section: section, selectable: false)
 					}
 				}
 			}
@@ -76,9 +80,17 @@ struct CollectionView: View {
 				trailingTint: isOwned ? .red : .orange
 			) {
 				switch section {
-					case .owned: saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
-					case .bookmarks: saved.toggleBookmark(for: device, in: context)
+					case .owned: saved.disown(device)
+					case .bookmarks: saved.toggleBookmark(for: device)
 				}
+			}
+		}
+	}
+
+	@ViewBuilder private func accessoryRows(_ parts: [Part], section: CollectionSection, selectable: Bool) -> some View {
+		if !parts.isEmpty {
+			Section("Accessories") {
+				PartRows(parts: parts, selectable: selectable, section: section)
 			}
 		}
 	}
@@ -115,7 +127,7 @@ struct CollectionView: View {
 				.disabled(!browser.canCompareMore(for: device) && !isCompared)
 		}
 		.contextMenu { DeviceActions(device: device) }
-		.selectionTag(.device(device.id), enabled: selectable)
+		.pickable(Route.device(device.id), enabled: selectable)
 	}
 }
 

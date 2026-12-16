@@ -77,6 +77,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -278,6 +284,42 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1267,
+			"note": "For 2.6GHz six-core Intel Core i7. 2.3GHz eight-core Intel Core i9: 1323. 2.4GHz eight-core Intel Core i9: 1377.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i7-9750H @ 2.6 GHz (6 cores)\", \"samples\": 1359, \"score\": 1267, \"multicore_score\": 5352"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i9-9880H @ 2.3 GHz (8 cores)\", \"samples\": 1028, \"score\": 1323, \"multicore_score\": 6453"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i9-9980HK @ 2.4 GHz (8 cores)\", \"samples\": 676, \"score\": 1377, \"multicore_score\": 6751"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 5352,
+			"note": "For 2.6GHz six-core Intel Core i7. 2.3GHz eight-core Intel Core i9: 6453. 2.4GHz eight-core Intel Core i9: 6751.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i7-9750H @ 2.6 GHz (6 cores)\", \"samples\": 1359, \"score\": 1267, \"multicore_score\": 5352"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i9-9880H @ 2.3 GHz (8 cores)\", \"samples\": 1028, \"score\": 1323, \"multicore_score\": 6453"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch Late 2019)\", \"description\": \"Intel Core i9-9980HK @ 2.4 GHz (8 cores)\", \"samples\": 676, \"score\": 1377, \"multicore_score\": 6751"
 				}
 			]
 		},

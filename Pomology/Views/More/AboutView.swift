@@ -23,6 +23,7 @@ struct AboutView: View {
 				VStack(alignment: .leading, spacing: 17) {
 					Text("Pomology isn't affiliated with or endorsed by Apple, Nike or Hermès.")
 					Text("Band data and images from [Bandbreite by Filip Chudzinski](https://bandbreite.watch).")
+					Text("CPU benchmark scores from [Geekbench 6](https://browser.geekbench.com).")
 					Text("Wikipedia excerpts are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
 				}
 				.fontDesign(nil)
@@ -63,6 +64,17 @@ struct AboutView: View {
 		return info?["CFBundleShortVersionString"] as? String ?? ""
 	}
 }
+
+#if os(macOS)
+	/// "About Pomology" in the app menu, in place of the system's panel.
+	struct AboutCommand: View {
+		@Environment(\.openWindow) private var openWindow
+
+		var body: some View {
+			Button("About Pomology") { openWindow(id: "about") }
+		}
+	}
+#endif
 
 #Preview {
 	NavigationStack {

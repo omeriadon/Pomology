@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// The More section of the wide sidebar: Settings and About. Narrow windows reach them from All.
+/// The More section of the wide iPad sidebar: Settings and About. Narrow windows reach them from All, the Mac from its menu bar.
 struct MoreView: View {
 	var selection: Binding<Route?>
 
 	var body: some View {
-		List(selection: selection) {
+		PromptList(selection: selection) {
 			Label("Settings", systemImage: "gearshape")
-				.tag(Route.settings)
+				.pickable(Route.settings)
 			Label("About", systemImage: "info.circle")
-				.tag(Route.about)
+				.pickable(Route.about)
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)

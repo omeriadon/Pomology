@@ -118,6 +118,12 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Guide/iPad+Pro+13-Inch+Chip+ID/172901",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "iOS Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/ios-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -351,6 +357,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3220,
+			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 3207.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 13-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 1311, \"score\": 3220, \"multicore_score\": 13414"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 13-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 933, \"score\": 3207, \"multicore_score\": 13614"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 13414,
+			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 13614.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 13-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 1311, \"score\": 3220, \"multicore_score\": 13414"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 13-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 933, \"score\": 3207, \"multicore_score\": 13614"
 				}
 			]
 		},

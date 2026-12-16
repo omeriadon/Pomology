@@ -75,6 +75,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -274,6 +280,42 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 987,
+			"note": "For 1.1GHz dual-core Intel Core i3. 1.1GHz quad-core Intel Core i5: 1058. 1.2GHz quad-core Intel Core i7: 1072.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i3-1000NG4 @ 1.1 GHz (2 cores)\", \"samples\": 356, \"score\": 987, \"multicore_score\": 1648"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i5-1030NG7 @ 1.1 GHz (4 cores)\", \"samples\": 330, \"score\": 1058, \"multicore_score\": 2331"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i7-1060NG7 @ 1.2 GHz (4 cores)\", \"samples\": 57, \"score\": 1072, \"multicore_score\": 2495"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1648,
+			"note": "For 1.1GHz dual-core Intel Core i3. 1.1GHz quad-core Intel Core i5: 2331. 1.2GHz quad-core Intel Core i7: 2495.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i3-1000NG4 @ 1.1 GHz (2 cores)\", \"samples\": 356, \"score\": 987, \"multicore_score\": 1648"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i5-1030NG7 @ 1.1 GHz (4 cores)\", \"samples\": 330, \"score\": 1058, \"multicore_score\": 2331"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i7-1060NG7 @ 1.2 GHz (4 cores)\", \"samples\": 57, \"score\": 1072, \"multicore_score\": 2495"
 				}
 			]
 		},

@@ -1,5 +1,8 @@
 import Defaults
 import SwiftUI
+#if os(macOS)
+	import AppKit
+#endif
 
 nonisolated extension DeviceCategory: Defaults.Serializable {}
 
@@ -15,7 +18,8 @@ nonisolated extension Defaults.Keys {
 	static let showsRail = Key<Bool>("showsRail", default: true, iCloud: true)
 	static let showsWikipedia = Key<Bool>("showsWikipedia", default: true, iCloud: true)
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
-	static let bandsThreeAcross = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
+	/// Whether band grids show the larger of their two column counts. The stored name is from when that was three.
+	static let bandsDense = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
 
 	/// The tabs pinned to the bar, by `AppTab.identifier`, in order. Syncs like the other settings.
 	static let pinnedTabs = Key<[String]>("pinnedTabs", default: ["devices", "software", "collection"], iCloud: true)
@@ -25,7 +29,7 @@ nonisolated extension Defaults.Keys {
 }
 
 /// Restored at launch so the app comes back exactly where it was quit.
-nonisolated struct SavedNavigation: Codable, Defaults.Serializable {
+nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 	var tab: AppTab = .devices
 	var paths: [AppTab: [Route]] = [:]
 	/// The last two tabs picked from All, oldest first. The recent tab is the newest of them that isn't pinned.
@@ -117,7 +121,17 @@ extension View {
 		modifier(HapticModifier(feedback: feedback, trigger: trigger))
 	}
 
-	/// The app's font and scrolling, and makes the whole window translucent on Mac.
+	/// The same, but quiet when the change is only because the page now shows something else.
+	func haptic(_ feedback: SensoryFeedback, trigger: some Equatable, on page: String) -> some View {
+		modifier(PageHapticModifier(feedback: feedback, trigger: PageTrigger(page: page, value: trigger)))
+	}
+
+	/// Scrolls back to the top when a page that stays on screen moves on to something else.
+	func returnsToTop(for page: String) -> some View {
+		modifier(ReturnsToTopModifier(page: page))
+	}
+
+	/// The app's accent, font and scrolling, and makes the whole window translucent and rounder on Mac.
 	func windowStyle() -> some View {
 		modifier(WindowStyleModifier())
 	}
@@ -133,13 +147,82 @@ private struct HapticModifier<Trigger: Equatable>: ViewModifier {
 	}
 }
 
+private struct PageTrigger<Value: Equatable>: Equatable {
+	let page: String
+	let value: Value
+}
+
+private struct PageHapticModifier<Value: Equatable>: ViewModifier {
+	@Default(.haptics) private var haptics
+	let feedback: SensoryFeedback
+	let trigger: PageTrigger<Value>
+
+	func body(content: Content) -> some View {
+		content.sensoryFeedback(feedback, trigger: trigger) { old, new in haptics && old.page == new.page }
+	}
+}
+
+private struct ReturnsToTopModifier: ViewModifier {
+	@State private var position = ScrollPosition(edge: .top)
+	let page: String
+
+	func body(content: Content) -> some View {
+		content
+			.scrollPosition($position)
+			.onChange(of: page) { position.scrollTo(edge: .top) }
+	}
+}
+
+extension Color {
+	/// The accent from the asset catalogue. `Color.accentColor` would follow the Mac's own accent setting instead.
+	static let appAccent = Color("AccentColor")
+}
+
 private struct WindowStyleModifier: ViewModifier {
 	func body(content: Content) -> some View {
 		content
+			.tint(.appAccent)
 			.fontDesign(.monospaced)
 			.scrollEdgeEffectStyle(.soft, for: .all)
 		#if os(macOS)
 			.containerBackground(.regularMaterial, for: .window)
+			.background { WindowCorners(radius: 26) }
 		#endif
 	}
 }
+
+#if os(macOS)
+	/// Rounds the window it's in. AppKit has no public way to, so this asks `NSWindow` privately
+	/// and leaves the window as it is if a future macOS drops the method.
+	private struct WindowCorners: NSViewRepresentable {
+		let radius: CGFloat
+
+		func makeNSView(context _: Context) -> CornerView {
+			CornerView(radius: radius)
+		}
+
+		func updateNSView(_: CornerView, context _: Context) {}
+
+		final class CornerView: NSView {
+			private let radius: CGFloat
+
+			init(radius: CGFloat) {
+				self.radius = radius
+				super.init(frame: .zero)
+			}
+
+			@available(*, unavailable)
+			required init?(coder _: NSCoder) {
+				fatalError("Not made from a nib")
+			}
+
+			override func viewDidMoveToWindow() {
+				super.viewDidMoveToWindow()
+				let selector = NSSelectorFromString("_setCornerRadius:")
+				guard let window, window.responds(to: selector) else { return }
+				typealias Setter = @convention(c) (NSWindow, Selector, CGFloat) -> Void
+				unsafeBitCast(window.method(for: selector), to: Setter.self)(window, selector, radius)
+			}
+		}
+	}
+#endif

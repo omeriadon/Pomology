@@ -1005,6 +1005,38 @@
 			"better": "higher"
 		},
 		{
+			"key": "geekbenchSingleCore",
+			"label": "Geekbench 6 Single-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
+			"better": "higher",
+			"nullable": true,
+			"help": "Geekbench 6 single-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note."
+		},
+		{
+			"key": "geekbenchMultiCore",
+			"label": "Geekbench 6 Multi-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
+			"better": "higher",
+			"nullable": true,
+			"help": "Geekbench 6 multi-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note."
+		},
+		{
 			"key": "memory",
 			"label": "Memory",
 			"type": "numbers",

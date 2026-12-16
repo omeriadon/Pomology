@@ -80,6 +80,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-air-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -510,6 +516,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence is available in beta on all Mac models with M1 and later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2165,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 CPU cores, 7 GPU cores)\", \"samples\": 4228, \"score\": 2165, \"multicore_score\": 8210"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8210,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Air (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 CPU cores, 7 GPU cores)\", \"samples\": 4228, \"score\": 2165, \"multicore_score\": 8210"
 				}
 			]
 		}

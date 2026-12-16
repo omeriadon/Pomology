@@ -3,6 +3,8 @@ import SwiftUI
 /// Apple's icon for an OS, from Apple or a copy of it.
 /// The version number stands in until it arrives, or when there's no icon.
 struct SystemIcon: View {
+	@Environment(\.colorScheme) private var scheme
+	@Environment(\.windowColorScheme) private var windowScheme
 	let system: OperatingSystem
 	let size: CGFloat
 
@@ -12,6 +14,8 @@ struct SystemIcon: View {
 				Image(asset)
 					.resizable()
 					.scaledToFit()
+					// Picking a row shouldn't change its icon.
+					.environment(\.colorScheme, windowScheme ?? scheme)
 			} else {
 				RemoteImage(url: system.icon.value) { placeholder }
 			}

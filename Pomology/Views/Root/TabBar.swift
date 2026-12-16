@@ -129,9 +129,10 @@ struct TabScreen: View {
 		let browser: Browser
 		let catalogue: Catalogue
 		let modelContext: ModelContext
+		let library: SavedLibrary
 
 		func makeCoordinator() -> TabBarCoordinator {
-			TabBarCoordinator(browser: browser, catalogue: catalogue, modelContext: modelContext)
+			TabBarCoordinator(browser: browser, catalogue: catalogue, modelContext: modelContext, library: library)
 		}
 
 		func makeUIViewController(context: Context) -> UITabBarController {
@@ -158,6 +159,7 @@ struct TabScreen: View {
 		let browser: Browser
 		let catalogue: Catalogue
 		let modelContext: ModelContext
+		let library: SavedLibrary
 		/// Set while the selection is being changed from code, so it isn't taken for a tap.
 		var isSyncing = false
 		private var tabsByIdentifier: [String: UITab] = [:]
@@ -189,10 +191,11 @@ struct TabScreen: View {
 			allPage
 		}
 
-		init(browser: Browser, catalogue: Catalogue, modelContext: ModelContext) {
+		init(browser: Browser, catalogue: Catalogue, modelContext: ModelContext, library: SavedLibrary) {
 			self.browser = browser
 			self.catalogue = catalogue
 			self.modelContext = modelContext
+			self.library = library
 		}
 
 		/// Reuses the tabs already in the bar, so their pages and scroll positions survive a change.
@@ -219,6 +222,7 @@ struct TabScreen: View {
 				.environment(browser)
 				.environment(\.catalogue, catalogue)
 				.environment(\.modelContext, modelContext)
+				.environment(library)
 			return UIHostingController(rootView: screen)
 		}
 

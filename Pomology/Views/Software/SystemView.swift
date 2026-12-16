@@ -9,7 +9,7 @@ struct SystemView: View {
 		let debuted = catalogue.devices(debutingWith: system)
 		let families = catalogue.supportedFamilies(for: system)
 		ScrollView {
-			VStack(alignment: .leading, spacing: 30) {
+			LazyVStack(alignment: .leading, spacing: 30) {
 				header
 
 				if !equivalents.isEmpty {
@@ -73,6 +73,7 @@ struct SystemView: View {
 			.padding(20)
 			.frame(maxWidth: .infinity)
 		}
+		.returnsToTop(for: system.id)
 		.toolbarTitleView(system.title)
 	}
 

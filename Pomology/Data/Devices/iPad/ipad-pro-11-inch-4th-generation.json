@@ -100,6 +100,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "iOS Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/ios-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -321,6 +327,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "iPad and Mac models with M1 and later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2354,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro (11-inch, 4th generation)\", \"description\": \"Apple M2 @ 3.5 GHz\", \"samples\": 1728, \"score\": 2354, \"multicore_score\": 9951"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9951,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro (11-inch, 4th generation)\", \"description\": \"Apple M2 @ 3.5 GHz\", \"samples\": 1728, \"score\": 2354, \"multicore_score\": 9951"
 				}
 			]
 		},

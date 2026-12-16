@@ -7,7 +7,7 @@ struct SoftwareView: View {
 	var body: some View {
 		Group {
 			if let selection {
-				List(selection: selection) {
+				PromptList(selection: selection) {
 					sections(selectable: true)
 				}
 			} else {
@@ -19,6 +19,7 @@ struct SoftwareView: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
+		.headersScroll()
 		.contentMargins(.top, 0, for: .scrollContent)
 		#if os(iOS)
 			.toolbarVisibility(.hidden, for: .navigationBar)
@@ -46,7 +47,7 @@ struct SoftwareView: View {
 					}
 					.padding(.vertical, 2)
 					if selectable {
-						row.tag(route)
+						row.pickable(route)
 					} else {
 						NavigationLink(value: route) { row }
 					}

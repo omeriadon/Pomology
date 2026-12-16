@@ -60,6 +60,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -218,6 +224,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3734,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 1444, \"score\": 3734, \"multicore_score\": 34967"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 34967,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 1444, \"score\": 3734, \"multicore_score\": 34967"
 				}
 			]
 		},

@@ -66,6 +66,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Macs.html",
 			"checked": "2026-12-14"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -227,6 +233,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 4008,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M6 @ 4.8 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 3476, \"score\": 4008, \"multicore_score\": 21857"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 21857,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M6 @ 4.8 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 3476, \"score\": 4008, \"multicore_score\": 21857"
 				}
 			]
 		},

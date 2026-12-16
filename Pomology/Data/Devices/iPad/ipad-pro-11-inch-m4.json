@@ -106,6 +106,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "iOS Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/ios-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -331,6 +337,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3213,
+			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 3213.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 11-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 2824, \"score\": 3213, \"multicore_score\": 13246"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 11-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 641, \"score\": 3213, \"multicore_score\": 13630"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 13246,
+			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 13630.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 11-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 2824, \"score\": 3213, \"multicore_score\": 13246"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iPad Pro 11-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 641, \"score\": 3213, \"multicore_score\": 13630"
 				}
 			]
 		},

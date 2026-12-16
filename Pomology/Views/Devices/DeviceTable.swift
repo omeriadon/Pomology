@@ -3,6 +3,9 @@ import SwiftUI
 
 /// The same table on iPhone, iPad and Mac. The native one only shows a single column on iPhone.
 /// Scrolls both ways, while the names and the headers stay put.
+///
+/// Only the cells on screen are made. A category can have thousands, and making them all held up opening the table.
+/// Lazy stacks can't do it: they'd drop the pinned names and headers once their own place had scrolled away.
 struct DeviceTable: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
@@ -11,39 +14,84 @@ struct DeviceTable: View {
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
 	@State private var visibleWidth: CGFloat = 0
+	/// What's on screen, plus some to spare. A guess until the table has been laid out.
+	@State private var visible = CellRange(rows: 0 ..< 24, columns: 0 ..< 12)
 	let devices: [Device]
 	let category: DeviceCategory
 
 	var body: some View {
 		let columns = catalogue.columns(for: category).filter { showsAdvanced || $0.level == .simple }
-		let formatter = SpecFormatter(units: units, catalogue: catalogue)
+		let shownColumns = visible.columns.clamped(to: 0 ..< columns.count)
+		let shownRows = visible.rows.clamped(to: 0 ..< devices.count)
 		ScrollView([.horizontal, .vertical]) {
 			VStack(alignment: .leading, spacing: 0) {
 				row {
 					header("Name", id: "name")
 				} values: {
-					ForEach(columns) { header($0.label, id: Catalogue.columnRowID(for: $0)) }
+					windowed(shownColumns, of: columns.count) {
+						ForEach(columns[shownColumns]) { header($0.label, id: Catalogue.columnRowID(for: $0)) }
+					}
+				}
+				// Titles are cut off at the edge of the glass, not the window's.
+				.mask(alignment: .leading) {
+					Rectangle()
+						.frame(width: headerWidth)
+						.padding(.horizontal, 8)
+						.pinnedToLeading()
+				}
+				.background(alignment: .leading) {
+					Color.clear
+						.frame(width: headerWidth)
+						.glassEffect(in: .rect(cornerRadius: 18))
+						.padding(.horizontal, 8)
+						.pinnedToLeading()
 				}
 				.pinnedToTop()
 				.zIndex(1)
 
-				ForEach(devices) { device in
+				Color.clear.frame(height: CGFloat(shownRows.lowerBound) * rowHeight)
+				ForEach(devices[shownRows]) { device in
 					row {
 						name(device)
 					} values: {
-						ForEach(columns) { value($0, for: device, formatter: formatter) }
+						windowed(shownColumns, of: columns.count) {
+							ForEach(columns[shownColumns]) { property in
+								DeviceTableCell(
+									deviceName: device.name,
+									label: property.label,
+									row: catalogue.row(Catalogue.columnRowID(for: property), for: device),
+									units: units,
+									width: columnWidth,
+									height: rowHeight
+								)
+								.equatable()
+							}
+						}
 					}
-					.hidden(underTop: rowHeight, overhang: visibleWidth)
+					// As wide as the window even when the table isn't, without making it scroll sideways.
+					.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
 				}
+				Color.clear.frame(height: CGFloat(devices.count - shownRows.upperBound) * rowHeight)
 			}
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) {
 			visibleWidth = $1
 		}
+		.onScrollGeometryChange(for: CellRange.self) { geometry in
+			// Rows carry on under the toolbar.
+			var rect = geometry.visibleRect
+			rect.origin.y -= geometry.contentInsets.top
+			rect.size.height += geometry.contentInsets.top
+			return CellRange(showing: rect, columnWidth: columnWidth, rowHeight: rowHeight)
+		} action: { _, range in
+			visible = range
+		}
 		.defaultScrollAnchor(.topLeading)
 		.haptic(.selection, trigger: browser.sortOrder)
 	}
+
+	private var headerWidth: CGFloat { max(0, visibleWidth - 16) }
 
 	private func row(@ViewBuilder name: () -> some View, @ViewBuilder values: () -> some View) -> some View {
 		HStack(spacing: 0) {
@@ -53,8 +101,13 @@ struct DeviceTable: View {
 			HStack(spacing: 0, content: values)
 				.hidden(underLeading: columnWidth)
 		}
-		// As wide as the window even when the table isn't, without making it scroll sideways.
-		.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
+	}
+
+	/// Holds open the space of the columns that are scrolled off to either side.
+	@ViewBuilder private func windowed(_ range: Range<Int>, of count: Int, @ViewBuilder cells: () -> some View) -> some View {
+		Color.clear.frame(width: CGFloat(range.lowerBound) * columnWidth, height: rowHeight)
+		cells()
+		Color.clear.frame(width: CGFloat(count - range.upperBound) * columnWidth, height: rowHeight)
 	}
 
 	private func name(_ device: Device) -> some View {
@@ -66,18 +119,6 @@ struct DeviceTable: View {
 		}
 		.buttonStyle(.plain)
 		.contextMenu { DeviceActions(device: device) }
-	}
-
-	private func value(_ property: Property, for device: Device, formatter: SpecFormatter) -> some View {
-		let row = catalogue.row(Catalogue.columnRowID(for: property), for: device)
-		let plain = formatter.plain(row)
-		return formatter.text(row)
-			.font(.subheadline)
-			.lineLimit(2)
-			.minimumScaleFactor(0.8)
-			.cell(width: columnWidth, height: rowHeight)
-			.help(plain)
-			.accessibilityLabel("\(device.name), \(property.label): \(plain)")
 	}
 
 	private func header(_ title: String, id: String) -> some View {
@@ -103,6 +144,58 @@ struct DeviceTable: View {
 	}
 }
 
+/// The rows and columns to make.
+private struct CellRange: Equatable {
+	var rows: Range<Int>
+	var columns: Range<Int>
+
+	init(rows: Range<Int>, columns: Range<Int>) {
+		self.rows = rows
+		self.columns = columns
+	}
+
+	nonisolated init(showing rect: CGRect, columnWidth: CGFloat, rowHeight: CGFloat) {
+		/// What's between two points, plus one on either side.
+		func range(from start: CGFloat, to end: CGFloat, by size: CGFloat) -> Range<Int> {
+			guard start.isFinite, end.isFinite, size > 0 else { return 0 ..< 1 }
+			// Less one, as the first row is the header and the first column is the names.
+			let first = max(0, Int((start / size).rounded(.down)) - 2)
+			let last = Int((end / size).rounded(.up))
+			return first ..< max(first, last) + 1
+		}
+		rows = range(from: rect.minY, to: rect.maxY, by: rowHeight)
+		columns = range(from: rect.minX, to: rect.maxX, by: columnWidth)
+	}
+}
+
+/// One device's value for one spec. Skipped while scrolling, as it's the same wherever it is.
+private struct DeviceTableCell: View, Equatable {
+	@Environment(\.catalogue) private var catalogue
+	let deviceName: String
+	let label: String
+	let row: SpecRow?
+	let units: UnitSystem
+	let width: CGFloat
+	let height: CGFloat
+
+	static func == (lhs: Self, rhs: Self) -> Bool {
+		lhs.deviceName == rhs.deviceName && lhs.row?.id == rhs.row?.id && lhs.row?.spec == rhs.row?.spec
+			&& lhs.label == rhs.label && lhs.units == rhs.units && lhs.width == rhs.width && lhs.height == rhs.height
+	}
+
+	var body: some View {
+		let formatter = SpecFormatter(units: units, catalogue: catalogue)
+		let plain = formatter.plain(row)
+		formatter.text(row)
+			.font(.subheadline)
+			.lineLimit(2)
+			.minimumScaleFactor(0.8)
+			.cell(width: width, height: height)
+			.help(plain)
+			.accessibilityLabel("\(deviceName), \(label): \(plain)")
+	}
+}
+
 private extension View {
 	func cell(width: CGFloat, height: CGFloat) -> some View {
 		padding(.leading, 16)
@@ -122,20 +215,12 @@ private extension View {
 		}
 	}
 
-	/// The pinned names and headers have no background, so the window shows through them.
+	/// The pinned names have no background, so the window shows through them.
 	/// Whatever scrolls under them is clipped away instead.
 	func hidden(underLeading width: CGFloat) -> some View {
 		mask {
 			Rectangle().visualEffect { content, proxy in
 				content.offset(x: max(0, width - proxy.frame(in: .scrollView).minX))
-			}
-		}
-	}
-
-	func hidden(underTop height: CGFloat, overhang: CGFloat) -> some View {
-		mask {
-			Rectangle().padding(.trailing, -overhang).visualEffect { content, proxy in
-				content.offset(y: max(0, height - proxy.frame(in: .scrollView).minY))
 			}
 		}
 	}

@@ -50,8 +50,14 @@ struct BandFamilyView: View {
 							selected = band
 						} label: {
 							BandCardView(band: band)
+								.overlay(alignment: .topTrailing) {
+									OwnedColourMark(part: part, colour: part.colour(of: band))
+								}
 						}
 						.buttonStyle(.plain)
+						.contextMenu {
+							ColourOwnButton(part: part, colour: part.colour(of: band))
+						}
 					}
 				}
 			}
@@ -68,11 +74,17 @@ struct BandFamilyView: View {
 								VStack(spacing: 6) {
 									BandPhoto(asset: part.images?.first { $0.finish == finish.name }?.asset)
 										.aspectRatio(1, contentMode: .fit)
+										.overlay(alignment: .topTrailing) {
+											OwnedColourMark(part: part, colour: finish)
+										}
 									Text(finish.name)
 										.font(.subheadline)
 										.multilineTextAlignment(.center)
 								}
 								.accessibilityElement(children: .combine)
+								.contextMenu {
+									ColourOwnButton(part: part, colour: finish)
+								}
 							}
 						}
 					}
@@ -85,7 +97,7 @@ struct BandFamilyView: View {
 			}
 		}
 		.sheet(item: $selected) { band in
-			BandDetail(band: band, family: part.name)
+			BandDetail(band: band, part: part)
 		}
 		.onAppear {
 			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {

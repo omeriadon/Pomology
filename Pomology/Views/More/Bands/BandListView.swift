@@ -7,7 +7,8 @@ struct BandListView: View {
 	var selection: Binding<Route?>?
 
 	var body: some View {
-		BandGridFade { columns in
+		// Beside the sidebar there's one count, so nothing to switch.
+		BandGridFade(isColumn: selection != nil) { columns in
 			ScrollView {
 				// The makers are a plain stack so their positions stay put. Each maker's grid is lazy inside it.
 				VStack(alignment: .leading, spacing: 24) {
@@ -21,18 +22,22 @@ struct BandListView: View {
 									ForEach(families) { part in
 										let route = Route.part(part.id)
 										let tile = BandFamilyCardView(part: part)
-										if let selection {
-											Button {
-												selection.wrappedValue = route
-											} label: {
-												tile
-											}
-											.buttonStyle(.plain)
-										} else {
-											RouteLink(route: route) {
-												tile
+										// The menu goes on the button or link, not the card inside it.
+										Group {
+											if let selection {
+												Button {
+													selection.wrappedValue = route
+												} label: {
+													tile
+												}
+												.buttonStyle(.plain)
+											} else {
+												RouteLink(route: route) {
+													tile
+												}
 											}
 										}
+										.accessoryMenu(part)
 									}
 								}
 							}
@@ -49,57 +54,83 @@ struct BandListView: View {
 			.scrollIndicators(.visible)
 		}
 		.toolbar {
-			ToolbarItem(placement: .primaryAction) {
-				BandColumnsButton()
+			if selection == nil {
+				ToolbarItem(placement: .primaryAction) {
+					BandColumnsButton()
+				}
 			}
 		}
 	}
 }
 
-/// Switches a band grid between two and three across. Shared by the list and every family page.
+/// Switches a band grid between fewer and more across. Shared by the list and every family page.
 struct BandColumnsButton: View {
-	@Default(.bandsThreeAcross) private var threeAcross
+	@Default(.bandsDense) private var isDense
 
 	var body: some View {
 		Button {
 			withAnimation(.easeInOut) {
-				threeAcross.toggle()
+				isDense.toggle()
 			}
 		} label: {
 			VStack {
-				Image(systemName: threeAcross ? "square.grid.2x2" : "square.grid.3x3")
-					.id(threeAcross)
+				Image(systemName: isDense ? "square.grid.2x2" : "square.grid.3x3")
+					.id(isDense)
 					.transition(.blurReplace)
 			}
 		}
-		.accessibilityLabel(threeAcross ? "Show Two Across" : "Show Three Across")
+		.accessibilityLabel(isDense ? "Show Fewer Across" : "Show More Across")
 	}
 }
 
-/// Gives its content the column count to use. A change fades the content out, switches the count while it's invisible, then fades it back in, so cells never move.
+/// Gives its content the columns to use: 4 or 5 on the Mac, and on iOS 3 or 4 where there's room, else 2 or 3.
+/// The list beside the sidebar always has 3 on the Mac and 2 on iOS.
+///
+/// Switching fades the content out, changes the count while it's invisible, then fades it back in, so cells never move.
 struct BandGridFade<Content: View>: View {
-	@Default(.bandsThreeAcross) private var threeAcross
-	@State private var columns: Int
+	@Environment(\.isWideWindow) private var isWideWindow
+	@Default(.bandsDense) private var isDense
+	@State private var showsDense = Defaults[.bandsDense]
+	@State private var hasRoom = false
 	@State private var opacity = 1.0
+	let isColumn: Bool
 	let content: ([GridItem]) -> Content
 
-	init(@ViewBuilder content: @escaping ([GridItem]) -> Content) {
+	init(isColumn: Bool = false, @ViewBuilder content: @escaping ([GridItem]) -> Content) {
+		self.isColumn = isColumn
 		self.content = content
-		_columns = State(initialValue: Defaults[.bandsThreeAcross] ? 3 : 2)
+	}
+
+	private var count: Int {
+		#if os(macOS)
+			if isColumn { return 3 }
+			return showsDense ? 5 : 4
+		#else
+			if isColumn { return 2 }
+			let fewest = isWideWindow || hasRoom ? 3 : 2
+			return showsDense ? fewest + 1 : fewest
+		#endif
 	}
 
 	var body: some View {
-		content(Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: columns))
+		content(Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: count))
 			.opacity(opacity)
-			.onChange(of: threeAcross) { _, new in
+			// A narrow window's page is the whole window, such as a wide iPhone on its side.
+			.onGeometryChange(for: Bool.self) { $0.size.width >= 600 } action: { hasRoom = $0 }
+			.onChange(of: isDense) { _, new in
 				withAnimation(.easeOut(duration: 0.15)) { opacity = 0 }
 				Task {
 					try? await Task.sleep(for: .milliseconds(160))
-					columns = new ? 3 : 2
+					showsDense = new
 					withAnimation(.easeIn(duration: 0.2)) { opacity = 1 }
 				}
 			}
 	}
+}
+
+extension EnvironmentValues {
+	/// Whether the window is wide enough for the split view.
+	@Entry var isWideWindow = false
 }
 
 extension View {

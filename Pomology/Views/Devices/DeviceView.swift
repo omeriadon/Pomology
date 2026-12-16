@@ -1,5 +1,4 @@
 import Defaults
-import SwiftData
 import SwiftUI
 
 struct DeviceView: View {
@@ -11,11 +10,10 @@ struct DeviceView: View {
 
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
-	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	@Environment(\.screenScope) private var scope
 	@Namespace private var art
-	@Query private var saved: [SavedDevice]
+	@Environment(SavedLibrary.self) private var saved
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
 	@State private var currentSection: String?
@@ -29,7 +27,8 @@ struct DeviceView: View {
 		ScrollViewReader { page in
 			HStack(spacing: 0) {
 				ScrollView {
-					VStack(alignment: .leading, spacing: 34) {
+					// Sections are only made as they come into view. Making a whole page up front is what held up each click.
+					LazyVStack(alignment: .leading, spacing: 34) {
 						ForEach(sections) { section in
 							content(for: section)
 								.id(section.id)
@@ -39,14 +38,14 @@ struct DeviceView: View {
 					.frame(maxWidth: 680)
 					.padding(.leading, 20)
 					.padding(.trailing, showsRail ? 6 : 20)
-					.padding(.vertical)
+					.padding(.bottom)
 					.frame(maxWidth: .infinity)
 				}
 				.scrollPosition(id: $currentSection, anchor: .top)
 				.scrollEdgeEffectStyle(.soft, for: .all)
 
 				if showsRail {
-					SectionRail(sections: sections, current: currentSection) { id in
+					SectionRail(page: device.id, sections: sections, current: currentSection) { id in
 						// Scrolls even when the section is already current but partly scrolled past.
 						withAnimation(reduceMotion ? nil : .snappy) {
 							page.scrollTo(id, anchor: .top)
@@ -54,6 +53,12 @@ struct DeviceView: View {
 						}
 					}
 				}
+			}
+			// The page stays and takes on the next device, which is much quicker than making another.
+			.onChange(of: device.id) {
+				owningDevice = nil
+				currentSection = nil
+				page.scrollTo("top", anchor: .top)
 			}
 		}
 		.toolbarTitleView(device.name)
@@ -133,7 +138,8 @@ struct DeviceView: View {
 			DevicePhoto(device: device, finish: device.finishes.first)
 				.frame(width: 190, height: 190)
 				.deviceArtSource("art-\(device.id)", in: art)
-				.padding(.top, 12)
+				// All the space above the photo is here, so scrolling to this section goes right to the top.
+				.padding(.top, 28)
 			VStack(spacing: 6) {
 				Text(device.name)
 					.font(.largeTitle.bold())
@@ -178,19 +184,20 @@ struct DeviceView: View {
 		let isCompared = browser.isCompared(device)
 		ToolbarItemGroup(placement: .primaryAction) {
 			if isCurrent {
-				Button("This Device", systemImage: "checkmark.seal.fill") {}
-					.disabled(true)
+				// Already yours. Tapping only asks which colour, when there's more than one.
+				Button("This Device", systemImage: "checkmark.seal.fill") { owningDevice = device }
+					.disabled(device.colours.count == 1)
 					.help("This is your current device")
 			} else if isOwned {
 				Button("I Don't Own This", systemImage: "checkmark.seal.fill") {
-					saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+					saved.disown(device)
 				}
-				.haptic(.success, trigger: isOwned)
+				.haptic(.success, trigger: isOwned, on: device.id)
 			} else {
 				Button("I Own This", systemImage: "checkmark.seal") {
-					// One finish needs no choice, so nothing to ask.
-					if device.finishes.count <= 1 {
-						saved.toggleOwned(for: device, currentDeviceID: currentDeviceID, in: context)
+					// One colour needs no choice, so nothing to ask.
+					if device.colours.count == 1 {
+						saved.own(device, in: device.colours[0])
 					} else {
 						owningDevice = device
 					}
@@ -200,11 +207,11 @@ struct DeviceView: View {
 				browser.toggleCompared(device)
 			}
 			.disabled(!isCompared && !browser.canCompareMore(for: device))
-			.haptic(.selection, trigger: isCompared)
+			.haptic(.selection, trigger: isCompared, on: device.id)
 			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
-				saved.toggleBookmark(for: device, in: context)
+				saved.toggleBookmark(for: device)
 			}
-			.haptic(.success, trigger: isBookmarked)
+			.haptic(.success, trigger: isBookmarked, on: device.id)
 		}
 	}
 }

@@ -65,6 +65,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -262,6 +268,34 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1159,
+			"note": "For 2.4GHz quad-core Intel Core i5. 2.8GHz quad-core Intel Core i7: 1274.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2019)\", \"description\": \"Intel Core i5-8279U @ 2.4 GHz (4 cores)\", \"samples\": 152, \"score\": 1159, \"multicore_score\": 3753"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2019)\", \"description\": \"Intel Core i7-8569U @ 2.8 GHz (4 cores)\", \"samples\": 75, \"score\": 1274, \"multicore_score\": 4043"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 3753,
+			"note": "For 2.4GHz quad-core Intel Core i5. 2.8GHz quad-core Intel Core i7: 4043.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2019)\", \"description\": \"Intel Core i5-8279U @ 2.4 GHz (4 cores)\", \"samples\": 152, \"score\": 1159, \"multicore_score\": 3753"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2019)\", \"description\": \"Intel Core i7-8569U @ 2.8 GHz (4 cores)\", \"samples\": 75, \"score\": 1274, \"multicore_score\": 4043"
 				}
 			]
 		},

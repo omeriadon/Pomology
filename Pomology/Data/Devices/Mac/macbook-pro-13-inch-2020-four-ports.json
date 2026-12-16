@@ -71,6 +71,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -273,6 +279,34 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1172,
+			"note": "For 2.0GHz quad-core Intel Core i5. 2.3GHz quad-core Intel Core i7: 1320.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2020)\", \"description\": \"Intel Core i5-1038NG7 @ 2.0 GHz (4 cores)\", \"samples\": 464, \"score\": 1172, \"multicore_score\": 4101"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2020)\", \"description\": \"Intel Core i7-1068NG7 @ 2.3 GHz (4 cores)\", \"samples\": 425, \"score\": 1320, \"multicore_score\": 4516"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 4101,
+			"note": "For 2.0GHz quad-core Intel Core i5. 2.3GHz quad-core Intel Core i7: 4516.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2020)\", \"description\": \"Intel Core i5-1038NG7 @ 2.0 GHz (4 cores)\", \"samples\": 464, \"score\": 1172, \"multicore_score\": 4101"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2020)\", \"description\": \"Intel Core i7-1068NG7 @ 2.3 GHz (4 cores)\", \"samples\": 425, \"score\": 1320, \"multicore_score\": 4516"
 				}
 			]
 		},

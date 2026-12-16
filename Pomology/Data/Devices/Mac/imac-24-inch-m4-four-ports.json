@@ -102,6 +102,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -271,6 +277,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3239,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 230, \"score\": 3239, \"multicore_score\": 15359"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 15359,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 230, \"score\": 3239, \"multicore_score\": 15359"
 				}
 			]
 		},

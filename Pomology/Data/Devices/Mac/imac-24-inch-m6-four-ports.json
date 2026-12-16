@@ -90,6 +90,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -245,6 +251,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3929,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2026)\", \"description\": \"Apple M6 @ 4.6 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 124, \"score\": 3929, \"multicore_score\": 20920"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 20920,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2026)\", \"description\": \"Apple M6 @ 4.6 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 124, \"score\": 3929, \"multicore_score\": 20920"
 				}
 			]
 		},

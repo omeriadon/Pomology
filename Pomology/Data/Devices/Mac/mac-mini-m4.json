@@ -84,6 +84,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m4-10-core-cpu-10-core-gpu-2024-specs.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -256,6 +262,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3282,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 3247, \"score\": 3282, \"multicore_score\": 15287"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 15287,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 3247, \"score\": 3282, \"multicore_score\": 15287"
 				}
 			]
 		},

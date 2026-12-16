@@ -240,10 +240,13 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory, airtag, display, remote
 
 		static let chipKinds: [Kind] = [.chip, .modem, .wireless, .ultraWideband]
-		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .accessory, .airtag, .display, .remote]
+		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .airtag, .display, .remote]
 		static let defaultAccessoryKinds: [Kind] = [.keyboard, .pencil, .band]
 
 		var id: Self { self }
+
+		/// The sidebar item this kind is listed under. Magic Keyboards, mice and trackpads share one with the other keyboards.
+		var sidebarKind: Kind { self == .accessory ? .keyboard : self }
 
 		var title: String {
 			switch self {
@@ -253,7 +256,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .ultraWideband: "Ultra Wideband Chips"
 				case .thermal: "Thermal Management"
 				case .pencil: "Apple Pencils"
-				case .keyboard: "Keyboards"
+				case .keyboard: "Input Devices"
 				case .band: "Watch Bands"
 				case .accessory: "Magic Accessories"
 				case .airtag: "AirTags"
@@ -297,4 +300,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let chart: BandChart?
 
 	var imageAsset: String? { images?.first?.asset }
+	/// When it went on sale, for the parts that are sold on their own.
+	var released: String? { specs["productReleased"]?.value.string }
+	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 }

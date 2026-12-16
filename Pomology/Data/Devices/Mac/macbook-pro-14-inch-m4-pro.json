@@ -94,6 +94,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -284,6 +290,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3332,
+			"note": "For 12-core CPU. 14-core CPU: 3343.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 1645, \"score\": 3332, \"multicore_score\": 21697"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 798, \"score\": 3343, \"multicore_score\": 24737"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 21697,
+			"note": "For 12-core CPU. 14-core CPU: 24737.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 1645, \"score\": 3332, \"multicore_score\": 21697"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 798, \"score\": 3343, \"multicore_score\": 24737"
 				}
 			]
 		},

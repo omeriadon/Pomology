@@ -90,6 +90,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
 		}
 	},
 	"whatChanged": [
@@ -276,6 +282,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3493,
+			"note": "For 14-core CPU. 16-core CPU: 3502.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M4 Max @ 4.5 GHz (14 CPU cores, 32 GPU cores)\", \"samples\": 313, \"score\": 3493, \"multicore_score\": 25791"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M4 Max @ 4.5 GHz (16 CPU cores, 40 GPU cores)\", \"samples\": 507, \"score\": 3502, \"multicore_score\": 29128"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 25791,
+			"note": "For 14-core CPU. 16-core CPU: 29128.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M4 Max @ 4.5 GHz (14 CPU cores, 32 GPU cores)\", \"samples\": 313, \"score\": 3493, \"multicore_score\": 25791"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M4 Max @ 4.5 GHz (16 CPU cores, 40 GPU cores)\", \"samples\": 507, \"score\": 3502, \"multicore_score\": 29128"
 				}
 			]
 		},
