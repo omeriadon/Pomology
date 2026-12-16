@@ -1,0 +1,968 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-16-inch-m3-max",
+	"category": "mac",
+	"name": "MacBook Pro (16-inch, M3 Max)",
+	"line": "macbook-pro",
+	"predecessor": "macbook-pro-16-inch-m2-max",
+	"images": [
+		{
+			"finish": "Space Black",
+			"asset": "Devices/Mac/MacBook Pro (16-inch, M5 Pro)/Space Black"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Pro (16-inch, M5 Pro)/Silver"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Pro (16-inch, Nov 2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/117737",
+			"checked": "2026-12-16"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new MacBook Pro featuring M3 chips",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/",
+			"checked": "2026-12-16"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-16"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max, the most powerful and advanced Pro models ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-16"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mbp": {
+			"title": "All MacBook Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-macbook-pro-model-numbers.html",
+			"checked": "2026-12-16"
+		},
+		"everymac-mbp-list": {
+			"title": "All Apple Silicon MacBook Pro Models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
+			"checked": "2026-12-16"
+		},
+		"appledb-mbp": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-16"
+		},
+		"everymac-mbp-au": {
+			"title": "All MSRP MacBook Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-16"
+		},
+		"wiki-mac-list": {
+			"title": "List of Mac models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
+			"checked": "2026-12-16"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M3 Max replaces M2 Max, with up to a 16-core CPU and 40-core GPU"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 128GB of memory"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "New Space Black finish"
+		},
+		{
+			"symbol": "sun.max",
+			"text": "SDR brightness rises to 600 nits"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2023-10-31",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "31 October 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2023-11-07",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning 7 November"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 5999
+			},
+			"note": "The cheapest M3 Max build. Only EveryMac's Australian price list gives it.",
+			"evidence": [
+				{
+					"source": "everymac-mbp-au",
+					"quote": "MacBook Pro \"M3 Max\" 14 CPU/30 GPU 16\""
+				},
+				{
+					"source": "everymac-mbp-au",
+					"quote": "A$5999"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2024-10-31",
+			"note": "Australian date. It was 30 October in the US.",
+			"evidence": [
+				{
+					"source": "wiki-mac-list",
+					"quote": "October 30, 2024"
+				},
+				{
+					"source": "everymac-mbp-list",
+					"quote": "October 30, 2024"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "MacBook Pro (16-inch, Nov 2023)"
+				}
+			]
+		},
+		"height": {
+			"value": 16.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.68 cm"
+				}
+			]
+		},
+		"width": {
+			"value": 355.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 35.57 cm"
+				}
+			]
+		},
+		"depth": {
+			"value": 248.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 24.81 cm"
+				}
+			]
+		},
+		"weight": {
+			"value": 2160,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M3 Max): 2.16 kg"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch ID"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Backlit Magic Keyboard"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control"
+				}
+			]
+		},
+		"chip": {
+			"value": "m3-max",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M3 Max chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Six-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-fidelity six-speaker sound system with force-cancelling woofers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Studio-quality three-mic array"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 22,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 22 hours Apple TV app movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 15,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 15 hours wireless web"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 140,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Fast-charge–capable with included 140W USB-C Power Adapter"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 100,
+			"note": "Apple's footnote gives the actual rating as 99.6 watt-hours.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100-watt-hour lithium-polymer battery"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "99.6 watt-hours (16-inch model)"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 4,
+			"note": "Four external displays at once: three at up to 6K at 60Hz over Thunderbolt and one at up to 4K at 144Hz over HDMI. With three, the HDMI display can be 8K at 60Hz or 4K at 240Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to four external displays: Up to three external displays with 6K resolution at 60Hz over Thunderbolt, and one external display with up to 4K resolution at 144Hz over HDMI"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Up to three external displays: Up to two external displays with 6K resolution at 60Hz over Thunderbolt, and one external display with up to 8K resolution at 60Hz or one external display with 4K resolution at 240Hz over HDMI"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"note": "Over HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to three external displays: Up to two external displays with 6K resolution at 60Hz over Thunderbolt, and one external display with up to 8K resolution at 60Hz or one external display with 4K resolution at 240Hz over HDMI"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for one display with up to 8K resolution at 60Hz or 4K resolution at 240Hz"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Thunderbolt 4 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 14",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "macOS Sonoma brings a rich set of features to the Mac for work and play"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac15,9",
+			"note": "Apple lists the identifiers together, and EveryMac splits them by chip. Mac15,9 is the 16-core CPU model and Mac15,11 the 14-core one. Mac15,7 is the M3 Pro model.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac15,7, Mac15,9, Mac15,11"
+				},
+				{
+					"source": "everymac-mbp-list",
+					"quote": "Mac15,9"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2991"
+			],
+			"evidence": [
+				{
+					"source": "everymac-mbp",
+					"quote": "A2991"
+				},
+				{
+					"source": "appledb-mbp",
+					"quote": "A2991"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 16.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16.2-inch (diagonal) Liquid Retina XDR display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						3456,
+						2234
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "3456-by-2234 native resolution at 254 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 254,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "3456-by-2234 native resolution at 254 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ProMotion technology for adaptive refresh rates up to 120Hz"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SDR brightness: 600 nits"
+						}
+					]
+				},
+				"brightnessHDR": {
+					"value": 1600,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "XDR brightness: 1,000 nits sustained full-screen, 1,600 nits peak"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina XDR",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina XDR display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide colour (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Notch",
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 2.1,
+					"note": "Apple gives only the 1080p resolution; 1920 × 1080 pixels is 2.1 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "14-core-cpu-30-core-gpu",
+			"name": "14-core CPU, 30-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						36
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "36GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						96
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "96GB unified memory (M3 Max with 14-core CPU)"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 5999
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M3 Max\" 14 CPU/30 GPU 16\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$5999"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						140
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"note": "Apple lists no other adapter for this version.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "16-core-cpu-40-core-gpu",
+			"name": "16-core CPU, 40-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						48
+					],
+					"note": "Apple lists 48GB as the least memory for this chip version.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48GB unified memory (M3 Max with 16-core CPU)"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						64,
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB unified memory (M3 Max with 16-core CPU)"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "128GB unified memory (M3 Max with 16-core CPU)"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [],
+					"note": "Apple's tech specs list this chip version only as a configure-to-order option.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M3 Max with 16-core CPU and 40-core GPU (400GB/s memory bandwidth)"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD (M3 Pro or M3 Max)"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "8TB SSD (M3 Max)"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 6899
+					},
+					"note": "Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mbp-au",
+							"quote": "MacBook Pro \"M3 Max\" 16 CPU/40 GPU 16\""
+						},
+						{
+							"source": "everymac-mbp-au",
+							"quote": "A$6899"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						140
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"note": "Apple lists no other adapter for this version.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-black",
+			"name": "Space Black",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Black"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Pro with Apple silicon is a line of notebook computers in the Mac series introduced in November 2020 by Apple. It is Apple's professional notebook, sitting above the entry-level MacBook Neo and mid-range MacBook Air.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391034001"
+	}
+}
