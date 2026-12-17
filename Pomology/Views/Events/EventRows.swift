@@ -4,7 +4,7 @@ import SwiftUI
 private enum Rail {
 	static let width: CGFloat = 56
 	/// The room between the cards and the rail, where the arrows go.
-	static let gutter: CGFloat = 24
+	static let gutter: CGFloat = 38
 	/// Where the line runs, from the rail's leading edge.
 	static let line: CGFloat = 8
 }
@@ -143,10 +143,13 @@ struct EventTimelineRow: View {
 			ForEach(cards.indices, id: \.self) { index in
 				let card = proxy[cards[index].bounds]
 				let end = CGPoint(x: card.maxX + 2, y: card.midY)
-				let middle = (start.x + end.x) / 2
+				// The curve stops short and a straight run carries on to the tip, so the stem never crosses the head.
+				let join = CGPoint(x: end.x + 14, y: end.y)
+				let middle = (start.x + join.x) / 2
 				Path { path in
 					path.move(to: start)
-					path.addCurve(to: end, control1: CGPoint(x: middle, y: start.y), control2: CGPoint(x: middle, y: end.y))
+					path.addCurve(to: join, control1: CGPoint(x: middle, y: start.y), control2: CGPoint(x: middle, y: join.y))
+					path.addLine(to: end)
 				}
 				.stroke(.tint, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: cards[index].isPredicted ? [4, 4] : []))
 				Path { path in

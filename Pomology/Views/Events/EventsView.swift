@@ -31,8 +31,9 @@ struct EventsView: View {
 				.frame(maxWidth: .infinity)
 			}
 			.scrollPosition(id: $visibleRow, anchor: .top)
-			.safeAreaBar(edge: .top) { bar(rows: rows, page: page) }
-			.scrollEdgeEffectStyle(.soft, for: .all)
+			.toolbar {
+				ToolbarItem(placement: .primaryAction) { calendarButton(rows: rows, page: page) }
+			}
 			.task {
 				guard !hasPositioned else { return }
 				hasPositioned = true
@@ -48,54 +49,19 @@ struct EventsView: View {
 				if let row { browser.timelineRow = row }
 			}
 		}
-		.toolbarTitleView("Events")
+		.scrollEdgeEffectStyle(.automatic, for: .top)
+		.scrollEdgeEffectStyle(.soft, for: .bottom)
 	}
 
-	/// Today, a chip for each year, and the calendar.
-	private func bar(rows: [TimelineRow], page: ScrollViewProxy) -> some View {
-		let years = rows.filter { $0.kind == .year }.map(\.month.year)
-		let shownYear = rows.first { $0.id == visibleRow }?.month.year
-		return GlassEffectContainer(spacing: 8) {
-			HStack(spacing: 8) {
-				Button("Today") { scroll(page, to: TimelineRow.todayID, anchor: .center) }
-					.buttonStyle(.glassProminent)
-				ScrollViewReader { chips in
-					ScrollView(.horizontal) {
-						HStack(spacing: 6) {
-							ForEach(years, id: \.self) { year in
-								Button {
-									scroll(page, to: "year-\(year)", anchor: .top)
-								} label: {
-									Text(String(year))
-										.fontWeight(year == shownYear ? .bold : .regular)
-										.foregroundStyle(year == shownYear ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-								}
-								.buttonStyle(.glass)
-								.accessibilityAddTraits(year == shownYear ? .isSelected : [])
-								.id(year)
-							}
-						}
-						.padding(.vertical, 2)
-					}
-					.scrollIndicators(.hidden)
-					.onChange(of: shownYear) { _, year in
-						guard let year else { return }
-						withAnimation(reduceMotion ? nil : .snappy) { chips.scrollTo(year, anchor: .center) }
-					}
+	/// The calendar, for jumping to any month.
+	private func calendarButton(rows: [TimelineRow], page: ScrollViewProxy) -> some View {
+		Button("Calendar", systemImage: "calendar") { showsCalendar = true }
+			.popover(isPresented: $showsCalendar) {
+				EventCalendar(rows: rows) { id in
+					scroll(page, to: id, anchor: .center)
 				}
-				Button("Calendar", systemImage: "calendar") { showsCalendar = true }
-					.labelStyle(.iconOnly)
-					.buttonStyle(.glass)
-					.popover(isPresented: $showsCalendar) {
-						EventCalendar(rows: rows) { id in
-							scroll(page, to: id, anchor: .center)
-						}
-						.presentationCompactAdaptation(.popover)
-					}
+				.presentationCompactAdaptation(.popover)
 			}
-		}
-		.padding(.horizontal, 16)
-		.padding(.vertical, 6)
 	}
 
 	private func scroll(_ page: ScrollViewProxy, to id: String, anchor: UnitPoint) {
