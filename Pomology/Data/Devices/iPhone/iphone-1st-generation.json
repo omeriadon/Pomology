@@ -101,6 +101,24 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPhone+Teardown/599",
 			"checked": "2026-12-17"
+		},
+		"apple-iphone-8": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
+			"checked": "2026-12-17"
+		},
+		"apple-iphone-5s": {
+			"title": "Apple Announces iPhone 5s",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/bh/newsroom/2013/09/10Apple-Announces-iPhone-5s-The-Most-Forward-Thinking-Smartphone-in-the-World/",
+			"checked": "2026-12-17"
+		},
+		"engadget-review": {
+			"title": "iPhone review, part 1: Hardware, interface, keyboard",
+			"publisher": "Engadget",
+			"url": "https://www.engadget.com/2007/07/03/iphone-review-part-1-hardware-interface-keyboard/",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -449,6 +467,93 @@
 					"quote": "Infineon PMB8876 S-Gold 2 multimedia engine"
 				}
 			]
+		},
+		"wirelessCharging": {
+			"value": {
+				"case": "none"
+			},
+			"note": "iPhone 8 was the first iPhone with wireless charging.",
+			"evidence": [
+				{
+					"source": "apple-iphone-8",
+					"quote": "New Single and Dual Cameras with Support for Portrait Lighting, Wireless Charging"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "None",
+			"note": "Touch ID arrived with iPhone 5s.",
+			"evidence": [
+				{
+					"source": "apple-iphone-5s",
+					"quote": "Introduces Touch ID Fingerprint Sensor"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Wi-Fi (802.11b/g)"
+				}
+			]
+		},
+		"sim": {
+			"value": null,
+			"note": "Apple doesn't say which size, and two agreeing sources weren't found."
+		},
+		"chip": {
+			"value": "samsung-arm11",
+			"note": "Apple doesn't name this processor.",
+			"evidence": [
+				{
+					"source": "everymac-1st-specs",
+					"quote": "Samsung ARM 11"
+				},
+				{
+					"source": "ifixit-1st-teardown",
+					"quote": "ARM1176JZF"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "30-pin dock connector"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Ring/Silent Switch"
+			],
+			"evidence": [
+				{
+					"source": "engadget-review",
+					"quote": "the home button on the face"
+				},
+				{
+					"source": "engadget-review",
+					"quote": "a ringer on / off switch"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 7,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Video playback: Up to 7 hours"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": null,
+			"note": "Apple doesn't say what the frame is made of, and sources don't settle it."
 		}
 	},
 	"screens": [
@@ -478,12 +583,16 @@
 					]
 				},
 				"pixelDensity": {
-					"value": 160,
-					"note": "Apple's 2007 page says 160 dpi. Later Apple pages say 163 ppi.",
+					"value": 163,
+					"note": "Apple's 2007 page says 160 dpi.",
 					"evidence": [
 						{
-							"source": "apple-spec-1st",
-							"quote": "480-by-320-pixel resolution at 160 dpi"
+							"source": "wiki-1st",
+							"quote": "LCD screen at 163 ppi"
+						},
+						{
+							"source": "everymac-1st-specs",
+							"quote": "Apple originally reported the pixels per inch as 160, but later changed this to 163."
 						}
 					]
 				},
@@ -533,6 +642,33 @@
 						{
 							"source": "hmc-tech-1st",
 							"quote": "Display 3.5\" LCD TN 480x320 300Nits 60Hz"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple doesn't publish it."
+				},
+				"displayName": {
+					"value": null,
+					"note": "Apple gave this display no name."
+				},
+				"cover": {
+					"value": "Glass",
+					"evidence": [
+						{
+							"source": "wiki-1st",
+							"quote": "the plastic screen was replaced with glass"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Square Display",
+					"note": "Home button below the display, and no cutout.",
+					"evidence": [
+						{
+							"source": "engadget-review",
+							"quote": "the home button on the face"
 						}
 					]
 				}

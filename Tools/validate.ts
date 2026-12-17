@@ -143,6 +143,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		if (f.kind === "event") {
 			checkEvidence(`${path} date`, f.date.evidence);
+			if (f.invite) checkAssets(path, [f.invite.asset], errors);
 			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
 			for (const h of f.highlights) checkEvidence(`${path} highlight ${h.title}`, h.evidence);
 			continue;
@@ -547,7 +548,8 @@ function checkSense(path: string, f: Json, errors: string[]) {
 		watch: watchWeights,
 		airpods: f.line === "max" ? [300, 500] : [3, 10],
 		homepod: [300, 3000],
-		appletv: [100, 400],
+		// The first Apple TV weighed 1.09 kg.
+		appletv: [100, 1200],
 		homeview: [200, 1500],
 		vision: [500, 1200],
 	};

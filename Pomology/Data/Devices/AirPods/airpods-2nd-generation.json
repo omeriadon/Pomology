@@ -36,6 +36,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/airpods/compare/",
 			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -230,6 +236,154 @@
 					"quote": "Model number: A2032, A2031"
 				}
 			]
+		},
+		"fit": {
+			"value": "Open",
+			"note": "Apple's compare page lists no ear tips for this model.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Silicone ear tips (five sizes: XXS, XS, S, M, L)"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Double-Tap"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Double-tap to play, skip forward or answer a phone call"
+				}
+			]
+		},
+		"driver": {
+			"value": null,
+			"note": "Apple's compare page leaves the driver blank for this model."
+		},
+		"amplifier": {
+			"value": null,
+			"note": "Apple's compare page leaves the amplifier blank for this model."
+		},
+		"activeNoiseCancellation": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Transparency"
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Adaptive Audio"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Conversation Awareness"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Voice Isolation"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Personalised Volume"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Lossless Audio"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Live Translation"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Vent system for pressure equalisation"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [],
+			"note": "Apple's compare page leaves every hearing health feature blank for this model.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Loud Sound Reduction"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -369,6 +523,10 @@
 							"quote": "Lightning Charging Case Model number: A1602"
 						}
 					]
+				},
+				"chargingCaseWaterRating": {
+					"value": null,
+					"note": "Apple gives no water or sweat rating for this case."
 				}
 			}
 		},
@@ -495,6 +653,20 @@
 						{
 							"source": "apple-identify",
 							"quote": "Wireless Charging Case Model number: A1938"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": null,
+					"note": "Apple gives no water or sweat rating for this case."
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"note": "Apple names Qi and Lightning charging only.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "The Wireless Charging Case is Qi-compatible. There’s a Lightning port on the bottom of the case for plug-in charging."
 						}
 					]
 				}

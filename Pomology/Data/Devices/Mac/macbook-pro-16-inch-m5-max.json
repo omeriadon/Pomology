@@ -69,6 +69,12 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Mac17,8",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -239,6 +245,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3720,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 2127, \"score\": 3720, \"multicore_score\": 34963"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 34963,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 2127, \"score\": 3720, \"multicore_score\": 34963"
 				}
 			]
 		},

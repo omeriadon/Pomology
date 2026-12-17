@@ -58,6 +58,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -223,6 +229,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3976,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, M6)\", \"description\": \"Apple M6 @ 4.8 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 799, \"score\": 3976, \"multicore_score\": 21738"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 21738,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, M6)\", \"description\": \"Apple M6 @ 4.8 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 799, \"score\": 3976, \"multicore_score\": 21738"
 				}
 			]
 		},

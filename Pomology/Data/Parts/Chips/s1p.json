@@ -1,0 +1,39 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s1p",
+	"type": "chip",
+	"name": "S1P",
+	"summary": "Apple's dual-core chip for Apple Watch Series 1.",
+	"sources": {
+		"apple-announcement": {
+			"title": "Apple Introduces Apple Watch Series 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/09/07Apple-Introduces-Apple-Watch-Series-2-The-Ultimate-Device-For-A-Healthy-Life/",
+			"checked": "2026-12-17"
+		},
+		"everymac": {
+			"title": "Apple Watch Series 1 (38mm) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-series-1-aluminum-38mm.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "Apple S1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_S1",
+			"checked": "2026-12-17"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "combines the new powerful dual-core processor"
+				}
+			]
+		}
+	}
+}

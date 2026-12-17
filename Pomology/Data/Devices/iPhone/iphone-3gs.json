@@ -102,6 +102,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-3g-s-specs.html",
 			"checked": "2026-12-17"
+		},
+		"apple-iphone-8": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
+			"checked": "2026-12-17"
+		},
+		"apple-iphone-5s": {
+			"title": "Apple Announces iPhone 5s",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/bh/newsroom/2013/09/10Apple-Announces-iPhone-5s-The-Most-Forward-Thinking-Smartphone-in-the-World/",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -467,6 +479,68 @@
 					"quote": "Battery : 3.7 V, 1220 mAh"
 				}
 			]
+		},
+		"wirelessCharging": {
+			"value": {
+				"case": "none"
+			},
+			"note": "iPhone 8 was the first iPhone with wireless charging.",
+			"evidence": [
+				{
+					"source": "apple-iphone-8",
+					"quote": "New Single and Dual Cameras with Support for Portrait Lighting, Wireless Charging"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "None",
+			"note": "Touch ID arrived with iPhone 5s.",
+			"evidence": [
+				{
+					"source": "apple-iphone-5s",
+					"quote": "Introduces Touch ID Fingerprint Sensor"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "802.11b/g Wi-Fi"
+				}
+			]
+		},
+		"sim": {
+			"value": null,
+			"note": "Apple doesn't say which size, and two agreeing sources weren't found."
+		},
+		"chip": {
+			"value": "samsung-cortex-a8",
+			"note": "Apple doesn't name this processor.",
+			"evidence": [
+				{
+					"source": "everymac-3gs-specs",
+					"quote": "Samsung ARM Cortex A8"
+				},
+				{
+					"source": "wiki-3gs",
+					"quote": "It has an ARM Cortex-A8 CPU core"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "30-pin dock connector"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": null,
+			"note": "Apple only says the back housing is plastic, and no source names the frame's plastic."
 		}
 	},
 	"screens": [
@@ -560,6 +634,23 @@
 						{
 							"source": "gsmchina-3gs",
 							"quote": "Refresh rate 60 Hz"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple doesn't publish it."
+				},
+				"displayName": {
+					"value": null,
+					"note": "Apple gave this display no name."
+				},
+				"cover": {
+					"value": "Glass",
+					"evidence": [
+						{
+							"source": "everymac-3gs-specs",
+							"quote": "black glass front"
 						}
 					]
 				}

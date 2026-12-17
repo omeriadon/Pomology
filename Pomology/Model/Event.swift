@@ -22,6 +22,11 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 		let evidence: [Evidence]
 	}
 
+	/// Apple's invitation artwork.
+	struct Invite: Decodable, Hashable, Sendable {
+		let asset: String
+	}
+
 	let id: String
 	let title: String
 	/// Apple's own name for it, when it had one.
@@ -33,6 +38,7 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 	let devices: [String]
 	let systems: [String]
 	let highlights: [Highlight]
+	let invite: Invite?
 	let sources: [String: Source]
 
 	var day: String { date.value.string ?? "" }

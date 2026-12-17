@@ -80,6 +80,18 @@
 			"publisher": "GSMChina",
 			"url": "https://gsmchina.com/smartphones/apple-iphone-5s/",
 			"checked": "2026-12-17"
+		},
+		"apple-iphone-8": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
+			"checked": "2026-12-17"
+		},
+		"wiki-ios": {
+			"title": "iOS version history",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IOS_version_history",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -478,6 +490,42 @@
 				{
 					"source": "ifixit-5s-teardown",
 					"quote": "Qualcomm MDM9615 LTE modem"
+				}
+			]
+		},
+		"wirelessCharging": {
+			"value": {
+				"case": "none"
+			},
+			"note": "iPhone 8 was the first iPhone with wireless charging.",
+			"evidence": [
+				{
+					"source": "apple-iphone-8",
+					"quote": "New Single and Dual Cameras with Support for Portrait Lighting, Wireless Charging"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "The cable in the box runs at USB 2 speed.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning to USB Cable"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 12",
+			"note": "iOS 13 needs an iPhone 6s or later, so it dropped the iPhone 5s.",
+			"evidence": [
+				{
+					"source": "wiki-ios",
+					"quote": "All iPhone and iPod touch models from the iPhone 6S and later"
+				},
+				{
+					"source": "wiki-ios",
+					"quote": "iOS 12 retained support with all devices that ran iOS 11"
 				}
 			]
 		}

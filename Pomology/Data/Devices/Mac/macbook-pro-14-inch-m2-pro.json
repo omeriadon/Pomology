@@ -81,6 +81,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -261,6 +267,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2400,
+			"note": "For 10-core CPU. 12-core CPU: 2421.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 631, \"score\": 2400, \"multicore_score\": 13688"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (12 CPU cores, 19 GPU cores)\", \"samples\": 209, \"score\": 2421, \"multicore_score\": 16576"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 13688,
+			"note": "For 10-core CPU. 12-core CPU: 16576.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 631, \"score\": 2400, \"multicore_score\": 13688"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (12 CPU cores, 19 GPU cores)\", \"samples\": 209, \"score\": 2421, \"multicore_score\": 16576"
 				}
 			]
 		},

@@ -53,6 +53,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-17"
+		},
+		"apple-guide-tips": {
+			"title": "Remove and attach ear tips on AirPods Pro",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/airpods/dev7ed6f2ebc/web",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2021": {
+			"title": "Introducing the next generation of AirPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -322,6 +334,119 @@
 					"quote": "Model number: A2084, A2083"
 				}
 			]
+		},
+		"earTipSizes": {
+			"value": [
+				"S",
+				"M",
+				"L"
+			],
+			"evidence": [
+				{
+					"source": "apple-guide-tips",
+					"quote": "AirPods Pro 1: Includes sizes S, M, and L."
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": false,
+			"note": "Apple's audio list has no Adaptive Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": false,
+			"note": "Apple's audio list has no Conversation Awareness.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": false,
+			"note": "Apple's audio list has no Voice Isolation.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": false,
+			"note": "Apple's audio list has no Personalised Volume.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"note": "Apple's audio list has no Lossless Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": false,
+			"note": "Apple's audio list has no Live Translation.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [],
+			"note": "Apple's feature list for this model has no hearing health features.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"note": "Apple's sensor list has no gyroscope.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual beamforming microphones Inward-facing microphone Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer Force sensor"
+				}
+			]
+		},
+		"heartRateSensor": {
+			"value": false,
+			"note": "Apple's sensor list has no heart rate sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual beamforming microphones Inward-facing microphone Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer Force sensor"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -454,6 +579,25 @@
 							"quote": "Model number: A2190"
 						}
 					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"note": "Apple lists no Ultra Wideband chip for this case.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Lightning connector"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "The Wireless Charging Case and MagSafe Charging Case for AirPods Pro are not sweat or water resistant."
+						}
+					]
 				}
 			}
 		},
@@ -572,6 +716,39 @@
 						{
 							"source": "apple-identify",
 							"quote": "Model number: A2190"
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"note": "Apple lists no Ultra Wideband chip for this case.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger, Qi-certified chargers, or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "The Wireless Charging Case and MagSafe Charging Case for AirPods Pro are not sweat or water resistant."
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2021-10-19",
+					"note": "Australian date it was announced as the case in the box.",
+					"evidence": [
+						{
+							"source": "apple-newsroom-2021",
+							"quote": "AirPods Pro now come with MagSafe Charging Case"
+						},
+						{
+							"source": "apple-newsroom-2021",
+							"quote": "19 October 2021"
 						}
 					]
 				}

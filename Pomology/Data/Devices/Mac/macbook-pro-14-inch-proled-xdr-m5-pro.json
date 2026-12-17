@@ -69,6 +69,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -239,6 +245,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3673,
+			"note": "For 15-core CPU. 18-core CPU: 3680.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 340, \"score\": 3673, \"multicore_score\": 29478"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 289, \"score\": 3680, \"multicore_score\": 33438"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 29478,
+			"note": "For 15-core CPU. 18-core CPU: 33438.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 340, \"score\": 3673, \"multicore_score\": 29478"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 289, \"score\": 3680, \"multicore_score\": 33438"
 				}
 			]
 		},

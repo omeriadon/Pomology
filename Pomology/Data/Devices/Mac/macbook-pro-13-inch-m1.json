@@ -71,6 +71,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -248,6 +254,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2171,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 1953, \"score\": 2171, \"multicore_score\": 8361"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8361,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 1953, \"score\": 2171, \"multicore_score\": 8361"
 				}
 			]
 		},

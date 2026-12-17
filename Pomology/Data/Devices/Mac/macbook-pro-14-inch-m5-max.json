@@ -69,6 +69,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -239,6 +245,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3694,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 644, \"score\": 3694, \"multicore_score\": 34567"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 34567,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 644, \"score\": 3694, \"multicore_score\": 34567"
 				}
 			]
 		},

@@ -23,7 +23,7 @@ const mistakes: [string, (p: any) => void, string][] = [
 	["invented property", (p) => (p.specs.hinge = p.specs.weight), "not in properties.json"],
 	["screen value on the device", (p) => (p.specs.refreshRate = p.screens[0].specs.refreshRate), "belongs on a screen"],
 	["broken link", (p) => (p.specs.chip.value = "a99"), 'no part called "a99"'],
-	["link to the wrong kind", (p) => (p.specs.modem = p.specs.wirelessChip), "not a modem"],
+	["link to the wrong kind", (p) => (p.specs.modem = { ...p.specs.wirelessChip, value: [p.specs.wirelessChip.value] }), "not a modem"],
 	["missing chip version", (p) => delete p.specs.chip.variant, "several versions"],
 	["source that isn't listed", (p) => (p.specs.weight.evidence[0].source = "nope"), 'no source called "nope"'],
 	["ppi that doesn't add up", (p) => (p.screens[0].specs.pixelDensity.value = 326), "ppi"],
@@ -52,6 +52,11 @@ test("one outside source is enough", () => {
 	expect(errors).toBe("");
 });
 
+// The made-up devices aren't in any event, so their catalogue has none.
+function dropEvents(files: Record<string, any>) {
+	for (const path in files) if (files[path].kind === "event") delete files[path];
+}
+
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Fixtures leave most values unknown so they claim nothing about a real device, so they let every property be unknown.
 // The real catalogue still checks which properties can be.
@@ -71,6 +76,8 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	Object.assign(ipad, { id: "test-ipad", category: "ipad", name: "Test iPad (fixture)", line: "pro" });
 	delete ipad.predecessor;
 	delete ipad.wikipedia;
+	delete ipad.variantGroup;
+	dropEvents(files);
 	delete ipad.images;
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
@@ -209,6 +216,8 @@ function withMac(line: string, change: (mac: any, files: any) => void = () => {}
 	Object.assign(mac, { id: "test-mac", category: "mac", name: "Test Mac (fixture)", line });
 	delete mac.predecessor;
 	delete mac.wikipedia;
+	delete mac.variantGroup;
+	dropEvents(files);
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
 			const applies = (!p.categories || p.categories.includes("mac")) && (!p.formFactors || p.formFactors.includes(formFactor));
@@ -300,7 +309,6 @@ const macMistakes: [string, string, (mac: any, files: any) => void, string][] = 
 		m.specs.hdmi = fixtureQuote(false);
 		m.specs.hdmiMax = fixtureQuote("4K at 60 Hz");
 	}, 'leave out "hdmiMax"'],
-	["a Mac released before 2018", "macbook-air", (m) => (m.specs.released = fixtureQuote("2017-06-05")), "out of scope"],
 ];
 
 for (const [name, line, change, message] of macMistakes) {
@@ -390,6 +398,8 @@ function withWatch(change: (watch: any, files: any) => void = () => {}) {
 	Object.assign(watch, { id: "test-watch", category: "watch", name: "Test Apple Watch (fixture)", line: "series" });
 	delete watch.predecessor;
 	delete watch.wikipedia;
+	delete watch.variantGroup;
+	dropEvents(files);
 	delete watch.images;
 	const fill = (specs: any, scope: string) => {
 		for (const p of registry.properties.filter((p: any) => p.scope === scope)) {
@@ -551,6 +561,8 @@ function withAirPods(line: string, change: (airpods: any, files: any) => void = 
 	Object.assign(airpods, { id: "test-airpods", category: "airpods", name: "Test AirPods (fixture)", line, screens: [], cameras: [] });
 	delete airpods.predecessor;
 	delete airpods.wikipedia;
+	delete airpods.variantGroup;
+	dropEvents(files);
 	for (const finish of airpods.finishes) {
 		delete finish.frame;
 		delete finish.back;
@@ -647,7 +659,6 @@ const airpodsMistakes: [string, string, (a: any, files: any) => void, string][] 
 		"none of the charging cases was sold on release day",
 	],
 	["a charging case linking a modem", "pro", (a) => (a.chargingCases[0].specs.chargingCaseUltraWideband = fixtureQuote("snapdragon-x80")), "not a ultraWideband"],
-	["AirPods released before 2022", "pro", (a) => (a.specs.released = fixtureQuote("2021-10-26")), "out of scope"],
 ];
 
 for (const [name, line, change, message] of airpodsMistakes) {

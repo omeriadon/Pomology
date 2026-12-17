@@ -15,6 +15,13 @@ struct EventView: View {
 			LazyVStack(alignment: .leading, spacing: 30) {
 				header(devices: devices.withoutRepeatedVariants, systems: systems)
 
+				if let invite = event.invite {
+					EventSection {
+						InviteArt(invite: invite)
+							.clipShape(.rect(cornerRadius: 20, style: .continuous))
+					}
+				}
+
 				EventSection {
 					VStack(alignment: .leading, spacing: 14) {
 						Text(event.summary)

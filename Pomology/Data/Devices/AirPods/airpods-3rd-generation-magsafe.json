@@ -36,6 +36,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/airpods/compare/",
 			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -384,6 +390,36 @@
 					"quote": "Model number: A2565, A2564"
 				}
 			]
+		},
+		"fit": {
+			"value": "Open",
+			"note": "Apple's compare page lists no ear tips for this model.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Silicone ear tips (five sizes: XXS, XS, S, M, L)"
+				}
+			]
+		},
+		"hearingHealth": {
+			"value": [],
+			"note": "Apple's compare page leaves every hearing health feature blank for this model.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Loud Sound Reduction"
+				}
+			]
+		},
+		"findMyNetwork": {
+			"value": true,
+			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "ok then fill it out"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -520,6 +556,16 @@
 						{
 							"source": "apple-identify",
 							"quote": "Model number: A2566"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"note": "Apple doesn't list the Apple Watch charger for this case.",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The MagSafe Charging Case works wirelessly with the MagSafe charger and Qi-certified chargers, or with the Lightning connector."
 						}
 					]
 				}

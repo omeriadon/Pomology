@@ -69,6 +69,12 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -239,6 +245,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3711,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 418, \"score\": 3711, \"multicore_score\": 34835"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 34835,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 418, \"score\": 3711, \"multicore_score\": 34835"
 				}
 			]
 		},

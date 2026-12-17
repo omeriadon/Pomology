@@ -81,6 +81,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -266,6 +272,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2821,
+			"note": "For 14-core CPU. 16-core CPU: 2826.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, Nov 2023)\", \"description\": \"Apple M3 Max @ 4.1 GHz (14 CPU cores, 30 GPU cores)\", \"samples\": 316, \"score\": 2821, \"multicore_score\": 22051"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, Nov 2023)\", \"description\": \"Apple M3 Max @ 4.1 GHz (16 CPU cores, 40 GPU cores)\", \"samples\": 393, \"score\": 2826, \"multicore_score\": 24750"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 22051,
+			"note": "For 14-core CPU. 16-core CPU: 24750.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, Nov 2023)\", \"description\": \"Apple M3 Max @ 4.1 GHz (14 CPU cores, 30 GPU cores)\", \"samples\": 316, \"score\": 2821, \"multicore_score\": 22051"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, Nov 2023)\", \"description\": \"Apple M3 Max @ 4.1 GHz (16 CPU cores, 40 GPU cores)\", \"samples\": 393, \"score\": 2826, \"multicore_score\": 24750"
 				}
 			]
 		},

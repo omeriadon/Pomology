@@ -41,6 +41,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-17"
+		},
+		"everymac": {
+			"title": "Apple TV (Original/1st Gen) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-itv-specs.html",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -229,6 +235,37 @@
 					"quote": "Model number: A1218"
 				}
 			]
+		},
+		"chip": {
+			"value": "pentium-m",
+			"note": "Apple only says 'Intel processor'.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Intel processor"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "The first generation Apple TV includes a Pentium M processor"
+				},
+				{
+					"source": "everymac",
+					"quote": "Pentium M"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "720p",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "or high-definition 720p"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": null,
+			"note": "Apple lists no Bluetooth for this model, and no source gives a version."
 		}
 	},
 	"screens": [],

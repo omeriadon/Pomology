@@ -75,6 +75,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -256,6 +262,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3245,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 1084, \"score\": 3245, \"multicore_score\": 15176"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 15176,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 1084, \"score\": 3245, \"multicore_score\": 15176"
 				}
 			]
 		},

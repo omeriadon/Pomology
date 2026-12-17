@@ -71,6 +71,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/all-apple-silicon-macbook-pro-models.html",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -252,6 +258,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2364,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch, 2022)\", \"description\": \"Apple M2 @ 3.5 GHz (8 cores)\", \"samples\": 626, \"score\": 2364, \"multicore_score\": 9634"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9634,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (13-inch, 2022)\", \"description\": \"Apple M2 @ 3.5 GHz (8 cores)\", \"samples\": 626, \"score\": 2364, \"multicore_score\": 9634"
 				}
 			]
 		},

@@ -347,6 +347,7 @@
 				"airpods"
 			],
 			"options": [
+				"Double-Tap",
 				"Force Sensor",
 				"Touch Control",
 				"Digital Crown",
@@ -372,7 +373,8 @@
 				"Stainless Steel",
 				"Titanium",
 				"Polycarbonate"
-			]
+			],
+			"nullable": true
 		},
 		{
 			"key": "backMaterial",
@@ -433,7 +435,8 @@
 			],
 			"better": "higher",
 			"unit": "m",
-			"help": "The depth in Apple's water resistance rating under ISO 22810, such as 50 or 100."
+			"help": "The depth in Apple's water resistance rating under ISO 22810, such as 50 or 100.",
+			"nullable": true
 		},
 		{
 			"key": "dustResistant",
@@ -632,7 +635,8 @@
 				"homeview"
 			],
 			"better": "higher",
-			"unit": "nits"
+			"unit": "nits",
+			"nullable": true
 		},
 		{
 			"key": "brightnessHDR",
@@ -691,7 +695,8 @@
 			],
 			"better": "higher",
 			"unit": "nits",
-			"help": "The highest brightness Apple lists, such as 2000."
+			"help": "The highest brightness Apple lists, such as 2000.",
+			"nullable": true
 		},
 		{
 			"key": "wideAngleOLED",
@@ -758,7 +763,8 @@
 				"Ultra Retina XDR",
 				"PROLED XDR"
 			],
-			"help": "The name Apple gives the display."
+			"help": "The name Apple gives the display.",
+			"nullable": true
 		},
 		{
 			"key": "wideColour",
@@ -1338,7 +1344,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver."
+			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver.",
+			"nullable": true
 		},
 		{
 			"key": "amplifier",
@@ -1350,7 +1357,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high dynamic range amplifier."
+			"help": "As Apple describes it, such as custom high dynamic range amplifier.",
+			"nullable": true
 		},
 		{
 			"key": "activeNoiseCancellation",
@@ -1996,11 +2004,13 @@
 			"level": "advanced",
 			"better": "higher",
 			"options": [
+				"None",
 				"IPX4",
 				"IP54",
 				"IP57"
 			],
-			"help": "Unknown when Apple gives none."
+			"help": "Unknown when Apple gives none.",
+			"nullable": true
 		},
 		{
 			"key": "listeningTimeWithCase",
@@ -2196,7 +2206,8 @@
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
-			"better": "higher"
+			"better": "higher",
+			"nullable": true
 		},
 		{
 			"key": "findMyNetwork",
@@ -2275,6 +2286,7 @@
 			],
 			"better": "higher",
 			"options": [
+				"None",
 				"L1",
 				"L1 and L5"
 			],

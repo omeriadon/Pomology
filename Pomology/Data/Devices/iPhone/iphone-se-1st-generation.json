@@ -72,6 +72,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Device/iPhone_SE",
 			"checked": "2026-12-17"
+		},
+		"apple-iphone-8": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
+			"checked": "2026-12-17"
+		},
+		"wiki-ios": {
+			"title": "iOS version history",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IOS_version_history",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -478,6 +490,37 @@
 				{
 					"source": "ifixit-se-teardown",
 					"quote": "Qualcomm MDM9625M LTE Modem"
+				}
+			]
+		},
+		"wirelessCharging": {
+			"value": {
+				"case": "none"
+			},
+			"note": "iPhone 8 was the first iPhone with wireless charging.",
+			"evidence": [
+				{
+					"source": "apple-iphone-8",
+					"quote": "New Single and Dual Cameras with Support for Portrait Lighting, Wireless Charging"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "The cable in the box runs at USB 2 speed.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning to USB Cable"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 15",
+			"evidence": [
+				{
+					"source": "wiki-ios",
+					"quote": "iPhone 6S , IPhone SE (1st generation) , iPhone 7 and iPod touch (7th generation) were dropped"
 				}
 			]
 		}

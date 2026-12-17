@@ -350,6 +350,7 @@ Each Apple announcement since September 2017 is one file in `Pomology/Data/Event
 - `date` is the date in Australia. `name` is only Apple's own name, and is left out when Apple gives none.
 - `devices` lists the catalogue devices announced there. Each device is in one event at most, `announced` on the event date or up to 4 days after, and every device announced since the first event is in one. So add a new device to its event too.
 - `systems` lists the operating systems first shown there.
+- `invite` is Apple's invitation artwork, left out when there was none or no copy is available. Put one still image in `Special/Assets.xcassets/Events/<event id>.imageset`, no wider than 2000 px and never upscaled, and name it as `"invite": { "asset": "Events/<event id>" }`.
 - `highlights` are the few notable announcements that aren't a catalogue device or an operating system, such as Apple Intelligence or Apple Card, each with evidence and an SF Symbol.
 - Sources and quotes work as for devices, using Apple Newsroom. Check them with `python3 Tools/check_quotes.py <id>`.
 

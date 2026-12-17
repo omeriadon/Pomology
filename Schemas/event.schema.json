@@ -103,6 +103,21 @@
 				"additionalProperties": false
 			}
 		},
+		"invite": {
+			"description": "Apple's invitation artwork: a copy in Assets.xcassets. It can't be quoted, so it has no evidence.",
+			"type": "object",
+			"properties": {
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The name of the imageset, such as Events/event-2017-09-13."
+				}
+			},
+			"required": [
+				"asset"
+			],
+			"additionalProperties": false
+		},
 		"sources": {
 			"$ref": "common.schema.json#/$defs/sources"
 		}

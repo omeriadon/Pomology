@@ -81,6 +81,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -265,6 +271,34 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2190,
+			"note": "For 8-core CPU. 10-core CPU: 2204.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2021)\", \"description\": \"Apple M1 Pro @ 3.2 GHz (8 cores)\", \"samples\": 2457, \"score\": 2190, \"multicore_score\": 11181"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2021)\", \"description\": \"Apple M1 Pro @ 3.2 GHz (10 cores)\", \"samples\": 1351, \"score\": 2204, \"multicore_score\": 13933"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 11181,
+			"note": "For 8-core CPU. 10-core CPU: 13933.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2021)\", \"description\": \"Apple M1 Pro @ 3.2 GHz (8 cores)\", \"samples\": 2457, \"score\": 2190, \"multicore_score\": 11181"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (14-inch, 2021)\", \"description\": \"Apple M1 Pro @ 3.2 GHz (10 cores)\", \"samples\": 1351, \"score\": 2204, \"multicore_score\": 13933"
 				}
 			]
 		},

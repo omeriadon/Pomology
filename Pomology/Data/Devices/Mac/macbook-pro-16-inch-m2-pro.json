@@ -75,6 +75,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_Mac_models",
 			"checked": "2026-12-16"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -255,6 +261,24 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2423,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (12 CPU cores, 19 GPU cores)\", \"samples\": 472, \"score\": 2423, \"multicore_score\": 16410"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 16410,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"MacBook Pro (16-inch, 2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (12 CPU cores, 19 GPU cores)\", \"samples\": 472, \"score\": 2423, \"multicore_score\": 16410"
 				}
 			]
 		},

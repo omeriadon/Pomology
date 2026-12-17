@@ -120,6 +120,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Device/iPhone_4",
 			"checked": "2026-12-17"
+		},
+		"apple-iphone-8": {
+			"title": "iPhone 8 and iPhone 8 Plus: A new generation of iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
+			"checked": "2026-12-17"
+		},
+		"apple-iphone-5s": {
+			"title": "Apple Announces iPhone 5s",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/bh/newsroom/2013/09/10Apple-Announces-iPhone-5s-The-Most-Forward-Thinking-Smartphone-in-the-World/",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -524,6 +536,48 @@
 				{
 					"source": "ifixit-4-verizon-teardown",
 					"quote": "Qualcomm MDM6600"
+				}
+			]
+		},
+		"wirelessCharging": {
+			"value": {
+				"case": "none"
+			},
+			"note": "iPhone 8 was the first iPhone with wireless charging.",
+			"evidence": [
+				{
+					"source": "apple-iphone-8",
+					"quote": "New Single and Dual Cameras with Support for Portrait Lighting, Wireless Charging"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "None",
+			"note": "Touch ID arrived with iPhone 5s.",
+			"evidence": [
+				{
+					"source": "apple-iphone-5s",
+					"quote": "Introduces Touch ID Fingerprint Sensor"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-spec-4",
+					"quote": "30-pin dock connector"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"micro-SIM"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "There’s a SIM tray on the right-hand side that holds a “third form factor” (3FF) micro-SIM card."
 				}
 			]
 		}

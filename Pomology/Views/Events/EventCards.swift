@@ -98,11 +98,13 @@ private struct KeynoteCard: View {
 		.contentShape(shape)
 	}
 
-	/// The devices announced, or failing that the systems, or the highlights' symbols.
+	/// The invitation, or failing that the devices announced, the systems, or the highlights' symbols.
 	@ViewBuilder private var art: some View {
 		let devices = catalogue.devices(at: event).withoutRepeatedVariants
 		let systems = catalogue.systems(at: event)
-		if !devices.isEmpty {
+		if let invite = event.invite {
+			InviteArt(invite: invite)
+		} else if !devices.isEmpty {
 			HStack(spacing: 10) {
 				ForEach(devices.prefix(4)) { device in
 					DeviceArt(device: device)
@@ -132,6 +134,19 @@ private struct KeynoteCard: View {
 			.frame(height: 92)
 			.background(Color.appAccent.opacity(0.12))
 		}
+	}
+}
+
+/// The whole invitation at its own proportions, so none of it is cropped.
+struct InviteArt: View {
+	let invite: PastEvent.Invite
+
+	var body: some View {
+		Image(invite.asset)
+			.resizable()
+			.scaledToFit()
+			.frame(maxWidth: .infinity)
+			.accessibilityLabel("Apple's invitation")
 	}
 }
 

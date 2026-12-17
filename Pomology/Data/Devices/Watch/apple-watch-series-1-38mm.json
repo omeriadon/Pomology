@@ -42,6 +42,30 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-17"
+		},
+		"everymac-specs": {
+			"title": "Apple Watch Series 1 (38mm) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-series-1-aluminum-38mm.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia-s1": {
+			"title": "Apple S1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_S1",
+			"checked": "2026-12-17"
+		},
+		"apple-heart": {
+			"title": "Monitor your heart rate with Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/120277",
+			"checked": "2026-12-17"
+		},
+		"apple-guide": {
+			"title": "Apple Watch User Guide - Your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/watch/apd8b5deac7b/5.0/watchos/5.0",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -335,6 +359,111 @@
 					"quote": "released on one device and ALL devices after"
 				}
 			]
+		},
+		"waterResistance": {
+			"value": null,
+			"note": "Apple rates it IPX7 and gives no depth."
+		},
+		"buttons": {
+			"value": [
+				"Digital Crown",
+				"Side Button"
+			],
+			"note": "Apple's tech specs page lists no buttons. The watchOS 5 user guide, which covers this watch, names these two.",
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-guide",
+					"quote": "Side button"
+				}
+			]
+		},
+		"chip": {
+			"value": "s1p",
+			"note": "Apple only says dual-core processor.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Apple S1P"
+				},
+				{
+					"source": "wikipedia-s1",
+					"quote": "released in 2016 for the Apple Watch Series 1"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.5,
+			"note": "Apple doesn't publish it. EveryMac gives 512 MB.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "512 MB"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's pages for this watch don't name its wireless chip."
+		},
+		"heartSensorOptical": {
+			"value": true,
+			"note": "Apple's tech specs page lists a heart rate sensor, and Apple's heart rate guide names Apple Watch's heart sensor as optical.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Heart rate sensor"
+				},
+				{
+					"source": "apple-heart",
+					"quote": "The optical heart sensor in Apple Watch"
+				}
+			]
+		},
+		"altimeter": {
+			"value": false,
+			"note": "Apple Watch Series 3 was the first in its line with an altimeter, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cellular": {
+			"value": null,
+			"note": "It wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+		},
+		"sim": {
+			"value": null,
+			"note": "It wasn't sold with cellular, so it has no SIM."
+		},
+		"gps": {
+			"value": "None",
+			"note": "Apple Watch Series 2 was the first with built-in GPS.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2016",
+					"quote": "built-in GPS so users can now run without an iPhone"
+				},
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Watch2,6",
+			"note": "EveryMac lists the identifier for this size.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Watch2,6"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -392,6 +521,14 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"displayArea": {
+					"value": null,
+					"note": "Apple doesn't publish a display area for this watch."
+				},
+				"pixelDensity": {
+					"value": null,
+					"note": "Apple doesn't publish it for this watch."
 				}
 			}
 		}
