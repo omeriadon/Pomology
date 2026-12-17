@@ -105,7 +105,7 @@ struct EventTimelineRow: View {
 				switch row.kind {
 					case .events:
 						node(size: 11, style: AnyShapeStyle(.tint))
-						Text(row.month.shortName)
+						Text(row.span?.shortName ?? row.month.shortName)
 							.font(.subheadline.bold())
 							.padding(.leading, Rail.line + 12)
 					case .quiet:
@@ -125,7 +125,7 @@ struct EventTimelineRow: View {
 			.contentShape(.rect)
 		}
 		.buttonStyle(.plain)
-		.accessibilityLabel(row.month.title)
+		.accessibilityLabel(row.span?.title ?? row.month.title)
 		.accessibilityHidden(!hasEvents)
 	}
 

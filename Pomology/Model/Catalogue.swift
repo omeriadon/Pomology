@@ -75,7 +75,9 @@ nonisolated struct Catalogue: Sendable {
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
 		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
-		upcomingEvents = contents.upcomingEvents.sorted { ($0.month, $0.id) > ($1.month, $1.id) }
+		upcomingEvents = contents.upcomingEvents.sorted {
+			($0.expected?.last.index ?? 0, $0.id) > ($1.expected?.last.index ?? 0, $1.id)
+		}
 		let platforms = BetaTimeline.Platform.allCases
 		betaTimelines = contents.betaTimelines.sorted {
 			(platforms.firstIndex(of: $0.platform)!, -$0.major, -$0.minor) < (platforms.firstIndex(of: $1.platform)!, -$1.major, -$1.minor)

@@ -765,7 +765,7 @@ function errorsWithEvents(change: (event: any, upcoming: any, files: any) => voi
 		highlights: [],
 		sources: { apple: { title: "Test", publisher: "Apple", url: "https://www.apple.com/au/newsroom/", checked: "2026-12-17" } },
 	};
-	const upcoming = { kind: "upcomingEvent", id: "upcoming-2027-09", title: "Test", month: "2027-09", products: [{ name: "iPhone", category: "iphone", replaces: "iphone-18-pro" }] };
+	const upcoming = { kind: "upcomingEvent", id: "upcoming-2027-09", title: "Test", date: "2027-09", products: [{ name: "iPhone", category: "iphone", replaces: "iphone-18-pro" }] };
 	files["Pomology/Data/Events/Past/event-2026-09-10.json"] = event;
 	files["Pomology/Data/Events/Upcoming/upcoming-2027-09.json"] = upcoming;
 	change(event, upcoming, files);
@@ -782,12 +782,27 @@ const eventMistakes: [string, (event: any, upcoming: any, files: any) => void, s
 	["device missing from every event", (e) => (e.date.value = "2026-09-06"), "but no event lists it"],
 	["event evidence without a source", (e) => (e.date.evidence[0].source = "nope"), 'no source called "nope"'],
 	["prediction replacing an unknown device", (_, u) => (u.products[0].replaces = "iphone-99"), "isn't a device in the catalogue"],
-	["prediction with a day", (_, u) => (u.month = "2027-09-01"), "must match pattern"],
+	["prediction with a day", (_, u) => (u.date = "2027-09-01"), "must match pattern"],
+	["prediction with a fifth quarter", (_, u) => (u.date = "2027-Q5"), "must match pattern"],
+	["prediction id that isn't its date", (_, u) => (u.date = "2027-10"), 'id must be "upcoming-2027-10"'],
 ];
 
 for (const [name, change, message] of eventMistakes) {
 	test(`catches ${name}`, () => expect(errorsWithEvents(change)).toContain(message));
 }
+
+test("a prediction can be a quarter, half or year", () => {
+	for (const date of ["2027-Q1", "2027-H2", "2027"]) {
+		const errors = errorsWithEvents((_, u, files) => {
+			const id = `upcoming-${date.toLowerCase()}`;
+			u.id = id;
+			u.date = date;
+			delete files["Pomology/Data/Events/Upcoming/upcoming-2027-09.json"];
+			files[`Pomology/Data/Events/Upcoming/${id}.json`] = u;
+		});
+		expect(errors).not.toContain("upcoming-");
+	}
+});
 
 test("an upcoming event needs no sources", () => {
 	expect(errorsWithEvents(() => {})).not.toContain("upcoming-2027-09");

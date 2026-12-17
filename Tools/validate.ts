@@ -590,6 +590,8 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 	for (const [path, f] of entries) {
 		const fail = (message: string) => errors.push(`${path}: ${message}`);
 		if (f.kind === "upcomingEvent") {
+			const date = String(f.date ?? "").toLowerCase();
+			if (!`${f.id}-`.startsWith(`upcoming-${date}-`)) fail(`id must be "upcoming-${date}", with a suffix if needed`);
 			for (const { replaces } of f.products ?? []) {
 				if (replaces && byID.get(replaces)?.kind !== "device") fail(`replaces "${replaces}", which isn't a device in the catalogue`);
 			}

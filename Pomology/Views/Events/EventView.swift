@@ -153,7 +153,7 @@ struct EventView: View {
 	}
 }
 
-/// The page for a predicted event. It's marked as a guess throughout, and only gives the month.
+/// The page for a predicted event. It's marked as a guess throughout, and only gives the month, quarter, half or year.
 struct UpcomingEventView: View {
 	@Environment(\.catalogue) private var catalogue
 	let event: UpcomingEvent
@@ -200,13 +200,13 @@ struct UpcomingEventView: View {
 	}
 
 	private var header: some View {
-		let month = EventMonth(event.month)
+		let expected = event.expected
 		let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
 		return EventSection {
 			VStack(spacing: 14) {
 				EventKicker(format: event.format, isPredicted: true)
-				if let month {
-					Text(month.title)
+				if let expected {
+					Text(expected.title)
 						.font(.system(.largeTitle, design: .serif, weight: .light))
 						.foregroundStyle(.secondary)
 				}
