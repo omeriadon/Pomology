@@ -1,0 +1,194 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-macos-26-6",
+	"platform": "macOS",
+	"major": 26,
+	"minor": 6,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "25G5028f",
+			"date": "2026-05-27",
+			"note": "Apple lists it on 26 May in the US, at 10 am Pacific, which was 27 May in Australia.",
+			"evidence": [
+				{
+					"source": "b1",
+					"quote": "macOS 26.6 beta (25G5028f)"
+				},
+				{
+					"source": "b1",
+					"quote": "May 26, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Maps runs in a BlastDoor sandbox, like Messages",
+					"symbol": "map",
+					"source": "owner"
+				},
+				{
+					"text": "An alert when you near or reach the most contacts you can block",
+					"symbol": "person.crop.circle.badge.xmark",
+					"source": "owner"
+				},
+				{
+					"text": "Spotlight starts rebuilding its index ahead of macOS 27",
+					"symbol": "magnifyingglass",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "25G5043d",
+			"date": "2026-06-16",
+			"note": "Apple lists it on 15 June in the US, at 10 am Pacific, which was 16 June in Australia.",
+			"evidence": [
+				{
+					"source": "b2",
+					"quote": "macOS 26.6 beta 2 (25G5043d)"
+				},
+				{
+					"source": "b2",
+					"quote": "June 15, 2026"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "25G5052e",
+			"date": "2026-06-30",
+			"note": "Apple lists it on 29 June in the US, at 10 am Pacific, which was 30 June in Australia.",
+			"evidence": [
+				{
+					"source": "b3",
+					"quote": "macOS 26.6 beta 3 (25G5052e)"
+				},
+				{
+					"source": "b3",
+					"quote": "June 29, 2026"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 4,
+			"build": "25G5057c",
+			"date": "2026-07-07",
+			"note": "Apple lists it on 6 July in the US, at 10 am Pacific, which was 7 July in Australia.",
+			"evidence": [
+				{
+					"source": "b4",
+					"quote": "macOS 26.6 beta 4 (25G5057c)"
+				},
+				{
+					"source": "b4",
+					"quote": "July 6, 2026"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 5,
+			"build": "25G5065a",
+			"date": "2026-07-14",
+			"note": "Apple lists it on 13 July in the US, at 10 am Pacific, which was 14 July in Australia.",
+			"evidence": [
+				{
+					"source": "b5",
+					"quote": "macOS 26.6 beta 5 (25G5065a)"
+				},
+				{
+					"source": "b5",
+					"quote": "July 13, 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "25G70",
+			"date": "2026-07-21",
+			"note": "Apple lists it on 20 July in the US, at 10 am Pacific, which was 21 July in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "macOS 26.6 RC (25G70)"
+				},
+				{
+					"source": "rc",
+					"quote": "July 20, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "25G72",
+			"date": "2026-07-28",
+			"note": "Apple lists it on 27 July in the US, at 10 am Pacific, which was 28 July in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "macOS 26.6 (25G72)"
+				},
+				{
+					"source": "release",
+					"quote": "July 27, 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"b1": {
+			"title": "macOS 26.6 beta (25G5028f)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260526c/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"b2": {
+			"title": "macOS 26.6 beta 2 (25G5043d)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260615c/",
+			"checked": "2026-12-17"
+		},
+		"b3": {
+			"title": "macOS 26.6 beta 3 (25G5052e)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260629f/",
+			"checked": "2026-12-17"
+		},
+		"b4": {
+			"title": "macOS 26.6 beta 4 (25G5057c)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260706c/",
+			"checked": "2026-12-17"
+		},
+		"b5": {
+			"title": "macOS 26.6 beta 5 (25G5065a)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260713c/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "macOS 26.6 RC (25G70)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260720c/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "macOS 26.6 (25G72)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260727c/",
+			"checked": "2026-12-17"
+		}
+	}
+}
