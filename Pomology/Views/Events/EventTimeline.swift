@@ -188,7 +188,7 @@ nonisolated struct TimelineRow: Identifiable, Hashable, Sendable {
 	let month: EventMonth
 	let kind: Kind
 	/// Set on a row of predictions that are only known to a quarter, half or year. The row sits at the span's last month.
-	var span: PredictedDate? = nil
+	var span: PredictedDate?
 
 	/// Every month from the newest to the oldest. Today splits the current month: predictions above, the past below.
 	static func rows(past: [PastEvent], upcoming: [UpcomingEvent], today: EventMonth) -> [TimelineRow] {
