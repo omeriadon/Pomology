@@ -107,6 +107,9 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case chips
 	case accessory(Part.Kind)
 	case collection(CollectionSection)
+	/// The Mac's own sidebar items. Elsewhere these open from More.
+	case events
+	case betas
 	case more
 }
 
@@ -466,6 +469,10 @@ final class Browser {
 			case let .collection(section):
 				return library.devices(in: section, of: catalogue).first.map { .device($0.id) }
 					?? library.accessories(in: section, of: catalogue).first.map { .part($0.id) }
+			case .events:
+				return .events
+			case .betas:
+				return .betas
 			case .more:
 				return .settings
 		}
@@ -487,6 +494,8 @@ final class Browser {
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
 			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline):
+				return true
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline):
 				return true
 			default:
 				return false
@@ -516,7 +525,19 @@ final class Browser {
 				guard let part = catalogue.parts[id] else { return nil }
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type.sidebarKind)
 				return current == column ? nil : column
-			case .settings, .about, .events, .event, .betas, .betaTimeline:
+			case .events, .event:
+				#if os(macOS)
+					return current == .events ? nil : .events
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .betas, .betaTimeline:
+				#if os(macOS)
+					return current == .betas ? nil : .betas
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .settings, .about:
 				return current == .more ? nil : .more
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)

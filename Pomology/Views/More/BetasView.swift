@@ -253,20 +253,6 @@ private struct BetaChangeRow: View {
 	}
 }
 
-#if os(macOS)
-	/// "Beta Timelines" in the app menu, which opens their window.
-	struct BetasCommand: View {
-		@Environment(\.openWindow) private var openWindow
-
-		var body: some View {
-			Button("Beta Timelines", systemImage: AppTab.betasSymbol) {
-				openWindow(id: "betas")
-			}
-			.accessibilityLabel("Open Beta Timelines")
-		}
-	}
-#endif
-
 #Preview("Beta timelines") {
 	NavigationStack {
 		BetasView()

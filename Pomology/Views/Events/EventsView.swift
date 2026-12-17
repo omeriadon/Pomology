@@ -71,18 +71,6 @@ struct EventsView: View {
 	}
 }
 
-#if os(macOS)
-	/// "Events" in the app menu, which opens the timeline's window.
-	struct EventsCommand: View {
-		@Environment(\.openWindow) private var openWindow
-
-		var body: some View {
-			Button("Events") { openWindow(id: "events") }
-				.keyboardShortcut("e", modifiers: [.command, .shift])
-		}
-	}
-#endif
-
 extension UpcomingEvent {
 	/// Made-up predictions, only for previews. Real ones are written by hand in `Data/Events/Upcoming`.
 	static var samples: [UpcomingEvent] {

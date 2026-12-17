@@ -73,6 +73,8 @@ private struct NavigationKeeper: View {
 			case .collection: browser.reveal(.collection)
 			case .chips: browser.reveal(.chips)
 			case let .accessory(kind): browser.reveal(.accessory(kind))
+			case .events: browser.reveal(.events)
+			case .betas: browser.reveal(.betas)
 			case .more:
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
@@ -97,7 +99,19 @@ private struct NavigationKeeper: View {
 				destination = .accessory(kind)
 			case .collection:
 				destination = .collection(browser.collectionSection)
-			case .events, .betas, .settings, .about:
+			case .events:
+				#if os(macOS)
+					destination = .events
+				#else
+					destination = .more
+				#endif
+			case .betas:
+				#if os(macOS)
+					destination = .betas
+				#else
+					destination = .more
+				#endif
+			case .settings, .about:
 				#if os(macOS)
 					// The wide Mac window has no page for these: they're in the menu bar.
 					destination = .category(browser.category)
@@ -136,9 +150,14 @@ private struct WideWindow: View {
 
 	private var destination: SidebarDestination { browser.sidebarSelection ?? .category(browser.category) }
 
-	/// Table and compare fill the window, beside the sidebar, without the list.
+	/// Table and compare fill the window, beside the sidebar, without the list. So do Events and Beta Timelines,
+	/// which are pages of their own.
 	private var fillsWindow: Bool {
-		if case .category = destination { mode != .list } else { false }
+		switch destination {
+			case .category: mode != .list
+			case .events, .betas: true
+			default: false
+		}
 	}
 
 	var body: some View {
@@ -255,8 +274,13 @@ private struct SidebarColumn: View {
 					row(section.title, .collection(section)) { Image(systemName: section.symbol) }
 				}
 			}
-			// The Mac has Settings and About in its menu bar.
-			#if os(iOS)
+			// The Mac has Settings and About in its menu bar, so its More section has only these.
+			#if os(macOS)
+				Section("More") {
+					row("Events", .events) { Image(AppTab.eventsSymbol) }
+					row("Beta Timelines", .betas) { Image(systemName: AppTab.betasSymbol) }
+				}
+			#else
 				Section("More") {
 					row("More", .more) { Image(systemName: "ellipsis") }
 				}
@@ -350,6 +374,9 @@ private struct ContentColumn: View {
 				CollectionView(selection: $browser.detailSelection)
 					.toolbarTitleView(section.title)
 					.holdsToolbarSection()
+			case .events, .betas:
+				// Folded away: these pages fill the window.
+				Color.clear
 			case .more:
 				MoreView(selection: $browser.detailSelection)
 		}
