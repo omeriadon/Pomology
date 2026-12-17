@@ -68,6 +68,4 @@ nonisolated struct UpcomingEvent: Decodable, Hashable, Identifiable, Sendable {
 	let summary: String?
 	let products: [Product]?
 	let highlights: [Highlight]?
-
-	var expected: PredictedDate? { PredictedDate(date) }
 }

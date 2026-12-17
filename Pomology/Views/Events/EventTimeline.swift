@@ -119,6 +119,11 @@ nonisolated enum PredictedDate: Hashable, Sendable {
 	}
 }
 
+extension UpcomingEvent {
+	/// The date read for the timeline. It lives here, not with the model, so the catalogue check can build the model alone.
+	var expected: PredictedDate? { PredictedDate(date) }
+}
+
 /// A date from the catalogue, such as "13 Sep 2017". The catalogue's dates have no time zone.
 nonisolated func eventDayTitle(_ day: String) -> String {
 	guard let date = try? Date(day, strategy: .iso8601.year().month().day()) else { return day }
