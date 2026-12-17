@@ -397,6 +397,7 @@ Each update of each platform is one file in `Pomology/Data/Betas/`, checked agai
 - `changes` lists what changed since the build before, a few words each with an SF Symbol and a `source`. Something Adon tells you uses the `owner` source. `devices` limits a change to the catalogue devices that get it. Leave `changes` out when nothing was reported.
 - A prediction has `"predicted": true` and no build number, evidence or changes. Its `date` can be a day, a month (`2027-01`), a quarter (`2027-Q1`), a half (`2027-H1`) or a year. `expected` says in a sentence what it should bring.
 - `expected` on the timeline itself says what the whole update should bring. A timeline made only of predictions needs no sources.
+- Timelines start at 27.0. An update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
 - iOS, iPadOS, macOS and watchOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Writing
