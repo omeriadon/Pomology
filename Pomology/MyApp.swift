@@ -45,6 +45,7 @@ import SwiftUI
 				CommandGroup(replacing: .appInfo) {
 					AboutCommand()
 					EventsCommand()
+					BetasCommand()
 				}
 			}
 		#endif
@@ -83,6 +84,22 @@ import SwiftUI
 			}
 			.modelContainer(savedDevices)
 			.defaultSize(width: 760, height: 820)
+			.commandsRemoved()
+
+			// Beta Timelines opens from the app menu too.
+			Window("Beta Timelines", id: "betas") {
+				NavigationStack {
+					BetasView()
+						.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
+				}
+				.windowStyle()
+				.followsSavedDevices()
+				.environment(browser)
+				.environment(library)
+				.frame(minWidth: 420, minHeight: 480)
+			}
+			.modelContainer(savedDevices)
+			.defaultSize(width: 620, height: 760)
 			.commandsRemoved()
 
 			Window("About Pomology", id: "about") {

@@ -76,6 +76,7 @@ private struct NavigationKeeper: View {
 			case .more:
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
+					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
 					default: if browser.tab != .about { browser.reveal(.settings) }
 				}
 		}
@@ -96,7 +97,7 @@ private struct NavigationKeeper: View {
 				destination = .accessory(kind)
 			case .collection:
 				destination = .collection(browser.collectionSection)
-			case .events, .settings, .about:
+			case .events, .betas, .settings, .about:
 				#if os(macOS)
 					// The wide Mac window has no page for these: they're in the menu bar.
 					destination = .category(browser.category)
@@ -110,6 +111,13 @@ private struct NavigationKeeper: View {
 			switch browser.detailSelection {
 				case .events?, .event(_)?: break
 				default: browser.detailSelection = .events
+			}
+		}
+		// So does the Beta Timelines tab.
+		if tab == .betas, destination == .more {
+			switch browser.detailSelection {
+				case .betas?, .betaTimeline(_)?: break
+				default: browser.detailSelection = .betas
 			}
 		}
 	}
@@ -451,6 +459,14 @@ struct DestinationView: View {
 					EventView(event: event)
 				} else if let event = catalogue.upcomingEvent(id) {
 					UpcomingEventView(event: event)
+				} else {
+					missing
+				}
+			case .betas:
+				BetasView()
+			case let .betaTimeline(id):
+				if let timeline = catalogue.betaTimeline(id) {
+					BetaTimelineView(timeline: timeline)
 				} else {
 					missing
 				}
