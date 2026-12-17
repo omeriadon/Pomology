@@ -11,6 +11,7 @@ nonisolated struct CatalogueContents {
 	var systems: [OperatingSystem] = []
 	var events: [PastEvent] = []
 	var upcomingEvents: [UpcomingEvent] = []
+	var betaTimelines: [BetaTimeline] = []
 	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
 	var unreadable: [(file: URL, error: any Error)] = []
 	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
@@ -26,6 +27,7 @@ nonisolated struct CatalogueContents {
 					case let .system(system): systems.append(system)
 					case let .event(event): events.append(event)
 					case let .upcomingEvent(event): upcomingEvents.append(event)
+					case let .betaTimeline(timeline): betaTimelines.append(timeline)
 					case .other: unknown.append(file)
 				}
 			} catch {
