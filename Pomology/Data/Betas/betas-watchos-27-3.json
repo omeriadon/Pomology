@@ -1,0 +1,179 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-watchos-27-3",
+	"platform": "watchOS",
+	"major": 27,
+	"minor": 3,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "24S5284h",
+			"date": "2026-11-04",
+			"note": "Apple lists it on 3 November in the US, at 10 am Pacific, which was 4 November in Australia. Apple pulled Siri Recap and Live Rewind between the release candidate and the release.",
+			"evidence": [
+				{
+					"source": "beta1",
+					"quote": "watchOS 27.3 beta (24S5284h)"
+				},
+				{
+					"source": "beta1",
+					"quote": "November 3, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Live Rewind shows the last 15 seconds of speech as text when you double-press the Digital Crown, with an Apple Intelligence iPhone",
+					"symbol": "waveform",
+					"source": "owner",
+					"devices": [
+						"apple-watch-series-12-42mm",
+						"apple-watch-series-12-46mm",
+						"apple-watch-ultra-4"
+					]
+				},
+				{
+					"text": "Siri Recap sums up conversations, with an Apple Intelligence iPhone",
+					"symbol": "text.bubble",
+					"source": "owner",
+					"devices": [
+						"apple-watch-series-12-42mm",
+						"apple-watch-series-12-46mm",
+						"apple-watch-ultra-4"
+					]
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "24S5296d",
+			"date": "2026-11-17",
+			"note": "Apple lists it on 16 November in the US, at 10 am Pacific, which was 17 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta2",
+					"quote": "watchOS 27.3 beta 2 (24S5296d)"
+				},
+				{
+					"source": "beta2",
+					"quote": "November 16, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Bug fixes and performance improvements",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "24S5304a",
+			"date": "2026-12-01",
+			"note": "Apple lists it on 30 November in the US, at 10 am Pacific, which was 1 December in Australia.",
+			"evidence": [
+				{
+					"source": "beta3",
+					"quote": "watchOS 27.3 beta 3 (24S5304a)"
+				},
+				{
+					"source": "beta3",
+					"quote": "November 30, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Bug fixes and security updates before the release candidate",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "24S309",
+			"date": "2026-12-08",
+			"note": "Apple lists it on 7 December in the US, at 10 am Pacific, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "watchOS 27.3 RC (24S309)"
+				},
+				{
+					"source": "rc",
+					"quote": "December 7, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24S310",
+			"date": "2026-12-15",
+			"note": "Apple lists it on 14 December in the US, at 10 am Pacific, which was 15 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "watchOS 27.3 (24S310)"
+				},
+				{
+					"source": "release",
+					"quote": "December 14, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Apple pulled Siri Recap and Live Rewind from the release",
+					"symbol": "xmark.circle",
+					"source": "owner",
+					"devices": [
+						"apple-watch-series-12-42mm",
+						"apple-watch-series-12-46mm",
+						"apple-watch-ultra-4"
+					]
+				}
+			]
+		}
+	],
+	"sources": {
+		"beta1": {
+			"title": "watchOS 27.3 beta (24S5284h)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261103f/",
+			"checked": "2026-12-17"
+		},
+		"beta2": {
+			"title": "watchOS 27.3 beta 2 (24S5296d)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261116f/",
+			"checked": "2026-12-17"
+		},
+		"beta3": {
+			"title": "watchOS 27.3 beta 3 (24S5304a)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261130a/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "watchOS 27.3 RC (24S309)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261207b/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "watchOS 27.3 (24S310)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261214b/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}

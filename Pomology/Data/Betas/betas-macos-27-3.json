@@ -1,0 +1,197 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-macos-27-3",
+	"platform": "macOS",
+	"major": 27,
+	"minor": 3,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "26C5035r",
+			"date": "2026-11-04",
+			"note": "Apple lists it on 3 November in the US, at 10 am Pacific, which was 4 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta1",
+					"quote": "macOS 27.3 beta (26C5035r)"
+				},
+				{
+					"source": "beta1",
+					"quote": "November 3, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Siri AI can act in more apps, including Calendar, Journal, Mail, Messages, Music and Weather",
+					"symbol": "apple.intelligence",
+					"source": "owner"
+				},
+				{
+					"text": "Siri AI speaks Traditional Chinese, Vietnamese, Turkish and Norwegian",
+					"symbol": "translate",
+					"source": "owner"
+				},
+				{
+					"text": "Quick Look shows Markdown formatted, instead of the raw text",
+					"symbol": "doc.text",
+					"source": "owner"
+				},
+				{
+					"text": "Mac apps can show their own Live Activities in the menu bar, or in the Dynamic Island on the touchscreen MacBook Pro",
+					"symbol": "menubar.rectangle",
+					"source": "owner"
+				},
+				{
+					"text": "A new Pro Light screen saver, from the touchscreen MacBook Pro's wallpaper",
+					"symbol": "light.max",
+					"source": "owner"
+				},
+				{
+					"text": "macOS warns about Intel audio plug-ins, print extensions and printer drivers that still need Rosetta",
+					"symbol": "exclamationmark.triangle",
+					"source": "owner"
+				},
+				{
+					"text": "Linux and other systems can use every CPU core on M5 Pro, M5 Max and M5 Ultra Macs",
+					"symbol": "cpu",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "26C5047e",
+			"date": "2026-11-17",
+			"note": "Apple lists it on 16 November in the US, at 10 am Pacific, which was 17 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta2",
+					"quote": "macOS 27.3 beta 2 (26C5047e)"
+				},
+				{
+					"source": "beta2",
+					"quote": "November 16, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Accessibility and System & App Protection Override are separate settings, each app set to Ask First or At Any Time, with a menu bar indicator",
+					"symbol": "accessibility",
+					"source": "owner"
+				},
+				{
+					"text": "The Apple TV app has a Video Podcasts section, synced with Podcasts",
+					"symbol": "tv",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "26C5056a",
+			"date": "2026-12-01",
+			"note": "Apple lists it on 30 November in the US, at 10 am Pacific, which was 1 December in Australia.",
+			"evidence": [
+				{
+					"source": "beta3",
+					"quote": "macOS 27.3 beta 3 (26C5056a)"
+				},
+				{
+					"source": "beta3",
+					"quote": "November 30, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "System Settings can turn off an app's Live Activity banner for System & App Protection Override, leaving a smaller privacy indicator",
+					"symbol": "bell.slash",
+					"source": "owner"
+				},
+				{
+					"text": "Mission Control previews the windows in every Space",
+					"symbol": "rectangle.3.group",
+					"source": "owner"
+				},
+				{
+					"text": "Bug fixes and polish before the release candidate",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "26C60",
+			"date": "2026-12-08",
+			"note": "Apple lists it on 7 December in the US, at 10 am Pacific, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "macOS 27.3 RC (26C60)"
+				},
+				{
+					"source": "rc",
+					"quote": "December 7, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "26C62",
+			"date": "2026-12-15",
+			"note": "Apple lists it on 14 December in the US, at 10 am Pacific, which was 15 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "macOS 27.3 (26C62)"
+				},
+				{
+					"source": "release",
+					"quote": "December 14, 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"beta1": {
+			"title": "macOS 27.3 beta (26C5035r)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261103c/",
+			"checked": "2026-12-17"
+		},
+		"beta2": {
+			"title": "macOS 27.3 beta 2 (26C5047e)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261116c/",
+			"checked": "2026-12-17"
+		},
+		"beta3": {
+			"title": "macOS 27.3 beta 3 (26C5056a)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261130d/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "macOS 27.3 RC (26C60)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261207e/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "macOS 27.3 (26C62)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261214e/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}
