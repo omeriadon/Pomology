@@ -95,7 +95,7 @@ extension UpcomingEvent {
 			UpcomingEvent(
 				id: "upcoming-\(text(next))",
 				title: "Sample spring releases",
-				month: text(next),
+				date: text(next),
 				format: .release,
 				summary: "Sample text for previews.",
 				products: [Product(name: "Sample iPad", category: "ipad", replaces: nil, note: nil)],
@@ -104,7 +104,7 @@ extension UpcomingEvent {
 			UpcomingEvent(
 				id: "upcoming-\(text(later))",
 				title: "Sample iPhone keynote",
-				month: text(later),
+				date: text(later),
 				format: .keynote,
 				summary: "Sample text for previews.",
 				products: [

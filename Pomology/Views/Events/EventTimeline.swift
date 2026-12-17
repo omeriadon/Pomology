@@ -47,6 +47,83 @@ nonisolated struct EventMonth: Hashable, Comparable, Sendable {
 	var initial: String { middle.formatted(Date.FormatStyle(timeZone: .gmt).month(.narrow)) }
 }
 
+/// When a prediction is expected: a month, or a quarter, half or whole year when that's as close as it gets.
+nonisolated enum PredictedDate: Hashable, Sendable {
+	case month(EventMonth)
+	case quarter(year: Int, number: Int)
+	case half(year: Int, number: Int)
+	case year(Int)
+
+	/// Reads `yyyy-MM`, `yyyy-Q1` to `yyyy-Q4`, `yyyy-H1`, `yyyy-H2` or `yyyy`.
+	init?(_ text: String) {
+		let parts = text.split(separator: "-")
+		guard let year = parts.first.flatMap({ Int($0) }) else { return nil }
+		switch parts.count {
+			case 1:
+				self = .year(year)
+			case 2:
+				let part = parts[1]
+				if part.hasPrefix("Q"), let number = Int(part.dropFirst()), (1 ... 4).contains(number) {
+					self = .quarter(year: year, number: number)
+				} else if part.hasPrefix("H"), let number = Int(part.dropFirst()), (1 ... 2).contains(number) {
+					self = .half(year: year, number: number)
+				} else if let month = EventMonth(text) {
+					self = .month(month)
+				} else {
+					return nil
+				}
+			default:
+				return nil
+		}
+	}
+
+	/// The first month it could be.
+	var first: EventMonth {
+		switch self {
+			case let .month(month): month
+			case let .quarter(year, number): EventMonth(year: year, month: number * 3 - 2)
+			case let .half(year, number): EventMonth(year: year, month: number * 6 - 5)
+			case let .year(year): EventMonth(year: year, month: 1)
+		}
+	}
+
+	/// The last month it could be, which is where the timeline puts it.
+	var last: EventMonth {
+		switch self {
+			case let .month(month): month
+			case let .quarter(year, number): EventMonth(year: year, month: number * 3)
+			case let .half(year, number): EventMonth(year: year, month: number * 6)
+			case let .year(year): EventMonth(year: year, month: 12)
+		}
+	}
+
+	/// Such as "March 2027", "First quarter of 2027" or "Sometime in 2027".
+	var title: String {
+		let ordinals = ["First", "Second", "Third", "Fourth"]
+		switch self {
+			case let .month(month): return month.title
+			case let .quarter(year, number): return "\(ordinals[number - 1]) quarter of \(year)"
+			case let .half(year, number): return "\(ordinals[number - 1]) half of \(year)"
+			case let .year(year): return "Sometime in \(year)"
+		}
+	}
+
+	/// Such as "Mar", "Q1", "H1" or "Year", short enough for the rail.
+	var shortName: String {
+		switch self {
+			case let .month(month): month.shortName
+			case let .quarter(_, number): "Q\(number)"
+			case let .half(_, number): "H\(number)"
+			case .year: "Year"
+		}
+	}
+}
+
+extension UpcomingEvent {
+	/// The date read for the timeline. It lives here, not with the model, so the catalogue check can build the model alone.
+	var expected: PredictedDate? { PredictedDate(date) }
+}
+
 /// A date from the catalogue, such as "13 Sep 2017". The catalogue's dates have no time zone.
 nonisolated func eventDayTitle(_ day: String) -> String {
 	guard let date = try? Date(day, strategy: .iso8601.year().month().day()) else { return day }
@@ -68,8 +145,17 @@ nonisolated enum TimelineEvent: Identifiable, Hashable, Sendable {
 	var month: EventMonth? {
 		switch self {
 			case let .past(event): EventMonth(event.day)
-			case let .upcoming(event): EventMonth(event.month)
+			case let .upcoming(event): event.expected?.last
 		}
+	}
+
+	/// A prediction that's only known to a quarter, half or year.
+	var span: PredictedDate? {
+		guard case let .upcoming(event) = self, let expected = event.expected else { return nil }
+		if case .month = expected {
+			return nil
+		}
+		return expected
 	}
 
 	var isPredicted: Bool {
@@ -101,15 +187,21 @@ nonisolated struct TimelineRow: Identifiable, Hashable, Sendable {
 	let id: String
 	let month: EventMonth
 	let kind: Kind
+	/// Set on a row of predictions that are only known to a quarter, half or year. The row sits at the span's last month.
+	var span: PredictedDate? = nil
 
 	/// Every month from the newest to the oldest. Today splits the current month: predictions above, the past below.
 	static func rows(past: [PastEvent], upcoming: [UpcomingEvent], today: EventMonth) -> [TimelineRow] {
 		let events = past.map(TimelineEvent.past) + upcoming.map(TimelineEvent.upcoming)
 		let byMonth = events.reduce(into: [EventMonth: [TimelineEvent]]()) { result, event in
-			if let month = event.month { result[month, default: []].append(event) }
+			if event.span == nil, let month = event.month { result[month, default: []].append(event) }
 		}
-		let newest = max(byMonth.keys.max() ?? today, today)
-		let oldest = min(byMonth.keys.min() ?? today, today)
+		let spans = events.reduce(into: [PredictedDate: [TimelineEvent]]()) { result, event in
+			if let span = event.span { result[span, default: []].append(event) }
+		}
+		let months = Array(byMonth.keys) + spans.keys.map(\.last)
+		let newest = max(months.max() ?? today, today)
+		let oldest = min(months.min() ?? today, today)
 
 		var rows: [TimelineRow] = []
 		for index in stride(from: newest.index, through: oldest.index, by: -1) {
@@ -117,6 +209,13 @@ nonisolated struct TimelineRow: Identifiable, Hashable, Sendable {
 			let key = "\(month.year)-\(month.month)"
 			if month == newest || month.month == 12 {
 				rows.append(TimelineRow(id: "year-\(month.year)", month: month, kind: .year))
+			}
+			// Longer spans first, since they reach further back.
+			let ending = spans.keys
+				.filter { $0.last == month }
+				.sorted { $0.first < $1.first }
+			for span in ending {
+				rows.append(TimelineRow(id: "span-\(span.title)", month: month, kind: .events(spans[span] ?? []), span: span))
 			}
 			var inMonth = byMonth[month] ?? []
 			if month == today {

@@ -356,7 +356,7 @@ Each Apple announcement since September 2017 is one file in `Pomology/Data/Event
 
 ### Upcoming events
 
-These are your own predictions, written by hand, so they have no sources or evidence. Only `kind`, `id`, `title` and `month` are required. To add one, save this as `Pomology/Data/Events/Upcoming/upcoming-2027-09.json` and change it:
+These are your own predictions, written by hand, so they have no sources or evidence. Only `kind`, `id`, `title` and `date` are required. To add one, save this as `Pomology/Data/Events/Upcoming/upcoming-2027-09.json` and change it:
 
 ```json
 {
@@ -364,7 +364,7 @@ These are your own predictions, written by hand, so they have no sources or evid
 	"kind": "upcomingEvent",
 	"id": "upcoming-2027-09",
 	"title": "September event",
-	"month": "2027-09",
+	"date": "2027-09",
 	"format": "keynote",
 	"summary": "New iPhones and Apple Watches.",
 	"products": [
@@ -385,7 +385,7 @@ These are your own predictions, written by hand, so they have no sources or evid
 }
 ```
 
-`id` is `upcoming-` and the month, with a suffix such as `upcoming-2027-09-second` if a month has two. `replaces` is the id of a device in the catalogue.
+`date` is a month (`2027-09`), or a quarter (`2027-Q1`), half (`2027-H1`) or whole year (`2027`) when that's as close as the guess gets. The timeline puts a quarter, half or year at its last month. `id` is `upcoming-` and the date in lower case, such as `upcoming-2027-q1`, with a suffix such as `upcoming-2027-09-second` if a date has two. `replaces` is the id of a device in the catalogue.
 
 ## Writing
 
