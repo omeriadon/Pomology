@@ -398,7 +398,7 @@ Each update of each platform is one file in `Pomology/Data/Betas/`, checked agai
 - A prediction has `"predicted": true` and no build number, evidence or changes. Its `date` can be a day, a month (`2027-01`), a quarter (`2027-Q1`), a half (`2027-H1`) or a year. `expected` says in a sentence what it should bring.
 - `expected` on the timeline itself says what the whole update should bring. A timeline made only of predictions needs no sources.
 - Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. An update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
-- iOS, iPadOS, macOS and watchOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
+- iOS, iPadOS, macOS, watchOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Writing
 

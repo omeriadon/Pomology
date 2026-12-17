@@ -4,7 +4,7 @@ import Foundation
 nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable {
 	/// In the order they're listed within a year.
 	enum Platform: String, Codable, CaseIterable, Sendable {
-		case iOS, iPadOS, macOS, watchOS
+		case iOS, iPadOS, macOS, watchOS, visionOS
 	}
 
 	struct Icon: Decodable, Hashable, Sendable {

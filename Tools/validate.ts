@@ -624,7 +624,7 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 }
 
 /** The platforms the catalogue has operating systems for. A beta timeline on one of them belongs to its system. */
-const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS"];
+const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS"];
 
 /** A beta timeline's builds are in order, cite their sources, and belong to an operating system in the catalogue. */
 function checkBetas(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
