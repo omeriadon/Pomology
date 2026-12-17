@@ -934,7 +934,7 @@ struct TabScreen: View {
 					}
 				}
 				.scrollContentBackground(.hidden)
-				.scrollEdgeEffectStyle(.hard, for: [.top, .bottom])
+				.scrollEdgeEffectStyle(.soft, for: .all)
 			} else if tab != nil {
 				Text("This tab shows your most recent tab. You can't edit this.")
 					.foregroundStyle(.secondary)
