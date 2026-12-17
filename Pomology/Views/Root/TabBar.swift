@@ -19,10 +19,14 @@ extension AppTab {
 			case .chips: "Chips"
 			case let .accessory(kind): kind.title
 			case .collection: "Collection"
+			case .events: "Events"
 			case .settings: "Settings"
 			case .about: "About"
 		}
 	}
+
+	/// Our own symbol, from the asset catalogue rather than the system's.
+	static let eventsSymbol = "apple.logo.tvscreen"
 
 	@MainActor func symbol(in catalogue: Catalogue) -> String {
 		switch self {
@@ -31,6 +35,7 @@ extension AppTab {
 			case .chips: "cpu"
 			case let .accessory(kind): kind.symbol
 			case .collection: "books.vertical"
+			case .events: Self.eventsSymbol
 			case .settings: "gearshape"
 			case .about: "info.circle"
 		}
@@ -39,6 +44,8 @@ extension AppTab {
 	@MainActor @ViewBuilder func icon(in catalogue: Catalogue) -> some View {
 		if case let .accessory(kind) = self {
 			kind.icon
+		} else if self == .events {
+			Image(Self.eventsSymbol)
 		} else {
 			Image(systemName: symbol(in: catalogue))
 		}
@@ -57,7 +64,8 @@ extension AppTab {
 				}
 				return spaced(scaled)
 			}
-			guard let symbol = UIImage(systemName: symbol(in: catalogue)) else { return nil }
+			let name = symbol(in: catalogue)
+			guard let symbol = self == .events ? UIImage(named: name) : UIImage(systemName: name) else { return nil }
 			return spaced(symbol)
 		}
 
@@ -95,7 +103,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "Settings", tabs: [.settings, .about]),
+			TabSection(title: "More", tabs: [.events, .settings, .about]),
 		]
 	}
 }
@@ -121,6 +129,7 @@ struct TabScreen: View {
 			case .chips: ChipsView()
 			case let .accessory(kind): AccessoryCategoryView(kind: kind)
 			case .collection: CollectionView()
+			case .events: EventsView()
 			case .settings: SettingsView()
 			case .about: AboutView()
 		}
@@ -802,15 +811,9 @@ struct TabScreen: View {
 						sectionHeader(section)
 					}
 				}
-				Section {
-					Color.clear
-						.frame(height: bottomSpace)
-						.listRowBackground(Color.clear)
-						.listRowSeparator(.hidden)
-						.accessibilityHidden(true)
-				}
 			}
 			.scrollContentBackground(.hidden)
+			.contentMargins(.bottom, bottomSpace, for: .scrollContent)
 		}
 
 		/// A tab's row, or for a tab that's a list of lists, a row for each list.

@@ -7,6 +7,10 @@ nonisolated enum Route: Hashable, Codable {
 	case system(String)
 	case settings
 	case about
+	/// The timeline of Apple's events.
+	case events
+	/// One event, past or predicted.
+	case event(String)
 	/// A list of every part of one kind: chips, accessories or watch bands.
 	case kind(Part.Kind)
 }
@@ -20,6 +24,8 @@ extension Route {
 			case let .system(id): "system.\(id)"
 			case .settings: "root.settings"
 			case .about: "root.about"
+			case .events: "root.events"
+			case let .event(id): "event.\(id)"
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
 		}
 	}
@@ -55,7 +61,7 @@ nonisolated struct OpenSheet: Codable, Hashable {
 
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
-	case devices, software, chips, collection, settings, about
+	case devices, software, chips, collection, events, settings, about
 	case accessory(Part.Kind)
 
 	var id: Self { self }
@@ -67,6 +73,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .software: "software"
 			case .chips: "chips"
 			case .collection: "collection"
+			case .events: "events"
 			case .settings: "settings"
 			case .about: "about"
 			case let .accessory(kind): "accessory.\(kind.rawValue)"
@@ -74,7 +81,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .settings, .about].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .settings, .about].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -157,6 +164,9 @@ final class Browser {
 	private(set) var openSheet = Browser.restored.sheet {
 		didSet { saveNavigation() }
 	}
+
+	/// Where the Events timeline was last scrolled to, so coming back to it finds the same place. Not saved.
+	@ObservationIgnored var timelineRow: String?
 
 	/// The tabs pinned to the bar, in order. Saved to iCloud with the other settings.
 	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:)).prefix(Browser.maximumPinned)) {
@@ -469,7 +479,7 @@ final class Browser {
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event):
 				return true
 			default:
 				return false
@@ -499,7 +509,7 @@ final class Browser {
 				guard let part = catalogue.parts[id] else { return nil }
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type.sidebarKind)
 				return current == column ? nil : column
-			case .settings, .about:
+			case .settings, .about, .events, .event:
 				return current == .more ? nil : .more
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)

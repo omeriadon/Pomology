@@ -1,0 +1,217 @@
+import SwiftUI
+
+extension Catalogue {
+	/// An event's devices, in the order it lists them.
+	func devices(at event: PastEvent) -> [Device] {
+		event.devices.compactMap(device)
+	}
+
+	func systems(at event: PastEvent) -> [OperatingSystem] {
+		event.systems.compactMap(system)
+	}
+}
+
+/// The card for one event on the timeline. Keynotes are large, press releases are slim,
+/// and predictions are dashed outlines, so they can be told apart at a glance.
+struct EventCard: View {
+	let event: TimelineEvent
+
+	var body: some View {
+		switch event {
+			case let .past(event):
+				if event.format == .keynote {
+					KeynoteCard(event: event)
+				} else {
+					ReleaseCard(event: event)
+				}
+			case let .upcoming(event):
+				PredictedCard(event: event)
+		}
+	}
+}
+
+/// The small line above a title that says what kind of event it is.
+struct EventKicker: View {
+	let format: EventFormat?
+	var isPredicted = false
+	var name: String?
+
+	var body: some View {
+		HStack(spacing: 5) {
+			icon
+			Text(words.joined(separator: " · ").uppercased())
+				.font(.caption2.weight(.semibold))
+				.tracking(0.8)
+				.lineLimit(2)
+		}
+		.foregroundStyle(format == .release && !isPredicted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
+	}
+
+	private var words: [String] {
+		[isPredicted ? "Predicted" : nil, format?.title ?? (isPredicted ? nil : "Event"), name].compactMap(\.self)
+	}
+
+	@ViewBuilder private var icon: some View {
+		if isPredicted {
+			Image(systemName: "sparkles").imageScale(.small)
+		} else if format == .release {
+			Image(systemName: "newspaper").imageScale(.small)
+		} else {
+			Image(AppTab.eventsSymbol)
+		}
+	}
+}
+
+private struct KeynoteCard: View {
+	@Environment(\.catalogue) private var catalogue
+	let event: PastEvent
+
+	var body: some View {
+		let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+		VStack(alignment: .leading, spacing: 0) {
+			art
+			VStack(alignment: .leading, spacing: 6) {
+				EventKicker(format: .keynote, name: event.name?.value.string)
+				Text(event.title)
+					.font(.title2.bold())
+					.fontDesign(.serif)
+				Text(eventDayTitle(event.day))
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
+				Text(event.summary)
+					.font(.footnote)
+					.foregroundStyle(.secondary)
+					.lineLimit(3)
+			}
+			.multilineTextAlignment(.leading)
+			.padding(16)
+			.frame(maxWidth: .infinity, alignment: .leading)
+		}
+		.background(.regularMaterial)
+		.clipShape(shape)
+		.overlay {
+			shape.strokeBorder(
+				LinearGradient(colors: [.appAccent.opacity(0.7), .appAccent.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing),
+				lineWidth: 1.5
+			)
+		}
+		.contentShape(shape)
+	}
+
+	/// The devices announced, or failing that the systems, or the highlights' symbols.
+	@ViewBuilder private var art: some View {
+		let devices = catalogue.devices(at: event).withoutRepeatedVariants
+		let systems = catalogue.systems(at: event)
+		if !devices.isEmpty {
+			HStack(spacing: 10) {
+				ForEach(devices.prefix(4)) { device in
+					DeviceArt(device: device)
+						.frame(maxWidth: .infinity)
+				}
+			}
+			.frame(height: 116)
+			.padding(14)
+			// Photos are made for white, as on device pages.
+			.background(.white)
+			.environment(\.colorScheme, .light)
+		} else if !systems.isEmpty || !event.highlights.isEmpty {
+			HStack(spacing: 14) {
+				if systems.isEmpty {
+					ForEach(event.highlights.prefix(5), id: \.self) { highlight in
+						Image(systemName: highlight.symbol)
+							.font(.title)
+							.foregroundStyle(.tint)
+					}
+				} else {
+					ForEach(systems.prefix(5)) { system in
+						SystemIcon(system: system, size: 56)
+					}
+				}
+			}
+			.frame(maxWidth: .infinity)
+			.frame(height: 92)
+			.background(Color.appAccent.opacity(0.12))
+		}
+	}
+}
+
+private struct ReleaseCard: View {
+	@Environment(\.catalogue) private var catalogue
+	let event: PastEvent
+
+	var body: some View {
+		let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+		HStack(spacing: 12) {
+			if let device = catalogue.devices(at: event).first {
+				DeviceArt(device: device)
+					.frame(width: 52, height: 52)
+					.padding(6)
+					.background(.white, in: .rect(cornerRadius: 11, style: .continuous))
+					.environment(\.colorScheme, .light)
+			}
+			VStack(alignment: .leading, spacing: 3) {
+				EventKicker(format: .release, name: event.name?.value.string)
+				Text(event.title)
+					.font(.headline)
+					.fontDesign(.serif)
+				Text(eventDayTitle(event.day))
+					.font(.caption)
+					.foregroundStyle(.secondary)
+			}
+			.multilineTextAlignment(.leading)
+			Spacer(minLength: 0)
+		}
+		.padding(10)
+		.background(.thinMaterial, in: shape)
+		.contentShape(shape)
+	}
+}
+
+private struct PredictedCard: View {
+	let event: UpcomingEvent
+
+	var body: some View {
+		let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+		VStack(alignment: .leading, spacing: 6) {
+			EventKicker(format: event.format, isPredicted: true)
+			Text(event.title)
+				.font(.title3.bold())
+				.fontDesign(.serif)
+			if let month = EventMonth(event.month) {
+				Text(month.title)
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
+			}
+			let categories = DeviceCategory.allCases.filter { category in
+				event.products?.contains { $0.category == category.rawValue } == true
+			}
+			if !categories.isEmpty {
+				HStack(spacing: 12) {
+					ForEach(categories) { category in
+						Image(systemName: category.symbol)
+							.accessibilityLabel(category.title)
+					}
+				}
+				.font(.title3)
+				.foregroundStyle(.tertiary)
+				.padding(.top, 4)
+			}
+		}
+		.multilineTextAlignment(.leading)
+		.padding(16)
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.background(Color.appAccent.opacity(0.05), in: shape)
+		.overlay {
+			shape.strokeBorder(Color.appAccent.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+		}
+		.contentShape(shape)
+	}
+}
+
+extension [Device] {
+	/// One of each variant group, since sizes of one product look alike.
+	var withoutRepeatedVariants: [Device] {
+		var seen: Set<String> = []
+		return filter { seen.insert($0.variantGroup?.id ?? $0.id).inserted }
+	}
+}

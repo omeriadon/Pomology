@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2025-03-05",
+	"title": "MacBook Air, iPad Air, iPad and Mac Studio",
+	"format": "release",
+	"date": {
+		"value": "2025-03-05",
+		"evidence": [
+			{
+				"source": "apple-macbook-air-m4",
+				"quote": "05 March 2025"
+			}
+		]
+	},
+	"summary": "Apple announced a MacBook Air with M4, an iPad Air with M3, an updated iPad with the A16 chip, and a Mac Studio with M4 Max and the new M3 Ultra chip.",
+	"devices": [
+		"macbook-air-13-inch-m4",
+		"ipad-air-11-inch-m3",
+		"ipad-air-13-inch-m3",
+		"ipad-a16",
+		"mac-studio-m4-max"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "M3 Ultra",
+			"description": "Apple's highest-performing chip so far, used in the new Mac Studio alongside M4 Max.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "apple-m3-ultra",
+					"quote": "Apple today announced M3 Ultra, the highest-performing chip it has ever created"
+				}
+			]
+		},
+		{
+			"title": "Magic Keyboard for iPad Air",
+			"description": "A new keyboard for iPad Air, pre-ordered alongside the M3 model.",
+			"symbol": "keyboard",
+			"evidence": [
+				{
+					"source": "apple-ipad-air-m3",
+					"quote": "Designed for iPad Air, the new Magic Keyboard enhances its versatility and delivers more capabilities."
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-macbook-air-m4": {
+			"title": "Apple introduces a new MacBook Air with the M4 chip and a sky blue colour",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+			"checked": "2026-12-17"
+		},
+		"apple-ipad-air-m3": {
+			"title": "Apple introduces iPad Air with powerful M3 chip and new Magic Keyboard",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/apple-introduces-ipad-air-with-powerful-m3-chip-and-new-magic-keyboard/",
+			"checked": "2026-12-17"
+		},
+		"apple-m3-ultra": {
+			"title": "Apple reveals M3 Ultra, taking Apple silicon to a new extreme",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/",
+			"checked": "2026-12-17"
+		},
+		"apple-mac-studio": {
+			"title": "Apple unveils new Mac Studio, the most powerful Mac ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/",
+			"checked": "2026-12-17"
+		}
+	}
+}

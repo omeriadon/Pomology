@@ -1,0 +1,85 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2019-06-04",
+	"name": {
+		"value": "WWDC 2019",
+		"evidence": [
+			{
+				"source": "wwdc-highlights",
+				"quote": "WWDC 2019"
+			}
+		]
+	},
+	"title": "iOS 13, macOS Catalina and Mac Pro",
+	"format": "keynote",
+	"date": {
+		"value": "2019-06-04",
+		"evidence": [
+			{
+				"source": "ios-13-preview",
+				"quote": "04 June 2019"
+			}
+		]
+	},
+	"summary": "Apple previewed iOS 13, iPadOS, watchOS 6 and macOS Catalina, and unveiled the Mac Pro and Pro Display XDR.",
+	"devices": [],
+	"systems": [
+		"ios-13",
+		"ipados-13",
+		"watchos-6",
+		"macos-10-15"
+	],
+	"highlights": [
+		{
+			"title": "Mac Pro",
+			"description": "A redesigned workstation with Xeon processors up to 28 cores, up to 1.5TB of memory and eight PCIe slots.",
+			"symbol": "macpro.gen3",
+			"evidence": [
+				{
+					"source": "mac-pro-release",
+					"quote": "All-new, completely redesigned Mac Pro"
+				},
+				{
+					"source": "mac-pro-release",
+					"quote": "workstation-class Xeon processors up to 28 cores"
+				}
+			]
+		},
+		{
+			"title": "Pro Display XDR",
+			"description": "A 32-inch Retina 6K display with 1,600 nits of peak brightness.",
+			"symbol": "display",
+			"evidence": [
+				{
+					"source": "mac-pro-release",
+					"quote": "Pro Display XDR features a massive 32-inch Retina 6K display"
+				},
+				{
+					"source": "mac-pro-release",
+					"quote": "an extreme 1,600 nits of peak brightness"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc-highlights": {
+			"title": "Highlights from WWDC 2019",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/06/highlights-from-wwdc-2019/",
+			"checked": "2026-12-17"
+		},
+		"ios-13-preview": {
+			"title": "Apple previews iOS 13",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/06/apple-previews-ios-13/",
+			"checked": "2026-12-17"
+		},
+		"mac-pro-release": {
+			"title": "Apple unveils powerful, all-new Mac Pro and groundbreaking Pro Display XDR",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/06/apple-unveils-powerful-all-new-mac-pro-and-groundbreaking-pro-display-xdr/",
+			"checked": "2026-12-17"
+		}
+	}
+}

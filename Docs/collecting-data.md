@@ -26,7 +26,7 @@ Then run `Tools/check_catalogue.sh`. It reads every file with the app's own deco
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
-Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts` and `Pomology/Data/Systems`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
+Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts`, `Pomology/Data/Systems` and `Pomology/Data/Events`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
 
 ## Values
 
@@ -338,6 +338,53 @@ Each major version of each platform has one file in `Pomology/Data/Systems/`, su
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
 
 **When a new version comes out, add its file and update `latestOS` on every device that gets it.** Otherwise the device disappears from the new version's supported list. Check each platform's devices against Apple's compatibility list, such as `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`, and report any device where the list and the data disagree.
+
+## Events
+
+Each Apple announcement since September 2017 is one file in `Pomology/Data/Events/Past/`, checked against `Schemas/event.schema.json`. Predictions go in `Pomology/Data/Events/Upcoming/`, checked against `Schemas/upcomingEvent.schema.json`.
+
+### Past events
+
+- One file for each keynote, live or recorded, including WWDC (`format` `keynote`), and for each launch by press release that announces hardware or something notable (`release`). Launches on consecutive days are one event, dated the first day.
+- `id` is `event-` and the date, which is also the file name.
+- `date` is the date in Australia. `name` is only Apple's own name, and is left out when Apple gives none.
+- `devices` lists the catalogue devices announced there. Each device is in one event at most, `announced` on the event date or up to 4 days after, and every device announced since the first event is in one. So add a new device to its event too.
+- `systems` lists the operating systems first shown there.
+- `highlights` are the few notable announcements that aren't a catalogue device or an operating system, such as Apple Intelligence or Apple Card, each with evidence and an SF Symbol.
+- Sources and quotes work as for devices, using Apple Newsroom. Check them with `python3 Tools/check_quotes.py <id>`.
+
+### Upcoming events
+
+These are your own predictions, written by hand, so they have no sources or evidence. Only `kind`, `id`, `title` and `month` are required. To add one, save this as `Pomology/Data/Events/Upcoming/upcoming-2027-09.json` and change it:
+
+```json
+{
+	"$schema": "../../../../Schemas/upcomingEvent.schema.json",
+	"kind": "upcomingEvent",
+	"id": "upcoming-2027-09",
+	"title": "September event",
+	"month": "2027-09",
+	"format": "keynote",
+	"summary": "New iPhones and Apple Watches.",
+	"products": [
+		{
+			"name": "iPhone 19 Pro",
+			"category": "iphone",
+			"replaces": "iphone-18-pro",
+			"note": "A guess."
+		}
+	],
+	"highlights": [
+		{
+			"title": "iOS 28 release date",
+			"description": "A date for everyone to update.",
+			"symbol": "calendar"
+		}
+	]
+}
+```
+
+`id` is `upcoming-` and the month, with a suffix such as `upcoming-2027-09-second` if a month has two. `replaces` is the id of a device in the catalogue.
 
 ## Writing
 

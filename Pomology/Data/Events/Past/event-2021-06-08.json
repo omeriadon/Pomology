@@ -1,0 +1,67 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2021-06-08",
+	"name": {
+		"value": "WWDC21",
+		"evidence": [
+			{
+				"source": "wwdc-2021",
+				"quote": "WWDC21 kicks off with a keynote address 7 June at 10 a.m. PT."
+			}
+		]
+	},
+	"title": "iOS 15, iPadOS 15, macOS Monterey and watchOS 8",
+	"format": "keynote",
+	"date": {
+		"value": "2021-06-08",
+		"note": "The keynote was at 10 a.m. PT on 7 June 2021, which is 8 June in Australia.",
+		"evidence": [
+			{
+				"source": "privacy",
+				"quote": "08 June 2021"
+			}
+		]
+	},
+	"summary": "Apple's all-online WWDC21 keynote previewed iOS 15, iPadOS 15, macOS Monterey and watchOS 8, and Xcode Cloud for developers.",
+	"devices": [],
+	"systems": [
+		"ios-15",
+		"ipados-15",
+		"macos-12",
+		"watchos-8"
+	],
+	"highlights": [
+		{
+			"title": "Xcode Cloud",
+			"description": "A cloud service that builds, tests and delivers apps for developers and teams.",
+			"symbol": "hammer",
+			"evidence": [
+				{
+					"source": "developer-tools",
+					"quote": "Xcode Cloud brings together the multiple tasks and tools required to build, test and deliver apps"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc-2021": {
+			"title": "Apple's all-online Worldwide Developers Conference kicks off 7 June PT with keynote address",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/05/apples-worldwide-developers-conference-kicks-off-june-7/",
+			"checked": "2026-12-17"
+		},
+		"privacy": {
+			"title": "Apple advances its privacy leadership with iOS 15, iPadOS 15, macOS Monterey and watchOS 8",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/06/apple-advances-its-privacy-leadership-with-ios-15-ipados-15-macos-monterey-and-watchos-8/",
+			"checked": "2026-12-17"
+		},
+		"developer-tools": {
+			"title": "Apple introduces new developer tools and technologies to create even better apps",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/06/apple-introduces-new-developer-tools-and-technologies-to-create-even-better-apps/",
+			"checked": "2026-12-17"
+		}
+	}
+}

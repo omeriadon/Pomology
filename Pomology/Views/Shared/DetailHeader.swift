@@ -52,7 +52,7 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 			.aspectRatio(1, contentMode: .fit)
 			.overlay {
 				art
-					.blur(radius: [0, 6, 14, 24][heroBlurLevel])
+					.blur(radius: [0, 4, 9, 15, 24][heroBlurLevel])
 					.animation(.smooth, value: heroBlurLevel)
 			}
 			.frame(maxWidth: 340)
@@ -85,7 +85,7 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 extension EnvironmentValues {
 	/// Where a `DetailHeader` reports the height of its showcase.
 	@Entry var detailHeroHeight: Binding<CGFloat>?
-	/// How blurred the showcase's artwork should be, from 0 (sharp) to 3 (most blurred), as it scrolls away.
+	/// How blurred the showcase's artwork should be, from 0 (sharp) to 4 (most blurred), as it scrolls away.
 	@Entry var detailHeroBlurLevel = 0
 }
 
@@ -116,12 +116,13 @@ private struct DetailHeaderScrollModifier: ViewModifier {
 				heroUnderTopBar = isUnderBar
 			}
 			.onScrollGeometryChange(for: Int.self) { geometry in
-				// Four steps: sharp until the showcase is halfway past, then blurring more as it leaves.
+				// Five steps: sharp until the showcase is halfway past, then the steps are packed in just after that point.
 				let fraction = (geometry.contentOffset.y + geometry.contentInsets.top) / heroHeight
 				if fraction <= 0.5 { return 0 }
-				if fraction <= 0.75 { return 1 }
-				if fraction < 1 { return 2 }
-				return 3
+				if fraction <= 0.55 { return 1 }
+				if fraction <= 0.6 { return 2 }
+				if fraction <= 0.67 { return 3 }
+				return 4
 			} action: { _, level in
 				heroBlurLevel = level
 			}

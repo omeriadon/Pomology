@@ -12,6 +12,7 @@ swiftc -parse-as-library -o "$build/check-catalogue" \
 	Pomology/Model/Device.swift \
 	Pomology/Model/BandChart.swift \
 	Pomology/Model/OperatingSystem.swift \
+	Pomology/Model/Event.swift \
 	Pomology/Model/CatalogueRecord.swift \
 	Pomology/Model/CatalogueContents.swift \
 	Tools/check_catalogue.swift

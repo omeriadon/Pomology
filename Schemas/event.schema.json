@@ -1,0 +1,123 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "event.schema.json",
+	"title": "Past event",
+	"description": "Something Apple has already announced: a keynote, or a launch by press release. Launches on consecutive days are one event.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "event"
+		},
+		"id": {
+			"description": "`event-` and the date, such as event-2017-09-13. It's also the file name.",
+			"type": "string",
+			"pattern": "^event-\\d{4}-\\d{2}-\\d{2}(-[a-z0-9]+)*$"
+		},
+		"title": {
+			"type": "string",
+			"minLength": 1,
+			"description": "A short title in our own words, such as iPhone X and iPhone 8."
+		},
+		"name": {
+			"description": "Apple's own name for it, such as WWDC 2017 or Far Out. Leave it out if it had none.",
+			"$ref": "common.schema.json#/$defs/spec",
+			"properties": {
+				"value": {
+					"type": "string",
+					"minLength": 1
+				}
+			}
+		},
+		"format": {
+			"enum": [
+				"keynote",
+				"release"
+			],
+			"description": "keynote: a presentation, live or recorded. release: press releases only."
+		},
+		"date": {
+			"description": "The first day, in Australia.",
+			"$ref": "common.schema.json#/$defs/spec",
+			"properties": {
+				"value": {
+					"$ref": "common.schema.json#/$defs/date"
+				}
+			}
+		},
+		"summary": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 300,
+			"description": "One or two sentences in our own words."
+		},
+		"devices": {
+			"description": "Devices in the catalogue announced here.",
+			"type": "array",
+			"uniqueItems": true,
+			"items": {
+				"$ref": "common.schema.json#/$defs/id"
+			}
+		},
+		"systems": {
+			"description": "Operating systems first shown here.",
+			"type": "array",
+			"uniqueItems": true,
+			"items": {
+				"$ref": "common.schema.json#/$defs/id"
+			}
+		},
+		"highlights": {
+			"description": "Notable announcements that aren't a device in the catalogue or an operating system, such as Apple Intelligence, Liquid Glass or Apple TV+.",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"title": {
+						"type": "string",
+						"minLength": 1
+					},
+					"description": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 200
+					},
+					"symbol": {
+						"type": "string",
+						"minLength": 1,
+						"description": "An SF Symbol."
+					},
+					"evidence": {
+						"$ref": "common.schema.json#/$defs/evidence"
+					}
+				},
+				"required": [
+					"title",
+					"description",
+					"symbol",
+					"evidence"
+				],
+				"additionalProperties": false
+			}
+		},
+		"sources": {
+			"$ref": "common.schema.json#/$defs/sources"
+		}
+	},
+	"required": [
+		"kind",
+		"id",
+		"title",
+		"format",
+		"date",
+		"summary",
+		"devices",
+		"systems",
+		"highlights",
+		"sources"
+	],
+	"additionalProperties": false
+}

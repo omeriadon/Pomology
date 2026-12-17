@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2022-06-07",
+	"name": {
+		"value": "WWDC22",
+		"evidence": [
+			{
+				"source": "wwdc-2022",
+				"quote": "WWDC22 will showcase the latest innovations in iOS"
+			}
+		]
+	},
+	"title": "iOS 16, macOS Ventura and the M2 MacBook Air",
+	"format": "keynote",
+	"date": {
+		"value": "2022-06-07",
+		"note": "The keynote was on 6 June 2022 (PDT), which is 7 June in Australia. Apple's M2 release is dated 6 June on the Australian newsroom, the US date.",
+		"evidence": [
+			{
+				"source": "macbook-air",
+				"quote": "07 June 2022"
+			}
+		]
+	},
+	"summary": "The WWDC22 keynote previewed iOS 16, iPadOS 16, macOS Ventura and watchOS 9, and the M2 chip in a redesigned MacBook Air and an updated 13-inch MacBook Pro.",
+	"devices": [
+		"macbook-air-13-inch-m2",
+		"macbook-pro-13-inch-m2"
+	],
+	"systems": [
+		"ios-16",
+		"ipados-16",
+		"macos-13",
+		"watchos-9"
+	],
+	"highlights": [
+		{
+			"title": "M2 chip",
+			"description": "The second generation of Apple silicon for the Mac.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "m2",
+					"quote": "Apple unveils M2, taking the breakthrough performance and capabilities of M1 even further"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc-2022": {
+			"title": "Apple's Worldwide Developers Conference returns in its all-online format",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/04/apples-worldwide-developers-conference-returns-in-its-all-online-format/",
+			"checked": "2026-12-17"
+		},
+		"macbook-air": {
+			"title": "Apple unveils all-new MacBook Air, supercharged by the new M2 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/06/apple-unveils-all-new-macbook-air-supercharged-by-the-new-m2-chip/",
+			"checked": "2026-12-17"
+		},
+		"m2": {
+			"title": "Apple unveils M2, taking the breakthrough performance and capabilities of M1 even further",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/",
+			"checked": "2026-12-17"
+		}
+	}
+}

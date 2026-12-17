@@ -26,6 +26,10 @@ nonisolated struct Catalogue: Sendable {
 	let parts: [String: Part]
 	/// Newest year first, then by platform.
 	let systems: [OperatingSystem]
+	/// Newest first.
+	let events: [PastEvent]
+	/// Predictions, latest first.
+	let upcomingEvents: [UpcomingEvent]
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
 	private let rowsByDevice: [String: [SpecRow]]
@@ -68,6 +72,8 @@ nonisolated struct Catalogue: Sendable {
 			($1.year ?? 0, order.firstIndex(of: $0.platform)!) < ($0.year ?? 0, order.firstIndex(of: $1.platform)!)
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
+		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
+		upcomingEvents = contents.upcomingEvents.sorted { ($0.month, $0.id) > ($1.month, $1.id) }
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
 		currentDevice = CurrentDevice.match(in: devices)
@@ -137,6 +143,8 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func system(_ id: String) -> OperatingSystem? { systemsByID[id] }
+	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
+	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 
 	/// The OS behind a device's value, such as "iOS 27.1".
 	func system(named text: String) -> OperatingSystem? {

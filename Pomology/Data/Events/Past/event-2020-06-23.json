@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2020-06-23",
+	"title": "iOS 14, iPadOS 14, macOS Big Sur and watchOS 7",
+	"name": {
+		"value": "WWDC20",
+		"evidence": [
+			{
+				"source": "wwdc20-highlights",
+				"quote": "WWDC20 highlights"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "2020-06-23",
+		"note": "Apple's lineup gives the keynote as 22 June, 10 a.m. PDT, which is 23 June in Australia.",
+		"evidence": [
+			{
+				"source": "wwdc20-lineup",
+				"quote": "Special Event Keynote 22 June, 10 a.m. PDT"
+			},
+			{
+				"source": "wwdc20-innovations",
+				"quote": "23 June 2020"
+			}
+		]
+	},
+	"summary": "The online WWDC20 keynote previewed iOS 14, iPadOS 14, macOS Big Sur and watchOS 7, and announced the move of the Mac to Apple silicon.",
+	"devices": [],
+	"systems": [
+		"ios-14",
+		"ipados-14",
+		"macos-11",
+		"watchos-7"
+	],
+	"highlights": [
+		{
+			"title": "Mac transition to Apple silicon",
+			"description": "The Mac moves to Apple's own custom silicon, on a common architecture across Apple products.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "wwdc20-apple-silicon",
+					"quote": "Apple today announced it will transition the Mac to its world-class custom silicon"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc20-highlights": {
+			"title": "WWDC20 highlights",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/06/wwdc20-highlights/",
+			"checked": "2026-12-17"
+		},
+		"wwdc20-lineup": {
+			"title": "Apple reveals lineup for its biggest-ever Worldwide Developers Conference",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/06/apple-reveals-lineup-for-its-biggest-ever-worldwide-developers-conference/",
+			"checked": "2026-12-17"
+		},
+		"wwdc20-innovations": {
+			"title": "13 new innovative technologies and features unveiled at WWDC20",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/06/13-new-innovative-technologies-and-features-unveiled-at-wwdc20/",
+			"checked": "2026-12-17"
+		},
+		"wwdc20-apple-silicon": {
+			"title": "Apple announces Mac transition to Apple silicon",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/06/apple-announces-mac-transition-to-apple-silicon/",
+			"checked": "2026-12-17"
+		}
+	}
+}

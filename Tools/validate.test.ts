@@ -738,3 +738,46 @@ const chartMistakes: [string, (p: any) => void, string][] = [
 for (const [name, change, message] of chartMistakes) {
 	test(`catches ${name}`, () => expect(errorsAfterChart(change)).toContain(message));
 }
+
+// Events. The fixtures are built here, so these don't depend on what any one real event lists.
+function errorsWithEvents(change: (event: any, upcoming: any, files: any) => void) {
+	const files: any = Object.fromEntries(Object.entries(structuredClone(original)).filter(([path]) => !path.startsWith("Pomology/Data/Events/")));
+	const event = {
+		kind: "event",
+		id: "event-2026-09-10",
+		title: "Test",
+		format: "keynote",
+		date: { value: "2026-09-10", evidence: [{ source: "apple", quote: "10 September 2026" }] },
+		summary: "A test event.",
+		devices: ["iphone-18-pro"],
+		systems: ["ios-27"],
+		highlights: [],
+		sources: { apple: { title: "Test", publisher: "Apple", url: "https://www.apple.com/au/newsroom/", checked: "2026-12-17" } },
+	};
+	const upcoming = { kind: "upcomingEvent", id: "upcoming-2027-09", title: "Test", month: "2027-09", products: [{ name: "iPhone", category: "iphone", replaces: "iphone-18-pro" }] };
+	files["Pomology/Data/Events/Past/event-2026-09-10.json"] = event;
+	files["Pomology/Data/Events/Upcoming/upcoming-2027-09.json"] = upcoming;
+	change(event, upcoming, files);
+	return validate(files).errors.join("\n");
+}
+
+const eventMistakes: [string, (event: any, upcoming: any, files: any) => void, string][] = [
+	["event file name that isn't its id", (e) => (e.id = "event-2026-09-11"), "file name must match id"],
+	["unknown device", (e) => e.devices.push("iphone-99"), 'no device called "iphone-99"'],
+	["unknown system", (e) => e.systems.push("ios-99"), 'no operating system called "ios-99"'],
+	["device in two events", (e, _, files) => (files["Pomology/Data/Events/Past/event-2026-09-09.json"] = { ...e, id: "event-2026-09-09" }), "is already in"],
+	["device announced before its event", (e) => (e.date.value = "2026-09-11"), "up to 4 days after"],
+	["device announced long after its event", (e) => (e.date.value = "2026-09-05"), "up to 4 days after"],
+	["device missing from every event", (e) => (e.date.value = "2026-09-06"), "but no event lists it"],
+	["event evidence without a source", (e) => (e.date.evidence[0].source = "nope"), 'no source called "nope"'],
+	["prediction replacing an unknown device", (_, u) => (u.products[0].replaces = "iphone-99"), "isn't a device in the catalogue"],
+	["prediction with a day", (_, u) => (u.month = "2027-09-01"), "must match pattern"],
+];
+
+for (const [name, change, message] of eventMistakes) {
+	test(`catches ${name}`, () => expect(errorsWithEvents(change)).toContain(message));
+}
+
+test("an upcoming event needs no sources", () => {
+	expect(errorsWithEvents(() => {})).not.toContain("upcoming-2027-09");
+});

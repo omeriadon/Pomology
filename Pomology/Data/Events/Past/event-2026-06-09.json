@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2026-06-09",
+	"title": "WWDC26 keynote",
+	"name": {
+		"value": "WWDC26",
+		"evidence": [
+			{
+				"source": "wwdc26-highlights",
+				"quote": "WWDC26: Apple unveils next generation of Apple Intelligence, Siri AI"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "2026-06-09",
+		"note": "The keynote began at 10 am PDT on 8 June, which is 9 June in Australia.",
+		"evidence": [
+			{
+				"source": "wwdc26-highlights",
+				"quote": "09 June 2026"
+			},
+			{
+				"source": "wwdc26-keynote",
+				"quote": "8 June, 10 am PDT"
+			}
+		]
+	},
+	"summary": "Apple previewed Siri AI, the next generation of Apple Intelligence, new child safety tools and new developer frameworks for the software due this year.",
+	"devices": [],
+	"systems": [
+		"ios-27",
+		"ipados-27",
+		"macos-27",
+		"watchos-27"
+	],
+	"highlights": [
+		{
+			"title": "Siri AI",
+			"description": "An entirely new version of Siri, with personal context, broad knowledge and onscreen awareness.",
+			"symbol": "apple.intelligence",
+			"evidence": [
+				{
+					"source": "wwdc26-siri-ai",
+					"quote": "Apple today introduced Siri AI, an entirely new version of Siri"
+				}
+			]
+		},
+		{
+			"title": "Next generation of Apple Intelligence",
+			"description": "Apple Foundation Models built into Apple's platforms, designed to protect users' privacy.",
+			"symbol": "sparkles",
+			"evidence": [
+				{
+					"source": "wwdc26-apple-intelligence",
+					"quote": "powered by a bold new architecture"
+				}
+			]
+		},
+		{
+			"title": "Child safety features",
+			"description": "New tools for parents to manage content, contacts and app access, with a redesigned Screen Time.",
+			"symbol": "figure.and.child.holdinghands",
+			"evidence": [
+				{
+					"source": "wwdc26-child-safety",
+					"quote": "a new suite of powerful, intuitive, and easy-to-use features"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc26-highlights": {
+			"title": "WWDC26: Apple unveils next generation of Apple Intelligence, Siri AI, and more",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/",
+			"checked": "2026-12-17"
+		},
+		"wwdc26-keynote": {
+			"title": "Apple kicks off Worldwide Developers Conference on 8 June PDT",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/05/apple-kicks-off-worldwide-developers-conference-on-june-8/",
+			"checked": "2026-12-17"
+		},
+		"wwdc26-siri-ai": {
+			"title": "Apple introduces Siri AI, a profoundly more capable and personal assistant",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/",
+			"checked": "2026-12-17"
+		},
+		"wwdc26-apple-intelligence": {
+			"title": "Apple Intelligence brings powerful AI capabilities into everyday experiences",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/06/apple-intelligence-brings-powerful-ai-capabilities-into-everyday-experiences/",
+			"checked": "2026-12-17"
+		},
+		"wwdc26-child-safety": {
+			"title": "Apple previews new child safety features",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/06/apple-previews-new-child-safety-features/",
+			"checked": "2026-12-17"
+		}
+	}
+}

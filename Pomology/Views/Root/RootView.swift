@@ -73,7 +73,11 @@ private struct NavigationKeeper: View {
 			case .collection: browser.reveal(.collection)
 			case .chips: browser.reveal(.chips)
 			case let .accessory(kind): browser.reveal(.accessory(kind))
-			case .more: if browser.tab != .about { browser.reveal(.settings) }
+			case .more:
+				switch browser.detailSelection {
+					case .events?, .event(_)?: browser.reveal(.events)
+					default: if browser.tab != .about { browser.reveal(.settings) }
+				}
 		}
 	}
 
@@ -92,7 +96,7 @@ private struct NavigationKeeper: View {
 				destination = .accessory(kind)
 			case .collection:
 				destination = .collection(browser.collectionSection)
-			case .settings, .about:
+			case .events, .settings, .about:
 				#if os(macOS)
 					// The wide Mac window has no page for these: they're in the menu bar.
 					destination = .category(browser.category)
@@ -101,6 +105,13 @@ private struct NavigationKeeper: View {
 				#endif
 		}
 		if browser.sidebarSelection != destination { browser.sidebarSelection = destination }
+		// The Events tab opens its own page, not whichever one More had open.
+		if tab == .events, destination == .more {
+			switch browser.detailSelection {
+				case .events?, .event(_)?: break
+				default: browser.detailSelection = .events
+			}
+		}
 	}
 }
 
@@ -433,6 +444,16 @@ struct DestinationView: View {
 				SettingsView()
 			case .about:
 				AboutView()
+			case .events:
+				EventsView()
+			case let .event(id):
+				if let event = catalogue.event(id) {
+					EventView(event: event)
+				} else if let event = catalogue.upcomingEvent(id) {
+					UpcomingEventView(event: event)
+				} else {
+					missing
+				}
 			case let .kind(kind):
 				AccessoryCategoryView(kind: kind)
 		}

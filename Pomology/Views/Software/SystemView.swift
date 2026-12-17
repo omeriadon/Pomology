@@ -1,12 +1,18 @@
+import Defaults
 import SwiftUI
 
 struct SystemView: View {
 	@Environment(\.catalogue) private var catalogue
+	@Default(.combineVariants) private var combineVariants
 	let system: OperatingSystem
 
 	var body: some View {
 		let equivalents = catalogue.equivalents(of: system)
-		let debuted = catalogue.devices(debutingWith: system)
+		let debuted = DeviceEntry.rows(
+			for: catalogue.devices(debutingWith: system),
+			combine: combineVariants,
+			currentDeviceID: catalogue.currentDevice?.id
+		)
 		let families = catalogue.supportedFamilies(for: system)
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 30) {
@@ -47,17 +53,10 @@ struct SystemView: View {
 						VStack(alignment: .leading, spacing: 0) {
 							ForEach(families) { family in
 								RouteLink(route: .device(family.earliest.id)) {
-									HStack(spacing: 12) {
+									CatalogueRow(title: family.label) { _ in
 										DeviceArt(device: family.earliest)
-											.frame(width: 24, height: 32)
-										Text(family.label)
-										Spacer()
-										Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 									}
-									.padding(.vertical, 8)
-									.contentShape(.rect)
 								}
-								.buttonStyle(.plain)
 								.contextMenu {
 									if family.count == 1 {
 										DeviceActions(device: family.earliest)
@@ -112,23 +111,11 @@ struct SystemView: View {
 		Text(text).foregroundStyle(.secondary)
 	}
 
-	private func deviceList(_ devices: [Device]) -> some View {
+	private func deviceList(_ entries: [DeviceEntry]) -> some View {
 		VStack(alignment: .leading, spacing: 0) {
-			ForEach(devices) { device in
-				RouteLink(route: .device(device.id)) {
-					HStack(spacing: 12) {
-						DeviceArt(device: device)
-							.frame(width: 24, height: 32)
-						Text(device.name)
-						Spacer()
-						Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
-					}
-					.padding(.vertical, 8)
-					.contentShape(.rect)
-				}
-				.buttonStyle(.plain)
-				.contextMenu { DeviceActions(device: device) }
-				if device != devices.last { Divider() }
+			ForEach(entries) { entry in
+				DeviceListRow(entry: entry)
+				if entry.id != entries.last?.id { Divider() }
 			}
 		}
 	}

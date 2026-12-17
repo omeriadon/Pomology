@@ -8,6 +8,8 @@ nonisolated enum CatalogueRecord: Sendable {
 	case device(Device)
 	case part(Part)
 	case system(OperatingSystem)
+	case event(PastEvent)
+	case upcomingEvent(UpcomingEvent)
 	/// A file with no kind, or one the app doesn't know. The app leaves it out.
 	case other
 
@@ -18,6 +20,8 @@ nonisolated enum CatalogueRecord: Sendable {
 			case "device": return try .device(decoder.decode(Device.self, from: data))
 			case "part": return try .part(decoder.decode(Part.self, from: data))
 			case "system": return try .system(decoder.decode(OperatingSystem.self, from: data))
+			case "event": return try .event(decoder.decode(PastEvent.self, from: data))
+			case "upcomingEvent": return try .upcomingEvent(decoder.decode(UpcomingEvent.self, from: data))
 			default: return .other
 		}
 	}

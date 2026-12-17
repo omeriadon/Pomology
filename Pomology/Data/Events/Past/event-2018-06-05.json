@@ -1,0 +1,88 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2018-06-05",
+	"title": "iOS 12, macOS Mojave and watchOS 5",
+	"name": {
+		"value": "WWDC 2018",
+		"evidence": [
+			{
+				"source": "wwdc-2018-highlights",
+				"quote": "Highlights from WWDC 2018"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "2018-06-05",
+		"evidence": [
+			{
+				"source": "wwdc-2018-highlights",
+				"quote": "05 June 2018"
+			}
+		]
+	},
+	"summary": "The WWDC 2018 keynote previewed iOS 12, macOS Mojave and watchOS 5, and unveiled ARKit 2 for developers.",
+	"devices": [],
+	"systems": [
+		"ios-12",
+		"macos-10-14",
+		"watchos-5"
+	],
+	"highlights": [
+		{
+			"title": "ARKit 2",
+			"description": "Lets developers build shared AR experiences, persistent location-based AR and object detection.",
+			"symbol": "cube.transparent",
+			"evidence": [
+				{
+					"source": "arkit-2-press-release",
+					"quote": "Apple today introduced ARKit 2, a platform that allows developers to integrate shared experiences"
+				}
+			]
+		},
+		{
+			"title": "usdz file format",
+			"description": "A new open AR file format for iOS 12, designed to make AR objects work across Apple apps.",
+			"symbol": "doc.fill",
+			"evidence": [
+				{
+					"source": "arkit-2-press-release",
+					"quote": "a new open file format with iOS 12, usdz"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc-2018-highlights": {
+			"title": "Highlights from WWDC 2018",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/06/highlights-from-wwdc-2018/",
+			"checked": "2026-12-17"
+		},
+		"arkit-2-press-release": {
+			"title": "Apple unveils ARKit 2",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/06/apple-unveils-arkit-2/",
+			"checked": "2026-12-17"
+		},
+		"ios-12-press-release": {
+			"title": "Apple previews iOS 12",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/06/apple-previews-ios-12/",
+			"checked": "2026-12-17"
+		},
+		"macos-mojave-press-release": {
+			"title": "Apple introduces macOS Mojave",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/06/apple-introduces-macos-mojave/",
+			"checked": "2026-12-17"
+		},
+		"watchos-5-press-release": {
+			"title": "watchOS 5 adds powerful activity and communications features to Apple Watch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/06/watchos-5-adds-powerful-activity-and-communications-features-to-apple-watch/",
+			"checked": "2026-12-17"
+		}
+	}
+}

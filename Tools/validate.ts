@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "upcomingEvent"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -71,6 +71,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 	for (const [path, f] of entries) {
 		if (f.kind === "properties") continue;
+
+		// Predictions have no sources or evidence, so checkEvents covers all of them.
+		if (f.kind === "upcomingEvent") continue;
 
 		const checkEvidence = (where: string, evidence: Json[]) => {
 			for (const e of evidence) {
@@ -138,6 +141,13 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (isApple !== (s.publisher === "Apple")) errors.push(`${path}: source "${id}" has the wrong publisher for ${host}`);
 		}
 
+		if (f.kind === "event") {
+			checkEvidence(`${path} date`, f.date.evidence);
+			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
+			for (const h of f.highlights) checkEvidence(`${path} highlight ${h.title}`, h.evidence);
+			continue;
+		}
+
 		// Operating systems have no specs, so checkSystems covers the rest of them.
 		if (f.kind === "system") {
 			checkIcon(path, f.icon, errors);
@@ -189,6 +199,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	}
 	checkSystems(entries, errors);
 	checkVariantGroups(entries, errors);
+	checkEvents(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -566,6 +577,44 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	}
 }
 
+/** A past event's devices and systems are in the catalogue, and between them the events cover every device since the first one. */
+function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const listedIn = new Map<string, string>();
+	let first: string | undefined;
+	for (const [path, f] of entries) {
+		const fail = (message: string) => errors.push(`${path}: ${message}`);
+		if (f.kind === "upcomingEvent") {
+			for (const { replaces } of f.products ?? []) {
+				if (replaces && byID.get(replaces)?.kind !== "device") fail(`replaces "${replaces}", which isn't a device in the catalogue`);
+			}
+			continue;
+		}
+		if (f.kind !== "event") continue;
+		const date = f.date.value;
+		if (!first || date < first) first = date;
+		for (const id of f.systems) if (byID.get(id)?.kind !== "system") fail(`no operating system called "${id}"`);
+		for (const id of f.devices) {
+			const device = byID.get(id);
+			if (device?.kind !== "device") {
+				fail(`no device called "${id}"`);
+				continue;
+			}
+			if (listedIn.has(id)) fail(`"${id}" is already in ${listedIn.get(id)}`);
+			else listedIn.set(id, f.id);
+			const announced = device.specs.announced?.value;
+			if (!announced) continue;
+			const days = (Date.parse(announced) - Date.parse(date)) / 86_400_000;
+			if (days < 0 || days > 4) fail(`"${id}" was announced on ${announced}, not on ${date} or up to 4 days after`);
+		}
+	}
+	if (!first) return;
+	for (const [path, f] of entries) {
+		if (f.kind !== "device" || listedIn.has(f.id)) continue;
+		const announced = f.specs.announced?.value;
+		if (announced && announced >= first) errors.push(`${path}: announced on ${announced}, but no event lists it`);
+	}
+}
+
 function checkVariantGroups(entries: [string, Json][], errors: string[]) {
 	const groups = new Map<string, { path: string; device: Json }[]>();
 	for (const [path, f] of entries) {
@@ -604,6 +653,6 @@ if (import.meta.main) {
 		console.log(`${found.reduce((total, [, places]) => total + places.length, 0)} unknown values in ${found.length} properties`);
 	}
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
-	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${errors.length} errors`);
+	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
 }
