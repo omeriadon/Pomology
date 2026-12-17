@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2024-06-11",
+	"name": {
+		"value": "WWDC24",
+		"evidence": [
+			{
+				"source": "wwdc24-highlights",
+				"quote": "WWDC24 kicks off at Apple Park"
+			}
+		]
+	},
+	"title": "iOS 18, macOS Sequoia and Apple Intelligence",
+	"format": "keynote",
+	"date": {
+		"value": "2024-06-11",
+		"evidence": [
+			{
+				"source": "wwdc24-highlights",
+				"quote": "11 June 2024"
+			}
+		]
+	},
+	"summary": "Apple unveiled iOS 18, iPadOS 18, macOS Sequoia and watchOS 11 at WWDC24, and introduced Apple Intelligence for iPhone, iPad and Mac.",
+	"devices": [],
+	"systems": [
+		"ios-18",
+		"ipados-18",
+		"macos-15",
+		"watchos-11"
+	],
+	"highlights": [
+		{
+			"title": "Apple Intelligence",
+			"description": "A personal intelligence system for iPhone, iPad and Mac that combines generative models with personal context.",
+			"symbol": "apple.intelligence",
+			"evidence": [
+				{
+					"source": "wwdc24-highlights",
+					"quote": "This year’s keynote revealed Apple Intelligence"
+				},
+				{
+					"source": "apple-intelligence-2024",
+					"quote": "combines the power of generative models with personal context"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc24-highlights": {
+			"title": "WWDC24 Highlights",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/06/wwdc24-highlights/",
+			"checked": "2026-12-17"
+		},
+		"apple-intelligence-2024": {
+			"title": "Introducing Apple Intelligence, the personal intelligence system that puts powerful generative models at the core of iPhone, iPad, and Mac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/",
+			"checked": "2026-12-17"
+		},
+		"apple-tv": {
+			"title": "WWDC24 - Apple TV",
+			"publisher": "Apple",
+			"url": "https://tv.apple.com/au/movie/wwdc24/umc.cmc.jpfnfxgxucbqpsxakw64j2e9",
+			"checked": "2026-12-17"
+		}
+	}
+}

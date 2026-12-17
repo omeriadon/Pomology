@@ -3,11 +3,11 @@ import SwiftUI
 extension Catalogue {
 	/// An event's devices, in the order it lists them.
 	func devices(at event: PastEvent) -> [Device] {
-		event.devices.compactMap(device)
+		event.devices.compactMap { device($0) }
 	}
 
 	func systems(at event: PastEvent) -> [OperatingSystem] {
-		event.systems.compactMap(system)
+		event.systems.compactMap { system($0) }
 	}
 }
 

@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2023-06-06",
+	"name": {
+		"value": "WWDC23",
+		"evidence": [
+			{
+				"source": "wwdc23-highlights",
+				"quote": "WWDC23 keynote"
+			}
+		]
+	},
+	"title": "Vision Pro, Mac Studio and iOS 17",
+	"format": "keynote",
+	"date": {
+		"value": "2023-06-06",
+		"evidence": [
+			{
+				"source": "m2-ultra-2023",
+				"quote": "06 June 2023"
+			}
+		],
+		"note": "The keynote pages print 5 June 2023, which is the US date (PDT). The keynote was on 5 June in the US, so the Australian date is 6 June."
+	},
+	"summary": "Apple unveiled Apple Vision Pro at WWDC23, along with a 15-inch MacBook Air, Mac Studio, Mac Pro and M2 Ultra, and new versions of iOS, iPadOS, macOS and watchOS.",
+	"devices": [
+		"apple-vision-pro"
+	],
+	"systems": [
+		"ios-17",
+		"ipados-17",
+		"macos-14",
+		"watchos-10"
+	],
+	"highlights": [
+		{
+			"title": "15-inch MacBook Air",
+			"description": "A 15-inch laptop, announced with the Mac Studio and Mac Pro.",
+			"symbol": "laptopcomputer",
+			"evidence": [
+				{
+					"source": "wwdc23-highlights",
+					"quote": "the 15-inch MacBook Air, along with the powerhouse Mac Studio and Mac Pro"
+				}
+			]
+		},
+		{
+			"title": "Mac Studio and Mac Pro",
+			"description": "Mac Studio with M2 Max or M2 Ultra, and a Mac Pro with M2 Ultra.",
+			"symbol": "macstudio",
+			"evidence": [
+				{
+					"source": "mac-studio-2023",
+					"quote": "Mac Studio features M2 Max and the new M2 Ultra"
+				},
+				{
+					"source": "mac-studio-2023",
+					"quote": "Mac Pro, now featuring M2 Ultra"
+				}
+			]
+		},
+		{
+			"title": "M2 Ultra",
+			"description": "Apple's largest chip yet, joining two M2 Max dies with UltraFusion.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "m2-ultra-2023",
+					"quote": "M2 Ultra is the largest and most capable chip Apple has ever created"
+				},
+				{
+					"source": "m2-ultra-2023",
+					"quote": "connect the die of two M2 Max chips"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wwdc23-highlights": {
+			"title": "WWDC23 highlights",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/wwdc23-highlights/",
+			"checked": "2026-12-17"
+		},
+		"m2-ultra-2023": {
+			"title": "Apple introduces M2 Ultra",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/apple-introduces-m2-ultra/",
+			"checked": "2026-12-17"
+		},
+		"mac-studio-2023": {
+			"title": "Apple unveils new Mac Studio and brings Apple silicon to Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/",
+			"checked": "2026-12-17"
+		},
+		"apple-tv": {
+			"title": "WWDC23 - Apple TV",
+			"publisher": "Apple",
+			"url": "https://tv.apple.com/au/movie/wwdc23/umc.cmc.dkd3c0hsu5yiulro06cy0209",
+			"checked": "2026-12-17"
+		}
+	}
+}

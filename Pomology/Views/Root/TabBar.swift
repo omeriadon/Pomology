@@ -813,7 +813,7 @@ struct TabScreen: View {
 				}
 			}
 			.scrollContentBackground(.hidden)
-			.contentMargins(.bottom, bottomSpace, for: .scrollContent)
+			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
 		}
 
 		/// A tab's row, or for a tab that's a list of lists, a row for each list.
