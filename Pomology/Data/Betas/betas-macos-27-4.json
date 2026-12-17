@@ -1,0 +1,61 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-macos-27-4",
+	"platform": "macOS",
+	"major": 27,
+	"minor": 4,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "26D5036g",
+			"date": "2026-12-16",
+			"note": "Apple lists it on 15 December in the US, at 10 am Pacific, which was 16 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "macOS 27.4 beta (26D5036g)"
+				},
+				{
+					"source": "release",
+					"quote": "December 15, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Siri's expressive voices support more English accents, including Australian, Irish and South African",
+					"symbol": "waveform",
+					"source": "owner"
+				},
+				{
+					"text": "Stricter TLS checks: macOS no longer fetches a missing intermediate certificate, so servers that don't send their whole chain fail to connect",
+					"symbol": "lock.shield",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"date": "2027-01-13",
+			"predicted": true,
+			"note": "Expected the week of 11 January, normally the Tuesday in the US, which is Wednesday in Australia.",
+			"expected": "Emoji 18, and the agentic password fixing Apple promised at WWDC."
+		}
+	],
+	"sources": {
+		"release": {
+			"title": "macOS 27.4 beta (26D5036g)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261215d/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}
