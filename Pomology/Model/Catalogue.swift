@@ -73,7 +73,9 @@ nonisolated struct Catalogue: Sendable {
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
 		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
-		upcomingEvents = contents.upcomingEvents.sorted { ($0.month, $0.id) > ($1.month, $1.id) }
+		upcomingEvents = contents.upcomingEvents.sorted {
+			($0.expected?.last.index ?? 0, $0.id) > ($1.expected?.last.index ?? 0, $1.id)
+		}
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
 		currentDevice = CurrentDevice.match(in: devices)

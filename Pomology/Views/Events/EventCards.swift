@@ -192,8 +192,8 @@ private struct PredictedCard: View {
 			Text(event.title)
 				.font(.title3.bold())
 				.fontDesign(.serif)
-			if let month = EventMonth(event.month) {
-				Text(month.title)
+			if let expected = event.expected {
+				Text(expected.title)
 					.font(.subheadline)
 					.foregroundStyle(.secondary)
 			}

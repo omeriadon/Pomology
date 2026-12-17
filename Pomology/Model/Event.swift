@@ -44,7 +44,7 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 	var day: String { date.value.string ?? "" }
 }
 
-/// A prediction written by hand, from `Data/Events/Upcoming`. It's only accurate to the month.
+/// A prediction written by hand, from `Data/Events/Upcoming`. It's accurate to the month at best.
 nonisolated struct UpcomingEvent: Decodable, Hashable, Identifiable, Sendable {
 	struct Product: Decodable, Hashable, Sendable {
 		let name: String
@@ -62,10 +62,12 @@ nonisolated struct UpcomingEvent: Decodable, Hashable, Identifiable, Sendable {
 
 	let id: String
 	let title: String
-	/// `yyyy-MM`.
-	let month: String
+	/// `yyyy-MM`, or `yyyy-Q1`, `yyyy-H1` or `yyyy` when only the quarter, half or year is expected.
+	let date: String
 	let format: EventFormat?
 	let summary: String?
 	let products: [Product]?
 	let highlights: [Highlight]?
+
+	var expected: PredictedDate? { PredictedDate(date) }
 }
