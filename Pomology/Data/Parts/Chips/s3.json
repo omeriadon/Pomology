@@ -1,0 +1,52 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s3",
+	"type": "chip",
+	"name": "S3",
+	"summary": "Apple's S3 system-in-package for Apple Watch, with a dual-core processor.",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111891",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "S3 SiP with dual-core processor"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "all chips every always had one gpu core"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "No Apple Watch chip has hardware-accelerated ray tracing.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

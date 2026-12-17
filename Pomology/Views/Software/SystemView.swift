@@ -69,21 +69,21 @@ struct SystemView: View {
 					}
 				}
 			}
-			.frame(maxWidth: 680, alignment: .leading)
-			.padding(20)
-			.frame(maxWidth: .infinity)
+			.padding(.bottom, 20)
 		}
+		.detailHeaderScroll(isWhite: isWhite)
 		.returnsToTop(for: system.id)
-		.toolbarTitleView(system.title)
+	}
+
+	/// An icon with a dark version is drawn for both appearances, so it doesn't get the white.
+	private var isWhite: Bool {
+		system.icon.darkVariant != true
 	}
 
 	private var header: some View {
-		VStack(spacing: 12) {
-			SystemIcon(system: system, size: 160)
-			Text(system.title)
-				.font(.largeTitle.bold())
-				.multilineTextAlignment(.center)
-				.accessibilityAddTraits(.isHeader)
+		DetailHeader(isWhite: isWhite, title: system.title) {
+			SystemIcon(system: system, size: 220)
+		} subtitle: {
 			if let year = system.year {
 				Text("Introduced \(Text(String(year)).monospaced())")
 					.foregroundStyle(.secondary)
@@ -94,7 +94,6 @@ struct SystemView: View {
 					}
 			}
 		}
-		.frame(maxWidth: .infinity)
 	}
 
 	private func titled(_ title: String, @ViewBuilder content: () -> some View) -> some View {
@@ -104,6 +103,9 @@ struct SystemView: View {
 				.accessibilityAddTraits(.isHeader)
 			content()
 		}
+		.frame(maxWidth: 680, alignment: .leading)
+		.padding(.horizontal, 20)
+		.frame(maxWidth: .infinity)
 	}
 
 	private func empty(_ text: String) -> some View {

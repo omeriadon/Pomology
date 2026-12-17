@@ -53,6 +53,8 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 	var searches: [DeviceCategory: String] = [:]
 	var compareSearches: [DeviceCategory: String] = [:]
 	var families: Set<String> = []
+	var chipKinds: Set<Part.Kind> = []
+	var platforms: Set<OperatingSystem.Platform> = []
 	var sortRow = "released"
 	var sortAscending = false
 	var compared: [DeviceCategory: [String]] = [:]
@@ -78,6 +80,8 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 		searches = read(.searches, or: searches)
 		compareSearches = read(.compareSearches, or: compareSearches)
 		families = read(.families, or: families)
+		chipKinds = read(.chipKinds, or: chipKinds)
+		platforms = read(.platforms, or: platforms)
 		sortRow = read(.sortRow, or: sortRow)
 		sortAscending = read(.sortAscending, or: sortAscending)
 		compared = read(.compared, or: compared)

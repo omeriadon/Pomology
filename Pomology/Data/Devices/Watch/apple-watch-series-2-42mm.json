@@ -1,0 +1,848 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-watch-series-2-42mm",
+	"category": "watch",
+	"name": "Apple Watch Series 2 (42mm)",
+	"line": "series",
+	"variantGroup": {
+		"id": "apple-watch-series-2",
+		"name": "Apple Watch Series 2",
+		"label": "42mm"
+	},
+	"predecessor": "apple-watch-series-1-42mm",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Watch Series 2 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112022",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement": {
+			"title": "Apple Introduces Apple Watch Series 2, The Ultimate Device For A Healthy Life",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/09/07Apple-Introduces-Apple-Watch-Series-2-The-Ultimate-Device-For-A-Healthy-Life/",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement-2017": {
+			"title": "Apple Watch Series 3 features built-in cellular and more",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108056",
+			"checked": "2026-12-17"
+		},
+		"apple-compatibility": {
+			"title": "Apple Watch and iPhone compatibility",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118490",
+			"checked": "2026-12-17"
+		},
+		"apple-guide": {
+			"title": "Apple Watch User Guide - Your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/watch/apd8b5deac7b/5.0/watchos/5.0",
+			"checked": "2026-12-17"
+		},
+		"apple-heart": {
+			"title": "Monitor your heart rate with Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/120277",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"everymac-prices": {
+			"title": "Original Prices for All Apple Watch in Australia (2015-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
+			"checked": "2026-12-17"
+		},
+		"everymac-s2-42": {
+			"title": "Apple Watch Series 2 (Aluminum/Steel, 42 mm) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-series-2-42mm.html",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "location",
+			"text": "Built-in GPS and GLONASS, so you can run without an iPhone"
+		},
+		{
+			"symbol": "drop",
+			"text": "Water resistance to 50 metres, up from splash resistance"
+		},
+		{
+			"symbol": "sun.max",
+			"text": "A display twice as bright, at 1000 nits"
+		},
+		{
+			"symbol": "cpu",
+			"text": "The S2 chip, with a dual-core processor and a new GPU"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2016-09-07",
+			"note": "Apple's Australian release is dated the same day as the announcement.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "07 September 2016"
+				}
+			]
+		},
+		"released": {
+			"value": "2016-09-16",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday, 16 September"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 579
+			},
+			"note": "The lowest figure in EveryMac's range for the 42mm aluminium and stainless steel cases. Apple gives only the 38mm starting price.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "A$579-A$1629"
+				}
+			]
+		},
+		"height": {
+			"value": 42.5,
+			"note": "The aluminium case. Stainless steel is the same size. The white ceramic case is 42.6mm by 36.5mm by 11.4mm.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 42.5mm"
+				}
+			]
+		},
+		"width": {
+			"value": 36.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 36.4mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 11.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 11.4mm"
+				}
+			]
+		},
+		"caseSize": {
+			"value": 42,
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "42mm case (Model: A1758)"
+				}
+			]
+		},
+		"weight": {
+			"value": 34.2,
+			"note": "The lightest case, the aluminium one.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Case Weight: 34.2g"
+				}
+			]
+		},
+		"waterResistance": {
+			"value": 50,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Watch Series 2 has a water resistance rating of 50 meters under ISO standard 22810:2010."
+				}
+			]
+		},
+		"dustResistant": {
+			"value": false,
+			"note": "Apple Watch Series 7 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"diveCertified": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Digital Crown",
+				"Side Button"
+			],
+			"note": "Apple's tech specs page for this watch lists no buttons. The watchOS 5 user guide, which covers this watch, names these two.",
+			"evidence": [
+				{
+					"source": "apple-guide",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-guide",
+					"quote": "Side button"
+				}
+			]
+		},
+		"chip": {
+			"value": "s2",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "S2 chip"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.5,
+			"note": "Apple doesn't publish it. EveryMac gives 512 MB.",
+			"evidence": [
+				{
+					"source": "everymac-s2-42",
+					"quote": "512 MB"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8
+			],
+			"note": "Apple's tech specs page doesn't list the capacity. EveryMac gives 8 GB.",
+			"evidence": [
+				{
+					"source": "everymac-s2-42",
+					"quote": "8 GB"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": null,
+			"note": "Apple's pages for this watch don't name its wireless chip."
+		},
+		"ultraWidebandChip": {
+			"value": "none",
+			"note": "Ultra Wideband arrived on Apple Watch with Series 6, so earlier watches don't have it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"batteryLife": {
+			"value": 18,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 18 hours"
+				}
+			]
+		},
+		"heartSensorOptical": {
+			"value": true,
+			"note": "Apple's tech specs page lists a heart rate sensor, and Apple's heart rate guide names Apple Watch's heart sensor as optical.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Heart rate sensor"
+				},
+				{
+					"source": "apple-heart",
+					"quote": "The optical heart sensor in Apple Watch"
+				}
+			]
+		},
+		"heartSensorElectrical": {
+			"value": false,
+			"note": "Apple Watch Series 4 (40mm) was the first in its line with the electrical heart sensor, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"bloodOxygenSensor": {
+			"value": false,
+			"note": "Apple Watch Series 6 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": false,
+			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"depthGauge": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"waterTemperatureSensor": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"compass": {
+			"value": false,
+			"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"altimeter": {
+			"value": false,
+			"note": "Apple Watch Series 3 was the first in its line with an altimeter, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "a new barometric altimetre"
+				},
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"siren": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"note": "802.11n is Wi-Fi 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi (802.11b/g/n 2.4GHz)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0"
+				}
+			]
+		},
+		"cellular": {
+			"value": null,
+			"note": "Apple Watch Series 2 wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+		},
+		"sim": {
+			"value": null,
+			"note": "Apple Watch Series 2 wasn't sold with cellular, so it has no SIM. Apple Watch Series 3 was the first in its line with it."
+		},
+		"gps": {
+			"value": "L1",
+			"note": "Apple gives GPS and GLONASS without naming the band, and this watch has none of the dual-frequency L1 and L5 support.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in GPS and GLONASS"
+				}
+			]
+		},
+		"satellite": {
+			"value": [],
+			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"crashDetection": {
+			"value": false,
+			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "watchOS 3",
+			"note": "The version released the day before the watch went on sale.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "watchOS 3 and iOS 10 will be available beginning Wednesday, 14 September"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "watchOS 6",
+			"evidence": [
+				{
+					"source": "apple-compatibility",
+					"quote": "watchOS 3 to watchOS 6.3"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Watch2,4",
+			"note": "EveryMac lists the identifier for this size.",
+			"evidence": [
+				{
+					"source": "everymac-s2-42",
+					"quote": "Watch2,4"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1758"
+			],
+			"note": "The model number for this case size, from Apple's identify page.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "42mm case (Model: A1758)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"displayArea": {
+					"value": null,
+					"note": "Apple doesn't publish a display area for this watch."
+				},
+				"resolution": {
+					"value": [
+						312,
+						390
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "312 by 390 pixels (42mm)"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": null,
+					"note": "Apple doesn't publish a pixel density for this screen, and third-party sites disagree (290 and 326 ppi)."
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "its 60 for all watches"
+						}
+					]
+				},
+				"alwaysOn": {
+					"value": false,
+					"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessPeak": {
+					"value": 1000,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "(1000 nits)"
+						}
+					]
+				},
+				"wideAngleOLED": {
+					"value": false,
+					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"cases": [
+		{
+			"id": "aluminium",
+			"name": "Aluminium",
+			"specs": {
+				"caseMaterial": {
+					"value": "Aluminium",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Aluminum case with Sport Band or Woven Nylon band"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"note": "Apple Watch Series 3 was the first in its line with cellular, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 34.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 34.2g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Ion-X Glass",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ion-X glass (aluminum cases)"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Ion-X glass, Retina display and ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": {
+						"AUD": 579
+					},
+					"note": "The lowest figure in EveryMac's range for the 42mm aluminium and stainless steel cases. Apple gives only the 38mm starting price.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$579-A$1629"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "stainless-steel",
+			"name": "Stainless Steel",
+			"specs": {
+				"caseMaterial": {
+					"value": "Stainless Steel",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Stainless steel case with Sport Band, stainless steel band, or leather band"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"note": "Apple Watch Series 3 was the first in its line with cellular, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 52.4,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 52.4g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Sapphire crystal (stainless steel and ceramic cases)"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": null,
+					"note": "Apple gives one starting price for Series 2 aluminium and stainless steel cases together, and no source for the stainless steel case alone is published by Apple."
+				}
+			}
+		},
+		{
+			"id": "ceramic",
+			"name": "Ceramic",
+			"specs": {
+				"caseMaterial": {
+					"value": "Ceramic",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ceramic case with Sport Band"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"note": "Apple Watch Series 3 was the first in its line with cellular, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 45.6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Case Weight: 45.6g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Sapphire crystal (stainless steel and ceramic cases)"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Sapphire crystal, Retina display and ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": {
+						"AUD": 1899
+					},
+					"note": "EveryMac's original Australian price for the 42mm Edition. Apple gives only the starting price, for the 38mm.",
+					"evidence": [
+						{
+							"source": "everymac-prices",
+							"quote": "A$1899"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "gold-aluminium",
+			"name": "Gold",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "rose-gold-aluminium",
+			"name": "Rose Gold",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "silver-aluminium",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "space-grey-aluminium",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "silver-stainless-steel",
+			"name": "Silver Stainless Steel",
+			"frame": "Stainless Steel",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space black stainless steel or stainless steel"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "space-black-stainless-steel",
+			"name": "Space Black Stainless Steel",
+			"frame": "Stainless Steel",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space black stainless steel or stainless steel"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "white-ceramic",
+			"name": "White Ceramic",
+			"frame": "Ceramic",
+			"back": "Ceramic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "White ceramic"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "Sapphire crystal, Retina display and ceramic back"
+				}
+			]
+		}
+	]
+}

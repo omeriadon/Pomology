@@ -3,7 +3,7 @@
 	"kind": "device",
 	"id": "iphone-se-2nd-generation",
 	"category": "iphone",
-	"name": "iPhone SE (2nd generation)",
+	"name": "iPhone SE (2nd gen)",
 	"line": "se",
 	"images": [
 		{
@@ -446,7 +446,10 @@
 			]
 		},
 		"wirelessCharging": {
-			"value": 7.5,
+			"value": {
+				"case": "qi",
+				"speed": 7.5
+			},
 			"evidence": [
 				{
 					"source": "anker-wireless",

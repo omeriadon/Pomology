@@ -19,8 +19,6 @@ struct DeviceView: View {
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
 	@State private var currentSection: String?
-	@State private var heroHeight: CGFloat = 376
-	@State private var heroUnderTopBar = true
 	@State private var owningDevice: Device?
 	@State private var selectedVariantID: String?
 	@State private var whiteBottom: CGFloat = 400
@@ -48,16 +46,7 @@ struct DeviceView: View {
 				.padding(.bottom)
 			}
 			.scrollPosition(id: $currentSection, anchor: .top)
-			.scrollEdgeEffectStyle(.automatic, for: .top)
-			.scrollEdgeEffectHidden(heroUnderTopBar, for: .top)
-			.scrollEdgeEffectStyle(.soft, for: .bottom)
-			.onScrollGeometryChange(for: Bool.self) { geometry in
-				geometry.contentOffset.y < heroHeight - geometry.contentInsets.top * 0.5
-			} action: { _, isUnderBar in
-				withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
-					heroUnderTopBar = isUnderBar
-				}
-			}
+			.detailHeaderScroll()
 			.overlay(alignment: .trailing) {
 				if showsRail {
 					SectionRail(page: shown.id, sections: sections, current: currentSection, whiteBottom: whiteBottom) { id in
@@ -81,22 +70,18 @@ struct DeviceView: View {
 				owningDevice = nil
 			}
 		}
-		.toolbarTitleDisplayMode(.inline)
-		#if os(iOS)
-			.toolbarColorScheme(heroUnderTopBar ? .light : nil, for: .navigationBar)
-		#endif
-			.toolbar { actions(for: shown) }
-			.sheet(item: $owningDevice) { device in
-				NavigationStack { OwnDeviceView(device: device, namespace: art) }
+		.toolbar { actions(for: shown) }
+		.sheet(item: $owningDevice) { device in
+			NavigationStack { OwnDeviceView(device: device, namespace: art) }
+		}
+		.onAppear {
+			if let sheet = browser.openSheet, sheet.page == pageKey {
+				owningDevice = catalogue.device(sheet.item)
 			}
-			.onAppear {
-				if let sheet = browser.openSheet, sheet.page == pageKey {
-					owningDevice = catalogue.device(sheet.item)
-				}
-			}
-			.onChange(of: owningDevice?.id) { _, newValue in
-				browser.setSheet(newValue, on: pageKey)
-			}
+		}
+		.onChange(of: owningDevice?.id) { _, newValue in
+			browser.setSheet(newValue, on: pageKey)
+		}
 	}
 
 	// MARK: Sections
@@ -167,56 +152,22 @@ struct DeviceView: View {
 	}
 
 	private func header(for shown: Device) -> some View {
-		VStack(spacing: 22) {
-			hero(for: shown)
-			column(alignment: .center) {
-				VStack(spacing: 20) {
-					VStack(spacing: 6) {
-						Text(shown.name)
-							.font(.largeTitle.bold())
-							.multilineTextAlignment(.center)
-							.accessibilityAddTraits(.isHeader)
-						if let previous = shown.predecessor.flatMap(catalogue.device) {
-							RouteLink(route: .device(previous.id)) {
-								Text("Replaced \(previous.name)").font(.subheadline)
-							}
-						}
+		VStack(spacing: 20) {
+			DetailHeader(hasRail: showsRail, title: shown.name, finishes: shown.finishes.map(\.name), bottomChanged: { whiteBottom = $0 }) {
+				DevicePhoto(device: shown, finish: shown.finishes.first)
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
+					.deviceArtSource("art-\(shown.id)", in: art)
+			} subtitle: {
+				if let previous = shown.predecessor.flatMap(catalogue.device) {
+					RouteLink(route: .device(previous.id)) {
+						Text("Replaced \(previous.name)")
 					}
-					FlowingNames(names: shown.finishes.map(\.name))
-					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" })
 				}
 			}
+			column(alignment: .center) {
+				SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" })
+			}
 		}
-	}
-
-	/// Full-width white showcase that runs up behind the top bar and any upward overscroll.
-	private func hero(for shown: Device) -> some View {
-		Color.clear
-			.aspectRatio(1, contentMode: .fit)
-			.overlay {
-				DevicePhoto(device: shown, finish: shown.finishes.first)
-			}
-			.deviceArtSource("art-\(shown.id)", in: art)
-			.frame(maxWidth: 340)
-			.padding(.horizontal, showsRail ? 44 : 20)
-			// All the space above the photo is here, so scrolling to this section goes right to the top.
-			.padding(.top, 12)
-			.padding(.bottom, 24)
-			.frame(maxWidth: .infinity)
-			.environment(\.colorScheme, .light)
-			.background(alignment: .bottom) {
-				Color.white
-					.frame(height: 4000)
-					.padding(.horizontal, -500)
-			}
-			.onGeometryChange(for: CGFloat.self, of: \.size.height) {
-				heroHeight = $0
-			}
-			.onGeometryChange(for: CGFloat.self) {
-				max(-50, $0.frame(in: .named(Self.pageSpace)).maxY)
-			} action: {
-				whiteBottom = $0
-			}
 	}
 
 	private func about(for shown: Device) -> some View {
@@ -296,18 +247,5 @@ struct DeviceView: View {
 			}
 			.haptic(.success, trigger: isBookmarked, on: shown.id)
 		}
-	}
-}
-
-/// Finish names for now. The textured swatches will go here.
-private struct FlowingNames: View {
-	let names: [String]
-
-	var body: some View {
-		Text(names.joined(separator: "  ·  "))
-			.font(.subheadline)
-			.foregroundStyle(.secondary)
-			.multilineTextAlignment(.center)
-			.accessibilityLabel("Finishes: \(names.formatted())")
 	}
 }

@@ -34,6 +34,7 @@ struct DevicesView: View {
 				ToolbarItem(placement: trailingPlacement) {
 					DevicesFilterOrAdd()
 				}
+				ToolbarSpacer(.fixed, placement: trailingPlacement)
 				ToolbarItem(placement: trailingPlacement) {
 					DevicesSortOrOptions()
 				}
@@ -164,8 +165,11 @@ private struct DeviceListChrome: ViewModifier {
 						DeviceModePicker(placement: .primaryAction)
 						ToolbarSpacer(.flexible, placement: .primaryAction)
 					#endif
-					ToolbarItemGroup(placement: .primaryAction) {
+					ToolbarItem(placement: .primaryAction) {
 						FilterMenu(category: category)
+					}
+					ToolbarSpacer(.fixed, placement: .primaryAction)
+					ToolbarItem(placement: .primaryAction) {
 						SortMenu()
 					}
 					#if os(macOS)
@@ -456,30 +460,12 @@ private struct FilterMenu: View {
 	let category: DeviceCategory
 
 	var body: some View {
-		let families = category.orderedFamilies(Set(catalogue.devices(in: category).map(\.family)))
-		Menu {
-			Section("Family") {
-				ForEach(families, id: \.self) { family in
-					Toggle(category.familyTitle(family), isOn: membership(of: family))
-				}
-			}
-			if browser.isFiltering {
-				Divider()
-				Button("Clear Filters", systemImage: "xmark", role: .destructive, action: browser.clearFilters)
-			}
-		} label: {
-			Label("Filter", systemImage: browser.isFiltering ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
-		}
-		#if os(iOS)
-		.menuActionDismissBehavior(.disabled)
-		#endif
-	}
-
-	private func membership(of family: String) -> Binding<Bool> {
-		Binding {
-			browser.families.contains(family)
-		} set: { isOn in
-			if isOn { browser.families.insert(family) } else { browser.families.remove(family) }
-		}
+		@Bindable var browser = browser
+		KindFilterMenu(
+			heading: "Family",
+			kinds: category.orderedFamilies(Set(catalogue.devices(in: category).map(\.family))),
+			title: { category.familyTitle($0) },
+			selection: $browser.families
+		)
 	}
 }

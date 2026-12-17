@@ -66,6 +66,10 @@ struct SpecFormatter {
 			case .resolution:
 				let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never)), isNumber: true) }
 				return Array(sides.map { [$0] }.joined(separator: [Piece(text: " × ")]))
+			case .wirelessCharging:
+				guard let charging = WirelessCharging(row.value) else { break }
+				guard let speed = charging.speed else { return [Piece(text: charging.standard.title)] }
+				return [Piece(text: charging.standard.title + ", ")] + measurement(speed, unit: "W")
 			case .link, .links:
 				let names = row.value.strings.map { $0 == "none" ? "None" : catalogue.parts[$0]?.name ?? $0 }
 				return [Piece(text: names.joined(separator: ", "))]
@@ -111,6 +115,7 @@ extension SpecRow {
 			case .money:
 				if case let .object(prices) = value { prices["AUD"]?.number } else { nil }
 			case .resolution: value.numbers.isEmpty ? nil : value.numbers.reduce(1, *)
+			case .wirelessCharging: WirelessCharging(value).map { $0.speed ?? 0 }
 			case .choices, .texts, .links: isKnown ? Double(value.strings.count) : nil
 			case .text, .date, .link: nil
 		}

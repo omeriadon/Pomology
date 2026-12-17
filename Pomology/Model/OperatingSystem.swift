@@ -3,7 +3,7 @@ import Foundation
 /// One major version of one platform, from `Data/Systems`.
 nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable {
 	/// In the order they're listed within a year.
-	enum Platform: String, Decodable, CaseIterable, Sendable {
+	enum Platform: String, Codable, CaseIterable, Sendable {
 		case iOS, iPadOS, macOS, watchOS
 	}
 
@@ -12,6 +12,8 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 		let value: URL?
 		/// A copy in Assets.xcassets, for when Apple has taken its image down.
 		let asset: String?
+		/// The asset has its own dark version.
+		let darkVariant: Bool?
 	}
 
 	/// Where an OS sits, without the point release: "iOS 27.1" is iOS 27.

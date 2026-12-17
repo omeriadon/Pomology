@@ -246,6 +246,26 @@ final class Browser {
 		didSet { saveNavigation() }
 	}
 
+	/// The chip classes the Chips list shows. Empty shows them all. Saved with the navigation.
+	var chipKinds = Browser.restored.chipKinds {
+		didSet { saveNavigation() }
+	}
+
+	/// The platforms the Software list shows. Empty shows them all. Saved with the navigation.
+	var platforms = Browser.restored.platforms {
+		didSet { saveNavigation() }
+	}
+
+	/// The chip classes the Chips list is showing, in its order.
+	var visibleChipKinds: [Part.Kind] {
+		chipKinds.isEmpty ? Part.Kind.chipKinds : Part.Kind.chipKinds.filter(chipKinds.contains)
+	}
+
+	/// Whether a system is in the Software list.
+	func isShown(_ system: OperatingSystem) -> Bool {
+		platforms.isEmpty || platforms.contains(system.platform)
+	}
+
 	var sortOrder = [SpecComparator(rowID: Browser.restored.sortRow, order: Browser.restored.sortAscending ? .forward : .reverse)] {
 		didSet { saveNavigation() }
 	}
@@ -296,6 +316,8 @@ final class Browser {
 		saved.searches = searchByCategory
 		saved.compareSearches = compareSearchByCategory
 		saved.families = families
+		saved.chipKinds = chipKinds
+		saved.platforms = platforms
 		saved.sortRow = sortOrder.first?.rowID ?? "released"
 		saved.sortAscending = sortOrder.first?.order == .forward
 		saved.compared = comparedIDsByCategory
@@ -330,6 +352,20 @@ final class Browser {
 		if case .collection = sidebarSelection { sidebarSelection = .collection(section) }
 		paths[.collection] = nil
 		choose(.collection)
+	}
+
+	/// Opens one of the Devices tab's categories from anywhere.
+	func showDevices(_ category: DeviceCategory) {
+		sidebarSelection = .category(category)
+		paths[.devices] = nil
+		choose(.devices)
+	}
+
+	/// Opens the Chips tab showing one class of chip, from anywhere.
+	func showChips(_ kind: Part.Kind) {
+		chipKinds = [kind]
+		paths[.chips] = nil
+		choose(.chips)
 	}
 
 	/// Opens a tab the user picked from All, and makes it the recent tab unless it's pinned.
@@ -405,9 +441,9 @@ final class Browser {
 			case let .category(category):
 				return results(in: catalogue, category: category).first.map { .device($0.id) }
 			case .software:
-				return catalogue.systems.first.map { .system($0.id) }
+				return catalogue.systems.first(where: isShown).map { .system($0.id) }
 			case .chips:
-				return Part.Kind.chipKinds.lazy.flatMap { catalogue.parts($0) }.first.map { .part($0.id) }
+				return visibleChipKinds.lazy.flatMap { catalogue.parts($0) }.first.map { .part($0.id) }
 			case let .accessory(kind):
 				return catalogue.listedParts(kind).first.map { .part($0.id) }
 			case let .collection(section):
@@ -423,9 +459,9 @@ final class Browser {
 			case let (.category(category), .device(id)):
 				return catalogue.device(id)?.category == category.rawValue
 			case let (.software, .system(id)):
-				return catalogue.system(id) != nil
+				return catalogue.system(id).map(isShown) == true
 			case let (.chips, .part(id)):
-				return catalogue.parts[id].map { Part.Kind.chipKinds.contains($0.type) } == true
+				return catalogue.parts[id].map { visibleChipKinds.contains($0.type) } == true
 			case let (.accessory(kind), .part(id)):
 				return catalogue.parts[id]?.type.sidebarKind == kind
 			case let (.collection(section), .device(id)):

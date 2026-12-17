@@ -1,0 +1,52 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "s2",
+	"type": "chip",
+	"name": "S2",
+	"summary": "Apple's S2 chip for Apple Watch, with a dual-core processor and a new GPU.",
+	"sources": {
+		"apple-announcement": {
+			"title": "Apple Introduces Apple Watch Series 2, The Ultimate Device For A Healthy Life",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/09/07Apple-Introduces-Apple-Watch-Series-2-The-Ultimate-Device-For-A-Healthy-Life/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "With a dual-core processor, the S2 chip"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "all chips every always had one gpu core"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "No Apple Watch chip has hardware-accelerated ray tracing.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		}
+	}
+}

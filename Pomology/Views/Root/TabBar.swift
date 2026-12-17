@@ -6,6 +6,11 @@ import SwiftUI
 #endif
 
 extension AppTab {
+	/// Whether the tab is a list of lists in All: each one opens its own part of the tab. Its pin goes on the section's header.
+	var hasLists: Bool {
+		self == .devices || self == .chips || self == .collection
+	}
+
 	/// The name under the tab, and in All.
 	var title: String {
 		switch self {
@@ -86,7 +91,8 @@ extension AppTab {
 	static func sections(in catalogue: Catalogue) -> [TabSection] {
 		[
 			TabSection(title: "Devices", tabs: [.devices]),
-			TabSection(title: "Catalogue", tabs: [.software, .chips]),
+			TabSection(title: "Catalogue", tabs: [.software]),
+			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
 			TabSection(title: "Settings", tabs: [.settings, .about]),
@@ -789,17 +795,8 @@ struct TabScreen: View {
 				ForEach(AppTab.sections(in: catalogue)) { section in
 					Section {
 						ForEach(section.tabs) { tab in
-							Group {
-								// Collection is one tab to pin, but each of its lists opens from here.
-								if tab == .collection {
-									ForEach(CollectionSection.allCases) { list in
-										row(for: list)
-									}
-								} else {
-									row(for: tab)
-								}
-							}
-							.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+							rows(for: tab)
+								.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 						}
 					} header: {
 						sectionHeader(section)
@@ -816,6 +813,26 @@ struct TabScreen: View {
 			.scrollContentBackground(.hidden)
 		}
 
+		/// A tab's row, or for a tab that's a list of lists, a row for each list.
+		@ViewBuilder private func rows(for tab: AppTab) -> some View {
+			switch tab {
+				case .collection:
+					ForEach(CollectionSection.allCases) { list in
+						row(for: list)
+					}
+				case .devices:
+					ForEach(DeviceCategory.allCases) { category in
+						row(for: category)
+					}
+				case .chips:
+					ForEach(Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty }) { kind in
+						row(for: kind)
+					}
+				default:
+					row(for: tab)
+			}
+		}
+
 		private func row(for tab: AppTab) -> some View {
 			openButton(isPinned: browser.pinnedTabs.contains(tab)) {
 				browser.choose(tab)
@@ -828,9 +845,9 @@ struct TabScreen: View {
 			}
 		}
 
-		/// Collection's header shows the pin, since its lists are what's listed underneath.
+		/// A list of lists shows the pin in its header, since its rows are what's listed underneath.
 		@ViewBuilder private func sectionHeader(_ section: TabSection) -> some View {
-			let showsPin = section.tabs == [.collection] && browser.pinnedTabs.contains(.collection)
+			let showsPin = section.tabs.count == 1 && section.tabs[0].hasLists && browser.pinnedTabs.contains(section.tabs[0])
 			HStack(spacing: 4) {
 				Text(section.title)
 				if showsPin {
@@ -848,6 +865,22 @@ struct TabScreen: View {
 				browser.showCollection(list)
 			} label: {
 				Label(list.title, systemImage: list.symbol)
+			}
+		}
+
+		private func row(for category: DeviceCategory) -> some View {
+			openButton(isPinned: false) {
+				browser.showDevices(category)
+			} label: {
+				Label(category.title, systemImage: category.symbol)
+			}
+		}
+
+		private func row(for kind: Part.Kind) -> some View {
+			openButton(isPinned: false) {
+				browser.showChips(kind)
+			} label: {
+				Label(kind.title, systemImage: kind.symbol)
 			}
 		}
 

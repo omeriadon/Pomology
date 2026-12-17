@@ -3,7 +3,7 @@ import Foundation
 /// One kind of spec, such as weight or refresh rate, as listed in `properties.json`.
 nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 	enum Kind: String, Decodable {
-		case number, numbers, boolean, text, texts, choice, choices, date, money, resolution, link, links
+		case number, numbers, boolean, text, texts, choice, choices, date, money, resolution, wirelessCharging, link, links
 	}
 
 	enum Scope: String, Decodable {

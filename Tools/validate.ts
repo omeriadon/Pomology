@@ -139,7 +139,10 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		}
 
 		// Operating systems have no specs, so checkSystems covers the rest of them.
-		if (f.kind === "system") continue;
+		if (f.kind === "system") {
+			checkIcon(path, f.icon, errors);
+			continue;
+		}
 
 		if (f.kind === "part") {
 			const scopes = partScopes[f.type] ?? ["part"];
@@ -245,6 +248,16 @@ function assets(): Set<string> {
 
 function checkAssets(path: string, names: string[], errors: string[]) {
 	for (const name of names) if (!assets().has(name)) errors.push(`${path}: no imageset called "${name}"`);
+}
+
+/** An OS icon's copy exists, and the file says whether it has a dark version, which the app needs to know. */
+function checkIcon(path: string, icon: Json, errors: string[]) {
+	if (!icon?.asset) return;
+	checkAssets(path, [icon.asset], errors);
+	if (!assets().has(icon.asset)) return;
+	const contents = JSON.parse(readFileSync(join(root, "Special/Assets.xcassets", `${icon.asset}.imageset/Contents.json`), "utf8"));
+	const dark = contents.images.some((i: Json) => i.appearances?.some((a: Json) => a.value === "dark"));
+	if (dark !== (icon.darkVariant === true)) errors.push(`${path}: icon.darkVariant should be ${dark ? "true" : "left out"}`);
 }
 
 /** A band family's colours from the chart. */
@@ -487,6 +500,11 @@ function typeProblem(p: Json, value: Json): string | undefined {
 		resolution: () => isList(isNumber) && value.length === 2 && value.every((side) => side > 0),
 		link: () => isText(value),
 		links: () => isList(isText),
+		wirelessCharging: () => {
+			if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+			if (value.case === "none") return Object.keys(value).length === 1;
+			return ["qi", "magsafe", "qi2-magsafe"].includes(value.case) && Object.keys(value).length === 2 && isNumber(value.speed);
+		},
 	};
 	let fits = false;
 	try {

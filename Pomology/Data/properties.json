@@ -128,7 +128,8 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with."
+			"help": "Starting price on release, for the smallest storage size. iPads: the Wi-Fi model. Macs: the lowest starting price of any configuration. Watches: the cheapest case. Keyed by currency code. AirPods: with the charging case they launched with.",
+			"nullable": true
 		},
 		{
 			"key": "launchPriceCellular",
@@ -570,7 +571,8 @@
 			],
 			"better": "higher",
 			"unit": "mm²",
-			"help": "The display area Apple lists for this case size."
+			"help": "The display area Apple lists for this case size.",
+			"nullable": true
 		},
 		{
 			"key": "resolution",
@@ -589,7 +591,8 @@
 			"section": "display",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "ppi"
+			"unit": "ppi",
+			"nullable": true
 		},
 		{
 			"key": "refreshRate",
@@ -964,7 +967,8 @@
 				"watch"
 			],
 			"linksTo": "wireless",
-			"help": "Apple's own networking chip, such as N1."
+			"help": "Apple's own networking chip, such as N1.",
+			"nullable": true
 		},
 		{
 			"key": "ultraWidebandChip",
@@ -1321,7 +1325,7 @@
 				"All-in-One"
 			],
 			"better": "higher",
-			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists. 0 when only the remote has one, as on Apple TV 4K (3rd generation).",
+			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists. 0 when only the remote has one, as on Apple TV 4K (3rd gen).",
 			"allowNone": true
 		},
 		{
@@ -1659,7 +1663,7 @@
 		{
 			"key": "wirelessCharging",
 			"label": "Wireless Charging",
-			"type": "number",
+			"type": "wirelessCharging",
 			"scope": "device",
 			"section": "battery",
 			"level": "advanced",
@@ -1667,8 +1671,7 @@
 				"iphone"
 			],
 			"better": "higher",
-			"unit": "W",
-			"help": "Fastest wireless rate Apple quotes."
+			"help": "The wireless standard, and the fastest rate Apple quotes for it."
 		},
 		{
 			"key": "magSafe",
@@ -2220,7 +2223,8 @@
 				"ipad",
 				"watch"
 			],
-			"help": "iPads: what the Wi-Fi + Cellular model supports. Watches: what the GPS + Cellular model supports."
+			"help": "iPads: what the Wi-Fi + Cellular model supports. Watches: what the GPS + Cellular model supports.",
+			"nullable": true
 		},
 		{
 			"key": "thread",
@@ -2256,7 +2260,8 @@
 				"nano-SIM",
 				"eSIM"
 			],
-			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular cases take, which is eSIM; GPS cases have none."
+			"help": "iPads: what the Wi-Fi + Cellular model takes. Watches: what the GPS + Cellular cases take, which is eSIM; GPS cases have none.",
+			"nullable": true
 		},
 		{
 			"key": "gps",
@@ -2719,7 +2724,8 @@
 			"section": "overview",
 			"level": "simple",
 			"better": "lower",
-			"help": "Starting price on release for this case, with the cheapest band. Keyed by currency code."
+			"help": "Starting price on release for this case, with the cheapest band. Keyed by currency code.",
+			"nullable": true
 		},
 		{
 			"key": "cpuCores",

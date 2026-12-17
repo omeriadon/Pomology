@@ -108,23 +108,46 @@ struct ChipsView: View {
 			.scrollContentBackground(.hidden)
 			.listStyle(.inset)
 			.toolbarTitleView("Chips")
+			.toolbar {
+				ToolbarItem(placement: .primaryAction) {
+					ChipFilterMenu()
+				}
+			}
 	}
 }
 
 private struct ChipSectionsList: View {
 	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
 	let selection: Binding<Route?>?
 
 	var body: some View {
+		let kinds = browser.visibleChipKinds
 		if let selection {
 			PromptList(selection: selection) {
-				partSections(Part.Kind.chipKinds, in: catalogue, selectable: true)
+				partSections(kinds, in: catalogue, selectable: true)
 			}
 		} else {
 			List {
-				partSections(Part.Kind.chipKinds, in: catalogue, selectable: false)
+				partSections(kinds, in: catalogue, selectable: false)
 			}
 		}
+	}
+}
+
+/// Picks which classes of chip the Chips list shows. Only classes the catalogue has are offered.
+private struct ChipFilterMenu: View {
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+
+	var body: some View {
+		@Bindable var browser = browser
+		KindFilterMenu(
+			heading: "Kind",
+			kinds: Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty },
+			title: \.title,
+			selection: $browser.chipKinds
+		)
 	}
 }
 
@@ -169,7 +192,7 @@ struct AccessoryCategoryView: View {
 		.toolbar {
 			if kind.sidebarKind == .keyboard {
 				ToolbarItem(placement: .primaryAction) {
-					InputFilterMenu(inputs: $inputs)
+					KindFilterMenu(heading: "Kind", kinds: Part.InputKind.allCases, title: \.title, selection: $inputs)
 				}
 			}
 		}
@@ -184,132 +207,47 @@ struct AccessoryCategoryView: View {
 	}
 }
 
-/// Picks which kinds of input device the list shows.
-private struct InputFilterMenu: View {
-	@Binding var inputs: Set<Part.InputKind>
-
-	var body: some View {
-		Menu {
-			Section("Kind") {
-				ForEach(Part.InputKind.allCases) { input in
-					Toggle(input.title, isOn: membership(of: input))
-				}
-			}
-			if !inputs.isEmpty {
-				Divider()
-				Button("Clear Filters", systemImage: "xmark", role: .destructive) { inputs = [] }
-			}
-		} label: {
-			Label("Filter", systemImage: inputs.isEmpty ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill")
-		}
-		#if os(iOS)
-		.menuActionDismissBehavior(.disabled)
-		#endif
-	}
-
-	private func membership(of input: Part.InputKind) -> Binding<Bool> {
-		Binding {
-			inputs.contains(input)
-		} set: { isOn in
-			if isOn { inputs.insert(input) } else { inputs.remove(input) }
-		}
-	}
-}
-
 struct PartView: View {
 	@Environment(\.catalogue) private var catalogue
 	let part: Part
 
 	var body: some View {
-		let usedEntries = catalogue.devices(using: part)
-		ScrollView {
-			VStack(alignment: .leading, spacing: 30) {
-				if let chart = part.chart {
-					BandFamilyView(part: part, chart: chart)
-						.id(part.id)
-				} else {
-					VStack(alignment: .leading, spacing: 12) {
-						if Part.Kind.chipKinds.contains(part.type) {
-							ChipArtwork(name: part.name, height: 150)
-								.padding(.bottom, 10)
-							Text(part.name)
-								.font(.largeTitle.bold())
-								.accessibilityAddTraits(.isHeader)
-						} else {
-							Label { Text(part.name) } icon: { part.type.icon }
-								.font(.largeTitle.bold())
-								.accessibilityAddTraits(.isHeader)
-						}
-						Text(part.summary)
-							.fontDesign(.serif)
-							.lineSpacing(4)
-						if let finishes = part.finishes {
-							let names = finishes.map(\.name)
-							Text(names.joined(separator: "  ·  "))
-								.font(.subheadline)
-								.foregroundStyle(.secondary)
-								.accessibilityLabel("Colours: \(names.formatted())")
-						}
+		Group {
+			if let chart = part.chart {
+				// Band families are their own design: a heading, then a grid of photos in a wider column.
+				ScrollView {
+					VStack(alignment: .leading, spacing: 30) {
+						BandFamilyView(part: part, chart: chart)
+							.id(part.id)
+						details
 					}
-
-					if let images = part.images, !images.isEmpty {
-						LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 14)], spacing: 14) {
-							ForEach(images) { image in
-								VStack(spacing: 6) {
-									if let asset = image.asset {
-										Image(asset, bundle: PomologyAssets.bundle(for: asset))
-											.resizable()
-											.scaledToFit()
-									} else {
-										part.type.image
-											.resizable()
-											.scaledToFit()
-											.foregroundStyle(.secondary)
-									}
-									if let finish = image.finish {
-										Text(finish)
-											.font(.caption)
-											.foregroundStyle(.secondary)
-											.lineLimit(1)
-									}
-								}
-								.frame(height: 150)
-							}
+					.frame(maxWidth: 960, alignment: .leading)
+					.padding(20)
+					.frame(maxWidth: .infinity)
+				}
+				.returnsToTop(for: part.id)
+				.toolbarTitleView(part.name)
+			} else {
+				ScrollView {
+					VStack(spacing: 30) {
+						header
+						VStack(alignment: .leading, spacing: 30) {
+							Text(part.summary)
+								.fontDesign(.serif)
+								.lineSpacing(4)
+							gallery
+							details
 						}
+						.frame(maxWidth: 680, alignment: .leading)
+						.padding(.horizontal, 20)
+						.frame(maxWidth: .infinity)
 					}
+					.padding(.bottom, 20)
 				}
-
-				if !part.specs.isEmpty {
-					SpecRows(rows: rows(part.specs, prefix: part.id))
-				}
-				ForEach(part.variants ?? []) { variant in
-					VStack(alignment: .leading, spacing: 6) {
-						Text("\(variant.name) Version").font(.headline)
-						SpecRows(rows: rows(variant.specs, prefix: variant.id))
-					}
-				}
-
-				if !usedEntries.isEmpty {
-					linkList("Used In", usedInLinks(for: usedEntries))
-				}
-				if let previous = part.predecessor.flatMap({ catalogue.parts[$0] }) {
-					linkList("Replaced", [(previous.name, .part(previous.id))])
-				}
-				let successors = catalogue.parts.values.filter { $0.predecessor == part.id }.sorted { $0.name < $1.name }
-				if !successors.isEmpty {
-					linkList("Replaced By", successors.map { ($0.name, .part($0.id)) })
-				}
-				if !siblings.isEmpty {
-					linkList("Same Generation", siblings.map { ($0.name, .part($0.id)) })
-				}
+				.detailHeaderScroll()
+				.returnsToTop(for: part.id)
 			}
-			// Band families are a grid of photos, which suits a wider column.
-			.frame(maxWidth: part.chart == nil ? 680 : 960, alignment: .leading)
-			.padding(20)
-			.frame(maxWidth: .infinity)
 		}
-		.returnsToTop(for: part.id)
-		.toolbarTitleView(part.name)
 		.toolbar {
 			if part.isAccessory, part.type != .band {
 				ToolbarItemGroup(placement: .primaryAction) {
@@ -317,6 +255,86 @@ struct PartView: View {
 					BookmarkButton(item: part)
 				}
 			}
+		}
+	}
+
+	private var header: some View {
+		DetailHeader(title: part.name, finishes: part.finishes?.map(\.name) ?? []) {
+			if Part.Kind.chipKinds.contains(part.type) {
+				ChipArtwork(name: part.name, height: 150)
+			} else {
+				PartArt(part: part)
+					// A symbol standing in for a photo would be huge at full size.
+					.padding(part.imageAsset == nil ? 80 : 0)
+			}
+		} subtitle: {
+			if let previous {
+				RouteLink(route: .part(previous.id)) {
+					Text("Replaced \(previous.name)")
+				}
+			}
+		}
+	}
+
+	private var previous: Part? {
+		part.predecessor.flatMap { catalogue.parts[$0] }
+	}
+
+	/// Every photo, when there's more than the one the header shows.
+	@ViewBuilder private var gallery: some View {
+		if let images = part.images, images.count > 1 {
+			LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 14)], spacing: 14) {
+				ForEach(images) { image in
+					VStack(spacing: 6) {
+						if let asset = image.asset {
+							Image(asset, bundle: PomologyAssets.bundle(for: asset))
+								.resizable()
+								.scaledToFit()
+						} else {
+							part.type.image
+								.resizable()
+								.scaledToFit()
+								.foregroundStyle(.secondary)
+						}
+						if let finish = image.finish {
+							Text(finish)
+								.font(.caption)
+								.foregroundStyle(.secondary)
+								.lineLimit(1)
+						}
+					}
+					.frame(height: 150)
+				}
+			}
+		}
+	}
+
+	/// What follows the top of the page: specs, then links to everything related.
+	@ViewBuilder private var details: some View {
+		let usedEntries = catalogue.devices(using: part)
+		if !part.specs.isEmpty {
+			SpecRows(rows: rows(part.specs, prefix: part.id))
+		}
+		ForEach(part.variants ?? []) { variant in
+			VStack(alignment: .leading, spacing: 6) {
+				Text("\(variant.name) Version").font(.headline)
+				SpecRows(rows: rows(variant.specs, prefix: variant.id))
+			}
+		}
+
+		if !usedEntries.isEmpty {
+			linkList("Used In", usedInLinks(for: usedEntries))
+		}
+		// A band family has no header link, so it lists what it replaced here.
+		if part.chart != nil, let previous {
+			linkList("Replaced", [(previous.name, .part(previous.id))])
+		}
+		let successors = catalogue.parts.values.filter { $0.predecessor == part.id }.sorted { $0.name < $1.name }
+		if !successors.isEmpty {
+			linkList("Replaced By", successors.map { ($0.name, .part($0.id)) })
+		}
+		if !siblings.isEmpty {
+			linkList("Same Generation", siblings.map { ($0.name, .part($0.id)) })
 		}
 	}
 
