@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The More section of the wide iPad sidebar: Events, Settings and About. Narrow windows reach them from All, the Mac from its menu bar.
+/// The More section of the wide iPad sidebar: Events, Beta Timelines, Settings and About. Narrow windows reach them from All, the Mac from its menu bar.
 struct MoreView: View {
 	var selection: Binding<Route?>
 
@@ -8,6 +8,8 @@ struct MoreView: View {
 		PromptList(selection: selection) {
 			Label("Events", image: AppTab.eventsSymbol)
 				.pickable(Route.events)
+			Label("Beta Timelines", systemImage: AppTab.betasSymbol)
+				.pickable(Route.betas)
 			Label("Settings", systemImage: "gearshape")
 				.pickable(Route.settings)
 			Label("About", systemImage: "info.circle")

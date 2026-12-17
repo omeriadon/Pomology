@@ -20,6 +20,7 @@ extension AppTab {
 			case let .accessory(kind): kind.title
 			case .collection: "Collection"
 			case .events: "Events"
+			case .betas: "Beta Timelines"
 			case .settings: "Settings"
 			case .about: "About"
 		}
@@ -27,6 +28,8 @@ extension AppTab {
 
 	/// Our own symbol, from the asset catalogue rather than the system's.
 	static let eventsSymbol = "apple.logo.tvscreen"
+
+	static let betasSymbol = "testtube.2"
 
 	@MainActor func symbol(in catalogue: Catalogue) -> String {
 		switch self {
@@ -36,6 +39,7 @@ extension AppTab {
 			case let .accessory(kind): kind.symbol
 			case .collection: "books.vertical"
 			case .events: Self.eventsSymbol
+			case .betas: Self.betasSymbol
 			case .settings: "gearshape"
 			case .about: "info.circle"
 		}
@@ -103,7 +107,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .settings, .about]),
+			TabSection(title: "More", tabs: [.events, .betas, .settings, .about]),
 		]
 	}
 }
@@ -130,6 +134,7 @@ struct TabScreen: View {
 			case let .accessory(kind): AccessoryCategoryView(kind: kind)
 			case .collection: CollectionView()
 			case .events: EventsView()
+			case .betas: BetasView()
 			case .settings: SettingsView()
 			case .about: AboutView()
 		}

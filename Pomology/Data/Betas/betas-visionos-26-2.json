@@ -1,0 +1,135 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-visionos-26-2",
+	"platform": "visionOS",
+	"major": 26,
+	"minor": 2,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "23N5279e",
+			"date": "2025-11-05",
+			"note": "The Apple Wiki lists it on 4 November in the US. Apple usually posts betas at 10 am Pacific, which would be 5 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23N5279e"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "4 November 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Draw with spatial styluses like Logitech Muse in Notes, Freeform and PencilKit",
+					"symbol": "pencil.tip",
+					"source": "owner"
+				},
+				{
+					"text": "Freeform has tables",
+					"symbol": "tablecells",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "23N5285d",
+			"date": "2025-11-13",
+			"note": "The Apple Wiki lists it on 12 November in the US. Apple usually posts betas at 10 am Pacific, which would be 13 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23N5285d"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "12 November 2025"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "23N5296b",
+			"date": "2025-11-19",
+			"note": "The Apple Wiki lists it on 18 November in the US. Apple usually posts betas at 10 am Pacific, which would be 19 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23N5296b"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "18 November 2025"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23N301",
+			"date": "2025-12-04",
+			"note": "The Apple Wiki lists it on 3 December in the US. Apple usually posts betas at 10 am Pacific, which would be 4 December in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23N301"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "3 December 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23N301",
+			"date": "2025-12-13",
+			"note": "Apple released it on 12 December in the US, which was 13 December in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-releases",
+					"quote": "23N301"
+				},
+				{
+					"source": "apple-security",
+					"quote": "visionOS 26.2"
+				},
+				{
+					"source": "apple-security",
+					"quote": "12 Dec 2025"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wiki-betas": {
+			"title": "Beta Firmware/Apple Vision/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Apple_Vision/26.x",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"wiki-releases": {
+			"title": "Firmware/Apple Vision/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/Apple_Vision/26.x",
+			"checked": "2026-12-17"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/100100",
+			"checked": "2026-12-17"
+		}
+	}
+}

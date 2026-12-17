@@ -1,0 +1,188 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-macos-26-4",
+	"platform": "macOS",
+	"major": 26,
+	"minor": 4,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "25E5207k",
+			"date": "2026-02-17",
+			"note": "The Apple Wiki lists it on 16 February in the US. Apple usually posts betas at 10 am Pacific, which would be 17 February in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25E5207k"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "16 February 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Safari's compact tab bar returns",
+					"symbol": "safari",
+					"source": "owner"
+				},
+				{
+					"text": "A battery charge limit slider, also in Shortcuts",
+					"symbol": "battery.75",
+					"source": "owner"
+				},
+				{
+					"text": "An Urgent smart list in Reminders",
+					"symbol": "checklist",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "25E5218f",
+			"date": "2026-02-24",
+			"note": "The Apple Wiki lists it on 23 February in the US. Apple usually posts betas at 10 am Pacific, which would be 24 February in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25E5218f"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "23 February 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Encrypted RCS testing with Android",
+					"symbol": "message",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "25E5223i",
+			"date": "2026-03-04",
+			"note": "The Apple Wiki lists it on 3 March in the US. Apple usually posts betas at 10 am Pacific, which would be 4 March in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25E5223i"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "3 March 2026"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 4,
+			"build": "25E5233c",
+			"date": "2026-03-10",
+			"note": "The Apple Wiki lists it on 9 March in the US. Apple usually posts betas at 10 am Pacific, which would be 10 March in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25E5233c"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "9 March 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "New emoji, including a trombone, treasure chest, orca, Bigfoot and landslide",
+					"symbol": "face.smiling",
+					"source": "owner"
+				},
+				{
+					"text": "Rosetta warnings when opening Intel apps",
+					"symbol": "exclamationmark.triangle",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "25E241",
+			"date": "2026-03-19",
+			"note": "The Apple Wiki lists it on 18 March in the US. Apple usually posts betas at 10 am Pacific, which would be 19 March in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25E241"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "18 March 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "25E246",
+			"date": "2026-03-25",
+			"note": "Apple released it on 24 March in the US, which was 25 March in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-releases",
+					"quote": "25E246"
+				},
+				{
+					"source": "apple-security",
+					"quote": "macOS Tahoe 26.4"
+				},
+				{
+					"source": "apple-security",
+					"quote": "24 Mar 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "AirPods Max 2 support",
+					"symbol": "airpodsmax",
+					"source": "owner"
+				},
+				{
+					"text": "Family purchase sharing with your own payment method",
+					"symbol": "person.3",
+					"source": "owner"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wiki-betas": {
+			"title": "Beta Firmware/Mac/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/26.x",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"wiki-releases": {
+			"title": "Firmware/Mac/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/Mac/26.x",
+			"checked": "2026-12-17"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/100100",
+			"checked": "2026-12-17"
+		}
+	}
+}

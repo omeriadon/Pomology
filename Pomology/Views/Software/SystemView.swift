@@ -14,6 +14,7 @@ struct SystemView: View {
 			currentDeviceID: catalogue.currentDevice?.id
 		)
 		let families = catalogue.supportedFamilies(for: system)
+		let betas = catalogue.betaTimelines(for: system)
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 30) {
 				header
@@ -63,6 +64,17 @@ struct SystemView: View {
 									}
 								}
 								if family != families.last { Divider() }
+							}
+						}
+					}
+				}
+
+				if !betas.isEmpty {
+					titled("Betas") {
+						VStack(alignment: .leading, spacing: 0) {
+							ForEach(betas) { timeline in
+								BetaTimelineRow(timeline: timeline)
+								if timeline != betas.last { Divider() }
 							}
 						}
 					}

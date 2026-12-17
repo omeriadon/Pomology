@@ -1,0 +1,190 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-tvos-27-3",
+	"platform": "tvOS",
+	"major": 27,
+	"minor": 3,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "24K5286g",
+			"date": "2026-11-04",
+			"note": "Apple lists it on 3 November in the US, at 10 am Pacific, which was 4 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta1",
+					"quote": "tvOS 27.3 beta (24K5286g)"
+				},
+				{
+					"source": "beta1",
+					"quote": "November 3, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Siri AI speaks French, Japanese, Korean, Portuguese and Spanish",
+					"symbol": "translate",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "24K5298d",
+			"date": "2026-11-17",
+			"note": "Apple lists it on 16 November in the US, at 10 am Pacific, which was 17 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta2",
+					"quote": "tvOS 27.3 beta 2 (24K5298d)"
+				},
+				{
+					"source": "beta2",
+					"quote": "November 16, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Siri AI works on Apple TV 4K (2nd and 3rd generation)",
+					"symbol": "apple.intelligence",
+					"source": "owner",
+					"devices": [
+						"apple-tv-4k-2nd-generation",
+						"apple-tv-4k-3rd-generation"
+					]
+				},
+				{
+					"text": "The Apple TV app has a Video Podcasts section, synced with Podcasts",
+					"symbol": "tv",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "24K5307a",
+			"date": "2026-12-01",
+			"note": "Apple lists it on 30 November in the US, at 10 am Pacific, which was 1 December in Australia.",
+			"evidence": [
+				{
+					"source": "beta3",
+					"quote": "tvOS 27.3 beta 3 (24K5307a)"
+				},
+				{
+					"source": "beta3",
+					"quote": "November 30, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Bug fixes and polish before the release candidate",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "24K311",
+			"date": "2026-12-08",
+			"note": "Apple lists it on 7 December in the US, at 10 am Pacific, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "tvOS 27.3 RC (24K311)"
+				},
+				{
+					"source": "rc",
+					"quote": "December 7, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "New TV and Movies Aerials from Foundation, Prehistoric Planet and Ted Lasso, and Peru and Nazca landscapes",
+					"symbol": "sparkles.tv",
+					"source": "owner"
+				},
+				{
+					"text": "The Snoopy and Woodstock screen savers have sound effects, with an on and off switch",
+					"symbol": "speaker.wave.2",
+					"source": "owner"
+				},
+				{
+					"text": "The Photos screen saver has style controls",
+					"symbol": "photo",
+					"source": "owner"
+				},
+				{
+					"text": "Fitness+ can build home workout and Gym Strength plans on Apple TV, confirmed on iPhone",
+					"symbol": "figure.strengthtraining.traditional",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24K312",
+			"date": "2026-12-15",
+			"note": "Apple lists it on 14 December in the US, at 10 am Pacific, which was 15 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "tvOS 27.3 (24K312)"
+				},
+				{
+					"source": "release",
+					"quote": "December 14, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "74 security fixes, including an app privilege escalation flaw, and final bug fixes",
+					"symbol": "lock.shield",
+					"source": "owner"
+				}
+			]
+		}
+	],
+	"sources": {
+		"beta1": {
+			"title": "tvOS 27.3 beta (24K5286g)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261103d/",
+			"checked": "2026-12-17"
+		},
+		"beta2": {
+			"title": "tvOS 27.3 beta 2 (24K5298d)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261116d/",
+			"checked": "2026-12-17"
+		},
+		"beta3": {
+			"title": "tvOS 27.3 beta 3 (24K5307a)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261130c/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "tvOS 27.3 RC (24K311)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261207d/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "tvOS 27.3 (24K312)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261214d/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}

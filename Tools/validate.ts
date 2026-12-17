@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "upcomingEvent"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -74,6 +74,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		// Predictions have no sources or evidence, so checkEvents covers all of them.
 		if (f.kind === "upcomingEvent") continue;
+
+		// Beta timelines have no specs, so checkBetas covers them.
+		if (f.kind === "betaTimeline") continue;
 
 		const checkEvidence = (where: string, evidence: Json[]) => {
 			for (const e of evidence) {
@@ -201,6 +204,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkSystems(entries, errors);
 	checkVariantGroups(entries, errors);
 	checkEvents(entries, byID, errors);
+	checkBetas(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -619,6 +623,52 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 	}
 }
 
+/** The platforms the catalogue has operating systems for. A beta timeline on one of them belongs to its system. */
+const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS"];
+
+/** A beta timeline's builds are in order, cite their sources, and belong to an operating system in the catalogue. */
+function checkBetas(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	for (const [path, f] of entries) {
+		if (f.kind !== "betaTimeline") continue;
+		const fail = (message: string) => errors.push(`${path}: ${message}`);
+		const expected = `betas-${f.platform.toLowerCase()}-${f.major}-${f.minor}`;
+		if (f.id !== expected) fail(`id must be "${expected}"`);
+		const sources = f.sources ?? {};
+		for (const [id, s] of Object.entries<Json>(sources)) {
+			const host = new URL(s.url).hostname;
+			const isApple = host === "apple.com" || host.endsWith(".apple.com");
+			if (isApple !== (s.publisher === "Apple")) fail(`source "${id}" has the wrong publisher for ${host}`);
+		}
+		const real = f.builds.filter((b: Json) => !b.predicted);
+		if (real.length && systemPlatforms.includes(f.platform)) {
+			const system = `${f.platform.toLowerCase()}-${f.major}`;
+			if (byID.get(system)?.kind !== "system") fail(`no operating system called "${system}"`);
+		}
+		let sawPrediction = false;
+		let lastDate = "";
+		const seen = new Set<string>();
+		f.builds.forEach((b: Json, index: number) => {
+			const at = `build ${index + 1}`;
+			for (const e of b.evidence ?? []) if (!sources[e.source]) fail(`${at}: no source called "${e.source}"`);
+			for (const c of b.changes ?? []) {
+				if (!sources[c.source]) fail(`${at}: no source called "${c.source}"`);
+				for (const id of c.devices ?? []) if (byID.get(id)?.kind !== "device") fail(`${at}: no device called "${id}"`);
+			}
+			if (!b.predicted && (Number.isNaN(Date.parse(b.date)) || !new Date(b.date).toISOString().startsWith(b.date))) fail(`${at}: "${b.date}" isn't a valid date`);
+			const key = `${b.stage} ${b.number ?? 0} ${b.revision ?? 1}`;
+			if (seen.has(key)) fail(`${at}: the same build is listed twice`);
+			seen.add(key);
+			if (b.predicted) {
+				sawPrediction = true;
+				return;
+			}
+			if (sawPrediction) fail(`${at}: predicted builds come after every real one`);
+			if (b.date < lastDate) fail(`${at}: dated ${b.date}, before the build above it`);
+			lastDate = b.date;
+		});
+	}
+}
+
 function checkVariantGroups(entries: [string, Json][], errors: string[]) {
 	const groups = new Map<string, { path: string; device: Json }[]>();
 	for (const [path, f] of entries) {
@@ -657,6 +707,6 @@ if (import.meta.main) {
 		console.log(`${found.reduce((total, [, places]) => total + places.length, 0)} unknown values in ${found.length} properties`);
 	}
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
-	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${errors.length} errors`);
+	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${count("betaTimeline")} beta timelines, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
 }

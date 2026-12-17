@@ -1,0 +1,147 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-ipados-26-3",
+	"platform": "iPadOS",
+	"major": 26,
+	"minor": 3,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "23D5089e",
+			"date": "2025-12-16",
+			"note": "The Apple Wiki lists it on 15 December in the US. Apple usually posts betas at 10 am Pacific, which would be 16 December in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23D5089e"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "15 December 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Transfer to Android moves photos, messages, apps and more to an Android phone",
+					"symbol": "arrow.left.arrow.right",
+					"source": "owner"
+				},
+				{
+					"text": "Notification forwarding for third-party watches shows up briefly",
+					"symbol": "bell.badge",
+					"source": "owner"
+				},
+				{
+					"text": "A Weather wallpaper section with three designs",
+					"symbol": "cloud.sun",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "23D5103d",
+			"date": "2026-01-13",
+			"note": "The Apple Wiki lists it on 12 January in the US. Apple usually posts betas at 10 am Pacific, which would be 13 January in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23D5103d"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "12 January 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Groundwork for encrypted RCS",
+					"symbol": "message",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "23D5114d",
+			"date": "2026-01-27",
+			"note": "The Apple Wiki lists it on 26 January in the US. Apple usually posts betas at 10 am Pacific, which would be 27 January in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23D5114d"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "26 January 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23D125",
+			"date": "2026-02-05",
+			"note": "The Apple Wiki lists it on 4 February in the US. Apple usually posts betas at 10 am Pacific, which would be 5 February in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "23D125"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "4 February 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23D127",
+			"date": "2026-02-12",
+			"note": "Apple released it on 11 February in the US, which was 12 February in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-releases",
+					"quote": "23D127"
+				},
+				{
+					"source": "apple-security",
+					"quote": "iOS 26.3 and iPadOS 26.3"
+				},
+				{
+					"source": "apple-security",
+					"quote": "11 Feb 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wiki-betas": {
+			"title": "Beta Firmware/iPad/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Beta_Firmware/iPad/26.x",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"wiki-releases": {
+			"title": "Firmware/iPad/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPad/26.x",
+			"checked": "2026-12-17"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/100100",
+			"checked": "2026-12-17"
+		}
+	}
+}

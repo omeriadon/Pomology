@@ -25,13 +25,14 @@ struct CheckCatalogue {
 		}
 		for file in contents.unknown where relative(file, to: root).hasPrefix("Pomology/Data/") {
 			let path = relative(file, to: root)
-			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event or upcomingEvent")
+			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, upcomingEvent or betaTimeline")
 		}
 		errors += duplicates(in: contents.devices, id: \.id, name: \.name)
 		errors += duplicates(in: contents.parts.values.sorted { $0.id < $1.id }, id: \.id, name: \.name)
 		errors += duplicates(in: contents.systems, id: \.id, name: \.title)
 		errors += duplicates(in: contents.events, id: \.id, name: \.title)
 		errors += duplicates(in: contents.upcomingEvents, id: \.id, name: \.title)
+		errors += duplicates(in: contents.betaTimelines, id: \.id, name: \.title)
 		if contents.list.properties.isEmpty, contents.unreadable.isEmpty {
 			errors.append("No properties. The app would show no specs at all")
 		}
@@ -43,7 +44,7 @@ struct CheckCatalogue {
 		}
 
 		print("\(files.count) files checked, 0 errors")
-		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.upcomingEvents.count) predictions, \(contents.list.properties.count) properties")
+		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.list.properties.count) properties")
 	}
 }
 

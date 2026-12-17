@@ -11,6 +11,10 @@ nonisolated enum Route: Hashable, Codable {
 	case events
 	/// One event, past or predicted.
 	case event(String)
+	/// Every OS update's betas, by platform.
+	case betas
+	/// One OS update's betas, such as iOS 27.4.
+	case betaTimeline(String)
 	/// A list of every part of one kind: chips, accessories or watch bands.
 	case kind(Part.Kind)
 }
@@ -26,6 +30,8 @@ extension Route {
 			case .about: "root.about"
 			case .events: "root.events"
 			case let .event(id): "event.\(id)"
+			case .betas: "root.betas"
+			case let .betaTimeline(id): "betas.\(id)"
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
 		}
 	}
@@ -61,7 +67,7 @@ nonisolated struct OpenSheet: Codable, Hashable {
 
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
-	case devices, software, chips, collection, events, settings, about
+	case devices, software, chips, collection, events, betas, settings, about
 	case accessory(Part.Kind)
 
 	var id: Self { self }
@@ -74,6 +80,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .chips: "chips"
 			case .collection: "collection"
 			case .events: "events"
+			case .betas: "betas"
 			case .settings: "settings"
 			case .about: "about"
 			case let .accessory(kind): "accessory.\(kind.rawValue)"
@@ -81,7 +88,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .settings, .about].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -100,6 +107,9 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case chips
 	case accessory(Part.Kind)
 	case collection(CollectionSection)
+	/// The Mac's own sidebar items. Elsewhere these open from More.
+	case events
+	case betas
 	case more
 }
 
@@ -459,6 +469,10 @@ final class Browser {
 			case let .collection(section):
 				return library.devices(in: section, of: catalogue).first.map { .device($0.id) }
 					?? library.accessories(in: section, of: catalogue).first.map { .part($0.id) }
+			case .events:
+				return .events
+			case .betas:
+				return .betas
 			case .more:
 				return .settings
 		}
@@ -479,7 +493,9 @@ final class Browser {
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline):
+				return true
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline):
 				return true
 			default:
 				return false
@@ -509,7 +525,19 @@ final class Browser {
 				guard let part = catalogue.parts[id] else { return nil }
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type.sidebarKind)
 				return current == column ? nil : column
-			case .settings, .about, .events, .event:
+			case .events, .event:
+				#if os(macOS)
+					return current == .events ? nil : .events
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .betas, .betaTimeline:
+				#if os(macOS)
+					return current == .betas ? nil : .betas
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .settings, .about:
 				return current == .more ? nil : .more
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)

@@ -807,3 +807,60 @@ test("a prediction can be a quarter, half or year", () => {
 test("an upcoming event needs no sources", () => {
 	expect(errorsWithEvents(() => {})).not.toContain("upcoming-2027-09");
 });
+
+// Beta timelines. The fixture is copied from the real iOS one, so these don't depend on what it lists later.
+const betas = "Pomology/Data/Betas/betas-ios-27-4.json";
+
+function errorsAfterBetas(change: (timeline: any) => void) {
+	const files = structuredClone(original);
+	const timeline = files[betas];
+	change(timeline);
+	// A new id needs its own file name.
+	delete files[betas];
+	files[`Pomology/Data/Betas/${timeline.id}.json`] = timeline;
+	return validate(files).errors.join("\n");
+}
+
+const prediction = { stage: "developerBeta", number: 9, date: "2027-Q1", predicted: true, expected: "Emoji 18." };
+
+const betaMistakes: [string, (t: any) => void, string][] = [
+	["id that doesn't match the version", (t) => (t.minor = 5), 'id must be "betas-ios-27-5"'],
+	["change limited to an unknown device", (t) => t.builds[0].changes[0].devices = ["iphone-99"], 'no device called "iphone-99"'],
+	["system that isn't in the catalogue", (t) => {
+		t.id = "betas-ios-99-4";
+		t.major = 99;
+	}, 'no operating system called "ios-99"'],
+	["beta without a number", (t) => delete t.builds[0].number, "number"],
+	["release with a number", (t) => (t.builds[0].stage = "release"), "must NOT be valid"],
+	["build without evidence", (t) => delete t.builds[0].evidence, "evidence"],
+	["change without a listed source", (t) => (t.builds[0].changes[0].source = "nope"), 'no source called "nope"'],
+	["impossible date", (t) => (t.builds[0].date = "2026-02-31"), "isn't a valid date"],
+	["builds out of order", (t) => t.builds.push({ ...t.builds[0], number: 2, date: "2026-12-01" }), "before the build above it"],
+	["the same beta twice", (t) => t.builds.push({ ...t.builds[0] }), "listed twice"],
+	["real build after a prediction", (t) => t.builds.unshift(prediction), "after every real one"],
+	["prediction with a quarter and evidence", (t) => t.builds.push({ ...prediction, evidence: t.builds[0].evidence }), "must NOT be valid"],
+	["prediction with a bad date", (t) => t.builds.push({ ...prediction, date: "2027-13" }), "must match pattern"],
+	["real build with an expectation", (t) => (t.builds[0].expected = "Emoji 18."), "must NOT be valid"],
+];
+
+for (const [name, change, message] of betaMistakes) {
+	test(`catches ${name}`, () => expect(errorsAfterBetas(change)).toContain(message));
+}
+
+test("a predicted build needs no build number or evidence", () => {
+	expect(errorsAfterBetas((t) => {
+		t.expected = "More Apple Intelligence features.";
+		t.builds.push(prediction, { stage: "release", date: "2027", predicted: true });
+	})).toBe("");
+});
+
+test("a whole predicted update needs no sources or system", () => {
+	expect(errorsAfterBetas((t) => {
+		t.id = "betas-ios-28-0";
+		t.major = 28;
+		t.minor = 0;
+		t.expected = "A redesign.";
+		t.builds = [{ stage: "developerBeta", number: 1, date: "2027-06", predicted: true }];
+		delete t.sources;
+	})).toBe("");
+});

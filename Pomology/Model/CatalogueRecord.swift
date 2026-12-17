@@ -10,6 +10,7 @@ nonisolated enum CatalogueRecord: Sendable {
 	case system(OperatingSystem)
 	case event(PastEvent)
 	case upcomingEvent(UpcomingEvent)
+	case betaTimeline(BetaTimeline)
 	/// A file with no kind, or one the app doesn't know. The app leaves it out.
 	case other
 
@@ -22,6 +23,7 @@ nonisolated enum CatalogueRecord: Sendable {
 			case "system": return try .system(decoder.decode(OperatingSystem.self, from: data))
 			case "event": return try .event(decoder.decode(PastEvent.self, from: data))
 			case "upcomingEvent": return try .upcomingEvent(decoder.decode(UpcomingEvent.self, from: data))
+			case "betaTimeline": return try .betaTimeline(decoder.decode(BetaTimeline.self, from: data))
 			default: return .other
 		}
 	}

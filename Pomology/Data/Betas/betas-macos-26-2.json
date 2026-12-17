@@ -1,0 +1,159 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-macos-26-2",
+	"platform": "macOS",
+	"major": 26,
+	"minor": 2,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "25C5031i",
+			"date": "2025-11-07",
+			"note": "The Apple Wiki lists it on 6 November in the US. Apple usually posts betas at 10 am Pacific, which would be 7 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25C5031i"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "6 November 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Edge Light lights you up on video calls",
+					"symbol": "lightbulb",
+					"source": "owner"
+				},
+				{
+					"text": "160 MHz channels on Wi-Fi 6E Macs",
+					"symbol": "wifi",
+					"source": "owner"
+				},
+				{
+					"text": "Podcasts makes chapters, and Freeform has tables",
+					"symbol": "tablecells",
+					"source": "owner"
+				},
+				{
+					"text": "Urgent reminders",
+					"symbol": "alarm",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "25C5037j",
+			"date": "2025-11-13",
+			"note": "The Apple Wiki lists it on 12 November in the US. Apple usually posts betas at 10 am Pacific, which would be 13 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25C5037j"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "12 November 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Bouncier menus, and Games can filter its library",
+					"symbol": "gamecontroller",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "25C5048a",
+			"date": "2025-11-18",
+			"note": "The Apple Wiki lists it on 17 November in the US. Apple usually posts betas at 10 am Pacific, which would be 18 November in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25C5048a"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "17 November 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "AirDrop codes for sharing with people who aren't contacts, valid for 30 days",
+					"symbol": "airplayaudio",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "25C56",
+			"date": "2025-12-04",
+			"note": "The Apple Wiki lists it on 3 December in the US. Apple usually posts betas at 10 am Pacific, which would be 4 December in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-betas",
+					"quote": "25C56"
+				},
+				{
+					"source": "wiki-betas",
+					"quote": "3 December 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "25C56",
+			"date": "2025-12-13",
+			"note": "Apple released it on 12 December in the US, which was 13 December in Australia.",
+			"evidence": [
+				{
+					"source": "wiki-releases",
+					"quote": "25C56"
+				},
+				{
+					"source": "apple-security",
+					"quote": "macOS Tahoe 26.2"
+				},
+				{
+					"source": "apple-security",
+					"quote": "12 Dec 2025"
+				}
+			]
+		}
+	],
+	"sources": {
+		"wiki-betas": {
+			"title": "Beta Firmware/Mac/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/26.x",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"wiki-releases": {
+			"title": "Firmware/Mac/26.x",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/Mac/26.x",
+			"checked": "2026-12-17"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/100100",
+			"checked": "2026-12-17"
+		}
+	}
+}

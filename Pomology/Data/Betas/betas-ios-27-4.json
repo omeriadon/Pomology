@@ -1,0 +1,87 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-ios-27-4",
+	"platform": "iOS",
+	"major": 27,
+	"minor": 4,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "24D5036h",
+			"date": "2026-12-16",
+			"note": "Apple lists it on 15 December in the US, at 10 am Pacific, which was 16 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "iOS 27.4 beta (24D5036h)"
+				},
+				{
+					"source": "release",
+					"quote": "December 15, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Safari can search with an image, from a new photo or one you pick, when Google is the search engine",
+					"symbol": "camera.viewfinder",
+					"source": "owner"
+				},
+				{
+					"text": "Siri's expressive voices support more English accents, including Australian, Irish and South African",
+					"symbol": "waveform",
+					"source": "owner"
+				},
+				{
+					"text": "iPhone Duo's wallpaper can be dynamic, switching between Star White and Night Sky with dark mode",
+					"symbol": "circle.lefthalf.filled",
+					"source": "owner"
+				},
+				{
+					"text": "Apple Music and the App Store have code hinting at AI search features",
+					"symbol": "magnifyingglass",
+					"source": "owner"
+				},
+				{
+					"text": "Selfie mode in Apple Music Sing works with more songs",
+					"symbol": "music.mic",
+					"source": "owner",
+					"devices": [
+						"iphone-16-pro",
+						"iphone-16-pro-max",
+						"iphone-17",
+						"iphone-17-pro",
+						"iphone-17-pro-max",
+						"iphone-air",
+						"iphone-18-pro",
+						"iphone-18-pro-max",
+						"iphone-duo"
+					]
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"date": "2027-01-13",
+			"predicted": true,
+			"note": "Expected the week of 11 January, normally the Tuesday in the US, which is Wednesday in Australia.",
+			"expected": "Emoji 18, and the agentic password fixing Apple promised at WWDC."
+		}
+	],
+	"sources": {
+		"release": {
+			"title": "iOS 27.4 beta (24D5036h)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261215f/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}

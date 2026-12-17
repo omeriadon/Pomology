@@ -1,0 +1,241 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "betaTimeline.schema.json",
+	"title": "Beta timeline",
+	"description": "Every beta, release candidate and release of one update of one platform, such as iOS 27.4. Each platform has its own file, even when Apple ships the same build to several.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "betaTimeline"
+		},
+		"id": {
+			"description": "`betas-`, the platform in lower case and the version, such as betas-ios-27-4. It's also the file name.",
+			"type": "string",
+			"pattern": "^betas-(ios|ipados|macos|tvos|visionos|watchos)-[0-9]+-[0-9]+$"
+		},
+		"platform": {
+			"enum": [
+				"iOS",
+				"iPadOS",
+				"macOS",
+				"tvOS",
+				"visionOS",
+				"watchOS"
+			]
+		},
+		"major": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "The major version, such as 27. The timeline belongs to that version's operating system, where the catalogue has it."
+		},
+		"minor": {
+			"type": "integer",
+			"minimum": 0,
+			"description": "The update, such as 4 for 27.4. A major version's first release is 0."
+		},
+		"expected": {
+			"description": "A prediction, written by hand: one sentence on what the update is expected to bring.",
+			"type": "string",
+			"minLength": 1
+		},
+		"builds": {
+			"description": "Oldest first. Predicted builds come after every real one.",
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"$ref": "#/$defs/build"
+			}
+		},
+		"sources": {
+			"$ref": "common.schema.json#/$defs/sources"
+		}
+	},
+	"required": [
+		"kind",
+		"id",
+		"platform",
+		"major",
+		"minor",
+		"builds"
+	],
+	"additionalProperties": false,
+	"$defs": {
+		"build": {
+			"type": "object",
+			"properties": {
+				"stage": {
+					"enum": [
+						"developerBeta",
+						"publicBeta",
+						"releaseCandidate",
+						"release"
+					]
+				},
+				"number": {
+					"description": "Which beta or release candidate it is, such as 2 for beta 2. Apple's first release candidate has no number.",
+					"type": "integer",
+					"minimum": 1
+				},
+				"revision": {
+					"description": "A second build of the same beta, which Apple calls v2.",
+					"type": "integer",
+					"minimum": 2
+				},
+				"build": {
+					"description": "Apple's build number, such as 24D5036h.",
+					"type": "string",
+					"pattern": "^[0-9]+[A-Z][0-9]+[a-z]?$"
+				},
+				"date": {
+					"description": "The date in Australia. A prediction can give a month (2027-01), a quarter (2027-Q1), a half (2027-H1) or a year (2027) instead."
+				},
+				"predicted": {
+					"description": "A prediction, written by hand. It needs no build number or evidence.",
+					"const": true
+				},
+				"note": {
+					"type": "string",
+					"minLength": 1
+				},
+				"expected": {
+					"description": "For a prediction, what the build is expected to bring, in a sentence.",
+					"type": "string",
+					"minLength": 1
+				},
+				"evidence": {
+					"$ref": "common.schema.json#/$defs/evidence"
+				},
+				"changes": {
+					"description": "What changed since the previous build, in a few words each.",
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/change"
+					}
+				}
+			},
+			"required": [
+				"stage",
+				"date"
+			],
+			"additionalProperties": false,
+			"allOf": [
+				{
+					"if": {
+						"properties": {
+							"stage": {
+								"enum": [
+									"developerBeta",
+									"publicBeta"
+								]
+							}
+						}
+					},
+					"then": {
+						"required": [
+							"number"
+						]
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"stage": {
+								"const": "release"
+							}
+						}
+					},
+					"then": {
+						"not": {
+							"required": [
+								"number"
+							]
+						}
+					}
+				},
+				{
+					"if": {
+						"required": [
+							"predicted"
+						]
+					},
+					"then": {
+						"properties": {
+							"date": {
+								"type": "string",
+								"pattern": "^\\d{4}(-(0[1-9]|1[0-2]|Q[1-4]|H[12])|-\\d{2}-\\d{2})?$"
+							}
+						},
+						"not": {
+							"anyOf": [
+								{
+									"required": [
+										"evidence"
+									]
+								},
+								{
+									"required": [
+										"changes"
+									]
+								}
+							]
+						}
+					},
+					"else": {
+						"properties": {
+							"date": {
+								"$ref": "common.schema.json#/$defs/date"
+							}
+						},
+						"required": [
+							"build",
+							"evidence"
+						],
+						"not": {
+							"required": [
+								"expected"
+							]
+						}
+					}
+				}
+			]
+		},
+		"change": {
+			"type": "object",
+			"properties": {
+				"text": {
+					"type": "string",
+					"minLength": 1
+				},
+				"symbol": {
+					"description": "An SF Symbol.",
+					"type": "string",
+					"minLength": 1
+				},
+				"source": {
+					"description": "The source, from the file's `sources`, that reports it.",
+					"type": "string",
+					"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+				},
+				"devices": {
+					"description": "The catalogue devices it's limited to, when it isn't on every device that runs the update.",
+					"type": "array",
+					"minItems": 1,
+					"uniqueItems": true,
+					"items": {
+						"$ref": "common.schema.json#/$defs/id"
+					}
+				}
+			},
+			"required": [
+				"text",
+				"symbol",
+				"source"
+			],
+			"additionalProperties": false
+		}
+	}
+}

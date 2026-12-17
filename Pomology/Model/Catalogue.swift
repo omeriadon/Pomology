@@ -30,6 +30,8 @@ nonisolated struct Catalogue: Sendable {
 	let events: [PastEvent]
 	/// Predictions, latest first.
 	let upcomingEvents: [UpcomingEvent]
+	/// By platform, then newest version first.
+	let betaTimelines: [BetaTimeline]
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
 	private let rowsByDevice: [String: [SpecRow]]
@@ -75,6 +77,10 @@ nonisolated struct Catalogue: Sendable {
 		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
 		upcomingEvents = contents.upcomingEvents.sorted {
 			($0.expected?.last.index ?? 0, $0.id) > ($1.expected?.last.index ?? 0, $1.id)
+		}
+		let platforms = BetaTimeline.Platform.allCases
+		betaTimelines = contents.betaTimelines.sorted {
+			(platforms.firstIndex(of: $0.platform)!, -$0.major, -$0.minor) < (platforms.firstIndex(of: $1.platform)!, -$1.major, -$1.minor)
 		}
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
@@ -147,6 +153,12 @@ nonisolated struct Catalogue: Sendable {
 	func system(_ id: String) -> OperatingSystem? { systemsByID[id] }
 	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
+	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
+
+	/// The timelines of a system's updates, newest first, such as iOS 27.4 and 27.3 for iOS 27.
+	func betaTimelines(for system: OperatingSystem) -> [BetaTimeline] {
+		betaTimelines.filter { $0.systemID == system.id }
+	}
 
 	/// The OS behind a device's value, such as "iOS 27.1".
 	func system(named text: String) -> OperatingSystem? {

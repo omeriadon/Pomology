@@ -1,0 +1,179 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-tvos-27-2",
+	"platform": "tvOS",
+	"major": 27,
+	"minor": 2,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "24K5088l",
+			"date": "2026-09-17",
+			"note": "Apple lists it on 16 September in the US, at 10 am Pacific, which was 17 September in Australia.",
+			"evidence": [
+				{
+					"source": "b1",
+					"quote": "tvOS 27.2 beta (24K5088l)"
+				},
+				{
+					"source": "b1",
+					"quote": "September 16, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Screen Saver Shuffle cycles through Aerials, Memories, Portraits and Snoopy",
+					"symbol": "shuffle",
+					"source": "owner"
+				},
+				{
+					"text": "The Photos screen saver can be set up from iPhone without sharing the whole library",
+					"symbol": "photo",
+					"source": "owner"
+				},
+				{
+					"text": "FaceTime links, and support for third-party sign language interpreters and live captioners",
+					"symbol": "video",
+					"source": "owner"
+				},
+				{
+					"text": "Find My works with the 2nd generation Siri Remote and later",
+					"symbol": "av.remote",
+					"source": "owner"
+				},
+				{
+					"text": "The video player has ASL and BSL sign language switches",
+					"symbol": "hand.raised",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "24K5093g",
+			"date": "2026-09-22",
+			"note": "Apple lists it on 21 September in the US, at 10 am Pacific, which was 22 September in Australia.",
+			"evidence": [
+				{
+					"source": "b2",
+					"quote": "tvOS 27.2 beta 2 (24K5093g)"
+				},
+				{
+					"source": "b2",
+					"quote": "September 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Stability fixes and better TV app profile syncing",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "24K5103f",
+			"date": "2026-10-06",
+			"note": "Apple lists it on 5 October in the US, at 11 am Pacific, which was 6 October in Australia.",
+			"evidence": [
+				{
+					"source": "b3",
+					"quote": "tvOS 27.2 beta 3 (24K5103f)"
+				},
+				{
+					"source": "b3",
+					"quote": "October 5, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Stability fixes and better TV app profile syncing",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "24K120",
+			"date": "2026-10-20",
+			"note": "Apple lists it on 19 October in the US, at 10 am Pacific, which was 20 October in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "tvOS 27.2 RC (24K120)"
+				},
+				{
+					"source": "rc",
+					"quote": "October 19, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24K122",
+			"date": "2026-10-27",
+			"note": "Apple lists it on 26 October in the US, at 10 am Pacific, which was 27 October in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "tvOS 27.2 (24K122)"
+				},
+				{
+					"source": "release",
+					"quote": "October 26, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Security fixes and final bug fixes",
+					"symbol": "lock.shield",
+					"source": "owner"
+				}
+			]
+		}
+	],
+	"sources": {
+		"b1": {
+			"title": "tvOS 27.2 beta (24K5088l)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260916d/",
+			"checked": "2026-12-17"
+		},
+		"b2": {
+			"title": "tvOS 27.2 beta 2 (24K5093g)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260921d/",
+			"checked": "2026-12-17"
+		},
+		"b3": {
+			"title": "tvOS 27.2 beta 3 (24K5103f)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261005d/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "tvOS 27.2 RC (24K120)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261019d/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "tvOS 27.2 (24K122)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261026e/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}

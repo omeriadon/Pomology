@@ -1,0 +1,179 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-visionos-27-3",
+	"platform": "visionOS",
+	"major": 27,
+	"minor": 3,
+	"builds": [
+		{
+			"stage": "developerBeta",
+			"number": 1,
+			"build": "24N5286r",
+			"date": "2026-11-04",
+			"note": "Apple lists it on 3 November in the US, at 10 am Pacific, which was 4 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta1",
+					"quote": "visionOS 27.3 beta (24N5286r)"
+				},
+				{
+					"source": "beta1",
+					"quote": "November 3, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Siri AI can act on large batches of mail, messages, photos and files at once, and goes deeper in Mail, Messages and Safari",
+					"symbol": "apple.intelligence",
+					"source": "owner"
+				},
+				{
+					"text": "Siri AI can find videos in Photos from a description",
+					"symbol": "magnifyingglass",
+					"source": "owner"
+				},
+				{
+					"text": "Siri AI speaks Traditional Chinese, Norwegian, Turkish and Vietnamese",
+					"symbol": "translate",
+					"source": "owner"
+				},
+				{
+					"text": "Freeform and Safari get the 27.3 updates",
+					"symbol": "sparkles",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "24N5298d",
+			"date": "2026-11-17",
+			"note": "Apple lists it on 16 November in the US, at 10 am Pacific, which was 17 November in Australia.",
+			"evidence": [
+				{
+					"source": "beta2",
+					"quote": "visionOS 27.3 beta 2 (24N5298d)"
+				},
+				{
+					"source": "beta2",
+					"quote": "November 16, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "The Apple TV app has a Video Podcasts section, synced with Podcasts",
+					"symbol": "tv",
+					"source": "owner"
+				},
+				{
+					"text": "Siri AI gets the same improvements as iOS 27.3 beta 2",
+					"symbol": "apple.intelligence",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "24N5307a",
+			"date": "2026-12-01",
+			"note": "Apple lists it on 30 November in the US, at 10 am Pacific, which was 1 December in Australia.",
+			"evidence": [
+				{
+					"source": "beta3",
+					"quote": "visionOS 27.3 beta 3 (24N5307a)"
+				},
+				{
+					"source": "beta3",
+					"quote": "November 30, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Bug fixes and security updates",
+					"symbol": "ladybug",
+					"source": "owner"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "24N310",
+			"date": "2026-12-08",
+			"note": "Apple lists it on 7 December in the US, at 10 am Pacific, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "rc",
+					"quote": "visionOS 27.3 RC (24N310)"
+				},
+				{
+					"source": "rc",
+					"quote": "December 7, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24N311",
+			"date": "2026-12-15",
+			"note": "Apple lists it on 14 December in the US, at 10 am Pacific, which was 15 December in Australia.",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "visionOS 27.3 (24N311)"
+				},
+				{
+					"source": "release",
+					"quote": "December 14, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "117 security fixes, and final bug fixes",
+					"symbol": "lock.shield",
+					"source": "owner"
+				}
+			]
+		}
+	],
+	"sources": {
+		"beta1": {
+			"title": "visionOS 27.3 beta (24N5286r)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261103e/",
+			"checked": "2026-12-17"
+		},
+		"beta2": {
+			"title": "visionOS 27.3 beta 2 (24N5298d)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261116e/",
+			"checked": "2026-12-17"
+		},
+		"beta3": {
+			"title": "visionOS 27.3 beta 3 (24N5307a)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261130b/",
+			"checked": "2026-12-17"
+		},
+		"rc": {
+			"title": "visionOS 27.3 RC (24N310)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261207c/",
+			"checked": "2026-12-17"
+		},
+		"release": {
+			"title": "visionOS 27.3 (24N311)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261214c/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	}
+}

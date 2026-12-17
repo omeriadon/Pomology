@@ -44,7 +44,6 @@ import SwiftUI
 			.commands {
 				CommandGroup(replacing: .appInfo) {
 					AboutCommand()
-					EventsCommand()
 				}
 			}
 		#endif
@@ -69,22 +68,6 @@ import SwiftUI
 		#endif
 
 		#if os(macOS)
-			// The Mac has no More section, so Events opens from the app menu, like About.
-			Window("Events", id: "events") {
-				NavigationStack {
-					EventsView()
-						.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
-				}
-				.windowStyle()
-				.followsSavedDevices()
-				.environment(browser)
-				.environment(library)
-				.frame(minWidth: 420, minHeight: 480)
-			}
-			.modelContainer(savedDevices)
-			.defaultSize(width: 760, height: 820)
-			.commandsRemoved()
-
 			Window("About Pomology", id: "about") {
 				AboutView()
 					.windowStyle()

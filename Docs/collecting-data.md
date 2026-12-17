@@ -26,7 +26,7 @@ Then run `Tools/check_catalogue.sh`. It reads every file with the app's own deco
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
-Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts`, `Pomology/Data/Systems` and `Pomology/Data/Events`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
+Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts`, `Pomology/Data/Systems`, `Pomology/Data/Events` and `Pomology/Data/Betas`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
 
 ## Values
 
@@ -386,6 +386,19 @@ These are your own predictions, written by hand, so they have no sources or evid
 ```
 
 `date` is a month (`2027-09`), or a quarter (`2027-Q1`), half (`2027-H1`) or whole year (`2027`) when that's as close as the guess gets. The timeline puts a quarter, half or year at its last month. `id` is `upcoming-` and the date in lower case, such as `upcoming-2027-q1`, with a suffix such as `upcoming-2027-09-second` if a date has two. `replaces` is the id of a device in the catalogue.
+
+## Beta timelines
+
+Each update of each platform is one file in `Pomology/Data/Betas/`, checked against `Schemas/betaTimeline.schema.json`, even when Apple ships the same build to several platforms. iOS 27.4 is `betas-ios-27-4.json`, and its `id` is the same without `.json`. The platforms are iOS, iPadOS, macOS, watchOS, tvOS and visionOS.
+
+- `builds` lists every developer beta, public beta, release candidate and release, oldest first, with predictions after the real ones. A beta needs its `number`. A second build of the same beta, which Apple calls v2, adds `revision` 2.
+- A real build needs `build`, Apple's build number, and `date`, the date in Australia. Apple posts betas at 10 am Pacific, which is the next day in Australia, so say so in `note`.
+- Its evidence quotes the build's page on Apple's developer releases site, such as `https://developer.apple.com/news/releases/release-20261215f/`, for the title with the build number and for the date.
+- `changes` lists what changed since the build before, a few words each with an SF Symbol and a `source`. Something Adon tells you uses the `owner` source. `devices` limits a change to the catalogue devices that get it. Leave `changes` out when nothing was reported.
+- A prediction has `"predicted": true` and no build number, evidence or changes. Its `date` can be a day, a month (`2027-01`), a quarter (`2027-Q1`), a half (`2027-H1`) or a year. `expected` says in a sentence what it should bring.
+- `expected` on the timeline itself says what the whole update should bring. A timeline made only of predictions needs no sources.
+- Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. An update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
+- iOS, iPadOS, macOS and watchOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Writing
 
