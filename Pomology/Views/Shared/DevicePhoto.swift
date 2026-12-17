@@ -1,3 +1,4 @@
+import PomologyAssets
 import SwiftUI
 
 /// The device photo for one finish.
@@ -10,7 +11,7 @@ struct DevicePhoto: View {
 	var body: some View {
 		if let image = finish.flatMap({ device.image(for: $0.name) }) {
 			if let asset = image.asset {
-				Image(asset)
+				Image(asset, bundle: PomologyAssets.bundle(for: asset))
 					.resizable()
 					.scaledToFit()
 			} else {

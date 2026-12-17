@@ -1,3 +1,4 @@
+import PomologyAssets
 import SwiftUI
 
 /// One section per kind of part, headed by its title, with the parts underneath. Kinds with no parts are left out.
@@ -18,39 +19,19 @@ struct PartFamilyRow: View {
 	let part: Part
 
 	var body: some View {
-		LabeledContent {
-			Text(part.bandCount, format: .number).monospaced()
-		} label: {
-			HStack(spacing: 10) {
-				BandPhoto(asset: part.chart?.bands.lazy.compactMap(\.image).first ?? part.images?.first?.asset)
-					.frame(width: 36, height: 36)
-				VStack(alignment: .leading, spacing: 2) {
-					HStack(spacing: 6) {
-						Text(part.name)
-						SavedMarks(isOwned: saved.isOwned(part))
-					}
-					// Tells apart families that share a name.
-					if let sizes = part.chart?.caseSizes {
-						Text(sizeText(sizes))
-							.font(.caption)
-							.foregroundStyle(.secondary)
-					}
-				}
-			}
+		CatalogueRow(title: part.name, isOwned: saved.isOwned(part)) { _ in
+			BandPhoto(asset: part.chart?.bands.lazy.compactMap(\.image).first ?? part.images?.first?.asset)
 		}
 	}
 }
 
 /// The rows for some parts. Tagged for a sidebar selection, or links that push a part's page.
 struct PartRows: View {
-	@Environment(\.catalogue) private var catalogue
 	@Environment(SavedLibrary.self) private var saved
 	let parts: [Part]
 	let selectable: Bool
 	/// Set in My Devices and Bookmarks, where a swipe takes a row off the list.
 	var section: CollectionSection?
-	/// How many devices use each part, on the right. Chips show it, accessories don't.
-	var showsCount = true
 
 	var body: some View {
 		ForEach(parts) { part in
@@ -59,40 +40,24 @@ struct PartRows: View {
 				if part.chart != nil {
 					PartFamilyRow(part: part)
 				} else {
-					let label = HStack(spacing: 10) {
+					CatalogueRow(
+						title: part.name,
+						isOwned: section != .owned && saved.isOwned(part),
+						isBookmarked: section != .bookmarks && saved.isBookmarked(part)
+					) { side in
 						if Part.Kind.chipKinds.contains(part.type) {
-							ChipArtwork(name: part.name, height: 30)
+							ChipArtwork(name: part.name, fitting: side)
 						} else {
 							PartArt(part: part)
-								.frame(width: 30, height: 30)
-						}
-						HStack(spacing: 6) {
-							Text(part.name)
-							SavedMarks(isOwned: saved.isOwned(part), isBookmarked: saved.isBookmarked(part))
 						}
 					}
-					if showsCount {
-						LabeledContent {
-							Text(catalogue.devices(using: part).count, format: .number).monospaced()
-						} label: {
-							label
-						}
-					} else {
-						label
-					}
-				}
-			}
-			let labelled = VStack(alignment: .leading, spacing: 4) {
-				row
-				if section == .owned {
-					ownedNames(of: part)
 				}
 			}
 			Group {
 				if selectable {
-					labelled
+					row
 				} else {
-					NavigationLink(value: route) { labelled }
+					NavigationLink(value: route) { row }
 				}
 			}
 			.swipeActions(edge: .trailing) {
@@ -111,16 +76,6 @@ struct PartRows: View {
 			.pickable(route, enabled: selectable)
 		}
 	}
-
-	@ViewBuilder private func ownedNames(of part: Part) -> some View {
-		let owned = saved.colours(ownedOf: part)
-		let names = part.colours.filter { owned.contains($0.id) && $0 != .standard }.map(\.name)
-		if !names.isEmpty {
-			Text(names.joined(separator: "  ·  "))
-				.font(.caption)
-				.foregroundStyle(.secondary)
-		}
-	}
 }
 
 /// A part's photo, or a symbol that stands in until there's one.
@@ -130,7 +85,7 @@ struct PartArt: View {
 	var body: some View {
 		Group {
 			if let asset = part.imageAsset {
-				Image(asset)
+				Image(asset, bundle: PomologyAssets.bundle(for: asset))
 					.resizable()
 					.scaledToFit()
 			} else {
@@ -223,7 +178,7 @@ struct AccessoryCategoryView: View {
 	private func rows(_ sections: [PartSection], selectable: Bool) -> some View {
 		ForEach(sections) { section in
 			Section(section.title) {
-				PartRows(parts: section.parts, selectable: selectable, showsCount: false)
+				PartRows(parts: section.parts, selectable: selectable)
 			}
 		}
 	}
@@ -302,7 +257,7 @@ struct PartView: View {
 							ForEach(images) { image in
 								VStack(spacing: 6) {
 									if let asset = image.asset {
-										Image(asset)
+										Image(asset, bundle: PomologyAssets.bundle(for: asset))
 											.resizable()
 											.scaledToFit()
 									} else {

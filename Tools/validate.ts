@@ -185,6 +185,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		checkImages(path, f, errors);
 	}
 	checkSystems(entries, errors);
+	checkVariantGroups(entries, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -216,23 +217,28 @@ let assetNames: Set<string> | undefined;
 /** Every imageset's name as the app asks for it. A folder only adds to the name when it provides a namespace. */
 function assets(): Set<string> {
 	if (assetNames) return assetNames;
-	const catalogue = join(root, "Special/Assets.xcassets");
-	const namespaces = new Map<string, boolean>();
-	const namespaced = (folder: string) => {
-		if (!namespaces.has(folder)) {
-			let provides = false;
-			try {
-				provides = JSON.parse(readFileSync(join(catalogue, folder, "Contents.json"), "utf8")).properties?.["provides-namespace"] === true;
-			} catch {}
-			namespaces.set(folder, provides);
-		}
-		return namespaces.get(folder)!;
-	};
+	const catalogues = [
+		join(root, "Special/Assets.xcassets"),
+		...Array.from(new Glob("PomologyAssets/Sources/*/Assets.xcassets").scanSync({ cwd: root, onlyFiles: false })).map((p) => join(root, p)),
+	];
 	assetNames = new Set();
-	for (const path of new Glob("**/*.imageset/Contents.json").scanSync(catalogue)) {
-		const parts = path.split("/").slice(0, -1);
-		const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
-		assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
+	for (const catalogue of catalogues) {
+		const namespaces = new Map<string, boolean>();
+		const namespaced = (folder: string) => {
+			if (!namespaces.has(folder)) {
+				let provides = false;
+				try {
+					provides = JSON.parse(readFileSync(join(catalogue, folder, "Contents.json"), "utf8")).properties?.["provides-namespace"] === true;
+				} catch {}
+				namespaces.set(folder, provides);
+			}
+			return namespaces.get(folder)!;
+		};
+		for (const path of new Glob("**/*.imageset/Contents.json").scanSync(catalogue)) {
+			const parts = path.split("/").slice(0, -1);
+			const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
+			assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
+		}
 	}
 	return assetNames;
 }
@@ -504,9 +510,6 @@ function checkSense(path: string, f: Json, errors: string[]) {
 
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
-	// Macs start in 2018, iPhones with the iPhone 8, Apple Watches with the Series 4 and HomePods with the HomePod mini. Everything else starts in 2022.
-	const earliest = f.category === "mac" ? "2018-01-01" : f.category === "iphone" ? "2017-09-01" : f.category === "watch" ? "2018-09-01" : f.category === "homepod" ? "2020-01-01" : f.category === "ipad" ? "2015-01-01" : "2022-01-01";
-	if (value("released") < earliest) fail(`released before ${earliest}, which is out of scope`);
 	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
 	const weights: Record<string, number[]> = {
 		iphone: [100, 400],
@@ -542,6 +545,32 @@ function checkSense(path: string, f: Json, errors: string[]) {
 		// iPhones get brighter outdoors than for HDR. Mac laptops don't.
 		const outdoorFirst = f.category !== "mac" && hdr && outdoor && hdr > outdoor;
 		if ((typical && hdr && typical > hdr) || outdoorFirst) fail(`screen ${id}: brightness values are out of order`);
+	}
+}
+
+function checkVariantGroups(entries: [string, Json][], errors: string[]) {
+	const groups = new Map<string, { path: string; device: Json }[]>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "device" || !f.variantGroup) continue;
+		const list = groups.get(f.variantGroup.id) ?? [];
+		list.push({ path, device: f });
+		groups.set(f.variantGroup.id, list);
+	}
+	for (const [id, members] of groups) {
+		if (members.length < 2) {
+			errors.push(`${members[0].path}: variantGroup "${id}" only has one device`);
+			continue;
+		}
+		const categories = new Set(members.map((m) => m.device.category));
+		if (categories.size > 1) errors.push(`variantGroup "${id}": mixes categories (${[...categories].join(", ")})`);
+		const names = new Set(members.map((m) => m.device.variantGroup.name));
+		if (names.size > 1) errors.push(`variantGroup "${id}": members disagree on name (${[...names].join(" vs ")})`);
+		const labels = new Set<string>();
+		for (const { path, device } of members) {
+			const label = device.variantGroup.label;
+			if (labels.has(label)) errors.push(`${path}: variantGroup "${id}" repeats label "${label}"`);
+			labels.add(label);
+		}
 	}
 }
 

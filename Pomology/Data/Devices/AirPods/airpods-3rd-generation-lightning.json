@@ -1,0 +1,546 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-3rd-generation-lightning",
+	"category": "airpods",
+	"name": "AirPods 3 with Lightning Charging Case",
+	"line": "standard",
+	"predecessor": "airpods-2nd-generation",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/AirPods/AirPods 3 with Lightning Charging Case/White"
+		}
+	],
+	"sources": {
+		"apple-specs-3": {
+			"title": "AirPods 3 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111863",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2021": {
+			"title": "Introducing the next generation of AirPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+			"checked": "2026-12-17"
+		},
+		"macrumors-2022": {
+			"title": "Apple Releases Third-Generation AirPods With Non-MagSafe Charging Case",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2022/09/07/apple-launches-airpods-3-with-lightning-case/",
+			"checked": "2026-12-17"
+		},
+		"apple-compare": {
+			"title": "Compare AirPods models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods/compare/",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "headphones",
+			"text": "Personalised Spatial Audio with dynamic head tracking"
+		},
+		{
+			"symbol": "hand.tap",
+			"text": "Force sensor for volume and playback"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 6 hours of listening time on one charge"
+		},
+		{
+			"symbol": "drop",
+			"text": "IPX4 sweat and water resistance"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2021-10-19",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2021",
+					"quote": "19 October 2021"
+				}
+			]
+		},
+		"released": {
+			"value": "2021-10-26",
+			"note": "In stores. Online from 19 October 2021. This is the release of the earbuds, which first shipped with the MagSafe case.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2021",
+					"quote": "in stores beginning Tuesday, 26 October"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 279
+			},
+			"note": "Apple's release gives one price for AirPods (3rd generation) and doesn't name a charging case.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2021",
+					"quote": "AirPods (3rd generation) will be available for RRP A$279 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 30.79,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Height: 30.79 mm (1.21 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 18.26,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Width: 18.26 mm (0.72 inch)"
+				}
+			]
+		},
+		"depth": {
+			"value": 19.21,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Depth: 19.21 mm (0.76 inch)"
+				}
+			]
+		},
+		"weight": {
+			"value": 4.28,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Weight: 4.28 grams (0.15 ounce)"
+				}
+			]
+		},
+		"chip": {
+			"value": "h1",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "H1 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"note": "Two beamforming microphones and one inward-facing microphone in each earbud.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Dual beamforming microphones"
+				},
+				{
+					"source": "apple-specs-3",
+					"quote": "Inward-facing microphone"
+				}
+			]
+		},
+		"driver": {
+			"value": "Custom-built high-excursion Apple driver",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Custom-built high-excursion Apple driver"
+				}
+			]
+		},
+		"amplifier": {
+			"value": "Custom-engineered high-dynamic-range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": false,
+			"note": "Apple's audio list has no noise cancellation.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": false,
+			"note": "Apple's audio list has no transparency mode.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"adaptiveAudio": {
+			"value": false,
+			"note": "Apple's audio list has no Adaptive Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"conversationAwareness": {
+			"value": false,
+			"note": "Apple's audio list has no Conversation Awareness.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"voiceIsolation": {
+			"value": false,
+			"note": "Apple's audio list has no Voice Isolation.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"personalisedVolume": {
+			"value": false,
+			"note": "Apple's audio list has no Personalised Volume.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"note": "Apple's audio list has no Lossless Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"liveTranslation": {
+			"value": false,
+			"note": "Apple's audio list has no Live Translation.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": false,
+			"note": "Apple's audio list has no vent system.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Audio Technology Custom-built high-excursion Apple driver Custom-engineered high-dynamic-range amplifier"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Force Sensor"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Force sensor"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Skin-detect sensor"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"note": "Apple's sensor list has no gyroscope.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Dual beamforming microphones Inward-facing microphone Skin-detect sensor Motion-detecting accelerometer Speech-detecting accelerometer Force sensor"
+				}
+			]
+		},
+		"heartRateSensor": {
+			"value": false,
+			"note": "Apple's sensor list has no heart rate sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Dual beamforming microphones Inward-facing microphone Skin-detect sensor Motion-detecting accelerometer Speech-detecting accelerometer Force sensor"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 6,
+			"note": "Apple gives up to 5 hours with Personalised Spatial Audio enabled.",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Up to 6 hours of listening time with a single charge"
+				}
+			]
+		},
+		"quickCharge": {
+			"value": "5 minutes in the case for around 1 hour of listening time",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "5 minutes in the case provides around 1 hour of listening time"
+				}
+			]
+		},
+		"sweatResistance": {
+			"value": "IPX4",
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Sweat- and water-resistant (IPX4): AirPods and charging case"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs-3",
+					"quote": "Bluetooth® 5.0 wireless technology"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2565",
+				"A2564"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2565, A2564"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "lightning",
+			"name": "Lightning Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": false,
+					"note": "Apple describes this case with the Lightning connector only.",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": false,
+					"note": "Apple describes this case with the Lightning connector only.",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "The Lightning Charging Case works with the Lightning connector."
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 37.91,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Weight: 37.91 grams (1.34 ounces)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 46.4,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Height: 46.40 mm (1.83 inches)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 54.4,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Width: 54.40 mm (2.14 inches)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.38,
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Depth: 21.38 mm (0.84 inch)"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 30,
+					"note": "Apple gives up to 30 hours of total listening time.",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Up to 30 hours of listening time"
+						}
+					]
+				},
+				"chargingCaseWaterRating": {
+					"value": "IPX4",
+					"evidence": [
+						{
+							"source": "apple-specs-3",
+							"quote": "Sweat- and water-resistant (IPX4): AirPods and charging case"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2022-09-07",
+					"note": "Apple's identify page gives only the year, 2022. This is the date MacRumors reports for Apple's release. Apple's 2021 release launched AirPods with the MagSafe case.",
+					"evidence": [
+						{
+							"source": "macrumors-2022",
+							"quote": "Apple made the third-generation AirPods available with a Lightning charging case that lacks MagSafe wireless charging"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A2897"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A2897"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "White"
+				}
+			]
+		}
+	],
+	"notes": "Same earbuds as AirPods 3 with MagSafe Charging Case. The Lightning case came in September 2022."
+}

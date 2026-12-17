@@ -3,22 +3,38 @@ import SwiftUI
 
 /// The Devices tab in narrow windows. Wide windows pick the device type in the sidebar.
 struct DevicesView: View {
+	private var leadingPlacement: ToolbarItemPlacement {
+		#if os(iOS)
+			.topBarLeading
+		#else
+			.navigation
+		#endif
+	}
+
+	private var trailingPlacement: ToolbarItemPlacement {
+		#if os(iOS)
+			.topBarTrailing
+		#else
+			.primaryAction
+		#endif
+	}
+
 	/// Reads no state, so switching device type or mode never replaces what the menus belong to.
 	var body: some View {
 		DevicesContent()
 			.toolbarTitleDisplayMode(.inline)
 			.toolbar {
-				ToolbarItem(placement: .navigation) {
+				ToolbarItem(placement: leadingPlacement) {
 					DeviceCategoryMenu()
 				}
-				ToolbarSpacer(.fixed, placement: .navigation)
-				ToolbarItem(placement: .navigation) {
+				ToolbarSpacer(.fixed, placement: leadingPlacement)
+				ToolbarItem(placement: leadingPlacement) {
 					DeviceModeMenu()
 				}
-				ToolbarItem(placement: .primaryAction) {
+				ToolbarItem(placement: trailingPlacement) {
 					DevicesFilterOrAdd()
 				}
-				ToolbarItem(placement: .primaryAction) {
+				ToolbarItem(placement: trailingPlacement) {
 					DevicesSortOrOptions()
 				}
 			}

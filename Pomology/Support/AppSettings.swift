@@ -13,6 +13,7 @@ nonisolated extension Defaults.Keys {
 
 	static let showsAdvanced = Key<Bool>("showsAdvanced", default: false, iCloud: true)
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
+	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)
 	static let highlightsBetter = Key<Bool>("highlightsBetter", default: true, iCloud: true)
 	static let showsRail = Key<Bool>("showsRail", default: true, iCloud: true)
@@ -26,6 +27,13 @@ nonisolated extension Defaults.Keys {
 
 	/// Where you are in the app. Deliberately not iCloud, so it stays on this device.
 	static let navigation = Key<SavedNavigation>("navigation", default: SavedNavigation())
+
+	// Combines variants of the same device into one list row. Deliberately not iCloud, so each platform keeps its own preference.
+	#if os(macOS)
+		static let combineVariants = Key<Bool>("combineVariants", default: false)
+	#else
+		static let combineVariants = Key<Bool>("combineVariants", default: true)
+	#endif
 }
 
 /// Restored at launch so the app comes back exactly where it was quit.
@@ -36,6 +44,8 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 	var picks: [AppTab] = []
 	var sidebar: SidebarDestination?
 	var detail: Route?
+	/// The page last open under each sidebar item.
+	var details: [SidebarDestination: Route] = [:]
 	var collection: CollectionSection = .owned
 	var showsAll = false
 	var customisesAll = false
@@ -60,6 +70,7 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 		picks = read(.picks, or: picks)
 		sidebar = read(.sidebar, or: sidebar)
 		detail = read(.detail, or: detail)
+		details = read(.details, or: details)
 		collection = read(.collection, or: collection)
 		showsAll = read(.showsAll, or: showsAll)
 		customisesAll = read(.customisesAll, or: customisesAll)
@@ -90,6 +101,28 @@ nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Seria
 			case .list: "list.bullet"
 			case .table: "tablecells"
 			case .compare: "square.split.2x1"
+		}
+	}
+}
+
+/// How big the square artwork is in every catalogue list row.
+nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Serializable {
+	case standard, large
+
+	var id: Self { self }
+
+	var title: String {
+		switch self {
+			case .standard: "Standard"
+			case .large: "Large"
+		}
+	}
+
+	/// The square side length of a list row's artwork.
+	var length: CGFloat {
+		switch self {
+			case .standard: 54
+			case .large: 70
 		}
 	}
 }
@@ -132,8 +165,8 @@ extension View {
 	}
 
 	/// The app's accent, font and scrolling, and makes the whole window translucent and rounder on Mac.
-	func windowStyle() -> some View {
-		modifier(WindowStyleModifier())
+	func windowStyle(roundsTopCorners: Bool = true) -> some View {
+		modifier(WindowStyleModifier(roundsTopCorners: roundsTopCorners))
 	}
 }
 
@@ -179,6 +212,8 @@ extension Color {
 }
 
 private struct WindowStyleModifier: ViewModifier {
+	let roundsTopCorners: Bool
+
 	func body(content: Content) -> some View {
 		content
 			.tint(.appAccent)
@@ -186,28 +221,32 @@ private struct WindowStyleModifier: ViewModifier {
 			.scrollEdgeEffectStyle(.soft, for: .all)
 		#if os(macOS)
 			.containerBackground(.regularMaterial, for: .window)
-			.background { WindowCorners(radius: 26) }
+			.background { WindowCorners(radius: 26, roundsTop: roundsTopCorners) }
 		#endif
 	}
 }
 
 #if os(macOS)
 	/// Rounds the window it's in. AppKit has no public way to, so this asks `NSWindow` privately
-	/// and leaves the window as it is if a future macOS drops the method.
+	/// and leaves the window as it is if a future macOS drops the methods.
 	private struct WindowCorners: NSViewRepresentable {
 		let radius: CGFloat
+		/// Otherwise the top corners keep the system's radius.
+		let roundsTop: Bool
 
 		func makeNSView(context _: Context) -> CornerView {
-			CornerView(radius: radius)
+			CornerView(radius: radius, roundsTop: roundsTop)
 		}
 
 		func updateNSView(_: CornerView, context _: Context) {}
 
 		final class CornerView: NSView {
 			private let radius: CGFloat
+			private let roundsTop: Bool
 
-			init(radius: CGFloat) {
+			init(radius: CGFloat, roundsTop: Bool) {
 				self.radius = radius
+				self.roundsTop = roundsTop
 				super.init(frame: .zero)
 			}
 
@@ -218,10 +257,17 @@ private struct WindowStyleModifier: ViewModifier {
 
 			override func viewDidMoveToWindow() {
 				super.viewDidMoveToWindow()
-				let selector = NSSelectorFromString("_setCornerRadius:")
-				guard let window, window.responds(to: selector) else { return }
-				typealias Setter = @convention(c) (NSWindow, Selector, CGFloat) -> Void
-				unsafeBitCast(window.method(for: selector), to: Setter.self)(window, selector, radius)
+				let getter = NSSelectorFromString("_cornerRadii")
+				let setter = NSSelectorFromString("_setCornerRadii:")
+				guard let window, window.responds(to: getter), window.responds(to: setter),
+				      let radii = (window.value(forKey: "_cornerRadii") as? NSObject)?.copy() as? NSObject,
+				      radii.responds(to: NSSelectorFromString("setBottomLeft:"))
+				else { return }
+				let keys = roundsTop ? ["topLeft", "topRight", "bottomLeft", "bottomRight"] : ["bottomLeft", "bottomRight"]
+				for key in keys {
+					radii.setValue(radius, forKey: key)
+				}
+				window.perform(setter, with: radii)
 			}
 		}
 	}

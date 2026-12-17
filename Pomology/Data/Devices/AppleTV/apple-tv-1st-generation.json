@@ -1,0 +1,253 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-1st-generation",
+	"category": "appletv",
+	"name": "Apple TV (1st generation)",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Apple TV/Apple TV (1st generation)/Silver"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV (1st generation) - Technical Specifications (archived)",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112555",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2007-announcement": {
+			"title": "Apple TV Coming to Your Living Room",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/01/09Apple-TV-Coming-to-Your-Living-Room/",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2007-shipping": {
+			"title": "Apple TV Now Shipping",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/03/21Apple-TV-Now-Shipping/",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "tv",
+			"text": "Plays iTunes content from a Mac or PC on a widescreen TV"
+		},
+		{
+			"symbol": "av.remote",
+			"text": "Apple Remote in the box"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A$449 recommended retail price"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "40GB or 160GB hard drive for local storage"
+		}
+	],
+	"notes": "Apple's tech specs page for this model is archived, so its figures come from that page and from Apple's identify page. Apple names only an Intel processor, and no chip part exists for it, so the chip is left unlinked.",
+	"specs": {
+		"announced": {
+			"value": "2007-01-10",
+			"note": "Australian date. Apple's Australian release is dated 9 January 2007.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007-announcement",
+					"quote": "SYDNEY—10 January 2007"
+				}
+			]
+		},
+		"released": {
+			"value": "2007-03-22",
+			"note": "Apple's Australian release of this date says the Apple Store would have it next week, so the exact day it reached stores isn't in Apple's text.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007-shipping",
+					"quote": "Apple is now shipping Apple TV"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 449
+			},
+			"note": "Apple's release doesn't name a hard drive size for this price.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007-announcement",
+					"quote": "for just A$449 inc GST RRP"
+				}
+			]
+		},
+		"height": {
+			"value": 28,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.1 inches (28 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 197,
+			"note": "Apple gives a square footprint, so width and depth are both 197 mm.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Footprint: 7.7 by 7.7 inches (197 by 197 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 197,
+			"note": "Apple gives a square footprint, so width and depth are both 197 mm.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Footprint: 7.7 by 7.7 inches (197 by 197 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1090,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 2.4 pounds (1.09 kg)"
+				}
+			]
+		},
+		"microphones": {
+			"value": 0,
+			"note": "Apple's feature list for this model names no microphone.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Apple Remote (white)"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				40,
+				160
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Capacity: 40 GB or 160 GB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"note": "Apple lists 802.11n, which is Wi-Fi 4.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Wi-Fi (802.11b/g/n)"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple's wireless list has no Thread.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Wi-Fi (802.11b/g/n)"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10/100 Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": false,
+			"note": "Apple lists Dolby Digital 5.1 pass-through, not Dolby Atmos.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Digital 5.1 surround sound pass-through"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [],
+			"note": "Apple lists no HDR format for this model.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "HDMI and component video (480p or 720p)"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": null,
+			"note": "Apple's tech specs list HDMI without a version number, and no independent sources publish an exact HDMI version for this model."
+		},
+		"remote": {
+			"value": "Apple Remote (white)",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Apple Remote (white)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1218"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A1218"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Silver"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391284289"
+	}
+}

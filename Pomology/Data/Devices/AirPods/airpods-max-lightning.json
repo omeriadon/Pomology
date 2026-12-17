@@ -1,0 +1,380 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-max-lightning",
+	"category": "airpods",
+	"name": "AirPods Max (Lightning)",
+	"line": "max",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/AirPods/AirPods Max (Lightning)/Silver"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/AirPods/AirPods Max (Lightning)/Space Grey"
+		},
+		{
+			"finish": "Sky Blue",
+			"asset": "Devices/AirPods/AirPods Max (Lightning)/Sky Blue"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/AirPods/AirPods Max (Lightning)/Pink"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/AirPods/AirPods Max (Lightning)/Green"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "AirPods Max 1 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111858",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces AirPods Max, the magic of AirPods in a stunning over-ear design",
+			"publisher": "Apple",
+			"url": "https://apple.com/au/newsroom/2020/12/apple-introduces-airpods-max-the-magic-of-airpods-in-a-stunning-over-ear-design",
+			"checked": "2026-12-17"
+		},
+		"apple-lossless": {
+			"title": "Lossless audio and ultra-low latency audio come to AirPods Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/lossless-audio-and-ultra-low-latency-audio-come-to-airpods-max/",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "AirPods Max",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPods_Max",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ear",
+			"text": "Active Noise Cancellation and Transparency mode"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "Personalised Spatial Audio with dynamic head tracking"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Apple H1 headphone chip in each ear cup"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 20 hours of listening time on a single charge"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2020-12-09",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "09 December 2020"
+				}
+			]
+		},
+		"released": {
+			"value": "2020-12-15",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "AirPods Max will begin shipping on Tuesday, 15 December"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 899
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$899 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 187.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "187.3 mm (7.37 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 168.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "168.6 mm (6.64 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 83.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "83.4 mm (3.28 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 384.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "384.8 grams (13.6 ounces)"
+				}
+			]
+		},
+		"fit": {
+			"value": "Over-Ear",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "stunning over-ear design"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Digital Crown",
+				"Listening Mode Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Listening mode button"
+				}
+			]
+		},
+		"chip": {
+			"value": "h1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple H1 headphone chip (each ear cup)"
+				}
+			]
+		},
+		"microphones": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nine microphones in total:"
+				}
+			]
+		},
+		"driver": {
+			"value": "Apple-designed dynamic driver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple-designed dynamic driver"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Transparency mode"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Personalised Spatial Audio with dynamic head tracking"
+				}
+			]
+		},
+		"losslessAudio": {
+			"value": false,
+			"note": "Apple's update is for AirPods Max with USB-C, not the Lightning model.",
+			"evidence": [
+				{
+					"source": "apple-lossless",
+					"quote": "free firmware update with iOS 18.4, iPadOS 18.4 and macOS Sequoia 15.4 for AirPods Max with USB-C"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 20,
+			"note": "Apple also gives up to 20 hours of movie playback with Spatial Audio on.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 20 hours of listening time on a single charge with Active Noise Cancellation or Transparency mode enabled"
+				}
+			]
+		},
+		"quickCharge": {
+			"value": "5 minutes of charge time provides around 1.5 hours of listening time",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5 minutes of charge time provides around 1.5 hours of listening time"
+				}
+			]
+		},
+		"chargingPort": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Charging via the Lightning connector"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"note": "Apple's optical sensors detect when the ear cups are being worn.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Optical sensor (each ear cup)"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer (each ear cup)"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gyroscope (left ear cup)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.0 wireless technology"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2096"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2096"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Grey"
+				}
+			]
+		},
+		{
+			"id": "sky-blue",
+			"name": "Sky Blue",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sky Blue"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Pink"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Green"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "AirPods Max are wireless Bluetooth over-ear headphones designed by Apple, first released on December 15, 2020. They are Apple's highest-end option in the AirPods lineup, sold alongside the base model AirPods and mid-range AirPods Pro.",
+		"url": "https://en.wikipedia.org/wiki/AirPods_Max",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1385643326"
+	}
+}

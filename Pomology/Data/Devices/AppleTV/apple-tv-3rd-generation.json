@@ -1,0 +1,271 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-3rd-generation",
+	"category": "appletv",
+	"name": "Apple TV (3rd generation)",
+	"line": "standard",
+	"predecessor": "apple-tv-2nd-generation",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Apple TV/Apple TV (3rd generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV (3rd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112429",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2012": {
+			"title": "Apple Brings 1080p High-Definition to New Apple TV",
+			"publisher": "Apple",
+			"url": "https://apple.com/au/newsroom/2012/03/07Apple-Brings-1080p-High-Definition-to-New-Apple-TV",
+			"checked": "2026-12-17"
+		},
+		"everymac": {
+			"title": "Apple TV (3rd Generation, Early 2012) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-3rd-generation-early-2012-specs.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "tv",
+			"text": "1080p video, where the 2nd generation topped out at 720p"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Apple A5 chip"
+		},
+		{
+			"symbol": "airplayvideo",
+			"text": "AirPlay streaming and mirroring from iPad or iPhone"
+		},
+		{
+			"symbol": "icloud",
+			"text": "iTunes in the Cloud and iTunes Match from iCloud"
+		}
+	],
+	"notes": "Apple's tech specs page doesn't name a storage size, so storage comes from EveryMac, which says the flash memory is 8 GB. Apple's identify page gives the model numbers as A1427, and A1469 for the Rev A model.",
+	"specs": {
+		"announced": {
+			"value": "2012-03-08",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2012",
+					"quote": "SYDNEY, Australia - 8 March, 2012"
+				}
+			]
+		},
+		"released": {
+			"value": "2012-03-16",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2012",
+					"quote": "will be available on Friday, 16 March"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 109
+			},
+			"evidence": [
+				{
+					"source": "apple-newsroom-2012",
+					"quote": "recommended retail price of AUD$109 inc GST"
+				}
+			]
+		},
+		"height": {
+			"value": 23,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "0.9 inch (23 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.9 inches (98 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.9 inches (98 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 272,
+			"note": "Apple gives 0.6 pound, converted to grams. Apple notes the weight varies by configuration.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "0.6 pound"
+				}
+			]
+		},
+		"chip": {
+			"value": "a5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple single-core A5 chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 0,
+			"note": "Apple's feature list for this model names no microphone.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Apple Remote (aluminium)"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8
+			],
+			"note": "Apple says this model has no internal storage. EveryMac says the flash memory is 8 GB, which is the only source for it.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "this model actually has 8 GB of flash memory"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"note": "Apple lists 802.11n, which is Wi-Fi 4.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Wi-Fi (802.11a/b/g/n)"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple's wireless list has no Thread.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Wi-Fi (802.11a/b/g/n)"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10/100 Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": false,
+			"note": "Apple lists Dolby Digital 5.1 pass-through, not Dolby Atmos.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dolby Digital 5.1 surround sound pass-through"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "1080p",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "H.264 video up to 1080p"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [],
+			"note": "Apple lists no HDR format for this model.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "HDMI (720p or 1080p)"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": null,
+			"note": "Apple's tech specs list HDMI without a version number, and no independent sources publish an exact HDMI version for this model."
+		},
+		"remote": {
+			"value": "Apple Remote (aluminium)",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Apple Remote (aluminium)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1427",
+				"A1469"
+			],
+			"note": "A1469 is the Rev A model, which began shipping around March 2013.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A1427 or A1469 for Rev A"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Black"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391284289"
+	}
+}

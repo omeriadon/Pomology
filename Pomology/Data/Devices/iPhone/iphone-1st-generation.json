@@ -1,0 +1,587 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "iphone-1st-generation",
+	"category": "iphone",
+	"name": "iPhone (1st generation)",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Aluminium",
+			"asset": "Devices/iPhone/iPhone (1st generation)/Aluminium"
+		}
+	],
+	"sources": {
+		"9to5mac-battery": {
+			"title": "iPhone battery capacity list: Here's how every model compares",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/11/21/iphone-battery-mah-capacity-list/",
+			"checked": "2026-12-17"
+		},
+		"9to5mac-ram-list": {
+			"title": "iPhone RAM list: Here's how much memory every iPhone model has",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/11/18/iphone-ram-list/",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your iPhone model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108044",
+			"checked": "2026-12-17"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2007": {
+			"title": "Apple Reinvents the Phone with iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2007-launch": {
+			"title": "iPhone Premieres This Friday Night at Apple Retail Stores",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/",
+			"checked": "2026-12-17"
+		},
+		"apple-spec-1st": {
+			"title": "iPhone - Tech Specs (Apple's page, archived 15 August 2007)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20070815000000id_/http://www.apple.com/iphone/specs.html",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		},
+		"wiki-1st": {
+			"title": "iPhone (1st generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+			"checked": "2026-12-17"
+		},
+		"wiki-3g": {
+			"title": "iPhone 3G",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPhone_3G",
+			"checked": "2026-12-17"
+		},
+		"wiki-ios": {
+			"title": "iOS version history",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IOS_version_history",
+			"checked": "2026-12-17"
+		},
+		"hmc-tech-1st": {
+			"title": "Apple iPhone Full Specs",
+			"publisher": "HMC Tech",
+			"url": "https://hmc-tech.com/smartphones/apple-iphone",
+			"checked": "2026-12-17"
+		},
+		"everymac-identifiers": {
+			"title": "All iPhone model identifiers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-identifier/all-iphone-model-identifiers.html",
+			"checked": "2026-12-17"
+		},
+		"everymac-1st-specs": {
+			"title": "Apple iPhone (Original/1st Gen/EDGE) 4, 8, 16 GB Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-specs.html",
+			"checked": "2026-12-17"
+		},
+		"ifixit-1st-teardown": {
+			"title": "iPhone 1st Generation Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/iPhone+Teardown/599",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "iphone",
+			"text": "First iPhone, with a 3.5-inch Multi-Touch display"
+		},
+		{
+			"symbol": "camera",
+			"text": "2 megapixel camera, with no front camera"
+		},
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "Quad-band GSM, EDGE and Wi-Fi"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2007-01-09",
+			"note": "US date. The iPhone was never sold in Australia, so there was no Australian announcement.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007",
+					"quote": "January 9, 2007"
+				}
+			]
+		},
+		"released": {
+			"value": "2007-06-29",
+			"note": "US date. Not sold in Australia.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007-launch",
+					"quote": "iPhone goes on sale in the US on June 29, 2007"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 499
+			},
+			"note": "Not sold in Australia. US price of the 4GB model.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007",
+					"quote": "in a 4GB model for $499 (US)"
+				}
+			]
+		},
+		"height": {
+			"value": 115,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Height: 4.5 inches (115 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Width: 2.4 inches (61 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 11.6,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Depth: 0.46 inch (11.6 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 135,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Weight: 4.8 ounces (135 grams)"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Anodised aluminium",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "The back housing is made of anodised aluminium."
+				}
+			]
+		},
+		"ram": {
+			"value": 0.125,
+			"note": "128 MB. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram-list",
+					"quote": "Original iPhone RAM? 128 MB (LPDDR)"
+				},
+				{
+					"source": "wiki-3g",
+					"quote": "128 MB of package on package (PoP) DRAM"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				4,
+				8
+			],
+			"note": "Apple's identify page also lists a 16GB model, so the tech specs page and identify page disagree.",
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "4GB or 8GB flash drive"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this phone.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": "none",
+			"note": "The U1 chip arrived with iPhone 11 in 2019, after this phone.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple Intelligence needs iPhone 15 Pro or later.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"geekbenchMultiCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"zoomLevels": {
+			"value": [
+				1
+			],
+			"note": "One camera, so one zoom level.",
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "2.0 megapixels"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"note": "LiDAR arrived with iPhone 12 Pro.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"macro": {
+			"value": false,
+			"note": "Macro photography arrived with iPhone 13 Pro.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"note": "ProRes arrived with iPhone 13 Pro.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"spatialVideo": {
+			"value": false,
+			"note": "Spatial video arrived with iPhone 15 Pro.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 1400,
+			"note": "Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "9to5mac-battery",
+					"quote": "Original iPhone battery mAh capacity? 1400 mAh"
+				},
+				{
+					"source": "wiki-1st",
+					"quote": "The phone has a 3.7 V 1400 mAh lithium-ion battery built in it."
+				}
+			]
+		},
+		"magSafe": {
+			"value": false,
+			"note": "MagSafe arrived with iPhone 12.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "The dock connector cable runs at USB 2 speed.",
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Dock Connector to USB Cable"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.0,
+			"evidence": [
+				{
+					"source": "apple-spec-1st",
+					"quote": "Bluetooth 2.0+EDR"
+				}
+			]
+		},
+		"cellular": {
+			"value": "EDGE",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2007",
+					"quote": "which also features EDGE and Wi-Fi"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Thread arrived with iPhone 15 Pro.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"satellite": {
+			"value": [],
+			"note": "No satellite features. Emergency SOS via satellite arrived with iPhone 14.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"crashDetection": {
+			"value": false,
+			"note": "Crash Detection arrived with iPhone 14.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iPhone OS 1",
+			"note": "Apple's 2007 page calls the software OS X.",
+			"evidence": [
+				{
+					"source": "wiki-ios",
+					"quote": "iPhone OS 1 June 29, 2007"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iPhone OS 3",
+			"note": "Last version was iPhone OS 3.1.3.",
+			"evidence": [
+				{
+					"source": "wiki-ios",
+					"quote": "iOS 4 dropped support for the first-generation iPhone"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1203"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "The model number on the back case is A1203."
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPhone1,1",
+			"evidence": [
+				{
+					"source": "everymac-identifiers",
+					"quote": "iPhone (Original/1st Gen/EDGE) iPhone1,1"
+				},
+				{
+					"source": "everymac-1st-specs",
+					"quote": "iPhone (Original) - MA712LL/A* - iPhone1,1"
+				}
+			]
+		},
+		"modem": {
+			"value": [
+				"infineon-pmb8876"
+			],
+			"note": "iFixit's teardown names this chip as a multimedia engine. The Apple Wiki's baseband listing, which would confirm it as the baseband, couldn't be read.",
+			"evidence": [
+				{
+					"source": "ifixit-1st-teardown",
+					"quote": "Infineon PMB8876 S-Gold 2 multimedia engine"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-spec-1st",
+							"quote": "3.5-inch (diagonal) widescreen multi-touch display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						320,
+						480
+					],
+					"evidence": [
+						{
+							"source": "apple-spec-1st",
+							"quote": "480-by-320-pixel resolution at 160 dpi"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 160,
+					"note": "Apple's 2007 page says 160 dpi. Later Apple pages say 163 ppi.",
+					"evidence": [
+						{
+							"source": "apple-spec-1st",
+							"quote": "480-by-320-pixel resolution at 160 dpi"
+						}
+					]
+				},
+				"alwaysOn": {
+					"value": false,
+					"note": "Always-On arrived with iPhone 14 Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"antireflective": {
+					"value": false,
+					"note": "iPhone 17 Pro was the first iPhone with it.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"threeDTouch": {
+					"value": false,
+					"note": "3D Touch arrived with iPhone 6s. This phone has none.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "True Tone arrived with iPhone 8 and iPhone X.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"evidence": [
+						{
+							"source": "hmc-tech-1st",
+							"quote": "Display 3.5\" LCD TN 480x320 300Nits 60Hz"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "main",
+			"name": "Main",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"note": "The only camera. Apple lists no front camera.",
+					"evidence": [
+						{
+							"source": "apple-spec-1st",
+							"quote": "2.0 megapixels"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-spec-1st",
+							"quote": "2.0 megapixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "aluminium",
+			"name": "Aluminium",
+			"frame": "Aluminium",
+			"back": "Anodised aluminium",
+			"evidence": [
+				{
+					"source": "wiki-1st",
+					"quote": "The iPhone's back cover is made out of aluminum, a soft metal."
+				},
+				{
+					"source": "apple-identify",
+					"quote": "The back housing is made of anodised aluminium."
+				}
+			]
+		}
+	]
+}

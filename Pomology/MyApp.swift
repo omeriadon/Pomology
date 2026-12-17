@@ -46,10 +46,10 @@ import SwiftUI
 			}
 		#endif
 
-		WindowGroup("Device", id: "device", for: String.self) { $deviceID in
+		WindowGroup("Pomology", id: "page", for: Route.self) { $route in
 			NavigationStack {
-				if let deviceID {
-					DestinationView(route: .device(deviceID))
+				if let route {
+					DestinationView(route: route)
 						.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 				}
 			}
@@ -59,6 +59,8 @@ import SwiftUI
 			.environment(library)
 		}
 		.modelContainer(savedDevices)
+		// It needs a page to show, so there's no menu item to open an empty one.
+		.commandsRemoved()
 		#if os(macOS)
 			.defaultSize(width: 620, height: 760)
 		#endif
@@ -75,7 +77,7 @@ import SwiftUI
 
 			Settings {
 				MacSettingsView()
-					.windowStyle()
+					.windowStyle(roundsTopCorners: false)
 					.modelContainer(savedDevices)
 			}
 		#endif

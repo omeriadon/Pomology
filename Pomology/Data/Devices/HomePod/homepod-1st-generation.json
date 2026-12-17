@@ -1,0 +1,367 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "homepod-1st-generation",
+	"category": "homepod",
+	"name": "HomePod (1st generation)",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/HomePod/HomePod (1st generation)/Space Grey"
+		},
+		{
+			"finish": "White",
+			"asset": "Devices/HomePod/HomePod (1st generation)/White"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "HomePod (1st generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111994",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement": {
+			"title": "HomePod reinvents music in the home",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/homepod-reinvents-music-in-the-home/",
+			"checked": "2026-12-17"
+		},
+		"apple-launch": {
+			"title": "HomePod arrives 9 February, available to order this Saturday",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/01/homepod-arrives-february-9-available-to-order-this-friday/",
+			"checked": "2026-12-17"
+		},
+		"apple-home-cinema": {
+			"title": "Set up home cinema audio with HomePod or HomePod mini and Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102357",
+			"checked": "2026-12-17"
+		},
+		"everymac-homepod": {
+			"title": "All HomePod Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-identifier/all-homepod-model-numbers.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "HomePod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/HomePod",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "waveform",
+			"text": "A high-excursion woofer and seven horn-loaded tweeters"
+		},
+		{
+			"symbol": "mic",
+			"text": "Six microphones for far-field Siri"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "Multiroom audio with AirPlay 2 and stereo pairing"
+		},
+		{
+			"symbol": "wifi",
+			"text": "802.11ac Wi-Fi with MIMO and Bluetooth 5.0"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2017-06-06",
+			"note": "Australian date. It was 5 June in the US, at WWDC.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2017"
+				}
+			]
+		},
+		"released": {
+			"value": "2018-02-09",
+			"note": "Released in the US, UK and Australia on the same day.",
+			"evidence": [
+				{
+					"source": "apple-launch",
+					"quote": "arrives in stores beginning Friday, 9 February"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2021-03-12",
+			"note": "Apple's own pages don't give the date. Wikipedia gives it, and Apple kept HomePod mini on sale.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "On March 12, 2021, Apple discontinued the HomePod, but kept the HomePod Mini."
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 499
+			},
+			"evidence": [
+				{
+					"source": "apple-launch",
+					"quote": "A$499 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 172,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "6.8 inches high (172 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 142,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5.6 inches wide (142 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 142,
+			"note": "Apple gives one width; the speaker is round, so the depth is the same.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5.6 inches wide (142 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 2500,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5.5 pounds (2.5 kg)"
+				}
+			]
+		},
+		"chip": {
+			"value": "a8",
+			"evidence": [
+				{
+					"source": "apple-launch",
+					"quote": "powered by Apple’s A8 chip"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"note": "802.11ac is Wi-Fi 5.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi with MIMO"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple's wireless list has Wi-Fi and Bluetooth only.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"ultraWidebandChip": {
+			"value": "none",
+			"note": "Apple's wireless list has no Ultra Wideband chip.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"microphones": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Six-microphone array for far-field Siri"
+				}
+			]
+		},
+		"temperatureSensor": {
+			"value": false,
+			"note": "Apple lists no temperature or humidity sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Internal low-frequency calibration microphone for automatic bass correction"
+				}
+			]
+		},
+		"woofer": {
+			"value": "High-excursion woofer with custom amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-excursion woofer with custom amplifier"
+				}
+			]
+		},
+		"tweeters": {
+			"value": 7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Array of seven horn-loaded tweeters, each with its own custom amplifier"
+				}
+			]
+		},
+		"fullRangeDrivers": {
+			"value": 0,
+			"note": "Apple lists a woofer and tweeters, not a full-range driver.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Array of seven horn-loaded tweeters, each with its own custom amplifier"
+				}
+			]
+		},
+		"passiveRadiators": {
+			"value": 0,
+			"note": "Apple doesn't list passive radiators for this model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-excursion woofer with custom amplifier"
+				}
+			]
+		},
+		"spatialAudio": {
+			"value": false,
+			"note": "Apple's audio list has no Spatial Audio.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Computational audio for real-time tuning"
+				}
+			]
+		},
+		"roomSensing": {
+			"value": true,
+			"note": "Apple calls it spatial awareness in its 2018 release.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Automatic room-sensing technology"
+				}
+			]
+		},
+		"stereoPair": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo pair capable"
+				}
+			]
+		},
+		"multiroomAudio": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Multiroom audio with AirPlay 2"
+				}
+			]
+		},
+		"surroundSound": {
+			"value": false,
+			"note": "Apple lists only HomePod (2nd generation) and HomePod mini 2 for home cinema surround sound.",
+			"evidence": [
+				{
+					"source": "apple-home-cinema",
+					"quote": "Four HomePod (2nd generation) or HomePod mini 2"
+				}
+			]
+		},
+		"soundRecognition": {
+			"value": false,
+			"note": "Apple's audio list has no sound recognition.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Computational audio for real-time tuning"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": false,
+			"note": "Apple's audio list has no Dolby Atmos.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Computational audio for real-time tuning"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1639"
+			],
+			"note": "Apple doesn't publish it. EveryMac and Wikipedia agree. The Apple Wiki returned 403, so it wasn't checked.",
+			"evidence": [
+				{
+					"source": "everymac-homepod",
+					"quote": "A1639"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "A1639"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"evidence": [
+				{
+					"source": "apple-launch",
+					"quote": "space grey and white"
+				}
+			]
+		},
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-launch",
+					"quote": "space grey and white"
+				}
+			]
+		}
+	]
+}

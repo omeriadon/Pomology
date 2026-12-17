@@ -160,6 +160,15 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 	}
 }
 
+nonisolated struct VariantGroup: Decodable, Hashable, Sendable {
+	/// Shared identifier across all variants of the same device.
+	let id: String
+	/// Combined name shown in a list when variants are grouped together.
+	let name: String
+	/// Short name for this specific variant, such as "14-inch, M5 Pro" or "46mm".
+	let label: String
+}
+
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	/// `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `homepod`, `appletv` or `homeview`.
@@ -168,6 +177,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
 	let line: String
 	let predecessor: String?
+	/// Present when this device is one variant of a multi-variant product (such as sizes or chip tiers).
+	let variantGroup: VariantGroup?
 	/// One photo for each finish.
 	let images: [DeviceImage]?
 	let sources: [String: Source]

@@ -4,11 +4,12 @@ type Json = any;
 
 type OS = { platform: string; version: number; minor?: number };
 
-/** "iOS 27.1" is iOS 27. Before macOS 11, the second number was the major one, so "macOS 10.14.6" is macOS 10.14. */
+/** "iOS 27.1" and "iPhone OS 3" are iOS 27 and iOS 3. Before macOS 11, the second number was the major one, so "macOS 10.14.6" is macOS 10.14. */
 export function parseOS(text: string): OS | undefined {
-	const match = /^(iOS|iPadOS|macOS|watchOS) (\d+)((?:\.\d+)*)$/.exec(text);
+	const match = /^(iOS|iPhone OS|iPadOS|macOS|watchOS) (\d+)((?:\.\d+)*)$/.exec(text);
 	if (!match) return undefined;
-	const os: OS = { platform: match[1], version: Number(match[2]) };
+	// iPhone OS 1 to 3 are iOS 1 to 3, so they use the same system file.
+	const os: OS = { platform: match[1] === "iPhone OS" ? "iOS" : match[1], version: Number(match[2]) };
 	if (os.platform === "macOS" && os.version === 10) {
 		const minor = match[3].split(".")[1];
 		if (minor === undefined) return undefined;

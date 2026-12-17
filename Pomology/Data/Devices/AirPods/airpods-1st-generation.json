@@ -1,0 +1,380 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-1st-generation",
+	"category": "airpods",
+	"name": "AirPods 1",
+	"line": "standard",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/AirPods/AirPods 1/White"
+		}
+	],
+	"sources": {
+		"apple-specs-1": {
+			"title": "AirPods 1 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111855",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2016-au": {
+			"title": "Apple Reinvents the Wireless Headphone with AirPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/09/07Apple-Reinvents-the-Wireless-Headphone-with-AirPods",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2016-us": {
+			"title": "Apple AirPods are now available",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2016/12/apple-airpods-are-now-available/",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Custom Apple W1 chip"
+		},
+		{
+			"symbol": "hand.tap",
+			"text": "Quick access to Siri with a double-tap"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 5 hours of listening time on one charge"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2016-09-07",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2016-au",
+					"quote": "07 September 2016"
+				}
+			]
+		},
+		"released": {
+			"value": "2016-12-13",
+			"note": "US date. Apple's Australian release said AirPods would be available 'beginning in late October', and the US release date is used here.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2016-us",
+					"quote": "Available Online Today and in Stores Beginning Next Week"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 229
+			},
+			"note": "With the charging case.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2016-au",
+					"quote": "will be available for RRP A$229 inc.GST"
+				}
+			]
+		},
+		"height": {
+			"value": 40.5,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "AirPods (each): 0.65 by 0.71 by 1.59 inches (16.5 by 18.0 by 40.5 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 16.5,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "AirPods (each): 0.65 by 0.71 by 1.59 inches (16.5 by 18.0 by 40.5 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 18.0,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "AirPods (each): 0.65 by 0.71 by 1.59 inches (16.5 by 18.0 by 40.5 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "AirPods (each): 0.14 ounce (4 g)"
+				}
+			]
+		},
+		"chip": {
+			"value": "w1",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Driven by the custom Apple W1 chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"note": "Each earbud has two beamforming microphones.",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Dual beamforming microphones"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"note": "Apple lists optical sensors that detect the AirPods in the ear, which the guide counts as skin-detect.",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Dual optical sensors"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"note": "Apple's sensor list has no gyroscope.",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Sensors (each): Dual beamforming microphones Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer"
+				}
+			]
+		},
+		"heartRateSensor": {
+			"value": false,
+			"note": "Apple's sensor list has no heart rate sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "Sensors (each): Dual beamforming microphones Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 5,
+			"note": "On one charge.",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "AirPods (single charge): Up to 5 hours listening time"
+				}
+			]
+		},
+		"quickCharge": {
+			"value": "15 minutes in the case for 3 hours of listening time",
+			"evidence": [
+				{
+					"source": "apple-specs-1",
+					"quote": "15 minutes in the case equals 3 hours listening time"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1523",
+				"A1722"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A1523, A1722"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "lightning",
+			"name": "Lightning Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: Lightning connector"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"note": "Apple says more than 24 hours.",
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "More than 24 hours listening time"
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 38,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: 1.34 ounces (38 g)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 53.5,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: 1.74 by 0.84 by 2.11 inches (44.3 by 21.3 by 53.5 mm)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 44.3,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: 1.74 by 0.84 by 2.11 inches (44.3 by 21.3 by 53.5 mm)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.3,
+					"evidence": [
+						{
+							"source": "apple-specs-1",
+							"quote": "Charging Case: 1.74 by 0.84 by 2.11 inches (44.3 by 21.3 by 53.5 mm)"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2016-12-13",
+					"note": "US date, as the device.",
+					"evidence": [
+						{
+							"source": "apple-newsroom-2016-us",
+							"quote": "Available Online Today and in Stores Beginning Next Week"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A1602"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Lightning Charging Case Model number: A1602"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "non-Max AirPods are white only"
+				}
+			]
+		}
+	]
+}

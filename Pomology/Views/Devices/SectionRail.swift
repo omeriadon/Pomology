@@ -3,10 +3,13 @@ import SwiftUI
 /// Jumps between sections. Tap a symbol, or drag along the rail to scrub.
 struct SectionRail: View {
 	@State private var height: CGFloat = 0
+	@State private var railTop: CGFloat = 0
 	/// The device these sections belong to.
 	let page: String
 	let sections: [DeviceView.Section]
 	let current: String?
+	/// Where the device page's white header ends, in `DeviceView.pageSpace`.
+	var whiteBottom: CGFloat = 0
 	let jump: (String) -> Void
 
 	private var currentID: String? { current ?? sections.first?.id }
@@ -35,10 +38,21 @@ struct SectionRail: View {
 
 	private var buttons: some View {
 		VStack(spacing: 0) {
-			ForEach(sections) { section in
-				RailButton(section: section, isCurrent: section.id == currentID, jump: jump)
-					.equatable()
+			ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
+				let midY = railTop + (CGFloat(index) + 0.5) * RailButton.height
+				RailButton(
+					section: section,
+					isCurrent: section.id == currentID,
+					isOnWhite: midY < whiteBottom,
+					jump: jump
+				)
+				.equatable()
 			}
+		}
+		.onGeometryChange(for: CGFloat.self) {
+			$0.frame(in: .named(DeviceView.pageSpace)).minY
+		} action: {
+			railTop = $0
 		}
 	}
 
@@ -55,23 +69,29 @@ struct SectionRail: View {
 
 /// Skipped when its section hasn't changed, as most don't between one device and the next.
 private struct RailButton: View, Equatable {
+	static let height: CGFloat = 34
+
+	@Environment(\.colorScheme) private var windowScheme
 	let section: DeviceView.Section
 	let isCurrent: Bool
+	let isOnWhite: Bool
 	let jump: (String) -> Void
 
 	static func == (lhs: Self, rhs: Self) -> Bool {
-		lhs.section == rhs.section && lhs.isCurrent == rhs.isCurrent
+		lhs.section == rhs.section && lhs.isCurrent == rhs.isCurrent && lhs.isOnWhite == rhs.isOnWhite
 	}
 
 	var body: some View {
+		let scheme: ColorScheme = isOnWhite ? .light : windowScheme
 		Button {
 			jump(section.id)
 		} label: {
 			Image(systemName: section.symbol)
 				.font(.footnote)
 				.fontWeight(isCurrent ? .semibold : .regular)
-				.foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-				.frame(width: 44, height: 34)
+				.foregroundStyle(isCurrent ? AnyShapeStyle(scheme.ink) : AnyShapeStyle(.secondary))
+				.environment(\.colorScheme, scheme)
+				.frame(width: 44, height: Self.height)
 				.contentShape(.rect)
 		}
 		.buttonStyle(.plain)

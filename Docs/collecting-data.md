@@ -2,7 +2,7 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: iPhones from the iPhone 8 (2017), iPads from 2015, Apple Watches and AirPods released in 2022 or later, and Macs from 2018. HomePods start with the HomePod mini, Apple TVs with the Apple TV 4K (3rd generation), and all Apple HomeViews are in scope. AirTags, Apple displays and Apple TV remotes released in the last 15 years are in scope. Every Apple Vision Pro is in scope. For iPads, that starts with iPad mini 4 and iPad Pro 12.9-inch. For Macs, it starts with the MacBook Air (2018) and the MacBook Pro (2018). For Apple Watches, it starts with Apple Watch Series 4, Apple Watch SE and Apple Watch Ultra. For AirPods, it starts with AirPods Pro (2nd generation).
+Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Watches, AirPods, HomePods, Apple TVs, HomeViews, AirTags, Apple displays, Apple TV remotes and Vision Pro, from the first model onwards. Coverage is built up over time, so a device not yet in `Pomology/Data` is a gap to fill, not a reason to leave it out.
 
 ## Where things are
 

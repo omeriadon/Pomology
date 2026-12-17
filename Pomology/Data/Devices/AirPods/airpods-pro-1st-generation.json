@@ -1,0 +1,598 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-pro-1st-generation",
+	"category": "airpods",
+	"name": "AirPods Pro (1st generation)",
+	"line": "pro",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/AirPods/AirPods Pro (1st generation)/White"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "AirPods Pro 1 with MagSafe Charging Case - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111859",
+			"checked": "2026-12-17"
+		},
+		"apple-specs-wireless": {
+			"title": "AirPods Pro 1 with Wireless Charging Case - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP811",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement": {
+			"title": "Apple reveals new AirPods Pro, available 30 October",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/10/apple-reveals-new-airpods-pro-available-october-30/",
+			"checked": "2026-12-17"
+		},
+		"apple-announcement-2021": {
+			"title": "Introducing the next generation of AirPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/introducing-the-next-generation-of-airpods/",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "AirPods Pro",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPods_Pro",
+			"checked": "2026-12-17"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ear",
+			"text": "Active Noise Cancellation and Transparency mode"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "Spatial audio with dynamic head tracking"
+		},
+		{
+			"symbol": "wind",
+			"text": "Vent system for pressure equalisation"
+		},
+		{
+			"symbol": "battery.100",
+			"text": "Up to 4.5 hours of listening time on one charge"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2019-10-29",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "29 October 2019"
+				}
+			]
+		},
+		"released": {
+			"value": "2019-10-30",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "AirPods Pro will start shipping on Wednesday, 30 October"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 399
+			},
+			"note": "With the Wireless Charging Case, which is the case AirPods Pro launched with. Apple's release gives A$399 for AirPods Pro with that case.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$399 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 30.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.22 inches (30.9 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 21.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 0.86 inch (21.8 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 24.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 0.94 inch (24.0 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 5.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 0.19 ounce (5.4 grams)"
+				}
+			]
+		},
+		"fit": {
+			"value": "Ear Tips",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silicone ear tips (three sizes)"
+				}
+			]
+		},
+		"sweatResistance": {
+			"value": "IPX4",
+			"note": "The earbuds' rating. Both charging cases are not sweat or water resistant.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Sweat and water resistant (IPX4)"
+				}
+			]
+		},
+		"controls": {
+			"value": [
+				"Force Sensor"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force sensor"
+				}
+			]
+		},
+		"chip": {
+			"value": "h1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "H1 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual beamforming microphones"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Inward-facing microphone"
+				}
+			]
+		},
+		"driver": {
+			"value": "Custom high-excursion Apple driver",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom high-excursion Apple driver"
+				}
+			]
+		},
+		"amplifier": {
+			"value": "Custom high dynamic range amplifier",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Custom high dynamic range amplifier"
+				}
+			]
+		},
+		"activeNoiseCancellation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Active Noise Cancellation"
+				}
+			]
+		},
+		"transparencyMode": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Transparency mode"
+				}
+			]
+		},
+		"adaptiveEQ": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Adaptive EQ"
+				}
+			]
+		},
+		"spatialAudioHeadTracking": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Spatial audio with dynamic head tracking"
+				}
+			]
+		},
+		"pressureEqualisation": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Vent system for pressure equalization"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 4.5,
+			"note": "With Active Noise Cancellation and Transparency mode on. Apple gives up to 5 hours with both off.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 4.5 hours of listening time with a single charge"
+				}
+			]
+		},
+		"quickCharge": {
+			"value": "5 minutes in the case for about 1 hour of listening",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5 minutes in the case provides around 1 hour of listening time"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"note": "Apple's optical sensors detect when the earbud is in the ear.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual optical sensors"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2084",
+				"A2083"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2084, A2083"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "wireless-charging-case",
+			"name": "Wireless Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There’s a Lightning port on the bottom of the case for plug-in charging"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": false,
+					"note": "Apple's list of what the case works with has no MagSafe.",
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Works with Qi-certified chargers or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Works with Qi-certified chargers"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"note": "Apple's list of what the case works with has no Apple Watch charger.",
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Works with Qi-certified chargers or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"note": "Apple's description of the case lists a Lightning port and a status light, and no speaker.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There’s a Lightning port on the bottom of the case for plug-in charging"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"note": "Apple's description of the case lists no lanyard loop.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There’s a Lightning port on the bottom of the case for plug-in charging"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"note": "Apple says more than 24 hours, so 24 is the lowest figure it gives.",
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "More than 24 hours of listening time"
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 45.6,
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Weight: 1.61 ounces (45.6 grams)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 45.2,
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Height: 1.78 inches (45.2 mm)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 60.6,
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Width: 2.39 inches (60.6 mm)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.7,
+					"evidence": [
+						{
+							"source": "apple-specs-wireless",
+							"quote": "Depth: 0.85 inch (21.7 mm)"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2019-10-30",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "AirPods Pro will start shipping on Wednesday, 30 October"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A2190"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A2190"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "magsafe-charging-case",
+			"name": "MagSafe Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger, Qi-certified chargers, or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger"
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Qi-certified chargers"
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"note": "Apple's list of what the case works with has no Apple Watch charger.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Works with MagSafe charger, Qi-certified chargers, or the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"note": "Apple's description of the case lists a Lightning port and a status light, and no speaker.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There’s a Lightning port on the bottom of the case for plug-in charging"
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"note": "Apple's description of the case lists no lanyard loop.",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There’s a Lightning port on the bottom of the case for plug-in charging"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"note": "Apple says more than 24 hours, so 24 is the lowest figure it gives.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "More than 24 hours of listening time"
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 45.6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Weight: 1.61 ounces (45.6 grams)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 45.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Height: 1.78 inches (45.2 mm)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 60.6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Width: 2.39 inches (60.6 mm)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Depth: 0.85 inch (21.7 mm)"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A2190"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Model number: A2190"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "non-Max AirPods are white only"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "AirPods Pro are wireless Bluetooth in-ear headphones designed by Apple, initially introduced on October 30, 2019. They are Apple's mid-range wireless headphones, available alongside the base-level AirPods and the highest-end AirPods Max.",
+		"url": "https://en.wikipedia.org/wiki/AirPods_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387904165"
+	}
+}

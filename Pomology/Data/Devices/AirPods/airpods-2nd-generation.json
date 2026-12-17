@@ -1,0 +1,516 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "airpods-2nd-generation",
+	"category": "airpods",
+	"name": "AirPods 2",
+	"line": "standard",
+	"predecessor": "airpods-1st-generation",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/AirPods/AirPods 2/White"
+		}
+	],
+	"sources": {
+		"apple-specs-2": {
+			"title": "AirPods 2 - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111856",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your AirPods",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109525",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2019": {
+			"title": "AirPods, the world's most popular wireless headphones, are getting even better",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/03/airpods-the-worlds-most-popular-wireless-headphones-are-getting-even-better/",
+			"checked": "2026-12-17"
+		},
+		"apple-compare": {
+			"title": "Compare AirPods models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/airpods/compare/",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "New H1 headphone chip"
+		},
+		{
+			"symbol": "mic",
+			"text": "Hands-free \"Hey Siri\""
+		},
+		{
+			"symbol": "battery.100",
+			"text": "50 per cent more talk time"
+		},
+		{
+			"symbol": "battery.100.bolt",
+			"text": "Optional Wireless Charging Case"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2019-03-20",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2019",
+					"quote": "20 March 2019"
+				}
+			]
+		},
+		"released": {
+			"value": "2019-03-20",
+			"note": "Ordering opened on this date. Apple's release says Apple Stores got them the following week.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2019",
+					"quote": "and are available to order on apple.com/au and the Apple Store app starting today"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 249
+			},
+			"note": "With the standard charging case.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2019",
+					"quote": "AirPods with standard charging case will be available for RRP A$249 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 40.5,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Height: 40.5 mm (1.59 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 16.5,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Width: 16.5 mm (0.65 inch)"
+				}
+			]
+		},
+		"depth": {
+			"value": 18.0,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Depth: 18.0 mm (0.71 inch)"
+				}
+			]
+		},
+		"weight": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Weight: 4 grams (0.14 ounce)"
+				}
+			]
+		},
+		"chip": {
+			"value": "h1",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "H1 headphone chip"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Dual beamforming microphones"
+				}
+			]
+		},
+		"skinDetectSensor": {
+			"value": true,
+			"note": "Apple lists optical sensors that detect the AirPods in the ear, which the guide counts as skin-detect.",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Dual optical sensors"
+				}
+			]
+		},
+		"motionAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Motion-detecting accelerometer"
+				}
+			]
+		},
+		"speechAccelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Speech-detecting accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"note": "Apple's sensor list has no gyroscope.",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Dual beamforming microphones Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer"
+				}
+			]
+		},
+		"heartRateSensor": {
+			"value": false,
+			"note": "Apple's sensor list has no heart rate sensor.",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Dual beamforming microphones Dual optical sensors Motion-detecting accelerometer Speech-detecting accelerometer"
+				}
+			]
+		},
+		"listeningTime": {
+			"value": 5,
+			"note": "On one charge.",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Up to 5 hours of listening time with a single charge"
+				}
+			]
+		},
+		"quickCharge": {
+			"value": "15 minutes in the case for up to 3 hours of listening time",
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "15 minutes in the case provides up to 3 hours of listening time"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs-2",
+					"quote": "Bluetooth® 5.0 wireless technology"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2032",
+				"A2031"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2032, A2031"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"chargingCases": [
+		{
+			"id": "lightning",
+			"name": "Lightning Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Works with the Lightning connector"
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseAppleWatchCharger": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Works with the Lightning connector"
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"note": "Apple says more than 24 hours.",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "More than 24 hours of listening time"
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 38.2,
+					"note": "Apple gives one set of case figures for both cases.",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Weight: 38.2 grams (1.35 ounces)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 53.5,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Height: 53.5 mm (2.11 inches)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 44.3,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Width: 44.3 mm (1.74 inches)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.3,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Depth: 21.3 mm (0.84 inch)"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2019-03-20",
+					"note": "Ordering date.",
+					"evidence": [
+						{
+							"source": "apple-newsroom-2019",
+							"quote": "and are available to order on apple.com/au and the Apple Store app starting today"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A1602"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Lightning Charging Case Model number: A1602"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "wireless",
+			"name": "Wireless Charging Case",
+			"specs": {
+				"chargingCaseConnector": {
+					"value": "Lightning",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseMagSafe": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseQi": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "The Wireless Charging Case is Qi-compatible."
+						}
+					]
+				},
+				"chargingCaseSpeaker": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseLanyardLoop": {
+					"value": false,
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"chargingCaseUltraWideband": {
+					"value": "none",
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "There's a Lightning port on the bottom of the case for plug-in charging."
+						}
+					]
+				},
+				"listeningTimeWithCase": {
+					"value": 24,
+					"note": "Apple says more than 24 hours.",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "More than 24 hours of listening time"
+						}
+					]
+				},
+				"chargingCaseWeight": {
+					"value": 38.2,
+					"note": "Apple gives one set of case figures for both cases.",
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Weight: 38.2 grams (1.35 ounces)"
+						}
+					]
+				},
+				"chargingCaseHeight": {
+					"value": 53.5,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Height: 53.5 mm (2.11 inches)"
+						}
+					]
+				},
+				"chargingCaseWidth": {
+					"value": 44.3,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Width: 44.3 mm (1.74 inches)"
+						}
+					]
+				},
+				"chargingCaseDepth": {
+					"value": 21.3,
+					"evidence": [
+						{
+							"source": "apple-specs-2",
+							"quote": "Depth: 21.3 mm (0.84 inch)"
+						}
+					]
+				},
+				"chargingCaseReleased": {
+					"value": "2019-03-20",
+					"note": "Ordering date. Apple's release gives no in-store date for this case.",
+					"evidence": [
+						{
+							"source": "apple-newsroom-2019",
+							"quote": "AirPods with Wireless Charging Case will be available for RRP A$319 inc. GST"
+						}
+					]
+				},
+				"chargingCaseModelNumbers": {
+					"value": [
+						"A1938"
+					],
+					"evidence": [
+						{
+							"source": "apple-identify",
+							"quote": "Wireless Charging Case Model number: A1938"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "White"
+				}
+			]
+		}
+	]
+}

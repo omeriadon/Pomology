@@ -8,6 +8,17 @@ struct ChipArtwork: View {
 	let name: String
 	var height: CGFloat = 72
 
+	init(name: String, height: CGFloat = 72) {
+		self.name = name
+		self.height = height
+	}
+
+	/// Fits the tile inside a square of the given side length, scaling wider tiles down so none overflow.
+	init(name: String, fitting size: CGFloat) {
+		self.name = name
+		height = size / max(1, ChipName(name).aspectRatio)
+	}
+
 	private var chip: ChipName { ChipName(name) }
 
 	var body: some View {

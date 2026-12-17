@@ -33,19 +33,9 @@ struct SoftwareView: View {
 			Section {
 				ForEach(years[year] ?? []) { system in
 					let route = Route.system(system.id)
-					let row = HStack(spacing: 14) {
-						SystemIcon(system: system, size: 50)
-						Text(system.title)
-						Spacer(minLength: 0)
-						let count = catalogue.devices(supporting: system).count
-						if count > 0 {
-							Text(count, format: .number)
-								.monospaced()
-								.foregroundStyle(.secondary)
-								.accessibilityLabel("\(count) devices")
-						}
+					let row = CatalogueRow(title: system.title) { side in
+						SystemIcon(system: system, size: side)
 					}
-					.padding(.vertical, 2)
 					if selectable {
 						row.pickable(route)
 					} else {

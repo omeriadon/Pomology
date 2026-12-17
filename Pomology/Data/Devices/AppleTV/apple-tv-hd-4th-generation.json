@@ -1,0 +1,313 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-hd-4th-generation",
+	"category": "appletv",
+	"name": "Apple TV HD (4th generation)",
+	"line": "standard",
+	"predecessor": "apple-tv-3rd-generation",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Apple TV/Apple TV HD (4th generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV HD - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111928",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2015": {
+			"title": "Apple Brings Innovation Back to Television with The All-New Apple TV",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2015/09/09Apple-Brings-Innovation-Back-to-Television-with-The-All-New-Apple-TV/",
+			"checked": "2026-12-17"
+		},
+		"everymac-specs": {
+			"title": "Apple TV HD (4th Generation, Siri) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-4-4th-generation-siri-remote-2015-specs.html",
+			"checked": "2026-12-17"
+		},
+		"everymac-prices": {
+			"title": "Original Prices for All Apple TV in Australia (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-tv-prices-in-australia.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "A8 chip with 64-bit architecture"
+		},
+		{
+			"symbol": "hand.tap",
+			"text": "Siri Remote with a glass touch surface"
+		},
+		{
+			"symbol": "app.badge",
+			"text": "tvOS and an App Store for apps made for the TV"
+		},
+		{
+			"symbol": "mic",
+			"text": "Siri search for TV shows and movies"
+		}
+	],
+	"notes": "Apple first sold this model as Apple TV (4th generation). It was renamed Apple TV HD in 2019.",
+	"specs": {
+		"announced": {
+			"value": "2015-09-09",
+			"note": "Apple's Australian article for this model wasn't found, so this is the US announcement date.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2015",
+					"quote": "September 9, 2015"
+				}
+			]
+		},
+		"released": {
+			"value": "2015-10-30",
+			"note": "Apple said it would be available at the end of October. Wikipedia gives 30 October 2015.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "October 30, 2015"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2022-10-18",
+			"note": "Discontinued after the third-generation Apple TV 4K was released.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: October 18, 2022"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "the Apple TV HD was discontinued"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 269
+			},
+			"note": "Apple's Australian price isn't on its pages, so this is EveryMac's compiled list. The 64GB model cost A$349.",
+			"evidence": [
+				{
+					"source": "everymac-prices",
+					"quote": "TV HD (4th Generation, Siri)"
+				},
+				{
+					"source": "everymac-prices",
+					"quote": "A$269, A$349"
+				}
+			]
+		},
+		"height": {
+			"value": 35,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.4 inches (35 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 3.9 inches (98 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 3.9 inches (98 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 425,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 15 ounces (425 g)"
+				}
+			]
+		},
+		"chip": {
+			"value": "a8",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A8 chip with 64-bit architecture"
+				}
+			]
+		},
+		"microphones": {
+			"value": 0,
+			"note": "The microphones are in the Siri Remote, not the Apple TV.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "The Siri Remote has dual microphones."
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				32,
+				64
+			],
+			"note": "Apple's page lists only the 32GB model. The 64GB model was sold at launch and discontinued in 2017.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32GB"
+				},
+				{
+					"source": "everymac-specs",
+					"quote": "The 64 GB option was discontinued on September 12, 2017."
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"note": "Apple writes 802.11ac, which is Wi-Fi 5.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi with MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple's list of ports and interfaces has no Thread.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in power supply"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10/100 Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "1080p",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "H.264 video up to 1080p, 60 fps"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [],
+			"note": "Apple lists SDR video only.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HEVC SDR up to 1080p, 30 fps, Main/Main 10 profile"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": "HDMI 1.4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI 1.4"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": false,
+			"note": "Apple lists Dolby Digital and Dolby Digital Plus audio, not Dolby Atmos.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "E-AC-3 (Dolby Digital Plus 7.1 surround sound)"
+				}
+			]
+		},
+		"remote": {
+			"value": "Siri Remote (1st generation)",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Siri Remote (1st generation) or Apple TV Remote (1st generation)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1625"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A1625"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Black"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391910123"
+	}
+}

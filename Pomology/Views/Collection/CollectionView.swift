@@ -22,9 +22,15 @@ struct CollectionView: View {
 		.toolbar {
 			// In a wide window the sidebar lists each one.
 			if selection == nil {
-				ToolbarItem(placement: .navigation) {
-					CollectionSectionMenu()
-				}
+				#if os(iOS)
+					ToolbarItem(placement: .topBarLeading) {
+						CollectionSectionMenu()
+					}
+				#else
+					ToolbarItem(placement: .navigation) {
+						CollectionSectionMenu()
+					}
+				#endif
 			}
 		}
 		.sheet(item: $shownBand) { BandDetail(band: $0) }
@@ -104,23 +110,20 @@ struct CollectionView: View {
 	/// Each band on its own. They open the same sheet as on their family's page.
 	@ViewBuilder private func bandRows(_ bands: [Band], section: CollectionSection) -> some View {
 		if !bands.isEmpty {
+			let isOwned = section == .owned
 			Section("Watch Bands") {
 				ForEach(bands) { band in
 					Button {
 						shownBand = band
 					} label: {
-						HStack(spacing: 10) {
+						CatalogueRow(
+							title: band.name,
+							detail: band.part.name,
+							isOwned: !isOwned && saved.isOwned(band),
+							isBookmarked: isOwned && saved.isBookmarked(band)
+						) { _ in
 							BandPhoto(asset: band.image)
-								.frame(width: 44, height: 44)
-							VStack(alignment: .leading, spacing: 2) {
-								Text(band.name)
-								Text(band.part.name)
-									.font(.caption)
-									.foregroundStyle(.secondary)
-							}
 						}
-						.frame(maxWidth: .infinity, alignment: .leading)
-						.contentShape(.rect)
 					}
 					.buttonStyle(.plain)
 					.swipeActions(edge: .trailing) {

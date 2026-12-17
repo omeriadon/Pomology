@@ -39,6 +39,8 @@ nonisolated struct Catalogue: Sendable {
 	private let devicesBySystem: [String: [Device]]
 	/// The kinds of device in the catalogue, such as `iphone`.
 	private let categories: Set<String>
+	/// Devices grouped by `variantGroup.id`, in display order.
+	private let variantsByGroup: [String: [Device]]
 
 	static let bundled = Catalogue(files: bundledFiles())
 
@@ -93,6 +95,10 @@ nonisolated struct Catalogue: Sendable {
 		rowsByDevice = rows
 		rowLookup = rows.mapValues { Dictionary($0.map { ($0.id, $0) }) { first, _ in first } }
 		deviceIDsByPart = users
+		variantsByGroup = Dictionary(grouping: devices.filter { $0.variantGroup != nil }) { $0.variantGroup!.id }
+			.mapValues { group in
+				group.sorted { ($0.variantGroup?.label ?? $0.name).localizedStandardCompare($1.variantGroup?.label ?? $1.name) == .orderedAscending }
+			}
 	}
 
 	/// Every photo the app shows from the web, for fetching them all at startup.
@@ -104,6 +110,14 @@ nonisolated struct Catalogue: Sendable {
 
 	func device(_ id: String) -> Device? { devicesByID[id] }
 	func devices(in category: DeviceCategory) -> [Device] { devicesByCategory[category.rawValue] ?? [] }
+	/// All variants sharing this device's variant group, or empty when the device has no variants.
+	func variants(of device: Device) -> [Device] {
+		guard let groupID = device.variantGroup?.id else { return [] }
+		let group = variantsByGroup[groupID] ?? []
+		return group.count > 1 ? group : []
+	}
+
+	func variants(inGroup id: String) -> [Device] { variantsByGroup[id] ?? [] }
 	func rows(for device: Device) -> [SpecRow] { rowsByDevice[device.id] ?? [] }
 	func row(_ id: String, for device: Device) -> SpecRow? { rowLookup[device.id]?[id] }
 	func devices(using part: Part) -> [Device] { (deviceIDsByPart[part.id] ?? []).compactMap(device) }

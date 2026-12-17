@@ -198,8 +198,17 @@ final class Browser {
 	var detailSelection = Browser.restored.detail {
 		didSet {
 			if oldValue != detailSelection { forgetPages(in: "window", keeping: detailSelection.map { [$0] } ?? []) }
+			// Each sidebar item keeps the page last open in it, so coming back to it finds that page again.
+			if let detailSelection {
+				detailByDestination[sidebarSelection ?? .category(category)] = detailSelection
+			}
 			saveNavigation()
 		}
+	}
+
+	/// The page last open under each sidebar item, so switching away from a list and back returns to the same page.
+	private var detailByDestination = Browser.restored.details {
+		didSet { saveNavigation() }
 	}
 
 	private var searchByCategory = Browser.restored.searches {
@@ -279,6 +288,7 @@ final class Browser {
 		saved.picks = picks
 		saved.sidebar = sidebarSelection
 		saved.detail = detailSelection
+		saved.details = detailByDestination
 		saved.collection = collectionSection
 		saved.showsAll = showsAll
 		saved.customisesAll = customisesAll
@@ -383,6 +393,11 @@ final class Browser {
 
 	/// The page to show beside a list: the one that's open if it's in the list, otherwise the first.
 	func detail(for destination: SidebarDestination, in catalogue: Catalogue, library: SavedLibrary) -> Route? {
+		if let remembered = detailByDestination[destination],
+		   isListed(remembered, in: destination, catalogue: catalogue, library: library)
+		{
+			return remembered
+		}
 		if let detailSelection, isListed(detailSelection, in: destination, catalogue: catalogue, library: library) {
 			return detailSelection
 		}

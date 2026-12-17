@@ -29,6 +29,9 @@
       "version": {
         "up-to-next-major-version": "1.4.0",
       },
+    }, {
+      "kind": "local",
+      "path": "PomologyAssets",
     },
   ],
   "files": [
@@ -74,6 +77,10 @@
         }, {
           "package": "FuzzyMatch",
           "product-name": "FuzzyMatch",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "PomologyAssets",
+          "product-name": "PomologyAssets",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Portal",
@@ -129,7 +136,8 @@
   ],
   "build-settings": {
     "ALWAYS_SEARCH_USER_PATHS": "NO",
-    "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+    "ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS": "NO",
+    "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "NO",
     "CLANG_ANALYZER_NONNULL": "YES",
     "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
     "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",

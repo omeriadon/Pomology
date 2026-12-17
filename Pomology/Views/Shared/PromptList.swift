@@ -62,12 +62,39 @@ extension EnvironmentValues {
 extension View {
 	/// Makes this a row of a `PromptList` that opens `value`.
 	func pickable(_ value: some Hashable) -> some View {
-		modifier(PickedRowModifier(value: AnyHashable(value))).tag(value)
+		modifier(OpensInNewWindowModifier(route: value as? Route))
+			.modifier(PickedRowModifier(value: AnyHashable(value)))
+			.tag(value)
 	}
 
 	/// The same, for rows that are only sometimes in a `PromptList`.
 	@ViewBuilder func pickable(_ value: some Hashable, enabled: Bool) -> some View {
 		if enabled { pickable(value) } else { self }
+	}
+}
+
+/// Double-clicking a device, part or system opens it in a window of its own, where there can be more than one.
+private struct OpensInNewWindowModifier: ViewModifier {
+	@Environment(\.openWindow) private var openWindow
+	@Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+	let route: Route?
+
+	func body(content: Content) -> some View {
+		switch route {
+			case .device, .part, .system:
+				if supportsMultipleWindows {
+					content
+						.frame(maxWidth: .infinity, alignment: .leading)
+						.contentShape(.rect)
+						.simultaneousGesture(TapGesture(count: 2).onEnded {
+							openWindow(id: "page", value: route)
+						})
+				} else {
+					content
+				}
+			default:
+				content
+		}
 	}
 }
 

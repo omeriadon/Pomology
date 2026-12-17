@@ -1,0 +1,296 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "apple-tv-4k-2nd-generation",
+	"category": "appletv",
+	"name": "Apple TV 4K (2nd generation)",
+	"line": "standard",
+	"predecessor": "apple-tv-4k-1st-generation",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/Apple TV/Apple TV 4K (2nd generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Apple TV 4K (2nd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111922",
+			"checked": "2026-12-17"
+		},
+		"apple-identify": {
+			"title": "Identify your Apple TV model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/101605",
+			"checked": "2026-12-17"
+		},
+		"apple-newsroom-2021": {
+			"title": "Apple unveils the next generation of Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/04/apple-unveils-the-next-generation-of-apple-tv-4k/",
+			"checked": "2026-12-17"
+		},
+		"everymac-specs": {
+			"title": "Apple TV 4K (2nd Gen, 2021, A12, Silver Siri Remote) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-4k-6th-generation-a12-2021-silver-siri-remote-specs.html",
+			"checked": "2026-12-17"
+		},
+		"wikipedia": {
+			"title": "Apple TV (device)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+			"checked": "2026-12-17"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "A12 Bionic chip for faster graphics and video decoding"
+		},
+		{
+			"symbol": "sparkles.tv",
+			"text": "High frame rate HDR at 60 fps, with Dolby Vision"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6 and Thread networking"
+		},
+		{
+			"symbol": "hand.tap",
+			"text": "All-new Siri Remote with a clickpad control"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2021-04-21",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2021",
+					"quote": "21 April 2021"
+				}
+			]
+		},
+		"released": {
+			"value": "2021-05-21",
+			"note": "Apple said availability would begin in the second half of May. Wikipedia gives 21 May 2021.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "May 21, 2021"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2022-10-18",
+			"note": "EveryMac's date, the day Apple announced the third generation in the US.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: October 18, 2022"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 249
+			},
+			"note": "The 64GB model cost A$279.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2021",
+					"quote": "available starting at RRP A$249 inc. GST"
+				}
+			]
+		},
+		"height": {
+			"value": 35,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.4 inches (35 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 3.9 inches (98 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 3.9 inches (98 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 425,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 15 ounces (425 g)"
+				}
+			]
+		},
+		"chip": {
+			"value": "a12-bionic",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A12 Bionic chip with 64-bit architecture"
+				}
+			]
+		},
+		"microphones": {
+			"value": 0,
+			"note": "The microphone is in the Siri Remote, not the Apple TV.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "The included silver-colored Siri Remote (A2540, EMC 3732) is equipped with a microphone."
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				32,
+				64
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "64GB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ax Wi-Fi 6 with MIMO; simultaneous dual band (2.4GHz and 5GHz)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet"
+				}
+			]
+		},
+		"maxResolution": {
+			"value": "4K",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "H.264/HEVC SDR video up to 2160p, 60 fps, Main/Main 10 profile"
+				}
+			]
+		},
+		"hdrFormats": {
+			"value": [
+				"HDR10",
+				"Dolby Vision",
+				"HLG"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HEVC Dolby Vision (Profile 5)/HDR10 (Main 10 profile)/HLG up to 2160p, 60 fps"
+				}
+			]
+		},
+		"hdmiVersion": {
+			"value": "HDMI 2.1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI 2.1"
+				}
+			]
+		},
+		"dolbyAtmos": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "and Dolby Atmos"
+				}
+			]
+		},
+		"remote": {
+			"value": "Siri Remote (2nd generation)",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Siri Remote (2nd generation)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2169"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model number: A2169"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Colour: Black"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "Apple TV is a line of digital media players developed and manufactured by Apple Inc. Similarly to competing devices, they are capable of playing media content streamed from online services (including Apple TV, Apple Music, iTunes Store, and other third-party platforms), compatible devices over a local network (including protocols such as AirPlay), and stored on the device's internal storage. Since 2015, Apple TV devices run tvOS, an operating system derived from iOS that uses a 10-foot user interface optimized for televisions. They can also serve as a home hub for the Apple Home smart home platform.",
+		"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391910123"
+	}
+}

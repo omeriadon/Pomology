@@ -369,7 +369,8 @@
 			"options": [
 				"Aluminium",
 				"Stainless Steel",
-				"Titanium"
+				"Titanium",
+				"Polycarbonate"
 			]
 		},
 		{
@@ -493,6 +494,7 @@
 				"vision"
 			],
 			"options": [
+				"None",
 				"Touch ID",
 				"Face ID",
 				"Optic ID"
@@ -937,7 +939,7 @@
 		{
 			"key": "modem",
 			"label": "Modem",
-			"type": "link",
+			"type": "links",
 			"scope": "device",
 			"section": "performance",
 			"level": "advanced",
@@ -2137,6 +2139,7 @@
 				"homeview"
 			],
 			"options": [
+				"30-pin",
 				"Lightning",
 				"USB-C"
 			]
@@ -2175,6 +2178,7 @@
 			],
 			"better": "higher",
 			"options": [
+				"Wi-Fi 802.11b/g",
 				"Wi-Fi 4",
 				"Wi-Fi 5",
 				"Wi-Fi 6",
@@ -2248,6 +2252,7 @@
 				"watch"
 			],
 			"options": [
+				"micro-SIM",
 				"nano-SIM",
 				"eSIM"
 			],
@@ -2477,6 +2482,7 @@
 				"appletv"
 			],
 			"options": [
+				"10/100 Ethernet",
 				"Gigabit Ethernet",
 				"2.5Gb Ethernet",
 				"10Gb Ethernet"
@@ -3618,6 +3624,7 @@
 			],
 			"better": "higher",
 			"options": [
+				"720p",
 				"1080p",
 				"4K"
 			]
@@ -3652,9 +3659,11 @@
 			],
 			"better": "higher",
 			"options": [
+				"HDMI 1.4",
 				"HDMI 2.0",
 				"HDMI 2.1"
-			]
+			],
+			"nullable": true
 		},
 		{
 			"key": "remote",

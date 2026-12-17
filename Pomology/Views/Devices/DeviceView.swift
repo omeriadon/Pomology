@@ -2,6 +2,8 @@ import Defaults
 import SwiftUI
 
 struct DeviceView: View {
+	static let pageSpace = "devicePage"
+
 	struct Section: Identifiable, Hashable {
 		let id: String
 		let title: String
@@ -17,35 +19,48 @@ struct DeviceView: View {
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
 	@State private var currentSection: String?
+	@State private var heroHeight: CGFloat = 376
+	@State private var heroUnderTopBar = true
 	@State private var owningDevice: Device?
+	@State private var selectedVariantID: String?
+	@State private var whiteBottom: CGFloat = 400
 	let device: Device
 
-	private var pageKey: String { "\(scope)/device.\(device.id)" }
+	private var activeDevice: Device {
+		selectedVariantID.flatMap(catalogue.device) ?? device
+	}
+
+	private var pageKey: String { "\(scope)/device.\(activeDevice.id)" }
 
 	var body: some View {
-		let sections = visibleSections
+		let shown = activeDevice
+		let sections = visibleSections(for: shown)
 		ScrollViewReader { page in
-			HStack(spacing: 0) {
-				ScrollView {
-					// Sections are only made as they come into view. Making a whole page up front is what held up each click.
-					LazyVStack(alignment: .leading, spacing: 34) {
-						ForEach(sections) { section in
-							content(for: section)
-								.id(section.id)
-						}
+			ScrollView {
+				// Sections are only made as they come into view. Making a whole page up front is what held up each click.
+				LazyVStack(alignment: .leading, spacing: 34) {
+					ForEach(sections) { section in
+						content(for: section, of: shown)
+							.id(section.id)
 					}
-					.scrollTargetLayout()
-					.frame(maxWidth: 680)
-					.padding(.leading, 20)
-					.padding(.trailing, showsRail ? 6 : 20)
-					.padding(.bottom)
-					.frame(maxWidth: .infinity)
 				}
-				.scrollPosition(id: $currentSection, anchor: .top)
-				.scrollEdgeEffectStyle(.soft, for: .all)
-
+				.scrollTargetLayout()
+				.padding(.bottom)
+			}
+			.scrollPosition(id: $currentSection, anchor: .top)
+			.scrollEdgeEffectStyle(.automatic, for: .top)
+			.scrollEdgeEffectHidden(heroUnderTopBar, for: .top)
+			.scrollEdgeEffectStyle(.soft, for: .bottom)
+			.onScrollGeometryChange(for: Bool.self) { geometry in
+				geometry.contentOffset.y < heroHeight - geometry.contentInsets.top * 0.5
+			} action: { _, isUnderBar in
+				withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+					heroUnderTopBar = isUnderBar
+				}
+			}
+			.overlay(alignment: .trailing) {
 				if showsRail {
-					SectionRail(page: device.id, sections: sections, current: currentSection) { id in
+					SectionRail(page: shown.id, sections: sections, current: currentSection, whiteBottom: whiteBottom) { id in
 						// Scrolls even when the section is already current but partly scrolled past.
 						withAnimation(reduceMotion ? nil : .snappy) {
 							page.scrollTo(id, anchor: .top)
@@ -54,42 +69,50 @@ struct DeviceView: View {
 					}
 				}
 			}
+			.coordinateSpace(name: Self.pageSpace)
 			// The page stays and takes on the next device, which is much quicker than making another.
 			.onChange(of: device.id) {
+				selectedVariantID = nil
 				owningDevice = nil
 				currentSection = nil
 				page.scrollTo("top", anchor: .top)
 			}
-		}
-		.toolbarTitleView(device.name)
-		.toolbar { actions }
-		.sheet(item: $owningDevice) { device in
-			NavigationStack { OwnDeviceView(device: device, namespace: art) }
-		}
-		.onAppear {
-			if let sheet = browser.openSheet, sheet.page == pageKey {
-				owningDevice = catalogue.device(sheet.item)
+			.onChange(of: selectedVariantID) {
+				owningDevice = nil
 			}
 		}
-		.onChange(of: owningDevice?.id) { _, newValue in
-			browser.setSheet(newValue, on: pageKey)
-		}
+		.toolbarTitleDisplayMode(.inline)
+		#if os(iOS)
+			.toolbarColorScheme(heroUnderTopBar ? .light : nil, for: .navigationBar)
+		#endif
+			.toolbar { actions(for: shown) }
+			.sheet(item: $owningDevice) { device in
+				NavigationStack { OwnDeviceView(device: device, namespace: art) }
+			}
+			.onAppear {
+				if let sheet = browser.openSheet, sheet.page == pageKey {
+					owningDevice = catalogue.device(sheet.item)
+				}
+			}
+			.onChange(of: owningDevice?.id) { _, newValue in
+				browser.setSheet(newValue, on: pageKey)
+			}
 	}
 
 	// MARK: Sections
 
-	private var visibleSections: [Section] {
-		var result = [Section(id: "top", title: device.name, symbol: device.symbol)]
-		if !device.whatChanged.isEmpty {
-			result.append(Section(id: "whatChanged", title: device.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
+	private func visibleSections(for shown: Device) -> [Section] {
+		var result = [Section(id: "top", title: shown.name, symbol: shown.symbol)]
+		if !shown.whatChanged.isEmpty {
+			result.append(Section(id: "whatChanged", title: shown.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
 		}
-		let rows = catalogue.rows(for: device)
+		let rows = catalogue.rows(for: shown)
 		for section in catalogue.sections where section.id != "overview" && section.id != "more" {
 			if rows.contains(where: { $0.property.section == section.id }) {
 				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
 			}
 		}
-		if device.notes != nil || (showsWikipedia && device.wikipedia != nil) {
+		if shown.notes != nil || (showsWikipedia && shown.wikipedia != nil) {
 			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
 		}
 		if let more = catalogue.sections.first(where: { $0.id == "more" }) {
@@ -98,14 +121,14 @@ struct DeviceView: View {
 		return result
 	}
 
-	@ViewBuilder private func content(for section: Section) -> some View {
+	@ViewBuilder private func content(for section: Section, of shown: Device) -> some View {
 		switch section.id {
 			case "top":
-				header
+				header(for: shown)
 			case "whatChanged":
 				titled(section) {
 					VStack(alignment: .leading, spacing: 14) {
-						ForEach(device.whatChanged, id: \.self) { change in
+						ForEach(shown.whatChanged, id: \.self) { change in
 							Label {
 								Text(change.text)
 							} icon: {
@@ -116,52 +139,92 @@ struct DeviceView: View {
 					.labelReservedIconWidth(26)
 				}
 			case "about":
-				titled(section) { about }
+				titled(section) { about(for: shown) }
 			default:
 				titled(section) {
-					SpecRows(rows: catalogue.rows(for: device).filter { $0.property.section == section.id })
+					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id })
 				}
 		}
 	}
 
 	private func titled(_ section: Section, @ViewBuilder content: () -> some View) -> some View {
-		VStack(alignment: .leading, spacing: 14) {
-			Label(section.title, systemImage: section.symbol)
-				.font(.title2.bold())
-				.accessibilityAddTraits(.isHeader)
-			content()
+		column(alignment: .leading) {
+			VStack(alignment: .leading, spacing: 14) {
+				Label(section.title, systemImage: section.symbol)
+					.font(.title2.bold())
+					.accessibilityAddTraits(.isHeader)
+				content()
+			}
 		}
 	}
 
-	private var header: some View {
-		VStack(spacing: 20) {
-			DevicePhoto(device: device, finish: device.finishes.first)
-				.frame(width: 190, height: 190)
-				.deviceArtSource("art-\(device.id)", in: art)
-				// All the space above the photo is here, so scrolling to this section goes right to the top.
-				.padding(.top, 28)
-			VStack(spacing: 6) {
-				Text(device.name)
-					.font(.largeTitle.bold())
-					.accessibilityAddTraits(.isHeader)
-				if let previous = device.predecessor.flatMap(catalogue.device) {
-					RouteLink(route: .device(previous.id)) {
-						Text("Replaced \(previous.name)").font(.subheadline)
+	private func column(alignment: Alignment, @ViewBuilder content: () -> some View) -> some View {
+		content()
+			.frame(maxWidth: 680, alignment: alignment)
+			.padding(.leading, 20)
+			.padding(.trailing, showsRail ? 50 : 20)
+			.frame(maxWidth: .infinity)
+	}
+
+	private func header(for shown: Device) -> some View {
+		VStack(spacing: 22) {
+			hero(for: shown)
+			column(alignment: .center) {
+				VStack(spacing: 20) {
+					VStack(spacing: 6) {
+						Text(shown.name)
+							.font(.largeTitle.bold())
+							.multilineTextAlignment(.center)
+							.accessibilityAddTraits(.isHeader)
+						if let previous = shown.predecessor.flatMap(catalogue.device) {
+							RouteLink(route: .device(previous.id)) {
+								Text("Replaced \(previous.name)").font(.subheadline)
+							}
+						}
 					}
+					FlowingNames(names: shown.finishes.map(\.name))
+					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" })
 				}
 			}
-			FlowingNames(names: device.finishes.map(\.name))
-			SpecRows(rows: catalogue.rows(for: device).filter { $0.property.section == "overview" })
 		}
-		.frame(maxWidth: .infinity)
 	}
 
-	private var about: some View {
+	/// Full-width white showcase that runs up behind the top bar and any upward overscroll.
+	private func hero(for shown: Device) -> some View {
+		Color.clear
+			.aspectRatio(1, contentMode: .fit)
+			.overlay {
+				DevicePhoto(device: shown, finish: shown.finishes.first)
+			}
+			.deviceArtSource("art-\(shown.id)", in: art)
+			.frame(maxWidth: 340)
+			.padding(.horizontal, showsRail ? 44 : 20)
+			// All the space above the photo is here, so scrolling to this section goes right to the top.
+			.padding(.top, 12)
+			.padding(.bottom, 24)
+			.frame(maxWidth: .infinity)
+			.environment(\.colorScheme, .light)
+			.background(alignment: .bottom) {
+				Color.white
+					.frame(height: 4000)
+					.padding(.horizontal, -500)
+			}
+			.onGeometryChange(for: CGFloat.self, of: \.size.height) {
+				heroHeight = $0
+			}
+			.onGeometryChange(for: CGFloat.self) {
+				max(-50, $0.frame(in: .named(Self.pageSpace)).maxY)
+			} action: {
+				whiteBottom = $0
+			}
+	}
+
+	private func about(for shown: Device) -> some View {
 		VStack(alignment: .leading, spacing: 16) {
-			if let notes = device.notes {
+			if let notes = shown.notes {
 				Text(notes).fontDesign(.serif)
 			}
-			if showsWikipedia, let wikipedia = device.wikipedia {
+			if showsWikipedia, let wikipedia = shown.wikipedia {
 				Text(wikipedia.text)
 					.fontDesign(.serif)
 					.lineSpacing(4)
@@ -176,42 +239,62 @@ struct DeviceView: View {
 
 	// MARK: Toolbar
 
-	@ToolbarContentBuilder private var actions: some ToolbarContent {
+	@ToolbarContentBuilder private func actions(for shown: Device) -> some ToolbarContent {
 		let currentDeviceID = catalogue.currentDevice?.id
-		let isCurrent = device.id == currentDeviceID
-		let isBookmarked = saved.isBookmarked(device)
-		let isOwned = saved.isOwned(device, currentDeviceID: currentDeviceID)
-		let isCompared = browser.isCompared(device)
+		let isCurrent = shown.id == currentDeviceID
+		let isBookmarked = saved.isBookmarked(shown)
+		let isOwned = saved.isOwned(shown, currentDeviceID: currentDeviceID)
+		let variants = catalogue.variants(of: shown)
+
+		if variants.count > 1 {
+			ToolbarItem(placement: .primaryAction) {
+				Menu {
+					ForEach(variants) { variant in
+						Toggle(isOn: Binding {
+							variant.id == shown.id
+						} set: { isOn in
+							if isOn { selectedVariantID = variant.id }
+						}) {
+							Text(variant.variantGroup?.label ?? variant.name)
+						}
+					}
+				} label: {
+					HStack(spacing: 4) {
+						Text(shown.variantGroup?.label ?? shown.name)
+						Image(systemName: "chevron.up.chevron.down")
+							.font(.caption2)
+							.foregroundStyle(.secondary)
+					}
+				}
+				.haptic(.selection, trigger: shown.id)
+			}
+		}
+
 		ToolbarItemGroup(placement: .primaryAction) {
 			if isCurrent {
 				// Already yours. Tapping only asks which colour, when there's more than one.
-				Button("This Device", systemImage: "checkmark.seal.fill") { owningDevice = device }
-					.disabled(device.colours.count == 1)
+				Button("This Device", systemImage: "checkmark.seal.fill") { owningDevice = shown }
+					.disabled(shown.colours.count == 1)
 					.help("This is your current device")
 			} else if isOwned {
 				Button("I Don't Own This", systemImage: "checkmark.seal.fill") {
-					saved.disown(device)
+					saved.disown(shown)
 				}
-				.haptic(.success, trigger: isOwned, on: device.id)
+				.haptic(.success, trigger: isOwned, on: shown.id)
 			} else {
 				Button("I Own This", systemImage: "checkmark.seal") {
 					// One colour needs no choice, so nothing to ask.
-					if device.colours.count == 1 {
-						saved.own(device, in: device.colours[0])
+					if shown.colours.count == 1 {
+						saved.own(shown, in: shown.colours[0])
 					} else {
-						owningDevice = device
+						owningDevice = shown
 					}
 				}
 			}
-			Button(isCompared ? "Remove from Compare" : "Add to Compare", systemImage: isCompared ? "square.split.2x1.fill" : "square.split.2x1") {
-				browser.toggleCompared(device)
-			}
-			.disabled(!isCompared && !browser.canCompareMore(for: device))
-			.haptic(.selection, trigger: isCompared, on: device.id)
 			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
-				saved.toggleBookmark(for: device)
+				saved.toggleBookmark(for: shown)
 			}
-			.haptic(.success, trigger: isBookmarked, on: device.id)
+			.haptic(.success, trigger: isBookmarked, on: shown.id)
 		}
 	}
 }

@@ -25,7 +25,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / "Pomology" / "Data" / "Parts"
-BANDS = ROOT / "Special" / "Assets.xcassets" / "Devices" / "Watch" / "Bands"
+BANDS = ROOT / "PomologyAssets" / "Sources" / "WatchBandsAssets" / "Assets.xcassets" / "Devices" / "Watch" / "Bands"
 CHART = BANDS / "Chart"
 ASSET_PREFIX = "Devices/Watch/Bands/Chart"
 CHECKED = "2026-12-14"  # The day the chart was read.
