@@ -6,7 +6,7 @@ struct MoreView: View {
 
 	var body: some View {
 		PromptList(selection: selection) {
-			Label("Events", image: AppTab.eventsSymbol)
+			Label("Apple Events", image: AppTab.eventsSymbol)
 				.pickable(Route.events)
 			Label("Beta Timelines", systemImage: AppTab.betasSymbol)
 				.pickable(Route.betas)

@@ -15,7 +15,7 @@ Things to add to Pomology later. Not urgent, not in any order.
    - Leave unknown values as `null`, never `false` or a guess.
 
 3. **Consistent images**
-   - Make sure every device has its photo, added as an imageset in `Special/Assets.xcassets`.
+   - Make sure every device has its photo, added as an imageset (see Images in `Docs/collecting-data.md` for which catalogue).
    - Use the same angle, background and lighting for every device so the catalogue looks consistent.
    - Check for missing or mismatched images with a script, not by eye.
 

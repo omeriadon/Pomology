@@ -125,9 +125,21 @@ nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Ser
 	/// The square side length of a list row's artwork.
 	var length: CGFloat {
 		switch self {
-			case .standard: 54
-			case .large: 70
+			case .standard: 60
+			case .large: 78
 		}
+	}
+
+	/// The corner radius of a list row's artwork, in proportion to its side.
+	var cornerRadius: CGFloat { length * 0.125 }
+
+	/// The clear space around a list row's artwork. Only iOS in dark mode has it, so the artwork sits inside a small buffer.
+	func artInset(for scheme: ColorScheme) -> CGFloat {
+		#if os(iOS)
+			scheme == .dark ? length * 0.08 : 0
+		#else
+			0
+		#endif
 	}
 }
 

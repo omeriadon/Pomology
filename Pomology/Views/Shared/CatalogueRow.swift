@@ -5,6 +5,7 @@ import SwiftUI
 /// Every list uses this so row heights and artwork sizes match across devices, accessories, bands, chips and software.
 struct CatalogueRow<Art: View>: View {
 	@Default(.listImageSize) private var imageSize
+	@Environment(\.colorScheme) private var colorScheme
 	let title: String
 	var detail: String?
 	var isOwned = false
@@ -15,7 +16,9 @@ struct CatalogueRow<Art: View>: View {
 		let side = imageSize.length
 		HStack(spacing: 14) {
 			art(side)
+				.padding(imageSize.artInset(for: colorScheme))
 				.frame(width: side, height: side)
+				.clipShape(.rect(cornerRadius: imageSize.cornerRadius, style: .continuous))
 			HStack(spacing: 6) {
 				titleText
 					.lineLimit(2)

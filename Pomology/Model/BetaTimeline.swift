@@ -63,16 +63,15 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 
 		/// Such as "Beta 2", "Public Beta 1", "RC" or "Release".
 		var title: String {
-			let name: String
-			switch stage {
+			let name: String = switch stage {
 				case .developerBeta:
-					name = "Beta \(number ?? 1)"
+					"Beta \(number ?? 1)"
 				case .publicBeta:
-					name = "Public Beta \(number ?? 1)"
+					"Public Beta \(number ?? 1)"
 				case .releaseCandidate:
-					name = number.map { "RC \($0)" } ?? "RC"
+					number.map { "RC \($0)" } ?? "RC"
 				case .release:
-					name = "Release"
+					"Release"
 			}
 			guard let revision else { return name }
 			return "\(name) (v\(revision))"

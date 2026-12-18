@@ -19,7 +19,7 @@ extension AppTab {
 			case .chips: "Chips"
 			case let .accessory(kind): kind.title
 			case .collection: "Collection"
-			case .events: "Events"
+			case .events: "Apple Events"
 			case .betas: "Beta Timelines"
 			case .settings: "Settings"
 			case .about: "About"
