@@ -16,7 +16,7 @@ nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
 	var isKnown: Bool { value != .null }
 }
 
-/// Everything in the bundled catalogue. It never changes while the app runs.
+/// Everything in the catalogue. A value never changes; an update from GitHub swaps in a new one.
 nonisolated struct Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
@@ -60,19 +60,18 @@ nonisolated struct Catalogue: Sendable {
 	private let wallpapersBySystem: [String: [Wallpaper]]
 	private let wallpapersByGroup: [Wallpaper.Group: [Wallpaper]]
 
-	static let bundled = Catalogue(files: bundledFiles())
+	/// The catalogue the app shows now: the newest data it has downloaded, or the copy it shipped with.
+	/// It's still called `bundled` from before downloads, so the many places that read it didn't have to change.
+	static var bundled: Catalogue { current }
 
-	private static func bundledFiles() -> [URL] {
-		guard let resources = Bundle.main.resourceURL,
-		      let files = FileManager.default.enumerator(at: resources, includingPropertiesForKeys: nil)
-		else {
-			return []
-		}
-		return files.compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
-	}
+	/// The catalogue the app shows now. It changes when an update from GitHub is applied.
+	static var current: Catalogue { LiveCatalogue.shared.catalogue }
 
 	init(files: [URL]) {
-		let contents = CatalogueContents(files: files)
+		self.init(contents: CatalogueContents(files: files))
+	}
+
+	init(contents: CatalogueContents) {
 		for problem in contents.unreadable {
 			Logger(subsystem: "Pomology", category: "Catalogue").fault("Couldn't read \(problem.file.lastPathComponent): \(problem.error)")
 			assertionFailure("Couldn't read \(problem.file.lastPathComponent): \(problem.error)")
