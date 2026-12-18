@@ -8,7 +8,7 @@ struct CheckCatalogue {
 	static func main() {
 		let here = URL(filePath: #filePath).standardizedFileURL
 		let root = here.deletingLastPathComponent().deletingLastPathComponent().resolvingSymlinksInPath()
-		let folder = root.appending(path: "Pomology")
+		let folder = root.appending(path: "Assets/Data")
 		guard let walk = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil) else {
 			fail("Can't read \(folder.path)")
 		}
@@ -23,7 +23,7 @@ struct CheckCatalogue {
 		for problem in contents.unreadable {
 			errors.append(describe(problem.error, in: relative(problem.file, to: root)))
 		}
-		for file in contents.unknown where relative(file, to: root).hasPrefix("Pomology/Data/") {
+		for file in contents.unknown where relative(file, to: root).hasPrefix("Assets/Data/") {
 			let path = relative(file, to: root)
 			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, upcomingEvent, betaTimeline or glossary")
 		}

@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_GB = ROOT / ".cache" / "geekbench"
 CACHE_PAGES = ROOT / ".cache" / "pages"
-DEVICES = ROOT / "Pomology" / "Data" / "Devices"
+DEVICES = ROOT / "Assets" / "Data" / "Devices"
 
 IOS_URL = "https://browser.geekbench.com/ios-benchmarks.json"
 MAC_URL = "https://browser.geekbench.com/mac-benchmarks.json"

@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Builds the files the app downloads its catalogue and photos from.
+"""Builds what the app downloads its catalogue and photos from, for the Cloudflare R2 bucket.
 
-The app ships with a snapshot of the data and no photos. It then reads `manifest.json`
-from the repo's `data` branch, and downloads only what changed since it last looked:
+The app ships with no data and no photos. It reads `manifest.json` from the bucket and downloads
+only what changed since it last looked:
 
 - `manifest.json` is tiny, so a check with nothing new costs one small request.
-- `index/data-<sha256>.json` lists every data file with its git blob hash. The app hashes what it
-  already has the same way, so the difference is exactly the files to fetch.
-- `pack/<sha256>.bin` is every data file in one deflated file, for when so much changed
-  that one download beats many.
-- `index/images-<sha256>.json` maps every photo's asset name to its file and hash.
-- `thumbs/<blob hash>.heic` is a small copy of each large photo, for lists and grids.
+- `index/data-<sha256>.json` lists every data file with its git blob hash. The app compares it with
+  what it already has, so the difference is exactly the files to fetch.
+- `pack/<sha256>.bin` is every data file in one deflated file, for a first launch or a big change.
+- `index/images-<sha256>.json` maps every photo's asset name to its hash.
+- `objects/<git blob hash>` is one data file or full photo.
+- `thumbs/<git blob hash>.heic` is a small copy of a large photo, for lists and grids.
 
-Data files and full photos are fetched from `raw.githubusercontent.com` at the commit the manifest
-names, so they never change under the app. Everything else is named after its own hash.
+Everything but the manifest is named after its own hash, so it never changes once uploaded and can
+be cached forever. The output holds only files the bucket doesn't have yet, judged from the
+manifest it serves now, so a push uploads only what changed.
 
-Run: python3 Tools/publish_remote.py <out dir> [--previous <old data branch checkout>] [--commit <sha>]
+Run: python3 Tools/publish_remote.py <out dir> [--previous <public bucket URL>] [--commit <sha>]
 Thumbnails need `sips`, so they're made on a Mac (CI runs on one) and skipped elsewhere.
 """
 
@@ -28,19 +29,21 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = "Pomology/Data"
-ASSET_PACKAGES = "PomologyAssets/Sources"
-CATALOGUE = "Special/Assets.xcassets"
+DATA_DIR = "Assets/Data"
+ASSETS = "Assets/Photos"
+DARK_SUFFIX = "~dark"
 SWIFT_CONSTANTS = "Pomology/Support/Remote/RemoteCatalogue.swift"
 IMAGE_EXTENSIONS = (".heic", ".jpg", ".jpeg", ".png")
 # Lists and grids never draw a photo wider than this many pixels, so they use a copy this size.
 THUMB_PIXELS = 640
 # A photo smaller than this is already quick to fetch, so it gets no copy.
 THUMB_MIN_BYTES = 120_000
-MANIFEST_FORMAT = 1
+MANIFEST_FORMAT = 2
 
 
 def git_blob_hash(data: bytes) -> str:
@@ -101,56 +104,37 @@ def build_pack(files: list[dict]) -> bytes:
 
 def file_entry(path: str) -> dict:
 	data = read(path)
-	return {"path": path, "hash": git_blob_hash(data), "size": len(data)}
+	return {"hash": git_blob_hash(data), "size": len(data), "ext": os.path.splitext(path)[1].lstrip(".").lower(), "path": path}
 
 
-def package_images() -> list[dict]:
-	"""Photos in `PomologyAssets`, named by their path inside their target, without the extension."""
-	images = []
-	base = os.path.join(ROOT, ASSET_PACKAGES)
-	for target in sorted(os.listdir(base)):
-		target_dir = os.path.join(base, target)
-		if not os.path.isdir(target_dir):
-			continue
-		for folder, _, names in os.walk(target_dir):
-			for name in names:
-				stem, extension = os.path.splitext(name)
-				if extension.lower() not in IMAGE_EXTENSIONS:
-					continue
-				path = os.path.relpath(os.path.join(folder, name), ROOT)
-				asset = os.path.relpath(os.path.join(folder, stem), target_dir)
-				images.append({"asset": asset, **file_entry(path)})
-	return images
-
-
-def catalogue_images() -> list[dict]:
-	"""Imagesets in the main asset catalogue. A dark appearance, where there is one, comes as `dark`."""
-	images = []
-	base = os.path.join(ROOT, CATALOGUE)
+def images() -> list[dict]:
+	"""Every photo in `Assets`, named by its path there without the extension. A dark version comes as `dark`."""
+	found = {}
+	darks = {}
+	base = os.path.join(ROOT, ASSETS)
 	for folder, _, names in os.walk(base):
-		if not folder.endswith(".imageset") or "Contents.json" not in names:
-			continue
-		with open(os.path.join(folder, "Contents.json")) as handle:
-			contents = json.load(handle)
-		light = None
-		dark = None
-		for image in contents.get("images", []):
-			filename = image.get("filename")
-			if not filename:
+		for name in names:
+			stem, extension = os.path.splitext(name)
+			if extension.lower() not in IMAGE_EXTENSIONS:
 				continue
-			is_dark = any(item.get("value") == "dark" for item in image.get("appearances", []))
-			if is_dark:
-				dark = dark or filename
-			else:
-				light = light or filename
-		if not light:
-			continue
-		asset = os.path.relpath(folder, base)[: -len(".imageset")]
-		entry = {"asset": asset, **file_entry(os.path.relpath(os.path.join(folder, light), ROOT))}
-		if dark:
-			entry["dark"] = file_entry(os.path.relpath(os.path.join(folder, dark), ROOT))
-		images.append(entry)
-	return images
+			path = os.path.relpath(os.path.join(folder, name), ROOT)
+			asset = os.path.relpath(os.path.join(folder, stem), base)
+			if asset.endswith(DARK_SUFFIX):
+				darks[asset[: -len(DARK_SUFFIX)]] = path
+				continue
+			if asset in found:
+				sys.exit(f"Two photos share the asset name {asset}: {found[asset]} and {path}")
+			found[asset] = path
+	missing = sorted(set(darks) - set(found))
+	if missing:
+		sys.exit(f"Dark versions without a photo: {missing}")
+	result = []
+	for asset, path in sorted(found.items()):
+		entry = {"asset": asset, **file_entry(path)}
+		if asset in darks:
+			entry["dark"] = file_entry(darks[asset])
+		result.append(entry)
+	return result
 
 
 def has_sips() -> bool:
@@ -168,17 +152,11 @@ def pixel_size(path: str) -> int:
 	return max(numbers) if numbers else 0
 
 
-def make_thumb(file: dict, out_dir: str, previous_dir: str | None, previous: dict) -> str | None:
+def make_thumb(file: dict, out_dir: str, previous: dict) -> str | None:
 	"""Reuses the last run's answer for a photo it has seen, so only new photos cost time."""
 	blob = file["hash"]
 	if blob in previous:
-		known = previous[blob]
-		if known is None:
-			return None
-		source = os.path.join(previous_dir, "thumbs", f"{known}.heic") if previous_dir else None
-		if source and os.path.exists(source):
-			shutil.copyfile(source, os.path.join(out_dir, "thumbs", f"{known}.heic"))
-			return known
+		return previous[blob]
 	if file["size"] < THUMB_MIN_BYTES or not has_sips():
 		return None
 	if pixel_size(file["path"]) <= THUMB_PIXELS:
@@ -192,26 +170,34 @@ def make_thumb(file: dict, out_dir: str, previous_dir: str | None, previous: dic
 	return blob
 
 
-def previous_thumbs(previous_dir: str | None) -> dict:
-	"""Blob hash to its thumbnail, or None when the last run decided it needs none."""
-	if not previous_dir:
-		return {}
-	manifest_path = os.path.join(previous_dir, "manifest.json")
-	if not os.path.exists(manifest_path):
-		return {}
-	with open(manifest_path) as handle:
-		manifest = json.load(handle)
-	index_path = os.path.join(previous_dir, manifest["images"]["index"])
-	if not os.path.exists(index_path):
-		return {}
-	with open(index_path) as handle:
-		index = json.load(handle)
-	known = {}
-	for image in index["images"]:
+def fetch_json(base: str, path: str) -> dict | None:
+	try:
+		with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=30) as response:
+			return json.load(response)
+	except urllib.error.HTTPError as error:
+		if error.code in (403, 404):
+			return None
+		raise
+
+
+def previous_state(base: str | None) -> tuple[set, dict]:
+	"""What the bucket already holds: object hashes, and each photo's thumbnail (None when it needs none)."""
+	if not base:
+		return set(), {}
+	manifest = fetch_json(base, "manifest.json")
+	if not manifest or manifest.get("format") != MANIFEST_FORMAT:
+		return set(), {}
+	objects = set()
+	thumbs = {}
+	data_index = fetch_json(base, manifest["data"]["index"]) or {"files": []}
+	objects.update(file["hash"] for file in data_index["files"])
+	images_index = fetch_json(base, manifest["images"]["index"]) or {"images": []}
+	for image in images_index["images"]:
 		for file in [image, image.get("dark")]:
 			if file:
-				known[file["hash"]] = file.get("thumb")
-	return known
+				objects.add(file["hash"])
+				thumbs[file["hash"]] = file.get("thumb")
+	return objects, thumbs
 
 
 def write(out_dir: str, path: str, data: bytes) -> None:
@@ -224,7 +210,7 @@ def write(out_dir: str, path: str, data: bytes) -> None:
 def main() -> None:
 	parser = argparse.ArgumentParser()
 	parser.add_argument("out")
-	parser.add_argument("--previous", help="a checkout of the current data branch, to reuse its thumbnails")
+	parser.add_argument("--previous", help="the bucket's public URL, so only what it lacks is written")
 	parser.add_argument("--commit", help="the commit the data comes from (default: HEAD)")
 	args = parser.parse_args()
 
@@ -233,8 +219,24 @@ def main() -> None:
 	if os.path.exists(out_dir):
 		shutil.rmtree(out_dir)
 	os.makedirs(os.path.join(out_dir, "thumbs"))
+	os.makedirs(os.path.join(out_dir, "objects"))
+
+	uploaded, previous_thumbs = previous_state(args.previous)
+	new_objects = 0
+	new_bytes = 0
+
+	def add_object(entry: dict) -> None:
+		nonlocal new_objects, new_bytes
+		if entry["hash"] in uploaded:
+			return
+		uploaded.add(entry["hash"])
+		shutil.copyfile(os.path.join(ROOT, entry["path"]), os.path.join(out_dir, "objects", entry["hash"]))
+		new_objects += 1
+		new_bytes += entry["size"]
 
 	files = data_files()
+	for entry in files:
+		add_object(entry)
 	data_index = json.dumps({"commit": commit, "files": files}, separators=(",", ":"), sort_keys=True).encode()
 	data_index_name = f"index/data-{sha256(data_index)}.json"
 	write(out_dir, data_index_name, data_index)
@@ -243,22 +245,21 @@ def main() -> None:
 	pack_name = f"pack/{sha256(pack)}.bin"
 	write(out_dir, pack_name, pack)
 
-	previous = previous_thumbs(args.previous)
-	# A photo in `PomologyAssets` wins over an imageset of the same name, as it does in the app.
-	images = package_images()
-	taken = {image["asset"] for image in images}
-	images += [image for image in catalogue_images() if image["asset"] not in taken]
+	photos = images()
 	made = 0
-	for image in images:
+	for image in photos:
 		for file in [image, image.get("dark")]:
 			if not file:
 				continue
-			thumb = make_thumb(file, out_dir, args.previous, previous)
+			add_object(file)
+			thumb = make_thumb(file, out_dir, previous_thumbs)
 			if thumb:
 				file["thumb"] = thumb
-				made += 1
-	images.sort(key=lambda image: image["asset"])
-	images_index = json.dumps({"commit": commit, "images": images}, separators=(",", ":"), sort_keys=True).encode()
+				if thumb not in previous_thumbs.values():
+					made += 1
+			# The app needs only the hash, size and type. The repo path would only grow the index.
+			del file["path"]
+	images_index = json.dumps({"commit": commit, "images": photos}, separators=(",", ":"), sort_keys=True).encode()
 	images_index_name = f"index/images-{sha256(images_index)}.json"
 	write(out_dir, images_index_name, images_index)
 
@@ -276,15 +277,15 @@ def main() -> None:
 		},
 		"images": {
 			"index": images_index_name,
-			"count": len(images),
-			"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in images),
+			"count": len(photos),
+			"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in photos),
 		},
 	}
 	write(out_dir, "manifest.json", json.dumps(manifest, indent="\t").encode() + b"\n")
-	write(out_dir, "README.md", b"Made by Tools/publish_remote.py on every push to main. Don't edit by hand.\n")
 
 	print(f"{len(files)} data files ({manifest['data']['bytes']:,} bytes), pack {len(pack):,} bytes")
-	print(f"{len(images)} photos ({manifest['images']['bytes']:,} bytes), {made} thumbnails")
+	print(f"{len(photos)} photos ({manifest['images']['bytes']:,} bytes), {made} new thumbnails")
+	print(f"{new_objects} new objects to upload ({new_bytes:,} bytes)")
 	print(f"index sizes: data {len(data_index):,}, images {len(images_index):,}")
 
 

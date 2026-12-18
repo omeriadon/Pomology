@@ -2,7 +2,7 @@
 // Run from the repo root: swift Tools/check_symbols.swift
 import AppKit
 
-let data = URL(filePath: "Pomology/Data")
+let data = URL(filePath: "Assets/Data")
 let files = FileManager.default.enumerator(at: data, includingPropertiesForKeys: nil)!.compactMap { $0 as? URL }
 var missing = 0
 for file in files where file.pathExtension == "json" {

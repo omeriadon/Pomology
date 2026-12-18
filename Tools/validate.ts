@@ -13,7 +13,7 @@ export type Files = Record<string, Json>;
 
 export async function loadCatalogue(): Promise<Files> {
 	// Glob order follows the file system, so sort it to give the same order, and the same errors, on every machine.
-	const paths = await Array.fromAsync(new Glob("Pomology/Data/**/*.json").scan(root));
+	const paths = await Array.fromAsync(new Glob("Assets/Data/**/*.json").scan(root));
 	const files: Files = {};
 	for (const path of paths.sort()) {
 		files[path] = await Bun.file(join(root, path)).json();
@@ -262,7 +262,7 @@ function assets(): Set<string> {
 		const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
 		assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
 	}
-	for (const path of new Glob("**/*.{heic,jpg,jpeg,png}").scanSync(join(root, "Assets"))) {
+	for (const path of new Glob("**/*.{heic,jpg,jpeg,png}").scanSync(join(root, "Assets/Photos"))) {
 		if (!path.includes("~dark.")) assetNames.add(path.replace(/\.[^.]+$/, ""));
 	}
 	return assetNames;
@@ -270,7 +270,7 @@ function assets(): Set<string> {
 
 /** Whether a photo has a dark version, kept beside it as `<name>~dark.<extension>`. */
 function hasDarkVersion(asset: string): boolean {
-	return Array.from(new Glob(`${asset.replace(/[[\]{}*?]/g, "\\$&")}~dark.*`).scanSync(join(root, "Assets"))).length > 0;
+	return Array.from(new Glob(`${asset.replace(/[[\]{}*?]/g, "\\$&")}~dark.*`).scanSync(join(root, "Assets/Photos"))).length > 0;
 }
 
 function checkAssets(path: string, names: string[], errors: string[]) {

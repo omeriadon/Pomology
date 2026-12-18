@@ -24,8 +24,8 @@ import pymupdf
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-PARTS = ROOT / "Pomology" / "Data" / "Parts"
-BANDS = ROOT / "Assets" / "Devices" / "Watch" / "Bands"
+PARTS = ROOT / "Assets" / "Data" / "Parts"
+BANDS = ROOT / "Assets" / "Photos" / "Devices" / "Watch" / "Bands"
 CHART = BANDS / "Chart"
 ASSET_PREFIX = "Devices/Watch/Bands/Chart"
 CHECKED = "2026-12-14"  # The day the chart was read.
