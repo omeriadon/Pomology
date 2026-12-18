@@ -177,7 +177,13 @@ struct DeviceView: View {
 				}
 			}
 			column(alignment: .center) {
-				SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" })
+				VStack(alignment: .leading, spacing: 0) {
+					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" })
+					if let updates = catalogue.updatesLeft(for: shown) {
+						Divider()
+						UpdatesLeftRow(updates: updates)
+					}
+				}
 			}
 		}
 	}
