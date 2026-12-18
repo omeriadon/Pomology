@@ -8,7 +8,7 @@ struct BandPhoto: View {
 	var body: some View {
 		Group {
 			if let asset {
-				Image(asset, bundle: PomologyAssets.bundle(for: asset))
+				Image(catalogueAsset: asset)
 					.resizable()
 					.scaledToFit()
 			} else {

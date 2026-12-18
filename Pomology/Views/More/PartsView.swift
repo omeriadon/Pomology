@@ -86,7 +86,7 @@ struct PartArt: View {
 	var body: some View {
 		Group {
 			if let asset = part.imageAsset {
-				Image(asset, bundle: PomologyAssets.bundle(for: asset))
+				Image(catalogueAsset: asset)
 					.resizable()
 					.scaledToFit()
 			} else {
@@ -288,7 +288,7 @@ struct PartView: View {
 				ForEach(images) { image in
 					VStack(spacing: 6) {
 						if let asset = image.asset {
-							Image(asset, bundle: PomologyAssets.bundle(for: asset))
+							Image(catalogueAsset: asset)
 								.resizable()
 								.scaledToFit()
 						} else {

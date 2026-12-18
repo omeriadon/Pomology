@@ -23,4 +23,19 @@ public enum PomologyAssets {
 		if asset.hasPrefix("Devices/Mac/") { return MacAssets.bundle }
 		return .main
 	}
+
+	/// The file URL for an asset copied verbatim into its `PomologyAssets` target bundle,
+	/// or `nil` if the asset lives in `Special/Assets.xcassets` (`.main`).
+	public static func fileURL(for asset: String) -> URL? {
+		let targetBundle = bundle(for: asset)
+		guard targetBundle != .main, let base = targetBundle.resourceURL else { return nil }
+		let stem = base.appendingPathComponent(asset)
+		for ext in ["heic", "jpg", "jpeg", "png"] {
+			let candidate = stem.appendingPathExtension(ext)
+			if FileManager.default.fileExists(atPath: candidate.path) {
+				return candidate
+			}
+		}
+		return nil
+	}
 }

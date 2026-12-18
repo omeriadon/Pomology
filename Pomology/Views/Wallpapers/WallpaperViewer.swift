@@ -12,16 +12,27 @@ import SwiftUI
 enum WallpaperImageLoader {
 	#if os(iOS)
 		static func image(named asset: String) -> UIImage? {
-			UIImage(named: asset, in: PomologyAssets.bundle(for: asset), with: nil)
+			guard let url = PomologyAssets.fileURL(for: asset) else { return nil }
+			return UIImage(contentsOfFile: url.path)
 		}
 	#elseif os(macOS)
 		static func image(named asset: String) -> NSImage? {
-			PomologyAssets.bundle(for: asset).image(forResource: asset)
+			guard let url = PomologyAssets.fileURL(for: asset) else { return nil }
+			return NSImage(contentsOf: url)
 		}
 	#endif
 
 	static func swiftUIImage(named asset: String) -> Image {
-		Image(asset, bundle: PomologyAssets.bundle(for: asset))
+		#if os(iOS)
+			if let uiImage = image(named: asset) {
+				return Image(uiImage: uiImage)
+			}
+		#elseif os(macOS)
+			if let nsImage = image(named: asset) {
+				return Image(nsImage: nsImage)
+			}
+		#endif
+		return Image(systemName: "photo")
 	}
 }
 

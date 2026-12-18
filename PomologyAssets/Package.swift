@@ -24,39 +24,39 @@ let package = Package(
 		),
 		.target(
 			name: "iPhoneAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Devices")]
 		),
 		.target(
 			name: "iPadAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Devices")]
 		),
 		.target(
 			name: "MacAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Devices")]
 		),
 		.target(
 			name: "WatchAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Devices")]
 		),
 		.target(
 			name: "WatchBandsAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Devices")]
 		),
 		.target(
 			name: "iPhoneWallpaperAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Wallpapers")]
 		),
 		.target(
 			name: "iPadWallpaperAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Wallpapers")]
 		),
 		.target(
 			name: "MacWallpaperAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Wallpapers")]
 		),
 		.target(
 			name: "SystemWallpaperAssets",
-			resources: [.process("Assets.xcassets")]
+			resources: [.copy("Wallpapers")]
 		),
 	]
 )

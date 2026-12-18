@@ -267,6 +267,13 @@ function assets(): Set<string> {
 			assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
 		}
 	}
+	for (const kind of ["Devices", "Wallpapers"]) {
+		for (const dir of new Glob(`PomologyAssets/Sources/*/${kind}`).scanSync({ cwd: root, onlyFiles: false })) {
+			for (const path of new Glob("**/*.{heic,jpg,jpeg,png}").scanSync(join(root, dir))) {
+				assetNames.add(`${kind}/${path.replace(/\.[^.]+$/, "")}`);
+			}
+		}
+	}
 	return assetNames;
 }
 

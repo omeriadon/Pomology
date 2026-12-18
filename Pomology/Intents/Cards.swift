@@ -66,7 +66,7 @@ private struct CardDevicePhoto: View {
 
 	var body: some View {
 		if let asset = device.imageAsset {
-			Image(asset, bundle: PomologyAssets.bundle(for: asset)).resizable().scaledToFit()
+			Image(catalogueAsset: asset).resizable().scaledToFit()
 		} else if let url = device.imageURL, let image = ImageStore.shared.image(for: url) {
 			Image(decorative: image, scale: 1).resizable().scaledToFit()
 		} else {

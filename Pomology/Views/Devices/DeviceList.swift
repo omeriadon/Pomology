@@ -92,7 +92,7 @@ struct DeviceArt: View {
 	var body: some View {
 		Group {
 			if let asset = device.imageAsset {
-				Image(asset, bundle: PomologyAssets.bundle(for: asset))
+				Image(catalogueAsset: asset)
 					.resizable()
 					.scaledToFit()
 			} else {
