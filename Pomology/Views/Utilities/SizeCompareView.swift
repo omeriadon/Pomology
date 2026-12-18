@@ -54,9 +54,16 @@ struct SizeCompareView: View {
 						.font(.footnote)
 				}
 			}
-			Text("Drawn to the same scale, bottom aligned. Screens are drawn centred.")
+			Text("Drawn to the same scale, bottom aligned. Screens sit where their bezels put them, and are drawn centred where those aren't known.")
 				.font(.caption)
 				.foregroundStyle(.secondary)
+			ForEach(Array(outlines.enumerated()), id: \.offset) { _, outline in
+				if !outline.notes.isEmpty {
+					Text("\(outline.device.name): \(outline.notes.joined(separator: " "))")
+						.font(.caption)
+						.foregroundStyle(.secondary)
+				}
+			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
 	}

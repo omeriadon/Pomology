@@ -132,6 +132,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/refurbished/ipad",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad mini (A17 Pro) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-mini-a17-pro.pdf",
+			"checked": "2026-12-18"
+		},
+		"device-geometry": {
+			"title": "device_geometry, lib/platforms/ios.dart (not from Apple)",
+			"publisher": "device_geometry (not Apple)",
+			"url": "https://raw.githubusercontent.com/bcheidemann/flutter_device_geometry/cb4a17d8b38ae92b4676eff5630a0be0b6cb9319/lib/platforms/ios.dart",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -683,6 +701,16 @@
 					"quote": "A2995 on iPad mini (A17 Pro) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 18.79, 0.0, 14.68, 0.01, 12.88, 0.07, 6.76, 1.53, 1.53, 6.76, 0.05, 13.15, 0.0, 18.79, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "4X CORNER PROFILE"
+				}
+			],
+			"note": "From the drawing's 4X CORNER PROFILE detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -801,6 +829,60 @@
 							"quote": "(blank) Nano-texture glass"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 8.84,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.84"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 195.43 mm, less the active area's 177.75 mm and the opposite side's 8.84 mm, all from the same drawing."
+				},
+				"bezelBottom": {
+					"value": 8.84,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.84"
+						}
+					],
+					"note": "The drawing prints 8.84 mm for this side."
+				},
+				"bezelLeft": {
+					"value": 8.85,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.84"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 134.75 mm, less the active area's 117.06 mm and the opposite side's 8.84 mm, all from the same drawing."
+				},
+				"bezelRight": {
+					"value": 8.84,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.84"
+						}
+					],
+					"note": "The drawing prints 8.84 mm for this side."
+				},
+				"screenCornerRadius": {
+					"value": 3.35,
+					"evidence": [
+						{
+							"source": "device-geometry",
+							"quote": "// iPad mini 7th Gen \"iPad16,1\" || \"iPad16,2\" => DeviceGeometry( display: DisplayGeometry( cornerRadii: DisplayCornerRadii( topLeft: 21.5,"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPad Mini (7th gen)"
+						}
+					],
+					"note": "Not from Apple. device_geometry reports a UIScreen corner radius of 21.5 pt for this model. This screen is 1488 px wide and 744 pt wide, so 2.0x, and 326 ppi, so 21.5 × 2.0 ÷ 326 × 25.4 = 3.35 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

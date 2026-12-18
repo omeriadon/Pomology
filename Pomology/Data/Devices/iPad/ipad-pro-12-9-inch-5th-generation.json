@@ -117,6 +117,18 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-drawing": {
+			"title": "iPad Pro 12.9-inch (5th gen) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-12.9-inch-5th-generation.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -803,6 +815,64 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 9.19,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 280.66 mm, less the active area's 262.27 mm and the opposite side's 9.2 mm, all from the same drawing."
+				},
+				"bezelBottom": {
+					"value": 9.2,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "The drawing prints 9.2 mm for this side."
+				},
+				"bezelLeft": {
+					"value": 9.19,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 215 mm, less the active area's 196.61 mm and the opposite side's 9.2 mm, all from the same drawing."
+				},
+				"bezelRight": {
+					"value": 9.2,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "The drawing prints 9.2 mm for this side."
+				},
+				"screenCornerRadius": {
+					"value": 3.46,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-pro-12-9-inch-5th-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 1024, \"height\": 1366 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 18,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 2048 px and 1024 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

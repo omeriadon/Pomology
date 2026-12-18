@@ -17,6 +17,8 @@ nonisolated enum Route: Hashable, Codable {
 	case betaTimeline(String)
 	/// The glossary of Apple terms.
 	case glossary
+	/// Stock wallpapers for devices and operating systems.
+	case wallpapers
 	/// The list of utilities.
 	case utilities
 	/// One utility, such as Identify.
@@ -39,6 +41,7 @@ extension Route {
 			case .betas: "root.betas"
 			case let .betaTimeline(id): "betas.\(id)"
 			case .glossary: "root.glossary"
+			case .wallpapers: "root.wallpapers"
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
@@ -76,7 +79,7 @@ nonisolated struct OpenSheet: Codable, Hashable {
 
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
-	case devices, software, chips, collection, events, betas, settings, about, glossary, utilities
+	case devices, software, chips, collection, events, betas, settings, about, glossary, wallpapers, utilities
 	case accessory(Part.Kind)
 
 	var id: Self { self }
@@ -93,13 +96,14 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .settings: "settings"
 			case .about: "about"
 			case .glossary: "glossary"
+			case .wallpapers: "wallpapers"
 			case .utilities: "utilities"
 			case let .accessory(kind): "accessory.\(kind.rawValue)"
 		}
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .utilities].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .wallpapers, .utilities].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -121,6 +125,8 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	/// The Mac's own sidebar items. Elsewhere these open from More.
 	case events
 	case betas
+	case glossary
+	case wallpapers
 	case more
 }
 
@@ -484,6 +490,10 @@ final class Browser {
 				return .events
 			case .betas:
 				return .betas
+			case .glossary:
+				return .glossary
+			case .wallpapers:
+				return .wallpapers
 			case .more:
 				return .settings
 		}
@@ -504,9 +514,9 @@ final class Browser {
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .utilities), (.more, .utility):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.wallpapers, .wallpapers):
 				return true
 			default:
 				return false
@@ -548,7 +558,19 @@ final class Browser {
 				#else
 					return current == .more ? nil : .more
 				#endif
-			case .settings, .about, .glossary, .utilities, .utility:
+			case .glossary:
+				#if os(macOS)
+					return current == .glossary ? nil : .glossary
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .wallpapers:
+				#if os(macOS)
+					return current == .wallpapers ? nil : .wallpapers
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .settings, .about, .utilities, .utility:
 				return current == .more ? nil : .more
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)

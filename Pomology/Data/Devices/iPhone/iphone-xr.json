@@ -104,6 +104,18 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"screencorners": {
+			"title": "ScreenCorners: values reported for various devices (not from Apple)",
+			"publisher": "ScreenCorners (not Apple)",
+			"url": "https://raw.githubusercontent.com/kylebshr/ScreenCorners/a253b299c617e1430d8c0527fe10ce207a985cd7/README.md",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -749,6 +761,20 @@
 							"quote": "True Tone display"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 6.47,
+					"evidence": [
+						{
+							"source": "screencorners",
+							"quote": "iPhone Xr, 11 | 41.5"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPhone XR"
+						}
+					],
+					"note": "Not from Apple. ScreenCorners reports a UIScreen corner radius of 41.5 pt for this model. Its screen is 828 px and 414 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 41.5 × 2 ÷ 326 × 25.4 = 6.47 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

@@ -34,6 +34,10 @@ nonisolated struct Catalogue: Sendable {
 	let betaTimelines: [BetaTimeline]
 	/// The glossary, A to Z with numbers first.
 	let glossary: [GlossaryPage]
+	/// Deduplicated stock wallpapers, grouped by platform/device family.
+	let wallpaperCollections: [WallpaperCollection]
+	/// All unique wallpapers across every collection.
+	let wallpapers: [Wallpaper]
 	/// Geekbench 6 scores by chip, and the highest score for each bar's scale.
 	let performance: ChipPerformance
 	private let systemsByID: [String: OperatingSystem]
@@ -51,6 +55,10 @@ nonisolated struct Catalogue: Sendable {
 	private let categories: Set<String>
 	/// Devices grouped by `variantGroup.id`, in display order.
 	private let variantsByGroup: [String: [Device]]
+	private let wallpapersByID: [String: Wallpaper]
+	private let wallpapersByDevice: [String: [Wallpaper]]
+	private let wallpapersBySystem: [String: [Wallpaper]]
+	private let wallpapersByGroup: [Wallpaper.Group: [Wallpaper]]
 
 	static let bundled = Catalogue(files: bundledFiles())
 
@@ -87,6 +95,21 @@ nonisolated struct Catalogue: Sendable {
 			(platforms.firstIndex(of: $0.platform)!, -$0.major, -$0.minor) < (platforms.firstIndex(of: $1.platform)!, -$1.major, -$1.minor)
 		}
 		glossary = contents.glossary.sorted { $0.letter < $1.letter }
+		let groupOrder = Wallpaper.Group.allCases
+		wallpaperCollections = contents.wallpaperCollections.sorted {
+			(groupOrder.firstIndex(of: $0.group) ?? 0) < (groupOrder.firstIndex(of: $1.group) ?? 0)
+		}
+		wallpapers = wallpaperCollections.flatMap(\.wallpapers)
+		wallpapersByID = Dictionary(uniqueKeysWithValues: wallpapers.map { ($0.id, $0) })
+		var byDevice: [String: [Wallpaper]] = [:]
+		var bySystem: [String: [Wallpaper]] = [:]
+		for wallpaper in wallpapers {
+			for id in wallpaper.deviceIDs { byDevice[id, default: []].append(wallpaper) }
+			for id in wallpaper.systemIDs { bySystem[id, default: []].append(wallpaper) }
+		}
+		wallpapersByDevice = byDevice
+		wallpapersBySystem = bySystem
+		wallpapersByGroup = Dictionary(uniqueKeysWithValues: wallpaperCollections.map { ($0.group, $0.wallpapers) })
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		performance = ChipPerformance(devices: devices, parts: contents.parts)
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
@@ -157,6 +180,10 @@ nonisolated struct Catalogue: Sendable {
 	}
 
 	func system(_ id: String) -> OperatingSystem? { systemsByID[id] }
+	func wallpaper(_ id: String) -> Wallpaper? { wallpapersByID[id] }
+	func wallpapers(for device: Device) -> [Wallpaper] { wallpapersByDevice[device.id] ?? [] }
+	func wallpapers(for system: OperatingSystem) -> [Wallpaper] { wallpapersBySystem[system.id] ?? [] }
+	func wallpapers(in group: Wallpaper.Group) -> [Wallpaper] { wallpapersByGroup[group] ?? [] }
 	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }

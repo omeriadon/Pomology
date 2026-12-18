@@ -60,9 +60,7 @@ struct UtilityView: View {
 			case .chargerCheck: ChargerCheckView()
 			case .actualSize: ActualSizeView()
 			case .sizeCompare: SizeCompareView()
-			case .retinaDistance: RetinaDistanceView()
 			case .externalDisplays: ExternalDisplaysView()
-			case .priceThenAndNow: PriceThenAndNowView()
 		}
 	}
 }
@@ -71,9 +69,10 @@ struct UtilityView: View {
 	/// The Utilities window: the list of utilities on the left and the one picked on the right.
 	struct UtilitiesWindow: View {
 		@State private var selection: UtilityKind? = .identify
+		@State private var columns = NavigationSplitViewVisibility.all
 
 		var body: some View {
-			NavigationSplitView(columnVisibility: .constant(.all)) {
+			NavigationSplitView(columnVisibility: $columns) {
 				List(UtilityKind.allCases, selection: $selection) { kind in
 					UtilityRow(kind: kind)
 						.tag(kind)

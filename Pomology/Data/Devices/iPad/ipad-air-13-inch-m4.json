@@ -99,6 +99,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-ipad/ipad-air",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad Air 13-inch (M4) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-air-13-inch-m4.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -620,6 +632,16 @@
 					"quote": "A3462 on iPad Air 13-inch (M4) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 18.71, 0.0, 13.13, 0.05, 6.76, 1.53, 1.53, 6.76, 0.07, 12.88, 0.01, 18.71, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -743,6 +765,64 @@
 							"quote": "(blank) Nano-texture glass"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 8.69,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.70"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 280.66 mm, less the active area's 263.27 mm and the opposite side's 8.7 mm, all from the same drawing."
+				},
+				"bezelBottom": {
+					"value": 8.7,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.70"
+						}
+					],
+					"note": "The drawing prints 8.7 mm for this side."
+				},
+				"bezelLeft": {
+					"value": 8.69,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.69"
+						}
+					],
+					"note": "The drawing prints 8.69 mm for this side."
+				},
+				"bezelRight": {
+					"value": 8.7,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 8.69"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 215 mm, less the active area's 197.61 mm and the opposite side's 8.69 mm, all from the same drawing."
+				},
+				"screenCornerRadius": {
+					"value": 3.46,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-air-13-inch-m4\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 1024, \"height\": 1366 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 18,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 2048 px and 1024 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

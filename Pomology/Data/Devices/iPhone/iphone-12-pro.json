@@ -137,6 +137,24 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-drawing": {
+			"title": "iPhone 12 Pro Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-12-pro.pdf",
+			"checked": "2026-12-18"
+		},
+		"screencorners": {
+			"title": "ScreenCorners: values reported for various devices (not from Apple)",
+			"publisher": "ScreenCorners (not Apple)",
+			"url": "https://raw.githubusercontent.com/kylebshr/ScreenCorners/a253b299c617e1430d8c0527fe10ce207a985cd7/README.md",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -662,6 +680,16 @@
 					"quote": "A2407 (other countries and regions)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 14.64, 0.13, 10.59, 1.07, 6.66, 3.31, 3.31, 6.66, 1.07, 10.59, 0.13, 14.64, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -786,6 +814,60 @@
 							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 3.47,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.47 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelBottom": {
+					"value": 3.47,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.47 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelLeft": {
+					"value": 3.47,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.47 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelRight": {
+					"value": 3.47,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.47 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"screenCornerRadius": {
+					"value": 7.84,
+					"evidence": [
+						{
+							"source": "screencorners",
+							"quote": "iPhone 12, 12 Pro, 13 Pro, 14, 16e | 47.33"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPhone 12 Pro"
+						}
+					],
+					"note": "Not from Apple. ScreenCorners reports a UIScreen corner radius of 47.33 pt for this model. Its screen is 1170 px and 390 pt wide, so 3 px per pt, and Apple gives 460 ppi, so 47.33 × 3 ÷ 460 × 25.4 = 7.84 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

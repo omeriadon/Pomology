@@ -16,6 +16,10 @@ let package = Package(
 				"MacAssets",
 				"WatchAssets",
 				"WatchBandsAssets",
+				"iPhoneWallpaperAssets",
+				"iPadWallpaperAssets",
+				"MacWallpaperAssets",
+				"SystemWallpaperAssets",
 			]
 		),
 		.target(
@@ -36,6 +40,22 @@ let package = Package(
 		),
 		.target(
 			name: "WatchBandsAssets",
+			resources: [.process("Assets.xcassets")]
+		),
+		.target(
+			name: "iPhoneWallpaperAssets",
+			resources: [.process("Assets.xcassets")]
+		),
+		.target(
+			name: "iPadWallpaperAssets",
+			resources: [.process("Assets.xcassets")]
+		),
+		.target(
+			name: "MacWallpaperAssets",
+			resources: [.process("Assets.xcassets")]
+		),
+		.target(
+			name: "SystemWallpaperAssets",
 			resources: [.process("Assets.xcassets")]
 		),
 	]

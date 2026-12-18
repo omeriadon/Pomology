@@ -113,6 +113,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-iphone",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPhone 18 Pro Max Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-18-pro-max.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -647,6 +659,16 @@
 					"quote": "A3717 (other countries and regions)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 19.43, 0.04, 13.9, 0.92, 8.46, 3.8, 3.8, 8.46, 0.92, 13.9, 0.04, 19.43, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -784,6 +806,64 @@
 							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 2.56,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 2.56 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelBottom": {
+					"value": 2.56,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 2.56 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelLeft": {
+					"value": 2.56,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 2.56 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"bezelRight": {
+					"value": 2.56,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "EXTERIOR OF HOUSING TO DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 2.56 mm for all four sides, from the exterior of the housing to the display active area."
+				},
+				"screenCornerRadius": {
+					"value": 10.27,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"iphone-18-pro-max\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 440, \"height\": 956 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 62,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 62 pt for this model, read from the Xcode Simulator. Its screen is 1320 px and 440 pt wide, so 3 px per pt, and Apple gives 460 ppi, so 62 × 3 ÷ 460 × 25.4 = 10.27 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

@@ -100,6 +100,9 @@ struct DeviceView: View {
 				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
 			}
 		}
+		if !catalogue.wallpapers(for: shown).isEmpty {
+			result.append(Section(id: "wallpapers", title: "Wallpapers", symbol: "photo.on.rectangle.angled"))
+		}
 		if shown.notes != nil || (showsWikipedia && shown.wikipedia != nil) {
 			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
 		}
@@ -125,6 +128,10 @@ struct DeviceView: View {
 						}
 					}
 					.labelReservedIconWidth(26)
+				}
+			case "wallpapers":
+				titled(section) {
+					WallpaperSectionGrid(wallpapers: catalogue.wallpapers(for: shown))
 				}
 			case "about":
 				titled(section) { about(for: shown) }

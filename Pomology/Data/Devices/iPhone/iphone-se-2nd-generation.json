@@ -97,6 +97,18 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-drawing": {
+			"title": "iPhone SE (3rd generation) and iPhone SE (2nd generation) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-se-3rd-generation.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -739,6 +751,64 @@
 							"quote": "True Tone display"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 17.19,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "17.19 TO ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 17.19 mm for this side."
+				},
+				"bezelBottom": {
+					"value": 17.2,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "17.19 TO ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 138.44 mm, less the active area's 104.05 mm and the opposite side's 17.19 mm, all from the same drawing."
+				},
+				"bezelLeft": {
+					"value": 4.38,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "4.38 TO ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 4.38 mm for this side."
+				},
+				"bezelRight": {
+					"value": 4.39,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "4.38 TO ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 67.27 mm, less the active area's 58.5 mm and the opposite side's 4.38 mm, all from the same drawing."
+				},
+				"screenCornerRadius": {
+					"value": 0.0,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"iphone-se-2nd-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 375, \"height\": 667 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 0,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a corner radius of 0 pt for this model, so its display corners are square."
 				}
 			}
 		}

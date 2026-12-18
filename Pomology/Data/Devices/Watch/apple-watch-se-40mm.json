@@ -90,6 +90,18 @@
 			"publisher": "GSMArena",
 			"url": "https://m.gsmarena.com/apple_watch_se-10446.php",
 			"checked": "2026-12-15"
+		},
+		"apple-drawing": {
+			"title": "Apple Watch SE (40mm) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/apple-watch-se-40mm.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -502,6 +514,16 @@
 					"quote": "40mm case (Model: A2353 North America; A2355 Europe, Asia Pacific and mainland China)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 13.27, 0.0, 12.36, 0.01, 11.46, 0.03, 10.56, 0.05, 9.66, 0.1, 8.76, 0.18, 7.86, 0.3, 6.97, 0.5, 6.09, 0.78, 5.23, 1.15, 4.41, 1.62, 3.64, 2.17, 2.92, 2.8, 2.28, 3.5, 1.71, 4.27, 1.23, 5.08, 0.84, 5.93, 0.55, 6.81, 0.34, 7.7, 0.19, 8.6, 0.11, 9.5, 0.05, 10.4, 0.02, 11.3, 0.01, 12.2, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL 4 CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL 4 CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -578,6 +600,34 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerProfile": {
+					"value": [0.0, 6.25, 0.01, 5.45, 0.03, 4.65, 0.1, 3.85, 0.27, 3.07, 0.56, 2.33, 0.99, 1.65, 1.54, 1.08, 2.2, 0.62, 2.93, 0.31, 3.71, 0.12, 4.51, 0.04, 5.3, 0.01, 6.1, 0.0, 6.91, 0.0],
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "From the drawing's curve labelled DISPLAY ACTIVE AREA, next to the case outline. The pairs are the distance from the display's own left edge, then from its top edge, in mm, running from the left edge to the top edge, matched in order along the curve. The drawing doesn't say which corner or whether it applies to all four, so it's used for all four."
+				},
+				"screenCornerRadius": {
+					"value": 4.36,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-se-1st-generation-40mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 162, \"height\": 197 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 28,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

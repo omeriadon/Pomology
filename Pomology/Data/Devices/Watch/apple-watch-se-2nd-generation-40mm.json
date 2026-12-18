@@ -115,6 +115,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
 			"checked": "2026-12-15"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -632,6 +638,24 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 4.36,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-se-2nd-generation-40mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 162, \"height\": 197 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 28,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

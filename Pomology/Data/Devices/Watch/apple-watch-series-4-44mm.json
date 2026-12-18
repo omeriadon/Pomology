@@ -114,6 +114,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -627,6 +633,24 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 5.3,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-series-4-44mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 184, \"height\": 224 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 34,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 34 pt for this model, read from the Xcode Simulator. Its screen is 368 px and 184 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 34 × 2 ÷ 326 × 25.4 = 5.3 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

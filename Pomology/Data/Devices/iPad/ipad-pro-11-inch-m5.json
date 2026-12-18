@@ -99,6 +99,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-ipad/ipad-pro",
 			"checked": "2026-12-18"
+		},
+		"device-geometry": {
+			"title": "device_geometry, lib/platforms/ios.dart (not from Apple)",
+			"publisher": "device_geometry (not Apple)",
+			"url": "https://raw.githubusercontent.com/bcheidemann/flutter_device_geometry/cb4a17d8b38ae92b4676eff5630a0be0b6cb9319/lib/platforms/ios.dart",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad Pro 11-inch (M5) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m5.pdf",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -658,6 +676,16 @@
 					"quote": "A3358 on iPad Pro 11-inch (M5) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 20.54, 0.06, 14.62, 1.72, 7.6, 7.6, 1.72, 12.88, 0.2, 14.68, 0.06, 20.54, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "PROFILE ALL FOUR CORNERS"
+				}
+			],
+			"note": "From the drawing's PROFILE ALL FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -794,6 +822,20 @@
 							"quote": "Nano-texture display glass option on 1TB and 2TB models"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 5.77,
+					"evidence": [
+						{
+							"source": "device-geometry",
+							"quote": "// iPad Pro 11-inch (M5), Pro 13-inch (M5) \"iPad17,1\" || \"iPad17,2\" || \"iPad17,3\" || \"iPad17,4\" => DeviceGeometry( display: DisplayGeometry( cornerRadii: DisplayCornerRadii( topLeft: 30.0,"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPad Pro (8th gen 11\")"
+						}
+					],
+					"note": "Not from Apple. device_geometry reports a UIScreen corner radius of 30 pt for this model. This screen is 1668 px wide and 834 pt wide, so 2.0x, and 264 ppi, so 30 × 2.0 ÷ 264 × 25.4 = 5.77 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

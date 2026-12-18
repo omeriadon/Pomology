@@ -129,6 +129,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-watch",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "Apple Watch Series 12 (42mm) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/apple-watch-series-12-42mm.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -587,6 +599,16 @@
 					"quote": "42mm case (Model: A3582 North America, Europe, Asia Pacific"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 21.29, 0.02, 12.94, 0.32, 8.86, 1.29, 5.74, 3.15, 3.15, 5.74, 1.29, 8.86, 0.31, 12.68, 0.02, 18.48, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "A 0.00 21.29"
+				}
+			],
+			"note": "From the drawing's table of points (POINT, X, Y) for the case outline, which it prints as measured from the body's bottom left corner: X is the distance from the left edge and Y the distance up from the bottom edge. The points run from the middle of the left edge to the middle of the bottom edge. Here they're read as the curve of one corner, from the left edge to the top edge, and used for all four corners, which assumes the case is symmetrical. The drawing doesn't say so."
 		}
 	},
 	"screens": [
@@ -670,6 +692,34 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
+				},
+				"screenCornerProfile": {
+					"value": [0.0, 10.39, 0.04, 8.11, 0.29, 5.41, 0.9, 3.53, 1.97, 2.03, 3.47, 0.93, 5.36, 0.3, 8.17, 0.03, 10.58, 0.0],
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "D-A 3.64 14.03"
+						}
+					],
+					"note": "From the drawing's second table of points (D-A to D-I), which it prints as measured from the body's bottom left corner. The curve isn't named, but its first X and last Y are both 3.64 mm, an inset the same on every side as for a display. Here 3.64 mm is taken off each figure so the points are measured from the display's own left and top edges, and they're read as the curve of one corner, used for all four."
+				},
+				"screenCornerRadius": {
+					"value": 6.86,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-series-12-42mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 187, \"height\": 223 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 44,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 44 pt for this model, read from the Xcode Simulator. Its screen is 374 px and 187 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 44 × 2 ÷ 326 × 25.4 = 6.86 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

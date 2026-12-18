@@ -15,9 +15,16 @@ struct SystemView: View {
 		)
 		let families = catalogue.supportedFamilies(for: system)
 		let betas = catalogue.betaTimelines(for: system)
+		let wallpapers = catalogue.wallpapers(for: system)
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 30) {
 				header
+
+				if !wallpapers.isEmpty {
+					titled("Wallpapers") {
+						WallpaperSectionGrid(wallpapers: wallpapers)
+					}
+				}
 
 				if !equivalents.isEmpty {
 					titled("Equivalents") {

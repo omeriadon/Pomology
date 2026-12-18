@@ -106,12 +106,6 @@ extension Device {
 
 	/// A number from the first screen's specs.
 	func screenNumber(_ key: String) -> Double? { screens.first?.specs[key]?.value.number }
-
-	/// The Australian launch price, when it's known.
-	var launchPriceAUD: Double? {
-		guard case let .object(prices)? = specs["launchPrice"]?.value else { return nil }
-		return prices["AUD"]?.number
-	}
 }
 
 extension Double {

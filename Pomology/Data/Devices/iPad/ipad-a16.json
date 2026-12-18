@@ -132,6 +132,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-ipad/ipad",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad (A16) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-a16.pdf",
+			"checked": "2026-12-18"
+		},
+		"device-geometry": {
+			"title": "device_geometry, lib/platforms/ios.dart (not from Apple)",
+			"publisher": "device_geometry (not Apple)",
+			"url": "https://raw.githubusercontent.com/bcheidemann/flutter_device_geometry/cb4a17d8b38ae92b4676eff5630a0be0b6cb9319/lib/platforms/ios.dart",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -680,6 +698,16 @@
 					"quote": "A3355 on iPad (A16) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 22.75, 0.06, 16.18, 0.14, 14.82, 0.3, 13.37, 0.58, 11.86, 1.0, 10.3, 1.61, 8.73, 2.27, 7.44, 3.08, 6.21, 4.01, 5.05, 5.07, 4.0, 6.23, 3.06, 7.46, 2.26, 8.75, 1.6, 10.05, 1.08, 11.36, 0.69, 14.9, 0.32, 16.7, 0.14, 22.75, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -799,6 +827,40 @@
 							"quote": "(blank) Nano-texture glass"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 10.29,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 10.28"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 248.63 mm, less the active area's 228.06 mm and the opposite side's 10.28 mm, all from the same drawing."
+				},
+				"bezelBottom": {
+					"value": 10.28,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 10.28"
+						}
+					],
+					"note": "The drawing prints 10.28 mm for this side."
+				},
+				"screenCornerRadius": {
+					"value": 4.81,
+					"evidence": [
+						{
+							"source": "device-geometry",
+							"quote": "// iPad 11th Gen \"iPad15,7\" || \"iPad15,8\" => DeviceGeometry( display: DisplayGeometry( cornerRadii: DisplayCornerRadii( topLeft: 25.0,"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPad 11th gen"
+						}
+					],
+					"note": "Not from Apple. device_geometry reports a UIScreen corner radius of 25 pt for this model. This screen is 1640 px wide and 820 pt wide, so 2.0x, and 264 ppi, so 25 × 2.0 ÷ 264 × 25.4 = 4.81 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

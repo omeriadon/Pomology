@@ -6,6 +6,7 @@
 	struct SectionWindow: View {
 		@Environment(\.catalogue) private var catalogue
 		@State private var selection: Route?
+		@State private var columns = NavigationSplitViewVisibility.all
 		let destination: SidebarDestination
 
 		var body: some View {
@@ -15,7 +16,7 @@
 						.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 				}
 			} else {
-				NavigationSplitView(columnVisibility: .constant(.doubleColumn)) {
+				NavigationSplitView(columnVisibility: $columns) {
 					list
 						.navigationSplitViewColumnWidth(min: 274, ideal: 340, max: 460)
 				} detail: {
@@ -34,14 +35,16 @@
 			}
 		}
 
-		/// Events and Beta Timelines are one page each.
+		/// Events, Beta Timelines and the Glossary are one page each.
 		private var fillsWindow: Bool {
-			destination == .events || destination == .betas
+			destination == .events || destination == .betas || destination == .glossary || destination == .wallpapers
 		}
 
 		@ViewBuilder private var page: some View {
 			switch destination {
 				case .betas: BetasView()
+				case .glossary: GlossaryView()
+				case .wallpapers: WallpapersView()
 				default: EventsView()
 			}
 		}
@@ -59,7 +62,7 @@
 				case let .collection(section):
 					CollectionView(selection: $selection)
 						.toolbarTitleView(section.title)
-				case .more, .events, .betas:
+				case .more, .events, .betas, .glossary, .wallpapers:
 					MoreView(selection: $selection)
 			}
 		}

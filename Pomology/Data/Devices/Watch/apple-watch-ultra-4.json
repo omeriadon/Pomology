@@ -76,6 +76,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-watch",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "Apple Watch Ultra 4 Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/apple-watch-ultra-4.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -532,6 +544,16 @@
 					"quote": "49mm case (Model: A3579 North America, Europe, Asia Pacific"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 13.16, 0.17, 11.53, 0.49, 9.91, 0.95, 8.42, 1.58, 7.0, 2.39, 5.67, 3.35, 4.45, 4.46, 3.37, 5.7, 2.43, 7.04, 1.65, 8.47, 1.04, 9.96, 0.6, 11.49, 0.31, 13.04, 0.15, 14.59, 0.06, 16.14, 0.02, 17.7, 0.01, 19.25, 0.0, 20.81, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILES VIEWED FROM TOP"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILES VIEWED FROM TOP detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It doesn't say which corner or whether it applies to all four, so it's used for all four."
 		}
 	},
 	"screens": [
@@ -614,6 +636,34 @@
 							"quote": "wide‑angle OLEDs"
 						}
 					]
+				},
+				"screenCornerProfile": {
+					"value": [0.0, 12.57, 0.01, 11.11, 0.05, 9.65, 0.13, 8.19, 0.32, 6.74, 0.7, 5.3, 1.34, 3.93, 2.2, 2.76, 3.26, 1.79, 4.56, 1.0, 5.98, 0.49, 7.43, 0.21, 8.89, 0.08, 10.35, 0.02, 11.81, 0.0],
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					],
+					"note": "From the drawing's curve labelled DISPLAY ACTIVE AREA, next to the case outline. The pairs are the distance from the display's own left edge, then from its top edge, in mm, running from the left edge to the top edge, matched in order along the curve. The drawing doesn't say which corner or whether it applies to all four, so it's used for all four."
+				},
+				"screenCornerRadius": {
+					"value": 8.88,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-ultra-4-49mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 211, \"height\": 257 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 57,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 57 pt for this model, read from the Xcode Simulator. Its screen is 422 px and 211 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 57 × 2 ÷ 326 × 25.4 = 8.88 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

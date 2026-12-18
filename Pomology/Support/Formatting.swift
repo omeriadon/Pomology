@@ -49,6 +49,8 @@ struct SpecFormatter {
 			case .numbers:
 				if row.value.numbers.isEmpty { return [Piece(text: "None")] }
 				if ["storage", "storageOptions", "storageToOrder"].contains(property.key) { return joined(row.value.numbers.map(storage)) }
+				// A corner profile is a list of x and y pairs for drawing, so show how many points it has rather than every figure.
+				if ["bodyCornerProfile", "screenCornerProfile"].contains(property.key) { return [Piece(text: "\(row.value.numbers.count / 2) points")] }
 				return joined(row.value.numbers.map { measurement($0, unit: property.unit) })
 			case .boolean:
 				return [Piece(text: row.value.bool == true ? "Yes" : "No")]

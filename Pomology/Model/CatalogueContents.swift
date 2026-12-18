@@ -13,6 +13,7 @@ nonisolated struct CatalogueContents {
 	var upcomingEvents: [UpcomingEvent] = []
 	var betaTimelines: [BetaTimeline] = []
 	var glossary: [GlossaryPage] = []
+	var wallpaperCollections: [WallpaperCollection] = []
 	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
 	var unreadable: [(file: URL, error: any Error)] = []
 	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
@@ -30,6 +31,7 @@ nonisolated struct CatalogueContents {
 					case let .upcomingEvent(event): upcomingEvents.append(event)
 					case let .betaTimeline(timeline): betaTimelines.append(timeline)
 					case let .glossary(page): glossary.append(page)
+					case let .wallpaperCollection(collection): wallpaperCollections.append(collection)
 					case .other: unknown.append(file)
 				}
 			} catch {

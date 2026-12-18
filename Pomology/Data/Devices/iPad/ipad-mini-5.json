@@ -104,6 +104,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -740,6 +746,24 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0.0,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-mini-5th-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 768, \"height\": 1024 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 0,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a corner radius of 0 pt for this model, so its display corners are square."
 				}
 			}
 		}

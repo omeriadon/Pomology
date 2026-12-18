@@ -129,6 +129,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -803,6 +809,24 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 3.46,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-pro-12-9-inch-4th-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 1024, \"height\": 1366 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 18,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 2048 px and 1024 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

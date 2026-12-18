@@ -127,6 +127,18 @@
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/News/Apple-Watch-Series-6-Apple-Watch-SE-Australian-pricing-availability",
 			"checked": "2026-12-15"
+		},
+		"apple-drawing": {
+			"title": "Apple Watch Series 6 (44mm) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/apple-watch-series-6-44mm.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -559,6 +571,16 @@
 					"quote": "44mm case (Model: A2294 North America; A2376 Europe, Asia Pacific and mainland China)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 18.98, 0.0, 17.45, 0.0, 15.91, 0.01, 14.38, 0.02, 12.85, 0.05, 11.32, 0.11, 9.8, 0.26, 8.27, 0.55, 6.77, 1.06, 5.33, 1.81, 4.0, 2.78, 2.82, 3.95, 1.84, 5.28, 1.08, 6.72, 0.57, 8.22, 0.26, 9.74, 0.11, 11.27, 0.04, 12.8, 0.01, 14.33, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL 4 CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL 4 CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -634,6 +656,24 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 5.3,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"apple-watch-series-6-44mm\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 184, \"height\": 224 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 34,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 34 pt for this model, read from the Xcode Simulator. Its screen is 368 px and 184 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 34 × 2 ÷ 326 × 25.4 = 5.3 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

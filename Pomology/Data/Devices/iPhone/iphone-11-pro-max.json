@@ -113,6 +113,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"screencorners": {
+			"title": "ScreenCorners: values reported for various devices (not from Apple)",
+			"publisher": "ScreenCorners (not Apple)",
+			"url": "https://raw.githubusercontent.com/kylebshr/ScreenCorners/a253b299c617e1430d8c0527fe10ce207a985cd7/README.md",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -778,6 +790,20 @@
 							"quote": "Apple did away with 3D Touch across its entire iPhone lineup"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 6.49,
+					"evidence": [
+						{
+							"source": "screencorners",
+							"quote": "iPhone X, Xs, Xs Max, 11 Pro, 11 Pro Max | 39.0"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPhone 11 Pro Max"
+						}
+					],
+					"note": "Not from Apple. ScreenCorners reports a UIScreen corner radius of 39 pt for this model. This screen is 1242 px wide and 414 pt wide, so 3.0x, and 458 ppi, so 39 × 3.0 ÷ 458 × 25.4 = 6.49 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

@@ -134,6 +134,24 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-drawing": {
+			"title": "iPad (7th generation) and iPad (8th generation) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-8th-generation.pdf",
+			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad (7th generation) and iPad (8th generation) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-8th-generation.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -666,6 +684,16 @@
 					"quote": "A2428, A2429, A2430 on iPad (8th generation) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 15.61, 4.17, 11.43, 8.69, 6.91, 12.74, 2.87, 15.06, 0.56, 15.59, 0.02],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "FRONT PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's FRONT PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -789,6 +817,64 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"bezelLeft": {
+					"value": 9.28,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "9.28 ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 174.08 mm, less the active area's 155.52 mm and the opposite side's 9.28 mm, all from the same drawing."
+				},
+				"bezelRight": {
+					"value": 9.28,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "9.28 ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 9.28 mm for this side."
+				},
+				"bezelLeft": {
+					"value": 9.28,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "9.28 ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 174.08 mm, less the active area's 155.52 mm and the opposite side's 9.28 mm, all from the same drawing."
+				},
+				"bezelRight": {
+					"value": 9.28,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "9.28 ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 9.28 mm for this side."
+				},
+				"screenCornerRadius": {
+					"value": 0.0,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-8th-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 810, \"height\": 1080 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 0,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a corner radius of 0 pt for this model, so its display corners are square."
 				}
 			}
 		}

@@ -24,6 +24,7 @@ extension AppTab {
 			case .settings: "Settings"
 			case .about: "About"
 			case .glossary: "Glossary"
+			case .wallpapers: "Wallpapers"
 			case .utilities: "Utilities"
 		}
 	}
@@ -45,6 +46,7 @@ extension AppTab {
 			case .settings: "gearshape"
 			case .about: "info.circle"
 			case .glossary: "character.book.closed"
+			case .wallpapers: "photo.on.rectangle.angled"
 			case .utilities: "wrench.and.screwdriver"
 		}
 	}
@@ -111,7 +113,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .betas, .glossary, .utilities]),
+			TabSection(title: "More", tabs: [.events, .betas, .glossary, .wallpapers, .utilities]),
 			// Settings and About sit in a section of their own, with no title.
 			TabSection(title: "", tabs: [.settings, .about]),
 		]
@@ -144,6 +146,7 @@ struct TabScreen: View {
 			case .settings: SettingsView()
 			case .about: AboutView()
 			case .glossary: GlossaryView()
+			case .wallpapers: WallpapersView()
 			case .utilities: UtilitiesView()
 		}
 	}

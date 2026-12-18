@@ -135,6 +135,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/refurbished/ipad",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad Pro 13-inch (M4) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m4.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -706,6 +718,16 @@
 					"quote": "A2926 on iPad Pro 13-inch (M4) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 20.54, 0.06, 14.62, 1.72, 7.6, 7.6, 1.72, 12.88, 0.2, 14.68, 0.06, 20.54, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "PROFILE ALL FOUR CORNERS"
+				}
+			],
+			"note": "From the drawing's PROFILE ALL FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -834,6 +856,24 @@
 							"quote": "Nano-texture display glass option on 1TB and 2TB models"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 5.77,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-pro-13-inch-m4\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 1032, \"height\": 1376 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 30,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 30 pt for this model, read from the Xcode Simulator. Its screen is 2064 px and 1032 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 30 × 2 ÷ 264 × 25.4 = 5.77 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

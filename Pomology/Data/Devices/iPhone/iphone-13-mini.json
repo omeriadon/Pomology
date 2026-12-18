@@ -145,6 +145,24 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-drawing": {
+			"title": "iPhone 13 mini Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-13-mini.pdf",
+			"checked": "2026-12-18"
+		},
+		"screencorners": {
+			"title": "ScreenCorners: values reported for various devices (not from Apple)",
+			"publisher": "ScreenCorners (not Apple)",
+			"url": "https://raw.githubusercontent.com/kylebshr/ScreenCorners/a253b299c617e1430d8c0527fe10ce207a985cd7/README.md",
+			"checked": "2026-12-18"
+		},
+		"ios-resolution": {
+			"title": "iOS Resolution: logical resolution of Apple devices (not from Apple)",
+			"publisher": "iOS Resolution (not Apple)",
+			"url": "https://www.ios-resolution.com/",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -668,6 +686,16 @@
 					"quote": "A2628 (other countries and regions)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 14.09, 0.06, 10.12, 0.82, 6.24, 2.93, 2.94, 6.25, 0.81, 10.12, 0.06, 14.09, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -810,6 +838,60 @@
 							"quote": "True Tone"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 3.27,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "3.27 TO ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.27 mm for this side."
+				},
+				"bezelBottom": {
+					"value": 3.27,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "3.27 TO ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 131.5 mm, less the active area's 124.96 mm and the opposite side's 3.27 mm, all from the same drawing."
+				},
+				"bezelLeft": {
+					"value": 3.27,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "3.27 HOUSING SPLINE TO ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 3.27 mm for this side."
+				},
+				"bezelRight": {
+					"value": 3.27,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "3.27 HOUSING SPLINE TO ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 64.21 mm, less the active area's 57.67 mm and the opposite side's 3.27 mm, all from the same drawing."
+				},
+				"screenCornerRadius": {
+					"value": 6.76,
+					"evidence": [
+						{
+							"source": "screencorners",
+							"quote": "iPhone 12 mini, 13 mini | 44.0"
+						},
+						{
+							"source": "ios-resolution",
+							"quote": "iPhone 13 mini"
+						}
+					],
+					"note": "Not from Apple. ScreenCorners reports a UIScreen corner radius of 44 pt for this model. Its screen is 1080 px and 375 pt wide, so 2.88 px per pt, and Apple gives 476 ppi, so 44 × 2.88 ÷ 476 × 25.4 = 6.76 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

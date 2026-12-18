@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline", "glossary"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline", "glossary"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -74,6 +74,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		// A glossary page has no sources, so checkGlossary covers it.
 		if (f.kind === "glossary") continue;
+
+		// Wallpaper collections have no sources, so checkWallpapers covers them.
+		if (f.kind === "wallpaperCollection") continue;
 
 		// Predictions have no sources or evidence, so checkEvents covers all of them.
 		if (f.kind === "upcomingEvent") continue;
@@ -209,6 +212,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkEvents(entries, byID, errors);
 	checkBetas(entries, byID, errors);
 	checkGlossary(entries, errors);
+	checkWallpapers(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -509,7 +513,7 @@ function typeProblem(p: Json, value: Json): string | undefined {
 	const isList = (check: (v: Json) => boolean) => Array.isArray(value) && value.every(check);
 	const ok: Record<string, () => boolean> = {
 		number: () => isNumber(value) || (p.allowNone === true && value === 0),
-		numbers: () => isList(isNumber) && (value.length > 0 || p.allowNone === true),
+		numbers: () => isList(p.allowNone === true ? (v) => typeof v === "number" && v >= 0 : isNumber) && (value.length > 0 || p.allowNone === true),
 		boolean: () => typeof value === "boolean",
 		text: () => isText(value),
 		texts: () => isList(isText) && value.length > 0,
@@ -723,6 +727,32 @@ function checkGlossary(entries: [string, Json][], errors: string[]) {
 			previous = t.term;
 			if (!/[.?)"]$/.test(t.definition)) errors.push(`${path}: the definition of "${t.term}" doesn't end with a full stop`);
 			if (american.test(t.definition)) errors.push(`${path}: the definition of "${t.term}" may use American spelling: ${t.definition.match(american)![0]}`);
+		}
+	}
+}
+
+/** Every wallpaper has valid device/system links, existing imagesets, and no duplicate IDs or assets. */
+function checkWallpapers(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seenIDs = new Map<string, string>();
+	const seenAssets = new Map<string, string>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "wallpaperCollection") continue;
+		for (const w of f.wallpapers) {
+			if (seenIDs.has(w.id)) errors.push(`${path}: wallpaper id "${w.id}" is already in ${seenIDs.get(w.id)}`);
+			seenIDs.set(w.id, path);
+			if (!w.devices?.length && !w.systems?.length) errors.push(`${path}: wallpaper "${w.id}" must link at least one device or system`);
+			for (const id of w.devices ?? []) {
+				if (byID.get(id)?.kind !== "device") errors.push(`${path}: wallpaper "${w.id}" references unknown device "${id}"`);
+			}
+			for (const id of w.systems ?? []) {
+				if (byID.get(id)?.kind !== "system") errors.push(`${path}: wallpaper "${w.id}" references unknown system "${id}"`);
+			}
+			const assetList = [w.asset, w.darkAsset].filter(Boolean) as string[];
+			checkAssets(`${path} (${w.id})`, assetList, errors);
+			for (const a of assetList) {
+				if (seenAssets.has(a)) errors.push(`${path}: wallpaper asset "${a}" is duplicated (also used by ${seenAssets.get(a)})`);
+				seenAssets.set(a, `${path} (${w.id})`);
+			}
 		}
 	}
 }

@@ -75,11 +75,14 @@ private struct NavigationKeeper: View {
 			case let .accessory(kind): browser.reveal(.accessory(kind))
 			case .events: browser.reveal(.events)
 			case .betas: browser.reveal(.betas)
+			case .glossary: browser.reveal(.glossary)
+			case .wallpapers: browser.reveal(.wallpapers)
 			case .more:
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
 					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
 					case .glossary?: browser.reveal(.glossary)
+					case .wallpapers?: browser.reveal(.wallpapers)
 					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
 				}
@@ -113,7 +116,19 @@ private struct NavigationKeeper: View {
 				#else
 					destination = .more
 				#endif
-			case .settings, .about, .glossary, .utilities:
+			case .glossary:
+				#if os(macOS)
+					destination = .glossary
+				#else
+					destination = .more
+				#endif
+			case .wallpapers:
+				#if os(macOS)
+					destination = .wallpapers
+				#else
+					destination = .more
+				#endif
+			case .settings, .about, .utilities:
 				#if os(macOS)
 					// The wide Mac window has no page for these: they're in the menu bar.
 					destination = .category(browser.category)
@@ -138,10 +153,11 @@ private struct NavigationKeeper: View {
 		}
 		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
 		// is read as the place being revealed, and it's picked as the recent tab.
-		if tab == .settings || tab == .about || tab == .glossary || tab == .utilities, destination == .more {
+		if tab == .settings || tab == .about || tab == .glossary || tab == .wallpapers || tab == .utilities, destination == .more {
 			switch tab {
 				case .about: browser.detailSelection = .about
 				case .glossary: browser.detailSelection = .glossary
+				case .wallpapers: browser.detailSelection = .wallpapers
 				case .utilities: browser.detailSelection = .utilities
 				default: browser.detailSelection = .settings
 			}
@@ -162,12 +178,12 @@ private struct WideWindow: View {
 
 	private var destination: SidebarDestination { browser.sidebarSelection ?? .category(browser.category) }
 
-	/// Table and compare fill the window, beside the sidebar, without the list. So do Events and Beta Timelines,
-	/// which are pages of their own.
+	/// Table and compare fill the window, beside the sidebar, without the list. So do Events, Beta Timelines and
+	/// the Glossary, which are pages of their own.
 	private var fillsWindow: Bool {
 		switch destination {
 			case .category: mode != .list
-			case .events, .betas: true
+			case .events, .betas, .glossary, .wallpapers: true
 			default: false
 		}
 	}
@@ -315,6 +331,8 @@ private struct SidebarColumn: View {
 				Section("More") {
 					row("Apple Events", .events) { Image(AppTab.eventsSymbol) }
 					row("Beta Timelines", .betas) { Image(systemName: AppTab.betasSymbol) }
+					row("Glossary", .glossary) { Image(systemName: "character.book.closed") }
+					row("Wallpapers", .wallpapers) { Image(systemName: "photo.on.rectangle.angled") }
 					// Utilities live in a window of their own, not in this one.
 					Button {
 						openWindow(id: "utilities")
@@ -425,7 +443,7 @@ private struct ContentColumn: View {
 				CollectionView(selection: $browser.detailSelection)
 					.toolbarTitleView(section.title)
 					.holdsToolbarSection()
-			case .events, .betas:
+			case .events, .betas, .glossary, .wallpapers:
 				// Folded away: these pages fill the window.
 				Color.clear
 			case .more:
@@ -550,6 +568,8 @@ struct DestinationView: View {
 				}
 			case .glossary:
 				GlossaryView()
+			case .wallpapers:
+				WallpapersView()
 			case .utilities:
 				UtilitiesView()
 			case let .utility(kind):

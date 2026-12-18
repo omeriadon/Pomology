@@ -112,6 +112,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -748,6 +754,24 @@
 							"quote": "True Tone display"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0.0,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"iphone-8-plus\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 414, \"height\": 736 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 0,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a corner radius of 0 pt for this model, so its display corners are square."
 				}
 			}
 		}

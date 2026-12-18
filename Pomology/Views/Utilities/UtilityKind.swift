@@ -2,7 +2,7 @@ import Foundation
 
 /// The small tools in Utilities. Each is backed by the catalogue and nothing else.
 nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
-	case identify, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, retinaDistance, externalDisplays, priceThenAndNow
+	case identify, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays
 
 	var id: Self { self }
 
@@ -14,9 +14,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .chargerCheck: "Charger Check"
 			case .actualSize: "Actual Size"
 			case .sizeCompare: "Size Compare"
-			case .retinaDistance: "Retina Distance"
 			case .externalDisplays: "External Displays"
-			case .priceThenAndNow: "Price Then and Now"
 		}
 	}
 
@@ -28,9 +26,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .chargerCheck: "bolt.fill"
 			case .actualSize: "ruler"
 			case .sizeCompare: "square.on.square"
-			case .retinaDistance: "eye"
 			case .externalDisplays: "display.2"
-			case .priceThenAndNow: "dollarsign.circle"
 		}
 	}
 
@@ -43,9 +39,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .chargerCheck: "Find the adapter for the fastest charge, and the wireless options."
 			case .actualSize: "Hold a device's outline up to your screen at true size."
 			case .sizeCompare: "Lay two devices over each other at the same scale."
-			case .retinaDistance: "How far away a screen's pixels stop being visible."
 			case .externalDisplays: "How many displays a Mac or iPad drives, and how sharp."
-			case .priceThenAndNow: "A launch price in today's Australian dollars."
 		}
 	}
 }

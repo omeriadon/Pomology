@@ -117,6 +117,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/refurbished/ipad",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPad Pro 12.9-inch (6th gen) Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-12.9-inch-6th-generation.pdf",
+			"checked": "2026-12-18"
+		},
+		"screen-specs": {
+			"title": "Apple device screen specs, data/devices.json (not from Apple)",
+			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
+			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
+			"checked": "2026-12-18"
 		}
 	},
 	"whatChanged": [
@@ -681,6 +693,16 @@
 					"quote": "A2764 on iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular with mmWave"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 18.79, 0.0, 12.38, 0.1, 6.26, 1.79, 1.79, 6.26, 0.1, 12.38, 0.07, 12.88, 0.01, 14.68, 0.0, 18.79, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "PROFILE FOUR CORNERS"
+				}
+			],
+			"note": "From the drawing's PROFILE FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -808,6 +830,64 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 9.19,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 280.66 mm, less the active area's 262.27 mm and the opposite side's 9.2 mm, all from the same drawing."
+				},
+				"bezelBottom": {
+					"value": 9.2,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "The drawing prints 9.2 mm for this side."
+				},
+				"bezelLeft": {
+					"value": 9.19,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 215 mm, less the active area's 196.61 mm and the opposite side's 9.2 mm, all from the same drawing."
+				},
+				"bezelRight": {
+					"value": 9.2,
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "2X 9.20"
+						}
+					],
+					"note": "The drawing prints 9.2 mm for this side."
+				},
+				"screenCornerRadius": {
+					"value": 3.46,
+					"evidence": [
+						{
+							"source": "screen-specs",
+							"quote": "\"id\": \"ipad-pro-12-9-inch-6th-generation\""
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"logical_resolution_pt\": { \"width\": 1024, \"height\": 1366 },"
+						},
+						{
+							"source": "screen-specs",
+							"quote": "\"corner_radius_pt\": 18,"
+						}
+					],
+					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 2048 px and 1024 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

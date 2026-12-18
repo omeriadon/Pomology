@@ -12,8 +12,8 @@ struct ActualSizeView: View {
 		@State private var screen: NSScreen?
 	#endif
 
-	/// ISO/IEC 7810 ID-1, the size of a bank card, to check the scale against one.
-	private static let card = (width: 85.6, height: 53.98)
+	/// ISO/IEC 7810 ID-1, the size of a bank card, to check the scale against one. The standard allows a corner radius of 2.88 to 3.48 mm (https://en.wikipedia.org/wiki/ISO/IEC_7810, "rounded corners with a radius of 2.88–3.48 mm"), so 3.18 mm is the middle of that range, not a measured value.
+	private static let card = (width: 85.6, height: 53.98, cornerRadius: 3.18)
 
 	private var devices: [Device] { catalogue.devices.filter { DeviceOutline($0) != nil } }
 
@@ -47,6 +47,10 @@ struct ActualSizeView: View {
 		#endif
 	}
 
+	private func bezelRow(_ title: String, _ value: Double?) -> some View {
+		LabeledContent(title, value: value.map { "\($0.trimmed(2)) mm" } ?? "Not known")
+	}
+
 	@ViewBuilder private func canvas(_ reading: ScreenScale.Reading) -> some View {
 		switch reading {
 			case let .unknown(reason):
@@ -61,7 +65,7 @@ struct ActualSizeView: View {
 							VStack(spacing: 12) {
 								OutlineShape(outline: outline, scale: scale, tint: .appAccent, showsScreen: true)
 								if showsCard {
-									OutlineShape(width: Self.card.width, height: Self.card.height, scale: scale, tint: .secondary, caption: "Bank card, 85.6 × 54 mm")
+									OutlineShape(width: Self.card.width, height: Self.card.height, cornerRadius: Self.card.cornerRadius, scale: scale, tint: .secondary, caption: "Bank card, 85.6 × 54 mm")
 								}
 							}
 							.padding(24)
@@ -69,7 +73,18 @@ struct ActualSizeView: View {
 						}
 						.frame(height: outline.height * scale + cardHeight + 48)
 					} footer: {
-						Text("\(outline.view): \(outline.width.trimmed()) × \(outline.height.trimmed()) mm.")
+						VStack(alignment: .leading, spacing: 4) {
+							Text("\(outline.view): \(outline.width.trimmed()) × \(outline.height.trimmed()) mm.")
+							ForEach(outline.notes, id: \.self) { Text($0) }
+						}
+					}
+					if !outline.bezels.isEmpty {
+						Section("Bezels") {
+							bezelRow("Top", outline.bezels.top)
+							bezelRow("Bottom", outline.bezels.bottom)
+							bezelRow("Left", outline.bezels.left)
+							bezelRow("Right", outline.bezels.right)
+						}
 					}
 				} else {
 					Section {
@@ -80,10 +95,12 @@ struct ActualSizeView: View {
 	}
 }
 
-/// A rounded outline drawn to scale, with the screen inside it when there is one.
+/// An outline drawn to scale, with the screen inside it when there is one. Corners follow Apple's drawing where it gives their profile, and are square where nothing is known.
 struct OutlineShape: View {
 	let width: Double
 	let height: Double
+	let cornerRadius: Double
+	var profile: [CGPoint]?
 	let scale: Double
 	let tint: Color
 	var screen: DeviceOutline.Screen?
@@ -92,15 +109,18 @@ struct OutlineShape: View {
 	init(outline: DeviceOutline, scale: Double, tint: Color, showsScreen: Bool) {
 		width = outline.width
 		height = outline.height
+		cornerRadius = 0
+		profile = outline.profile
 		self.scale = scale
 		self.tint = tint
 		screen = showsScreen ? outline.screen : nil
 		caption = nil
 	}
 
-	init(width: Double, height: Double, scale: Double, tint: Color, caption: String?) {
+	init(width: Double, height: Double, cornerRadius: Double, scale: Double, tint: Color, caption: String?) {
 		self.width = width
 		self.height = height
+		self.cornerRadius = cornerRadius
 		self.scale = scale
 		self.tint = tint
 		screen = nil
@@ -108,21 +128,23 @@ struct OutlineShape: View {
 	}
 
 	var body: some View {
-		let corner = min(width, height) * scale * 0.08
-		ZStack {
-			RoundedRectangle(cornerRadius: corner, style: .continuous)
+		let corner = cornerRadius * scale
+		ZStack(alignment: .topLeading) {
+			CornerOutline(profile: profile?.map { CGPoint(x: $0.x * scale, y: $0.y * scale) }, radius: corner)
 				.fill(tint.opacity(0.12))
-			RoundedRectangle(cornerRadius: corner, style: .continuous)
-				.strokeBorder(tint, lineWidth: 1.5)
+			CornerOutline(profile: profile?.map { CGPoint(x: $0.x * scale, y: $0.y * scale) }, radius: corner)
+				.stroke(tint, lineWidth: 1.5)
 			if let screen {
-				RoundedRectangle(cornerRadius: corner * 0.6, style: .continuous)
+				CornerOutline(profile: screen.profile?.map { CGPoint(x: $0.x * scale, y: $0.y * scale) }, radius: screen.cornerRadius * scale)
 					.fill(tint.opacity(0.18))
 					.frame(width: screen.width * scale, height: screen.height * scale)
+					.offset(x: screen.x * scale, y: screen.y * scale)
 			}
 			if let caption {
 				Text(caption)
 					.font(.caption)
 					.foregroundStyle(.secondary)
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
 			}
 		}
 		.frame(width: width * scale, height: height * scale)
