@@ -241,41 +241,36 @@ export function unknowns(files: Files): Map<string, string[]> {
 
 let assetNames: Set<string> | undefined;
 
-/** Every imageset's name as the app asks for it. A folder only adds to the name when it provides a namespace. */
+/** Every photo's asset name: its path in `Assets` without the extension, plus the imagesets that ship in the app. */
 function assets(): Set<string> {
 	if (assetNames) return assetNames;
-	const catalogues = [
-		join(root, "Special/Assets.xcassets"),
-		join(root, "Special/Bundled.xcassets"),
-		...Array.from(new Glob("PomologyAssets/Sources/*/Assets.xcassets").scanSync({ cwd: root, onlyFiles: false })).map((p) => join(root, p)),
-	];
 	assetNames = new Set();
-	for (const catalogue of catalogues) {
-		const namespaces = new Map<string, boolean>();
-		const namespaced = (folder: string) => {
-			if (!namespaces.has(folder)) {
-				let provides = false;
-				try {
-					provides = JSON.parse(readFileSync(join(catalogue, folder, "Contents.json"), "utf8")).properties?.["provides-namespace"] === true;
-				} catch {}
-				namespaces.set(folder, provides);
-			}
-			return namespaces.get(folder)!;
-		};
-		for (const path of new Glob("**/*.imageset/Contents.json").scanSync(catalogue)) {
-			const parts = path.split("/").slice(0, -1);
-			const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
-			assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
+	const bundled = join(root, "Special/Bundled.xcassets");
+	const namespaces = new Map<string, boolean>();
+	const namespaced = (folder: string) => {
+		if (!namespaces.has(folder)) {
+			let provides = false;
+			try {
+				provides = JSON.parse(readFileSync(join(bundled, folder, "Contents.json"), "utf8")).properties?.["provides-namespace"] === true;
+			} catch {}
+			namespaces.set(folder, provides);
 		}
+		return namespaces.get(folder)!;
+	};
+	for (const path of new Glob("**/*.imageset/Contents.json").scanSync(bundled)) {
+		const parts = path.split("/").slice(0, -1);
+		const folders = parts.slice(0, -1).filter((_, i) => namespaced(parts.slice(0, i + 1).join("/")));
+		assetNames.add([...folders, parts.at(-1)!.replace(/\.imageset$/, "")].join("/"));
 	}
-	for (const kind of ["Devices", "Wallpapers"]) {
-		for (const dir of new Glob(`PomologyAssets/Sources/*/${kind}`).scanSync({ cwd: root, onlyFiles: false })) {
-			for (const path of new Glob("**/*.{heic,jpg,jpeg,png}").scanSync(join(root, dir))) {
-				assetNames.add(`${kind}/${path.replace(/\.[^.]+$/, "")}`);
-			}
-		}
+	for (const path of new Glob("**/*.{heic,jpg,jpeg,png}").scanSync(join(root, "Assets"))) {
+		if (!path.includes("~dark.")) assetNames.add(path.replace(/\.[^.]+$/, ""));
 	}
 	return assetNames;
+}
+
+/** Whether a photo has a dark version, kept beside it as `<name>~dark.<extension>`. */
+function hasDarkVersion(asset: string): boolean {
+	return Array.from(new Glob(`${asset.replace(/[[\]{}*?]/g, "\\$&")}~dark.*`).scanSync(join(root, "Assets"))).length > 0;
 }
 
 function checkAssets(path: string, names: string[], errors: string[]) {
@@ -287,8 +282,7 @@ function checkIcon(path: string, icon: Json, errors: string[]) {
 	if (!icon?.asset) return;
 	checkAssets(path, [icon.asset], errors);
 	if (!assets().has(icon.asset)) return;
-	const contents = JSON.parse(readFileSync(join(root, "Special/Assets.xcassets", `${icon.asset}.imageset/Contents.json`), "utf8"));
-	const dark = contents.images.some((i: Json) => i.appearances?.some((a: Json) => a.value === "dark"));
+	const dark = hasDarkVersion(icon.asset);
 	if (dark !== (icon.darkVariant === true)) errors.push(`${path}: icon.darkVariant should be ${dark ? "true" : "left out"}`);
 }
 
