@@ -32,6 +32,8 @@ struct CompareView: View {
 	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.differencesOnly) private var differencesOnly
 	@Default(.highlightsBetter) private var highlightsBetter
+	@Namespace private var transitions
+	@State private var isSharing = false
 	let category: DeviceCategory
 
 	var body: some View {
@@ -104,6 +106,12 @@ struct CompareView: View {
 			.frame(maxWidth: .infinity)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
+		.sheet(isPresented: $isSharing) {
+			ShareCardSheet(title: devices.map(\.name).joined(separator: " vs ")) { style, _ in
+				CompareShareCard(devices: devices, style: style, catalogue: catalogue, formatter: formatter)
+			}
+			.shareCardZoom("compareShare", in: transitions)
+		}
 	}
 
 	private func deviceHeader(_ devices: [Device]) -> some View {
@@ -122,6 +130,15 @@ struct CompareView: View {
 				}
 				.frame(maxWidth: .infinity, alignment: .leading)
 			}
+			Button("Share Card", systemImage: "square.and.arrow.up") {
+				isSharing = true
+			}
+			.labelStyle(.iconOnly)
+			.buttonStyle(.plain)
+			.foregroundStyle(.tint)
+			.matchedTransitionSource(id: "compareShare", in: transitions)
+			.help("Share a card of this comparison")
+			.accessibilityLabel("Share a card of this comparison")
 		}
 		.padding(12)
 		.glassEffect(in: .rect(cornerRadius: 18))
