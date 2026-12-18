@@ -122,7 +122,7 @@ struct BetaTimelineView: View {
 		.returnsToTop(for: timeline.id)
 	}
 
-	private func header(system: OperatingSystem?) -> some View {
+	private func header(system _: OperatingSystem?) -> some View {
 		DetailHeader(isWhite: false, title: timeline.title) {
 			BetaTimelineIcon(timeline: timeline, size: 200)
 		} subtitle: {

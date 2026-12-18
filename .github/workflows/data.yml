@@ -1,4 +1,4 @@
-name: Check data
+name: Check
 on:
   push:
     branches: [main]
@@ -6,20 +6,11 @@ on:
 permissions:
   contents: read
 jobs:
-  validate:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Tools
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: bun run validate
-      - run: bun test
-  decode:
+  check:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: brew install swiftformat
       - run: swift --version
-      - run: Tools/check_catalogue.sh
+      - run: scripts/check.sh
