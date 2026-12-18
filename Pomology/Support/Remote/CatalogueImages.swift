@@ -8,7 +8,7 @@ import SwiftUI
 #endif
 
 /// Photos of devices, wallpapers, system icons and event invitations. None ship in the app:
-/// each is downloaded from GitHub the first time it's shown, kept on disk, and decoded at the size it's drawn.
+/// each is downloaded the first time it's shown, or ahead of time for collections kept offline, and decoded at the size it's drawn.
 nonisolated enum CatalogueImages {
 	/// How much of a photo a view needs.
 	enum Quality: Hashable, Sendable {
@@ -97,21 +97,24 @@ nonisolated enum CatalogueImages {
 		return bundledImage(named: key.asset)
 	}
 
-	/// The photo's file on disk, downloaded if needed. The small copy is used when asked for and when one exists.
+	/// The photo's file on disk, downloaded if needed. A photo kept offline is used at any size. Otherwise the small copy is used when asked for and when one exists.
 	static func file(for key: Key) async -> URL? {
 		let index = CatalogueFiles.imageIndex()
 		guard let entry = index.images[key.asset] else { return nil }
 		let file = key.dark ? (entry.dark ?? entry.light) : entry.light
+		let offline = CatalogueFiles.offlineImageURL(for: file)
+		if FileManager.default.fileExists(atPath: offline.path) {
+			return offline
+		}
 		let small = key.quality.usesSmallFile && file.thumb != nil
 		let destination = CatalogueFiles.cachedImageURL(for: file, small: small)
 		if FileManager.default.fileExists(atPath: destination.path) {
 			return destination
 		}
-		// A thumbnail can stand in for the full photo while it downloads, but never the other way round.
 		let source = if small, let thumb = file.thumb {
 			RemoteCatalogue.thumbURL(thumb)
 		} else {
-			RemoteCatalogue.sourceURL(file.path, commit: index.commit)
+			RemoteCatalogue.objectURL(file.hash)
 		}
 		let expectedHash = small ? nil : file.hash
 		return await downloads.fetch(source, to: destination, expectedHash: expectedHash) ? destination : nil
@@ -162,6 +165,7 @@ nonisolated enum CatalogueImages {
 		}
 	}
 
+	/// Clears the photos downloaded as they were shown. Photos kept offline stay.
 	static func clearDisk() {
 		let files = (try? FileManager.default.contentsOfDirectory(at: CatalogueFiles.imageCache, includingPropertiesForKeys: nil)) ?? []
 		for file in files {

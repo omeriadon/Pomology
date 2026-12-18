@@ -1,10 +1,33 @@
 import Defaults
 import SwiftUI
 
+// MARK: Host
+
+extension View {
+	/// The download chooser, which opens whenever nothing is chosen, and the banner for downloads someone asked for and for failures.
+	func catalogueDownloads() -> some View {
+		modifier(CatalogueDownloadsHost())
+	}
+}
+
+private struct CatalogueDownloadsHost: ViewModifier {
+	@Bindable private var store = CatalogueStore.shared
+
+	func body(content: Content) -> some View {
+		content
+			.overlay(alignment: .top) {
+				CatalogueUpdateBanner()
+			}
+			.sheet(isPresented: $store.showsChooser) {
+				CatalogueChooser()
+			}
+	}
+}
+
 // MARK: Banner
 
-/// Floats over the top of the window while the catalogue updates from GitHub, then says what changed.
-/// A tap opens the catalogue sheet, which grows out of the banner.
+/// Floats over the top of the window while a download someone asked for runs, then says it's done.
+/// It also says when an update failed for a reason other than being offline. A tap opens Downloads, which grows out of the banner.
 struct CatalogueUpdateBanner: View {
 	@Namespace private var namespace
 	@State private var showsDetails = false
@@ -24,7 +47,7 @@ struct CatalogueUpdateBanner: View {
 				.buttonStyle(.plain)
 				.catalogueZoomSource("catalogue-banner", in: namespace)
 				.accessibilityElement(children: .combine)
-				.accessibilityHint("Shows the catalogue's details")
+				.accessibilityHint("Shows your downloads")
 				.transition(
 					reduceMotion
 						? .opacity
@@ -35,11 +58,11 @@ struct CatalogueUpdateBanner: View {
 		.animation(.spring(duration: 0.55, bounce: 0.32), value: store.showsBanner)
 		.padding(.top, 6)
 		.sensoryFeedback(.success, trigger: store.phase) { _, new in
-			guard haptics, case let .finished(changes) = new else { return false }
-			return !changes.isEmpty
+			guard haptics, store.showsBanner else { return false }
+			return new.isFinished
 		}
 		.sheet(isPresented: $showsDetails) {
-			CatalogueDataSheet()
+			CatalogueDownloadsSheet()
 				.catalogueZoom("catalogue-banner", in: namespace)
 		}
 	}
@@ -100,8 +123,8 @@ private struct CatalogueBannerContent: View {
 	}
 }
 
-/// A soft band of light that sweeps across the banner while it downloads.
-private struct CatalogueShimmer: View {
+/// A soft band of light that sweeps across while something downloads.
+struct CatalogueShimmer: View {
 	var body: some View {
 		TimelineView(.animation) { context in
 			let cycle = 2.2
@@ -124,7 +147,7 @@ private struct CatalogueShimmer: View {
 
 // MARK: Ring
 
-/// Shows how an update is going: it spins while asking, fills while downloading, and turns into a tick when done.
+/// Shows how a download is going: it spins while there's no measure yet, fills as it goes, and turns into a tick when done.
 struct CatalogueProgressRing: View {
 	let phase: CatalogueStore.Phase
 	var lineWidth: CGFloat = 3.5
@@ -168,326 +191,12 @@ struct CatalogueProgressRing: View {
 	}
 }
 
-// MARK: Sheet
-
-/// Where the catalogue's data comes from, what the last update brought, and the photos kept on this device.
-struct CatalogueDataSheet: View {
-	@Environment(\.dismiss) private var dismiss
-	@State private var confirmsClearing = false
-	#if DEBUG
-		@State private var usesRemoteData = CatalogueFiles.usesRemoteData
-	#endif
-
-	private var store: CatalogueStore { .shared }
-
-	var body: some View {
-		NavigationStack {
-			List {
-				Section {
-					CatalogueHero()
-				}
-				.listRowBackground(Color.clear)
-
-				if let changes = store.state?.changes, !changes.isEmpty {
-					lastUpdate(changes)
-				}
-
-				storage
-				source
-
-				#if DEBUG
-					developer
-				#endif
-			}
-			.scrollContentBackground(.hidden)
-			.navigationTitle("Catalogue")
-			.toolbarTitleDisplayMode(.inline)
-			.toolbar {
-				ToolbarItem(placement: .cancellationAction) {
-					Button(role: .cancel) { dismiss() } label: {
-						Image(systemName: "xmark")
-					}
-					.accessibilityLabel("Close")
-				}
-			}
-		}
-		.presentationDetents([.fraction(0.65), .large])
-		.onAppear { store.updatePhotoBytes() }
-		#if os(macOS)
-			.frame(minWidth: 440, minHeight: 560)
-		#endif
-	}
-
-	private func lastUpdate(_ changes: CatalogueFiles.State.Changes) -> some View {
-		Section {
-			ForEach(changes.newDevices, id: \.self) { name in
-				Label(name, systemImage: "sparkles")
-					.symbolRenderingMode(.multicolor)
-					.accessibilityLabel("New: \(name)")
-			}
-			if changes.addedCount > 0 {
-				CatalogueCountRow(title: "Added", symbol: "plus.circle", count: changes.addedCount)
-			}
-			if changes.changedCount > 0 {
-				CatalogueCountRow(title: "Changed", symbol: "pencil.circle", count: changes.changedCount)
-			}
-			if changes.removedCount > 0 {
-				CatalogueCountRow(title: "Removed", symbol: "minus.circle", count: changes.removedCount)
-			}
-			LabeledContent {
-				Text(Int64(changes.bytes), format: .byteCount(style: .file))
-			} label: {
-				Label("Downloaded", systemImage: "arrow.down.circle")
-			}
-		} header: {
-			Text("Last Update")
-		} footer: {
-			if let updated = store.lastUpdated {
-				Text("Updated \(updated.formatted(.relative(presentation: .named))).")
-			}
-		}
-	}
-
-	private var storage: some View {
-		Section {
-			LabeledContent {
-				Text(store.photoBytes, format: .byteCount(style: .file))
-					.contentTransition(.numericText(value: Double(store.photoBytes)))
-					.animation(.smooth, value: store.photoBytes)
-			} label: {
-				Label("Downloaded Photos", systemImage: "photo.stack")
-			}
-			Button(role: .destructive) {
-				confirmsClearing = true
-			} label: {
-				Label("Clear Downloaded Photos", systemImage: "trash")
-			}
-			.disabled(store.photoBytes == 0)
-			.accessibilityHint("Frees space. Photos download again when you next look at them.")
-			.confirmationDialog("Clear downloaded photos?", isPresented: $confirmsClearing) {
-				Button("Clear Downloaded Photos", systemImage: "trash", role: .destructive) {
-					store.clearPhotos()
-				}
-			} message: {
-				Text("They download again when you next look at them.")
-			}
-		} header: {
-			Text("Storage")
-		} footer: {
-			Text("Photos download as you look at them and stay on this device until it needs the space.")
-		}
-	}
-
-	private var source: some View {
-		Section {
-			LabeledContent {
-				Text(store.commit ?? "Built into the app")
-					.monospaced()
-			} label: {
-				Label("Data From", systemImage: "arrow.triangle.branch")
-			}
-			LabeledContent {
-				if let checked = store.lastChecked {
-					Text(checked.formatted(.relative(presentation: .named)))
-				} else {
-					Text("Not yet")
-				}
-			} label: {
-				Label("Last Checked", systemImage: "clock")
-			}
-		} footer: {
-			Text("Pomology keeps its devices, events and software current from GitHub, and only downloads the files that changed.")
-		}
-	}
-
-	#if DEBUG
-		private var developer: some View {
-			Section {
-				Toggle(isOn: $usesRemoteData) {
-					Label("Use Downloaded Data", systemImage: "hammer")
-				}
-				.onChange(of: usesRemoteData) { _, new in
-					store.setUsesRemoteData(new)
-				}
-			} header: {
-				Text("Debug Builds")
-			} footer: {
-				Text("Off, debug builds show the data in this build, so your edits aren't replaced by GitHub's copy.")
-			}
-		}
-	#endif
-}
-
-/// The big ring at the top of the sheet, with what's going on and a button to check now.
-private struct CatalogueHero: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-	private var store: CatalogueStore { .shared }
-
-	/// When nothing is running, the sheet still says how things stand.
-	private var phase: CatalogueStore.Phase {
-		switch store.phase {
-			case .idle:
-				if store.needsNewerApp {
-					.needsNewerApp
-				} else if let error = store.lastError {
-					.failed(error)
-				} else {
-					.finished(CatalogueFiles.State.Changes())
-				}
-			case .checking:
-				.checking
-			default:
-				store.phase
-		}
-	}
-
-	var body: some View {
-		VStack(spacing: 14) {
-			ZStack {
-				Circle()
-					.fill(RadialGradient(colors: [phase.tint.opacity(0.4), .clear], center: .center, startRadius: 0, endRadius: 80))
-					.frame(width: 170, height: 170)
-					.blur(radius: 12)
-					.phaseAnimator([false, true], trigger: phase.isBusy) { glow, pulsing in
-						glow.scaleEffect(pulsing && phase.isBusy && !reduceMotion ? 1.12 : 1)
-					} animation: { _ in
-						.easeInOut(duration: 1.4)
-					}
-
-				CatalogueProgressRing(phase: phase, lineWidth: 6)
-					.font(.system(size: 30, weight: .bold))
-					.frame(width: 84, height: 84)
-			}
-			.frame(height: 110)
-
-			VStack(spacing: 4) {
-				Text(heroTitle)
-					.font(.title3.weight(.semibold))
-					.contentTransition(.interpolate)
-				Text(heroDetail)
-					.font(.callout)
-					.foregroundStyle(.secondary)
-					.multilineTextAlignment(.center)
-					.monospacedDigit()
-					.contentTransition(.numericText(value: phase.fraction ?? 0))
-			}
-			.accessibilityElement(children: .combine)
-
-			Button {
-				store.refresh(requested: true)
-			} label: {
-				Label(store.isBusy ? "Checking" : "Check for Updates", systemImage: "arrow.clockwise")
-					.symbolEffect(.rotate, options: .repeat(.continuous), isActive: store.isBusy && !reduceMotion)
-					.contentTransition(.interpolate)
-			}
-			.buttonStyle(.glassProminent)
-			.disabled(store.isBusy)
-			.accessibilityLabel("Check for updates")
-		}
-		.frame(maxWidth: .infinity)
-		.padding(.vertical, 8)
-		.tint(phase.tint)
-		.animation(.smooth, value: phase)
-	}
-
-	private var heroTitle: String {
-		if case .finished = phase, store.phase == .idle {
-			return store.lastChecked == nil ? "Built-in data" : "Up to date"
-		}
-		return phase.title
-	}
-
-	private var heroDetail: String {
-		if case .finished = phase, store.phase == .idle {
-			guard let checked = store.lastChecked else {
-				return "Pomology hasn't checked GitHub yet."
-			}
-			return "Checked \(checked.formatted(.relative(presentation: .named)))."
-		}
-		return phase.detail
-	}
-}
-
-private struct CatalogueCountRow: View {
-	let title: String
-	let symbol: String
-	let count: Int
-
-	var body: some View {
-		LabeledContent {
-			Text("\(count) \(count == 1 ? "file" : "files")")
-				.monospacedDigit()
-		} label: {
-			Label(title, systemImage: symbol)
-		}
-	}
-}
-
-// MARK: Settings
-
-/// The catalogue's row in Settings, which opens the same sheet as the banner.
-struct CatalogueSettingsSection: View {
-	@Namespace private var namespace
-	@State private var showsCatalogue = false
-
-	private var store: CatalogueStore { .shared }
-
-	var body: some View {
-		Section("Catalogue") {
-			Button {
-				showsCatalogue = true
-			} label: {
-				HStack(spacing: 12) {
-					CatalogueProgressRing(phase: store.isBusy ? store.phase : .finished(CatalogueFiles.State.Changes()), lineWidth: 2.5)
-						.font(.system(size: 10, weight: .bold))
-						.frame(width: 26, height: 26)
-					VStack(alignment: .leading, spacing: 1) {
-						Text("Catalogue Data")
-						Text(status)
-							.font(.caption)
-							.foregroundStyle(.secondary)
-					}
-					Spacer(minLength: 8)
-					Image(systemName: "chevron.right")
-						.font(.caption.weight(.semibold))
-						.foregroundStyle(.tertiary)
-						.accessibilityHidden(true)
-				}
-				.contentShape(.rect)
-			}
-			.buttonStyle(.plain)
-			.catalogueZoomSource("catalogue-settings", in: namespace)
-			.accessibilityElement(children: .combine)
-			.accessibilityHint("Shows where the data comes from and the photos kept on this device")
-		}
-		.sheet(isPresented: $showsCatalogue) {
-			CatalogueDataSheet()
-				.catalogueZoom("catalogue-settings", in: namespace)
-		}
-		.onAppear { store.updatePhotoBytes() }
-	}
-
-	private var status: String {
-		if store.isBusy {
-			return store.phase.title
-		}
-		if store.needsNewerApp {
-			return "New data needs the latest version"
-		}
-		guard let checked = store.lastChecked else {
-			return "Built into the app"
-		}
-		return "Checked \(checked.formatted(.relative(presentation: .named)))"
-	}
-}
-
 // MARK: Wording
 
 extension CatalogueStore.Phase {
 	var isBusy: Bool {
 		switch self {
-			case .checking, .downloading, .applying: true
+			case .checking, .working: true
 			default: false
 		}
 	}
@@ -496,21 +205,20 @@ extension CatalogueStore.Phase {
 		if case .finished = self { true } else { false }
 	}
 
-	/// How far a download has got, when that's known.
+	/// How far the work has got, when that's known.
 	var fraction: Double? {
-		switch self {
-			case let .downloading(progress): progress.fraction
-			case .applying: 1
-			default: nil
+		if case let .working(progress) = self, progress.total > 0 {
+			return progress.fraction
 		}
+		return nil
 	}
 
 	/// How full the ring is. Nil spins it.
 	var ringFraction: Double? {
 		switch self {
 			case .idle, .finished, .failed, .needsNewerApp: 1
-			case let .downloading(progress): progress.total == 0 ? nil : progress.fraction
-			case .checking, .applying: nil
+			case let .working(progress): progress.total == 0 || progress.stage == .checking ? nil : progress.fraction
+			case .checking: nil
 		}
 	}
 
@@ -518,8 +226,13 @@ extension CatalogueStore.Phase {
 		switch self {
 			case .idle: "checkmark"
 			case .checking: "magnifyingglass"
-			case .downloading: "arrow.down"
-			case .applying: "square.stack.3d.up"
+			case let .working(progress):
+				switch progress.stage {
+					case .downloading: "arrow.down"
+					case .extracting: "shippingbox"
+					case .checking: "checkmark.shield"
+					case .photos: "photo"
+				}
 			case let .finished(changes): changes.newDevices.isEmpty ? "checkmark" : "sparkles"
 			case .failed: "exclamationmark"
 			case .needsNewerApp: "arrow.up"
@@ -537,9 +250,15 @@ extension CatalogueStore.Phase {
 	var title: String {
 		switch self {
 			case .idle, .checking: "Checking for updates"
-			case .downloading, .applying: "Updating catalogue"
-			case let .finished(changes): changes.isEmpty ? "Catalogue up to date" : "Catalogue updated"
-			case .failed: "Couldn't update"
+			case let .working(progress):
+				switch progress.stage {
+					case .downloading: "Downloading"
+					case .extracting: "Extracting"
+					case .checking: "Checking the new data"
+					case .photos: "Saving photos offline"
+				}
+			case .finished: "Download complete"
+			case .failed: "Couldn't update the catalogue"
 			case .needsNewerApp: "Update Pomology"
 		}
 	}
@@ -547,16 +266,14 @@ extension CatalogueStore.Phase {
 	var detail: String {
 		switch self {
 			case .idle, .checking:
-				"Asking GitHub what's new"
-			case let .downloading(progress):
+				"Asking what's new"
+			case let .working(progress):
 				switch progress.unit {
 					case .files:
 						"\(progress.completed) of \(progress.total) files"
 					case .bytes:
 						"\(Int64(progress.completed).formatted(.byteCount(style: .file))) of \(Int64(progress.total).formatted(.byteCount(style: .file)))"
 				}
-			case .applying:
-				"Checking the new data"
 			case let .finished(changes):
 				changes.summary
 			case let .failed(message):
@@ -572,10 +289,10 @@ extension CatalogueFiles.State.Changes {
 	var changedCount: Int { changed.values.reduce(0, +) }
 	var removedCount: Int { removed.values.reduce(0, +) }
 
-	/// One line on what an update brought, leading with new devices.
+	/// One line on what a download brought, leading with new devices.
 	var summary: String {
 		if isEmpty {
-			return "You have the latest data"
+			return "Everything you chose is on this device"
 		}
 		switch newDevices.count {
 			case 0:

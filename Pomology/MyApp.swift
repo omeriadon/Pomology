@@ -24,16 +24,14 @@ import SwiftUI
 		Task.detached(priority: .userInitiated) {
 			await ImageStore.shared.preload(Catalogue.bundled.imageURLs)
 		}
-		// Asking GitHub costs one small request, and nothing downloads unless something changed.
-		CatalogueStore.shared.refresh()
+		// Asks what to download the first time, and after that checks for new data quietly: one small request, and nothing downloads unless something changed.
+		CatalogueStore.shared.start()
 	}
 
 	var body: some Scene {
 		WindowGroup {
 			RootView()
-				.overlay(alignment: .top) {
-					CatalogueUpdateBanner()
-				}
+				.catalogueDownloads()
 				.windowStyle()
 				.followsSavedDevices()
 				.environment(browser)
@@ -42,8 +40,9 @@ import SwiftUI
 					if let link = DeepLink(url) { browser.open(link, in: Catalogue.bundled) }
 				}
 				.onChange(of: scenePhase) { _, phase in
-					if phase == .active {
-						CatalogueStore.shared.refreshIfStale(after: 30 * 60)
+					// Every time the app comes back, the data is brought up to date without a word.
+					if phase == .active, !CatalogueStore.shared.needsChoice {
+						CatalogueStore.shared.refreshIfStale(after: 60)
 					}
 				}
 			#if os(macOS)

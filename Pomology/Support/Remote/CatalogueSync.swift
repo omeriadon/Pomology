@@ -9,15 +9,12 @@ final nonisolated class LiveCatalogue: @unchecked Sendable {
 	private var value: Catalogue
 
 	private init() {
-		let files = CatalogueFiles.current()
-		let contents = CatalogueContents(files: files)
-		// A download this build can't read never gets applied, but if one ever slips through, the app's own copy is always safe.
-		if contents.unreadable.isEmpty || files == CatalogueFiles.bundledFiles {
-			value = Catalogue(contents: contents)
-		} else {
-			Logger(subsystem: "Pomology", category: "Catalogue").error("Downloaded data is unreadable, so the app's own copy is used")
-			value = Catalogue(files: CatalogueFiles.bundledFiles)
+		let contents = CatalogueContents(files: CatalogueFiles.current())
+		if !contents.unreadable.isEmpty {
+			// A download this build can't read is never applied, so this only happens if files were damaged on disk.
+			Logger(subsystem: "Pomology", category: "Catalogue").error("\(contents.unreadable.count) downloaded files are unreadable and were left out")
 		}
+		value = Catalogue(contents: contents)
 	}
 
 	var catalogue: Catalogue {
@@ -31,13 +28,25 @@ final nonisolated class LiveCatalogue: @unchecked Sendable {
 
 /// How far a download has got.
 nonisolated struct SyncProgress: Equatable, Sendable {
+	enum Stage: Equatable, Sendable {
+		/// Fetching files.
+		case downloading
+		/// Unpacking the pack into separate files.
+		case extracting
+		/// Reading the new data before it replaces the old.
+		case checking
+		/// Fetching photos to keep offline.
+		case photos
+	}
+
 	enum Unit: Equatable, Sendable {
 		/// Separate files, counted.
 		case files
-		/// One download of everything, counted in bytes.
+		/// One download, or photos, counted in bytes.
 		case bytes
 	}
 
+	var stage: Stage = .downloading
 	var unit: Unit
 	var completed: Int
 	var total: Int
@@ -47,10 +56,10 @@ nonisolated struct SyncProgress: Equatable, Sendable {
 	}
 }
 
-/// Fetches what changed on GitHub since the last check, and nothing else.
+/// Fetches what changed in the R2 bucket since the last check, for the collections someone chose, and nothing else.
 ///
-/// 1. The manifest is a few hundred bytes. When it hasn't changed, GitHub answers 304 and that's the whole check.
-/// 2. The data index lists every file's git hash. The app hashes its own copy the same way, so only the difference is fetched.
+/// 1. The manifest is a few kilobytes. When it hasn't changed, the bucket answers 304 and that's the whole check.
+/// 2. The data index lists every file's git hash and collection, so only chosen files the device lacks are fetched.
 /// 3. A few changes come as separate files, in parallel. Many come as one pack, as that's quicker than many requests.
 /// 4. The new catalogue is read in full before it replaces the old one, so a file this build can't read never reaches a screen.
 actor CatalogueSync {
@@ -67,8 +76,6 @@ actor CatalogueSync {
 
 	private let session: URLSession
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
-	/// The app's own files by git hash. Worked out once per launch, as the app's copy can't change while it runs.
-	private var bundledHashes: [String: String]?
 
 	private init() {
 		let configuration = URLSessionConfiguration.default
@@ -81,14 +88,19 @@ actor CatalogueSync {
 		session = URLSession(configuration: configuration)
 	}
 
-	/// Checks for new data and downloads it. `onDownload` is called only once there's something to fetch, so a quick check shows nothing.
-	func run(force: Bool, onDownload: @escaping @Sendable (SyncProgress) -> Void) async throws -> Outcome {
-		let fingerprint = CatalogueFiles.bundleFingerprint
-		var previous = CatalogueFiles.readState()
-		// A new build ships its own data, so what was downloaded for the old build is weighed again.
-		if previous?.fingerprint != fingerprint {
-			previous = nil
+	/// Just the manifest, for showing what can be downloaded before anything is chosen.
+	func manifest() async throws -> RemoteCatalogue.Manifest {
+		let data = try await fetch(RemoteCatalogue.manifestURL)
+		let manifest = try JSONDecoder().decode(RemoteCatalogue.Manifest.self, from: data)
+		guard manifest.format <= RemoteCatalogue.format, manifest.schema <= RemoteCatalogue.schema else {
+			throw RemoteCatalogue.RemoteError.newerSchema
 		}
+		return manifest
+	}
+
+	/// Checks for new data and downloads what the selection asks for. `onProgress` is called only once there's something to fetch, so a quick check shows nothing.
+	func run(selection: CatalogueFiles.Selection, force: Bool, onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws -> Outcome {
+		let previous = CatalogueFiles.readState()
 
 		var request = URLRequest(url: RemoteCatalogue.manifestURL)
 		if !force, let previous, previous.manifest != nil, let tag = previous.manifestTag {
@@ -96,16 +108,25 @@ actor CatalogueSync {
 		}
 		let (manifestData, response) = try await session.data(for: request)
 		let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-		if status == 304, var state = previous, CatalogueFiles.resolve(state.files) != nil {
+		let wanted = Self.wanted(selection, in: previous?.manifest)
+		if status == 304, var state = previous, state.collections == wanted, CatalogueFiles.resolve(state.files) != nil {
 			state.checked = .now
 			try CatalogueFiles.writeState(state)
 			return .upToDate(state)
 		}
-		guard status == 200 else {
-			throw RemoteCatalogue.RemoteError.server(status)
+		let manifest: RemoteCatalogue.Manifest
+		let tag: String?
+		if status == 304, let known = previous?.manifest {
+			// Only the selection changed, so the manifest on disk still holds.
+			manifest = known
+			tag = previous?.manifestTag
+		} else {
+			guard status == 200 else {
+				throw RemoteCatalogue.RemoteError.server(status)
+			}
+			manifest = try JSONDecoder().decode(RemoteCatalogue.Manifest.self, from: manifestData)
+			tag = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag")
 		}
-		let manifest = try JSONDecoder().decode(RemoteCatalogue.Manifest.self, from: manifestData)
-		let tag = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag")
 		guard manifest.format <= RemoteCatalogue.format, manifest.schema <= RemoteCatalogue.schema else {
 			if var state = previous {
 				state.checked = .now
@@ -113,6 +134,7 @@ actor CatalogueSync {
 			}
 			throw RemoteCatalogue.RemoteError.newerSchema
 		}
+		let collections = Self.wanted(selection, in: manifest)
 
 		// The photo list is small and needed before any photo can load, so it's kept current even when the data hasn't moved.
 		let hasImageIndex = FileManager.default.fileExists(atPath: CatalogueFiles.imageIndexURL.path)
@@ -123,6 +145,7 @@ actor CatalogueSync {
 
 		if var state = previous,
 		   state.dataIndex == manifest.data.index,
+		   state.collections == collections,
 		   CatalogueFiles.resolve(state.files) != nil
 		{
 			state.manifest = manifest
@@ -134,23 +157,24 @@ actor CatalogueSync {
 		}
 
 		let index = try JSONDecoder().decode(RemoteCatalogue.DataIndex.self, from: published(manifest.data.index))
-		let bundled = bundledFilesByHash()
-		let missing = index.files.filter { file in
-			bundled[file.hash] == nil && !FileManager.default.fileExists(atPath: CatalogueFiles.objectURL(hash: file.hash, name: file.name).path)
+		let chosen = index.files.filter { collections.contains($0.collection) }
+		let missing = chosen.filter { file in
+			!FileManager.default.fileExists(atPath: CatalogueFiles.objectURL(hash: file.hash, name: file.name).path)
 		}
 		let missingBytes = missing.reduce(0) { $0 + $1.size }
 
 		if !missing.isEmpty {
-			logger.info("Fetching \(missing.count) changed files, \(missingBytes) bytes")
+			logger.info("Fetching \(missing.count) files, \(missingBytes) bytes")
 			if missing.count > Self.packThreshold || missingBytes > manifest.data.packBytes {
-				try await downloadPack(manifest.data, missing: missing, onDownload: onDownload)
+				try await downloadPack(manifest.data, missing: missing, onProgress: onProgress)
 			} else {
-				try await download(missing, commit: index.commit, onDownload: onDownload)
+				try await download(missing, onProgress: onProgress)
 			}
 		}
 
-		let files = index.files.map { file in
-			CatalogueFiles.State.File(name: file.name, hash: file.hash, bundled: bundled[file.hash], kind: Self.kind(of: file.path))
+		onProgress(SyncProgress(stage: .checking, unit: .files, completed: 0, total: chosen.count))
+		let files = chosen.map { file in
+			CatalogueFiles.State.File(name: file.name, hash: file.hash, collection: file.collection, kind: Self.kind(of: file.path))
 		}
 		guard let urls = CatalogueFiles.resolve(files) else {
 			throw RemoteCatalogue.RemoteError.damaged
@@ -161,16 +185,21 @@ actor CatalogueSync {
 		}
 		let catalogue = Catalogue(contents: contents)
 
-		let oldFiles = previous?.files ?? bundledAsFiles(bundled)
-		var changes = Self.changes(from: oldFiles, to: index.files, in: catalogue)
+		// Only collections chosen before and now count as changed, so adding iPhone doesn't read as 50 new devices.
+		let kept = collections.intersection(previous?.collections ?? [])
+		var changes = Self.changes(
+			from: (previous?.files ?? []).filter { kept.contains($0.collection) },
+			to: chosen.filter { kept.contains($0.collection) },
+			in: catalogue
+		)
 		changes.files = missing.count
 		changes.bytes = missingBytes
 		let state = CatalogueFiles.State(
-			fingerprint: fingerprint,
 			manifest: manifest,
 			manifestTag: tag,
 			dataIndex: manifest.data.index,
 			imageIndex: manifest.images.index,
+			collections: collections,
 			files: files,
 			checked: .now,
 			updated: changes.isEmpty ? previous?.updated : .now,
@@ -179,6 +208,65 @@ actor CatalogueSync {
 		try CatalogueFiles.writeState(state)
 		removeUnused(keeping: files)
 		return .updated(catalogue, state)
+	}
+
+	/// The collections to download: the chosen ones the manifest still lists, plus the ones everything needs.
+	private static func wanted(_ selection: CatalogueFiles.Selection, in manifest: RemoteCatalogue.Manifest?) -> Set<String> {
+		guard !selection.isEmpty else { return [] }
+		guard let manifest else { return selection.collections }
+		let listed = Set(manifest.collections.map(\.id))
+		let required = manifest.collections.filter(\.required).map(\.id)
+		return selection.collections.intersection(listed).union(required)
+	}
+
+	// MARK: Photos kept offline
+
+	/// Downloads every photo of the collections kept offline, and removes the ones no longer kept.
+	func syncOfflinePhotos(_ selection: CatalogueFiles.Selection, onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
+		let index = CatalogueFiles.imageIndex()
+		let kept = selection.offlinePhotos.intersection(selection.collections)
+		let files = index.images.values
+			.filter { kept.contains($0.collection) }
+			.flatMap(\.files)
+		let keptNames = Set(files.map { CatalogueFiles.offlineImageURL(for: $0).lastPathComponent })
+		let present = Set((try? FileManager.default.contentsOfDirectory(atPath: CatalogueFiles.offlinePhotos.path)) ?? [])
+		for name in present.subtracting(keptNames) {
+			try? FileManager.default.removeItem(at: CatalogueFiles.offlinePhotos.appending(path: name))
+		}
+		let missing = files.filter { !present.contains(CatalogueFiles.offlineImageURL(for: $0).lastPathComponent) }
+		guard !missing.isEmpty else { return }
+
+		var progress = SyncProgress(stage: .photos, unit: .bytes, completed: 0, total: missing.reduce(0) { $0 + $1.size })
+		onProgress(progress)
+		let session = session
+		try await withThrowingTaskGroup(of: Int.self) { group in
+			var pending = missing[...]
+			func startNext() {
+				guard let file = pending.popFirst() else { return }
+				group.addTask {
+					let (temporary, response) = try await session.download(from: RemoteCatalogue.objectURL(file.hash))
+					guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+						throw RemoteCatalogue.RemoteError.server((response as? HTTPURLResponse)?.statusCode ?? 0)
+					}
+					let data = try Data(contentsOf: temporary, options: .mappedIfSafe)
+					guard RemoteCatalogue.blobHash(data) == file.hash else {
+						throw RemoteCatalogue.RemoteError.damaged
+					}
+					let destination = CatalogueFiles.offlineImageURL(for: file)
+					try? FileManager.default.removeItem(at: destination)
+					try FileManager.default.moveItem(at: temporary, to: destination)
+					return file.size
+				}
+			}
+			for _ in 0 ..< 6 {
+				startNext()
+			}
+			while let size = try await group.next() {
+				progress.completed += size
+				onProgress(progress)
+				startNext()
+			}
+		}
 	}
 
 	// MARK: Downloads
@@ -193,7 +281,7 @@ actor CatalogueSync {
 		return data
 	}
 
-	/// One request, tried again once after a pause when GitHub is busy.
+	/// One request, tried again once after a pause when the server is busy.
 	private func fetch(_ url: URL) async throws -> Data {
 		for attempt in 0 ..< 2 {
 			let (data, response) = try await session.data(from: url)
@@ -210,16 +298,16 @@ actor CatalogueSync {
 		throw RemoteCatalogue.RemoteError.damaged
 	}
 
-	private func download(_ files: [RemoteCatalogue.DataFile], commit: String, onDownload: @escaping @Sendable (SyncProgress) -> Void) async throws {
+	private func download(_ files: [RemoteCatalogue.DataFile], onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
 		var progress = SyncProgress(unit: .files, completed: 0, total: files.count)
-		onDownload(progress)
+		onProgress(progress)
 		let session = session
 		try await withThrowingTaskGroup(of: Void.self) { group in
 			var pending = files[...]
 			func startNext() {
 				guard let file = pending.popFirst() else { return }
 				group.addTask {
-					let (data, response) = try await session.data(from: RemoteCatalogue.sourceURL(file.path, commit: commit))
+					let (data, response) = try await session.data(from: RemoteCatalogue.objectURL(file.hash))
 					guard (response as? HTTPURLResponse)?.statusCode == 200 else {
 						throw RemoteCatalogue.RemoteError.server((response as? HTTPURLResponse)?.statusCode ?? 0)
 					}
@@ -234,15 +322,15 @@ actor CatalogueSync {
 			}
 			while try await group.next() != nil {
 				progress.completed += 1
-				onDownload(progress)
+				onProgress(progress)
 				startNext()
 			}
 		}
 	}
 
-	private func downloadPack(_ data: RemoteCatalogue.Manifest.DataFiles, missing: [RemoteCatalogue.DataFile], onDownload: @escaping @Sendable (SyncProgress) -> Void) async throws {
+	private func downloadPack(_ data: RemoteCatalogue.Manifest.DataFiles, missing: [RemoteCatalogue.DataFile], onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
 		var progress = SyncProgress(unit: .bytes, completed: 0, total: data.packBytes)
-		onDownload(progress)
+		onProgress(progress)
 		let (bytes, response) = try await session.bytes(from: RemoteCatalogue.publishedURL(data.pack))
 		guard (response as? HTTPURLResponse)?.statusCode == 200 else {
 			throw RemoteCatalogue.RemoteError.server((response as? HTTPURLResponse)?.statusCode ?? 0)
@@ -257,23 +345,29 @@ actor CatalogueSync {
 				compressed.append(contentsOf: buffer)
 				buffer.removeAll(keepingCapacity: true)
 				progress.completed = compressed.count
-				onDownload(progress)
+				onProgress(progress)
 			}
 		}
 		compressed.append(contentsOf: buffer)
 		progress.completed = compressed.count
-		onDownload(progress)
+		onProgress(progress)
 
 		let expected = ((data.pack as NSString).lastPathComponent as NSString).deletingPathExtension
 		guard RemoteCatalogue.sha256(compressed) == expected else {
 			throw RemoteCatalogue.RemoteError.damaged
 		}
+		var extracting = SyncProgress(stage: .extracting, unit: .files, completed: 0, total: missing.count)
+		onProgress(extracting)
 		let pack = try RemoteCatalogue.Pack(compressed: compressed)
 		for file in missing {
 			guard let entry = pack.files[file.hash], RemoteCatalogue.blobHash(entry.data) == file.hash else {
 				throw RemoteCatalogue.RemoteError.damaged
 			}
 			try Self.store(entry.data, hash: file.hash, name: file.name)
+			extracting.completed += 1
+			if extracting.completed % 25 == 0 || extracting.completed == missing.count {
+				onProgress(extracting)
+			}
 		}
 	}
 
@@ -283,33 +377,11 @@ actor CatalogueSync {
 		try data.write(to: url, options: .atomic)
 	}
 
-	// MARK: What's here
+	// MARK: Tidying
 
-	/// The app's own data files by git hash, as paths inside the app.
-	private func bundledFilesByHash() -> [String: String] {
-		if let bundledHashes { return bundledHashes }
-		let resources = CatalogueFiles.appBundle.resourceURL?.standardizedFileURL.path ?? ""
-		var hashes: [String: String] = [:]
-		for file in CatalogueFiles.bundledFiles {
-			guard let data = try? Data(contentsOf: file) else { continue }
-			let path = file.standardizedFileURL.path
-			let relative = path.hasPrefix(resources) ? String(path.dropFirst(resources.count)).trimmingPrefix("/") : file.lastPathComponent
-			hashes[RemoteCatalogue.blobHash(data)] = String(relative)
-		}
-		bundledHashes = hashes
-		return hashes
-	}
-
-	/// The app's own copy, described the way a state lists files, for comparing the first download against.
-	private func bundledAsFiles(_ bundled: [String: String]) -> [CatalogueFiles.State.File] {
-		bundled.map { hash, path in
-			CatalogueFiles.State.File(name: (path as NSString).lastPathComponent, hash: hash, bundled: path, kind: nil)
-		}
-	}
-
-	/// Downloads no version uses any more.
+	/// Downloads no chosen collection uses any more.
 	private func removeUnused(keeping files: [CatalogueFiles.State.File]) {
-		let used = Set(files.filter { $0.bundled == nil }.map(\.hash))
+		let used = Set(files.map(\.hash))
 		let folders = (try? FileManager.default.contentsOfDirectory(at: CatalogueFiles.objects, includingPropertiesForKeys: nil)) ?? []
 		for folder in folders where !used.contains(folder.lastPathComponent) {
 			try? FileManager.default.removeItem(at: folder)
@@ -336,7 +408,7 @@ actor CatalogueSync {
 			}
 		}
 		for file in old where !newNames.contains(file.name) {
-			changes.removed[file.kind ?? kind(of: file.bundled ?? ""), default: 0] += 1
+			changes.removed[file.kind, default: 0] += 1
 		}
 		return changes
 	}

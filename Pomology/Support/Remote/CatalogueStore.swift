@@ -6,19 +6,19 @@ import WidgetKit
 	import BackgroundTasks
 #endif
 
-/// Keeps the catalogue current with GitHub, and tells the screens how an update is going.
+/// Keeps the downloaded catalogue current, and holds what someone chose to download.
+/// Routine checks are silent. A download someone asked for shows its progress, and a failure other than being offline is said.
 @Observable final class CatalogueStore {
 	enum Phase: Equatable {
 		case idle
-		/// Asking GitHub whether anything changed. Usually over in a moment, so nothing shows for it.
+		/// Asking the server whether anything changed. Never shown.
 		case checking
-		case downloading(SyncProgress)
-		/// Reading the new data before it replaces the old.
-		case applying
+		/// Downloading, extracting or checking data, or fetching photos to keep offline.
+		case working(SyncProgress)
 		/// Done, with what changed. Nothing changed when it's empty.
 		case finished(CatalogueFiles.State.Changes)
 		case failed(String)
-		/// GitHub has data this version can't read.
+		/// The server has data this version can't read.
 		case needsNewerApp
 	}
 
@@ -30,40 +30,59 @@ import WidgetKit
 	private(set) var phase = Phase.idle
 	/// What the last check found, kept between launches.
 	private(set) var state: CatalogueFiles.State?
-	/// Whether someone asked for this check, so its result is worth showing even when nothing changed.
+	/// What someone chose to download.
+	private(set) var selection: CatalogueFiles.Selection
+	/// What can be downloaded, with sizes. Nil until the server has been asked once.
+	private(set) var manifest: RemoteCatalogue.Manifest?
+	/// Whether the download sheet is up. It opens when nothing is chosen, and stays open until the first download is done.
+	var showsChooser = false
+	/// Whether someone asked for the work under way, so its progress and result are worth showing.
 	private(set) var isRequested = false
-	/// The size of the photos kept on this device.
-	private(set) var photoBytes: Int64 = 0
-	/// Why the last check failed, kept for the catalogue sheet after the banner goes.
+	/// How much each collection takes on this device.
+	private(set) var usage: [String: Int64] = [:]
+	/// Photos downloaded as they were shown, which the system may clear.
+	private(set) var cacheBytes: Int64 = 0
+	/// Why the last check failed, kept for the sheets after the banner goes.
 	private(set) var lastError: String?
-	/// GitHub has data this version can't read, so updates wait for a new version of the app.
+	/// The server has data this version can't read, so updates wait for a new version of the app.
 	private(set) var needsNewerApp = false
-	/// Whether the finished check is worth showing: something changed, or someone asked.
-	private var showsResult = false
-	private var hasShownNewerApp = false
+	/// The chooser couldn't reach the server to list what's available.
+	private(set) var isOffline = false
 
+	private var showsFailure = false
+	private var hasShownNewerApp = false
 	private var running: Task<Void, Never>?
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
 
 	private init() {
 		catalogue = LiveCatalogue.shared.catalogue
 		state = CatalogueFiles.readState()
+		selection = CatalogueFiles.readSelection()
+		manifest = state?.manifest
 	}
 
 	var isBusy: Bool {
 		switch phase {
-			case .checking, .downloading, .applying: true
+			case .checking, .working: true
 			default: false
 		}
 	}
 
-	/// Whether the update banner is up.
+	/// Nothing is chosen, so there's nothing to show yet.
+	var needsChoice: Bool { selection.isEmpty }
+
+	/// The collections someone can pick, in the order the server lists them.
+	var collections: [RemoteCatalogue.Collection] {
+		manifest?.collections.filter { !$0.required } ?? []
+	}
+
+	/// Whether the update banner is up: only for work someone asked for outside the chooser, or a failure worth saying.
 	var showsBanner: Bool {
 		switch phase {
-			case .idle: false
-			case .checking: isRequested
-			case .downloading, .applying, .failed, .needsNewerApp: true
-			case .finished: showsResult
+			case .idle, .checking: false
+			case .working, .finished: isRequested && !showsChooser
+			case .failed: showsFailure && !showsChooser
+			case .needsNewerApp: true
 		}
 	}
 
@@ -71,6 +90,71 @@ import WidgetKit
 	var lastUpdated: Date? { state?.updated }
 	/// The commit the data comes from, shortened as GitHub shows it.
 	var commit: String? { state?.manifest.map { String($0.commit.prefix(7)) } }
+
+	// MARK: Starting
+
+	/// At launch: asks what to download when nothing is chosen, otherwise updates quietly.
+	func start() {
+		if needsChoice {
+			showsChooser = true
+			Task { await loadManifest() }
+		} else {
+			refresh()
+		}
+		updateUsage()
+	}
+
+	/// Fetches the list of what can be downloaded, for the chooser.
+	func loadManifest() async {
+		do {
+			manifest = try await CatalogueSync.shared.manifest()
+			isOffline = false
+		} catch RemoteCatalogue.RemoteError.newerSchema {
+			needsNewerApp = true
+		} catch {
+			isOffline = Self.isOffline(error)
+			if !isOffline {
+				lastError = Self.message(for: error)
+			}
+		}
+	}
+
+	// MARK: Choosing
+
+	/// Saves what someone chose and downloads it, showing progress.
+	func choose(_ selection: CatalogueFiles.Selection) {
+		self.selection = selection
+		try? CatalogueFiles.writeSelection(selection)
+		refresh(requested: true)
+	}
+
+	/// Adds or removes one collection's data.
+	func setDownloaded(_ downloaded: Bool, for collection: RemoteCatalogue.Collection) {
+		var selection = selection
+		if downloaded {
+			selection.collections.insert(collection.id)
+		} else {
+			selection.collections.remove(collection.id)
+			selection.offlinePhotos.remove(collection.id)
+		}
+		choose(selection)
+		if selection.isEmpty {
+			showsChooser = true
+		}
+	}
+
+	/// Keeps one collection's photos offline, or lets them download as they're shown.
+	func setPhotosOffline(_ offline: Bool, for collection: RemoteCatalogue.Collection) {
+		var selection = selection
+		if offline {
+			selection.offlinePhotos.insert(collection.id)
+		} else {
+			selection.offlinePhotos.remove(collection.id)
+		}
+		choose(selection)
+	}
+
+	// MARK: Checking
 
 	/// Checks when the last check was longer ago than `interval`.
 	func refreshIfStale(after interval: TimeInterval) {
@@ -80,7 +164,7 @@ import WidgetKit
 		refresh()
 	}
 
-	/// Checks GitHub now. A check someone asked for always shows its result, and skips the shortcut for an unchanged manifest.
+	/// Checks the server now. A check someone asked for shows its progress and skips the shortcut for an unchanged manifest.
 	func refresh(requested: Bool = false) {
 		if requested {
 			isRequested = true
@@ -99,73 +183,109 @@ import WidgetKit
 	}
 
 	private func run(force: Bool) async {
-		phase = .checking
-		do {
-			let outcome = try await CatalogueSync.shared.run(force: force) { progress in
-				Task { @MainActor in
-					CatalogueStore.shared.show(progress)
-				}
+		var force = force
+		var used: CatalogueFiles.Selection
+		repeat {
+			used = selection
+			guard !used.isEmpty else {
+				phase = .idle
+				isRequested = false
+				return
 			}
-			switch outcome {
-				case let .upToDate(state):
-					self.state = state
-					finish(with: CatalogueFiles.State.Changes())
-				case let .updated(catalogue, state):
-					phase = .applying
-					let changed = state.changes != self.state?.changes || state.dataIndex != self.state?.dataIndex
-					self.state = state
-					if CatalogueFiles.usesRemoteData {
-						apply(catalogue)
+			phase = .checking
+			do {
+				let outcome = try await CatalogueSync.shared.run(selection: used, force: force) { progress in
+					Task { @MainActor in
+						CatalogueStore.shared.show(progress)
 					}
-					finish(with: changed ? (state.changes ?? CatalogueFiles.State.Changes()) : CatalogueFiles.State.Changes())
+				}
+				var changes = CatalogueFiles.State.Changes()
+				switch outcome {
+					case let .upToDate(state):
+						self.state = state
+					case let .updated(catalogue, state):
+						if state.dataIndex != self.state?.dataIndex {
+							changes = state.changes ?? changes
+						}
+						self.state = state
+						apply(catalogue)
+				}
+				manifest = state?.manifest ?? manifest
+				try await CatalogueSync.shared.syncOfflinePhotos(used) { progress in
+					Task { @MainActor in
+						CatalogueStore.shared.show(progress)
+					}
+				}
+				lastError = nil
+				needsNewerApp = false
+				isOffline = false
+				if selection == used {
+					finish(with: changes)
+				}
+			} catch RemoteCatalogue.RemoteError.newerSchema {
+				state = CatalogueFiles.readState()
+				needsNewerApp = true
+				lastError = nil
+				// Said once a launch, unless someone asks again.
+				if hasShownNewerApp, !isRequested {
+					phase = .idle
+				} else {
+					hasShownNewerApp = true
+					phase = .needsNewerApp
+					hide(after: 6)
+				}
+				isRequested = false
+				return
+			} catch {
+				logger.error("Couldn't update the catalogue: \(error)")
+				let offline = Self.isOffline(error)
+				isOffline = offline
+				// Being offline is said only when someone asked. Anything else is always said.
+				showsFailure = !offline || isRequested
+				if showsFailure {
+					let message = Self.message(for: error)
+					lastError = message
+					phase = .failed(message)
+					hide(after: 6)
+				} else {
+					phase = .idle
+				}
+				isRequested = false
+				return
 			}
-		} catch RemoteCatalogue.RemoteError.newerSchema {
-			state = CatalogueFiles.readState()
-			needsNewerApp = true
-			lastError = nil
-			// Said once a launch, unless someone asks again.
-			if hasShownNewerApp, !isRequested {
-				phase = .idle
-			} else {
-				hasShownNewerApp = true
-				phase = .needsNewerApp
-				hide(after: 6)
-			}
-			isRequested = false
-		} catch {
-			logger.error("Couldn't update the catalogue: \(error)")
-			let message = Self.message(for: error)
-			lastError = message
-			// A check nobody asked for fails quietly. The app keeps the data it has.
-			if isRequested {
-				phase = .failed(message)
-				hide(after: 5)
-			} else {
-				phase = .idle
-			}
-			isRequested = false
-		}
-		updatePhotoBytes()
+			force = false
+		} while selection != used
+		updateUsage()
 		scheduleBackgroundRefresh()
 	}
 
 	private func show(_ progress: SyncProgress) {
 		guard isBusy else { return }
-		phase = .downloading(progress)
+		phase = .working(progress)
+	}
+
+	private func apply(_ catalogue: Catalogue) {
+		LiveCatalogue.shared.replace(with: catalogue)
+		self.catalogue = catalogue
+		WidgetCenter.shared.reloadAllTimelines()
+		Task.detached(priority: .utility) {
+			try? await CatalogueIndexer.indexAll()
+		}
 	}
 
 	private func finish(with changes: CatalogueFiles.State.Changes) {
-		lastError = nil
-		needsNewerApp = false
-		showsResult = !changes.isEmpty || isRequested
+		let shown = isRequested
 		isRequested = false
-		guard showsResult else {
+		if showsChooser, !selection.isEmpty {
+			showsChooser = false
+		}
+		guard shown else {
 			phase = .idle
 			return
 		}
 		phase = .finished(changes)
 		// The result stays up long enough to read, then the banner goes.
-		hide(after: 4)
+		hide(after: 3)
 	}
 
 	/// Puts the banner away after a while, unless another check has started since.
@@ -179,57 +299,46 @@ import WidgetKit
 		}
 	}
 
-	private func apply(_ catalogue: Catalogue) {
-		LiveCatalogue.shared.replace(with: catalogue)
-		self.catalogue = catalogue
-		WidgetCenter.shared.reloadAllTimelines()
-		Task.detached(priority: .utility) {
-			try? await CatalogueIndexer.indexAll()
-		}
-	}
-
-	#if DEBUG
-		/// Switches a debug build between the data in the build and the last download.
-		func setUsesRemoteData(_ usesRemoteData: Bool) {
-			UserDefaults(suiteName: CatalogueFiles.appGroup)?.set(usesRemoteData, forKey: CatalogueFiles.remoteDataInDebugKey)
-			apply(Catalogue(files: CatalogueFiles.current()))
-		}
-	#endif
-
 	/// Puts the banner away now.
 	func dismissBanner() {
 		guard !isBusy else { return }
 		phase = .idle
 	}
 
+	private static func isOffline(_ error: any Error) -> Bool {
+		guard let error = error as? URLError else { return false }
+		switch error.code {
+			case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff, .cannotFindHost, .cannotConnectToHost, .timedOut:
+				return true
+			default:
+				return false
+		}
+	}
+
 	private static func message(for error: any Error) -> String {
-		if let error = error as? URLError {
-			switch error.code {
-				case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed:
-					return "You're offline. Pomology is showing the data it has."
-				case .timedOut, .cannotFindHost, .cannotConnectToHost:
-					return "GitHub didn't answer. Pomology is showing the data it has."
-				default:
-					break
-			}
+		if isOffline(error) {
+			return "You're offline. Connect to the internet to download."
 		}
 		return (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
 	}
 
-	// MARK: Photos
+	// MARK: Storage
 
-	func updatePhotoBytes() {
+	func updateUsage() {
+		let state = state
 		Task.detached(priority: .utility) {
-			let bytes = CatalogueImages.diskUsage()
+			let usage = CatalogueFiles.usage(state: state)
+			let cache = CatalogueImages.diskUsage()
 			await MainActor.run {
-				CatalogueStore.shared.photoBytes = bytes
+				CatalogueStore.shared.usage = usage
+				CatalogueStore.shared.cacheBytes = cache
 			}
 		}
 	}
 
-	func clearPhotos() {
+	func clearPhotoCache() {
 		CatalogueImages.clearDisk()
-		photoBytes = 0
+		cacheBytes = 0
 	}
 
 	// MARK: Background refresh

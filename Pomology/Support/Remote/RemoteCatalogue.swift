@@ -2,33 +2,35 @@ import CryptoKit
 import Foundation
 
 /// Where the catalogue's data and photos are published, and the shapes of the files there.
-/// `Tools/publish_remote.py` writes them on every push to `main`. It reads `schema` from this file.
+/// `.github/workflows/publish-data.yml` uploads them to Cloudflare R2 whenever `Assets` changes on `main`,
+/// using `Tools/publish_remote.py`, which reads `schema` from this file.
 nonisolated enum RemoteCatalogue {
 	/// The data this build understands. Bump it, here only, when a data change would make older builds misread files,
 	/// such as a new case in an enum. Older builds then keep the data they have and ask to be updated.
 	static let schema = 1
 	/// The manifest's own layout. Older builds ignore a manifest newer than this.
-	static let format = 1
+	static let format = 2
 
-	private static let repository = "omeriadon/Pomology"
-	private static let raw = URL(string: "https://raw.githubusercontent.com")!
+	/// The R2 bucket's public address: its custom domain, or the r2.dev address Cloudflare gives it.
+	/// It must match the repository variable `R2_PUBLIC_URL` the publish workflow reads.
+	static let baseURL = URL(string: "https://pub-REPLACE-WITH-YOUR-BUCKET.r2.dev")!
 
-	/// The manifest, on the branch CI rewrites. Raw GitHub caches it for five minutes, which is fresh enough.
-	static let manifestURL = raw.appending(path: "\(repository)/data/manifest.json")
+	/// The one file that changes. The bucket serves it with a short cache, so a check is never stale for long.
+	static let manifestURL = baseURL.appending(path: "manifest.json")
 
-	/// A file the publish step made, such as an index or a pack. Each is named after its own hash, so it never changes.
+	/// An index or a pack. Each is named after its own hash, so it never changes.
 	static func publishedURL(_ path: String) -> URL {
-		raw.appending(path: "\(repository)/data/\(path)")
+		baseURL.appending(path: path)
 	}
 
-	/// A file from the repo at the commit the manifest names, so it can't change under the app.
-	static func sourceURL(_ path: String, commit: String) -> URL {
-		raw.appending(path: "\(repository)/\(commit)/\(path)")
+	/// One data file or full photo, by its git hash.
+	static func objectURL(_ hash: String) -> URL {
+		baseURL.appending(path: "objects/\(hash)")
 	}
 
 	/// The small copy of a large photo.
 	static func thumbURL(_ hash: String) -> URL {
-		publishedURL("thumbs/\(hash).heic")
+		baseURL.appending(path: "thumbs/\(hash).heic")
 	}
 
 	/// The hash git gives a file. CI lists every file this way, so the app can tell what it already has without asking.
@@ -65,10 +67,34 @@ nonisolated enum RemoteCatalogue {
 		let generated: String
 		let data: DataFiles
 		let images: Images
+		let collections: [Collection]
 
 		var generatedDate: Date? {
 			try? Date(generated, strategy: .iso8601)
 		}
+	}
+
+	/// Something people can choose to download, such as iPhone or Mac Wallpapers.
+	struct Collection: Codable, Equatable, Hashable, Identifiable, Sendable {
+		struct Amount: Codable, Equatable, Hashable, Sendable {
+			let files: Int
+			let bytes: Int
+		}
+
+		struct Photos: Codable, Equatable, Hashable, Sendable {
+			let count: Int
+			let bytes: Int
+		}
+
+		let id: String
+		let title: String
+		/// The heading it's listed under, such as Devices or Wallpapers.
+		let group: String
+		let symbol: String
+		/// Everything else needs it, so it's always downloaded and never listed.
+		let required: Bool
+		let data: Amount
+		let photos: Photos
 	}
 
 	/// One file of the catalogue's data.
@@ -76,6 +102,7 @@ nonisolated enum RemoteCatalogue {
 		let path: String
 		let hash: String
 		let size: Int
+		let collection: String
 
 		var name: String { (path as NSString).lastPathComponent }
 	}
@@ -85,27 +112,34 @@ nonisolated enum RemoteCatalogue {
 		let files: [DataFile]
 	}
 
-	/// One photo, and its dark version where it has one.
+	/// One photo file.
 	struct ImageFile: Codable, Hashable, Sendable {
-		let path: String
 		let hash: String
 		let size: Int
+		let ext: String
 		/// The hash of its small copy, when it's large enough to have one.
 		let thumb: String?
 
-		var pathExtension: String { (path as NSString).pathExtension.lowercased() }
+		var pathExtension: String { ext }
 	}
 
+	/// One photo, and its dark version where it has one.
 	struct ImageEntry: Codable, Hashable, Sendable {
 		let asset: String
-		let path: String
+		let collection: String
 		let hash: String
 		let size: Int
+		let ext: String
 		let thumb: String?
 		let dark: ImageFile?
 
 		var light: ImageFile {
-			ImageFile(path: path, hash: hash, size: size, thumb: thumb)
+			ImageFile(hash: hash, size: size, ext: ext, thumb: thumb)
+		}
+
+		/// Both versions, for downloading or measuring them together.
+		var files: [ImageFile] {
+			[light] + (dark.map { [$0] } ?? [])
 		}
 	}
 
@@ -161,7 +195,7 @@ nonisolated enum RemoteCatalogue {
 				case .damaged:
 					"A download arrived damaged."
 				case let .server(code):
-					"GitHub answered with error \(code)."
+					"The catalogue server answered with error \(code)."
 				case .newerSchema:
 					"Newer data needs a newer version of Pomology."
 				case let .unreadable(files):

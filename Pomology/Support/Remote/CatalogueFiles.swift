@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where the catalogue's files are on this device: the copy that ships in the app, plus whatever has been downloaded since.
+/// Where the catalogue's files are on this device. The app ships with none: everything here was downloaded.
 /// The app and its widgets both read through here, from the app group they share, so a widget shows the same data as the app.
 nonisolated enum CatalogueFiles {
 	static let appGroup = "group.omeriadon.Pomology"
@@ -14,7 +14,7 @@ nonisolated enum CatalogueFiles {
 		return folder
 	}()
 
-	/// Downloaded photos. The system may clear them when space runs low, and they're fetched again when next shown.
+	/// Photos downloaded as they're shown. The system may clear them when space runs low, and they're fetched again when next shown.
 	static let imageCache: URL = {
 		let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?.appending(path: "Library/Caches")
 			?? URL.cachesDirectory
@@ -23,7 +23,15 @@ nonisolated enum CatalogueFiles {
 		return folder
 	}()
 
+	/// Photos someone chose to keep offline. Unlike the cache, the system leaves these alone.
+	static let offlinePhotos: URL = {
+		let folder = root.appending(path: "Photos", directoryHint: .isDirectory)
+		try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+		return folder
+	}()
+
 	static var stateURL: URL { root.appending(path: "state.json") }
+	static var selectionURL: URL { root.appending(path: "selection.json") }
 	static var imageIndexURL: URL { root.appending(path: "images.json") }
 	/// Downloaded data files, each in a folder named after its hash, so a new version never overwrites one in use.
 	static var objects: URL { root.appending(path: "objects", directoryHint: .isDirectory) }
@@ -32,7 +40,7 @@ nonisolated enum CatalogueFiles {
 		objects.appending(path: hash, directoryHint: .isDirectory).appending(path: name)
 	}
 
-	/// The app itself, also when a widget asks.
+	/// The app itself, also when a widget asks. Only badges and logos are in it.
 	static let appBundle: Bundle = {
 		var url = Bundle.main.bundleURL
 		while url.pathExtension != "app", url.path != "/" {
@@ -41,42 +49,46 @@ nonisolated enum CatalogueFiles {
 		return url.pathExtension == "app" ? (Bundle(url: url) ?? .main) : .main
 	}()
 
-	/// The data that ships in the app.
-	static let bundledFiles: [URL] = {
-		guard let resources = appBundle.resourceURL,
-		      let files = FileManager.default.enumerator(at: resources, includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey])
-		else {
-			return []
-		}
-		return files
-			.compactMap { $0 as? URL }
-			.filter { $0.pathExtension == "json" }
-			.sorted { $0.path < $1.path }
-	}()
+	// MARK: Choices
 
-	/// Changes whenever a new build of the app ships different data, so downloads made for an older build are checked again.
-	static let bundleFingerprint: String = {
-		let info = appBundle.infoDictionary ?? [:]
-		var text = "\(info["CFBundleShortVersionString"] ?? "")-\(info["CFBundleVersion"] ?? "")"
-		for file in bundledFiles {
-			let values = try? file.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
-			text += "|\(file.lastPathComponent):\(values?.fileSize ?? 0):\(values?.contentModificationDate?.timeIntervalSince1970 ?? 0)"
+	/// What someone chose to download.
+	struct Selection: Codable, Equatable, Sendable {
+		/// Collections whose data is downloaded.
+		var collections: Set<String> = []
+		/// Collections whose photos are all downloaded and kept, instead of fetched as they're shown.
+		var offlinePhotos: Set<String> = []
+
+		/// Nothing chosen yet, so the app asks.
+		var isEmpty: Bool { collections.isEmpty }
+	}
+
+	static func readSelection() -> Selection {
+		guard let data = try? Data(contentsOf: selectionURL),
+		      let selection = try? JSONDecoder().decode(Selection.self, from: data)
+		else {
+			return Selection()
 		}
-		return RemoteCatalogue.sha256(Data(text.utf8))
-	}()
+		return selection
+	}
+
+	static func writeSelection(_ selection: Selection) throws {
+		let encoder = JSONEncoder()
+		encoder.outputFormatting = [.sortedKeys]
+		try encoder.encode(selection).write(to: selectionURL, options: .atomic)
+	}
+
+	// MARK: What's here
 
 	/// What the app last applied.
 	struct State: Codable, Sendable {
 		struct File: Codable, Hashable, Sendable {
 			let name: String
 			let hash: String
-			/// The file's path inside the app, when the app's own copy is the right one. Otherwise it's a download.
-			let bundled: String?
-			/// The folder it's published in, such as `Devices`, for describing what changed.
-			let kind: String?
+			let collection: String
+			/// The folder it's in, such as `Devices`, for saying what changed.
+			let kind: String
 		}
 
-		/// What the last update changed, for the updates screen.
 		struct Changes: Codable, Equatable, Sendable {
 			var added: [String: Int] = [:]
 			var changed: [String: Int] = [:]
@@ -89,12 +101,13 @@ nonisolated enum CatalogueFiles {
 			var isEmpty: Bool { added.isEmpty && changed.isEmpty && removed.isEmpty }
 		}
 
-		var fingerprint: String
 		var manifest: RemoteCatalogue.Manifest?
 		var manifestTag: String?
 		var dataIndex: String?
 		var imageIndex: String?
-		var files: [File]
+		/// The collections the files below were downloaded for.
+		var collections: Set<String> = []
+		var files: [File] = []
 		var checked: Date?
 		var updated: Date?
 		var changes: Changes?
@@ -113,54 +126,30 @@ nonisolated enum CatalogueFiles {
 
 	/// The files a state points to, or nil when any is missing.
 	static func resolve(_ files: [State.File]) -> [URL]? {
-		guard let resources = appBundle.resourceURL else { return nil }
 		var urls: [URL] = []
 		urls.reserveCapacity(files.count)
 		for file in files {
-			let url = if let bundled = file.bundled {
-				resources.appending(path: bundled)
-			} else {
-				objectURL(hash: file.hash, name: file.name)
-			}
+			let url = objectURL(hash: file.hash, name: file.name)
 			guard FileManager.default.fileExists(atPath: url.path) else { return nil }
 			urls.append(url)
 		}
 		return urls
 	}
 
-	/// Debug builds read the data in the build, so edits to it show up instead of GitHub's copy, unless this is switched on in the catalogue sheet.
-	/// Photos download either way.
-	static let remoteDataInDebugKey = "usesRemoteDataInDebug"
-
-	static var usesRemoteData: Bool {
-		#if DEBUG
-			UserDefaults(suiteName: appGroup)?.bool(forKey: remoteDataInDebugKey) ?? false
-		#else
-			true
-		#endif
-	}
-
-	/// The files to read the catalogue from: the latest download when it suits this build, otherwise the app's own copy.
+	/// The files to read the catalogue from. Empty until something has been downloaded.
 	static func current() -> [URL] {
-		if usesRemoteData,
-		   let state = readState(),
-		   state.fingerprint == bundleFingerprint,
-		   !state.files.isEmpty,
-		   let urls = resolve(state.files)
-		{
-			return urls
-		}
-		return bundledFiles
+		guard let state = readState(), !state.files.isEmpty else { return [] }
+		return resolve(state.files) ?? []
 	}
 
 	// MARK: Photos
 
-	/// Every photo by asset name, and the commit their paths are from.
+	/// Every photo by asset name, and the commit their list is from.
 	struct ImageIndex: Sendable {
 		let commit: String
 		let images: [String: RemoteCatalogue.ImageEntry]
 
-		static let empty = ImageIndex(commit: "main", images: [:])
+		static let empty = ImageIndex(commit: "", images: [:])
 	}
 
 	private static let indexLock = NSLock()
@@ -185,7 +174,12 @@ nonisolated enum CatalogueFiles {
 		}
 	}
 
-	/// Where a photo is kept once downloaded. The small copy has its own name.
+	/// Where a photo kept offline lives.
+	static func offlineImageURL(for file: RemoteCatalogue.ImageFile) -> URL {
+		offlinePhotos.appending(path: "\(file.hash).\(file.pathExtension)")
+	}
+
+	/// Where a photo is kept once downloaded as it's shown. The small copy has its own name.
 	static func cachedImageURL(for file: RemoteCatalogue.ImageFile, small: Bool) -> URL {
 		if small, let thumb = file.thumb {
 			return imageCache.appending(path: "\(thumb).small.heic")
@@ -193,11 +187,15 @@ nonisolated enum CatalogueFiles {
 		return imageCache.appending(path: "\(file.hash).\(file.pathExtension)")
 	}
 
-	/// A photo already on this device, preferring the size asked for but taking the other one rather than nothing.
+	/// A photo already on this device: kept offline first, then the size asked for, then the other size rather than nothing.
 	/// Widgets use this, as they can't wait for a download.
 	static func cachedImageURL(asset: String, dark: Bool, small: Bool) -> URL? {
 		guard let entry = imageIndex().images[asset] else { return nil }
 		let file = dark ? (entry.dark ?? entry.light) : entry.light
+		let offline = offlineImageURL(for: file)
+		if FileManager.default.fileExists(atPath: offline.path) {
+			return offline
+		}
 		for wantsSmall in [small, !small] {
 			let url = cachedImageURL(for: file, small: wantsSmall)
 			if FileManager.default.fileExists(atPath: url.path) {
@@ -205,5 +203,24 @@ nonisolated enum CatalogueFiles {
 			}
 		}
 		return nil
+	}
+
+	/// How much each collection takes on this device: its data plus the photos kept offline.
+	static func usage(state: State?) -> [String: Int64] {
+		var usage: [String: Int64] = [:]
+		for file in state?.files ?? [] {
+			let url = objectURL(hash: file.hash, name: file.name)
+			let size = (try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize) ?? 0
+			usage[file.collection, default: 0] += Int64(size)
+		}
+		for entry in imageIndex().images.values {
+			for file in entry.files {
+				let url = offlineImageURL(for: file)
+				if let size = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize {
+					usage[entry.collection, default: 0] += Int64(size)
+				}
+			}
+		}
+		return usage
 	}
 }
