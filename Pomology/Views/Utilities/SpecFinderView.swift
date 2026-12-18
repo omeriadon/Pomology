@@ -142,7 +142,7 @@ struct SpecFinderView: View {
 
 	/// The kinds of device that have at least one spec to filter by, in the usual order.
 	private func kinds(in index: SpecFinderIndex) -> [DeviceCategory] {
-		let present = Set(index.categories.values.flatMap { $0 })
+		let present = Set(index.categories.values.flatMap(\.self))
 		return DeviceCategory.allCases.filter { present.contains($0.rawValue) }
 	}
 
