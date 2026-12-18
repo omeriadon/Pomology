@@ -297,7 +297,8 @@ Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of
 - Take the photo from Apple's store, as `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/<SKU>?wid=1200&hei=1200&fmt=png-alpha`, and open the file to check it. A `note` says so when the photo shows a newer generation of the same part.
 
 - Make an imageset for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
-- Where the imageset goes depends on the asset name's prefix, and the app picks the same catalogue by that prefix (`PomologyAssets.bundle(for:)`):
+- Where the imageset goes depends on the asset name's prefix. Photos don't ship in the app: the Publish data workflow puts them on the `data` branch and the app downloads each one by its asset name.
+- The catalogue for each prefix:
 	- `Devices/iPhone/`, `Devices/iPad/`, `Devices/Mac/` and `Devices/Watch/`: `PomologyAssets/Sources/<iPhone, iPad, Mac or Watch>Assets/Assets.xcassets`.
 	- `Devices/Watch/Bands/`: `PomologyAssets/Sources/WatchBandsAssets/Assets.xcassets`.
 	- Everything else, such as `Devices/AirPods/`, `Devices/Pencils/`, `Systems/` and `Events/`: `Special/Assets.xcassets`.

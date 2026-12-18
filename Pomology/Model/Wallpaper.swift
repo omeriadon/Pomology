@@ -30,9 +30,9 @@ nonisolated struct Wallpaper: Decodable, Hashable, Identifiable, Sendable {
 
 	let id: String
 	let name: String
-	/// The primary (Light or default) imageset name in `PomologyAssets`.
+	/// The primary (Light or default) imageset name, downloaded from the published catalogue.
 	let asset: String
-	/// The Dark appearance imageset name in `PomologyAssets`, when Apple shipped a separate dark variant.
+	/// The Dark appearance imageset name, when Apple shipped a separate dark variant.
 	let darkAsset: String?
 	/// Device IDs that shipped with this wallpaper.
 	let devices: [String]?
