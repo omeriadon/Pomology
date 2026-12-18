@@ -223,6 +223,12 @@ struct CatalogueImage<Placeholder: View>: View {
 		let image: CGImage
 	}
 
+	/// Loading starts again when the photo list changes, as a photo that wasn't listed yet may be now.
+	private struct LoadID: Hashable {
+		let key: CatalogueImages.Key
+		let imageIndex: String?
+	}
+
 	@Environment(\.colorScheme) private var colorScheme
 	@State private var loaded: Loaded?
 	let asset: String
@@ -253,7 +259,7 @@ struct CatalogueImage<Placeholder: View>: View {
 			}
 		}
 		.animation(.smooth(duration: 0.35), value: image == nil)
-		.task(id: key) {
+		.task(id: LoadID(key: key, imageIndex: CatalogueStore.shared.state?.imageIndex)) {
 			guard image == nil else { return }
 			// While the full photo downloads, the small copy shows if it's already here.
 			if quality != .thumbnail {
