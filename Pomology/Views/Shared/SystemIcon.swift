@@ -11,9 +11,7 @@ struct SystemIcon: View {
 	var body: some View {
 		Group {
 			if let asset = system.icon.asset {
-				Image(asset)
-					.resizable()
-					.scaledToFit()
+				CatalogueImage(asset: asset) { placeholder }
 					// Picking a row shouldn't change its icon.
 					.environment(\.colorScheme, windowScheme ?? scheme)
 			} else {

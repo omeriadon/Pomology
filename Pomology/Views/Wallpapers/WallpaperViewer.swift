@@ -1,38 +1,36 @@
-import PomologyAssets
 import SwiftUI
+import UniformTypeIdentifiers
 #if os(iOS)
 	import Photos
 	import UIKit
 #elseif os(macOS)
 	import AppKit
-	import UniformTypeIdentifiers
 #endif
 
-/// Loads a platform image from `PomologyAssets` for full-resolution viewing, saving and sharing.
+/// Fetches a wallpaper's original file for viewing at full size, saving and sharing. Wallpapers don't ship in the app.
 enum WallpaperImageLoader {
-	#if os(iOS)
-		static func image(named asset: String) -> UIImage? {
-			guard let url = PomologyAssets.fileURL(for: asset) else { return nil }
-			return UIImage(contentsOfFile: url.path)
-		}
-	#elseif os(macOS)
-		static func image(named asset: String) -> NSImage? {
-			guard let url = PomologyAssets.fileURL(for: asset) else { return nil }
-			return NSImage(contentsOf: url)
-		}
-	#endif
+	/// The original file, downloaded the first time it's asked for.
+	static func file(named asset: String) async -> URL? {
+		await CatalogueImages.file(for: CatalogueImages.Key(asset: asset, dark: false, quality: .original))
+	}
+}
 
-	static func swiftUIImage(named asset: String) -> Image {
-		#if os(iOS)
-			if let uiImage = image(named: asset) {
-				return Image(uiImage: uiImage)
+/// A wallpaper to share, fetched only when someone shares it, under the wallpaper's own name.
+struct WallpaperFile: Transferable {
+	let asset: String
+	let name: String
+
+	static var transferRepresentation: some TransferRepresentation {
+		FileRepresentation(exportedContentType: .image) { wallpaper in
+			guard let source = await WallpaperImageLoader.file(named: wallpaper.asset) else {
+				throw CocoaError(.fileNoSuchFile)
 			}
-		#elseif os(macOS)
-			if let nsImage = image(named: asset) {
-				return Image(nsImage: nsImage)
-			}
-		#endif
-		return Image(systemName: "photo")
+			let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+			try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+			let copy = folder.appending(path: "\(wallpaper.name).\(source.pathExtension)")
+			try FileManager.default.copyItem(at: source, to: copy)
+			return SentTransferredFile(copy)
+		}
 	}
 }
 
@@ -54,9 +52,7 @@ struct WallpaperCard: View {
 		Button(action: action) {
 			VStack(alignment: .leading, spacing: 8) {
 				ZStack(alignment: .topTrailing) {
-					WallpaperImageLoader.swiftUIImage(named: previewAsset)
-						.resizable()
-						.scaledToFill()
+					CatalogueImage(previewAsset, contentMode: .fill)
 						.frame(minWidth: 0, maxWidth: .infinity)
 						.aspectRatio(0.75, contentMode: .fit)
 						.clipped()
@@ -155,10 +151,12 @@ struct WallpaperViewer: View {
 		ZStack {
 			Color.black.ignoresSafeArea()
 
-			WallpaperImageLoader.swiftUIImage(named: activeAsset)
-				.resizable()
-				.scaledToFit()
-				.frame(maxWidth: .infinity, maxHeight: .infinity)
+			CatalogueImage(asset: activeAsset, quality: .original) {
+				ProgressView()
+					.tint(.white)
+					.accessibilityLabel("Loading wallpaper")
+			}
+			.frame(maxWidth: .infinity, maxHeight: .infinity)
 				.ignoresSafeArea()
 				.contentShape(.rect)
 				.onTapGesture {
@@ -268,8 +266,8 @@ struct WallpaperViewer: View {
 			.buttonStyle(.plain)
 
 			ShareLink(
-				item: WallpaperImageLoader.swiftUIImage(named: activeAsset),
-				preview: SharePreview(wallpaper.name, image: WallpaperImageLoader.swiftUIImage(named: activeAsset))
+				item: WallpaperFile(asset: activeAsset, name: wallpaper.name),
+				preview: SharePreview(wallpaper.name, image: Image(catalogueAsset: activeAsset))
 			) {
 				Label("Share", systemImage: "square.and.arrow.up")
 					.font(.subheadline.weight(.semibold))
@@ -284,18 +282,24 @@ struct WallpaperViewer: View {
 	}
 
 	private func saveImage() {
-		#if os(iOS)
-			guard let image = WallpaperImageLoader.image(named: activeAsset) else {
-				showToast("Couldn't load wallpaper")
+		Task {
+			guard let file = await WallpaperImageLoader.file(named: activeAsset) else {
+				showToast("Couldn't download wallpaper")
 				return
 			}
+			save(file)
+		}
+	}
+
+	private func save(_ file: URL) {
+		#if os(iOS)
 			PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
 				guard status == .authorized || status == .limited else {
 					Task { @MainActor in showToast("Allow Photos access in Settings") }
 					return
 				}
 				PHPhotoLibrary.shared().performChanges {
-					PHAssetChangeRequest.creationRequestForAsset(from: image)
+					PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: file)
 				} completionHandler: { success, _ in
 					Task { @MainActor in
 						showToast(success ? "Saved to Photos" : "Couldn't save wallpaper")
@@ -303,7 +307,7 @@ struct WallpaperViewer: View {
 				}
 			}
 		#elseif os(macOS)
-			guard let image = WallpaperImageLoader.image(named: activeAsset),
+			guard let image = NSImage(contentsOf: file),
 			      let tiff = image.tiffRepresentation,
 			      let rep = NSBitmapImageRep(data: tiff),
 			      let png = rep.representation(using: .png, properties: [:])

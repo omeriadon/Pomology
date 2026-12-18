@@ -1,5 +1,4 @@
 import AppIntents
-import PomologyAssets
 import SwiftUI
 
 // Cards are drawn ahead of time into a static archive, so everything here is ready synchronously:
@@ -178,7 +177,7 @@ private struct SystemCard: View {
 		} ?? []
 		Card(title: entity.name, subtitle: entity.platform, facts: facts, isCompact: isCompact) {
 			if let asset = system?.icon.asset {
-				Image(asset).resizable().scaledToFit()
+				Image(catalogueAsset: asset).resizable().scaledToFit()
 			} else if let url = system?.icon.value, let image = ImageStore.shared.image(for: url) {
 				Image(decorative: image, scale: 1).resizable().scaledToFit()
 			} else {
