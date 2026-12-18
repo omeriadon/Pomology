@@ -45,6 +45,65 @@ THUMB_PIXELS = 640
 THUMB_MIN_BYTES = 120_000
 MANIFEST_FORMAT = 2
 
+# What someone can choose to download, shown in the app in this order. A file belongs to the
+# collection with the longest matching folder. A file that matches none stops the publish, so a new
+# folder always gets a home. Titles and symbols live here, so a new collection needs no app update.
+COLLECTIONS = [
+	{"id": "core", "title": "Catalogue basics", "group": "Required", "symbol": "square.stack.3d.up", "required": True,
+	 "data": ["properties.json"], "photos": []},
+	{"id": "iphone", "title": "iPhone", "group": "Devices", "symbol": "iphone",
+	 "data": ["Devices/iPhone"], "photos": ["Devices/iPhone"]},
+	{"id": "ipad", "title": "iPad", "group": "Devices", "symbol": "ipad",
+	 "data": ["Devices/iPad"], "photos": ["Devices/iPad"]},
+	{"id": "mac", "title": "Mac", "group": "Devices", "symbol": "macbook",
+	 "data": ["Devices/Mac"], "photos": ["Devices/Mac", "Devices/Displays"]},
+	{"id": "watch", "title": "Apple Watch", "group": "Devices", "symbol": "applewatch",
+	 "data": ["Devices/Watch"], "photos": ["Devices/Watch"]},
+	{"id": "airpods", "title": "AirPods", "group": "Devices", "symbol": "airpods.pro",
+	 "data": ["Devices/AirPods"], "photos": ["Devices/AirPods"]},
+	{"id": "home", "title": "Home", "group": "Devices", "symbol": "homepod.and.appletv",
+	 "data": ["Devices/AppleTV", "Devices/HomePod", "Devices/HomeView"], "photos": ["Devices/Apple TV", "Devices/HomePod", "Devices/HomeView"]},
+	{"id": "vision", "title": "Apple Vision", "group": "Devices", "symbol": "vision.pro",
+	 "data": ["Devices/Vision"], "photos": ["Devices/Vision"]},
+	{"id": "accessories", "title": "Accessories", "group": "Parts", "symbol": "keyboard",
+	 "data": ["Parts/Accessories", "Parts/AirTags", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes"],
+	 "photos": ["Devices/Accessories", "Devices/AirTags", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes"]},
+	{"id": "bands", "title": "Watch Bands", "group": "Parts", "symbol": "applewatch.side.right",
+	 "data": ["Parts/Bands"], "photos": ["Devices/Watch/Bands"]},
+	{"id": "components", "title": "Chips and Components", "group": "Parts", "symbol": "cpu",
+	 "data": ["Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless"], "photos": []},
+	{"id": "systems", "title": "Software", "group": "Software", "symbol": "apple.logo",
+	 "data": ["Systems"], "photos": ["Systems"]},
+	{"id": "betas", "title": "Beta Timelines", "group": "Software", "symbol": "hammer",
+	 "data": ["Betas"], "photos": []},
+	{"id": "events", "title": "Events", "group": "Software", "symbol": "calendar",
+	 "data": ["Events"], "photos": ["Events"]},
+	{"id": "glossary", "title": "Glossary", "group": "Software", "symbol": "character.book.closed",
+	 "data": ["Glossary"], "photos": []},
+	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",
+	 "data": ["Wallpapers/wallpapers-iphone.json"], "photos": ["Wallpapers/iPhone"]},
+	{"id": "wallpapers-ipad", "title": "iPad Wallpapers", "group": "Wallpapers", "symbol": "ipad.landscape",
+	 "data": ["Wallpapers/wallpapers-ipad.json"], "photos": ["Wallpapers/iPad"]},
+	{"id": "wallpapers-mac", "title": "Mac Wallpapers", "group": "Wallpapers", "symbol": "macbook.gen2",
+	 "data": ["Wallpapers/wallpapers-mac.json"], "photos": ["Wallpapers/Mac"]},
+	{"id": "wallpapers-system", "title": "Software Wallpapers", "group": "Wallpapers", "symbol": "photo.on.rectangle",
+	 "data": ["Wallpapers/wallpapers-ios.json", "Wallpapers/wallpapers-macos.json"], "photos": ["Wallpapers/Systems"]},
+]
+
+
+def collection_for(path: str, kind: str) -> str:
+	"""The collection that holds a file, by its path inside `Assets/Data` or `Assets/Photos`."""
+	best = None
+	length = -1
+	for collection in COLLECTIONS:
+		for prefix in collection[kind]:
+			if (path == prefix or path.startswith(prefix + "/")) and len(prefix) > length:
+				best = collection["id"]
+				length = len(prefix)
+	if best is None:
+		sys.exit(f"{kind} file {path} isn't in any collection. Add its folder to COLLECTIONS in Tools/publish_remote.py")
+	return best
+
 
 def git_blob_hash(data: bytes) -> str:
 	"""The hash git gives a file, so CI and the app agree without a list of their own."""
@@ -77,7 +136,7 @@ def data_files() -> list[dict]:
 				continue
 			path = os.path.relpath(os.path.join(folder, name), ROOT)
 			data = read(path)
-			files.append({"path": path, "hash": git_blob_hash(data), "size": len(data)})
+			files.append({"path": path, "hash": git_blob_hash(data), "size": len(data), "collection": collection_for(os.path.relpath(path, DATA_DIR), "data")})
 	files.sort(key=lambda entry: entry["path"])
 	names = [os.path.basename(entry["path"]) for entry in files]
 	duplicates = {name for name in names if names.count(name) > 1}
@@ -130,7 +189,7 @@ def images() -> list[dict]:
 		sys.exit(f"Dark versions without a photo: {missing}")
 	result = []
 	for asset, path in sorted(found.items()):
-		entry = {"asset": asset, **file_entry(path)}
+		entry = {"asset": asset, "collection": collection_for(asset, "photos"), **file_entry(path)}
 		if asset in darks:
 			entry["dark"] = file_entry(darks[asset])
 		result.append(entry)
@@ -198,6 +257,28 @@ def previous_state(base: str | None) -> tuple[set, dict]:
 				objects.add(file["hash"])
 				thumbs[file["hash"]] = file.get("thumb")
 	return objects, thumbs
+
+
+def collection_summaries(files: list[dict], photos: list[dict]) -> list[dict]:
+	"""Each collection with how much it holds, so the app can show sizes before anything downloads."""
+	summaries = []
+	for collection in COLLECTIONS:
+		ids = collection["id"]
+		data = [entry for entry in files if entry["collection"] == ids]
+		images = [image for image in photos if image["collection"] == ids]
+		summaries.append({
+			"id": ids,
+			"title": collection["title"],
+			"group": collection["group"],
+			"symbol": collection["symbol"],
+			"required": collection.get("required", False),
+			"data": {"files": len(data), "bytes": sum(entry["size"] for entry in data)},
+			"photos": {
+				"count": len(images),
+				"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in images),
+			},
+		})
+	return summaries
 
 
 def write(out_dir: str, path: str, data: bytes) -> None:
@@ -280,6 +361,7 @@ def main() -> None:
 			"count": len(photos),
 			"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in photos),
 		},
+		"collections": collection_summaries(files, photos),
 	}
 	write(out_dir, "manifest.json", json.dumps(manifest, indent="\t").encode() + b"\n")
 
