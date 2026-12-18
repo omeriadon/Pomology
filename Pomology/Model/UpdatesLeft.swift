@@ -51,7 +51,7 @@ extension Catalogue {
 		let judgedByLine = inLine.count >= Self.minimumLineHistory
 		let judged = judgedByLine ? inLine : Self.newestProducts(earlier)
 		guard judged.count >= Self.minimumLineHistory else { return nil }
-		let usual = Self.median(judged.map { $0.history.received })
+		let usual = Self.median(judged.map(\.history.received))
 
 		// Devices of the same kind that still get updates have had at least this many, so Apple's current pattern is no shorter.
 		let stillSupported = devices
