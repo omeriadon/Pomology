@@ -164,7 +164,7 @@ nonisolated enum CatalogueFiles {
 	}
 
 	private static let indexLock = NSLock()
-	nonisolated(unsafe) private static var cachedIndex: (modified: Date, index: ImageIndex)?
+	private nonisolated(unsafe) static var cachedIndex: (modified: Date, index: ImageIndex)?
 
 	/// The photo list from the last download. Empty until the app has fetched it once.
 	static func imageIndex() -> ImageIndex {

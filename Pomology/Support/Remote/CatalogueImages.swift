@@ -45,7 +45,7 @@ nonisolated enum CatalogueImages {
 		}
 	}
 
-	nonisolated(unsafe) private static let memory: NSCache<NSString, Box> = {
+	private nonisolated(unsafe) static let memory: NSCache<NSString, Box> = {
 		let cache = NSCache<NSString, Box>()
 		cache.totalCostLimit = 192 << 20
 		return cache

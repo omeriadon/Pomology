@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 
 /// The catalogue the app shows, readable from any thread. Siri, Spotlight and the screens all read it here.
-nonisolated final class LiveCatalogue: @unchecked Sendable {
+final nonisolated class LiveCatalogue: @unchecked Sendable {
 	static let shared = LiveCatalogue()
 
 	private let lock = NSLock()
