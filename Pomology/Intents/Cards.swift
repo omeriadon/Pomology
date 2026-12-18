@@ -75,16 +75,21 @@ private struct CardDevicePhoto: View {
 	}
 }
 
-private enum KeyFacts {
-	/// Up to three of a device's simple specs that are known, one from each section where it can, in the app's order.
-	static func facts(for device: Device, in catalogue: Catalogue, formatter: SpecFormatter) -> [CardFact] {
+/// The specs a card shows for a device. Siri's cards and share cards both pick them here.
+enum KeyFacts {
+	/// Up to `limit` of a device's simple specs that are known, one from each section where it can, in the app's order.
+	static func rows(for device: Device, in catalogue: Catalogue, limit: Int) -> [SpecRow] {
 		let rows = catalogue.rows(for: device).filter { $0.isKnown && $0.property.level == .simple && $0.property.section != "overview" && $0.group == nil }
 		var seen = Set<String>()
 		var picked = rows.filter { seen.insert($0.property.section).inserted }
-		if picked.count < 3 {
+		if picked.count < limit {
 			picked += rows.filter { row in !picked.contains { $0.id == row.id } }
 		}
-		return picked.prefix(3).map { CardFact(label: $0.label, value: formatter.plain($0).replacingOccurrences(of: "\u{00A0}", with: " ")) }
+		return Array(picked.prefix(limit))
+	}
+
+	fileprivate static func facts(for device: Device, in catalogue: Catalogue, formatter: SpecFormatter) -> [CardFact] {
+		rows(for: device, in: catalogue, limit: 3).map { CardFact(label: $0.label, value: formatter.plain($0).replacingOccurrences(of: "\u{00A0}", with: " ")) }
 	}
 }
 
