@@ -32,6 +32,8 @@ struct CompareView: View {
 	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.differencesOnly) private var differencesOnly
 	@Default(.highlightsBetter) private var highlightsBetter
+	@Namespace private var sheets
+	@State private var sheet: CompareSheet?
 	let category: DeviceCategory
 
 	var body: some View {
@@ -44,10 +46,35 @@ struct CompareView: View {
 					Text(devices.isEmpty ? "Choose two or three devices to see what's different." : "Choose one more to compare with \(devices[0].name).")
 				} actions: {
 					CompareAddMenu(category: category).buttonStyle(.borderedProminent)
+					SavedComparisonsButton(
+						sourceID: CompareSheet.savedEmptySourceID,
+						namespace: sheets,
+						isProminent: true
+					) { sheet = $0 }
 				}
 			} else {
 				comparison(devices)
 			}
+		}
+		.sheet(item: $sheet) { shown in
+			sheetContent(shown, devices: devices)
+		}
+	}
+
+	@ViewBuilder private func sheetContent(_ shown: CompareSheet, devices: [Device]) -> some View {
+		switch shown {
+			case .save:
+				NavigationStack {
+					SaveComparisonSheet(category: category, devices: devices)
+				}
+				.presentationDetents([.fraction(0.5)])
+				.compareSheetZoom(from: shown.sourceID, in: sheets)
+			case .saved:
+				NavigationStack {
+					SavedComparisonsSheet()
+				}
+				.presentationDetents([.fraction(0.6), .large])
+				.compareSheetZoom(from: shown.sourceID, in: sheets)
 		}
 	}
 
@@ -121,6 +148,17 @@ struct CompareView: View {
 						.accessibilityLabel("Remove \(device.name)")
 				}
 				.frame(maxWidth: .infinity, alignment: .leading)
+			}
+			VStack(spacing: 10) {
+				SaveComparisonButton(
+					category: category,
+					deviceIDs: devices.map(\.id),
+					namespace: sheets
+				) { sheet = $0 }
+				SavedComparisonsButton(
+					sourceID: CompareSheet.savedHeaderSourceID,
+					namespace: sheets
+				) { sheet = $0 }
 			}
 		}
 		.padding(12)
