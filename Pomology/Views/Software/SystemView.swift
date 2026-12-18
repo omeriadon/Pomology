@@ -14,6 +14,12 @@ struct SystemView: View {
 			currentDeviceID: catalogue.currentDevice?.id
 		)
 		let families = catalogue.supportedFamilies(for: system)
+		let previous = catalogue.previousVersion(of: system)
+		let dropped = DeviceEntry.rows(
+			for: catalogue.devices(droppedBy: system),
+			combine: combineVariants,
+			currentDeviceID: catalogue.currentDevice?.id
+		)
 		let betas = catalogue.betaTimelines(for: system)
 		let wallpapers = catalogue.wallpapers(for: system)
 		ScrollView {
@@ -72,6 +78,16 @@ struct SystemView: View {
 								}
 								if family != families.last { Divider() }
 							}
+						}
+					}
+				}
+
+				if let previous {
+					titled("Dropped This Year") {
+						if dropped.isEmpty {
+							empty("Every device in the catalogue that ran \(previous.title) runs \(system.title).")
+						} else {
+							deviceList(dropped)
 						}
 					}
 				}
