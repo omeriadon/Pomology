@@ -2,13 +2,14 @@ import Foundation
 
 /// The small tools in Utilities. Each is backed by the catalogue and nothing else.
 nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
-	case identify, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays
+	case identify, specFinder, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays
 
 	var id: Self { self }
 
 	var title: String {
 		switch self {
 			case .identify: "Identify"
+			case .specFinder: "Spec Finder"
 			case .worksWith: "Works With"
 			case .bandFit: "Band Fit"
 			case .chargerCheck: "Charger Check"
@@ -21,6 +22,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 	var symbol: String {
 		switch self {
 			case .identify: "magnifyingglass"
+			case .specFinder: "slider.horizontal.3"
 			case .worksWith: "puzzlepiece.extension"
 			case .bandFit: "applewatch"
 			case .chargerCheck: "bolt.fill"
@@ -34,6 +36,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 	var summary: String {
 		switch self {
 			case .identify: "Find a device from its model number or identifier."
+			case .specFinder: "Set the specs you need and see which devices have them."
 			case .worksWith: "See which Pencils and keyboards fit, or which devices an accessory works with."
 			case .bandFit: "See which bands fit a case size or an Apple Watch."
 			case .chargerCheck: "Find the adapter for the fastest charge, and the wireless options."

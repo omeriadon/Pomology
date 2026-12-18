@@ -31,6 +31,8 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 		}
 
 		init?(_ text: String) {
+			// iOS was called iPhone OS until iOS 4, and both are one line.
+			let text = text.hasPrefix("iPhone OS ") ? "iOS " + text.dropFirst("iPhone OS ".count) : text
 			let words = text.split(separator: " ")
 			guard words.count == 2,
 			      let platform = Platform(rawValue: String(words[0]))

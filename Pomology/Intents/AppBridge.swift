@@ -5,16 +5,16 @@ import Foundation
 import OSLog
 import SwiftData
 
-/// The one SwiftData container for saved devices. The app and its intents share it, so Siri's changes show in the window
+/// The one SwiftData container for saved devices and comparisons. The app and its intents share it, so Siri's changes show in the window
 /// and iCloud never sees two stores with the same name.
 enum PomologyStore {
 	static let container: ModelContainer = {
 		do {
-			return try ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: ModelConfiguration("Pomology"))
+			return try ModelContainer(for: SavedDevice.self, OwnedColour.self, SavedComparison.self, configurations: ModelConfiguration("Pomology"))
 		} catch {
 			// The catalogue still works without saved devices, so don't crash over them.
 			let temporary = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-			return try! ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: temporary)
+			return try! ModelContainer(for: SavedDevice.self, OwnedColour.self, SavedComparison.self, configurations: temporary)
 		}
 	}()
 }

@@ -21,7 +21,6 @@ Things to add to Pomology later. Not urgent, not in any order.
 
 ## Ideas
 
-- **Saved compares**: add two or more devices to a compare, then save that compare to come back to later.
 - **Per-compare field hiding**: in a saved compare, hide the specs you don't care about. The hiding applies only to that compare, not to the app as a whole.
 - **Better settings**: a proper advanced-specs control instead of a plain toggle.
 - **Release timeline**: a view that shows devices by release year, so you can see what came out when.
