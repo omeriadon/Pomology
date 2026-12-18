@@ -246,6 +246,7 @@ function assets(): Set<string> {
 	if (assetNames) return assetNames;
 	const catalogues = [
 		join(root, "Special/Assets.xcassets"),
+		join(root, "Special/Bundled.xcassets"),
 		...Array.from(new Glob("PomologyAssets/Sources/*/Assets.xcassets").scanSync({ cwd: root, onlyFiles: false })).map((p) => join(root, p)),
 	];
 	assetNames = new Set();
