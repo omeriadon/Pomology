@@ -55,6 +55,7 @@ struct UtilityView: View {
 	@ViewBuilder private var content: some View {
 		switch kind {
 			case .identify: IdentifyView()
+			case .specFinder: SpecFinderView()
 			case .worksWith: WorksWithView()
 			case .bandFit: BandFitView()
 			case .chargerCheck: ChargerCheckView()
