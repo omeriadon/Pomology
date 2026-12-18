@@ -20,9 +20,7 @@ Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Wat
 - `Pomology/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
 - `Schemas/` holds the JSON Schemas.
 
-Check your work with `cd Tools && bun install && bun run validate`. It has to finish with 0 errors. It can't tell whether a value is true, only whether it makes sense.
-
-Then run `Tools/check_catalogue.sh`. It reads every file with the app's own decoding code, exactly as the app does at launch, and must finish with 0 errors. It catches a value the schema allows but the app can't read, such as an unknown scope.
+Check your work with `scripts/check.sh`. It must finish with "All checks passed". It runs `bun run validate`, which can tell whether a value makes sense but not whether it's true, and `Tools/check_catalogue.sh`, which reads every file with the app's own decoding code, as the app does at launch, and catches a value the schema allows but the app can't read, such as an unknown scope.
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
@@ -35,8 +33,7 @@ Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts`, `Pomology/D
 - Only properties marked `nullable` in `properties.json` can be unknown. Every other property needs a known value on every device it applies to, and the validator fails on `null`. Mark a property `nullable` only when Apple doesn't publish it for every device, and remove the mark once no file needs it.
 - `false` means a source shows the device doesn't have the feature. There's one shortcut: if a yes/no feature has its own row on Apple's compare page and this device's cell is blank, use `false` and quote it as `(blank) LiDAR Scanner`. A blank cell for anything other than a yes/no feature is unknown.
 - For links, `"none"` means a source shows the device doesn't have that part. Otherwise use `null`.
-- Each model gets its own file. Pro and Pro Max are separate, even where Apple describes them on one page. So is each iPad size, such as iPad Pro 11-inch (M5) and iPad Pro 13-inch (M5), and each Apple Watch case size.
-- Every size is a separate device in the app as well. There is no `sizeGroup` and no picker: iPhone 15 Pro and iPhone 15 Pro Max, iPhone 15 and iPhone 15 Plus, each iPad size, each MacBook size and each Apple Watch case size each get their own row, page and Compare entry.
+- Each model and size is its own file, and its own row, page and Compare entry in the app. There is no `sizeGroup` and no picker. Pro and Pro Max are separate even where Apple describes them on one page, as are iPhone 15 and 15 Plus, each iPad size (iPad Pro 11-inch (M5) and 13-inch (M5)), each MacBook size and each Apple Watch case size.
 - Use Australian models, prices and dates. If something differs by region, say so in `note`.
 - `1TB` is `1024` GB. "USB 2" is `0.48` Gbps and "USB 3 (up to 10 Gbps)" is `10`.
 - If the same chip ships with different CPU or GPU core counts, give it `variants` and name the right one in the device's `chip` value (Macs name it in `configurations` instead). Otherwise put the counts in the chip's own `specs`. Variant ids are `<n>-core-gpu` when only the GPU differs, and `<n>-core-cpu-<n>-core-gpu` otherwise, and always for M-series chips. Check the variants a part already has before adding one. If Apple names the chip but not which version a device has, link the chip without a `variant` and say so in `note`.
@@ -105,7 +102,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - `deskView` is Desk View from the Mac's own camera, as Apple lists under Camera. Desk View through an iPhone depends on macOS, so it doesn't count.
 - `fanless` is true when Apple describes a fanless design.
 - Apple quotes no fast-charge time for any Mac, so Macs have no `fastChargeTime`. `fastChargeAdapter` is the adapter Apple says fast-charges a MacBook, and is left out where Apple doesn't call it fast-charge capable. iPads leave out both where Apple quotes no time.
-- `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
+- `finishes`: as for iPads, the enclosure material for both `frame` and `back`.
 - Apple publishes Mac model identifiers on its Identify your Mac model pages, such as `https://support.apple.com/en-au/108052` for MacBook Pro, so one Apple source is enough. It publishes memory on the tech specs page.
 - The identify pages often list two identifiers for an M-series Pro and Max pair without saying which is which. Leave `modelIdentifier` unknown then. They give part numbers, not the A model numbers `modelNumbers` wants. Take those from EveryMac's model number lists, checked against AppleDB or The Apple Wiki.
 - Apple rounds screen sizes in names, such as 24-inch for a 23.5-inch display. `screenSize` is the actual figure. An iMac's `depth` is its stand's depth.
@@ -250,7 +247,7 @@ Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A b
 
 - `bandCaseSizes` lists the case sizes Apple sells the band in, taken from the case size filter on its store page.
 - `finishes` lists every colour Apple sells that style in, using Apple's colour names. A special edition sold under a style, such as Pride Edition, is one of its colours.
-- `images` holds a photo of each colour, with the band alone and no watch. Put it in `Special/Assets.xcassets/Devices/Watch/Bands/<band name>/<colour>.imageset`, so the asset name is `Devices/Watch/Bands/<band name>/<colour>`.
+- `images` holds a photo of each colour, with the band alone and no watch. Its imageset goes in `PomologyAssets/Sources/WatchBandsAssets/Assets.xcassets/Devices/Watch/Bands/<band name>/<colour>.imageset`, so the asset name is `Devices/Watch/Bands/<band name>/<colour>`.
 - `bandMaterial` is `null` with a note when Apple's store description doesn't name the material.
 - Apple's store lists only what it sells, so there's no record of a colour that Apple has stopped selling.
 
@@ -299,7 +296,11 @@ Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of
 - A part that comes in more than one colour has one photo for each of its `finishes`, named after the finish, such as `Devices/Keyboards/Magic Keyboard for iPad Air 11-inch/White` and `.../Black`.
 - Take the photo from Apple's store, as `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/<SKU>?wid=1200&hei=1200&fmt=png-alpha`, and open the file to check it. A `note` says so when the photo shows a newer generation of the same part.
 
-- Make an imageset in `Special/Assets.xcassets/Devices/<category>` for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
+- Make an imageset for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
+- Where the imageset goes depends on the asset name's prefix, and the app picks the same catalogue by that prefix (`PomologyAssets.bundle(for:)`):
+	- `Devices/iPhone/`, `Devices/iPad/`, `Devices/Mac/` and `Devices/Watch/`: `PomologyAssets/Sources/<iPhone, iPad, Mac or Watch>Assets/Assets.xcassets`.
+	- `Devices/Watch/Bands/`: `PomologyAssets/Sources/WatchBandsAssets/Assets.xcassets`.
+	- Everything else, such as `Devices/AirPods/`, `Devices/Pencils/`, `Systems/` and `Events/`: `Special/Assets.xcassets`.
 - Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.
 - **Every finish needs its own image.** The validator fails when one is missing, when an image isn't a finish, or when two images show the same finish. A device can still have no `images` at all.
 - AirPods photos show both earbuds in the open case. Take them from Apple's store page at `apple.com/au/shop/buy-airpods`, as `https://as-images.apple.com/is/<name>?wid=800&hei=800&fmt=png-alpha`, and open the file to check it. Apple publishes no dark photos of devices, so device photos have no dark variant.
@@ -407,7 +408,7 @@ Each update of each platform is one file in `Pomology/Data/Betas/`, checked agai
 - `wikipedia`: one short paragraph copied exactly from the article's introduction, with the article link and a permanent `oldid` link. If the model has no article of its own, use its product line's.
 - Use Australian spelling, except inside quotes.
 
-The repo is public. Link to Apple's pages and 3D models. Device photos are the exception: copy them into `Special/Assets.xcassets`.
+The repo is public. Link to Apple's pages and 3D models, but copy device photos into the repo (see Images).
 
 ## Report
 

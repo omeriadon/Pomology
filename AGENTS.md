@@ -7,7 +7,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 - Don't build with `xcodebuild`. The person you're working for builds in Xcode, so leave building to them.
 - Don't run `xcodegen` or any other project generator. Edit `Pomology.xcodeproj` the way Xcode would, because a generator would overwrite the project's hand-made settings. New files inside `Pomology/` are picked up automatically.
 - Never invent a spec. The catalogue is only worth anything if every value is true and sourced. Unknown is `null`, never `false`, and only properties marked `nullable` in `properties.json` can be unknown.
-- Device photos live in the repo, as imagesets in `Special/Assets.xcassets`, so the app never breaks when a site changes. Don't link an image to an outside site.
+- Device photos live in the repo as imagesets, so the app never breaks when a site changes. iPhone, iPad, Mac, Watch and band photos are in the `PomologyAssets` packages, and the rest are in `Special/Assets.xcassets`. Don't link an image to an outside site.
 - Specs are data. Adding one means adding a property to `Pomology/Data/properties.json`, not changing Swift, so the validator and every screen pick it up without code changes.
 - Use Australian spelling in text people see, because the app is in Australian English.
 - iPhone, iPad and Mac share one interface. Adapt to the width of the window, never the kind of device, so resized windows behave on every device.
@@ -21,7 +21,11 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 
 ## Data
 
-Read `Docs/collecting-data.md` before touching `Pomology/Data`. It explains how to add devices, and the catalogue is checked against `Schemas/`.
+`Docs/collecting-data.md` explains how to add devices, and the catalogue is checked against `Schemas/`. It's long, so read only the sections you need (list them with `grep -n '^#' Docs/collecting-data.md`):
+
+- Photo jobs: only `Images`. Don't read the rest.
+- Adding or editing a device, part or system: `Where things are`, `Values`, `Writing` and `Report`, plus the section for that kind of device. Add `Sources` when you're looking things up.
+- Events, beta timelines and operating systems each have their own section.
 
 ## Checks
 

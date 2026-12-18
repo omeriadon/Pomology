@@ -134,6 +134,11 @@ private struct NavigationKeeper: View {
 				default: browser.detailSelection = .betas
 			}
 		}
+		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
+		// is read as the place being revealed, and it's picked as the recent tab.
+		if tab == .settings || tab == .about, destination == .more {
+			browser.detailSelection = tab == .about ? .about : .settings
+		}
 	}
 }
 
@@ -277,7 +282,7 @@ private struct SidebarColumn: View {
 			// The Mac has Settings and About in its menu bar, so its More section has only these.
 			#if os(macOS)
 				Section("More") {
-					row("Events", .events) { Image(AppTab.eventsSymbol) }
+					row("Apple Events", .events) { Image(AppTab.eventsSymbol) }
 					row("Beta Timelines", .betas) { Image(systemName: AppTab.betasSymbol) }
 				}
 			#else
