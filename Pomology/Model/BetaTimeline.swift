@@ -54,7 +54,7 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 		let changes: [Change]?
 
 		var id: String {
-			"\(stage.rawValue).\(number ?? 0).\(revision ?? 1)"
+			"\(stage.rawValue).\(number ?? 0).\(revision ?? 1).\(build ?? "")"
 		}
 
 		var isPredicted: Bool {
@@ -77,7 +77,7 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 			return "\(name) (v\(revision))"
 		}
 
-		/// The date as people read it, such as "16 Dec 2026", "Q1 2027" or "First half of 2027".
+		/// The date as people read it, such as "16 Dec 2026", "Q1 2027" or "H1 2027".
 		var dateText: String {
 			BetaDate.text(date)
 		}
@@ -155,9 +155,9 @@ nonisolated enum BetaDate {
 					case "Q1", "Q2", "Q3", "Q4":
 						return "\(part) \(year)"
 					case "H1":
-						return "First half of \(year)"
+						return "H1 \(year)"
 					case "H2":
-						return "Second half of \(year)"
+						return "H2 \(year)"
 					default:
 						guard let month = Int(part), (1 ... 12).contains(month) else { return value }
 						let names = Calendar(identifier: .gregorian).monthSymbols

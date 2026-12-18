@@ -27,6 +27,13 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 		let asset: String
 	}
 
+	/// Apple's own uploads of the presentation.
+	struct WatchLinks: Decodable, Hashable, Sendable {
+		let youtube: URL?
+		let appleTV: URL?
+		let podcasts: URL?
+	}
+
 	let id: String
 	let title: String
 	/// Apple's own name for it, when it had one.
@@ -39,6 +46,7 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 	let systems: [String]
 	let highlights: [Highlight]
 	let invite: Invite?
+	let watch: WatchLinks?
 	let sources: [String: Source]
 
 	var day: String { date.value.string ?? "" }

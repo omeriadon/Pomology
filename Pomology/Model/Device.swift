@@ -9,6 +9,8 @@ nonisolated struct Source: Decodable, Hashable, Sendable {
 	let title: String
 	let publisher: String
 	let url: URL
+	/// The day it was last read, as `yyyy-MM-dd`.
+	let checked: String?
 }
 
 /// One value and where it came from. A `null` value means unknown, never "no".

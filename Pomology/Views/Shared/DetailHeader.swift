@@ -61,6 +61,8 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 			.padding(.top, 12)
 			.padding(.bottom, 24)
 			.frame(maxWidth: .infinity)
+			// Mirrors the showcase out under the top bar and any glass column beside it, instead of leaving a plain edge.
+			.backgroundExtensionEffect(isEnabled: Self.extendsUnderSidebar)
 			.transformEnvironment(\.colorScheme) { scheme in
 				if isWhite { scheme = .light }
 			}
@@ -90,6 +92,16 @@ extension EnvironmentValues {
 }
 
 extension View {
+	/// Whether a background extension effect runs out under the sidebar. The Mac's sidebar has no glass any more, so
+	/// the mirrored copy would show straight through it.
+	static var extendsUnderSidebar: Bool {
+		#if os(macOS)
+			false
+		#else
+			true
+		#endif
+	}
+
 	/// For a scroll view that starts with a `DetailHeader`. The showcase runs up under the top bar with no
 	/// scroll edge over it, and the bar turns back to normal once the showcase has scrolled away.
 	func detailHeaderScroll(isWhite: Bool = true) -> some View {

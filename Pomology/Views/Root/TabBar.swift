@@ -23,6 +23,8 @@ extension AppTab {
 			case .betas: "Beta Timelines"
 			case .settings: "Settings"
 			case .about: "About"
+			case .glossary: "Glossary"
+			case .utilities: "Utilities"
 		}
 	}
 
@@ -42,6 +44,8 @@ extension AppTab {
 			case .betas: Self.betasSymbol
 			case .settings: "gearshape"
 			case .about: "info.circle"
+			case .glossary: "character.book.closed"
+			case .utilities: "wrench.and.screwdriver"
 		}
 	}
 
@@ -107,7 +111,9 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .betas, .settings, .about]),
+			TabSection(title: "More", tabs: [.events, .betas, .glossary, .utilities]),
+			// Settings and About sit in a section of their own, with no title.
+			TabSection(title: "", tabs: [.settings, .about]),
 		]
 	}
 }
@@ -137,6 +143,8 @@ struct TabScreen: View {
 			case .betas: BetasView()
 			case .settings: SettingsView()
 			case .about: AboutView()
+			case .glossary: GlossaryView()
+			case .utilities: UtilitiesView()
 		}
 	}
 }
@@ -813,7 +821,7 @@ struct TabScreen: View {
 								.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 						}
 					} header: {
-						sectionHeader(section)
+						if !section.title.isEmpty { sectionHeader(section) }
 					}
 				}
 			}
@@ -932,8 +940,10 @@ struct TabScreen: View {
 									row(for: choice, current: tab)
 								}
 							} header: {
-								Text(section.title)
-									.monospaced()
+								if !section.title.isEmpty {
+									Text(section.title)
+										.monospaced()
+								}
 							}
 						}
 					}

@@ -401,6 +401,13 @@ Each update of each platform is one file in `Pomology/Data/Betas/`, checked agai
 - Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. An update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
 - iOS, iPadOS, macOS, watchOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
+## Lifecycle status
+
+The app works out each device's status (Coming Soon, On Sale, Refurbished by Apple, Supported, No Longer Updated, Vintage, Obsolete) from `LifecycleStatus.swift`. Dates and `latestOS` give most of it. Two optional properties give the rest, and both are read on a date, so set the source's `checked` to the day you read the page.
+
+- `store` is `New` or `Refurbished`, and is left out when Apple's Australian store sold the device neither way. Quote the model's name from the buy page, such as `https://www.apple.com/au/shop/buy-iphone`, or from the refurbished page, such as `https://www.apple.com/au/shop/refurbished/mac`. Match the chip and size. When Apple stops selling a device, add its `discontinued` date and change or remove `store`. The app only trusts `Refurbished` for 90 days after `checked`.
+- `serviceStatus` is `Vintage` or `Obsolete`, copied from Apple's lists at `https://support.apple.com/en-au/102772`, and is left out when the device is on neither. Quote the list entry exactly.
+
 ## Writing
 
 - `whatChanged`: up to 5 bullets comparing the device with its predecessor, each with a fitting SF Symbol. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.

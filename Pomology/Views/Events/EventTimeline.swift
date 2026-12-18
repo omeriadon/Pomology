@@ -97,14 +97,13 @@ nonisolated enum PredictedDate: Hashable, Sendable {
 		}
 	}
 
-	/// Such as "March 2027", "First quarter of 2027" or "Sometime in 2027".
+	/// Such as "March 2027", "Q1 2027", "H1 2027" or "2027".
 	var title: String {
-		let ordinals = ["First", "Second", "Third", "Fourth"]
 		switch self {
-			case let .month(month): return month.title
-			case let .quarter(year, number): return "\(ordinals[number - 1]) quarter of \(year)"
-			case let .half(year, number): return "\(ordinals[number - 1]) half of \(year)"
-			case let .year(year): return "Sometime in \(year)"
+			case let .month(month): month.title
+			case let .quarter(year, number): "Q\(number) \(year)"
+			case let .half(year, number): "H\(number) \(year)"
+			case let .year(year): String(year)
 		}
 	}
 

@@ -30,14 +30,14 @@ struct EventTimelineRow: View {
 			case .year:
 				HStack(spacing: 14) {
 					Text(String(row.month.year))
-						.font(.system(size: 40, weight: .bold, design: .serif))
+						.font(.system(.largeTitle, design: .serif, weight: .bold))
 						.accessibilityAddTraits(.isHeader)
 					Rectangle()
-						.fill(.quaternary)
+						.fill(LinearGradient(colors: [.secondary.opacity(0.5), .clear], startPoint: .leading, endPoint: .trailing))
 						.frame(height: 1)
 				}
-				.padding(.top, 26)
-				.padding(.bottom, 8)
+				.padding(.top, 34)
+				.padding(.bottom, 6)
 			case let .events(events):
 				VStack(spacing: 12) {
 					ForEach(events) { event in
@@ -49,19 +49,19 @@ struct EventTimelineRow: View {
 						}
 					}
 				}
-				.padding(.vertical, 14)
+				.padding(.vertical, 16)
 			case .quiet:
 				Color.clear.frame(height: 18)
 			case .today:
 				HStack(spacing: 8) {
-					Text("Today · \(Date.now.formatted(.dateTime.day().month(.wide)))")
+					Label("Today · \(Date.now.formatted(.dateTime.day().month(.wide)))", systemImage: "location.fill")
 						.font(.caption.bold())
 						.foregroundStyle(.white)
 						.padding(.horizontal, 12)
-						.padding(.vertical, 6)
-						.background(.tint, in: .capsule)
+						.padding(.vertical, 7)
+						.glassEffect(.regular.tint(Color.appAccent), in: .capsule)
 					Rectangle()
-						.fill(.tint)
+						.fill(LinearGradient(colors: [.appAccent, .appAccent.opacity(0.4)], startPoint: .leading, endPoint: .trailing))
 						.frame(height: 2)
 						// Runs on across the gutter to the line.
 						.padding(.trailing, -(Rail.gutter + Rail.line))
@@ -78,10 +78,10 @@ struct EventTimelineRow: View {
 						.foregroundStyle(.secondary)
 						.multilineTextAlignment(.center)
 				}
-				.padding(18)
+				.padding(20)
 				.frame(maxWidth: .infinity)
 				.overlay {
-					RoundedRectangle(cornerRadius: 20, style: .continuous)
+					RoundedRectangle(cornerRadius: 22, style: .continuous)
 						.strokeBorder(.tertiary, style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
 				}
 				.padding(.vertical, 14)

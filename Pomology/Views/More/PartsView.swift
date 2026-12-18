@@ -56,8 +56,9 @@ struct PartRows: View {
 			Group {
 				if selectable {
 					row
+						.listRowInsets(.catalogueRow)
 				} else {
-					NavigationLink(value: route) { row }
+					RouteLink(route: route) { row }
 				}
 			}
 			.swipeActions(edge: .trailing) {
@@ -313,15 +314,18 @@ struct PartView: View {
 	@ViewBuilder private var details: some View {
 		let usedEntries = catalogue.devices(using: part)
 		if !part.specs.isEmpty {
-			SpecRows(rows: rows(part.specs, prefix: part.id))
+			SpecRows(rows: rows(part.specs, prefix: part.id), collapsesAdvanced: true)
 		}
 		ForEach(part.variants ?? []) { variant in
 			VStack(alignment: .leading, spacing: 6) {
 				Text("\(variant.name) Version").font(.headline)
-				SpecRows(rows: rows(variant.specs, prefix: variant.id))
+				SpecRows(rows: rows(variant.specs, prefix: variant.id), collapsesAdvanced: true)
 			}
 		}
 
+		if part.type == .chip {
+			ChipPerformanceSection(part: part)
+		}
 		if !usedEntries.isEmpty {
 			linkList("Used In", usedInLinks(for: usedEntries))
 		}

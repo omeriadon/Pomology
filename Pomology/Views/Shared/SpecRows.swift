@@ -5,22 +5,44 @@ import SwiftUI
 struct SpecRows: View {
 	/// Read once here, not by every row.
 	@Default(.units) private var units
+	@Default(.showsAdvanced) private var showsAdvanced
+	@State private var isExpanded = false
 	let rows: [SpecRow]
+	/// Shows the simple specs first and tucks the advanced ones behind a button, unless Show Advanced Specs is on.
+	var collapsesAdvanced = false
+
+	/// A section with nothing but advanced specs shows them all, so it never opens empty.
+	private var hiddenCount: Int {
+		guard collapsesAdvanced, !showsAdvanced, !isExpanded, rows.contains(where: { $0.property.level == .simple }) else { return 0 }
+		return rows.filter { $0.property.level == .advanced }.count
+	}
+
+	private var canCollapse: Bool {
+		collapsesAdvanced && !showsAdvanced && rows.contains { $0.property.level == .simple } && rows.contains { $0.property.level == .advanced }
+	}
 
 	var body: some View {
-		let groups = rows.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
+		let shown = hiddenCount > 0 ? rows.filter { $0.property.level == .simple } : rows
+		let groups = shown.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
 		VStack(alignment: .leading, spacing: 18) {
 			ForEach(groups, id: \.self) { group in
 				VStack(alignment: .leading, spacing: 0) {
 					if let group {
 						Text(group).font(.headline).padding(.bottom, 4)
 					}
-					let groupRows = rows.filter { $0.group == group }
+					let groupRows = shown.filter { $0.group == group }
 					ForEach(groupRows) { row in
 						SpecRowView(row: row, units: units)
 						if row.id != groupRows.last?.id { Divider() }
 					}
 				}
+			}
+			if canCollapse {
+				Button(isExpanded ? "Show Fewer" : "Show \(rows.filter { $0.property.level == .advanced }.count) More") {
+					withAnimation(.snappy) { isExpanded.toggle() }
+				}
+				.font(.subheadline)
+				.buttonStyle(.borderless)
 			}
 		}
 	}

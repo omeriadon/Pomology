@@ -72,6 +72,7 @@ struct CompareView: View {
 						ContentUnavailableView.search(text: compareSearch)
 							.padding(.top, 24)
 					} else {
+						if tokens.isEmpty { ComparePerformance(devices: devices) }
 						ForEach(catalogue.sections) { section in
 							let lines = filtered.filter { $0.property.section == section.id }
 							if !lines.isEmpty {

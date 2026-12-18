@@ -62,7 +62,7 @@ extension EnvironmentValues {
 extension View {
 	/// Makes this a row of a `PromptList` that opens `value`.
 	func pickable(_ value: some Hashable) -> some View {
-		modifier(OpensInNewWindowModifier(route: value as? Route))
+		modifier(OpensInNewWindowModifier(route: value as? Route, section: value as? SidebarDestination))
 			.modifier(PickedRowModifier(value: AnyHashable(value)))
 			.tag(value)
 	}
@@ -78,23 +78,40 @@ private struct OpensInNewWindowModifier: ViewModifier {
 	@Environment(\.openWindow) private var openWindow
 	@Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
 	let route: Route?
+	/// A sidebar item. On the Mac, double-clicking it opens that section in a window of its own.
+	let section: SidebarDestination?
 
 	func body(content: Content) -> some View {
-		switch route {
-			case .device, .part, .system:
-				if supportsMultipleWindows {
+		if let route, supportsMultipleWindows {
+			switch route {
+				case .device, .part, .system:
 					content
 						.frame(maxWidth: .infinity, alignment: .leading)
 						.contentShape(.rect)
 						.simultaneousGesture(TapGesture(count: 2).onEnded {
 							openWindow(id: "page", value: route)
 						})
-				} else {
+				default:
 					content
-				}
-			default:
-				content
+			}
+		} else if let section, Self.opensSections {
+			content
+				.frame(maxWidth: .infinity, alignment: .leading)
+				.contentShape(.rect)
+				.simultaneousGesture(TapGesture(count: 2).onEnded {
+					openWindow(id: "section", value: section)
+				})
+		} else {
+			content
 		}
+	}
+
+	private static var opensSections: Bool {
+		#if os(macOS)
+			true
+		#else
+			false
+		#endif
 	}
 }
 

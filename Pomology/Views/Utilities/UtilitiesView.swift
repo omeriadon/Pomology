@@ -1,0 +1,95 @@
+import SwiftUI
+
+/// The list of utilities. On iPhone and iPad it's a page like any other. On the Mac it's the sidebar of the Utilities window.
+struct UtilitiesView: View {
+	var body: some View {
+		List {
+			ForEach(UtilityKind.allCases) { kind in
+				RouteLink(route: .utility(kind)) {
+					UtilityRow(kind: kind)
+				}
+			}
+		}
+		.scrollContentBackground(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .all)
+		.toolbarTitleView("Utilities")
+	}
+}
+
+struct UtilityRow: View {
+	let kind: UtilityKind
+
+	var body: some View {
+		Label {
+			VStack(alignment: .leading, spacing: 2) {
+				Text(kind.title)
+					.font(.headline)
+				Text(kind.summary)
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
+					.lineLimit(2)
+			}
+		} icon: {
+			Image(systemName: kind.symbol)
+				.foregroundStyle(Color.appAccent)
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.contentShape(.rect)
+		.padding(.vertical, 4)
+	}
+}
+
+/// One utility's page.
+struct UtilityView: View {
+	let kind: UtilityKind
+
+	var body: some View {
+		content
+			.scrollContentBackground(.hidden)
+			.toolbarTitleView(kind.title, kind.symbol)
+		#if os(macOS)
+			.navigationTitle(kind.title)
+		#endif
+	}
+
+	@ViewBuilder private var content: some View {
+		switch kind {
+			case .identify: IdentifyView()
+			case .worksWith: WorksWithView()
+			case .bandFit: BandFitView()
+			case .chargerCheck: ChargerCheckView()
+			case .actualSize: ActualSizeView()
+			case .sizeCompare: SizeCompareView()
+			case .retinaDistance: RetinaDistanceView()
+			case .externalDisplays: ExternalDisplaysView()
+			case .priceThenAndNow: PriceThenAndNowView()
+		}
+	}
+}
+
+#if os(macOS)
+	/// The Utilities window: the list of utilities on the left and the one picked on the right.
+	struct UtilitiesWindow: View {
+		@State private var selection: UtilityKind? = .identify
+
+		var body: some View {
+			NavigationSplitView(columnVisibility: .constant(.all)) {
+				List(UtilityKind.allCases, selection: $selection) { kind in
+					UtilityRow(kind: kind)
+						.tag(kind)
+				}
+				.navigationSplitViewColumnWidth(min: 260, ideal: 290, max: 360)
+			} detail: {
+				NavigationStack {
+					if let selection {
+						UtilityView(kind: selection)
+							.id(selection)
+							.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
+					} else {
+						ContentUnavailableView("Choose a Utility", systemImage: "wrench.and.screwdriver")
+					}
+				}
+			}
+		}
+	}
+#endif

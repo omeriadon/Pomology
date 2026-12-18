@@ -16,6 +16,72 @@
 		func staysOpen(width: CGFloat) -> some View {
 			background { SidebarLock(width: width).accessibilityHidden(true) }
 		}
+
+		/// Takes away the glass panel AppKit puts the sidebar in, so the sidebar sits straight on the window's material.
+		func removesSidebarBackground() -> some View {
+			background { SidebarBackgroundRemover().accessibilityHidden(true) }
+		}
+	}
+
+	private struct SidebarBackgroundRemover: NSViewRepresentable {
+		func makeNSView(context _: Context) -> SidebarBackgroundRemoverView { SidebarBackgroundRemoverView() }
+
+		func updateNSView(_ view: SidebarBackgroundRemoverView, context _: Context) {
+			view.scheduleRemoval()
+		}
+	}
+
+	private final class SidebarBackgroundRemoverView: NSView {
+		private let afterLayout = AfterLayout()
+
+		override func viewDidMoveToWindow() {
+			super.viewDidMoveToWindow()
+			scheduleRemoval()
+		}
+
+		func scheduleRemoval() {
+			afterLayout.schedule { [weak self] in self?.removeBackground() }
+		}
+
+		private func removeBackground() {
+			guard window != nil, let (controller, index) = splitColumn else { return }
+			PlainSidebar.apply(to: controller.splitViewItems[index], wrapper: controller.splitView.arrangedSubviews[index])
+		}
+	}
+
+	/// AppKit wraps a sidebar in an `NSGlassEffectView`, or a sidebar material when it has no glass, and has no public way
+	/// to turn either off. Its split view item decides with two private methods, so this answers no to both for the
+	/// items it's given, then has AppKit build the column again. If a future macOS drops the methods, every sidebar
+	/// stays as it is.
+	private nonisolated enum PlainSidebar {
+		/// Marks the items that go without. Answers stay AppKit's own for every other item.
+		private nonisolated(unsafe) static var key: UInt8 = 0
+
+		private static let isInstalled = installNo(for: "_wantsGlass") && installNo(for: "_wantsMaterialBackground")
+
+		@MainActor static func apply(to item: NSSplitViewItem, wrapper: NSView) {
+			let rebuild = NSSelectorFromString("_resetFloatingAppearance")
+			guard isInstalled, !isPlain(item), wrapper.responds(to: rebuild) else { return }
+			objc_setAssociatedObject(item, &key, true, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+			wrapper.perform(rebuild)
+		}
+
+		private static func isPlain(_ item: NSSplitViewItem) -> Bool {
+			objc_getAssociatedObject(item, &key) != nil
+		}
+
+		/// Replaces a getter on `NSSplitViewItem` with one that answers no for marked items.
+		private static func installNo(for name: String) -> Bool {
+			let selector = NSSelectorFromString(name)
+			guard let method = class_getInstanceMethod(NSSplitViewItem.self, selector) else { return false }
+			typealias Getter = @convention(c) (NSSplitViewItem, Selector) -> Bool
+			let original = unsafeBitCast(method_getImplementation(method), to: Getter.self)
+			let replacement: @convention(block) (NSSplitViewItem) -> Bool = { item in
+				isPlain(item) ? false : original(item, selector)
+			}
+			method_setImplementation(method, imp_implementationWithBlock(replacement))
+			return true
+		}
 	}
 
 	private struct ColumnFold: NSViewRepresentable {

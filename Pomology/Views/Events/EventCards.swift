@@ -67,35 +67,56 @@ private struct KeynoteCard: View {
 	let event: PastEvent
 
 	var body: some View {
-		let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+		let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
 		VStack(alignment: .leading, spacing: 0) {
 			art
-			VStack(alignment: .leading, spacing: 6) {
+			VStack(alignment: .leading, spacing: 8) {
 				EventKicker(format: .keynote, name: event.name?.value.string)
 				Text(event.title)
 					.font(.title2.bold())
 					.fontDesign(.serif)
-				Text(eventDayTitle(event.day))
+					.fixedSize(horizontal: false, vertical: true)
+				Text(event.summary)
 					.font(.subheadline)
 					.foregroundStyle(.secondary)
-				Text(event.summary)
-					.font(.footnote)
-					.foregroundStyle(.secondary)
 					.lineLimit(3)
+				HStack(spacing: 6) {
+					Text(eventDayTitle(event.day))
+						.font(.footnote.weight(.medium))
+					if let counts = EventCounts.text(devices: event.devices.count, systems: event.systems.count) {
+						Text("·").foregroundStyle(.tertiary)
+						Text(counts)
+							.font(.footnote)
+							.foregroundStyle(.secondary)
+					}
+					Spacer(minLength: 0)
+					Image(systemName: "chevron.right")
+						.font(.footnote.weight(.semibold))
+						.foregroundStyle(.tertiary)
+						.accessibilityHidden(true)
+				}
+				.padding(.top, 2)
 			}
 			.multilineTextAlignment(.leading)
 			.padding(16)
 			.frame(maxWidth: .infinity, alignment: .leading)
 		}
-		.background(.regularMaterial)
+		.background {
+			ZStack {
+				Rectangle().fill(.regularMaterial)
+				LinearGradient(colors: [.appAccent.opacity(0.14), .clear], startPoint: .top, endPoint: .bottom)
+			}
+		}
 		.clipShape(shape)
 		.overlay {
 			shape.strokeBorder(
-				LinearGradient(colors: [.appAccent.opacity(0.7), .appAccent.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing),
-				lineWidth: 1.5
+				LinearGradient(colors: [.appAccent.opacity(0.55), .primary.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing),
+				lineWidth: 1
 			)
 		}
+		.shadow(color: .black.opacity(0.08), radius: 12, y: 5)
 		.contentShape(shape)
+		.accessibilityElement(children: .combine)
 	}
 
 	/// The invitation, or failing that the devices announced, the systems, or the highlights' symbols.
@@ -155,13 +176,13 @@ private struct ReleaseCard: View {
 	let event: PastEvent
 
 	var body: some View {
-		let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+		let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
 		HStack(spacing: 12) {
 			if let device = catalogue.devices(at: event).first {
 				DeviceArt(device: device)
 					.frame(width: 52, height: 52)
 					.padding(6)
-					.background(.white, in: .rect(cornerRadius: 11, style: .continuous))
+					.background(.white, in: .rect(cornerRadius: 12, style: .continuous))
 					.environment(\.colorScheme, .light)
 			}
 			VStack(alignment: .leading, spacing: 3) {
@@ -175,10 +196,26 @@ private struct ReleaseCard: View {
 			}
 			.multilineTextAlignment(.leading)
 			Spacer(minLength: 0)
+			Image(systemName: "chevron.right")
+				.font(.footnote.weight(.semibold))
+				.foregroundStyle(.tertiary)
+				.accessibilityHidden(true)
 		}
 		.padding(10)
 		.background(.thinMaterial, in: shape)
+		.overlay { shape.strokeBorder(.primary.opacity(0.06), lineWidth: 1) }
 		.contentShape(shape)
+		.accessibilityElement(children: .combine)
+	}
+}
+
+/// "8 devices · 2 systems", from counts already in the data.
+enum EventCounts {
+	static func text(devices: Int, systems: Int) -> String? {
+		var parts: [String] = []
+		if devices > 0 { parts.append(devices == 1 ? "1 device" : "\(devices) devices") }
+		if systems > 0 { parts.append(systems == 1 ? "1 system" : "\(systems) systems") }
+		return parts.isEmpty ? nil : parts.joined(separator: " · ")
 	}
 }
 
@@ -186,12 +223,13 @@ private struct PredictedCard: View {
 	let event: UpcomingEvent
 
 	var body: some View {
-		let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+		let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
 		VStack(alignment: .leading, spacing: 6) {
 			EventKicker(format: event.format, isPredicted: true)
 			Text(event.title)
 				.font(.title3.bold())
 				.fontDesign(.serif)
+				.fixedSize(horizontal: false, vertical: true)
 			if let expected = event.expected {
 				Text(expected.title)
 					.font(.subheadline)
@@ -206,6 +244,11 @@ private struct PredictedCard: View {
 						Image(systemName: category.symbol)
 							.accessibilityLabel(category.title)
 					}
+					Spacer(minLength: 0)
+					if let count = event.products?.count {
+						Text(count == 1 ? "1 product" : "\(count) products")
+							.font(.footnote)
+					}
 				}
 				.font(.title3)
 				.foregroundStyle(.tertiary)
@@ -215,11 +258,16 @@ private struct PredictedCard: View {
 		.multilineTextAlignment(.leading)
 		.padding(16)
 		.frame(maxWidth: .infinity, alignment: .leading)
-		.background(Color.appAccent.opacity(0.05), in: shape)
+		.background {
+			shape.fill(
+				LinearGradient(colors: [.appAccent.opacity(0.10), .appAccent.opacity(0.02)], startPoint: .topLeading, endPoint: .bottomTrailing)
+			)
+		}
 		.overlay {
-			shape.strokeBorder(Color.appAccent.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+			shape.strokeBorder(Color.appAccent.opacity(0.55), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
 		}
 		.contentShape(shape)
+		.accessibilityElement(children: .combine)
 	}
 }
 

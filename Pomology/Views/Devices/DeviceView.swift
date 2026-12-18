@@ -1,3 +1,4 @@
+import AppIntents
 import Defaults
 import SwiftUI
 
@@ -36,7 +37,7 @@ struct DeviceView: View {
 		ScrollViewReader { page in
 			ScrollView {
 				// Sections are only made as they come into view. Making a whole page up front is what held up each click.
-				LazyVStack(alignment: .leading, spacing: 34) {
+				LazyVStack(alignment: .leading, spacing: 40) {
 					ForEach(sections) { section in
 						content(for: section, of: shown)
 							.id(section.id)
@@ -71,6 +72,8 @@ struct DeviceView: View {
 			}
 		}
 		.toolbar { actions(for: shown) }
+		// Lets Siri resolve "this" and "how heavy is it" to the device on screen.
+		.appEntityIdentifier(EntityIdentifier(for: DeviceEntity.self, identifier: shown.id))
 		.sheet(item: $owningDevice) { device in
 			NavigationStack { OwnDeviceView(device: device, namespace: art) }
 		}
@@ -127,7 +130,7 @@ struct DeviceView: View {
 				titled(section) { about(for: shown) }
 			default:
 				titled(section) {
-					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id })
+					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id }, collapsesAdvanced: true)
 				}
 		}
 	}
@@ -158,6 +161,8 @@ struct DeviceView: View {
 					.frame(maxWidth: .infinity, maxHeight: .infinity)
 					.deviceArtSource("art-\(shown.id)", in: art)
 			} subtitle: {
+				StatusBadge(status: catalogue.status(of: shown))
+					.padding(.vertical, 2)
 				if let previous = shown.predecessor.flatMap(catalogue.device) {
 					RouteLink(route: .device(previous.id)) {
 						Text("Replaced \(previous.name)")

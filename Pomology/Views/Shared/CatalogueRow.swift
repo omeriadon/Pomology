@@ -5,7 +5,6 @@ import SwiftUI
 /// Every list uses this so row heights and artwork sizes match across devices, accessories, bands, chips and software.
 struct CatalogueRow<Art: View>: View {
 	@Default(.listImageSize) private var imageSize
-	@Environment(\.colorScheme) private var colorScheme
 	let title: String
 	var detail: String?
 	var isOwned = false
@@ -16,7 +15,7 @@ struct CatalogueRow<Art: View>: View {
 		let side = imageSize.length
 		HStack(spacing: 14) {
 			art(side)
-				.padding(imageSize.artInset(for: colorScheme))
+				.padding(imageSize.artInset)
 				.frame(width: side, height: side)
 				.clipShape(.rect(cornerRadius: imageSize.cornerRadius, style: .continuous))
 			HStack(spacing: 6) {
@@ -26,9 +25,9 @@ struct CatalogueRow<Art: View>: View {
 			}
 			Spacer(minLength: 0)
 		}
-		.padding(.vertical, 4)
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.contentShape(.rect)
+		.listRowInsets(.catalogueRow)
 	}
 
 	@ViewBuilder private var titleText: some View {
@@ -39,4 +38,16 @@ struct CatalogueRow<Art: View>: View {
 				.font(.headline)
 		}
 	}
+}
+
+extension EdgeInsets {
+	/// Row insets for catalogue rows. iOS has no vertical space, so the artwork sets each row's height. Mac gets some.
+	static let catalogueRow: EdgeInsets = {
+		#if os(macOS)
+			let vertical: CGFloat = 6
+		#else
+			let vertical: CGFloat = 0
+		#endif
+		return EdgeInsets(top: vertical, leading: 20, bottom: vertical, trailing: 20)
+	}()
 }

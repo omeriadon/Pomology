@@ -5,7 +5,16 @@ import SwiftUI
 struct EventView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Default(.combineVariants) private var combineVariants
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@State private var showsAllHighlights = false
+	@State private var showsSources = false
 	let event: PastEvent
+
+	private static let collapsedCount = 3
+
+	private var visibleHighlights: [PastEvent.Highlight] {
+		showsAllHighlights ? event.highlights : Array(event.highlights.prefix(Self.collapsedCount))
+	}
 
 	var body: some View {
 		let devices = catalogue.devices(at: event)
@@ -15,45 +24,59 @@ struct EventView: View {
 			LazyVStack(alignment: .leading, spacing: 30) {
 				header(devices: devices.withoutRepeatedVariants, systems: systems)
 
-				if let invite = event.invite {
-					EventSection {
-						InviteArt(invite: invite)
-							.clipShape(.rect(cornerRadius: 20, style: .continuous))
-					}
+				EventSection {
+					Text(event.summary)
+						.font(.title3)
+						.fontDesign(.serif)
+						.lineSpacing(4)
+						.textSelection(.enabled)
 				}
 
 				EventSection {
-					VStack(alignment: .leading, spacing: 14) {
-						Text(event.summary)
-							.font(.title3)
-							.fontDesign(.serif)
-							.lineSpacing(3)
-							.textSelection(.enabled)
-						VStack(spacing: 0) {
-							if let name = event.name, let value = name.value.string {
-								fact("Apple's Name", value, source: source(name.evidence))
-								Divider()
-							}
-							fact("Date", eventDayTitle(event.day), source: source(event.date.evidence))
+					VStack(spacing: 0) {
+						if let name = event.name, let value = name.value.string {
+							fact("Apple's Name", value, source: source(name.evidence))
 							Divider()
-							fact("Format", event.format.title, source: nil)
 						}
+						fact("Date", eventDayTitle(event.day), source: source(event.date.evidence))
+						Divider()
+						fact("Format", event.format.title, source: nil)
+					}
+					.eventCard()
+				}
+
+				if !event.highlights.isEmpty {
+					EventSection(title: "What Was Announced") {
+						VStack(alignment: .leading, spacing: 18) {
+							ForEach(visibleHighlights, id: \.self) { highlight in
+								EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
+									.contextMenu { SourceLink(source: source(highlight.evidence)) }
+							}
+							if event.highlights.count > Self.collapsedCount {
+								Button(showsAllHighlights ? "Show Fewer" : "Show All \(event.highlights.count)") {
+									withAnimation(reduceMotion ? nil : .snappy) { showsAllHighlights.toggle() }
+								}
+								.font(.subheadline.weight(.medium))
+							}
+						}
+						.eventCard()
 					}
 				}
 
 				if !entries.isEmpty {
-					EventSection(title: "Devices") {
+					EventSection(title: "Devices", detail: "\(devices.count)") {
 						VStack(alignment: .leading, spacing: 0) {
 							ForEach(entries) { entry in
 								DeviceListRow(entry: entry)
 								if entry.id != entries.last?.id { Divider() }
 							}
 						}
+						.eventCard()
 					}
 				}
 
 				if !systems.isEmpty {
-					EventSection(title: "Systems") {
+					EventSection(title: "Systems", detail: "\(systems.count)") {
 						VStack(alignment: .leading, spacing: 0) {
 							ForEach(systems) { system in
 								RouteLink(route: .system(system.id)) {
@@ -64,34 +87,40 @@ struct EventView: View {
 								if system != systems.last { Divider() }
 							}
 						}
+						.eventCard()
 					}
 				}
 
-				if !event.highlights.isEmpty {
-					EventSection(title: "Highlights") {
-						VStack(alignment: .leading, spacing: 18) {
-							ForEach(event.highlights, id: \.self) { highlight in
-								EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
-									.contextMenu { SourceLink(source: source(highlight.evidence)) }
-							}
-						}
+				if let invite = event.invite {
+					EventSection(title: "Invitation") {
+						InviteArt(invite: invite)
+							.clipShape(.rect(cornerRadius: 20, style: .continuous))
 					}
 				}
 
-				EventSection(title: "Sources") {
-					VStack(alignment: .leading, spacing: 12) {
-						ForEach(event.sources.sorted { $0.key < $1.key }, id: \.key) { item in
-							Link(destination: item.value.url) {
-								VStack(alignment: .leading, spacing: 2) {
-									Text(item.value.title)
-										.multilineTextAlignment(.leading)
-									Text(item.value.publisher)
-										.font(.caption)
-										.foregroundStyle(.secondary)
+				EventSection {
+					DisclosureGroup(isExpanded: $showsSources) {
+						VStack(alignment: .leading, spacing: 14) {
+							ForEach(event.sources.sorted { $0.key < $1.key }, id: \.key) { item in
+								Link(destination: item.value.url) {
+									VStack(alignment: .leading, spacing: 2) {
+										Text(item.value.title)
+											.multilineTextAlignment(.leading)
+										Text(item.value.publisher)
+											.font(.caption)
+											.foregroundStyle(.secondary)
+									}
 								}
 							}
 						}
+						.frame(maxWidth: .infinity, alignment: .leading)
+						.padding(.top, 10)
+					} label: {
+						Text("Sources (\(event.sources.count))")
+							.font(.title3.bold())
+							.accessibilityAddTraits(.isHeader)
 					}
+					.eventCard()
 				}
 			}
 			.padding(.bottom, 20)
@@ -132,6 +161,10 @@ struct EventView: View {
 				EventKicker(format: event.format, name: event.name?.value.string)
 				Text(eventDayTitle(event.day))
 					.foregroundStyle(.secondary)
+				if let watch = event.watch, watch.youtube != nil || watch.appleTV != nil || watch.podcasts != nil {
+					WatchMenu(watch: watch)
+						.padding(.top, 6)
+				}
 			}
 		}
 	}
@@ -153,6 +186,30 @@ struct EventView: View {
 	}
 }
 
+/// One button that opens Apple's own uploads of an event, on whichever services have one.
+private struct WatchMenu: View {
+	let watch: PastEvent.WatchLinks
+
+	var body: some View {
+		Menu {
+			if let url = watch.youtube {
+				Link(destination: url) { Label("YouTube", systemImage: "play.rectangle.fill") }
+			}
+			if let url = watch.appleTV {
+				Link(destination: url) { Label("Apple TV", systemImage: "appletv.fill") }
+			}
+			if let url = watch.podcasts {
+				Link(destination: url) { Label("Apple Podcasts", systemImage: "headphones") }
+			}
+		} label: {
+			Label("Watch", systemImage: "play.fill")
+				.font(.subheadline.weight(.semibold))
+		}
+		.buttonStyle(.bordered)
+		.buttonBorderShape(.capsule)
+	}
+}
+
 /// The page for a predicted event. It's marked as a guess throughout, and only gives the month, quarter, half or year.
 struct UpcomingEventView: View {
 	@Environment(\.catalogue) private var catalogue
@@ -168,12 +225,12 @@ struct UpcomingEventView: View {
 						Text(summary)
 							.font(.title3)
 							.fontDesign(.serif)
-							.lineSpacing(3)
+							.lineSpacing(4)
 					}
 				}
 
 				if let products = event.products, !products.isEmpty {
-					EventSection(title: "Expected Products") {
+					EventSection(title: "Expected Products", detail: "\(products.count)") {
 						VStack(spacing: 14) {
 							ForEach(products, id: \.self) { product in
 								card(for: product)
@@ -221,10 +278,13 @@ struct UpcomingEventView: View {
 			.multilineTextAlignment(.center)
 			.padding(28)
 			.frame(maxWidth: .infinity)
-			.background(Color.appAccent.opacity(0.07), in: shape)
-			.overlay {
-				shape.strokeBorder(Color.appAccent.opacity(0.7), style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
+			.background {
+				shape.fill(LinearGradient(colors: [.appAccent.opacity(0.16), .appAccent.opacity(0.03)], startPoint: .top, endPoint: .bottom))
 			}
+			.overlay {
+				shape.strokeBorder(Color.appAccent.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [8, 6]))
+			}
+			.accessibilityElement(children: .combine)
 			.padding(.top, 12)
 		}
 	}
@@ -257,6 +317,7 @@ struct UpcomingEventView: View {
 		}
 		.padding(16)
 		.frame(maxWidth: .infinity, alignment: .leading)
+		.background(.thinMaterial, in: shape)
 		.overlay {
 			shape.strokeBorder(.tertiary, style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
 		}
@@ -266,20 +327,40 @@ struct UpcomingEventView: View {
 /// A titled block of an event's page, in the same column as other pages.
 private struct EventSection<Content: View>: View {
 	var title: String?
+	/// A small count beside the title.
+	var detail: String?
 	@ViewBuilder var content: Content
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 10) {
 			if let title {
-				Text(title)
-					.font(.title2.bold())
-					.accessibilityAddTraits(.isHeader)
+				HStack(alignment: .firstTextBaseline) {
+					Text(title)
+						.font(.title2.bold())
+						.accessibilityAddTraits(.isHeader)
+					if let detail {
+						Text(detail)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+					}
+				}
 			}
 			content
 		}
 		.frame(maxWidth: 680, alignment: .leading)
 		.padding(.horizontal, 20)
 		.frame(maxWidth: .infinity)
+	}
+}
+
+private extension View {
+	/// A quiet rounded panel that groups the rows of one section.
+	func eventCard() -> some View {
+		padding(.horizontal, 16)
+			.padding(.vertical, 12)
+			.frame(maxWidth: .infinity, alignment: .leading)
+			.background(.thinMaterial, in: .rect(cornerRadius: 22, style: .continuous))
+			.overlay { RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.primary.opacity(0.06), lineWidth: 1) }
 	}
 }
 

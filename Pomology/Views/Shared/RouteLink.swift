@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension EnvironmentValues {
-	// Set in the detail column of a wide window, where links swap what it shows instead of growing a stack.
+	/// Set in the detail column of a wide window, where links swap what it shows instead of growing a stack.
 	@Entry var replacesDetail: Bool = false
 }
 
@@ -15,18 +15,21 @@ struct RouteLink<Label: View>: View {
 	@ViewBuilder var label: () -> Label
 
 	var body: some View {
-		if replacesDetail {
-			Button {
-				browser.open(route, in: catalogue)
-			} label: {
-				label()
+		Group {
+			if replacesDetail {
+				Button {
+					browser.open(route, in: catalogue)
+				} label: {
+					label()
+				}
+				.buttonStyle(.plain)
+			} else {
+				NavigationLink(value: route) {
+					label()
+				}
+				.buttonStyle(.plain)
 			}
-			.buttonStyle(.plain)
-		} else {
-			NavigationLink(value: route) {
-				label()
-			}
-			.buttonStyle(.plain)
 		}
+		.listRowInsets(.catalogueRow)
 	}
 }

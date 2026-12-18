@@ -35,8 +35,25 @@
     },
   ],
   "files": [
-    { "kind": "folder", "path": "Pomology", "target-membership": [ "Pomology" ] },
     {
+      "kind": "folder",
+      "path": "Pomology",
+      "target-membership": [
+        "Pomology",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "PomologyWidgets",
+          "inclusions": [
+            "Model/BandChart.swift",
+            "Model/BetaTimeline.swift",
+            "Model/Device.swift",
+            "Model/Event.swift",
+            "Model/JSONValue.swift",
+          ],
+        },
+      ],
+    }, {
       "kind": "folder",
       "path": "Special",
       "target-membership": [
@@ -48,6 +65,25 @@
           "exclusions": [
             "Info.plist",
           ],
+        }, {
+          "target": "PomologyWidgets",
+          "inclusions": [
+            "Assets.xcassets",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "PomologyWidgets",
+      "target-membership": [
+        "PomologyWidgets",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "PomologyWidgets",
+          "exclusions": [
+            "Info.plist",
+          ],
         },
       ],
     }, {
@@ -55,6 +91,7 @@
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/Pomology.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/PomologyWidgets.appex", "id": "6B1D2E3F4A5B60718293A4B5", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Pomology/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -64,10 +101,18 @@
       "id": "000000000000000100000000",
       "product": "Products/Pomology.app",
       "product-type": "application",
+      "dependencies": [
+        "PomologyWidgets",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "package-product-members": [
         {
@@ -112,15 +157,70 @@
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]": "UIStatusBarStyleDefault",
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]": "UIStatusBarStyleDefault",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown",
-        "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
         "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks",
         "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "@executable_path/../Frameworks",
-        "MACOSX_DEPLOYMENT_TARGET": "27.0",
+        "MACOSX_DEPLOYMENT_TARGET": "27.3",
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "omeriadon.Pomology",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",
         "SDKROOT": "auto",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx",
+        "SUPPORTS_MACCATALYST": "NO",
+        "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
+      "name": "PomologyWidgets",
+      "id": "6B1D2E3F4A5B60718293A4C1",
+      "product": "Products/PomologyWidgets.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "PomologyAssets",
+          "product-name": "PomologyAssets",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "APPLICATION_EXTENSION_API_ONLY": "YES",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "PomologyWidgets/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Pomology Widgets",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+          "@executable_path/../../../../Frameworks",
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "27.3",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "omeriadon.Pomology.Widgets",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "auto",
+        "SKIP_INSTALL": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx",
         "SUPPORTS_MACCATALYST": "NO",

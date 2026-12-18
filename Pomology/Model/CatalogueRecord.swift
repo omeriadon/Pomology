@@ -11,6 +11,7 @@ nonisolated enum CatalogueRecord: Sendable {
 	case event(PastEvent)
 	case upcomingEvent(UpcomingEvent)
 	case betaTimeline(BetaTimeline)
+	case glossary(GlossaryPage)
 	/// A file with no kind, or one the app doesn't know. The app leaves it out.
 	case other
 
@@ -24,6 +25,7 @@ nonisolated enum CatalogueRecord: Sendable {
 			case "event": return try .event(decoder.decode(PastEvent.self, from: data))
 			case "upcomingEvent": return try .upcomingEvent(decoder.decode(UpcomingEvent.self, from: data))
 			case "betaTimeline": return try .betaTimeline(decoder.decode(BetaTimeline.self, from: data))
+			case "glossary": return try .glossary(decoder.decode(GlossaryPage.self, from: data))
 			default: return .other
 		}
 	}

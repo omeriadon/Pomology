@@ -118,6 +118,29 @@
 			],
 			"additionalProperties": false
 		},
+		"watch": {
+			"description": "Apple's own upload of the presentation. Each link is on Apple's channel or in Apple's Apple Events listing, so the page is its own evidence. Leave out a service Apple has no upload on.",
+			"type": "object",
+			"properties": {
+				"youtube": {
+					"type": "string",
+					"pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$",
+					"description": "The video on Apple's YouTube channel."
+				},
+				"appleTV": {
+					"type": "string",
+					"pattern": "^https://tv\\.apple\\.com/",
+					"description": "The page in the Apple TV app's Apple Events."
+				},
+				"podcasts": {
+					"type": "string",
+					"pattern": "^https://podcasts\\.apple\\.com/",
+					"description": "The episode in Apple Podcasts, preferring the video podcast."
+				}
+			},
+			"minProperties": 1,
+			"additionalProperties": false
+		},
 		"sources": {
 			"$ref": "common.schema.json#/$defs/sources"
 		}

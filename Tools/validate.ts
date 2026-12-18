@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline", "glossary"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline", "glossary"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -71,6 +71,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 	for (const [path, f] of entries) {
 		if (f.kind === "properties") continue;
+
+		// A glossary page has no sources, so checkGlossary covers it.
+		if (f.kind === "glossary") continue;
 
 		// Predictions have no sources or evidence, so checkEvents covers all of them.
 		if (f.kind === "upcomingEvent") continue;
@@ -205,6 +208,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkVariantGroups(entries, errors);
 	checkEvents(entries, byID, errors);
 	checkBetas(entries, byID, errors);
+	checkGlossary(entries, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -544,6 +548,9 @@ function checkSense(path: string, f: Json, errors: string[]) {
 
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
+	// A device can't be sold new once it has a discontinued date, and Apple's vintage and obsolete lists only hold products it has stopped selling.
+	if (value("store") === "New" && value("discontinued")) fail('sold "New" but has a discontinued date: remove one of them, or change "store" if Apple still sells it refurbished');
+	if (value("serviceStatus") && value("store") === "New") fail("on Apple's vintage or obsolete list, so it can't be sold new");
 	// AirPods weigh one earbud, or the whole headphones for AirPods Max.
 	const weights: Record<string, number[]> = {
 		iphone: [100, 400],
@@ -655,7 +662,7 @@ function checkBetas(entries: [string, Json][], byID: Map<string, Json>, errors: 
 				for (const id of c.devices ?? []) if (byID.get(id)?.kind !== "device") fail(`${at}: no device called "${id}"`);
 			}
 			if (!b.predicted && (Number.isNaN(Date.parse(b.date)) || !new Date(b.date).toISOString().startsWith(b.date))) fail(`${at}: "${b.date}" isn't a valid date`);
-			const key = `${b.stage} ${b.number ?? 0} ${b.revision ?? 1}`;
+			const key = `${b.stage} ${b.number ?? 0} ${b.revision ?? 1} ${b.build ?? ""}`;
 			if (seen.has(key)) fail(`${at}: the same build is listed twice`);
 			seen.add(key);
 			if (b.predicted) {
@@ -695,6 +702,31 @@ function checkVariantGroups(entries: [string, Json][], errors: string[]) {
 	}
 }
 
+/** Letters and digits only, in lower case, with hyphens as spaces, so "Always-On" sorts as "always on". */
+const sortKey = (term: string) => term.toLowerCase().replace(/-/g, " ").replace(/[^a-z0-9 ]/g, "");
+
+/** Each page's terms are in order and start with the page's letter, no term repeats, and the spelling is Australian. */
+function checkGlossary(entries: [string, Json][], errors: string[]) {
+	const seen = new Map<string, string>();
+	const american = /\b(colors?|colored|optimiz\w*|organiz\w*|customiz\w*|personaliz\w*|centers?|aluminum|gray|behavior|favorite|realiz\w*|recogniz\w*|stabiliz\w*|synchroniz\w*|minimiz\w*|maximiz\w*|summariz\w*|analyz\w*|defense|catalog)\b/i;
+	for (const [path, f] of entries) {
+		if (f.kind !== "glossary") continue;
+		if (f.id !== `glossary-${f.letter === "#" ? "numbers" : f.letter.toLowerCase()}`) errors.push(`${path}: id "${f.id}" doesn't match the letter "${f.letter}"`);
+		let previous = "";
+		for (const t of f.terms) {
+			const key = t.term.toLowerCase();
+			const first = t.term[0].toUpperCase();
+			if ((f.letter === "#" ? !/[0-9]/.test(first) : first !== f.letter)) errors.push(`${path}: "${t.term}" doesn't belong under ${f.letter}`);
+			if (seen.has(key)) errors.push(`${path}: "${t.term}" is also in ${seen.get(key)}`);
+			seen.set(key, path);
+			if (previous && sortKey(previous) > sortKey(t.term)) errors.push(`${path}: "${t.term}" is out of order, after "${previous}"`);
+			previous = t.term;
+			if (!/[.?)"]$/.test(t.definition)) errors.push(`${path}: the definition of "${t.term}" doesn't end with a full stop`);
+			if (american.test(t.definition)) errors.push(`${path}: the definition of "${t.term}" may use American spelling: ${t.definition.match(american)![0]}`);
+		}
+	}
+}
+
 if (import.meta.main) {
 	const files = await loadCatalogue();
 	const { errors, warnings } = validate(files);
@@ -707,6 +739,6 @@ if (import.meta.main) {
 		console.log(`${found.reduce((total, [, places]) => total + places.length, 0)} unknown values in ${found.length} properties`);
 	}
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
-	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${count("betaTimeline")} beta timelines, ${errors.length} errors`);
+	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${count("betaTimeline")} beta timelines, ${Object.values(files).filter((f) => f.kind === "glossary").reduce((total, f) => total + f.terms.length, 0)} glossary terms, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
 }

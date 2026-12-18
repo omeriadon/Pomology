@@ -109,6 +109,13 @@ nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Seria
 	}
 }
 
+#if os(macOS)
+	/// Mac's large artwork is a little smaller, as its rows are wider.
+	private nonisolated let largeListArtSide: CGFloat = 72
+#else
+	private nonisolated let largeListArtSide: CGFloat = 84
+#endif
+
 /// How big the square artwork is in every catalogue list row.
 nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Serializable {
 	case standard, large
@@ -122,21 +129,21 @@ nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Ser
 		}
 	}
 
-	/// The square side length of a list row's artwork.
+	/// The square side length of a list row's artwork. Mac has a smaller large size, as its rows are wider.
 	var length: CGFloat {
 		switch self {
-			case .standard: 60
-			case .large: 78
+			case .standard: 66
+			case .large: largeListArtSide
 		}
 	}
 
 	/// The corner radius of a list row's artwork, in proportion to its side.
-	var cornerRadius: CGFloat { length * 0.125 }
+	var cornerRadius: CGFloat { length * 0.2 }
 
-	/// The clear space around a list row's artwork. Only iOS in dark mode has it, so the artwork sits inside a small buffer.
-	func artInset(for scheme: ColorScheme) -> CGFloat {
+	/// The clear space around a list row's artwork. Only iOS has it, so the artwork sits inside a small buffer.
+	var artInset: CGFloat {
 		#if os(iOS)
-			scheme == .dark ? length * 0.08 : 0
+			length * 0.08
 		#else
 			0
 		#endif

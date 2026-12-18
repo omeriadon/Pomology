@@ -212,7 +212,6 @@ private struct ListsSettingsSection: View {
 /// Matches `CatalogueRow` while keeping the artwork and primary title view stable as the inline variant count appears and disappears.
 private struct PreviewPrimaryRow: View {
 	@Default(.listImageSize) private var imageSize
-	@Environment(\.colorScheme) private var colorScheme
 	let device: Device
 	let title: String
 	let detail: String?
@@ -221,7 +220,7 @@ private struct PreviewPrimaryRow: View {
 		let side = imageSize.length
 		HStack(spacing: 14) {
 			DeviceArt(device: device)
-				.padding(imageSize.artInset(for: colorScheme))
+				.padding(imageSize.artInset)
 				.frame(width: side, height: side)
 				.clipShape(.rect(cornerRadius: imageSize.cornerRadius, style: .continuous))
 			HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -238,7 +237,6 @@ private struct PreviewPrimaryRow: View {
 			}
 			Spacer(minLength: 0)
 		}
-		.padding(.vertical, 4)
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.contentShape(.rect)
 	}

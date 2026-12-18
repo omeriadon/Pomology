@@ -2,20 +2,19 @@ import SwiftData
 import SwiftUI
 
 @main struct MyApp: App {
-	@State private var browser = Browser()
+	@State private var browser: Browser
 	@State private var library: SavedLibrary
 	/// Syncs through iCloud. Every window has to share this one, or they'd sync separately.
-	private let savedDevices: ModelContainer = {
-		do {
-			return try ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: ModelConfiguration("Pomology"))
-		} catch {
-			// The catalogue still works without saved devices, so don't crash over them.
-			let temporary = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-			return try! ModelContainer(for: SavedDevice.self, OwnedColour.self, configurations: temporary)
-		}
-	}()
+	private let savedDevices = PomologyStore.container
 
 	init() {
+		// Siri and Spotlight open pages through this same navigation.
+		let browser = Browser()
+		_browser = State(initialValue: browser)
+		AppBridge.browser = browser
+		Task.detached(priority: .utility) {
+			await CatalogueIndexer.indexIfNeeded()
+		}
 		_library = State(initialValue: SavedLibrary(context: savedDevices.mainContext))
 		#if os(macOS)
 			NSWindow.allowsAutomaticWindowTabbing = false
@@ -33,6 +32,9 @@ import SwiftUI
 				.followsSavedDevices()
 				.environment(browser)
 				.environment(library)
+				.onOpenURL { url in
+					if let link = DeepLink(url) { browser.open(link, in: Catalogue.bundled) }
+				}
 			#if os(macOS)
 				.frame(minWidth: 941, minHeight: 589)
 			#endif
@@ -68,6 +70,34 @@ import SwiftUI
 		#endif
 
 		#if os(macOS)
+			// A section of the sidebar, opened with a double-click.
+			WindowGroup("Pomology", id: "section", for: SidebarDestination.self) { $destination in
+				if let destination {
+					SectionWindow(destination: destination)
+						.windowStyle()
+						.followsSavedDevices()
+						.environment(browser)
+						.environment(library)
+						.frame(minWidth: 640, minHeight: 480)
+				}
+			}
+			.modelContainer(savedDevices)
+			.commandsRemoved()
+			.defaultSize(width: 980, height: 720)
+
+			// Utilities don't appear in the main window on the Mac. There's one window for them.
+			Window("Utilities", id: "utilities") {
+				UtilitiesWindow()
+					.windowStyle()
+					.followsSavedDevices()
+					.environment(browser)
+					.environment(library)
+					.frame(minWidth: 760, minHeight: 520)
+			}
+			.modelContainer(savedDevices)
+			.defaultSize(width: 940, height: 680)
+			.commandsRemoved()
+
 			Window("About Pomology", id: "about") {
 				AboutView()
 					.windowStyle()

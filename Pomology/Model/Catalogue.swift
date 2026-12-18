@@ -32,6 +32,10 @@ nonisolated struct Catalogue: Sendable {
 	let upcomingEvents: [UpcomingEvent]
 	/// By platform, then newest version first.
 	let betaTimelines: [BetaTimeline]
+	/// The glossary, A to Z with numbers first.
+	let glossary: [GlossaryPage]
+	/// Geekbench 6 scores by chip, and the highest score for each bar's scale.
+	let performance: ChipPerformance
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
 	private let rowsByDevice: [String: [SpecRow]]
@@ -82,7 +86,9 @@ nonisolated struct Catalogue: Sendable {
 		betaTimelines = contents.betaTimelines.sorted {
 			(platforms.firstIndex(of: $0.platform)!, -$0.major, -$0.minor) < (platforms.firstIndex(of: $1.platform)!, -$1.major, -$1.minor)
 		}
+		glossary = contents.glossary.sorted { $0.letter < $1.letter }
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
+		performance = ChipPerformance(devices: devices, parts: contents.parts)
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
 		currentDevice = CurrentDevice.match(in: devices)
 		devicesByID = Dictionary(uniqueKeysWithValues: contents.devices.map { ($0.id, $0) })

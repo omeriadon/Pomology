@@ -1,19 +1,29 @@
 import SwiftUI
 
-/// The More section of the wide iPad sidebar: Events, Beta Timelines, Settings and About. Narrow windows reach them from All, the Mac from its menu bar.
+/// The More section of the wide iPad sidebar: Events, Beta Timelines, the Glossary and Utilities, then Settings and About
+/// in a section of their own. Narrow windows reach them from All, the Mac from its menu bar.
 struct MoreView: View {
 	var selection: Binding<Route?>
 
 	var body: some View {
 		PromptList(selection: selection) {
-			Label("Apple Events", image: AppTab.eventsSymbol)
-				.pickable(Route.events)
-			Label("Beta Timelines", systemImage: AppTab.betasSymbol)
-				.pickable(Route.betas)
-			Label("Settings", systemImage: "gearshape")
-				.pickable(Route.settings)
-			Label("About", systemImage: "info.circle")
-				.pickable(Route.about)
+			Section {
+				Label("Apple Events", image: AppTab.eventsSymbol)
+					.pickable(Route.events)
+				Label("Beta Timelines", systemImage: AppTab.betasSymbol)
+					.pickable(Route.betas)
+				Label("Glossary", systemImage: "character.book.closed")
+					.pickable(Route.glossary)
+				Label("Utilities", systemImage: "wrench.and.screwdriver")
+					.pickable(Route.utilities)
+			}
+			// No title: these two are apart from the rest.
+			Section {
+				Label("Settings", systemImage: "gearshape")
+					.pickable(Route.settings)
+				Label("About", systemImage: "info.circle")
+					.pickable(Route.about)
+			}
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)

@@ -161,6 +161,7 @@ struct CollectionView: View {
 				NavigationLink(value: Route.device(device.id)) { rowContent }
 			}
 		}
+		.listRowInsets(.catalogueRow)
 		.swipeActions(edge: .trailing) {
 			if let trailingTitle {
 				Button(trailingTitle, systemImage: trailingSymbol, action: onTrailing)

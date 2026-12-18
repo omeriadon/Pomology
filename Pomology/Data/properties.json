@@ -121,6 +121,28 @@
 			"help": "Only for devices Apple no longer sells new."
 		},
 		{
+			"key": "store",
+			"label": "Apple Store (Australia)",
+			"type": "choice",
+			"scope": "device",
+			"section": "overview",
+			"level": "advanced",
+			"optional": true,
+			"options": ["New", "Refurbished"],
+			"help": "How Apple's Australian store sold it on the date the source was checked: New, or only in the Certified Refurbished store. Left out when it was neither. It goes stale, so a device with a discontinued date is never shown as sold new."
+		},
+		{
+			"key": "serviceStatus",
+			"label": "Service Status",
+			"type": "choice",
+			"scope": "device",
+			"section": "overview",
+			"level": "advanced",
+			"optional": true,
+			"options": ["Vintage", "Obsolete"],
+			"help": "Whether Apple's list of vintage and obsolete products includes it, as checked on the date of the source. Vintage is more than 5 and less than 7 years since Apple stopped distributing it, and obsolete is more than 7. Left out when it's on neither list."
+		},
+		{
 			"key": "launchPrice",
 			"label": "Launch Price",
 			"type": "money",

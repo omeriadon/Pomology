@@ -25,7 +25,7 @@ struct CheckCatalogue {
 		}
 		for file in contents.unknown where relative(file, to: root).hasPrefix("Pomology/Data/") {
 			let path = relative(file, to: root)
-			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, upcomingEvent or betaTimeline")
+			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, upcomingEvent, betaTimeline or glossary")
 		}
 		errors += duplicates(in: contents.devices, id: \.id, name: \.name)
 		errors += duplicates(in: contents.parts.values.sorted { $0.id < $1.id }, id: \.id, name: \.name)
@@ -33,6 +33,14 @@ struct CheckCatalogue {
 		errors += duplicates(in: contents.events, id: \.id, name: \.title)
 		errors += duplicates(in: contents.upcomingEvents, id: \.id, name: \.title)
 		errors += duplicates(in: contents.betaTimelines, id: \.id, name: \.title)
+		errors += duplicates(in: contents.glossary, id: \.id, name: \.letter)
+		var seenTerms: [String: String] = [:]
+		for page in contents.glossary {
+			for term in page.terms {
+				let key = term.term.lowercased()
+				if let first = seenTerms[key] { errors.append("Glossary term \"\(term.term)\" is on both \(first) and \(page.id)") } else { seenTerms[key] = page.id }
+			}
+		}
 		if contents.list.properties.isEmpty, contents.unreadable.isEmpty {
 			errors.append("No properties. The app would show no specs at all")
 		}
@@ -43,8 +51,12 @@ struct CheckCatalogue {
 			exit(1)
 		}
 
+		let newest = LifecycleStatus.newestOS(in: contents.systems)
+		var statuses: [LifecycleStatus: Int] = [:]
+		for device in contents.devices { statuses[LifecycleStatus.of(device, newestOS: newest), default: 0] += 1 }
+		print("Lifecycle: " + LifecycleStatus.allCases.map { "\($0.title) \(statuses[$0] ?? 0)" }.joined(separator: ", "))
 		print("\(files.count) files checked, 0 errors")
-		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.list.properties.count) properties")
+		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.glossary.reduce(0) { $0 + $1.terms.count }) glossary terms, \(contents.list.properties.count) properties")
 	}
 }
 

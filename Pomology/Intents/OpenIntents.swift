@@ -1,0 +1,60 @@
+import AppIntents
+import Foundation
+
+// These open something in the app. They're for Spotlight, and aren't tools: Siri answers from the data without opening the app.
+
+struct OpenDeviceIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Device"
+	static let description = IntentDescription("Opens a device's page in Pomology.")
+
+	@Parameter(title: "Device", description: "The device to open.")
+	var target: DeviceEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.device(target.id))
+		return .result()
+	}
+}
+
+struct OpenChipIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Chip"
+	static let description = IntentDescription("Opens a chip's page in Pomology.")
+
+	@Parameter(title: "Chip", description: "The chip to open.")
+	var target: ChipEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.part(target.id))
+		return .result()
+	}
+}
+
+struct OpenOperatingSystemIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Operating System"
+	static let description = IntentDescription("Opens an operating system's page in Pomology.")
+
+	@Parameter(title: "Operating System", description: "The system to open.")
+	var target: OperatingSystemEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.system(target.id))
+		return .result()
+	}
+}
+
+struct OpenEventIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Event"
+	static let description = IntentDescription("Opens an Apple event's page in Pomology.")
+
+	@Parameter(title: "Event", description: "The event to open.")
+	var target: EventEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.event(target.id))
+		return .result()
+	}
+}

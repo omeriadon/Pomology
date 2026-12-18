@@ -1,0 +1,57 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "glossary.schema.json",
+	"title": "Glossary page",
+	"description": "The glossary terms that start with one letter, A to Z, or with a digit or symbol. Terms are plain definitions: no sources, tags or links to devices.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "glossary"
+		},
+		"id": {
+			"description": "`glossary-` and the letter in lower case, such as glossary-a, or glossary-numbers for terms that start with a digit. It's also the file name.",
+			"type": "string",
+			"pattern": "^glossary-([a-z]|numbers)$"
+		},
+		"letter": {
+			"description": "The heading these terms sit under: a capital letter, or # for terms that start with a digit.",
+			"type": "string",
+			"pattern": "^([A-Z]|#)$"
+		},
+		"terms": {
+			"description": "In alphabetical order.",
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"term": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 80
+					},
+					"aka": {
+						"description": "Another name for it, when it has a well-known one.",
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 80
+					},
+					"definition": {
+						"description": "One to three plain sentences.",
+						"type": "string",
+						"minLength": 20,
+						"maxLength": 600
+					}
+				},
+				"required": ["term", "definition"],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": ["kind", "id", "letter", "terms"],
+	"additionalProperties": false
+}

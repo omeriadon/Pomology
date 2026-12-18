@@ -79,6 +79,8 @@ private struct NavigationKeeper: View {
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
 					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
+					case .glossary?: browser.reveal(.glossary)
+					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
 				}
 		}
@@ -111,7 +113,7 @@ private struct NavigationKeeper: View {
 				#else
 					destination = .more
 				#endif
-			case .settings, .about:
+			case .settings, .about, .glossary, .utilities:
 				#if os(macOS)
 					// The wide Mac window has no page for these: they're in the menu bar.
 					destination = .category(browser.category)
@@ -136,8 +138,13 @@ private struct NavigationKeeper: View {
 		}
 		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
 		// is read as the place being revealed, and it's picked as the recent tab.
-		if tab == .settings || tab == .about, destination == .more {
-			browser.detailSelection = tab == .about ? .about : .settings
+		if tab == .settings || tab == .about || tab == .glossary || tab == .utilities, destination == .more {
+			switch tab {
+				case .about: browser.detailSelection = .about
+				case .glossary: browser.detailSelection = .glossary
+				case .utilities: browser.detailSelection = .utilities
+				default: browser.detailSelection = .settings
+			}
 		}
 	}
 }
@@ -186,6 +193,8 @@ private struct WideWindow: View {
 			NavigationSplitView(columnVisibility: .constant(.all)) {
 				SidebarColumn()
 					.staysOpen(width: SidebarColumn.width)
+					.removesSidebarBackground()
+					.overlay(alignment: .trailing) { SidebarEdge() }
 					.toolbar(removing: .sidebarToggle)
 					.toolbar { HistoryButtons() }
 			} content: {
@@ -236,6 +245,25 @@ private struct WideWindow: View {
 	#endif
 }
 
+#if os(macOS)
+	/// The line between the sidebar and the next column, on displays that aren't Retina. AppKit's line is half a point
+	/// wide, which is a whole pixel on Retina but rounds away to nothing at 1x.
+	private struct SidebarEdge: View {
+		@Environment(\.displayScale) private var displayScale
+
+		var body: some View {
+			if displayScale < 2 {
+				Rectangle()
+					.fill(.separator)
+					.frame(width: 1)
+					.ignoresSafeArea()
+					.allowsHitTesting(false)
+					.accessibilityHidden(true)
+			}
+		}
+	}
+#endif
+
 private struct SidebarColumn: View {
 	// Back and forward have to fit above it. When they don't, the Mac moves them to the next column.
 	#if os(macOS)
@@ -247,6 +275,9 @@ private struct SidebarColumn: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Environment(SavedLibrary.self) private var library
+	#if os(macOS)
+		@Environment(\.openWindow) private var openWindow
+	#endif
 
 	/// Picks the page beside the list at the same time, so a click draws the window once.
 	private var selection: Binding<SidebarDestination?> {
@@ -284,6 +315,15 @@ private struct SidebarColumn: View {
 				Section("More") {
 					row("Apple Events", .events) { Image(AppTab.eventsSymbol) }
 					row("Beta Timelines", .betas) { Image(systemName: AppTab.betasSymbol) }
+					// Utilities live in a window of their own, not in this one.
+					Button {
+						openWindow(id: "utilities")
+					} label: {
+						Label("Utilities", systemImage: "wrench.and.screwdriver")
+							.frame(maxWidth: .infinity, alignment: .leading)
+							.contentShape(.rect)
+					}
+					.buttonStyle(.plain)
 				}
 			#else
 				Section("More") {
@@ -361,6 +401,12 @@ private struct ContentColumn: View {
 	let destination: SidebarDestination
 
 	var body: some View {
+		page
+			// Mirrors the list out under the top bar and the glass sidebar beside it, as the page showcase does.
+			.backgroundExtensionEffect(isEnabled: Self.extendsUnderSidebar)
+	}
+
+	@ViewBuilder private var page: some View {
 		@Bindable var browser = browser
 		switch destination {
 			case let .category(category):
@@ -502,6 +548,12 @@ struct DestinationView: View {
 				} else {
 					missing
 				}
+			case .glossary:
+				GlossaryView()
+			case .utilities:
+				UtilitiesView()
+			case let .utility(kind):
+				UtilityView(kind: kind)
 			case let .kind(kind):
 				AccessoryCategoryView(kind: kind)
 		}
