@@ -34,6 +34,13 @@ import WidgetKit
 	private(set) var isRequested = false
 	/// The size of the photos kept on this device.
 	private(set) var photoBytes: Int64 = 0
+	/// Why the last check failed, kept for the catalogue sheet after the banner goes.
+	private(set) var lastError: String?
+	/// GitHub has data this version can't read, so updates wait for a new version of the app.
+	private(set) var needsNewerApp = false
+	/// Whether the finished check is worth showing: something changed, or someone asked.
+	private var showsResult = false
+	private var hasShownNewerApp = false
 
 	private var running: Task<Void, Never>?
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
@@ -47,6 +54,16 @@ import WidgetKit
 		switch phase {
 			case .checking, .downloading, .applying: true
 			default: false
+		}
+	}
+
+	/// Whether the update banner is up.
+	var showsBanner: Bool {
+		switch phase {
+			case .idle: false
+			case .checking: isRequested
+			case .downloading, .applying, .failed, .needsNewerApp: true
+			case .finished: showsResult
 		}
 	}
 
@@ -97,20 +114,35 @@ import WidgetKit
 					phase = .applying
 					let changed = state.changes != self.state?.changes || state.dataIndex != self.state?.dataIndex
 					self.state = state
-					LiveCatalogue.shared.replace(with: catalogue)
-					self.catalogue = catalogue
-					WidgetCenter.shared.reloadAllTimelines()
-					Task.detached(priority: .utility) {
-						try? await CatalogueIndexer.indexAll()
+					if CatalogueFiles.usesRemoteData {
+						apply(catalogue)
 					}
 					finish(with: changed ? (state.changes ?? CatalogueFiles.State.Changes()) : CatalogueFiles.State.Changes())
 			}
 		} catch RemoteCatalogue.RemoteError.newerSchema {
 			state = CatalogueFiles.readState()
-			phase = .needsNewerApp
+			needsNewerApp = true
+			lastError = nil
+			// Said once a launch, unless someone asks again.
+			if hasShownNewerApp, !isRequested {
+				phase = .idle
+			} else {
+				hasShownNewerApp = true
+				phase = .needsNewerApp
+				hide(after: 6)
+			}
+			isRequested = false
 		} catch {
 			logger.error("Couldn't update the catalogue: \(error)")
-			phase = .failed(Self.message(for: error))
+			let message = Self.message(for: error)
+			lastError = message
+			// A check nobody asked for fails quietly. The app keeps the data it has.
+			if isRequested {
+				phase = .failed(message)
+				hide(after: 5)
+			} else {
+				phase = .idle
+			}
 			isRequested = false
 		}
 		updatePhotoBytes()
@@ -123,16 +155,51 @@ import WidgetKit
 	}
 
 	private func finish(with changes: CatalogueFiles.State.Changes) {
-		phase = .finished(changes)
-		let shown = !changes.isEmpty || isRequested
+		lastError = nil
+		needsNewerApp = false
+		showsResult = !changes.isEmpty || isRequested
 		isRequested = false
+		guard showsResult else {
+			phase = .idle
+			return
+		}
+		phase = .finished(changes)
 		// The result stays up long enough to read, then the banner goes.
+		hide(after: 4)
+	}
+
+	/// Puts the banner away after a while, unless another check has started since.
+	private func hide(after seconds: Double) {
+		let shown = phase
 		Task {
-			try? await Task.sleep(for: .seconds(shown ? 4 : 0))
-			if case .finished = phase {
+			try? await Task.sleep(for: .seconds(seconds))
+			if phase == shown {
 				phase = .idle
 			}
 		}
+	}
+
+	private func apply(_ catalogue: Catalogue) {
+		LiveCatalogue.shared.replace(with: catalogue)
+		self.catalogue = catalogue
+		WidgetCenter.shared.reloadAllTimelines()
+		Task.detached(priority: .utility) {
+			try? await CatalogueIndexer.indexAll()
+		}
+	}
+
+	#if DEBUG
+		/// Switches a debug build between the data in the build and the last download.
+		func setUsesRemoteData(_ usesRemoteData: Bool) {
+			UserDefaults(suiteName: CatalogueFiles.appGroup)?.set(usesRemoteData, forKey: CatalogueFiles.remoteDataInDebugKey)
+			apply(Catalogue(files: CatalogueFiles.current()))
+		}
+	#endif
+
+	/// Puts the banner away now.
+	func dismissBanner() {
+		guard !isBusy else { return }
+		phase = .idle
 	}
 
 	private static func message(for error: any Error) -> String {

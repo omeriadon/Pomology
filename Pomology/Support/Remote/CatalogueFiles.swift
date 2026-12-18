@@ -128,9 +128,22 @@ nonisolated enum CatalogueFiles {
 		return urls
 	}
 
+	/// Debug builds read the data in the build, so edits to it show up instead of GitHub's copy, unless this is switched on in the catalogue sheet.
+	/// Photos download either way.
+	static let remoteDataInDebugKey = "usesRemoteDataInDebug"
+
+	static var usesRemoteData: Bool {
+		#if DEBUG
+			UserDefaults(suiteName: appGroup)?.bool(forKey: remoteDataInDebugKey) ?? false
+		#else
+			true
+		#endif
+	}
+
 	/// The files to read the catalogue from: the latest download when it suits this build, otherwise the app's own copy.
 	static func current() -> [URL] {
-		if let state = readState(),
+		if usesRemoteData,
+		   let state = readState(),
 		   state.fingerprint == bundleFingerprint,
 		   !state.files.isEmpty,
 		   let urls = resolve(state.files)

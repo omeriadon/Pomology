@@ -4,6 +4,7 @@ import SwiftUI
 @main struct MyApp: App {
 	@State private var browser: Browser
 	@State private var library: SavedLibrary
+	@Environment(\.scenePhase) private var scenePhase
 	/// Syncs through iCloud. Every window has to share this one, or they'd sync separately.
 	private let savedDevices = PomologyStore.container
 
@@ -23,11 +24,16 @@ import SwiftUI
 		Task.detached(priority: .userInitiated) {
 			await ImageStore.shared.preload(Catalogue.bundled.imageURLs)
 		}
+		// Asking GitHub costs one small request, and nothing downloads unless something changed.
+		CatalogueStore.shared.refresh()
 	}
 
 	var body: some Scene {
 		WindowGroup {
 			RootView()
+				.overlay(alignment: .top) {
+					CatalogueUpdateBanner()
+				}
 				.windowStyle()
 				.followsSavedDevices()
 				.environment(browser)
@@ -35,11 +41,21 @@ import SwiftUI
 				.onOpenURL { url in
 					if let link = DeepLink(url) { browser.open(link, in: Catalogue.bundled) }
 				}
+				.onChange(of: scenePhase) { _, phase in
+					if phase == .active {
+						CatalogueStore.shared.refreshIfStale(after: 30 * 60)
+					}
+				}
 			#if os(macOS)
 				.frame(minWidth: 941, minHeight: 589)
 			#endif
 		}
 		.modelContainer(savedDevices)
+		#if os(iOS)
+			.backgroundTask(.appRefresh(CatalogueStore.refreshTaskID)) {
+				await CatalogueStore.shared.refreshAndWait()
+			}
+		#endif
 		#if os(macOS)
 			.defaultSize(width: 1100, height: 720)
 			.windowResizability(.contentMinSize)

@@ -239,6 +239,8 @@ private struct WindowStyleModifier: ViewModifier {
 
 	func body(content: Content) -> some View {
 		content
+			// Read from the store, so every window redraws when an update arrives.
+			.environment(\.catalogue, CatalogueStore.shared.catalogue)
 			.tint(.appAccent)
 			.fontDesign(.monospaced)
 			.scrollEdgeEffectStyle(.soft, for: .all)
