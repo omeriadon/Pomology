@@ -213,6 +213,36 @@ nonisolated struct Catalogue: Sendable {
 		devicesBySystem[system.id] ?? []
 	}
 
+	/// The version before this one on its line, which for iPadOS 13 is iOS 12, the last one iPads shared with iPhones.
+	func previousVersion(of system: OperatingSystem) -> OperatingSystem? {
+		let earlier = systems.filter { $0.platform == system.platform && $0.key.rank < system.key.rank }
+		if let previous = earlier.max(by: { $0.key.rank < $1.key.rank }) {
+			return previous
+		}
+		guard system.platform == .iPadOS else { return nil }
+		return systems
+			.filter { $0.platform == .iOS && $0.key.rank < system.key.rank }
+			.max { $0.key.rank < $1.key.rank }
+	}
+
+	/// The devices that ran the version before this one but can't run this one.
+	/// From iOS 13 on, iPads are left to iPadOS, so one that stopped at iOS 12 shows under iPadOS 13 alone.
+	func devices(droppedBy system: OperatingSystem) -> [Device] {
+		guard let previous = previousVersion(of: system) else { return [] }
+		let current = Set(devices(supporting: system).map(\.id))
+		return devices(supporting: previous).filter { device in
+			guard !current.contains(device.id) else { return false }
+			switch system.platform {
+				case .iOS:
+					return system.key.major < 13 || device.deviceCategory != .ipad
+				case .iPadOS:
+					return device.deviceCategory == .ipad
+				case .macOS, .watchOS, .visionOS:
+					return true
+			}
+		}
+	}
+
 	/// One supported range per product family (for example, "iPhone 14 Pro and later").
 	nonisolated struct SupportedFamily: Identifiable, Hashable, Sendable {
 		let id: String
