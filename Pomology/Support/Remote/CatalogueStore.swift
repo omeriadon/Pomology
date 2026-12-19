@@ -62,6 +62,8 @@ import WidgetKit
 	private var showsFailure = false
 	private var hasShownNewerApp = false
 	private var running: Task<Void, Never>?
+	/// What was chosen before the download someone asked for, put back if they cancel it.
+	private var selectionBeforeRequest: CatalogueFiles.Selection?
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
 
 	private init() {
@@ -128,17 +130,22 @@ import WidgetKit
 		manifest?.collections.filter { !$0.required } ?? []
 	}
 
-	/// Whether the update banner is up: only for work someone asked for outside the chooser, or a failure worth saying.
+	/// Whether something is downloading outside the chooser, which shows its own progress. Its progress sits at the top of the screen.
+	var isDownloading: Bool {
+		guard !showsChooser, case .working = phase else { return false }
+		return true
+	}
+
+	/// Whether the update banner is up: only for a download that's finished, or a failure worth saying.
 	var showsBanner: Bool {
 		switch phase {
-			case .idle, .checking: false
-			case .working, .finished: isRequested && !showsChooser
+			case .idle, .checking, .working: false
+			case .finished: isRequested && !showsChooser
 			case .failed: showsFailure && !showsChooser
 			case .needsNewerApp: true
 		}
 	}
 
-	var lastChecked: Date? { state?.checked }
 	var lastUpdated: Date? { state?.updated }
 	/// The commit the data comes from, shortened as GitHub shows it.
 	var commit: String? { state?.manifest.map { String($0.commit.prefix(7)) } }
@@ -177,6 +184,9 @@ import WidgetKit
 	func choose(_ selection: CatalogueFiles.Selection) {
 		var normalized = selection
 		normalized.offlinePhotos = normalized.collections
+		if !isRequested {
+			selectionBeforeRequest = self.selection
+		}
 		self.selection = normalized
 		try? CatalogueFiles.writeSelection(normalized)
 		refresh(requested: true)
@@ -268,12 +278,21 @@ import WidgetKit
 						CatalogueStore.shared.show(progress)
 					}
 				}
+				try await CatalogueSync.shared.syncOfflineModels(used) { progress in
+					Task { @MainActor in
+						CatalogueStore.shared.show(progress)
+					}
+				}
 				lastError = nil
 				needsNewerApp = false
 				isOffline = false
 				if selection == used {
 					finish(with: changes)
 				}
+			} catch where Self.isCancellation(error) {
+				// Cancelled on purpose: cancelDownload() has already put things back, so there's nothing to say.
+				isRequested = false
+				return
 			} catch RemoteCatalogue.RemoteError.newerSchema {
 				state = CatalogueFiles.readState()
 				needsNewerApp = true
@@ -325,8 +344,32 @@ import WidgetKit
 		}
 	}
 
+	/// Stops whatever is downloading or checking now. A download someone asked for is taken back: the selection goes back to
+	/// what it was before, so nothing they cancelled keeps downloading on the next launch.
+	func cancelDownload() {
+		guard isBusy else { return }
+		running?.cancel()
+		if isRequested, let previous = selectionBeforeRequest {
+			selection = previous
+			try? CatalogueFiles.writeSelection(previous)
+			if previous.isEmpty {
+				showsChooser = true
+			}
+		}
+		selectionBeforeRequest = nil
+		isRequested = false
+		phase = .idle
+		updateUsage()
+	}
+
+	private static func isCancellation(_ error: any Error) -> Bool {
+		if error is CancellationError { return true }
+		return (error as? URLError)?.code == .cancelled
+	}
+
 	private func finish(with changes: CatalogueFiles.State.Changes) {
 		let shown = isRequested
+		selectionBeforeRequest = nil
 		isRequested = false
 		if showsChooser, !selection.isEmpty {
 			showsChooser = false

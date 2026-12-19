@@ -205,9 +205,30 @@ private struct CatalogueDownloadsHost: ViewModifier {
 	}
 #endif
 
+// MARK: Progress
+
+/// The progress of a download, for the bottom of the Downloads sheet. It slides up into place while something downloads and back down when it's done.
+struct CatalogueProgressInset: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+	private var store: CatalogueStore { .shared }
+
+	var body: some View {
+		ZStack {
+			if store.isDownloading {
+				CatalogueBannerContent(phase: store.phase, onCancel: { store.cancelDownload() })
+					.padding(.vertical, 6)
+					.transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+			}
+		}
+		.frame(maxWidth: .infinity)
+		.animation(.spring(duration: 0.55, bounce: 0.32), value: store.isDownloading)
+	}
+}
+
 // MARK: Banner
 
-/// Floats over the top of the window while a download someone asked for runs, then says it's done.
+/// Floats over the top of the window once a download someone asked for is done, or when an update failed for a reason other than being offline.
 /// It also says when an update failed for a reason other than being offline. A tap opens Downloads, which grows out of the banner.
 struct CatalogueUpdateBanner: View {
 	@Default(.haptics) private var haptics
@@ -244,7 +265,8 @@ struct CatalogueUpdateBanner: View {
 /// The glass capsule itself: the ring, what's happening, and how far it's got.
 private struct CatalogueBannerContent: View {
 	let phase: CatalogueStore.Phase
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	/// Shown while something downloads, so it can be stopped.
+	var onCancel: (() -> Void)?
 
 	var body: some View {
 		HStack(spacing: 12) {
@@ -277,44 +299,29 @@ private struct CatalogueBannerContent: View {
 					.foregroundStyle(.tertiary)
 					.accessibilityHidden(true)
 			}
+
+			if let onCancel, phase.isBusy {
+				Button(role: .cancel) {
+					onCancel()
+				} label: {
+					Image(systemName: "xmark")
+						.font(.caption.weight(.bold))
+				}
+				.buttonStyle(.glass)
+				.buttonBorderShape(.circle)
+				.controlSize(.small)
+				.accessibilityLabel("Cancel download")
+			}
 		}
 		.animation(.smooth, value: phase)
 		.padding(.leading, 8)
 		.padding(.trailing, 16)
 		.padding(.vertical, 8)
 		.frame(maxWidth: 440)
-		.background {
-			if phase.isBusy, !reduceMotion {
-				CatalogueShimmer()
-					.clipShape(.capsule)
-			}
-		}
 		.glassEffect(.regular.tint(phase.tint.opacity(0.22)).interactive(), in: .capsule)
 		.shadow(color: phase.tint.opacity(0.25), radius: 18, y: 6)
 		.padding(.horizontal, 16)
 		.tint(phase.tint)
-	}
-}
-
-/// A soft band of light that sweeps across while something downloads.
-struct CatalogueShimmer: View {
-	var body: some View {
-		TimelineView(.animation) { context in
-			let cycle = 2.2
-			let progress = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: cycle) / cycle
-			GeometryReader { proxy in
-				LinearGradient(
-					colors: [.clear, .white.opacity(0.22), .clear],
-					startPoint: .leading,
-					endPoint: .trailing
-				)
-				.frame(width: proxy.size.width * 0.45)
-				.offset(x: (proxy.size.width * 1.45) * progress - proxy.size.width * 0.45)
-				.blendMode(.plusLighter)
-			}
-		}
-		.allowsHitTesting(false)
-		.accessibilityHidden(true)
 	}
 }
 
@@ -422,6 +429,7 @@ extension CatalogueStore.Phase {
 					case .extracting: "shippingbox"
 					case .checking: "checkmark.shield"
 					case .photos: "photo"
+					case .models: "cube"
 				}
 			case let .finished(changes): changes.newDevices.isEmpty ? "checkmark" : "sparkles"
 			case .failed: "exclamationmark"
@@ -446,6 +454,7 @@ extension CatalogueStore.Phase {
 					case .extracting: "Extracting"
 					case .checking: "Checking the new data"
 					case .photos: "Downloading content"
+					case .models: "Downloading 3D models"
 				}
 			case .finished: "Download complete"
 			case .failed: "Couldn't update the catalogue"
@@ -482,7 +491,7 @@ extension CatalogueFiles.State.Changes {
 	/// One line on what a download brought, leading with new devices.
 	var summary: String {
 		if isEmpty {
-			return "Everything you chose is on this device"
+			return "Everything you chose is downloaded"
 		}
 		switch newDevices.count {
 			case 0:

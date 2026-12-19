@@ -61,12 +61,19 @@ nonisolated enum RemoteCatalogue {
 			let bytes: Int
 		}
 
+		struct Models: Codable, Equatable, Sendable {
+			let index: String
+			let count: Int
+			let bytes: Int
+		}
+
 		let format: Int
 		let schema: Int
 		let commit: String
 		let generated: String
 		let data: DataFiles
 		let images: Images
+		let models: Models?
 		let collections: [Collection]
 
 		var generatedDate: Date? {
@@ -86,6 +93,11 @@ nonisolated enum RemoteCatalogue {
 			let bytes: Int
 		}
 
+		struct Models: Codable, Equatable, Hashable, Sendable {
+			let count: Int
+			let bytes: Int
+		}
+
 		let id: String
 		let title: String
 		/// The heading it's listed under, such as Devices or Wallpapers.
@@ -95,6 +107,7 @@ nonisolated enum RemoteCatalogue {
 		let required: Bool
 		let data: Amount
 		let photos: Photos
+		let models: Models?
 	}
 
 	/// One file of the catalogue's data.
@@ -146,6 +159,20 @@ nonisolated enum RemoteCatalogue {
 	struct ImageIndex: Codable, Sendable {
 		let commit: String
 		let images: [ImageEntry]
+	}
+
+	/// One 3D model file.
+	struct ModelEntry: Codable, Hashable, Sendable {
+		let asset: String
+		let collection: String
+		let hash: String
+		let size: Int
+		let ext: String
+	}
+
+	struct ModelIndex: Codable, Sendable {
+		let commit: String
+		let models: [ModelEntry]
 	}
 
 	/// Every data file in one download. It's a line of JSON naming each file, then their bytes back to back, deflated.

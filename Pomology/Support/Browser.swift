@@ -17,6 +17,8 @@ nonisolated enum Route: Hashable, Codable {
 	case betaTimeline(String)
 	/// The glossary of Apple terms.
 	case glossary
+	/// One glossary term, with its definition on its own page.
+	case glossaryTerm(String)
 	/// Stock wallpapers for devices and operating systems.
 	case wallpapers
 	/// The list of utilities.
@@ -41,6 +43,7 @@ extension Route {
 			case .betas: "root.betas"
 			case let .betaTimeline(id): "betas.\(id)"
 			case .glossary: "root.glossary"
+			case let .glossaryTerm(id): "glossary.\(id)"
 			case .wallpapers: "root.wallpapers"
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
@@ -514,9 +517,9 @@ final class Browser {
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.wallpapers, .wallpapers):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.wallpapers, .wallpapers):
 				return true
 			default:
 				return false
@@ -558,7 +561,7 @@ final class Browser {
 				#else
 					return current == .more ? nil : .more
 				#endif
-			case .glossary:
+			case .glossary, .glossaryTerm:
 				#if os(macOS)
 					return current == .glossary ? nil : .glossary
 				#else

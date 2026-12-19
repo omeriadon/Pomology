@@ -40,7 +40,7 @@ enum AppBridge {
 	}
 }
 
-/// Puts the catalogue in Spotlight, so Siri can find devices, chips, systems and events by what they are.
+/// Puts the catalogue in Spotlight, so Siri can find devices, chips, parts, systems, events and betas by what they are.
 nonisolated enum CatalogueIndexer {
 	private static let versionKey = "spotlightIndexVersion"
 
@@ -65,6 +65,9 @@ nonisolated enum CatalogueIndexer {
 		try await index.indexAppEntities(catalogue.parts(.chip).map(ChipEntity.init))
 		try await index.indexAppEntities(catalogue.systems.map(OperatingSystemEntity.init))
 		try await index.indexAppEntities(EventEntity.all(in: catalogue))
+		try await index.indexAppEntities(PartEntity.all(in: catalogue))
+		try await index.indexAppEntities(catalogue.betaTimelines.map(BetaTimelineEntity.init))
+		try await index.indexAppEntities(GlossaryTermEntity.all(in: catalogue))
 	}
 
 	/// The app's version and when its code was built, which is what the catalogue inside it goes with.

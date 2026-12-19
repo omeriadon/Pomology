@@ -2,7 +2,7 @@ import AppIntents
 import CoreSpotlight
 import Foundation
 
-private nonisolated func matches(_ text: String, _ query: String) -> Bool {
+nonisolated func matches(_ text: String, _ query: String) -> Bool {
 	let tokens = query.split(whereSeparator: \.isWhitespace)
 	return !tokens.isEmpty && tokens.allSatisfy { text.localizedStandardContains($0) }
 }
@@ -233,6 +233,145 @@ nonisolated struct EventQuery: EntityStringQuery, IndexedEntityQuery {
 
 	func suggestedEntities() async throws -> [EventEntity] {
 		EventEntity.all(in: .bundled)
+	}
+
+	func reindexEntities(for identifiers: [String], indexDescription _: CSSearchableIndexDescription) async throws {
+		try await CSSearchableIndex(name: CatalogueIndexer.indexName).indexAppEntities(entities(for: identifiers))
+	}
+
+	func reindexAllEntities(indexDescription _: CSSearchableIndexDescription) async throws {
+		try await CatalogueIndexer.indexAll()
+	}
+}
+
+// MARK: Part
+
+/// A part that isn't a chip, such as a watch band, Magic Keyboard, Apple Pencil, AirTag, display or modem.
+struct PartEntity: IndexedEntity {
+	static let typeDisplayRepresentation: TypeDisplayRepresentation = "Apple Part"
+	static let defaultQuery = PartQuery()
+
+	/// Every kind of part except chips, which have their own `ChipEntity`.
+	static let indexedKinds: [Part.Kind] = Part.Kind.allCases.filter { $0 != .chip }
+
+	let id: String
+
+	@EntityProperty(title: "Name", description: "The part's name, such as Sport Band, Magic Keyboard or AirTag.")
+	var name: String
+
+	@EntityProperty(title: "Kind", description: "What kind of part it is, such as Watch Bands, Apple Pencils, AirTags, Displays or Modems.")
+	var kind: String
+
+	@EntityProperty(title: "Summary", description: "A short description of what the part is.")
+	var summary: String
+
+	@EntityProperty(title: "Release Date", description: "The day it went on sale in Australia, for parts sold on their own. Empty when the catalogue doesn't know.")
+	var releaseDate: Date?
+
+	private let symbol: String
+
+	var displayRepresentation: DisplayRepresentation {
+		DisplayRepresentation(title: "\(name)", subtitle: "\(kind)", image: .init(systemName: symbol))
+	}
+
+	init(_ part: Part) {
+		id = part.id
+		symbol = part.type.symbol
+		name = part.name
+		kind = part.type.title
+		summary = part.summary
+		releaseDate = CatalogueDates.date(part.released)
+	}
+
+	static func all(in catalogue: Catalogue) -> [PartEntity] {
+		catalogue.parts(in: indexedKinds).map(PartEntity.init)
+	}
+
+	var attributeSet: CSSearchableItemAttributeSet {
+		let attributes = CSSearchableItemAttributeSet()
+		attributes.keywords = [name, kind, "Apple part", "accessory"]
+		attributes.contentDescription = summary
+		return attributes
+	}
+}
+
+nonisolated struct PartQuery: EntityStringQuery, IndexedEntityQuery {
+	func entities(for identifiers: [String]) async throws -> [PartEntity] {
+		let catalogue = Catalogue.bundled
+		return identifiers.compactMap { id in
+			catalogue.parts[id].flatMap { part in PartEntity.indexedKinds.contains(part.type) ? PartEntity(part) : nil }
+		}
+	}
+
+	func entities(matching string: String) async throws -> [PartEntity] {
+		PartEntity.all(in: .bundled).filter { matches("\($0.name) \($0.kind)", string) }
+	}
+
+	func suggestedEntities() async throws -> [PartEntity] {
+		PartEntity.all(in: .bundled)
+	}
+
+	func reindexEntities(for identifiers: [String], indexDescription _: CSSearchableIndexDescription) async throws {
+		try await CSSearchableIndex(name: CatalogueIndexer.indexName).indexAppEntities(entities(for: identifiers))
+	}
+
+	func reindexAllEntities(indexDescription _: CSSearchableIndexDescription) async throws {
+		try await CatalogueIndexer.indexAll()
+	}
+}
+
+// MARK: Beta timeline
+
+/// Every beta, release candidate and release of one update of one platform, such as iOS 27.4.
+struct BetaTimelineEntity: IndexedEntity {
+	static let typeDisplayRepresentation: TypeDisplayRepresentation = "Apple Beta"
+	static let defaultQuery = BetaTimelineQuery()
+
+	let id: String
+
+	@EntityProperty(title: "Name", description: "The platform and version of the update, such as iOS 27.4 or macOS 26.")
+	var name: String
+
+	@EntityProperty(title: "Platform", description: "Which Apple platform it's for: iOS, iPadOS, macOS, watchOS, tvOS or visionOS.")
+	var platform: String
+
+	@EntityProperty(title: "Latest Build", description: "The newest build Apple has released, such as Beta 2 or Release. Empty when nothing has come out yet.")
+	var latestBuild: String?
+
+	@EntityProperty(title: "Expected", description: "True when nothing in it has come out yet, so every build is only a prediction.")
+	var isExpected: Bool
+
+	var displayRepresentation: DisplayRepresentation {
+		DisplayRepresentation(title: "\(name)", subtitle: "\(platform) beta", image: .init(systemName: "hammer"))
+	}
+
+	init(_ timeline: BetaTimeline) {
+		id = timeline.id
+		name = timeline.title
+		platform = timeline.platform.rawValue
+		latestBuild = timeline.isPredicted ? nil : timeline.latest?.title
+		isExpected = timeline.isPredicted
+	}
+
+	var attributeSet: CSSearchableItemAttributeSet {
+		let attributes = CSSearchableItemAttributeSet()
+		attributes.keywords = [name, platform, "\(name) beta", "\(platform) beta", "beta"]
+		return attributes
+	}
+}
+
+nonisolated struct BetaTimelineQuery: EntityStringQuery, IndexedEntityQuery {
+	func entities(for identifiers: [String]) async throws -> [BetaTimelineEntity] {
+		let catalogue = Catalogue.bundled
+		return identifiers.compactMap { catalogue.betaTimeline($0).map(BetaTimelineEntity.init) }
+	}
+
+	func entities(matching string: String) async throws -> [BetaTimelineEntity] {
+		Catalogue.bundled.betaTimelines.filter { matches("\($0.title) beta", string) }.map(BetaTimelineEntity.init)
+	}
+
+	func suggestedEntities() async throws -> [BetaTimelineEntity] {
+		Catalogue.bundled.betaTimelines.map(BetaTimelineEntity.init)
 	}
 
 	func reindexEntities(for identifiers: [String], indexDescription _: CSSearchableIndexDescription) async throws {

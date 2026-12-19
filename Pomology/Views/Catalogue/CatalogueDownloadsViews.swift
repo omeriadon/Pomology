@@ -212,6 +212,14 @@ private struct CatalogueDownloadingOverlay: View {
 					.font(.callout)
 					.foregroundStyle(.white.opacity(0.85))
 					.monospacedDigit()
+
+				Button("Cancel", role: .cancel) {
+					CatalogueStore.shared.cancelDownload()
+				}
+				.buttonStyle(.glass)
+				.controlSize(.large)
+				.foregroundStyle(.white)
+				.padding(.top, 8)
 			}
 			.padding(32)
 			.accessibilityElement(children: .combine)
@@ -297,11 +305,13 @@ private struct CatalogueChooserBar: View {
 struct CatalogueEstimate {
 	let data: Int64
 	let photos: Int64
+	let models: Int64
 
 	init(selection: CatalogueFiles.Selection, manifest: RemoteCatalogue.Manifest?) {
 		guard let manifest, !selection.isEmpty else {
 			data = 0
 			photos = 0
+			models = 0
 			return
 		}
 		let chosen = manifest.collections.filter { $0.required || selection.collections.contains($0.id) }
@@ -311,9 +321,12 @@ struct CatalogueEstimate {
 		photos = Int64(manifest.collections
 			.filter { selection.collections.contains($0.id) }
 			.reduce(0) { $0 + $1.photos.bytes })
+		models = Int64(manifest.collections
+			.filter { selection.collections.contains($0.id) }
+			.reduce(0) { $0 + ($1.models?.bytes ?? 0) })
 	}
 
-	var total: Int64 { data + photos }
+	var total: Int64 { data + photos + models }
 }
 
 // MARK: Rows
@@ -389,6 +402,8 @@ struct CatalogueCollectionRow: View {
 					.resizable()
 					.scaledToFit()
 					.frame(width: 20, height: 20)
+			case "models":
+				Image("spatial")
 			case "systems":
 				Image(systemName: "app")
 			case "wallpapers-system":
@@ -401,16 +416,16 @@ struct CatalogueCollectionRow: View {
 
 	private var detail: String {
 		if let onDevice, onDevice > 0 {
-			return "\(onDevice.formattedSize) on this device"
+			return onDevice.formattedSize
 		}
-		return Int64(collection.data.bytes + collection.photos.bytes).formattedSize
+		return Int64(collection.data.bytes + collection.photos.bytes + (collection.models?.bytes ?? 0)).formattedSize
 	}
 }
 
 // MARK: Downloads
 
-/// Where the downloads are managed: each collection with its size on this device, to add or remove,
-/// plus the photo cache and a check for updates.
+/// Where the downloads are managed: each collection with its size on this device, to add or remove.
+/// Updates arrive on their own, so there's nothing to check by hand.
 struct CatalogueDownloadsSheet: View {
 	@Environment(\.dismiss) private var dismiss
 
@@ -419,11 +434,6 @@ struct CatalogueDownloadsSheet: View {
 	var body: some View {
 		NavigationStack {
 			List {
-				Section {
-					CatalogueStatusHeader()
-				}
-				.listRowBackground(Color.clear)
-
 				ForEach(CatalogueGroup.groups(of: store.collections)) { group in
 					Section(group.title) {
 						ForEach(group.collections) { collection in
@@ -444,6 +454,9 @@ struct CatalogueDownloadsSheet: View {
 			}
 			.scrollContentBackground(.hidden)
 			.scrollEdgeEffectStyle(.soft, for: .all)
+			.safeAreaInset(edge: .bottom, spacing: 0) {
+				CatalogueProgressInset()
+			}
 			.navigationTitle("Downloads")
 			.toolbarTitleDisplayMode(.inline)
 			.toolbar {
@@ -483,163 +496,6 @@ struct CatalogueDownloadsSheet: View {
 			}
 		}
 		.animation(.smooth, value: store.usage)
-	}
-}
-
-/// The card at the top of Downloads: how things stand, and a button to check now.
-/// Its height never depends on what it says, so the list below stays still while a check runs.
-private struct CatalogueStatusHeader: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-	@Environment(\.dynamicTypeSize) private var dynamicTypeSize
-	@ScaledMetric(relativeTo: .title) private var ringSize = 60.0
-	/// What's on screen, which trails the store so a quick check doesn't flash past.
-	@State private var shownPhase: CatalogueStore.Phase?
-	@State private var busySince = ContinuousClock.now
-
-	private var store: CatalogueStore { .shared }
-
-	/// When nothing is running, it still says how things stand.
-	private var currentPhase: CatalogueStore.Phase {
-		switch store.phase {
-			case .idle:
-				if store.needsNewerApp {
-					.needsNewerApp
-				} else if let error = store.lastError {
-					.failed(error)
-				} else {
-					.finished(CatalogueFiles.State.Changes())
-				}
-			default:
-				store.phase
-		}
-	}
-
-	private var phase: CatalogueStore.Phase { shownPhase ?? currentPhase }
-
-	var body: some View {
-		VStack(spacing: 16) {
-			HStack(spacing: 16) {
-				CatalogueProgressRing(phase: phase, lineWidth: 5)
-					.font(.system(size: ringSize * 0.36, weight: .bold))
-					.frame(width: ringSize, height: ringSize)
-				status
-			}
-			checkButton
-		}
-		.padding(16)
-		.background(.fill.quaternary, in: .rect(cornerRadius: 26, style: .continuous))
-		.animation(.smooth(duration: 0.35), value: phase)
-		.listRowInsets(EdgeInsets())
-		.task(id: currentPhase) { await showCurrentPhase() }
-	}
-
-	/// The hidden text holds room for the longest wording, and the real text is centred in it.
-	private var status: some View {
-		VStack(alignment: .leading, spacing: 3) {
-			Text(verbatim: " ")
-				.font(.headline)
-			Text(verbatim: " ")
-				.font(.footnote)
-				.lineLimit(detailLines, reservesSpace: true)
-		}
-		.frame(maxWidth: .infinity, alignment: .leading)
-		.hidden()
-		.overlay(alignment: .leading) {
-			ZStack(alignment: .leading) {
-				VStack(alignment: .leading, spacing: 3) {
-					Text(title)
-						.font(.headline)
-						.lineLimit(1)
-						.minimumScaleFactor(0.6)
-					Text(detail)
-						.font(.footnote)
-						.foregroundStyle(.secondary)
-						.lineLimit(detailLines)
-						.minimumScaleFactor(0.8)
-						.monospacedDigit()
-						.contentTransition(reduceMotion ? .opacity : .numericText(value: phase.fraction ?? 0))
-				}
-				.id(title)
-				.transition(swap)
-			}
-		}
-		.accessibilityElement(children: .ignore)
-		.accessibilityLabel("\(title). \(detail)")
-	}
-
-	/// It fills the width, so a change of wording can't resize it. It isn't disabled while busy, because that greys the glass abruptly.
-	private var checkButton: some View {
-		Button {
-			guard !phase.isBusy, !store.isBusy else { return }
-			store.refresh(requested: true)
-		} label: {
-			ZStack {
-				Label(buttonTitle, systemImage: "arrow.clockwise")
-					.id(buttonTitle)
-					.transition(swap)
-			}
-			.font(.body.weight(.semibold))
-			.lineLimit(1)
-			.foregroundStyle(Color.onAccent)
-			.opacity(phase.isBusy ? 0.6 : 1)
-			.frame(maxWidth: .infinity)
-		}
-		.buttonStyle(.glassProminent)
-		.controlSize(.large)
-		.tint(.appAccent)
-		.allowsHitTesting(!phase.isBusy)
-		.accessibilityLabel(buttonTitle)
-	}
-
-	private var swap: AnyTransition {
-		reduceMotion ? .opacity : AnyTransition(.blurReplace)
-	}
-
-	private var detailLines: Int { dynamicTypeSize.isAccessibilitySize ? 4 : 2 }
-
-	/// Keeps a check on screen long enough to read, then shows how it went.
-	private func showCurrentPhase() async {
-		let next = currentPhase
-		let wasBusy = shownPhase?.isBusy == true
-		if wasBusy, !next.isBusy {
-			try? await Task.sleep(until: busySince + .seconds(0.8), clock: .continuous)
-			guard !Task.isCancelled else { return }
-		} else if !wasBusy, next.isBusy {
-			busySince = .now
-		}
-		shownPhase = next
-	}
-
-	/// Nothing new came, so the result of a check reads the same as resting.
-	private var isUpToDate: Bool {
-		if case let .finished(changes) = phase { changes.isEmpty } else { false }
-	}
-
-	private var title: String {
-		if isUpToDate {
-			return "Up to date"
-		}
-		if case .failed = phase {
-			return "Couldn't update"
-		}
-		return phase.title
-	}
-
-	private var detail: String {
-		guard isUpToDate else { return phase.detail }
-		guard let checked = store.lastChecked else {
-			return "Pomology hasn't checked for updates yet"
-		}
-		return "Checked \(checked.formatted(.relative(presentation: .named)))"
-	}
-
-	private var buttonTitle: String {
-		switch phase {
-			case .checking: "Checking"
-			case .working: "Updating"
-			case .failed: "Try Again"
-			default: "Check for Updates"
-		}
 	}
 }
 

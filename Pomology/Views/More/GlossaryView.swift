@@ -1,11 +1,9 @@
 import SwiftUI
 
-/// Every glossary term, A to Z. Tap one to open its definition in place, which works at any width.
+/// Every glossary term, A to Z. Tap one to open its own page with its definition.
 struct GlossaryView: View {
 	@Environment(\.catalogue) private var catalogue
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@State private var query = ""
-	@State private var opened: Set<String> = []
 
 	private var tokens: [String] { query.split(separator: " ").map(String.init) }
 
@@ -27,7 +25,9 @@ struct GlossaryView: View {
 			ForEach(pages) { page in
 				Section {
 					ForEach(page.terms) { term in
-						GlossaryRow(term: term, isOpen: isOpen(term), toggle: { toggle(term) })
+						RouteLink(route: .glossaryTerm(term.id)) {
+							GlossaryRow(term: term, showsDefinition: !tokens.isEmpty)
+						}
 					}
 				} header: {
 					Text(page.letter)
@@ -62,56 +62,26 @@ struct GlossaryView: View {
 			.requiresCatalogue(["glossary"], title: "Glossary")
 			.toolbarTitleView("Glossary")
 	}
-
-	/// While searching, every match shows its definition, so a search reads as an answer.
-	private func isOpen(_ term: GlossaryTerm) -> Bool {
-		!tokens.isEmpty || opened.contains(term.id)
-	}
-
-	private func toggle(_ term: GlossaryTerm) {
-		withAnimation(reduceMotion ? nil : .smooth(duration: 0.25)) {
-			if opened.contains(term.id) { opened.remove(term.id) } else { opened.insert(term.id) }
-		}
-	}
 }
 
 private struct GlossaryRow: View {
 	let term: GlossaryTerm
-	let isOpen: Bool
-	let toggle: () -> Void
+	/// Searches show the start of each definition, so a match reads as an answer.
+	let showsDefinition: Bool
 
 	var body: some View {
-		Button(action: toggle) {
-			VStack(alignment: .leading, spacing: 6) {
-				HStack(alignment: .firstTextBaseline) {
-					Text(term.term)
-						.font(.headline)
-						.foregroundStyle(.primary)
-					Spacer(minLength: 8)
-					Image(systemName: "chevron.down")
-						.font(.footnote.weight(.semibold))
-						.foregroundStyle(.tertiary)
-						.rotationEffect(.degrees(isOpen ? 180 : 0))
-						.accessibilityHidden(true)
-				}
-				if let aka = term.aka, isOpen {
-					Text("Also known as \(aka)")
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-				}
-				if isOpen {
-					Text(term.definition)
-						.font(.body)
-						.foregroundStyle(.secondary)
-						.multilineTextAlignment(.leading)
-						.fixedSize(horizontal: false, vertical: true)
-				}
+		VStack(alignment: .leading, spacing: 6) {
+			Text(term.term)
+				.font(.system(.headline, design: .serif))
+				.foregroundStyle(.primary)
+			if showsDefinition {
+				Text(term.definition)
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
+					.lineLimit(2)
 			}
-			.frame(maxWidth: .infinity, alignment: .leading)
-			.contentShape(Rectangle())
 		}
-		.buttonStyle(.plain)
-		.accessibilityValue(isOpen ? "Expanded" : "Collapsed")
-		.accessibilityHint(isOpen ? "Hides the definition" : "Shows the definition")
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.contentShape(Rectangle())
 	}
 }

@@ -234,19 +234,6 @@ final class PushManager {
 			refreshActiveEventIDs()
 		}
 
-		#if DEBUG
-			/// Starts or updates a sample Live Activity locally so the UI can be tested without APNs keys.
-			func startSampleLiveActivity() async {
-				await startLiveActivity(for: ConfirmedEvent.samples[0])
-			}
-
-			func endAllSampleLiveActivities() async {
-				for sample in ConfirmedEvent.samples {
-					await endLiveActivity(for: sample.id)
-				}
-			}
-		#endif
-
 		private func observeLiveActivities() {
 			refreshActiveEventIDs()
 			for activity in Activity<EventActivityAttributes>.activities {

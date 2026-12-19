@@ -81,7 +81,7 @@ private struct NavigationKeeper: View {
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
 					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
-					case .glossary?: browser.reveal(.glossary)
+					case .glossary?, .glossaryTerm(_)?: browser.reveal(.glossary)
 					case .wallpapers?: browser.reveal(.wallpapers)
 					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
@@ -570,6 +570,8 @@ struct DestinationView: View {
 				}
 			case .glossary:
 				GlossaryView()
+			case let .glossaryTerm(id):
+				if let term = catalogue.glossaryTerm(id) { GlossaryTermView(term: term) } else { missing }
 			case .wallpapers:
 				WallpapersView()
 			case .utilities:

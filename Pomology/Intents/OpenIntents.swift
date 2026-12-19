@@ -58,3 +58,31 @@ struct OpenEventIntent: OpenIntent {
 		return .result()
 	}
 }
+
+struct OpenPartIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Part"
+	static let description = IntentDescription("Opens a part's page in Pomology.")
+
+	@Parameter(title: "Part", description: "The part to open.")
+	var target: PartEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.part(target.id))
+		return .result()
+	}
+}
+
+struct OpenBetaTimelineIntent: OpenIntent {
+	static let title: LocalizedStringResource = "Open Beta"
+	static let description = IntentDescription("Opens an operating system update's betas in Pomology.")
+
+	@Parameter(title: "Beta", description: "The update whose betas to open.")
+	var target: BetaTimelineEntity
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.open(.betaTimeline(target.id))
+		return .result()
+	}
+}

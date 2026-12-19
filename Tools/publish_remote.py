@@ -9,7 +9,8 @@ only what changed since it last looked:
   what it already has, so the difference is exactly the files to fetch.
 - `pack/<sha256>.bin` is every data file in one deflated file, for a first launch or a big change.
 - `index/images-<sha256>.json` maps every photo's asset name to its hash.
-- `objects/<git blob hash>` is one data file or full photo.
+- `index/models-<sha256>.json` maps every 3D model's asset name to its hash.
+- `objects/<git blob hash>` is one data file, full photo, or 3D model.
 - `thumbs/<git blob hash>.heic` is a small copy of a large photo, for lists and grids.
 
 Everything but the manifest is named after its own hash, so it never changes once uploaded and can
@@ -36,9 +37,11 @@ import zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = "Assets/Data"
 ASSETS = "Assets/Photos"
+MODELS = "Assets/Models"
 DARK_SUFFIX = "~dark"
 SWIFT_CONSTANTS = "Pomology/Support/Remote/RemoteCatalogue.swift"
 IMAGE_EXTENSIONS = (".heic", ".jpg", ".jpeg", ".png")
+MODEL_EXTENSIONS = (".usdz",)
 # Lists and grids never draw a photo wider than this many pixels, so they use a copy this size.
 THUMB_PIXELS = 640
 # A photo smaller than this is already quick to fetch, so it gets no copy.
@@ -53,6 +56,8 @@ COLLECTIONS = [
 	 "data": ["properties.json"], "photos": []},
 	{"id": "devices", "title": "Devices", "group": "Devices", "symbol": "laptopcomputer.and.iphone",
 	 "data": ["Devices"], "photos": ["Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision"]},
+	{"id": "models", "title": "3D Models", "group": "Devices", "symbol": "spatial",
+	 "data": [], "photos": [], "models": ["Devices"]},
 	{"id": "accessories", "title": "Accessories", "group": "Parts", "symbol": "keyboard",
 	 "data": ["Parts/Accessories", "Parts/AirTags", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes"],
 	 "photos": ["Devices/Accessories", "Devices/AirTags", "Devices/Displays", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes"]},
@@ -80,11 +85,11 @@ COLLECTIONS = [
 
 
 def collection_for(path: str, kind: str) -> str:
-	"""The collection that holds a file, by its path inside `Assets/Data` or `Assets/Photos`."""
+	"""The collection that holds a file, by its path inside `Assets/Data`, `Assets/Photos`, or `Assets/Models`."""
 	best = None
 	length = -1
 	for collection in COLLECTIONS:
-		for prefix in collection[kind]:
+		for prefix in collection.get(kind, []):
 			if (path == prefix or path.startswith(prefix + "/")) and len(prefix) > length:
 				best = collection["id"]
 				length = len(prefix)
@@ -184,6 +189,28 @@ def images() -> list[dict]:
 	return result
 
 
+def models() -> list[dict]:
+	"""Every 3D model in `Assets/Models`, named by its path there without the extension."""
+	base = os.path.join(ROOT, MODELS)
+	if not os.path.isdir(base):
+		return []
+	found = {}
+	for folder, _, names in os.walk(base):
+		for name in names:
+			stem, extension = os.path.splitext(name)
+			if extension.lower() not in MODEL_EXTENSIONS:
+				continue
+			path = os.path.relpath(os.path.join(folder, name), ROOT)
+			asset = os.path.relpath(os.path.join(folder, stem), base)
+			if asset in found:
+				sys.exit(f"Two 3D models share the asset name {asset}: {found[asset]} and {path}")
+			found[asset] = path
+	return [
+		{"asset": asset, "collection": collection_for(asset, "models"), **file_entry(path)}
+		for asset, path in sorted(found.items())
+	]
+
+
 def has_sips() -> bool:
 	return shutil.which("sips") is not None
 
@@ -248,16 +275,20 @@ def previous_state(base: str | None) -> tuple[set, dict]:
 			if file:
 				objects.add(file["hash"])
 				thumbs[file["hash"]] = file.get("thumb")
+	if "models" in manifest:
+		models_index = fetch_json(base, manifest["models"]["index"]) or {"models": []}
+		objects.update(model["hash"] for model in models_index["models"])
 	return objects, thumbs
 
 
-def collection_summaries(files: list[dict], photos: list[dict]) -> list[dict]:
+def collection_summaries(files: list[dict], photos: list[dict], model_files: list[dict]) -> list[dict]:
 	"""Each collection with how much it holds, so the app can show sizes before anything downloads."""
 	summaries = []
 	for collection in COLLECTIONS:
 		ids = collection["id"]
 		data = [entry for entry in files if entry["collection"] == ids]
 		images = [image for image in photos if image["collection"] == ids]
+		col_models = [model for model in model_files if model["collection"] == ids]
 		summaries.append({
 			"id": ids,
 			"title": collection["title"],
@@ -268,6 +299,10 @@ def collection_summaries(files: list[dict], photos: list[dict]) -> list[dict]:
 			"photos": {
 				"count": len(images),
 				"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in images),
+			},
+			"models": {
+				"count": len(col_models),
+				"bytes": sum(model["size"] for model in col_models),
 			},
 		})
 	return summaries
@@ -336,6 +371,14 @@ def main() -> None:
 	images_index_name = f"index/images-{sha256(images_index)}.json"
 	write(out_dir, images_index_name, images_index)
 
+	model_files = models()
+	for model in model_files:
+		add_object(model)
+		del model["path"]
+	models_index = json.dumps({"commit": commit, "models": model_files}, separators=(",", ":"), sort_keys=True).encode()
+	models_index_name = f"index/models-{sha256(models_index)}.json"
+	write(out_dir, models_index_name, models_index)
+
 	manifest = {
 		"format": MANIFEST_FORMAT,
 		"schema": schema_version(),
@@ -353,14 +396,20 @@ def main() -> None:
 			"count": len(photos),
 			"bytes": sum(image["size"] + image.get("dark", {}).get("size", 0) for image in photos),
 		},
-		"collections": collection_summaries(files, photos),
+		"models": {
+			"index": models_index_name,
+			"count": len(model_files),
+			"bytes": sum(model["size"] for model in model_files),
+		},
+		"collections": collection_summaries(files, photos, model_files),
 	}
 	write(out_dir, "manifest.json", json.dumps(manifest, indent="\t").encode() + b"\n")
 
 	print(f"{len(files)} data files ({manifest['data']['bytes']:,} bytes), pack {len(pack):,} bytes")
 	print(f"{len(photos)} photos ({manifest['images']['bytes']:,} bytes), {made} new thumbnails")
+	print(f"{len(model_files)} 3D models ({manifest['models']['bytes']:,} bytes)")
 	print(f"{new_objects} new objects to upload ({new_bytes:,} bytes)")
-	print(f"index sizes: data {len(data_index):,}, images {len(images_index):,}")
+	print(f"index sizes: data {len(data_index):,}, images {len(images_index):,}, models {len(models_index):,}")
 
 
 if __name__ == "__main__":

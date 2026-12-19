@@ -327,17 +327,6 @@ private struct NotificationsSettingsSection: View {
 					Task { await push.requestAuthorization() }
 				}
 			}
-
-			#if DEBUG && os(iOS)
-				Button("Preview Live Activity") {
-					Task { await push.startSampleLiveActivity() }
-				}
-				if !push.activeEventIDs.isEmpty {
-					Button("End Preview Live Activity", role: .destructive) {
-						Task { await push.endAllSampleLiveActivities() }
-					}
-				}
-			#endif
 		} header: {
 			Text("Event Notifications")
 		} footer: {

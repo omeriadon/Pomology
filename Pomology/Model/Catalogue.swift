@@ -190,6 +190,7 @@ nonisolated struct Catalogue: Sendable {
 	func confirmedEvent(_ id: String) -> ConfirmedEvent? { confirmedEvents.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
+	func glossaryTerm(_ id: String) -> GlossaryTerm? { glossary.lazy.flatMap(\.terms).first { $0.id == id } }
 
 	/// The timelines of a system's updates, newest first, such as iOS 27.4 and 27.3 for iOS 27.
 	func betaTimelines(for system: OperatingSystem) -> [BetaTimeline] {

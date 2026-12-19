@@ -37,6 +37,8 @@ nonisolated struct SyncProgress: Equatable, Sendable {
 		case checking
 		/// Fetching photos to keep offline.
 		case photos
+		/// Fetching 3D models to keep offline.
+		case models
 	}
 
 	enum Unit: Equatable, Sendable {
@@ -143,6 +145,13 @@ actor CatalogueSync {
 			let data = try await published(manifest.images.index)
 			try data.write(to: CatalogueFiles.imageIndexURL, options: .atomic)
 		}
+		if let models = manifest.models {
+			let hasModelIndex = FileManager.default.fileExists(atPath: CatalogueFiles.modelIndexURL.path)
+			if previous?.modelIndex != models.index || !hasModelIndex {
+				let data = try await published(models.index)
+				try data.write(to: CatalogueFiles.modelIndexURL, options: .atomic)
+			}
+		}
 
 		if var state = previous,
 		   state.dataIndex == manifest.data.index,
@@ -152,6 +161,7 @@ actor CatalogueSync {
 			state.manifest = manifest
 			state.manifestTag = tag
 			state.imageIndex = manifest.images.index
+			state.modelIndex = manifest.models?.index
 			state.checked = .now
 			try CatalogueFiles.writeState(state)
 			return .upToDate(state)
@@ -201,6 +211,7 @@ actor CatalogueSync {
 			manifestTag: tag,
 			dataIndex: manifest.data.index,
 			imageIndex: manifest.images.index,
+			modelIndex: manifest.models?.index,
 			collections: collections,
 			files: files,
 			checked: .now,
@@ -318,6 +329,57 @@ actor CatalogueSync {
 				}
 			}
 			for _ in 0 ..< 6 {
+				startNext()
+			}
+			while let size = try await group.next() {
+				progress.completed += size
+				onProgress(progress)
+				startNext()
+			}
+		}
+	}
+
+	// MARK: 3D models kept offline
+
+	/// Downloads every 3D model of the chosen collections, and removes the ones no longer kept.
+	func syncOfflineModels(_ selection: CatalogueFiles.Selection, onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
+		let index = CatalogueFiles.modelIndex()
+		let files = index.models.values.filter { selection.collections.contains($0.collection) }
+		let keptNames = Set(files.map { CatalogueFiles.offlineModelURL(for: $0).lastPathComponent })
+		let present = Set((try? FileManager.default.contentsOfDirectory(atPath: CatalogueFiles.offlineModels.path)) ?? [])
+		for name in present.subtracting(keptNames) {
+			try? FileManager.default.removeItem(at: CatalogueFiles.offlineModels.appending(path: name))
+		}
+		var seen: Set<String> = []
+		let missing = files.filter { file in
+			let name = CatalogueFiles.offlineModelURL(for: file).lastPathComponent
+			return !present.contains(name) && seen.insert(name).inserted
+		}
+		guard !missing.isEmpty else { return }
+
+		var progress = SyncProgress(stage: .models, unit: .bytes, completed: 0, total: missing.reduce(0) { $0 + $1.size })
+		onProgress(progress)
+		let session = session
+		try await withThrowingTaskGroup(of: Int.self) { group in
+			var pending = missing[...]
+			func startNext() {
+				guard let file = pending.popFirst() else { return }
+				group.addTask {
+					let (temporary, response) = try await session.download(from: RemoteCatalogue.objectURL(file.hash))
+					guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+						throw RemoteCatalogue.RemoteError.server((response as? HTTPURLResponse)?.statusCode ?? 0)
+					}
+					let data = try Data(contentsOf: temporary, options: .mappedIfSafe)
+					guard RemoteCatalogue.blobHash(data) == file.hash else {
+						throw RemoteCatalogue.RemoteError.damaged
+					}
+					let destination = CatalogueFiles.offlineModelURL(for: file)
+					try? FileManager.default.removeItem(at: destination)
+					try FileManager.default.moveItem(at: temporary, to: destination)
+					return file.size
+				}
+			}
+			for _ in 0 ..< 4 {
 				startNext()
 			}
 			while let size = try await group.next() {

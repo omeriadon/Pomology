@@ -30,9 +30,17 @@ nonisolated enum CatalogueFiles {
 		return folder
 	}()
 
+	/// 3D models someone chose to keep offline.
+	static let offlineModels: URL = {
+		let folder = root.appending(path: "Models", directoryHint: .isDirectory)
+		try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+		return folder
+	}()
+
 	static var stateURL: URL { root.appending(path: "state.json") }
 	static var selectionURL: URL { root.appending(path: "selection.json") }
 	static var imageIndexURL: URL { root.appending(path: "images.json") }
+	static var modelIndexURL: URL { root.appending(path: "models.json") }
 	/// Downloaded data files, each in a folder named after its hash, so a new version never overwrites one in use.
 	static var objects: URL { root.appending(path: "objects", directoryHint: .isDirectory) }
 
@@ -105,6 +113,7 @@ nonisolated enum CatalogueFiles {
 		var manifestTag: String?
 		var dataIndex: String?
 		var imageIndex: String?
+		var modelIndex: String?
 		/// The collections the files below were downloaded for.
 		var collections: Set<String> = []
 		var files: [File] = []
@@ -205,7 +214,43 @@ nonisolated enum CatalogueFiles {
 		return nil
 	}
 
-	/// How much each collection takes on this device: its data plus the photos kept offline.
+	// MARK: 3D Models
+
+	/// Every 3D model by asset name, and the commit their list is from.
+	struct ModelIndex: Sendable {
+		let commit: String
+		let models: [String: RemoteCatalogue.ModelEntry]
+
+		static let empty = ModelIndex(commit: "", models: [:])
+	}
+
+	private nonisolated(unsafe) static var cachedModelIndex: (modified: Date, index: ModelIndex)?
+
+	/// The 3D model list from the last download. Empty until the app has fetched it once.
+	static func modelIndex() -> ModelIndex {
+		let modified = (try? modelIndexURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+		return indexLock.withLock {
+			if let cachedModelIndex, cachedModelIndex.modified == modified {
+				return cachedModelIndex.index
+			}
+			guard let data = try? Data(contentsOf: modelIndexURL),
+			      let decoded = try? JSONDecoder().decode(RemoteCatalogue.ModelIndex.self, from: data)
+			else {
+				return .empty
+			}
+			let models = Dictionary(decoded.models.map { ($0.asset, $0) }) { first, _ in first }
+			let index = ModelIndex(commit: decoded.commit, models: models)
+			cachedModelIndex = (modified, index)
+			return index
+		}
+	}
+
+	/// Where a 3D model kept offline lives.
+	static func offlineModelURL(for model: RemoteCatalogue.ModelEntry) -> URL {
+		offlineModels.appending(path: "\(model.hash).\(model.ext)")
+	}
+
+	/// How much each collection takes on this device: its data plus the photos and 3D models kept offline.
 	static func usage(state: State?) -> [String: Int64] {
 		var usage: [String: Int64] = [:]
 		for file in state?.files ?? [] {
@@ -219,6 +264,13 @@ nonisolated enum CatalogueFiles {
 				if let size = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize {
 					usage[entry.collection, default: 0] += Int64(size)
 				}
+			}
+		}
+		var seenModels: Set<String> = []
+		for entry in modelIndex().models.values where seenModels.insert("\(entry.collection)/\(entry.hash)").inserted {
+			let url = offlineModelURL(for: entry)
+			if let size = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize {
+				usage[entry.collection, default: 0] += Int64(size)
 			}
 		}
 		return usage
