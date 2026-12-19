@@ -9,5 +9,8 @@ struct PomologyWidgetsBundle: WidgetBundle {
 		SearchControl()
 		CompareControl()
 		IdentifyControl()
+		#if os(iOS)
+			EventLiveActivity()
+		#endif
 	}
 }

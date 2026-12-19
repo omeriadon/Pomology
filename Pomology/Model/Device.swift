@@ -24,6 +24,13 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 		case value, variant, note, evidence
 	}
 
+	init(value: JSONValue, variant: String? = nil, note: String? = nil, evidence: [Evidence]? = nil) {
+		self.value = value
+		self.variant = variant
+		self.note = note
+		self.evidence = evidence
+	}
+
 	init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
 		value = try container.decodeIfPresent(JSONValue.self, forKey: .value) ?? .null

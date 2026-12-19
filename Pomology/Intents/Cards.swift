@@ -212,6 +212,8 @@ private struct EventSnippetCard: View {
 		if let format = entity.format { facts.append(CardFact(label: "Format", value: format)) }
 		if let past = catalogue.event(entity.id) {
 			facts.append(CardFact(label: "Devices announced", value: String(past.devices.count)))
+		} else if let confirmed = catalogue.confirmedEvent(entity.id) {
+			facts.append(CardFact(label: "Status", value: confirmed.isLive() ? "Live now" : "Confirmed"))
 		} else if let upcoming = catalogue.upcomingEvent(entity.id) {
 			facts.append(CardFact(label: "Products expected", value: upcoming.products.map { String($0.count) } ?? "Unknown"))
 		}
@@ -219,7 +221,7 @@ private struct EventSnippetCard: View {
 	}
 
 	var body: some View {
-		let inviteAsset = Catalogue.bundled.event(entity.id)?.invite?.asset
+		let inviteAsset = Catalogue.bundled.event(entity.id)?.invite?.asset ?? Catalogue.bundled.confirmedEvent(entity.id)?.invite?.asset
 		Card(title: entity.title, subtitle: entity.isExpected ? "Expected, not announced by Apple" : entity.summary, facts: facts, isCompact: isCompact) {
 			if let inviteAsset {
 				Image(inviteAsset).resizable().scaledToFit().clipShape(.rect(cornerRadius: 10))

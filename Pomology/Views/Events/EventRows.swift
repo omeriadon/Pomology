@@ -103,10 +103,12 @@ struct EventTimelineRow: View {
 					.frame(maxHeight: .infinity)
 					.padding(.leading, Rail.line - 1)
 				switch row.kind {
-					case .events:
-						node(size: 11, style: AnyShapeStyle(.tint))
-						Text(row.span?.shortName ?? row.month.shortName)
+					case let .events(events):
+						let isLive = events.contains { $0.isLive() }
+						node(size: isLive ? 12 : 11, style: isLive ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
+						Text(isLive ? "LIVE" : (row.span?.shortName ?? row.month.shortName))
 							.font(.subheadline.bold())
+							.foregroundStyle(isLive ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
 							.padding(.leading, Rail.line + 12)
 					case .quiet:
 						node(size: 4, style: AnyShapeStyle(.tertiary))

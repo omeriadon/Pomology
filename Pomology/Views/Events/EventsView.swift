@@ -10,9 +10,16 @@ struct EventsView: View {
 	@State private var showsCalendar = false
 	/// Stands in for the catalogue's predictions in previews.
 	var sampleUpcoming: [UpcomingEvent]?
+	/// Stands in for the catalogue's confirmed/live events in previews.
+	var sampleConfirmed: [ConfirmedEvent]?
 
 	var body: some View {
-		let rows = TimelineRow.rows(past: catalogue.events, upcoming: sampleUpcoming ?? catalogue.upcomingEvents, today: .current)
+		let rows = TimelineRow.rows(
+			past: catalogue.events,
+			confirmed: sampleConfirmed ?? catalogue.confirmedEvents,
+			upcoming: sampleUpcoming ?? catalogue.upcomingEvents,
+			today: .current
+		)
 		ScrollViewReader { page in
 			ScrollView {
 				LazyVStack(spacing: 0) {
@@ -104,6 +111,80 @@ extension UpcomingEvent {
 			),
 		]
 	}
+}
+
+extension ConfirmedEvent {
+	/// Made-up confirmed and live events, only for previews. Real ones live in `Data/Events/Confirmed`.
+	static var samples: [ConfirmedEvent] {
+		let formatter = ISO8601DateFormatter()
+		let liveStart = Date.now.addingTimeInterval(-18 * 60)
+		let liveEnd = Date.now.addingTimeInterval(102 * 60)
+		let futureStart = Date.now.addingTimeInterval(6 * 86400)
+		let futureEnd = futureStart.addingTimeInterval(7200)
+		let dayFormatter = DateFormatter()
+		dayFormatter.calendar = Calendar(identifier: .gregorian)
+		dayFormatter.timeZone = .gmt
+		dayFormatter.dateFormat = "yyyy-MM-dd"
+		let source = Source(title: "Apple Events", publisher: "Apple", url: URL(string: "https://www.apple.com/au/apple-events/")!, checked: "2026-12-19")
+
+		return [
+			ConfirmedEvent(
+				id: "confirmed-\(dayFormatter.string(from: liveStart))-live",
+				title: "Sample Live Keynote",
+				name: Spec(value: .string("Glowtime"), evidence: [Evidence(source: "apple", quote: "Glowtime")]),
+				format: .keynote,
+				date: Spec(value: .string(dayFormatter.string(from: liveStart)), evidence: [Evidence(source: "apple", quote: "Today")]),
+				startsAt: formatter.string(from: liveStart),
+				endsAt: formatter.string(from: liveEnd),
+				location: "Apple Park, Cupertino",
+				summary: "Apple's live keynote presentation, currently underway.",
+				invite: nil,
+				watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
+				products: [
+					UpcomingEvent.Product(name: "Sample iPhone Pro", category: "iphone", replaces: Catalogue.bundled.devices(in: .iphone).first?.id, note: nil),
+				],
+				highlights: nil,
+				live: LiveState(
+					isLive: true,
+					status: "Tim Cook on stage",
+					headline: "Introducing the next generation of iPhone",
+					announcements: [
+						Announcement(time: formatter.string(from: liveStart.addingTimeInterval(5 * 60)), title: "Apple Watch update", detail: "Faster S-series chip and brighter display.", symbol: "applewatch"),
+						Announcement(time: formatter.string(from: liveStart.addingTimeInterval(15 * 60)), title: "New iPhone previewed", detail: "Redesigned camera system and new silicon.", symbol: "iphone"),
+					]
+				),
+				sources: ["apple": source]
+			),
+			ConfirmedEvent(
+				id: "confirmed-\(dayFormatter.string(from: futureStart))",
+				title: "Sample Confirmed Event",
+				name: Spec(value: .string("WWDC"), evidence: [Evidence(source: "apple", quote: "WWDC")]),
+				format: .keynote,
+				date: Spec(value: .string(dayFormatter.string(from: futureStart)), evidence: [Evidence(source: "apple", quote: "Confirmed date")]),
+				startsAt: formatter.string(from: futureStart),
+				endsAt: formatter.string(from: futureEnd),
+				location: "Apple Park, Cupertino",
+				summary: "Apple's officially confirmed keynote with a live countdown.",
+				invite: nil,
+				watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
+				products: [
+					UpcomingEvent.Product(name: "Sample Mac", category: "mac", replaces: nil, note: "Expected on stage."),
+				],
+				highlights: [
+					UpcomingEvent.Highlight(title: "Next major OS releases", description: "First look at upcoming software.", symbol: "sparkles"),
+				],
+				live: nil,
+				sources: ["apple": source]
+			),
+		]
+	}
+}
+
+#Preview("Timeline with live & confirmed") {
+	NavigationStack {
+		EventsView(sampleUpcoming: UpcomingEvent.samples, sampleConfirmed: ConfirmedEvent.samples)
+	}
+	.environment(Browser())
 }
 
 #Preview("Timeline with sample predictions") {

@@ -808,6 +808,55 @@ test("an upcoming event needs no sources", () => {
 	expect(errorsWithEvents(() => {})).not.toContain("upcoming-2027-09");
 });
 
+function errorsWithConfirmedEvent(change: (confirmed: any, files: any) => void) {
+	const files = structuredClone(original);
+	const confirmed = {
+		kind: "confirmedEvent",
+		id: "confirmed-2027-09-10",
+		title: "September event",
+		name: { value: "Glowtime", evidence: [{ source: "apple", quote: "Glowtime" }] },
+		format: "keynote",
+		date: { value: "2027-09-10", evidence: [{ source: "apple", quote: "10 September 2027" }] },
+		startsAt: "2027-09-09T17:00:00Z",
+		endsAt: "2027-09-09T19:00:00Z",
+		location: "Apple Park, Cupertino",
+		summary: "Apple's confirmed September keynote.",
+		products: [{ name: "iPhone 19 Pro", category: "iphone", replaces: "iphone-18-pro" }],
+		sources: { apple: { title: "Apple Event", publisher: "Apple", url: "https://www.apple.com/au/apple-events/", checked: "2027-08-25" } },
+	};
+	files["Assets/Data/Events/Confirmed/confirmed-2027-09-10.json"] = confirmed;
+	change(confirmed, files);
+	return validate(files).errors.join("\n");
+}
+
+test("a valid confirmed event passes", () => {
+	expect(errorsWithConfirmedEvent(() => {})).not.toContain("confirmed-2027-09-10");
+});
+
+test("catches confirmed event id that doesn't match its date", () => {
+	expect(errorsWithConfirmedEvent((c) => (c.date.value = "2027-09-11"))).toContain('id must be "confirmed-2027-09-11"');
+});
+
+test("catches confirmed event with endsAt before startsAt", () => {
+	expect(errorsWithConfirmedEvent((c) => (c.endsAt = "2027-09-09T16:00:00Z"))).toContain("endsAt must be after startsAt");
+});
+
+test("catches confirmed event replacing an unknown device", () => {
+	expect(errorsWithConfirmedEvent((c) => (c.products[0].replaces = "iphone-99"))).toContain("isn't a device in the catalogue");
+});
+
+test("allows live state on a confirmed event", () => {
+	const errors = errorsWithConfirmedEvent((c) => {
+		c.live = {
+			isLive: true,
+			status: "Tim Cook on stage",
+			headline: "iPhone 19 Pro introduced",
+			announcements: [{ time: "2027-09-09T17:15:00Z", title: "iPhone 19 Pro", detail: "New design.", symbol: "iphone" }],
+		};
+	});
+	expect(errors).not.toContain("confirmed-2027-09-10");
+});
+
 // Beta timelines. The fixture is copied from the real iOS one, so these don't depend on what it lists later.
 const betas = "Assets/Data/Betas/betas-ios-27-4.json";
 

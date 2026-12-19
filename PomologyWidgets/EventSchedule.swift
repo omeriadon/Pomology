@@ -82,6 +82,10 @@ nonisolated struct EventSummary: Hashable, Identifiable, Sendable {
 	let title: String
 	let date: EventDate
 	let isUpcoming: Bool
+	let isConfirmed: Bool
+	let startsAt: Date?
+	let endsAt: Date?
+	let isLiveOverride: Bool
 	/// The invite artwork, which upcoming events usually don't have yet.
 	let inviteAsset: String?
 	/// An SF Symbol for the artwork that stands in when there's no invite.
@@ -95,6 +99,10 @@ nonisolated struct EventSummary: Hashable, Identifiable, Sendable {
 		self.title = title
 		self.date = date
 		isUpcoming = true
+		isConfirmed = false
+		startsAt = nil
+		endsAt = nil
+		isLiveOverride = false
 		inviteAsset = nil
 		symbol = Self.defaultSymbol
 		products = []
@@ -106,9 +114,28 @@ nonisolated struct EventSummary: Hashable, Identifiable, Sendable {
 		title = event.title
 		self.date = date
 		isUpcoming = false
+		isConfirmed = false
+		startsAt = nil
+		endsAt = nil
+		isLiveOverride = false
 		inviteAsset = event.invite?.asset
 		symbol = event.highlights.first?.symbol ?? Self.defaultSymbol
 		products = event.devices.map { Product(name: $0, deviceID: $0) }
+	}
+
+	init?(_ event: ConfirmedEvent) {
+		guard let date = EventDate(event.day) else { return nil }
+		id = event.id
+		title = event.title
+		self.date = date
+		isUpcoming = true
+		isConfirmed = true
+		startsAt = event.startDate
+		endsAt = event.endDate
+		isLiveOverride = event.live?.isLive == true
+		inviteAsset = event.invite?.asset
+		symbol = event.highlights?.compactMap(\.symbol).first ?? Self.defaultSymbol
+		products = (event.products ?? []).map { Product(name: $0.name, deviceID: $0.replaces) }
 	}
 
 	init?(_ event: UpcomingEvent) {
@@ -117,14 +144,28 @@ nonisolated struct EventSummary: Hashable, Identifiable, Sendable {
 		title = event.title
 		self.date = date
 		isUpcoming = true
+		isConfirmed = false
+		startsAt = nil
+		endsAt = nil
+		isLiveOverride = false
 		inviteAsset = nil
 		symbol = event.highlights?.compactMap(\.symbol).first ?? Self.defaultSymbol
 		products = (event.products ?? []).map { Product(name: $0.name, deviceID: $0.replaces) }
+	}
+
+	func isLive(at now: Date) -> Bool {
+		if isLiveOverride { return true }
+		guard isConfirmed, let startsAt else { return false }
+		if now < startsAt { return false }
+		if let endsAt, now >= endsAt { return false }
+		return true
 	}
 }
 
 /// What the Next Event widget says at one moment.
 nonisolated enum EventPhase: Hashable, Sendable {
+	/// Currently happening live.
+	case live
 	/// Days to go, for an event with a day.
 	case countdown(days: Int)
 	case today
@@ -145,8 +186,12 @@ nonisolated enum EventSchedule {
 	/// How long after its day an announcement is still news.
 	static let justAnnouncedDays = 2
 
-	/// The event to show at `now`: one that was just announced or is today, otherwise the next one to come.
+	/// The event to show at `now`: one that is live right now, was just announced or is today, otherwise the next one to come.
 	static func moment(in events: [EventSummary], at now: Date, calendar: Calendar = .current) -> EventMoment? {
+		if let live = events.first(where: { $0.isLive(at: now) }) {
+			return EventMoment(event: live, phase: .live)
+		}
+
 		let today = calendar.startOfDay(for: now)
 		func days(to date: Date) -> Int {
 			calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0

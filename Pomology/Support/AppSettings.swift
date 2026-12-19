@@ -165,6 +165,10 @@ extension Transition where Self == BlurOpacityTransition {
 	static var blurOpacity: BlurOpacityTransition { BlurOpacityTransition() }
 }
 
+extension AnyTransition {
+	static var blurOpacity: AnyTransition { AnyTransition(BlurOpacityTransition()) }
+}
+
 extension EnvironmentValues {
 	@Entry var catalogue = Catalogue.bundled
 	/// Which stack a page is in, so the same page in two tabs is remembered separately.

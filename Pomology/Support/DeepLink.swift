@@ -53,7 +53,7 @@ extension Browser {
 				reveal(.events)
 			case let .event(id):
 				reveal(.events)
-				if catalogue.event(id) != nil || catalogue.upcomingEvent(id) != nil {
+				if catalogue.event(id) != nil || catalogue.confirmedEvent(id) != nil || catalogue.upcomingEvent(id) != nil {
 					path(for: .events).wrappedValue = [.event(id)]
 					open(Route.event(id), in: catalogue)
 				}

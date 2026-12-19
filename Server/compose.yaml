@@ -1,0 +1,33 @@
+# Pomology's APNs push and Live Activity server.
+#
+#   docker compose up -d --build
+#   docker compose logs -f pomology-server
+#   docker compose down
+#
+# Run one instance only: token registrations are stored in a single file on the `pomology-data` volume.
+# Nothing is published to the host: the proxy reaches port 8080 over its Docker network, as Dokploy's Traefik does.
+
+services:
+  pomology-server:
+    image: pomology-server:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+    volumes:
+      - pomology-data:/data
+    # Every variable in the .env beside this file reaches the server, which is where Dokploy writes its list.
+    env_file:
+      - path: .env
+        required: false
+    # Run as the image's non-root `pomology` user, with no capabilities.
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  pomology-data:

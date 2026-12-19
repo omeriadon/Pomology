@@ -2,6 +2,11 @@ import SwiftData
 import SwiftUI
 
 @main struct MyApp: App {
+	#if os(iOS)
+		@UIApplicationDelegateAdaptor(AppNotificationDelegate.self) private var notificationDelegate
+	#elseif os(macOS)
+		@NSApplicationDelegateAdaptor(AppNotificationDelegate.self) private var notificationDelegate
+	#endif
 	@State private var browser: Browser
 	@State private var library: SavedLibrary
 	@Environment(\.scenePhase) private var scenePhase
@@ -26,6 +31,7 @@ import SwiftUI
 		}
 		// Asks what to download the first time, and after that checks for new data quietly: one small request, and nothing downloads unless something changed.
 		CatalogueStore.shared.start()
+		PushManager.shared.start()
 	}
 
 	var body: some Scene {

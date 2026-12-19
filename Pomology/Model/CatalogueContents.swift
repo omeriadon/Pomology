@@ -10,6 +10,7 @@ nonisolated struct CatalogueContents {
 	var parts: [String: Part] = [:]
 	var systems: [OperatingSystem] = []
 	var events: [PastEvent] = []
+	var confirmedEvents: [ConfirmedEvent] = []
 	var upcomingEvents: [UpcomingEvent] = []
 	var betaTimelines: [BetaTimeline] = []
 	var glossary: [GlossaryPage] = []
@@ -28,6 +29,7 @@ nonisolated struct CatalogueContents {
 					case let .part(part): parts[part.id] = part
 					case let .system(system): systems.append(system)
 					case let .event(event): events.append(event)
+					case let .confirmedEvent(event): confirmedEvents.append(event)
 					case let .upcomingEvent(event): upcomingEvents.append(event)
 					case let .betaTimeline(timeline): betaTimelines.append(timeline)
 					case let .glossary(page): glossary.append(page)

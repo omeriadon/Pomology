@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -155,6 +155,13 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			if (f.invite) checkAssets(path, [f.invite.asset], errors);
 			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
 			for (const h of f.highlights) checkEvidence(`${path} highlight ${h.title}`, h.evidence);
+			continue;
+		}
+
+		if (f.kind === "confirmedEvent") {
+			checkEvidence(`${path} date`, f.date.evidence);
+			if (f.invite) checkAssets(path, [f.invite.asset], errors);
+			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
 			continue;
 		}
 
@@ -610,6 +617,19 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 			}
 			continue;
 		}
+		if (f.kind === "confirmedEvent") {
+			const date = String(f.date?.value ?? "");
+			if (!`${f.id}-`.startsWith(`confirmed-${date}-`)) fail(`id must be "confirmed-${date}", with a suffix if needed`);
+			if (Number.isNaN(Date.parse(f.startsAt))) fail(`startsAt "${f.startsAt}" isn't a valid ISO 8601 date`);
+			if (f.endsAt) {
+				if (Number.isNaN(Date.parse(f.endsAt))) fail(`endsAt "${f.endsAt}" isn't a valid ISO 8601 date`);
+				else if (Date.parse(f.endsAt) <= Date.parse(f.startsAt)) fail("endsAt must be after startsAt");
+			}
+			for (const { replaces } of f.products ?? []) {
+				if (replaces && byID.get(replaces)?.kind !== "device") fail(`replaces "${replaces}", which isn't a device in the catalogue`);
+			}
+			continue;
+		}
 		if (f.kind !== "event") continue;
 		const date = f.date.value;
 		if (!first || date < first) first = date;
@@ -771,6 +791,6 @@ if (import.meta.main) {
 		console.log(`${found.reduce((total, [, places]) => total + places.length, 0)} unknown values in ${found.length} properties`);
 	}
 	const count = (kind: string) => Object.values(files).filter((f) => f.kind === kind).length;
-	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("upcomingEvent")} upcoming events, ${count("betaTimeline")} beta timelines, ${Object.values(files).filter((f) => f.kind === "glossary").reduce((total, f) => total + f.terms.length, 0)} glossary terms, ${errors.length} errors`);
+	console.log(`${count("device")} devices, ${count("part")} parts, ${count("system")} operating systems, ${count("event")} events, ${count("confirmedEvent")} confirmed events, ${count("upcomingEvent")} upcoming events, ${count("betaTimeline")} beta timelines, ${Object.values(files).filter((f) => f.kind === "glossary").reduce((total, f) => total + f.terms.length, 0)} glossary terms, ${errors.length} errors`);
 	process.exit(errors.length ? 1 : 0);
 }

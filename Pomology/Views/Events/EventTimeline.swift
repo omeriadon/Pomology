@@ -129,14 +129,16 @@ nonisolated func eventDayTitle(_ day: String) -> String {
 	return date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt))
 }
 
-/// A past or predicted event, as the timeline lists it.
+/// A past, confirmed or predicted event, as the timeline lists it.
 nonisolated enum TimelineEvent: Identifiable, Hashable, Sendable {
 	case past(PastEvent)
+	case confirmed(ConfirmedEvent)
 	case upcoming(UpcomingEvent)
 
 	var id: String {
 		switch self {
 			case let .past(event): event.id
+			case let .confirmed(event): event.id
 			case let .upcoming(event): event.id
 		}
 	}
@@ -144,6 +146,7 @@ nonisolated enum TimelineEvent: Identifiable, Hashable, Sendable {
 	var month: EventMonth? {
 		switch self {
 			case let .past(event): EventMonth(event.day)
+			case let .confirmed(event): EventMonth(event.day)
 			case let .upcoming(event): event.expected?.last
 		}
 	}
@@ -161,9 +164,18 @@ nonisolated enum TimelineEvent: Identifiable, Hashable, Sendable {
 		if case .upcoming = self { true } else { false }
 	}
 
+	var isConfirmed: Bool {
+		if case .confirmed = self { true } else { false }
+	}
+
+	func isLive(at now: Date = .now) -> Bool {
+		if case let .confirmed(event) = self { event.isLive(at: now) } else { false }
+	}
+
 	var format: EventFormat? {
 		switch self {
 			case let .past(event): event.format
+			case let .confirmed(event): event.format
 			case let .upcoming(event): event.format
 		}
 	}
@@ -189,9 +201,12 @@ nonisolated struct TimelineRow: Identifiable, Hashable, Sendable {
 	/// Set on a row of predictions that are only known to a quarter, half or year. The row sits at the span's last month.
 	var span: PredictedDate?
 
-	/// Every month from the newest to the oldest. Today splits the current month: predictions above, the past below.
-	static func rows(past: [PastEvent], upcoming: [UpcomingEvent], today: EventMonth) -> [TimelineRow] {
-		let events = past.map(TimelineEvent.past) + upcoming.map(TimelineEvent.upcoming)
+	/// Every month from the newest to the oldest. Today splits the current month: live, confirmed and predicted above, the past below.
+	static func rows(past: [PastEvent], confirmed: [ConfirmedEvent] = [], upcoming: [UpcomingEvent], today: EventMonth, now: Date = .now) -> [TimelineRow] {
+		let liveConfirmed = confirmed.filter { $0.isLive(at: now) }
+		let liveIDs = Set(liveConfirmed.map(\.id))
+		let nonLiveConfirmed = confirmed.filter { !liveIDs.contains($0.id) }
+		let events = past.map(TimelineEvent.past) + nonLiveConfirmed.map(TimelineEvent.confirmed) + upcoming.map(TimelineEvent.upcoming)
 		let byMonth = events.reduce(into: [EventMonth: [TimelineEvent]]()) { result, event in
 			if event.span == nil, let month = event.month { result[month, default: []].append(event) }
 		}
@@ -218,12 +233,22 @@ nonisolated struct TimelineRow: Identifiable, Hashable, Sendable {
 			}
 			var inMonth = byMonth[month] ?? []
 			if month == today {
-				let predicted = inMonth.filter(\.isPredicted)
-				inMonth.removeAll(where: \.isPredicted)
-				if !predicted.isEmpty {
-					rows.append(TimelineRow(id: "next-\(key)", month: month, kind: .events(predicted)))
+				let futureInMonth = inMonth.filter { event in
+					switch event {
+						case .upcoming: true
+						case let .confirmed(confirmed): !confirmed.hasEnded(at: now)
+						case .past: false
+					}
 				}
-				if upcoming.isEmpty {
+				let futureIDs = Set(futureInMonth.map(\.id))
+				inMonth.removeAll { futureIDs.contains($0.id) }
+				if !futureInMonth.isEmpty {
+					rows.append(TimelineRow(id: "next-\(key)", month: month, kind: .events(futureInMonth)))
+				}
+				if !liveConfirmed.isEmpty {
+					rows.append(TimelineRow(id: "live-\(key)", month: month, kind: .events(liveConfirmed.map(TimelineEvent.confirmed))))
+				}
+				if upcoming.isEmpty, confirmed.isEmpty {
 					rows.append(TimelineRow(id: "noPredictions", month: month, kind: .noPredictions))
 				}
 				rows.append(TimelineRow(id: todayID, month: month, kind: .today))

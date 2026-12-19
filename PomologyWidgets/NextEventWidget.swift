@@ -45,7 +45,9 @@ struct NextEventProvider: TimelineProvider {
 	/// One entry now and one at each midnight, so the countdown turns over on time and "Just announced" ends when it should.
 	@MainActor
 	private static func entries(from now: Date, count: Int) -> [NextEventEntry] {
-		let events = WidgetData.pastEvents().compactMap(EventSummary.init) + WidgetData.upcomingEvents().compactMap(EventSummary.init)
+		let events = WidgetData.pastEvents().compactMap(EventSummary.init)
+			+ WidgetData.confirmedEvents().compactMap(EventSummary.init)
+			+ WidgetData.upcomingEvents().compactMap(EventSummary.init)
 		var loaded: [String: (art: Image?, photos: [ProductPhoto])] = [:]
 		let dates = [now] + EventSchedule.midnights(after: now, count: count)
 		return dates.map { date in

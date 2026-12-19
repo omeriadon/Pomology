@@ -12,7 +12,7 @@ extension Catalogue {
 }
 
 /// The card for one event on the timeline. Keynotes are large, press releases are slim,
-/// and predictions are dashed outlines, so they can be told apart at a glance.
+/// confirmed events show a countdown or live badge, and predictions are dashed outlines.
 struct EventCard: View {
 	let event: TimelineEvent
 
@@ -24,6 +24,8 @@ struct EventCard: View {
 				} else {
 					ReleaseCard(event: event)
 				}
+			case let .confirmed(event):
+				ConfirmedCard(event: event)
 			case let .upcoming(event):
 				PredictedCard(event: event)
 		}
@@ -34,6 +36,8 @@ struct EventCard: View {
 struct EventKicker: View {
 	let format: EventFormat?
 	var isPredicted = false
+	var isConfirmed = false
+	var isLive = false
 	var name: String?
 
 	var body: some View {
@@ -44,15 +48,36 @@ struct EventKicker: View {
 				.tracking(0.8)
 				.lineLimit(2)
 		}
-		.foregroundStyle(format == .release && !isPredicted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
+		.foregroundStyle(style)
+	}
+
+	private var style: AnyShapeStyle {
+		if isLive { return AnyShapeStyle(.red) }
+		if format == .release, !isPredicted, !isConfirmed { return AnyShapeStyle(.secondary) }
+		return AnyShapeStyle(.tint)
 	}
 
 	private var words: [String] {
-		[isPredicted ? "Predicted" : nil, format?.title ?? (isPredicted ? nil : "Event"), name].compactMap(\.self)
+		let prefix: String? = if isLive {
+			"Live Now"
+		} else if isConfirmed {
+			"Confirmed"
+		} else if isPredicted {
+			"Predicted"
+		} else {
+			nil
+		}
+		return [prefix, format?.title ?? (prefix == nil ? "Event" : nil), name].compactMap(\.self)
 	}
 
 	@ViewBuilder private var icon: some View {
-		if isPredicted {
+		if isLive {
+			Circle()
+				.fill(.red)
+				.frame(width: 7, height: 7)
+		} else if isConfirmed {
+			Image(systemName: "calendar.badge.checkmark").imageScale(.small)
+		} else if isPredicted {
 			Image(systemName: "sparkles").imageScale(.small)
 		} else if format == .release {
 			Image(systemName: "newspaper").imageScale(.small)
@@ -214,6 +239,119 @@ enum EventCounts {
 		if devices > 0 { parts.append(devices == 1 ? "1 device" : "\(devices) devices") }
 		if systems > 0 { parts.append(systems == 1 ? "1 system" : "\(systems) systems") }
 		return parts.isEmpty ? nil : parts.joined(separator: " · ")
+	}
+}
+
+private struct ConfirmedCard: View {
+	let event: ConfirmedEvent
+
+	var body: some View {
+		TimelineView(.periodic(from: .now, by: 30)) { context in
+			let phase = event.phase(at: context.date)
+			let isLive = phase == .live
+			let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+			VStack(alignment: .leading, spacing: 0) {
+				if let invite = event.invite {
+					InviteArt(invite: invite)
+						.frame(maxWidth: .infinity)
+						.aspectRatio(16 / 9, contentMode: .fill)
+						.clipped()
+				}
+				VStack(alignment: .leading, spacing: 8) {
+					HStack(spacing: 8) {
+						EventKicker(
+							format: event.format,
+							isConfirmed: phase == .scheduled,
+							isLive: isLive,
+							name: event.name?.value.string
+						)
+						Spacer(minLength: 0)
+						if isLive {
+							Text("LIVE")
+								.font(.caption2.weight(.bold))
+								.foregroundStyle(.white)
+								.padding(.horizontal, 8)
+								.padding(.vertical, 3)
+								.background(.red, in: .capsule)
+						} else if phase == .ended {
+							Text("ENDED")
+								.font(.caption2.weight(.semibold))
+								.foregroundStyle(.secondary)
+								.padding(.horizontal, 8)
+								.padding(.vertical, 3)
+								.background(.quaternary, in: .capsule)
+						}
+					}
+					Text(event.title)
+						.font(.title2.bold())
+						.fontDesign(.serif)
+						.fixedSize(horizontal: false, vertical: true)
+					if isLive, let headline = event.live?.headline ?? event.live?.status {
+						Text(headline)
+							.font(.subheadline.weight(.medium))
+							.foregroundStyle(.primary)
+							.lineLimit(2)
+					} else {
+						Text(event.summary)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.lineLimit(3)
+					}
+					HStack(spacing: 6) {
+						if isLive {
+							if let start = event.startDate {
+								Text("Started \(start, style: .relative) ago")
+									.font(.footnote.weight(.medium))
+									.foregroundStyle(.red)
+							} else {
+								Text("Happening now")
+									.font(.footnote.weight(.medium))
+									.foregroundStyle(.red)
+							}
+						} else if let start = event.startDate {
+							Text(start.formatted(date: .abbreviated, time: .shortened))
+								.font(.footnote.weight(.medium))
+							if phase == .scheduled {
+								Text("·").foregroundStyle(.tertiary)
+								Text(start, style: .relative)
+									.font(.footnote)
+									.foregroundStyle(.secondary)
+							}
+						} else {
+							Text(eventDayTitle(event.day))
+								.font(.footnote.weight(.medium))
+						}
+						Spacer(minLength: 0)
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
+					.padding(.top, 2)
+				}
+				.multilineTextAlignment(.leading)
+				.padding(18)
+			}
+			.frame(maxWidth: .infinity, alignment: .leading)
+			.background {
+				if isLive {
+					shape.fill(
+						LinearGradient(colors: [.red.opacity(0.14), .red.opacity(0.03)], startPoint: .topLeading, endPoint: .bottomTrailing)
+					)
+				} else {
+					shape.fill(.thinMaterial)
+				}
+			}
+			.clipShape(shape)
+			.overlay {
+				shape.strokeBorder(
+					isLive ? Color.red.opacity(0.75) : Color.appAccent.opacity(0.55),
+					lineWidth: isLive ? 1.75 : 1.25
+				)
+			}
+			.contentShape(shape)
+			.accessibilityElement(children: .combine)
+		}
 	}
 }
 

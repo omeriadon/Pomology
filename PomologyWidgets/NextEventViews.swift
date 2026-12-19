@@ -7,6 +7,7 @@ private extension EventMoment {
 	/// The big number or phrase, and the small word that goes beside it.
 	var headline: (big: String, unit: String?) {
 		switch phase {
+			case .live: ("Live Now", nil)
 			case let .countdown(days): (String(days), days == 1 ? "day" : "days")
 			case .today: ("Today", nil)
 			case .justAnnounced: ("Just announced", nil)
@@ -17,6 +18,7 @@ private extension EventMoment {
 	/// The headline as one phrase, for places that can't set it in two sizes.
 	var sentence: String {
 		switch phase {
+			case .live: "Live Now"
 			case let .countdown(days): "\(days) \(days == 1 ? "day" : "days")"
 			case .today: "Today"
 			case .justAnnounced: "Just announced"
@@ -36,6 +38,7 @@ private extension EventMoment {
 	/// The quiet line under the headline.
 	var quietLine: String {
 		switch phase {
+			case .live: "Live · \(event.title)"
 			case .countdown: [shortDate, event.title].compactMap(\.self).joined(separator: " · ")
 			case .today, .justAnnounced: event.title
 			case .expected: "Expected · \(event.title)"
@@ -296,6 +299,8 @@ private struct NoEvent: View {
 				Text("Days")
 			} currentValueLabel: {
 				switch moment.phase {
+					case .live:
+						Image(systemName: "dot.radiowaves.left.and.right")
 					case let .countdown(days):
 						Text(days, format: .number)
 							.font(.system(.title3, design: .rounded, weight: .bold))

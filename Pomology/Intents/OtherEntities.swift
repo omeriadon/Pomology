@@ -185,6 +185,15 @@ struct EventEntity: IndexedEntity {
 		summary = event.summary
 	}
 
+	init(_ event: ConfirmedEvent) {
+		id = event.id
+		title = event.title
+		isExpected = false
+		dateText = CatalogueDates.title(event.day)
+		format = event.format.title
+		summary = event.summary
+	}
+
 	init(_ event: UpcomingEvent) {
 		id = event.id
 		title = event.title
@@ -195,11 +204,12 @@ struct EventEntity: IndexedEntity {
 	}
 
 	static func all(in catalogue: Catalogue) -> [EventEntity] {
-		catalogue.events.map { EventEntity($0) } + catalogue.upcomingEvents.map { EventEntity($0) }
+		catalogue.confirmedEvents.map { EventEntity($0) } + catalogue.events.map { EventEntity($0) } + catalogue.upcomingEvents.map { EventEntity($0) }
 	}
 
 	static func find(_ id: String, in catalogue: Catalogue) -> EventEntity? {
 		if let event = catalogue.event(id) { return EventEntity(event) }
+		if let event = catalogue.confirmedEvent(id) { return EventEntity(event) }
 		return catalogue.upcomingEvent(id).map { EventEntity($0) }
 	}
 

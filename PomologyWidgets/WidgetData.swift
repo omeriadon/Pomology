@@ -19,6 +19,10 @@ nonisolated enum WidgetData {
 		decode(PastEvent.self, filePrefix: "event-")
 	}
 
+	static func confirmedEvents() -> [ConfirmedEvent] {
+		decode(ConfirmedEvent.self, filePrefix: "confirmed-")
+	}
+
 	static func upcomingEvents() -> [UpcomingEvent] {
 		decode(UpcomingEvent.self, filePrefix: "upcoming-")
 	}

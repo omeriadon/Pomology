@@ -79,6 +79,25 @@ nonisolated enum CatalogueImages {
 		return image
 	}
 
+	/// A photo already in memory or on disk, without touching the network.
+	static func localImage(for key: Key) -> CGImage? {
+		if let image = memoryImage(for: key) {
+			return image
+		}
+		if let url = CatalogueFiles.cachedImageURL(asset: key.asset, dark: key.dark, small: key.quality.usesSmallFile),
+		   let image = decode(url, maxPixels: key.quality.maxPixels ?? 1800)
+		{
+			memory.setObject(Box(image), forKey: cacheKey(key), cost: image.bytesPerRow * image.height)
+			return image
+		}
+		return bundledImage(named: key.asset)
+	}
+
+	static func hasLocalFile(for key: Key) -> Bool {
+		memoryImage(for: key) != nil
+			|| CatalogueFiles.cachedImageURL(asset: key.asset, dark: key.dark, small: key.quality.usesSmallFile) != nil
+	}
+
 	/// A photo on disk, without downloading, for places that can't wait, such as Siri's cards.
 	static func diskImage(for key: Key) -> CGImage? {
 		if let image = memoryImage(for: key) {
@@ -251,31 +270,37 @@ struct CatalogueImage<Placeholder: View>: View {
 		CatalogueImages.Key(asset: asset, dark: colorScheme == .dark, quality: quality)
 	}
 
-	/// The photo for this key, so one the app already has shows on the first frame.
+	/// The photo for this key, decoding local thumbnails immediately so downloaded photos never flash a placeholder.
 	private var image: CGImage? {
 		if let loaded, loaded.key == key { return loaded.image }
-		return CatalogueImages.memoryImage(for: key)
+		if let cached = CatalogueImages.memoryImage(for: key) { return cached }
+		if quality == .thumbnail {
+			return CatalogueImages.localImage(for: key)
+		}
+		return nil
 	}
 
 	var body: some View {
+		let current = image
+		let isLocal = current != nil || CatalogueImages.hasLocalFile(for: key)
 		ZStack {
-			if let image {
-				Image(decorative: image, scale: 1)
+			if let current {
+				Image(decorative: current, scale: 1)
 					.resizable()
 					.aspectRatio(contentMode: contentMode)
-					.transition(.blurOpacity)
-			} else {
+					.transition(isLocal ? .identity : .blurOpacity)
+			} else if !isLocal {
 				placeholder()
 					.transition(.opacity)
 			}
 		}
-		.animation(.smooth(duration: 0.35), value: image == nil)
+		.animation(isLocal ? nil : .smooth(duration: 0.35), value: current == nil)
 		.task(id: LoadID(key: key, imageIndex: CatalogueStore.shared.state?.imageIndex)) {
 			guard image == nil else { return }
-			// While the full photo downloads, the small copy shows if it's already here.
+			// While the full photo loads, the small copy shows if it's already here.
 			if quality != .thumbnail {
 				let preview = CatalogueImages.Key(asset: asset, dark: key.dark, quality: .thumbnail)
-				if let thumbnail = CatalogueImages.memoryImage(for: preview) {
+				if let thumbnail = CatalogueImages.localImage(for: preview) {
 					loaded = Loaded(key: key, image: thumbnail)
 				}
 			}

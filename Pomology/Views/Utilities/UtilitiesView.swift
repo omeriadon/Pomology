@@ -56,6 +56,8 @@ struct UtilityView: View {
 		switch kind {
 			case .identify: IdentifyView()
 			case .specFinder: SpecFinderView()
+			case .specHistory: SpecHistoryView()
+			case .benchmarks: BenchmarksView()
 			case .worksWith: WorksWithView()
 			case .bandFit: BandFitView()
 			case .chargerCheck: ChargerCheckView()

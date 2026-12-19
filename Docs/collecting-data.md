@@ -339,7 +339,7 @@ Each major version of each platform has one file in `Assets/Data/Systems/`, such
 
 ## Events
 
-Each Apple announcement since September 2017 is one file in `Assets/Data/Events/Past/`, checked against `Schemas/event.schema.json`. Predictions go in `Assets/Data/Events/Upcoming/`, checked against `Schemas/upcomingEvent.schema.json`.
+Each Apple announcement since September 2017 is one file in `Assets/Data/Events/Past/`, checked against `Schemas/event.schema.json`. Officially confirmed upcoming or live events go in `Assets/Data/Events/Confirmed/`, checked against `Schemas/confirmedEvent.schema.json`. Predictions go in `Assets/Data/Events/Upcoming/`, checked against `Schemas/upcomingEvent.schema.json`.
 
 ### Past events
 

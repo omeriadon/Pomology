@@ -28,6 +28,8 @@ nonisolated struct Catalogue: Sendable {
 	let systems: [OperatingSystem]
 	/// Newest first.
 	let events: [PastEvent]
+	/// Confirmed upcoming or live events, soonest first.
+	let confirmedEvents: [ConfirmedEvent]
 	/// Predictions, latest first.
 	let upcomingEvents: [UpcomingEvent]
 	/// By platform, then newest version first.
@@ -86,6 +88,7 @@ nonisolated struct Catalogue: Sendable {
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
 		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
+		confirmedEvents = contents.confirmedEvents.sorted { ($0.startsAt, $0.id) < ($1.startsAt, $1.id) }
 		upcomingEvents = contents.upcomingEvents.sorted {
 			($0.expected?.last.index ?? 0, $0.id) > ($1.expected?.last.index ?? 0, $1.id)
 		}
@@ -184,6 +187,7 @@ nonisolated struct Catalogue: Sendable {
 	func wallpapers(for system: OperatingSystem) -> [Wallpaper] { wallpapersBySystem[system.id] ?? [] }
 	func wallpapers(in group: Wallpaper.Group) -> [Wallpaper] { wallpapersByGroup[group] ?? [] }
 	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
+	func confirmedEvent(_ id: String) -> ConfirmedEvent? { confirmedEvents.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
 

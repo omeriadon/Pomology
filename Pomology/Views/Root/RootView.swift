@@ -553,6 +553,8 @@ struct DestinationView: View {
 			case let .event(id):
 				if let event = catalogue.event(id) {
 					EventView(event: event)
+				} else if let event = catalogue.confirmedEvent(id) {
+					ConfirmedEventView(event: event)
 				} else if let event = catalogue.upcomingEvent(id) {
 					UpcomingEventView(event: event)
 				} else {
