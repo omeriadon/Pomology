@@ -131,18 +131,28 @@ nonisolated enum CatalogueModels {
 				if name.hasPrefix("Mac mini (M4") || name.hasPrefix("Mac mini (M6") { return "Devices/Mac/Mac mini (M4)" }
 				if name.hasPrefix("Mac Studio") { return "Devices/Mac/Mac Studio" }
 				if name.hasPrefix("Mac Pro") { return "Devices/Mac/Mac Pro" }
-				if name.hasPrefix("MacBook Air (13-inch, M2")
-					|| name.hasPrefix("MacBook Air (13-inch, M3")
-					|| name.hasPrefix("MacBook Air (13-inch, M4")
-					|| name.hasPrefix("MacBook Air (13-inch, M5")
-				{
+				// The same enclosure in different colours, so each set has its own model (see Tools/merge_models.py).
+				if name.hasPrefix("MacBook Air (13-inch, M2") || name.hasPrefix("MacBook Air (13-inch, M3") {
 					return "Devices/Mac/MacBook Air (13-inch, Flat Edge)"
+				}
+				if name.hasPrefix("MacBook Air (13-inch, M4") || name.hasPrefix("MacBook Air (13-inch, M5") {
+					return "Devices/Mac/MacBook Air (13-inch, M4)"
 				}
 				if name.hasPrefix("MacBook Air (15-inch") { return "Devices/Mac/MacBook Air (15-inch, Flat Edge)" }
 				if name.hasPrefix("MacBook Pro (13-inch") { return "Devices/Mac/MacBook Pro (13-inch, Touch Bar)" }
 				if name.hasPrefix("MacBook Pro (14-inch, PROLED XDR") { return "Devices/Mac/MacBook Pro (14-inch, PROLED XDR)" }
-				if name.hasPrefix("MacBook Pro (14-inch") { return "Devices/Mac/MacBook Pro (14-inch, Liquid Retina XDR)" }
-				if name.hasPrefix("MacBook Pro (16-inch, M") { return "Devices/Mac/MacBook Pro (16-inch, Liquid Retina XDR)" }
+				// M1, M2 and the base M3 came in Space Grey; M3 Pro and everything later in Space Black.
+				if name.hasPrefix("MacBook Pro (14-inch, M1")
+					|| name.hasPrefix("MacBook Pro (14-inch, M2")
+					|| name == "MacBook Pro (14-inch, M3)"
+				{
+					return "Devices/Mac/MacBook Pro (14-inch, Liquid Retina XDR)"
+				}
+				if name.hasPrefix("MacBook Pro (14-inch") { return "Devices/Mac/MacBook Pro (14-inch, M3 Pro)" }
+				if name.hasPrefix("MacBook Pro (16-inch, M1") || name.hasPrefix("MacBook Pro (16-inch, M2") {
+					return "Devices/Mac/MacBook Pro (16-inch, Liquid Retina XDR)"
+				}
+				if name.hasPrefix("MacBook Pro (16-inch, M") { return "Devices/Mac/MacBook Pro (16-inch, M3 Pro)" }
 				return nil
 
 			case "airpods":
@@ -182,7 +192,7 @@ nonisolated enum CatalogueModels {
 		return nil
 	}
 
-	/// Devices that share another device's model folder because their enclosure is the same.
+	/// Devices that share another device's model folder because their enclosure and colours are the same.
 	/// Keys are device names, or names without the case size for Watch. Only used when the device has no folder of its own.
 	private static let sharedFolders: [String: String] = [
 		// iPad: same dimensions, ports, cameras and finishes (see Assets/Data/Devices/iPad).
@@ -196,19 +206,12 @@ nonisolated enum CatalogueModels {
 		// Watch: same case size and finishes (see Assets/Data/Devices/Watch).
 		"Apple Watch Series 2 (38mm)": "Devices/Watch/Apple Watch Series 3",
 		"Apple Watch Series 4": "Devices/Watch/Apple Watch Series 5",
-		"Apple Watch Series 8": "Devices/Watch/Apple Watch Series 7",
-		"Apple Watch Series 9": "Devices/Watch/Apple Watch Series 7",
+		"Apple Watch Series 9": "Devices/Watch/Apple Watch Series 8",
 		"Apple Watch Series 11": "Devices/Watch/Apple Watch Series 10",
-		"Apple Watch Ultra": "Devices/Watch/Apple Watch Ultra 2",
 		"Apple Watch Ultra 3": "Devices/Watch/Apple Watch Ultra 2",
 		"Apple Watch Ultra 4": "Devices/Watch/Apple Watch Ultra 2",
-		// HomePod: the handoff maps HomePod (1st gen) to the 2nd generation model.
-		"HomePod (1st gen)": "Devices/HomePod/HomePod (2nd generation)",
-		"HomePod mini 2": "Devices/HomePod/HomePod mini",
-		// Apple TV and iPhone: identical enclosures (see Assets/Data/Devices).
+		// Apple TV: identical enclosures (see Assets/Data/Devices).
 		"Apple TV 4K (4th gen)": "Devices/Apple TV/Apple TV 4K (3rd generation)",
-		"iPhone 16e": "Devices/iPhone/iPhone 17e",
-		"iPhone SE (3rd gen)": "Devices/iPhone/iPhone SE (2nd generation)",
 	]
 
 	/// Turns "(2nd gen)" into "(2nd generation)", the spelling model folders use.

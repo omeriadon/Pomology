@@ -296,6 +296,8 @@ struct DeviceView: View {
 			.help("Share a card for this device")
 			.accessibilityLabel("Share a card for \(shown.name)")
 		}
+		#if os(iOS)
 		.matchedTransitionSource(id: "share-\(shown.id)", in: art)
+		#endif
 	}
 }

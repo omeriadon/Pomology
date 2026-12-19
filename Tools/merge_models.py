@@ -15,9 +15,10 @@ environment outside the repo. Without uv, make a venv outside the repo with Pyth
 
 To add a colour later, drop `<Finish>.usdz` beside the merged `Product.usdz` and run this again.
 A file named after an existing variant replaces it. Apple's own multi-variant `Product.usdz` files
-aren't touched.
+aren't touched. Devices that share an enclosure but not its colours are listed in `SPLITS`, and get a
+`Product.usdz` each.
 
-Each variant holds its finish's whole model under `/Product/Model`, so finishes whose meshes or
+Each variant holds its finish's whole model under `/Product/Model` (a single colour has no variant set), so finishes whose meshes or
 hierarchy differ stay correct and materials can't cross. Meshes that are the same are still stored
 once, because a `.usdc` file writes identical arrays only once, and textures are stored once by
 content. A source is deleted only after its variant matches it prim for prim and `usdchecker
@@ -25,6 +26,7 @@ content. A source is deleted only after its variant matches it prim for prim and
 """
 
 import argparse
+import filecmp
 import glob
 import hashlib
 import json
@@ -48,6 +50,64 @@ ROOT_PATH = Sdf.Path("/Product")
 MODEL = "Model"
 # GitHub rejects files over this size.
 SIZE_LIMIT = 100_000_000
+# The colour a variant-less `Product.usdz` holds, for folders whose devices shipped in only one we have.
+FINISH = "pomology:finish"
+
+# Devices that share an enclosure but not its colours. No picker may offer a colour its device never
+# shipped in, so each set of colours gets a folder of its own, holding the finishes in `Assets/Data`
+# that there's a model for. The folders of one enclosure share their sources: a new `<Finish>.usdz`
+# dropped into any of them reaches every folder whose devices shipped in it. A new device that uses
+# one of these folders goes in its list here and in `CatalogueModels.folderPath`.
+SPLITS: list[dict[str, list[str]]] = [
+	{
+		"HomePod/HomePod (2nd generation)": ["HomePod (2nd gen)"],
+		"HomePod/HomePod (1st generation)": ["HomePod (1st gen)"],
+	},
+	{
+		"HomePod/HomePod mini": ["HomePod mini"],
+		"HomePod/HomePod mini 2": ["HomePod mini 2"],
+	},
+	{
+		"Mac/MacBook Air (13-inch, Flat Edge)": ["MacBook Air (13-inch, M2)", "MacBook Air (13-inch, M3)"],
+		"Mac/MacBook Air (13-inch, M4)": ["MacBook Air (13-inch, M4)", "MacBook Air (13-inch, M5)"],
+	},
+	{
+		"Mac/MacBook Pro (14-inch, Liquid Retina XDR)": [
+			f"MacBook Pro (14-inch, {chip})" for chip in ("M1 Pro", "M1 Max", "M2 Pro", "M2 Max", "M3")
+		],
+		"Mac/MacBook Pro (14-inch, M3 Pro)": [
+			f"MacBook Pro (14-inch, {chip})"
+			for chip in ("M3 Pro", "M3 Max", "M4", "M4 Pro", "M4 Max", "M5", "M5 Pro", "M5 Max", "M6")
+		],
+	},
+	{
+		"Mac/MacBook Pro (16-inch, Liquid Retina XDR)": [
+			f"MacBook Pro (16-inch, {chip})" for chip in ("M1 Pro", "M1 Max", "M2 Pro", "M2 Max")
+		],
+		"Mac/MacBook Pro (16-inch, M3 Pro)": [
+			f"MacBook Pro (16-inch, {chip})"
+			for chip in ("M3 Pro", "M3 Max", "M4 Pro", "M4 Max", "M5 Pro", "M5 Max")
+		],
+	},
+	{
+		"Watch/Apple Watch Series 7": ["Apple Watch Series 7 (41mm)", "Apple Watch Series 7 (45mm)"],
+		"Watch/Apple Watch Series 8": [
+			f"Apple Watch Series {series} ({size}mm)" for series in (8, 9) for size in (41, 45)
+		],
+	},
+	{
+		"Watch/Apple Watch Ultra 2": ["Apple Watch Ultra 2", "Apple Watch Ultra 3", "Apple Watch Ultra 4"],
+		"Watch/Apple Watch Ultra": ["Apple Watch Ultra"],
+	},
+	{
+		"iPhone/iPhone 17e": ["iPhone 17e"],
+		"iPhone/iPhone 16e": ["iPhone 16e"],
+	},
+	{
+		"iPhone/iPhone SE (2nd generation)": ["iPhone SE (2nd gen)"],
+		"iPhone/iPhone SE (3rd generation)": ["iPhone SE (3rd gen)"],
+	},
+]
 # Folders shared by several devices, or not named after one, whose default must be a finish they all shipped in.
 DEFAULTS = {
 	"HomePod/HomePod (2nd generation)": "White",
@@ -95,7 +155,7 @@ class Source:
 		return stage
 
 	def root(self) -> Sdf.Path:
-		if self.variant is None:
+		if self.variant is None and not self.layer.customLayerData.get(FINISH):
 			return Sdf.Path.absoluteRootPath.AppendChild(self.layer.defaultPrim)
 		return ROOT_PATH.AppendChild(MODEL)
 
@@ -146,6 +206,10 @@ def build(sources: dict[str, Source], default: str, staging: str) -> str:
 			layer.pseudoRoot.SetInfo(key, chosen.pseudoRoot.GetInfo(key))
 	data = dict(layer.customLayerData)
 	data[MARKER] = True
+	data.pop(FINISH, None)
+	if len(sources) == 1:
+		# One colour needs no picker, so no variant set.
+		data[FINISH] = default
 	layer.customLayerData = data
 	layer.defaultPrim = ROOT_PATH.name
 
@@ -153,9 +217,11 @@ def build(sources: dict[str, Source], default: str, staging: str) -> str:
 	root.specifier = Sdf.SpecifierDef
 	root.typeName = "Xform"
 	root.kind = "assembly"
-	variant_set = Sdf.VariantSetSpec(root, "Color")
-	root.variantSetNameList.prependedItems = ["Color"]
-	root.variantSelections["Color"] = default
+	variant_set = None
+	if len(sources) > 1:
+		variant_set = Sdf.VariantSetSpec(root, "Color")
+		root.variantSetNameList.prependedItems = ["Color"]
+		root.variantSelections["Color"] = default
 
 	textures: set[str] = set()
 	for name, source in sources.items():
@@ -178,17 +244,21 @@ def build(sources: dict[str, Source], default: str, staging: str) -> str:
 			return "./" + new
 
 		# Only the tree being copied, so textures used by other variants aren't pulled in twice.
-		source_path = source.root() if source.variant is None else ROOT_PATH.AppendVariantSelection("Color", source.variant).AppendChild(MODEL)
+		source_path = source.root()
+		if source.variant is not None:
+			source_path = ROOT_PATH.AppendVariantSelection("Color", source.variant).AppendChild(MODEL)
 		isolated = Sdf.Layer.CreateAnonymous(".usdc")
 		Sdf.CreatePrimInLayer(isolated, ROOT_PATH)
 		if not Sdf.CopySpec(copy, source_path, isolated, ROOT_PATH.AppendChild(MODEL)):
 			raise ValueError(f"couldn't copy {name}")
 		UsdUtils.ModifyAssetPaths(isolated, rename)
 
-		Sdf.VariantSpec(variant_set, name)
-		variant_path = ROOT_PATH.AppendVariantSelection("Color", name)
-		if not Sdf.CopySpec(isolated, ROOT_PATH.AppendChild(MODEL), layer, variant_path.AppendChild(MODEL)):
-			raise ValueError(f"couldn't add the {name} variant")
+		parent = ROOT_PATH
+		if variant_set:
+			Sdf.VariantSpec(variant_set, name)
+			parent = ROOT_PATH.AppendVariantSelection("Color", name)
+		if not Sdf.CopySpec(isolated, ROOT_PATH.AppendChild(MODEL), layer, parent.AppendChild(MODEL)):
+			raise ValueError(f"couldn't add the {name} colour")
 	layer.Save()
 
 	output = os.path.join(staging, "Product.usdz")
@@ -299,12 +369,14 @@ def finishes_by_device() -> dict[str, list[str]]:
 	return devices
 
 
-def choose_default(folder: str, labels: dict[str, str], devices: dict[str, list[str]]) -> str:
-	wanted = [DEFAULTS[folder]] if folder in DEFAULTS else devices.get(folder.split("/", 1)[1], [])
+def choose_default(folder: str, colours: list[str], members: list[str], devices: dict[str, list[str]]) -> str:
+	wanted = [DEFAULTS[folder]] if folder in DEFAULTS else []
+	for name in members or [folder.split("/", 1)[1]]:
+		wanted += devices.get(name.replace(" gen)", " generation)"), [])
 	for finish in wanted:
-		if variant_name(finish) in labels:
+		if variant_name(finish) in colours:
 			return variant_name(finish)
-	raise ValueError("no default finish: add this folder to DEFAULTS")
+	raise ValueError(f"no default finish for {folder}: add it to DEFAULTS")
 
 
 def is_merged(path: str) -> bool:
@@ -312,59 +384,129 @@ def is_merged(path: str) -> bool:
 	return bool(layer.customLayerData.get(MARKER))
 
 
-def merge(directory: str, keep: bool, devices: dict[str, list[str]]) -> str | None:
-	folder = os.path.relpath(directory, MODELS)
-	files = sorted(glob.glob(os.path.join(glob.escape(directory), "*.usdz")))
-	product = os.path.join(directory, "Product.usdz")
-	loose = [f for f in files if f != product]
-	if product in files:
-		if not loose:
-			return None
-		if not is_merged(product):
-			raise ValueError("Apple's own Product.usdz has other files beside it, which it wasn't given")
-	elif len(loose) < 2:
-		return None
+def colours_in(product: str) -> dict[str, Source]:
+	"""The colours a `Product.usdz` this script wrote already holds."""
+	source = Source("Product", product)
+	if not source.layer.customLayerData.get(MARKER):
+		raise ValueError("Apple's own Product.usdz has other files beside it, which it wasn't given")
+	finish = source.layer.customLayerData.get(FINISH)
+	if finish:
+		return {finish: Source(finish, product)}
+	names = source.layer.GetPrimAtPath(ROOT_PATH).variantSets["Color"].variants.keys()
+	return {name: Source(name, product, variant=name) for name in names}
 
-	sources: dict[str, Source] = {}
-	labels: dict[str, str] = {}
-	if product in files:
-		merged = Source("Product", product)
-		for name in merged.layer.GetPrimAtPath(ROOT_PATH).variantSets["Color"].variants.keys():
-			sources[name] = Source(name, product, variant=name)
-			labels[name] = name
-	for file in loose:
-		label = os.path.splitext(os.path.basename(file))[0]
-		sources[variant_name(label)] = Source(label, file)
-		labels[variant_name(label)] = label
-	sources = dict(sorted(sources.items()))
-	for source in sources.values():
+
+def shipped(folder: str, members: list[str], pool: list[str], devices: dict[str, list[str]]) -> list[str]:
+	"""The colours of `pool` that the folder's devices shipped in, which must be the same for each."""
+	sets = {}
+	for name in members:
+		key = name.replace(" gen)", " generation)")
+		if key not in devices:
+			raise ValueError(f"SPLITS names {name}, which isn't in Assets/Data")
+		finishes = {variant_name(finish) for finish in devices[key]}
+		sets[name] = [colour for colour in pool if colour in finishes]
+	if len({tuple(colours) for colours in sets.values()}) != 1:
+		raise ValueError(f"{folder}'s devices shipped in different colours, so split them in SPLITS: {sets}")
+	if not sets[members[0]]:
+		raise ValueError(f"there's no model for any colour of {folder}'s devices")
+	return sets[members[0]]
+
+
+def merge(family: dict[str, list[str]], keep: bool, devices: dict[str, list[str]]) -> tuple[int, int]:
+	"""Merges one folder, or the folders of one enclosure whose devices differ in colour.
+
+	`family` maps each folder to its devices, which are empty for a folder that takes every colour.
+	Returns the bytes before and after, both zero when there was nothing to do.
+	"""
+	pool: dict[str, Source] = {}
+	held: dict[str, list[str]] = {}
+	loose: dict[str, str] = {}
+	files: list[str] = []
+	added: dict[str, Source] = {}
+	for folder in family:
+		directory = os.path.join(MODELS, folder)
+		found = sorted(glob.glob(os.path.join(glob.escape(directory), "*.usdz")))
+		files += found
+		product = os.path.join(directory, "Product.usdz")
+		others = [file for file in found if file != product]
+		if product in found:
+			# Apple's own Product.usdz, on its own, is left alone.
+			if not others and not is_merged(product):
+				return 0, 0
+			existing = colours_in(product)
+			held[folder] = list(existing)
+			for name, source in existing.items():
+				pool.setdefault(name, source)
+		for file in others:
+			label = os.path.splitext(os.path.basename(file))[0]
+			name = variant_name(label)
+			if name in added and not filecmp.cmp(added[name].file, file, shallow=False):
+				raise ValueError(f"two different {label}.usdz files: {added[name].file} and {file}")
+			added[name] = Source(label, file)
+			loose[file] = name
+	if not loose and (not held or len(family) == 1):
+		return 0, 0
+	if not held and len(family) == 1 and len(loose) < 2:
+		return 0, 0
+	pool.update(added)
+	pool = dict(sorted(pool.items()))
+
+	wanted = {
+		folder: shipped(folder, members, list(pool), devices) if members else list(pool)
+		for folder, members in family.items()
+	}
+	unwanted = sorted(set(added) - {colour for colours in wanted.values() for colour in colours})
+	if unwanted:
+		raise ValueError(f"no device here shipped in {', '.join(unwanted)}")
+	# A new file reaches, or replaces a colour in, every folder that offers it.
+	changed = [folder for folder in family if held.get(folder) != wanted[folder] or set(wanted[folder]) & set(added)]
+	if not changed:
+		return 0, 0
+	for source in pool.values():
 		check_mergeable(source)
-	default = choose_default(folder, labels, devices)
 
-	before = sum(os.path.getsize(f) for f in files)
+	before = sum(os.path.getsize(file) for file in files)
+	known = set().union(*(arkit_problems(file) for file in files))
+	reports = []
 	with tempfile.TemporaryDirectory() as staging:
-		output = build(sources, default, staging)
-		bounds = {name: compare(source, Source(name, output, variant=name)) for name, source in sources.items()}
-
-		known = set().union(*(arkit_problems(f) for f in files))
-		new = arkit_problems(output) - known
-		if new:
-			raise ValueError("new usdchecker findings: " + " | ".join(sorted(new)))
-
-		after = os.path.getsize(output)
-		shutil.move(output, product)
+		outputs = {}
+		for index, folder in enumerate(changed):
+			sources = {name: pool[name] for name in wanted[folder]}
+			default = choose_default(folder, wanted[folder], family[folder], devices)
+			work = os.path.join(staging, str(index))
+			os.mkdir(work)
+			output = build(sources, default, work)
+			single = len(sources) == 1
+			bounds = {
+				name: compare(source, Source(name, output, variant=None if single else name))
+				for name, source in sources.items()
+			}
+			new = arkit_problems(output) - known
+			if new:
+				raise ValueError("new usdchecker findings: " + " | ".join(sorted(new)))
+			outputs[folder] = output
+			sizes = sorted({tuple(size) for size in bounds.values()})
+			reports.append(f"{folder}: {', '.join(sources)} (default {default})\n"
+				f"  {os.path.getsize(output) / 1e6:.1f} MB; bounds {' / '.join(map(str, map(list, sizes)))}")
+			if os.path.getsize(output) > SIZE_LIMIT:
+				reports.append(f"  OVER {SIZE_LIMIT / 1e6:.0f} MB")
+		# Nothing is replaced until every folder's file has verified.
+		for folder, output in outputs.items():
+			os.makedirs(os.path.join(MODELS, folder), exist_ok=True)
+			shutil.move(output, os.path.join(MODELS, folder, "Product.usdz"))
 	if not keep:
 		for file in loose:
 			os.remove(file)
 
-	sizes = sorted({tuple(b) for b in bounds.values()})
-	print(f"{folder}: {', '.join(sources)} (default {default})")
-	print(f"  {before / 1e6:.1f} MB -> {after / 1e6:.1f} MB; bounds {' / '.join(map(str, map(list, sizes)))}")
+	after = sum(
+		os.path.getsize(path)
+		for folder in family
+		for path in glob.glob(os.path.join(glob.escape(os.path.join(MODELS, folder)), "Product.usdz"))
+	)
+	print("\n".join(reports))
 	if known:
 		print(f"  usdchecker, already in the sources: {' | '.join(sorted(known))}")
-	if after > SIZE_LIMIT:
-		print(f"  OVER {SIZE_LIMIT / 1e6:.0f} MB")
-	return f"{before} {after}"
+	return before, after
 
 
 def main() -> None:
@@ -374,17 +516,23 @@ def main() -> None:
 	options = parser.parse_args()
 
 	devices = finishes_by_device()
-	directories = [d for d in sorted(glob.glob(os.path.join(MODELS, "*", "*"))) if options.only in d]
+	split = {folder for family in SPLITS for folder in family}
+	families = SPLITS + [
+		{folder: []}
+		for folder in sorted(os.path.relpath(d, MODELS) for d in glob.glob(os.path.join(MODELS, "*", "*")))
+		if folder not in split
+	]
 	failures = []
 	totals = [0, 0]
-	for directory in directories:
-		try:
-			result = merge(directory, options.keep_sources, devices)
-		except Exception as error:  # One bad folder is left as it was; the rest still merge.
-			failures.append(f"{os.path.relpath(directory, MODELS)}: {error}")
+	for family in families:
+		if not any(options.only in folder for folder in family):
 			continue
-		if result:
-			totals = [total + int(value) for total, value in zip(totals, result.split())]
+		try:
+			result = merge(family, options.keep_sources, devices)
+		except Exception as error:  # One bad folder is left as it was; the rest still merge.
+			failures.append(f"{next(iter(family))}: {error}")
+			continue
+		totals = [total + value for total, value in zip(totals, result)]
 	print(f"Total: {totals[0] / 1e6:.1f} MB -> {totals[1] / 1e6:.1f} MB")
 	if failures:
 		sys.exit("Left as they were:\n  " + "\n  ".join(failures))
