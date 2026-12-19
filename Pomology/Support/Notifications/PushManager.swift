@@ -51,8 +51,7 @@ final class PushManager {
 	private init() {}
 
 	var serverBaseURL: URL? {
-		let configured = Defaults[.pushServerURL].trimmingCharacters(in: .whitespacesAndNewlines)
-		let raw = configured.isEmpty ? PushConfig.defaultServerURL : configured
+		let raw = PushConfig.defaultServerURL.trimmingCharacters(in: .whitespacesAndNewlines)
 		guard !raw.isEmpty, let url = URL(string: raw), url.scheme == "https" || url.scheme == "http" else {
 			return nil
 		}

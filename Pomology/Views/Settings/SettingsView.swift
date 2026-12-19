@@ -308,7 +308,6 @@ private struct NotificationsSettingsSection: View {
 	@Default(.notifyEventReminders) private var notifyReminders
 	@Default(.notifyEventLive) private var notifyLive
 	@Default(.liveActivitiesEnabled) private var liveActivitiesEnabled
-	@Default(.pushServerURL) private var pushServerURL
 	private var push: PushManager { PushManager.shared }
 
 	var body: some View {
@@ -328,16 +327,6 @@ private struct NotificationsSettingsSection: View {
 					Task { await push.requestAuthorization() }
 				}
 			}
-
-			TextField("Push Server URL", text: $pushServerURL, prompt: Text("https://push.example.com"))
-				.autocorrectionDisabled()
-			#if os(iOS)
-				.textInputAutocapitalization(.never)
-				.keyboardType(.URL)
-			#endif
-				.onSubmit {
-					Task { await push.syncRegistration() }
-				}
 
 			#if DEBUG && os(iOS)
 				Button("Preview Live Activity") {

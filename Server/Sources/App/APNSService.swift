@@ -42,36 +42,58 @@ protocol PushSender: Sendable {
 /// Real APNs sender backed by APNSwift, supporting both sandbox (development) and production simultaneously.
 final class LiveAPNSSender: PushSender {
 	private let clients: APNSClients?
+	private let hasProduction: Bool
+	private let hasSandbox: Bool
 	private let bundleID: String
 	private let logger: Logger
 
-	var isConfigured: Bool { clients != nil }
+	var isConfigured: Bool { hasProduction || hasSandbox }
 
 	init(config: ServerConfig.APNS?, logger: Logger) throws {
 		self.logger = logger
 		bundleID = config?.bundleID ?? "omeriadon.Pomology"
 
-		guard let config else {
+		guard let config, config.isConfigured else {
 			clients = nil
+			hasProduction = false
+			hasSandbox = false
 			return
 		}
 
-		let privateKey = try P256.Signing.PrivateKey(pemRepresentation: config.privateKeyPEM)
 		let clients = APNSClients()
-		let auth = APNSClientConfiguration.AuthenticationMethod.jwt(
-			privateKey: privateKey,
-			keyIdentifier: config.keyID,
-			teamIdentifier: config.teamID
-		)
-		clients.use(
-			APNSClientConfiguration(authenticationMethod: auth, environment: .production),
-			as: .production,
-			isDefault: true
-		)
-		clients.use(
-			APNSClientConfiguration(authenticationMethod: auth, environment: .development),
-			as: .development
-		)
+		if let prod = config.production {
+			let key = try P256.Signing.PrivateKey(pemRepresentation: prod.privateKeyPEM)
+			let auth = APNSClientConfiguration.AuthenticationMethod.jwt(
+				privateKey: key,
+				keyIdentifier: prod.keyID,
+				teamIdentifier: config.teamID
+			)
+			clients.use(
+				APNSClientConfiguration(authenticationMethod: auth, environment: .production),
+				as: .production,
+				isDefault: true
+			)
+			hasProduction = true
+		} else {
+			hasProduction = false
+		}
+
+		if let sandbox = config.sandbox {
+			let key = try P256.Signing.PrivateKey(pemRepresentation: sandbox.privateKeyPEM)
+			let auth = APNSClientConfiguration.AuthenticationMethod.jwt(
+				privateKey: key,
+				keyIdentifier: sandbox.keyID,
+				teamIdentifier: config.teamID
+			)
+			clients.use(
+				APNSClientConfiguration(authenticationMethod: auth, environment: .development),
+				as: .development
+			)
+			hasSandbox = true
+		} else {
+			hasSandbox = false
+		}
+
 		self.clients = clients
 	}
 
@@ -196,8 +218,8 @@ final class LiveAPNSSender: PushSender {
 	private func client(for environment: PushEnvironment) -> APNSClients.Client? {
 		guard let clients else { return nil }
 		return switch environment {
-			case .development: clients.client(.development)
-			case .production: clients.client(.production)
+			case .development: hasSandbox ? clients.client(.development) : nil
+			case .production: hasProduction ? clients.client(.production) : nil
 		}
 	}
 
