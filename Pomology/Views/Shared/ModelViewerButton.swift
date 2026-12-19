@@ -45,7 +45,15 @@ struct ModelViewerButton: View {
 				.accessibilityLabel("View \(title) in 3D")
 			}
 		}
+		#if os(iOS)
+		.background {
+			ModelQuickLookHost(url: previewURL) {
+				previewURL = nil
+			}
+		}
+		#else
 		.quickLookPreview($previewURL)
+		#endif
 	}
 
 	@ViewBuilder private var label: some View {

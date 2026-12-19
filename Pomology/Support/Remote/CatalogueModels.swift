@@ -105,11 +105,24 @@ nonisolated enum CatalogueModels {
 			return direct
 		}
 
+		// Folders say "2nd generation" where the catalogue says "2nd gen".
+		let spelledOut = "Devices/\(categoryFolder)/\(spelledOutGeneration(device.name))"
+		if !entries(in: spelledOut).isEmpty {
+			return spelledOut
+		}
+
+		if let shared = sharedFolders[device.name] {
+			return entries(in: shared).isEmpty ? nil : shared
+		}
+
 		switch device.category {
 			case "watch":
 				// Strip trailing case size such as " (46mm)" or " (49mm)".
 				let stripped = device.name.replacing(/\s*\(\d+mm\)$/, with: "")
-				let path = "Devices/Watch/\(stripped)"
+				if let shared = sharedFolders[stripped] {
+					return entries(in: shared).isEmpty ? nil : shared
+				}
+				let path = "Devices/Watch/\(spelledOutGeneration(stripped))"
 				return entries(in: path).isEmpty ? nil : path
 
 			case "mac":
@@ -134,7 +147,8 @@ nonisolated enum CatalogueModels {
 
 			case "airpods":
 				if device.name.hasPrefix("AirPods 4") { return "Devices/AirPods/AirPods 4" }
-				if device.name.hasPrefix("AirPods 5") { return "Devices/AirPods/AirPods 5" }
+				// AirPods 4 and AirPods 5 are byte-identical, so they share one model.
+				if device.name.hasPrefix("AirPods 5") { return "Devices/AirPods/AirPods 4" }
 				if device.name == "AirPods Max 2" { return "Devices/AirPods/AirPods Max (USB-C)" }
 				return nil
 
@@ -158,10 +172,48 @@ nonisolated enum CatalogueModels {
 		if !entries(in: direct).isEmpty {
 			return direct
 		}
+		let spelledOut = "Devices/\(folder)/\(spelledOutGeneration(part.name))"
+		if !entries(in: spelledOut).isEmpty {
+			return spelledOut
+		}
 		if part.type == .display, part.name.hasPrefix("Studio Display (") {
 			return "Devices/Displays/Studio Display"
 		}
 		return nil
+	}
+
+	/// Devices that share another device's model folder because their enclosure is the same.
+	/// Keys are device names, or names without the case size for Watch. Only used when the device has no folder of its own.
+	private static let sharedFolders: [String: String] = [
+		// iPad: same dimensions, ports, cameras and finishes (see Assets/Data/Devices/iPad).
+		"iPad Pro 13-inch (M5)": "Devices/iPad/iPad Pro 13-inch (M4)",
+		"iPad Air 13-inch (M2)": "Devices/iPad/iPad Air 13-inch (M3)",
+		"iPad (A16)": "Devices/iPad/iPad (10th generation)",
+		"iPad (7th gen)": "Devices/iPad/iPad (8th generation)",
+		"iPad Pro 11-inch (3rd gen)": "Devices/iPad/iPad Pro 11-inch (4th generation)",
+		"iPad Pro 12.9-inch (5th gen)": "Devices/iPad/iPad Pro 12.9-inch (6th generation)",
+		"iPad mini (6th gen)": "Devices/iPad/iPad mini (A17 Pro)",
+		// Watch: same case size and finishes (see Assets/Data/Devices/Watch).
+		"Apple Watch Series 2 (38mm)": "Devices/Watch/Apple Watch Series 3",
+		"Apple Watch Series 4": "Devices/Watch/Apple Watch Series 5",
+		"Apple Watch Series 8": "Devices/Watch/Apple Watch Series 7",
+		"Apple Watch Series 9": "Devices/Watch/Apple Watch Series 7",
+		"Apple Watch Series 11": "Devices/Watch/Apple Watch Series 10",
+		"Apple Watch Ultra": "Devices/Watch/Apple Watch Ultra 2",
+		"Apple Watch Ultra 3": "Devices/Watch/Apple Watch Ultra 2",
+		"Apple Watch Ultra 4": "Devices/Watch/Apple Watch Ultra 2",
+		// HomePod: the handoff maps HomePod (1st gen) to the 2nd generation model.
+		"HomePod (1st gen)": "Devices/HomePod/HomePod (2nd generation)",
+		"HomePod mini 2": "Devices/HomePod/HomePod mini",
+		// Apple TV and iPhone: identical enclosures (see Assets/Data/Devices).
+		"Apple TV 4K (4th gen)": "Devices/Apple TV/Apple TV 4K (3rd generation)",
+		"iPhone 16e": "Devices/iPhone/iPhone 17e",
+		"iPhone SE (3rd gen)": "Devices/iPhone/iPhone SE (2nd generation)",
+	]
+
+	/// Turns "(2nd gen)" into "(2nd generation)", the spelling model folders use.
+	private static func spelledOutGeneration(_ name: String) -> String {
+		name.replacingOccurrences(of: " gen)", with: " generation)")
 	}
 
 	/// Hard-links the `.usdz` under a readable filename so Quick Look shows the device name rather than a hash.
