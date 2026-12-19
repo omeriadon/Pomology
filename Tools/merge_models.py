@@ -12,7 +12,6 @@ environment outside the repo. Without uv, make a venv outside the repo with Pyth
     uv run Tools/merge_models.py                      # merge every folder that needs it
     uv run Tools/merge_models.py --keep-sources       # merge, but delete nothing
     uv run Tools/merge_models.py --only "iMac"        # folders whose path contains this
-    uv run Tools/merge_models.py --thumbnails <dir>   # render every variant of every merged file
 
 To add a colour later, drop `<Finish>.usdz` beside the merged `Product.usdz` and run this again.
 A file named after an existing variant replaces it. Apple's own multi-variant `Product.usdz` files
@@ -51,6 +50,7 @@ MODEL = "Model"
 SIZE_LIMIT = 100_000_000
 # Folders shared by several devices, or not named after one, whose default must be a finish they all shipped in.
 DEFAULTS = {
+	"HomePod/HomePod (2nd generation)": "White",
 	"Mac/iMac (24-inch)": "Blue",
 	"Mac/MacBook Air (13-inch, Flat Edge)": "Silver",
 	"Mac/MacBook Air (15-inch, Flat Edge)": "Silver",
@@ -195,7 +195,7 @@ def build(sources: dict[str, Source], default: str, staging: str) -> str:
 	writer = Sdf.ZipFileWriter.CreateNew(output)
 	for name in ["Product.usdc", *sorted(textures)]:
 		path = os.path.join(staging, name)
-		# A fixed date, so the same sources always give the same file and R2 isn't sent it again.
+		# A fixed date, so the zip doesn't record when it was made.
 		os.utime(path, (315_576_000, 315_576_000))
 		writer.AddFile(path, name)
 	writer.Save()
@@ -367,43 +367,14 @@ def merge(directory: str, keep: bool, devices: dict[str, list[str]]) -> str | No
 	return f"{before} {after}"
 
 
-def thumbnails(directory: str, destination: str) -> None:
-	"""Renders each variant off screen with Quick Look, through copies that select it by default."""
-	for product in sorted(glob.glob(os.path.join(glob.escape(directory), "Product.usdz"))):
-		if not is_merged(product):
-			continue
-		folder = os.path.basename(directory)
-		source = Source("Product", product)
-		for name in source.layer.GetPrimAtPath(ROOT_PATH).variantSets["Color"].variants.keys():
-			with tempfile.TemporaryDirectory() as staging:
-				layer = Sdf.Layer.CreateNew(os.path.join(staging, "Product.usdc"))
-				layer.TransferContent(source.layer)
-				layer.GetPrimAtPath(ROOT_PATH).variantSelections["Color"] = name
-				layer.Save()
-				copy = os.path.join(staging, f"{folder} - {name}.usdz")
-				writer = Sdf.ZipFileWriter.CreateNew(copy)
-				writer.AddFile(layer.realPath, "Product.usdc")
-				for entry in source.package.namelist()[1:]:
-					writer.AddFile(source.package.extract(entry, staging), entry)
-				writer.Save()
-				subprocess.run(["/usr/bin/qlmanage", "-t", "-s", "600", "-o", destination, copy], capture_output=True)
-
-
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	parser.add_argument("--keep-sources", action="store_true")
 	parser.add_argument("--only", default="")
-	parser.add_argument("--thumbnails", metavar="DIR")
 	options = parser.parse_args()
 
 	devices = finishes_by_device()
 	directories = [d for d in sorted(glob.glob(os.path.join(MODELS, "*", "*"))) if options.only in d]
-	if options.thumbnails:
-		os.makedirs(options.thumbnails, exist_ok=True)
-		for directory in directories:
-			thumbnails(directory, os.path.abspath(options.thumbnails))
-		return
-
 	failures = []
 	totals = [0, 0]
 	for directory in directories:
