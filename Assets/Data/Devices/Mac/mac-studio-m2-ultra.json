@@ -1,0 +1,674 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-studio-m2-ultra",
+	"category": "mac",
+	"name": "Mac Studio (M2 Ultra)",
+	"line": "mac-studio",
+	"predecessor": "mac-studio-m1-ultra",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your Mac Studio model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102231",
+			"checked": "2026-12-13"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio": {
+			"title": "All Mac Studio Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-studio-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"everymac-studio-au": {
+			"title": "All MSRP Mac Studio prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-studio-prices-in-australia.html",
+			"checked": "2026-12-15"
+		},
+		"apple-3d-model": {
+			"title": "Mac Studio 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/mac-studio/2026/e5b92529-6fd3-439c-9461-9d111718310f/ar/mac-studio-studio.usdz",
+			"checked": "2026-12-19"
+		},
+		"apple-specs": {
+			"title": "Mac Studio (2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111835",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new Mac Studio and brings Apple silicon to Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/",
+			"checked": "2026-12-19"
+		},
+		"everymac": {
+			"title": "Mac Studio \"M2 Ultra\" 24 CPU/60 GPU Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-ultra-24-core-cpu-60-core-gpu-2023-specs.html",
+			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M2 Ultra chip, with a 24-core CPU and up to a 76-core GPU"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 192GB of unified memory"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Support for up to eight displays"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E and Bluetooth 5.3"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2023-06-06",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2023-06-13",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Tuesday, 13 June"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-03-06",
+			"note": "Australian date. It was 5 March in the US, when the M4 Max and M3 Ultra Mac Studio arrived.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: March 5, 2025"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 6599
+			},
+			"note": "Apple's article gives only the starting price of the M2 Max model. Only EveryMac's Australian price list gives the Ultra's.",
+			"evidence": [
+				{
+					"source": "everymac-studio-au",
+					"quote": "Mac Studio \"M2 Ultra\" 24 CPU/60 GPU"
+				},
+				{
+					"source": "everymac-studio-au",
+					"quote": "A$6599"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac Studio (2023)"
+				}
+			]
+		},
+		"height": {
+			"value": 95,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 9.5 cm (3.7 inches)"
+				}
+			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "mac-studio-studio.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. Every Mac Studio has the same published height, width and depth, so the model applies to this one too."
+		},
+		"width": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 19.7 cm (7.7 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 19.7 cm (7.7 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 3600,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M2 Ultra): 3.6 kg (7.9 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Apple's In the Box list has no keyboard. The Magic Keyboard with Touch ID is sold separately.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "In the Box"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Power cord"
+				}
+			]
+		},
+		"chip": {
+			"value": "m2-ultra",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M2 Ultra chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2560,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2023)\", \"description\": \"Apple M2 Ultra @ 3.7 GHz (24 CPU cores, 60 GPU cores)\", \"samples\": 38, \"score\": 2560, \"multicore_score\": 28325"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 28325,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio (2023)\", \"description\": \"Apple M2 Ultra @ 3.7 GHz (24 CPU cores, 60 GPU cores)\", \"samples\": 38, \"score\": 2560, \"multicore_score\": 28325"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 6,
+			"note": "Four on the back and two on the front.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 4 ports (up to 40 Gbps)"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 4 ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Every USB-C port is Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 4 ports (up to 40 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"note": "On the back, up to 5 Gbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for one display with up to 8K resolution at 60Hz or 4K resolution at 240Hz"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot (UHS-II)"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10Gb Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10Gb Ethernet (NbaseT Ethernet with support for 1Gb, 2.5Gb, 5Gb and 10Gb Ethernet using RJ‑45 connector)"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple's list of ports has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot (UHS-II)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 4 ports with support for:"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 8,
+			"note": "Eight displays up to 4K at 60Hz, six up to 6K at 60Hz, or three up to 8K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Simultaneous support for up to eight displays:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz",
+			"note": "Up to three 8K displays at once. Over HDMI, one display up to 8K at 60Hz or 4K at 240Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three displays with up to 8K resolution at 60Hz"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 13",
+			"note": "Shipped with macOS Ventura, version 13.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac Studio and Mac Pro come with macOS Ventura"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac14,14",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac14,14"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2901"
+			],
+			"note": "EveryMac gives A2901 to both the M2 Max and M2 Ultra models.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A2901"
+				},
+				{
+					"source": "everymac-studio",
+					"quote": "A2901"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "24-core-cpu-60-core-gpu",
+			"name": "24-core CPU, 60-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						64
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						128,
+						192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128GB or 192GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 6599
+					},
+					"note": "Apple's article gives only the starting price of the M2 Max model. Only EveryMac's Australian price list gives the Ultra's.",
+					"evidence": [
+						{
+							"source": "everymac-studio-au",
+							"quote": "Mac Studio \"M2 Ultra\" 24 CPU/60 GPU"
+						},
+						{
+							"source": "everymac-studio-au",
+							"quote": "A$6599"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "24-core-cpu-76-core-gpu",
+			"name": "24-core CPU, 76-core GPU",
+			"specs": {
+				"memory": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M2 Ultra with 24-core CPU, 76-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						64,
+						128,
+						192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB unified memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "128GB or 192GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M2 Ultra with 24-core CPU, 76-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 8099
+					},
+					"note": "Configure-to-order only, so this is the cheapest build with this chip. Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-studio-au",
+							"quote": "Mac Studio \"M2 Ultra\" 24 CPU/76 GPU"
+						},
+						{
+							"source": "everymac-studio-au",
+							"quote": "A$8099"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Mac Studio is a small-form-factor workstation computer developed and marketed by Apple. It is Apple's professional Mac desktop, sitting above the consumer-range Mac Mini and iMac.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Studio",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389487751"
+	}
+}
