@@ -232,11 +232,12 @@ enum ShareCardComparison {
 		let best: Set<Int>
 	}
 
-	static func lines(for devices: [Device], in catalogue: Catalogue, limit: Int) -> [Line] {
+	/// `hiddenSpecs` are property keys the comparison has hidden, which the card leaves out too.
+	static func lines(for devices: [Device], in catalogue: Catalogue, limit: Int, hiddenSpecs: Set<String> = []) -> [Line] {
 		var order: [String] = []
 		var samples: [String: SpecRow] = [:]
 		for device in devices {
-			for row in catalogue.rows(for: device) where samples[row.id] == nil {
+			for row in catalogue.rows(for: device) where samples[row.id] == nil && !hiddenSpecs.contains(row.property.key) {
 				order.append(row.id)
 				samples[row.id] = row
 			}
@@ -290,9 +291,11 @@ struct CompareShareCard: View {
 	let style: ShareCardStyle
 	let catalogue: Catalogue
 	let formatter: SpecFormatter
+	/// Property keys hidden in the saved comparison this card is of. Empty for one that isn't saved.
+	var hiddenSpecs: Set<String> = []
 
 	var body: some View {
-		let lines = ShareCardComparison.lines(for: devices, in: catalogue, limit: devices.count > 2 ? 5 : 6)
+		let lines = ShareCardComparison.lines(for: devices, in: catalogue, limit: devices.count > 2 ? 5 : 6, hiddenSpecs: hiddenSpecs)
 		ShareCardFrame(style: style) {
 			HStack(alignment: .top, spacing: 12) {
 				ForEach(devices) { device in

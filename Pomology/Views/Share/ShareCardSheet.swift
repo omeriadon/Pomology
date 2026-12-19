@@ -69,6 +69,7 @@ struct ShareCardSheet<Card: View>: View {
 			}
 		}
 		.presentationDetents([.fraction(0.7), .large])
+		.hidesTabBar()
 		#if os(macOS)
 			// Mac sheets are only as big as their content asks for, and a List asks for very little.
 			.frame(minWidth: 420, minHeight: 600)

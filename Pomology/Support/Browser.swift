@@ -195,6 +195,12 @@ final class Browser {
 		didSet { saveNavigation() }
 	}
 
+	/// A utility the menu bar asked the Mac's Utilities window to show. The window clears it once it has.
+	var requestedUtility: UtilityKind?
+
+	/// The finish last picked on each device's page, so its photo stays on it. Not saved.
+	var shownFinishes: [String: String] = [:]
+
 	/// Where the Events timeline was last scrolled to, so coming back to it finds the same place. Not saved.
 	@ObservationIgnored var timelineRow: String?
 

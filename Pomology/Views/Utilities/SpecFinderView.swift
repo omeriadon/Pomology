@@ -119,8 +119,9 @@ struct SpecFinderView: View {
 			) { property in
 				requirements.append(SpecRequirement(property: property))
 			}
+			.hidesTabBar()
 			#if canImport(UIKit)
-			.navigationTransition(.zoom(sourceID: Self.addSourceID, in: transition))
+				.navigationTransition(.zoom(sourceID: Self.addSourceID, in: transition))
 			#endif
 		}
 	}

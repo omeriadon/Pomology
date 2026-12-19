@@ -14,6 +14,8 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 	var finishes: [String] = []
 	/// Where the showcase ends, for a page that draws over it.
 	var bottomChanged: ((CGFloat) -> Void)?
+	/// Called for a tap anywhere on the showcase.
+	var showcaseTapped: (() -> Void)?
 	@ViewBuilder var art: Art
 	@ViewBuilder var subtitle: Subtitle
 
@@ -81,6 +83,8 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 			} action: {
 				bottomChanged?($0)
 			}
+			.contentShape(.rect)
+			.gesture(TapGesture().onEnded { showcaseTapped?() }, isEnabled: showcaseTapped != nil)
 	}
 }
 

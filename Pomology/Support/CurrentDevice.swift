@@ -28,6 +28,15 @@ nonisolated enum CurrentDevice {
 		#endif
 	}()
 
+	/// The catalogue's category for the device running the app, even when the catalogue doesn't have that model.
+	@MainActor static var category: String {
+		#if os(macOS)
+			"mac"
+		#else
+			UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+		#endif
+	}
+
 	static func device(in catalogue: Catalogue) -> Device? {
 		catalogue.currentDevice
 	}

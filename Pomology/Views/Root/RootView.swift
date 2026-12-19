@@ -59,6 +59,8 @@ private struct NavigationKeeper: View {
 			.onChange(of: browser.tab) { _, newValue in
 				showTab(newValue)
 			}
+			// Back, forward and Go in the menu bar belong to main windows.
+			.focusedSceneValue(\.mainCatalogue, catalogue)
 	}
 
 	private func ensureDetail() {
@@ -337,9 +339,14 @@ private struct SidebarColumn: View {
 					Button {
 						openWindow(id: "utilities")
 					} label: {
-						Label("Utilities", systemImage: "wrench.and.screwdriver")
-							.frame(maxWidth: .infinity, alignment: .leading)
-							.contentShape(.rect)
+						Label {
+							Text("Utilities")
+						} icon: {
+							// The sidebar greys a plain button's icon, unlike its rows'.
+							Image(systemName: "wrench.and.screwdriver").foregroundStyle(Color.primary)
+						}
+						.frame(maxWidth: .infinity, alignment: .leading)
+						.contentShape(.rect)
 					}
 					.buttonStyle(.plain)
 				}
@@ -539,7 +546,7 @@ struct DestinationView: View {
 	var body: some View {
 		switch route {
 			case let .device(id):
-				if let device = catalogue.device(id) { DeviceView(device: device) } else { missing }
+				if let device = catalogue.device(id) { DeviceView(device: device).showsDeviceForCommands(device) } else { missing }
 			case let .part(id):
 				if let part = catalogue.parts[id] { PartView(part: part) } else { missing }
 			case let .system(id):

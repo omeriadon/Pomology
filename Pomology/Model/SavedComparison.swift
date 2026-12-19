@@ -11,6 +11,8 @@ final class SavedComparison {
 	/// In the order the columns were shown.
 	var deviceIDs: [String] = []
 	var savedAt: Date = Date.now
+	/// Property keys of the specs hidden in this comparison only. Comparisons saved before this existed have none.
+	var hiddenSpecs: [String] = []
 
 	init(name: String, category: DeviceCategory, deviceIDs: [String]) {
 		self.name = name

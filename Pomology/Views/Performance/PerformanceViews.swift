@@ -158,6 +158,7 @@ struct ChipPerformanceSection: View {
 			.sheet(isPresented: $showsLadder) {
 				if let family = performance.family(for: part.id) {
 					ChipLadderView(family: family, currentID: part.id)
+						.hidesTabBar()
 				}
 			}
 		}

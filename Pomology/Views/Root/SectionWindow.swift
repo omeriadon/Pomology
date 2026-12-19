@@ -83,6 +83,7 @@
 			} ?? all
 			DeviceList(devices: devices, selection: selection)
 				.searchable(text: $search, prompt: Text("Name, chip, year or model"))
+				.commandsSearchFocus()
 				.toolbarTitleView(category.title)
 		}
 	}

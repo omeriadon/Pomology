@@ -64,12 +64,15 @@ import SwiftUI
 		#if os(macOS)
 		.defaultSize(width: 1100, height: 720)
 		.windowResizability(.contentMinSize)
-		.commands {
-			CommandGroup(replacing: .appInfo) {
-				AboutCommand()
-			}
-		}
 		#endif
+		.commands {
+			#if os(macOS)
+				CommandGroup(replacing: .appInfo) {
+					AboutCommand()
+				}
+			#endif
+			AppCommands(browser: browser, library: library)
+		}
 
 		WindowGroup("Pomology", id: "page", for: Route.self) { $route in
 			NavigationStack {
@@ -121,7 +124,7 @@ import SwiftUI
 
 			Window("About Pomology", id: "about") {
 				AboutView()
-					.windowStyle()
+					.windowStyle(roundsTopCorners: false)
 					.frame(width: 440, height: 520)
 			}
 			.windowResizability(.contentSize)

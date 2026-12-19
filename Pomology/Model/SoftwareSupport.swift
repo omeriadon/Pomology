@@ -1,26 +1,24 @@
 import Foundation
 
-/// How many more major OS versions a device will likely get.
+/// What a device shipped with, and how far its software support goes.
 ///
-/// It's a guess, not a spec, so it's worked out from the catalogue and never stored: from how many major versions
-/// earlier models in the device's line got after the one they shipped with (`launchOS` to `latestOS`).
-nonisolated enum UpdatesLeft: Hashable, Sendable {
-	/// It no longer gets the newest major version of its OS.
-	case ended(platform: OperatingSystem.Platform)
-	/// It still gets the newest major version.
-	case estimate(Estimate)
+/// The end is a guess, not a spec, so it's worked out from the catalogue and never stored: from how many major versions
+/// earlier models in the device's line got after the one they shipped with (`launchOS` to `latestOS`). Once a device no
+/// longer gets the newest major version, the count is exact.
+nonisolated struct SoftwareSupport: Hashable, Sendable {
+	/// The version it shipped with.
+	let launch: OperatingSystem.Version
+	/// The major versions after `launch` it got, or probably gets. `nil` when there's no history to estimate them from.
+	let updates: Int?
+	/// The version `updates` gets to. `nil` alongside `updates`.
+	let last: OperatingSystem.Version?
+	/// Whether it still gets the newest major version, so `updates` and `last` are estimates.
+	let isEstimate: Bool
+}
 
-	nonisolated struct Estimate: Hashable, Sendable {
-		/// The major versions still to come if Apple keeps to the pattern. Zero when it has already had as many as usual.
-		let remaining: Int
-		/// How many major versions after the one they shipped with the devices it's judged from usually got.
-		let typical: Int
-		/// How many major versions it has had after the one it shipped with.
-		let received: Int
-		let platform: OperatingSystem.Platform
-		/// Who it's judged from, such as "iPhones" or "MacBook Air models".
-		let basis: String
-	}
+extension OperatingSystem.Version {
+	/// The platform and number, such as "iOS 18" or "macOS 10.14".
+	var label: String { "\(platform.rawValue) \(number)" }
 }
 
 extension Catalogue {
@@ -29,14 +27,27 @@ extension Catalogue {
 	/// The fewest earlier products a line needs before it's judged on its own rather than with the rest of its kind.
 	private static let minimumLineHistory = 3
 
-	/// The estimate for `device` on `date`, or `nil` when it has no OS or its kind has no history to judge from yet.
-	func updatesLeft(for device: Device, on date: Date = .now) -> UpdatesLeft? {
+	/// The support for `device` on `date`, or `nil` when it has no OS or its kind has no OS history yet.
+	func softwareSupport(for device: Device, on date: Date = .now) -> SoftwareSupport? {
 		let newest = LifecycleStatus.newestOS(in: systems, on: date)
 		guard let history = updateHistory(of: device, newest: newest) else { return nil }
 		if history.hasEnded {
-			return .ended(platform: history.platform)
+			return SoftwareSupport(launch: history.launch, updates: history.received, last: history.latest, isEstimate: false)
 		}
+		guard let typical = typicalUpdates(for: device, newest: newest) else {
+			return SoftwareSupport(launch: history.launch, updates: nil, last: nil, isEstimate: true)
+		}
+		let total = max(typical, history.received)
+		return SoftwareSupport(
+			launch: history.launch,
+			updates: total,
+			last: history.version(afterUpdates: total),
+			isEstimate: true
+		)
+	}
 
+	/// How many major versions after launch devices like `device` usually get, or `nil` when there's no history to judge from.
+	private func typicalUpdates(for device: Device, newest: [OperatingSystem.Platform: OperatingSystem.Version]) -> Int? {
 		let released = device.released ?? "9999"
 		let earlier = devices.compactMap { other -> (device: Device, history: UpdateHistory)? in
 			guard other.category == device.category,
@@ -61,31 +72,26 @@ extension Catalogue {
 			.map(\.received)
 			.max() ?? 0
 
-		let category = device.deviceCategory
-		let kind = category?.pluralTitle ?? device.category
-		let basis: String = if judgedByLine, usual >= stillSupported, let category {
-			"\(category.familyTitle(device.line)) models"
-		} else {
-			kind
-		}
-
-		let typical = max(usual, stillSupported)
-		return .estimate(UpdatesLeft.Estimate(
-			remaining: max(0, typical - history.received),
-			typical: typical,
-			received: history.received,
-			platform: history.platform,
-			basis: basis
-		))
+		return max(usual, stillSupported)
 	}
 
-	/// The major versions a device has had after the one it shipped with.
-	private nonisolated struct UpdateHistory {
+	/// The versions a device has had, from the one it shipped with.
+	private struct UpdateHistory {
+		let launch: OperatingSystem.Version
+		let latest: OperatingSystem.Version
+		/// From `launch` on, oldest first. Never empty, and `run[0]` is `launch`.
+		let run: [OperatingSystem.Version]
+		/// How many major versions it has had after the one it shipped with.
 		let received: Int
 		/// It no longer gets the newest major version.
 		let hasEnded: Bool
-		/// The platform it runs now, so an iPad that shipped with iOS 12 gives iPadOS.
-		let platform: OperatingSystem.Platform
+
+		/// The version that's `count` major updates after launch. Past the last one listed, it counts on from there.
+		func version(afterUpdates count: Int) -> OperatingSystem.Version {
+			if count < run.count { return run[count] }
+			let tail = run[run.count - 1]
+			return OperatingSystem.Version(platform: tail.platform, major: tail.major + count - (run.count - 1))
+		}
 	}
 
 	private func updateHistory(of device: Device, newest: [OperatingSystem.Platform: OperatingSystem.Version]) -> UpdateHistory? {
@@ -113,7 +119,13 @@ extension Catalogue {
 		guard let first = versions.firstIndex(of: launch),
 		      let last = versions.firstIndex(of: hasEnded ? latest : current)
 		else { return nil }
-		return UpdateHistory(received: max(0, last - first), hasEnded: hasEnded, platform: latest.platform)
+		return UpdateHistory(
+			launch: launch,
+			latest: latest,
+			run: Array(versions[first...]),
+			received: max(0, last - first),
+			hasEnded: hasEnded
+		)
 	}
 
 	/// One device for each product, so sizes of one model don't count twice, keeping the newest products.
@@ -134,22 +146,5 @@ extension Catalogue {
 			return Int((Double(sorted[middle - 1] + sorted[middle]) / 2).rounded())
 		}
 		return sorted[middle]
-	}
-}
-
-extension DeviceCategory {
-	/// The kind of device in a sentence, such as "iPhones" or "Apple Watches".
-	var pluralTitle: String {
-		switch self {
-			case .iphone: "iPhones"
-			case .ipad: "iPads"
-			case .mac: "Macs"
-			case .watch: "Apple Watches"
-			case .vision: "Vision Pro models"
-			case .airpods: "AirPods"
-			case .homepod: "HomePods"
-			case .appletv: "Apple TVs"
-			case .homeview: "HomeViews"
-		}
 	}
 }

@@ -71,6 +71,7 @@ struct UtilityView: View {
 #if os(macOS)
 	/// The Utilities window: the list of utilities on the left and the one picked on the right.
 	struct UtilitiesWindow: View {
+		@Environment(Browser.self) private var browser
 		@State private var selection: UtilityKind? = .identify
 		@State private var columns = NavigationSplitViewVisibility.all
 
@@ -91,6 +92,12 @@ struct UtilityView: View {
 						ContentUnavailableView("Choose a Utility", systemImage: "wrench.and.screwdriver")
 					}
 				}
+			}
+			// The menu bar picks its utility here, whether the window was already open or not.
+			.onChange(of: browser.requestedUtility, initial: true) { _, requested in
+				guard let requested else { return }
+				selection = requested
+				browser.requestedUtility = nil
 			}
 		}
 	}
