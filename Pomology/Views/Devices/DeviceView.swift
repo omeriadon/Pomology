@@ -19,8 +19,10 @@ struct DeviceView: View {
 	@Environment(SavedLibrary.self) private var saved
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
+	@Default(.units) private var units
 	@State private var currentSection: String?
 	@State private var owningDevice: Device?
+	@State private var sharingDevice: Device?
 	@State private var selectedVariantID: String?
 	@State private var whiteBottom: CGFloat = 400
 	let device: Device
@@ -64,11 +66,13 @@ struct DeviceView: View {
 			.onChange(of: device.id) {
 				selectedVariantID = nil
 				owningDevice = nil
+				sharingDevice = nil
 				currentSection = nil
 				page.scrollTo("top", anchor: .top)
 			}
 			.onChange(of: selectedVariantID) {
 				owningDevice = nil
+				sharingDevice = nil
 			}
 		}
 		.toolbar { actions(for: shown) }
@@ -76,6 +80,18 @@ struct DeviceView: View {
 		.appEntityIdentifier(EntityIdentifier(for: DeviceEntity.self, identifier: shown.id))
 		.sheet(item: $owningDevice) { device in
 			NavigationStack { OwnDeviceView(device: device, namespace: art) }
+		}
+		.sheet(item: $sharingDevice) { device in
+			ShareCardSheet(title: device.name, finishes: device.finishes) { style, finish in
+				DeviceShareCard(
+					device: device,
+					finish: finish,
+					style: style,
+					catalogue: catalogue,
+					formatter: SpecFormatter(units: units, catalogue: catalogue)
+				)
+			}
+			.shareCardZoom("share-\(device.id)", in: art)
 		}
 		.onAppear {
 			if let sheet = browser.openSheet, sheet.page == pageKey {
@@ -265,5 +281,14 @@ struct DeviceView: View {
 			}
 			.haptic(.success, trigger: isBookmarked, on: shown.id)
 		}
+
+		ToolbarItem(placement: .primaryAction) {
+			Button("Share Card", systemImage: "square.and.arrow.up") {
+				sharingDevice = shown
+			}
+			.help("Share a card for this device")
+			.accessibilityLabel("Share a card for \(shown.name)")
+		}
+		.matchedTransitionSource(id: "share-\(shown.id)", in: art)
 	}
 }
