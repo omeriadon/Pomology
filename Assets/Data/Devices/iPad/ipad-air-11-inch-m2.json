@@ -90,6 +90,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
 			"checked": "2026-12-19"
+		},
+		"ipsw": {
+			"title": "ipsw.me device list",
+			"publisher": "ipsw.me",
+			"url": "https://api.ipsw.me/v4/devices",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -599,8 +605,12 @@
 		},
 		"modelIdentifier": {
 			"value": "iPad14,8",
-			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad14,9. Apple doesn't publish it, so it comes from Wikipedia's list of iPad models.",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad14,9. Apple doesn't publish it, so it comes from ipsw.me and Wikipedia's list of iPad models.",
 			"evidence": [
+				{
+					"source": "ipsw",
+					"quote": "iPad14,8"
+				},
 				{
 					"source": "wikipedia-list",
 					"quote": "iPad14,8"
