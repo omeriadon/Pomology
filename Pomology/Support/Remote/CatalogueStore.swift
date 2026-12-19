@@ -62,6 +62,7 @@ import WidgetKit
 	private var showsFailure = false
 	private var hasShownNewerApp = false
 	private var running: Task<Void, Never>?
+	private var lastProgressUpdate = ContinuousClock.Instant.now - .seconds(1)
 	/// What was chosen before the download someone asked for, put back if they cancel it.
 	private var selectionBeforeRequest: CatalogueFiles.Selection?
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
@@ -189,6 +190,10 @@ import WidgetKit
 		}
 		self.selection = normalized
 		try? CatalogueFiles.writeSelection(normalized)
+		if running != nil {
+			running?.cancel()
+			running = nil
+		}
 		refresh(requested: true)
 	}
 
@@ -226,11 +231,17 @@ import WidgetKit
 			isRequested = true
 		}
 		guard running == nil else { return }
+		let taskID = UUID()
+		activeTaskID = taskID
 		running = Task {
-			await run(force: requested)
-			running = nil
+			await run(force: requested, taskID: taskID)
+			if activeTaskID == taskID {
+				running = nil
+			}
 		}
 	}
+
+	private var activeTaskID = UUID()
 
 	/// For background refresh, which has to know when the work ends.
 	func refreshAndWait() async {
@@ -238,14 +249,16 @@ import WidgetKit
 		await running?.value
 	}
 
-	private func run(force: Bool) async {
+	private func run(force: Bool, taskID: UUID) async {
 		var force = force
 		var used: CatalogueFiles.Selection
 		repeat {
 			used = selection
 			guard !used.isEmpty else {
-				phase = .idle
-				isRequested = false
+				if activeTaskID == taskID {
+					phase = .idle
+					isRequested = false
+				}
 				return
 			}
 			phase = .checking
@@ -255,6 +268,7 @@ import WidgetKit
 						CatalogueStore.shared.show(progress)
 					}
 				}
+				try Task.checkCancellation()
 				var changes = CatalogueFiles.State.Changes()
 				switch outcome {
 					case let .upToDate(state):
@@ -267,7 +281,11 @@ import WidgetKit
 						// Re-apply any collections already loaded online this session so navigating tabs stays seamless.
 						let extras = onlineFiles.filter { !state.collections.contains($0.collection) }
 						if !extras.isEmpty, let urls = CatalogueFiles.resolve(state.files + extras) {
-							apply(Catalogue(contents: CatalogueContents(files: urls)))
+							let merged = await Task.detached(priority: .userInitiated) {
+								Catalogue(contents: CatalogueContents(files: urls))
+							}.value
+							try Task.checkCancellation()
+							apply(merged)
 						} else {
 							apply(catalogue)
 						}
@@ -290,8 +308,10 @@ import WidgetKit
 					finish(with: changes)
 				}
 			} catch where Self.isCancellation(error) {
-				// Cancelled on purpose: cancelDownload() has already put things back, so there's nothing to say.
-				isRequested = false
+				// Cancelled on purpose or superseded by a newer choice.
+				if activeTaskID == taskID {
+					isRequested = false
+				}
 				return
 			} catch RemoteCatalogue.RemoteError.newerSchema {
 				state = CatalogueFiles.readState()
@@ -332,14 +352,23 @@ import WidgetKit
 
 	private func show(_ progress: SyncProgress) {
 		guard isBusy else { return }
-		phase = .working(progress)
+		let now = ContinuousClock.now
+		let stageChanged: Bool = if case let .working(current) = phase {
+			current.stage != progress.stage
+		} else {
+			true
+		}
+		if stageChanged || progress.completed == 0 || progress.completed >= progress.total || now - lastProgressUpdate >= .milliseconds(100) {
+			lastProgressUpdate = now
+			phase = .working(progress)
+		}
 	}
 
 	private func apply(_ catalogue: Catalogue) {
 		LiveCatalogue.shared.replace(with: catalogue)
 		self.catalogue = catalogue
-		WidgetCenter.shared.reloadAllTimelines()
 		Task.detached(priority: .utility) {
+			WidgetCenter.shared.reloadAllTimelines()
 			try? await CatalogueIndexer.indexAll()
 		}
 	}

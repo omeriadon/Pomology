@@ -184,10 +184,26 @@ actor CatalogueSync {
 			}
 		}
 
-		onProgress(SyncProgress(stage: .checking, unit: .files, completed: 0, total: chosen.count))
 		let files = chosen.map { file in
 			CatalogueFiles.State.File(name: file.name, hash: file.hash, collection: file.collection, kind: Self.kind(of: file.path))
 		}
+		// If the data files themselves didn't change (e.g. toggling a models-only collection), skip re-decoding the whole catalogue.
+		if var state = previous,
+		   state.files == files,
+		   CatalogueFiles.resolve(files) != nil
+		{
+			state.manifest = manifest
+			state.manifestTag = tag
+			state.dataIndex = manifest.data.index
+			state.imageIndex = manifest.images.index
+			state.modelIndex = manifest.models?.index
+			state.collections = collections
+			state.checked = .now
+			try CatalogueFiles.writeState(state)
+			return .upToDate(state)
+		}
+
+		onProgress(SyncProgress(stage: .checking, unit: .files, completed: 0, total: chosen.count))
 		guard let urls = CatalogueFiles.resolve(files) else {
 			throw RemoteCatalogue.RemoteError.damaged
 		}
@@ -233,6 +249,10 @@ actor CatalogueSync {
 		if !hasImageIndex {
 			let data = try await published(manifest.images.index)
 			try data.write(to: CatalogueFiles.imageIndexURL, options: .atomic)
+		}
+		if let models = manifest.models, !FileManager.default.fileExists(atPath: CatalogueFiles.modelIndexURL.path) {
+			let data = try await published(models.index)
+			try data.write(to: CatalogueFiles.modelIndexURL, options: .atomic)
 		}
 
 		let listed = Set(manifest.collections.map(\.id))

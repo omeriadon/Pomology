@@ -282,6 +282,13 @@ struct DeviceView: View {
 			.haptic(.success, trigger: isBookmarked, on: shown.id)
 		}
 
+		let _ = CatalogueStore.shared.state?.modelIndex
+		if !CatalogueModels.options(for: shown).isEmpty {
+			ToolbarItem(placement: .primaryAction) {
+				ModelViewerButton(device: shown)
+			}
+		}
+
 		ToolbarItem(placement: .primaryAction) {
 			Button("Share Card", systemImage: "square.and.arrow.up") {
 				sharingDevice = shown

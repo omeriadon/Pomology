@@ -249,6 +249,12 @@ struct PartView: View {
 			}
 		}
 		.toolbar {
+			let _ = CatalogueStore.shared.state?.modelIndex
+			if !CatalogueModels.options(for: part).isEmpty {
+				ToolbarItem(placement: .primaryAction) {
+					ModelViewerButton(part: part)
+				}
+			}
 			if part.isAccessory, part.type != .band {
 				ToolbarItemGroup(placement: .primaryAction) {
 					OwnActions(item: part)

@@ -30,6 +30,15 @@ nonisolated enum CatalogueFiles {
 		return folder
 	}()
 
+	/// 3D models downloaded as they're viewed. The system may clear them when space runs low.
+	static let modelCache: URL = {
+		let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?.appending(path: "Library/Caches")
+			?? URL.cachesDirectory
+		let folder = base.appending(path: "CatalogueModels", directoryHint: .isDirectory)
+		try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+		return folder
+	}()
+
 	/// 3D models someone chose to keep offline.
 	static let offlineModels: URL = {
 		let folder = root.appending(path: "Models", directoryHint: .isDirectory)
@@ -248,6 +257,11 @@ nonisolated enum CatalogueFiles {
 	/// Where a 3D model kept offline lives.
 	static func offlineModelURL(for model: RemoteCatalogue.ModelEntry) -> URL {
 		offlineModels.appending(path: "\(model.hash).\(model.ext)")
+	}
+
+	/// Where a 3D model downloaded on demand is cached.
+	static func cachedModelURL(for model: RemoteCatalogue.ModelEntry) -> URL {
+		modelCache.appending(path: "\(model.hash).\(model.ext)")
 	}
 
 	/// How much each collection takes on this device: its data plus the photos and 3D models kept offline.
