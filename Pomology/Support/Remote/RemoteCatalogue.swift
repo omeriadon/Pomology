@@ -13,7 +13,7 @@ nonisolated enum RemoteCatalogue {
 
 	/// The R2 bucket's public address: its custom domain, or the r2.dev address Cloudflare gives it.
 	/// It must match the repository variable `R2_PUBLIC_URL` the publish workflow reads.
-	static let baseURL = URL(string: "https://pub-REPLACE-WITH-YOUR-BUCKET.r2.dev")!
+	static let baseURL = URL(string: "https://pub-1286e87d0e564d2499ed67163d194f64.r2.dev")!
 
 	/// The one file that changes. The bucket serves it with a short cache, so a check is never stale for long.
 	static let manifestURL = baseURL.appending(path: "manifest.json")
