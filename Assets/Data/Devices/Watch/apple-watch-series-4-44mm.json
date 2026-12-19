@@ -120,6 +120,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -195,6 +201,16 @@
 					"quote": "Height: 44mm"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.65, 0.03, 10.5, 0.1, 9.35, 0.22, 8.18, 0.45, 7.01, 0.81, 5.85, 1.33, 4.76, 2.07, 3.78, 2.87, 2.87, 3.76, 2.04, 4.75, 1.33, 5.85, 0.81, 7.01, 0.45, 8.18, 0.22, 9.35, 0.1, 10.5, 0.03, 11.65, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.106 Apple Watch Series 4, 44 mm"
+				}
+			],
+			"note": "Measured from the case outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the height it prints. Each pair is the distance from the case's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method is within about 0.1 mm of the corner points Apple prints for Series 6."
 		},
 		"width": {
 			"value": 38,

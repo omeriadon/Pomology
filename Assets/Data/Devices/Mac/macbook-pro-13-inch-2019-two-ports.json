@@ -87,6 +87,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-3d-model": {
+			"title": "MacBook Pro 13-inch (M1) 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/macbook-pro-13/2021/be0956ac-1c43-45ee-ba68-f2513326dbe2/ar/macbook_pro_13in_2port_m1_chip_silver_ios15.usdz",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -174,6 +180,16 @@
 					"quote": "Height: 1.49 cm (0.59 inch)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 14.0, 0.05, 12.63, 0.07, 11.23, 0.17, 9.81, 0.39, 8.36, 0.76, 6.92, 1.32, 5.53, 2.08, 4.22, 3.06, 3.06, 4.22, 2.08, 5.53, 1.32, 6.92, 0.76, 8.36, 0.39, 9.81, 0.17, 11.23, 0.07, 12.63, 0.05, 14.0, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "macbook_pro_13in_2port_m1_chip_silver_ios15.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. The model is of the M1 version, which has the same published width and depth."
 		},
 		"width": {
 			"value": 304.1,

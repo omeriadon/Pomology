@@ -10,7 +10,7 @@ struct DeviceOutline: Hashable {
 		let height: Double
 		/// Used when there's no profile. Square when the catalogue doesn't know it.
 		let cornerRadius: Double
-		/// One corner's curve from Apple's drawing, if there is one.
+		/// One corner's curve, measured from Apple's drawing, if there is one.
 		let profile: [CGPoint]?
 	}
 
@@ -29,7 +29,7 @@ struct DeviceOutline: Hashable {
 	let height: Double
 	let screen: Screen?
 	let bezels: Bezels
-	/// One corner of the body from Apple's drawing, if there is one. Without it the corners are square.
+	/// One corner of the body, from Apple's drawing or 3D model, if there is one. Without it the corners are square.
 	let profile: [CGPoint]?
 	/// What's drawn: the front, or for a laptop or desktop Mac the footprint seen from above.
 	let view: String
@@ -54,7 +54,7 @@ struct DeviceOutline: Hashable {
 			screen = nil
 			bezels = Bezels(top: nil, bottom: nil, left: nil, right: nil)
 			view = "Seen from above"
-			notes.append("Corner radius isn't known, so corners are drawn square.")
+			if bodyProfile == nil { notes.append("Body corners aren't known, so they're drawn square.") }
 		} else {
 			self.height = height
 			view = "Front"
@@ -69,6 +69,7 @@ struct DeviceOutline: Hashable {
 			screen = placed.screen
 			notes += placed.notes
 			if bodyProfile == nil { notes.append("Body corners aren't known, so they're drawn square.") }
+			if device.category == "mac" { notes.append("The outline is the full height, including the stand.") }
 			if placed.screen != nil, placed.screen?.profile == nil, screenRadius == nil {
 				notes.append("Screen corners aren't known, so they're drawn square.")
 			}

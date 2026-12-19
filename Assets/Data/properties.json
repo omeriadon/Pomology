@@ -674,11 +674,11 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "mac", "watch"],
 			"unit": "mm",
 			"optional": true,
 			"allowNone": true,
-			"help": "The radius of the display's own corners. Apple doesn't publish it, so it comes from a public dataset of UIScreen corner radii in points, converted using the screen's scale and pixel density. Left out where no source gives it. 0 means the corners are square."
+			"help": "The radius of the display's own corners. Apple doesn't publish it, so it comes from a public dataset of UIScreen corner radii in points, converted using the screen's scale and pixel density, or is 0 where Apple's dimensional drawing or 3D model shows a square display. Left out where no source gives it, and on MacBooks, whose screens aren't drawn."
 		},
 		{
 			"key": "screenCornerProfile",
@@ -687,11 +687,11 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["watch"],
+			"categories": ["iphone", "ipad", "watch"],
 			"unit": "mm",
 			"optional": true,
 			"allowNone": true,
-			"help": "The curve of one display corner from Apple's dimensional drawing, as x and y pairs in millimetres, measured from the display's own left and top edges and running from the left edge to the top edge. Left out where the drawing doesn't give one."
+			"help": "The curve of one display corner from Apple's dimensional drawing, as x and y pairs in millimetres, measured from the display's own left and top edges and running from the left edge to the top edge. Taken from the points the drawing prints, or measured from its vector outline. Left out where the drawing doesn't show one."
 		},
 		{
 			"key": "bodyCornerProfile",
@@ -700,11 +700,11 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "mac", "watch"],
 			"unit": "mm",
 			"optional": true,
 			"allowNone": true,
-			"help": "The curve of one outer corner of the body, seen from the front, from Apple's dimensional drawing. It's a list of x and y pairs in millimetres, measured from the body's left and top edges and running from the left edge to the top edge. Apple draws these corners as curves rather than circular arcs, so there's no single radius. Left out where the drawing doesn't give one."
+			"help": "The curve of one outer corner of the body, seen from the front, or from above on a Mac that isn't an iMac. It's a list of x and y pairs in millimetres, measured from the body's left and top edges and running from the left edge to the top edge. Apple draws these corners as curves rather than circular arcs, so there's no single radius. Use the points Apple's dimensional drawing prints. Where it prints none, measure the drawing's vector outline, and for a Mac, Apple's 3D model. Archived editions of Apple's Accessory Design Guidelines have drawings of discontinued devices."
 		},
 		{
 			"key": "refreshRate",

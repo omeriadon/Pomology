@@ -123,16 +123,19 @@ import WidgetKit
 
 	/// Saves what someone chose and downloads it, showing progress.
 	func choose(_ selection: CatalogueFiles.Selection) {
-		self.selection = selection
-		try? CatalogueFiles.writeSelection(selection)
+		var normalized = selection
+		normalized.offlinePhotos = normalized.collections
+		self.selection = normalized
+		try? CatalogueFiles.writeSelection(normalized)
 		refresh(requested: true)
 	}
 
-	/// Adds or removes one collection's data.
+	/// Adds or removes one collection's data and photos.
 	func setDownloaded(_ downloaded: Bool, for collection: RemoteCatalogue.Collection) {
 		var selection = selection
 		if downloaded {
 			selection.collections.insert(collection.id)
+			selection.offlinePhotos.insert(collection.id)
 		} else {
 			selection.collections.remove(collection.id)
 			selection.offlinePhotos.remove(collection.id)
@@ -141,17 +144,6 @@ import WidgetKit
 		if selection.isEmpty {
 			showsChooser = true
 		}
-	}
-
-	/// Keeps one collection's photos offline, or lets them download as they're shown.
-	func setPhotosOffline(_ offline: Bool, for collection: RemoteCatalogue.Collection) {
-		var selection = selection
-		if offline {
-			selection.offlinePhotos.insert(collection.id)
-		} else {
-			selection.offlinePhotos.remove(collection.id)
-		}
-		choose(selection)
 	}
 
 	// MARK: Checking
@@ -348,7 +340,11 @@ import WidgetKit
 		#if os(iOS)
 			let request = BGAppRefreshTaskRequest(identifier: Self.refreshTaskID)
 			request.earliestBeginDate = .now.addingTimeInterval(6 * 60 * 60)
-			try? BGTaskScheduler.shared.submit(request)
+			if #available(iOS 27, *) {
+				Task { try? await BGTaskScheduler.shared.submitTaskRequest(request) }
+			} else {
+				try? BGTaskScheduler.shared.submit(request)
+			}
 		#endif
 	}
 }

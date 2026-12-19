@@ -139,6 +139,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -239,6 +245,16 @@
 					"quote": "Height: 12 inches (305.7 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 10.15, 0.03, 9.15, 0.17, 8.17, 0.39, 7.19, 0.71, 6.24, 1.1, 5.31, 1.61, 4.44, 2.22, 3.64, 2.88, 2.88, 3.64, 2.22, 4.44, 1.61, 5.31, 1.1, 6.24, 0.71, 7.19, 0.39, 8.17, 0.17, 9.15, 0.03, 10.15, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.81 iPad Pro (12.9-inch) 1st Generation Magnet/Hall Effect Sensors 1 of 2"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 220.6,

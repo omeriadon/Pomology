@@ -87,6 +87,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-iphone",
 			"checked": "2026-12-18"
+		},
+		"apple-drawing": {
+			"title": "iPhone Duo Dimensional Drawings",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-duo.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -159,6 +165,16 @@
 					"quote": "117.8 mm (4.64 inches) open"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 17.31, 0.02, 12.44, 1.0, 7.68, 3.62, 3.63, 7.68, 1.0, 12.44, 0.06, 17.3, 0.0],
+			"evidence": [
+				{
+					"source": "apple-drawing",
+					"quote": "CORNER PROFILE (ALL FOUR CORNERS)"
+				}
+			],
+			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing measures from the hinge side, so the distances across are taken from the closed width of 84.10 mm. These are the corners away from the hinge, which are all four corners when it's open."
 		},
 		"width": {
 			"value": 164.6,
@@ -699,6 +715,16 @@
 							"quote": "Super Retina XDR display"
 						}
 					]
+				},
+				"screenCornerProfile": {
+					"value": [0.0, 9.36, 0.05, 8.45, 0.17, 7.54, 0.37, 6.64, 0.65, 5.75, 1.01, 4.9, 1.47, 4.09, 2.02, 3.34, 2.65, 2.65, 3.34, 2.02, 4.09, 1.47, 4.9, 1.01, 5.75, 0.65, 6.64, 0.37, 7.54, 0.17, 8.45, 0.05, 9.36, 0.0],
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "INNER DISPLAY"
+						}
+					],
+					"note": "Measured from the display's active area in Apple's dimensional drawing, which is a vector drawing, for one corner. Each pair is the distance from the display's left edge, then from its top edge, in mm, running from the left edge to the top edge. This is the inner display."
 				},
 				"resolution": {
 					"value": [

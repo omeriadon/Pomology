@@ -108,6 +108,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -194,6 +200,16 @@
 					"quote": "Height: 46.1 cm (18.1 inches)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "imac-with-accessories-silver.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from the front. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. These are the corners of the display enclosure, not the stand."
 		},
 		"width": {
 			"value": 547,
@@ -572,6 +588,16 @@
 							"quote": "Actual diagonal screen size is 23.5 inches."
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "imac-with-accessories-silver.usdz"
+						}
+					],
+					"note": "0 means square. The display in Apple's 3D model is a plain rectangle."
 				},
 				"resolution": {
 					"value": [

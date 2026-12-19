@@ -87,6 +87,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
+		},
+		"apple-3d-model": {
+			"title": "MacBook Pro 16-inch (2024) 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/macbook-pro/2024/00a46e4c-adb6-4301-aa38-917d219bff07/ar/macbook-pro-16in-space-black.usdz",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -173,6 +179,16 @@
 					"quote": "Height: 1.68 cm"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 12.7, 0.02, 11.45, 0.04, 10.19, 0.12, 8.89, 0.3, 7.57, 0.63, 6.25, 1.14, 4.98, 1.85, 3.79, 2.74, 2.74, 3.79, 1.85, 4.98, 1.14, 6.25, 0.63, 7.57, 0.3, 8.89, 0.12, 10.19, 0.04, 11.45, 0.02, 12.7, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "macbook-pro-16in-space-black.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge."
 		},
 		"width": {
 			"value": 355.7,

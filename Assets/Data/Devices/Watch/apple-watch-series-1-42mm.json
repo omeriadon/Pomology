@@ -78,6 +78,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -131,6 +137,16 @@
 					"quote": "Height: 42.5mm"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 7.45, 0.03, 6.72, 0.11, 5.99, 0.25, 5.27, 0.46, 4.56, 0.77, 3.88, 1.18, 3.26, 1.64, 2.68, 2.13, 2.13, 2.67, 1.62, 3.25, 1.16, 3.88, 0.77, 4.56, 0.47, 5.27, 0.26, 5.99, 0.11, 6.72, 0.03, 7.45, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.116 Apple Watch (1st generation) & Apple Watch Series 1, 42 mm"
+				}
+			],
+			"note": "Measured from the case outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the height it prints. Each pair is the distance from the case's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method is within about 0.1 mm of the corner points Apple prints for Series 6."
 		},
 		"width": {
 			"value": 36.4,
@@ -492,6 +508,16 @@
 			"id": "main",
 			"name": "Display",
 			"specs": {
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "40.116 Apple Watch (1st generation) & Apple Watch Series 1, 42 mm"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
+				},
 				"resolution": {
 					"value": [
 						312,

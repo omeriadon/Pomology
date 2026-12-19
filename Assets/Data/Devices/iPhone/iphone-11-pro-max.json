@@ -125,6 +125,12 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -208,6 +214,16 @@
 					"quote": "Height: 6.22 inches (158.0 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.76, 0.04, 10.6, 0.17, 9.45, 0.39, 8.31, 0.71, 7.18, 1.16, 6.09, 1.72, 5.05, 2.41, 4.09, 3.2, 3.2, 4.09, 2.41, 5.05, 1.72, 6.09, 1.16, 7.18, 0.71, 8.31, 0.39, 9.45, 0.17, 10.6, 0.04, 11.76, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.10 iPhone 11 Pro Max"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 77.8,

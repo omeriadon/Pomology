@@ -119,6 +119,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -215,6 +221,16 @@
 					"quote": "Height: 9.4 inches (240 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 10.14, 0.01, 9.15, 0.16, 8.16, 0.37, 7.18, 0.68, 6.23, 1.09, 5.3, 1.6, 4.43, 2.2, 3.62, 2.87, 2.87, 3.62, 2.2, 4.43, 1.6, 5.3, 1.09, 6.23, 0.68, 7.18, 0.37, 8.16, 0.16, 9.15, 0.01, 10.14, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.77 iPad Pro (9.7-inch) Magnet/Hall Effect Sensors 1 of 2"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 169.5,
@@ -677,6 +693,16 @@
 							"quote": "9.7-inch (diagonal) LED-backlit Multi-Touch display"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "40.77 iPad Pro (9.7-inch) Magnet/Hall Effect Sensors 1 of 2"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
 					"value": [

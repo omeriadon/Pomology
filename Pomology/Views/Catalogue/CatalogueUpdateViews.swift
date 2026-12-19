@@ -398,7 +398,7 @@ extension CatalogueStore.Phase {
 					case .files:
 						"\(progress.completed) of \(progress.total) files"
 					case .bytes:
-						"\(Int64(progress.completed).formatted(.byteCount(style: .file))) of \(Int64(progress.total).formatted(.byteCount(style: .file)))"
+						"\(Int64(progress.completed).formattedSize) of \(Int64(progress.total).formattedSize)"
 				}
 			case let .finished(changes):
 				changes.summary

@@ -118,6 +118,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -196,6 +202,16 @@
 					"quote": "Height: 6.24 inches (158.4 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.76, 0.04, 10.61, 0.17, 9.45, 0.36, 8.3, 0.68, 7.17, 1.13, 6.08, 1.68, 5.03, 2.37, 4.05, 3.17, 3.17, 4.05, 2.37, 5.03, 1.68, 6.08, 1.13, 7.17, 0.68, 8.3, 0.36, 9.45, 0.17, 10.61, 0.04, 11.76, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.17 iPhone 8 Plus"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 78.1,

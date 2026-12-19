@@ -125,6 +125,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2015": {
+			"title": "Case Design Guidelines for Apple Devices, 10 September 2015 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20151027120656/https://developer.apple.com/resources/cases/Case-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -191,6 +197,16 @@
 					"quote": "Height: 4.5 inches (115 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 10.59, 0.08, 9.55, 0.23, 8.53, 0.26, 7.45, 0.5, 6.41, 0.93, 5.43, 1.47, 4.49, 2.1, 3.63, 2.82, 2.82, 3.63, 2.1, 4.49, 1.47, 5.43, 0.93, 6.41, 0.5, 7.45, 0.26, 8.53, 0.23, 9.55, 0.08, 10.59, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2015",
+					"quote": "3.12 iPhone"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 61,
@@ -584,6 +600,16 @@
 							"quote": "3.5-inch (diagonal) widescreen multi-touch display"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2015",
+							"quote": "3.12 iPhone"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
 					"value": [

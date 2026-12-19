@@ -96,6 +96,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
+		},
+		"apple-3d-model": {
+			"title": "Mac Studio 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/mac-studio/2026/e5b92529-6fd3-439c-9461-9d111718310f/ar/mac-studio-studio.usdz",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -195,6 +201,16 @@
 					"quote": "Height: 9.5 cm (3.7 inches)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "mac-studio-studio.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge."
 		},
 		"width": {
 			"value": 197,

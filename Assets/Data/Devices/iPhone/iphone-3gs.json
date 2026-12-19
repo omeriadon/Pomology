@@ -120,6 +120,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2015": {
+			"title": "Case Design Guidelines for Apple Devices, 10 September 2015 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20151027120656/https://developer.apple.com/resources/cases/Case-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -185,6 +191,16 @@
 					"quote": "Height: 4.5 inches (115.5 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 12.88, 0.03, 11.62, 0.11, 10.34, 0.25, 9.05, 0.5, 7.75, 0.89, 6.47, 1.45, 5.24, 2.18, 4.1, 3.07, 3.07, 4.1, 2.18, 5.24, 1.45, 6.47, 0.89, 7.75, 0.5, 9.05, 0.25, 10.34, 0.11, 11.62, 0.03, 12.88, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2015",
+					"quote": "3.11 iPhone 3G and iPhone 3GS"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 62.1,
@@ -571,6 +587,16 @@
 							"quote": "3.5-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2015",
+							"quote": "3.11 iPhone 3G and iPhone 3GS"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
 					"value": [

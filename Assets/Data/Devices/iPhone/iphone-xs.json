@@ -115,6 +115,12 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -192,6 +198,16 @@
 					"quote": "Height: 5.65 inches (143.6 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.38, 0.05, 10.26, 0.18, 9.15, 0.4, 8.05, 0.73, 6.96, 1.16, 5.92, 1.71, 4.92, 2.37, 3.99, 3.14, 3.14, 3.99, 2.37, 4.92, 1.71, 5.92, 1.16, 6.96, 0.73, 8.05, 0.4, 9.15, 0.18, 10.26, 0.05, 11.38, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.14 iPhone XS"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 70.9,

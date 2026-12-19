@@ -60,7 +60,7 @@ COLLECTIONS = [
 	 "data": ["Parts/Bands"], "photos": ["Devices/Watch/Bands"]},
 	{"id": "components", "title": "Chips and Components", "group": "Parts", "symbol": "cpu",
 	 "data": ["Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless"], "photos": []},
-	{"id": "systems", "title": "Software", "group": "Software", "symbol": "apple.logo",
+	{"id": "systems", "title": "Software", "group": "Software", "symbol": "app",
 	 "data": ["Systems"], "photos": ["Systems"]},
 	{"id": "betas", "title": "Beta Timelines", "group": "More", "symbol": "hammer",
 	 "data": ["Betas"], "photos": []},

@@ -77,6 +77,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -147,6 +153,16 @@
 					"quote": "Height: 38.6mm"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 6.72, 0.02, 6.06, 0.1, 5.4, 0.23, 4.75, 0.44, 4.12, 0.74, 3.53, 1.1, 2.96, 1.5, 2.43, 1.94, 1.94, 2.41, 1.47, 2.94, 1.06, 3.51, 0.71, 4.12, 0.44, 4.76, 0.24, 5.41, 0.11, 6.06, 0.03, 6.72, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.115 Apple Watch Series 2 Metal, 38 mm"
+				}
+			],
+			"note": "Measured from the case outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the height it prints. Each pair is the distance from the case's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method is within about 0.1 mm of the corner points Apple prints for Series 6."
 		},
 		"width": {
 			"value": 33.3,
@@ -500,6 +516,16 @@
 				"displayArea": {
 					"value": null,
 					"note": "Apple doesn't publish a display area for this watch."
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "40.115 Apple Watch Series 2 Metal, 38 mm"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
 					"value": [

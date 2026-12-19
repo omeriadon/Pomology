@@ -135,6 +135,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -215,6 +221,16 @@
 					"quote": "Height: 11.04 inches (280.6 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 13.04, 0.06, 11.76, 0.24, 10.49, 0.52, 9.24, 0.92, 8.02, 1.44, 6.84, 2.09, 5.72, 2.85, 4.68, 3.72, 3.72, 4.68, 2.85, 5.72, 2.09, 6.84, 1.44, 8.02, 0.92, 9.24, 0.52, 10.49, 0.24, 11.76, 0.06, 13.04, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.36 iPad Pro (12.9-inch) 4th Generation 4 of 5"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 214.9,

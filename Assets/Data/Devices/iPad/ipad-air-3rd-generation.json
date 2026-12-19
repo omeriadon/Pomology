@@ -121,6 +121,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -211,6 +217,16 @@
 					"quote": "Height: 9.8 inches (250.6 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 10.15, 0.02, 9.15, 0.16, 8.16, 0.38, 7.18, 0.68, 6.23, 1.09, 5.31, 1.6, 4.44, 2.2, 3.62, 2.88, 2.88, 3.62, 2.2, 4.44, 1.6, 5.31, 1.09, 6.23, 0.68, 7.18, 0.38, 8.16, 0.16, 9.15, 0.02, 10.15, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.48 iPad Air (3rd generation) with Wi-Fi 3 of 3"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 174.1,
@@ -677,6 +693,16 @@
 						}
 					]
 				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "40.48 iPad Air (3rd generation) with Wi-Fi 3 of 3"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
+				},
 				"resolution": {
 					"value": [
 						1668,
@@ -780,24 +806,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"screenCornerRadius": {
-					"value": 3.46,
-					"evidence": [
-						{
-							"source": "screen-specs",
-							"quote": "\"id\": \"ipad-air-3rd-generation\""
-						},
-						{
-							"source": "screen-specs",
-							"quote": "\"logical_resolution_pt\": { \"width\": 834, \"height\": 1112 },"
-						},
-						{
-							"source": "screen-specs",
-							"quote": "\"corner_radius_pt\": 18,"
-						}
-					],
-					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 1668 px and 834 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
 				}
 			}
 		}

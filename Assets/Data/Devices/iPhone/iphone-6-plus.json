@@ -111,6 +111,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -179,6 +185,16 @@
 					"quote": "Height: 6.22 inches (158.1 mm)"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.37, 0.04, 10.26, 0.17, 9.15, 0.38, 8.04, 0.7, 6.95, 1.13, 5.9, 1.68, 4.89, 2.34, 3.96, 3.11, 3.11, 3.96, 2.34, 4.89, 1.68, 5.9, 1.13, 6.95, 0.7, 8.04, 0.38, 9.15, 0.17, 10.26, 0.04, 11.37, 0.0],
+			"evidence": [
+				{
+					"source": "apple-guidelines-2020",
+					"quote": "40.23 iPhone 6 Plus"
+				}
+			],
+			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
 			"value": 77.8,
@@ -581,6 +597,16 @@
 							"quote": "5.5-inch (diagonal)"
 						}
 					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "40.23 iPhone 6 Plus"
+						}
+					],
+					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
 					"value": [

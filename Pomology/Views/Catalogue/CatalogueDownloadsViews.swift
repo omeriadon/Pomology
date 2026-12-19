@@ -28,8 +28,7 @@ struct CatalogueChooser: View {
 							ForEach(group.collections) { collection in
 								CatalogueCollectionRow(
 									collection: collection,
-									isDownloaded: binding(for: collection, offline: false),
-									keepsPhotosOffline: binding(for: collection, offline: true),
+									isDownloaded: binding(for: collection),
 									onDevice: nil
 								)
 							}
@@ -45,8 +44,9 @@ struct CatalogueChooser: View {
 				ToolbarItem(placement: .topBarLeadingIfAvailable) {
 					Button(allSelected ? "Select None" : "Select All", systemImage: allSelected ? "circle" : "checkmark.circle") {
 						withAnimation {
-							staged.collections = allSelected ? [] : Set(store.collections.map(\.id))
-							staged.offlinePhotos = staged.offlinePhotos.intersection(staged.collections)
+							let chosen = allSelected ? [] : Set(store.collections.map(\.id))
+							staged.collections = chosen
+							staged.offlinePhotos = chosen
 						}
 					}
 					.disabled(store.manifest == nil || store.isBusy)
@@ -74,28 +74,25 @@ struct CatalogueChooser: View {
 		!store.collections.isEmpty && store.collections.allSatisfy { staged.collections.contains($0.id) }
 	}
 
-	/// Everything's data starts chosen, as it's small, and photos download as they're shown.
+	/// Only Devices starts chosen on first launch.
 	private func stageDefaults() {
 		guard !hasStaged, store.manifest != nil else { return }
 		hasStaged = true
-		staged = store.selection.isEmpty
-			? CatalogueFiles.Selection(collections: Set(store.collections.map(\.id)), offlinePhotos: [])
-			: store.selection
+		let defaultIDs: Set<String> = store.collections.contains { $0.id == "devices" }
+			? ["devices"]
+			: Set(store.collections.prefix(1).map(\.id))
+		let chosen = store.selection.isEmpty ? defaultIDs : store.selection.collections
+		staged = CatalogueFiles.Selection(collections: chosen, offlinePhotos: chosen)
 	}
 
-	private func binding(for collection: RemoteCatalogue.Collection, offline: Bool) -> Binding<Bool> {
+	private func binding(for collection: RemoteCatalogue.Collection) -> Binding<Bool> {
 		Binding {
-			offline ? staged.offlinePhotos.contains(collection.id) : staged.collections.contains(collection.id)
+			staged.collections.contains(collection.id)
 		} set: { isOn in
 			withAnimation {
-				if offline {
-					if isOn {
-						staged.offlinePhotos.insert(collection.id)
-					} else {
-						staged.offlinePhotos.remove(collection.id)
-					}
-				} else if isOn {
+				if isOn {
 					staged.collections.insert(collection.id)
+					staged.offlinePhotos.insert(collection.id)
 				} else {
 					staged.collections.remove(collection.id)
 					staged.offlinePhotos.remove(collection.id)
@@ -171,7 +168,7 @@ private struct CatalogueChooserBar: View {
 
 	var body: some View {
 		let panelShape = ConcentricRectangle(corners: .concentric(minimum: 30), isUniform: false)
-		VStack(spacing: 12) {
+		VStack(spacing: 16) {
 			if store.isBusy {
 				HStack(spacing: 14) {
 					CatalogueProgressRing(phase: store.phase, lineWidth: 4.5)
@@ -199,22 +196,15 @@ private struct CatalogueChooserBar: View {
 				.accessibilityElement(children: .combine)
 				.transition(.blurOpacity)
 			} else {
-				VStack(spacing: 2) {
+				VStack(spacing: 4) {
 					HStack {
 						Text("Total")
 							.font(.headline)
 						Spacer()
-						Text(estimate.total, format: .byteCount(style: .file))
+						Text(estimate.total.formattedSize)
 							.font(.headline)
 							.monospacedDigit()
 							.contentTransition(.numericText(value: Double(estimate.total)))
-					}
-					HStack {
-						Text(estimate.breakdown)
-							.font(.caption)
-							.foregroundStyle(.secondary)
-							.contentTransition(.interpolate)
-						Spacer()
 					}
 					if let error = store.lastError {
 						Text(error)
@@ -266,7 +256,7 @@ struct CatalogueEstimate {
 	let photos: Int64
 
 	init(selection: CatalogueFiles.Selection, manifest: RemoteCatalogue.Manifest?) {
-		guard let manifest else {
+		guard let manifest, !selection.isEmpty else {
 			data = 0
 			photos = 0
 			return
@@ -276,19 +266,11 @@ struct CatalogueEstimate {
 		let files = chosen.reduce(0) { $0 + $1.data.files }
 		data = Int64(files > 40 ? min(raw, manifest.data.packBytes) : raw)
 		photos = Int64(manifest.collections
-			.filter { selection.collections.contains($0.id) && selection.offlinePhotos.contains($0.id) }
+			.filter { selection.collections.contains($0.id) }
 			.reduce(0) { $0 + $1.photos.bytes })
 	}
 
 	var total: Int64 { data + photos }
-
-	var breakdown: String {
-		let dataText = "\(data.formatted(.byteCount(style: .file))) of data"
-		guard photos > 0 else {
-			return "\(dataText). Photos download as you look at them."
-		}
-		return "\(dataText) and \(photos.formatted(.byteCount(style: .file))) of photos"
-	}
 }
 
 // MARK: Rows
@@ -314,71 +296,71 @@ struct CatalogueGroup: Identifiable {
 	}
 }
 
-/// One collection: whether it's downloaded, how big it is, and whether its photos are kept offline.
+/// One collection: whether it's downloaded and how big it is.
 struct CatalogueCollectionRow: View {
 	let collection: RemoteCatalogue.Collection
 	@Binding var isDownloaded: Bool
-	@Binding var keepsPhotosOffline: Bool
 	/// What it takes on this device, shown in Downloads once it's there.
 	let onDevice: Int64?
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 10) {
-			Toggle(isOn: $isDownloaded) {
-				HStack(spacing: 12) {
-					Image(systemName: collection.symbol)
+		Toggle(isOn: $isDownloaded) {
+			HStack(spacing: 12) {
+				ZStack {
+					RoundedRectangle(cornerRadius: 9, style: .continuous)
+						.fill(.quaternary)
+					RoundedRectangle(cornerRadius: 9, style: .continuous)
+						.fill(Color.appAccent.gradient)
+						.opacity(isDownloaded ? 1 : 0)
+					icon
 						.font(.body.weight(.semibold))
-						.foregroundStyle(isDownloaded ? Color.onAccent : Color.secondary)
-						.frame(width: 34, height: 34)
-						.background {
-							RoundedRectangle(cornerRadius: 9, style: .continuous)
-								.fill(isDownloaded ? AnyShapeStyle(Color.appAccent.gradient) : AnyShapeStyle(.quaternary))
-						}
-						.accessibilityHidden(true)
-					VStack(alignment: .leading, spacing: 1) {
-						Text(collection.title)
-						Text(detail)
-							.font(.caption)
-							.foregroundStyle(.secondary)
-							.monospacedDigit()
-					}
+						.foregroundStyle(.secondary)
+						.opacity(isDownloaded ? 0 : 1)
+					icon
+						.font(.body.weight(.semibold))
+						.foregroundStyle(Color.onAccent)
+						.opacity(isDownloaded ? 1 : 0)
+				}
+				.frame(width: 34, height: 34)
+				.animation(.easeInOut(duration: 0.2), value: isDownloaded)
+				.accessibilityHidden(true)
+				VStack(alignment: .leading, spacing: 1) {
+					Text(collection.title)
+					Text(detail)
+						.font(.caption)
+						.foregroundStyle(.secondary)
+						.monospacedDigit()
 				}
 			}
-			.toggleAccent()
-			.accessibilityLabel(collection.title)
-			.accessibilityValue(isDownloaded ? "Downloaded" : "Not downloaded")
-			.accessibilityHint(detail)
+		}
+		.toggleAccent()
+		.accessibilityLabel(collection.title)
+		.accessibilityValue(isDownloaded ? "Downloaded" : "Not downloaded")
+		.accessibilityHint(detail)
+	}
 
-			if isDownloaded, collection.photos.count > 0 {
-				Toggle(isOn: $keepsPhotosOffline) {
-					Label {
-						Text("Keep \(collection.photos.count) photos offline")
-							.font(.subheadline)
-						Text(Int64(collection.photos.bytes), format: .byteCount(style: .file))
-							.font(.caption)
-							.foregroundStyle(.secondary)
-					} icon: {
-						Image(systemName: keepsPhotosOffline ? "photo.stack.fill" : "photo.stack")
-							.foregroundStyle(.secondary)
-					}
-				}
-				.toggleAccent()
-				.padding(.leading, 46)
-				.transition(.opacity)
-				.accessibilityLabel("Keep \(collection.title) photos offline")
-			}
+	@ViewBuilder private var icon: some View {
+		switch collection.id {
+			case "bands":
+				Image(Part.Kind.bandPicture)
+					.resizable()
+					.scaledToFit()
+					.frame(width: 20, height: 20)
+			case "systems":
+				Image(systemName: "app")
+			case "wallpapers-system":
+				let major = min(max(ProcessInfo.processInfo.operatingSystemVersion.majorVersion, 1), 50)
+				Image(systemName: "\(major).square")
+			default:
+				Image(systemName: collection.symbol)
 		}
 	}
 
 	private var detail: String {
 		if let onDevice, onDevice > 0 {
-			return "\(onDevice.formatted(.byteCount(style: .file))) on this device"
+			return "\(onDevice.formattedSize) on this device"
 		}
-		let data = Int64(collection.data.bytes).formatted(.byteCount(style: .file))
-		guard collection.photos.count > 0 else {
-			return data
-		}
-		return "\(data) · \(collection.photos.count) photos, \(Int64(collection.photos.bytes).formatted(.byteCount(style: .file)))"
+		return Int64(collection.data.bytes + collection.photos.bytes).formattedSize
 	}
 }
 
@@ -409,11 +391,6 @@ struct CatalogueDownloadsSheet: View {
 									store.selection.collections.contains(collection.id)
 								} set: { isOn in
 									store.setDownloaded(isOn, for: collection)
-								},
-								keepsPhotosOffline: Binding {
-									store.selection.offlinePhotos.contains(collection.id)
-								} set: { isOn in
-									store.setPhotosOffline(isOn, for: collection)
 								},
 								onDevice: store.usage[collection.id]
 							)
@@ -457,14 +434,14 @@ struct CatalogueDownloadsSheet: View {
 	private var storage: some View {
 		Section {
 			LabeledContent {
-				Text(store.usage.values.reduce(0, +), format: .byteCount(style: .file))
+				Text(store.usage.values.reduce(0, +).formattedSize)
 					.monospacedDigit()
 					.contentTransition(.numericText(value: Double(store.usage.values.reduce(0, +))))
 			} label: {
 				Label("Downloads", systemImage: "internaldrive")
 			}
 			LabeledContent {
-				Text(store.cacheBytes, format: .byteCount(style: .file))
+				Text(store.cacheBytes.formattedSize)
 					.monospacedDigit()
 					.contentTransition(.numericText(value: Double(store.cacheBytes)))
 			} label: {
@@ -667,7 +644,14 @@ struct CatalogueSettingsSection: View {
 		}
 		let total = store.usage.values.reduce(0, +)
 		let count = store.selection.collections.count
-		return "\(count) \(count == 1 ? "collection" : "collections"), \(total.formatted(.byteCount(style: .file)))"
+		return "\(count) \(count == 1 ? "collection" : "collections"), \(total.formattedSize)"
+	}
+}
+
+extension Int64 {
+	/// File size with uppercase units (`KB`, `MB`, `GB`).
+	var formattedSize: String {
+		formatted(.byteCount(style: .file)).replacingOccurrences(of: "kB", with: "KB")
 	}
 }
 
