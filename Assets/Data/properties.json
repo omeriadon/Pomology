@@ -626,7 +626,7 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"help": "From the top edge of the body, seen from the front and upright, to the edge of the display's active area. Left out where no source gives it."
@@ -638,7 +638,7 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"help": "From the bottom edge of the body, seen from the front and upright, to the edge of the display's active area. Left out where no source gives it."
@@ -650,7 +650,7 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"help": "From the left edge of the body, seen from the front and upright, to the edge of the display's active area. Left out where no source gives it."
@@ -662,7 +662,7 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"help": "From the right edge of the body, seen from the front and upright, to the edge of the display's active area. Left out where no source gives it."
@@ -687,11 +687,11 @@
 			"scope": "screen",
 			"section": "display",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "watch"],
+			"categories": ["iphone", "ipad", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"allowNone": true,
-			"help": "The curve of one display corner from Apple's dimensional drawing, as x and y pairs in millimetres, measured from the display's own left and top edges and running from the left edge to the top edge. Taken from the points the drawing prints, or measured from its vector outline. Left out where the drawing doesn't show one."
+			"help": "The curve of one display corner from Apple's dimensional drawing, as x and y pairs in millimetres, measured from the display's own left and top edges and running from the left edge to the top edge. Taken from the points the drawing prints, or measured from its vector outline. On HomeView it's measured from Apple's 3D model. Left out where neither shows one."
 		},
 		{
 			"key": "bodyCornerProfile",
@@ -700,11 +700,11 @@
 			"scope": "device",
 			"section": "design",
 			"level": "advanced",
-			"categories": ["iphone", "ipad", "mac", "watch"],
+			"categories": ["iphone", "ipad", "mac", "watch", "homeview"],
 			"unit": "mm",
 			"optional": true,
 			"allowNone": true,
-			"help": "The curve of one outer corner of the body, seen from the front, or from above on a Mac that isn't an iMac. It's a list of x and y pairs in millimetres, measured from the body's left and top edges and running from the left edge to the top edge. Apple draws these corners as curves rather than circular arcs, so there's no single radius. Use the points Apple's dimensional drawing prints. Where it prints none, measure the drawing's vector outline, and for a Mac, Apple's 3D model. Archived editions of Apple's Accessory Design Guidelines have drawings of discontinued devices."
+			"help": "The curve of one outer corner of the body, seen from the front, or from above on a Mac that isn't an iMac. It's a list of x and y pairs in millimetres, measured from the body's left and top edges and running from the left edge to the top edge. Apple draws these corners as curves rather than circular arcs, so there's no single radius. Use the points Apple's dimensional drawing prints. Where it prints none, measure the drawing's vector outline, and for a Mac or HomeView, Apple's 3D model. Archived editions of Apple's Accessory Design Guidelines have drawings of discontinued devices."
 		},
 		{
 			"key": "refreshRate",

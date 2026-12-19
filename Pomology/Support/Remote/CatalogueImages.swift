@@ -137,6 +137,13 @@ nonisolated enum CatalogueImages {
 		guard let maxPixels else {
 			return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
 		}
+		if let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+		   let width = properties[kCGImagePropertyPixelWidth] as? Int,
+		   let height = properties[kCGImagePropertyPixelHeight] as? Int,
+		   max(width, height) <= maxPixels
+		{
+			return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
+		}
 		let options: [CFString: Any] = [
 			kCGImageSourceCreateThumbnailFromImageAlways: true,
 			kCGImageSourceCreateThumbnailWithTransform: true,

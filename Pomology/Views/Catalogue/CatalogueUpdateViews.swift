@@ -183,9 +183,8 @@ struct CatalogueUpdateBanner: View {
 		}
 		.animation(.spring(duration: 0.55, bounce: 0.32), value: store.showsBanner)
 		.padding(.top, 6)
-		.sensoryFeedback(.success, trigger: store.phase) { _, new in
-			guard haptics, store.showsBanner else { return false }
-			return new.isFinished
+		.sensoryFeedback(.success, trigger: store.phase.isFinished) { _, isFinished in
+			haptics && store.showsBanner && isFinished
 		}
 		.sheet(isPresented: $showsDetails) {
 			CatalogueDownloadsSheet()
@@ -381,7 +380,7 @@ extension CatalogueStore.Phase {
 					case .downloading: "Downloading"
 					case .extracting: "Extracting"
 					case .checking: "Checking the new data"
-					case .photos: "Saving photos offline"
+					case .photos: "Downloading content"
 				}
 			case .finished: "Download complete"
 			case .failed: "Couldn't update the catalogue"

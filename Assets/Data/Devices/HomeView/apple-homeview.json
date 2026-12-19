@@ -76,6 +76,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/homeview/",
 			"checked": "2026-12-18"
+		},
+		"apple-3d-model": {
+			"title": "Apple HomeView 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/apple-homeview/2026/f7ce47a8-10f2-455c-b99f-bf9b85a35cb6/ar/apple-homeview.usdz",
+			"checked": "2026-12-19"
 		}
 	},
 	"whatChanged": [
@@ -149,6 +155,16 @@
 					"quote": "13.67–17.32 cm"
 				}
 			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 34.54, 0.03, 31.14, 0.14, 27.7, 0.45, 24.2, 1.06, 20.67, 2.09, 17.19, 3.57, 13.84, 5.52, 10.73, 7.93, 7.93, 10.73, 5.52, 13.84, 3.57, 17.19, 2.09, 20.67, 1.06, 24.2, 0.45, 27.7, 0.14, 31.14, 0.03, 34.54, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "apple-homeview.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one corner of the display's housing, seen straight on. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge."
 		},
 		"width": {
 			"value": 145.5,
@@ -378,6 +394,56 @@
 							"quote": "7-inch (diagonal) Liquid Retina display"
 						}
 					]
+				},
+				"screenCornerProfile": {
+					"value": [0.0, 22.25, 0.03, 20.06, 0.12, 17.85, 0.31, 15.6, 0.68, 13.32, 1.29, 11.05, 2.2, 8.86, 3.44, 6.82, 4.99, 4.99, 6.82, 3.44, 8.86, 2.2, 11.05, 1.29, 13.32, 0.68, 15.6, 0.31, 17.85, 0.12, 20.06, 0.03, 22.25, 0.0],
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "apple-homeview.usdz"
+						}
+					],
+					"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one corner of the lit display, seen straight on. Each pair is the distance from the display's left edge, then from its top edge, in mm, running from the left edge to the top edge."
+				},
+				"bezelTop": {
+					"value": 10.05,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "apple-homeview.usdz"
+						}
+					],
+					"note": "Measured from Apple's own 3D model, the one its website shows in AR. It's the same on all four sides, and matches the gap Apple's published width and screen size leave."
+				},
+				"bezelBottom": {
+					"value": 10.05,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "apple-homeview.usdz"
+						}
+					],
+					"note": "Measured from Apple's own 3D model, the one its website shows in AR. It's the same on all four sides, and matches the gap Apple's published width and screen size leave."
+				},
+				"bezelLeft": {
+					"value": 10.05,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "apple-homeview.usdz"
+						}
+					],
+					"note": "Measured from Apple's own 3D model, the one its website shows in AR. It's the same on all four sides, and matches the gap Apple's published width and screen size leave."
+				},
+				"bezelRight": {
+					"value": 10.05,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "apple-homeview.usdz"
+						}
+					],
+					"note": "Measured from Apple's own 3D model, the one its website shows in AR. It's the same on all four sides, and matches the gap Apple's published width and screen size leave."
 				},
 				"resolution": {
 					"value": [

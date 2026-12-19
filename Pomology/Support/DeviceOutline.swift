@@ -37,12 +37,14 @@ struct DeviceOutline: Hashable {
 	let notes: [String]
 
 	/// The kinds of device with an outline.
-	static let categories: [DeviceCategory] = [.iphone, .ipad, .mac, .watch]
+	static let categories: [DeviceCategory] = [.iphone, .ipad, .mac, .watch, .homeview]
 
 	init?(_ device: Device) {
 		guard Self.categories.contains(where: { $0.rawValue == device.category }),
-		      let width = device.number("width"), let height = device.number("height"), width > 0, height > 0
+		      let width = device.number("width"), let fullHeight = device.number("height"), width > 0, fullHeight > 0
 		else { return nil }
+		// HomeView's display is square. On its stand it tilts back, so its height there is the stand's, not the display's.
+		let height = device.category == "homeview" ? width : fullHeight
 		self.device = device
 		self.width = width
 		let bodyProfile = Self.profile(device.specs["bodyCornerProfile"]?.value.numbers, width: width, height: device.category == "mac" ? 0 : height)
@@ -70,6 +72,9 @@ struct DeviceOutline: Hashable {
 			notes += placed.notes
 			if bodyProfile == nil { notes.append("Body corners aren't known, so they're drawn square.") }
 			if device.category == "mac" { notes.append("The outline is the full height, including the stand.") }
+			if device.category == "homeview", height != fullHeight {
+				notes.append("The outline is the display, seen straight on. The stand isn't drawn.")
+			}
 			if placed.screen != nil, placed.screen?.profile == nil, screenRadius == nil {
 				notes.append("Screen corners aren't known, so they're drawn square.")
 			}
