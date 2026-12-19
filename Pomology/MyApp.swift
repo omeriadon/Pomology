@@ -56,13 +56,13 @@ import SwiftUI
 			}
 		#endif
 		#if os(macOS)
-			.defaultSize(width: 1100, height: 720)
-			.windowResizability(.contentMinSize)
-			.commands {
-				CommandGroup(replacing: .appInfo) {
-					AboutCommand()
-				}
+		.defaultSize(width: 1100, height: 720)
+		.windowResizability(.contentMinSize)
+		.commands {
+			CommandGroup(replacing: .appInfo) {
+				AboutCommand()
 			}
+		}
 		#endif
 
 		WindowGroup("Pomology", id: "page", for: Route.self) { $route in

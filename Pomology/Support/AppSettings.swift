@@ -191,6 +191,11 @@ extension View {
 	func windowStyle(roundsTopCorners: Bool = true) -> some View {
 		modifier(WindowStyleModifier(roundsTopCorners: roundsTopCorners))
 	}
+
+	/// Applies the toggle accent colour from the asset catalogue.
+	func toggleAccent() -> some View {
+		tint(.toggleAccent)
+	}
 }
 
 private struct HapticModifier<Trigger: Equatable>: ViewModifier {
@@ -232,6 +237,10 @@ private struct ReturnsToTopModifier: ViewModifier {
 extension Color {
 	/// The accent from the asset catalogue. `Color.accentColor` would follow the Mac's own accent setting instead.
 	static let appAccent = Color("AccentColor")
+	/// Contrasting ink for text and icons drawn over `appAccent`.
+	static let onAccent = Color("OnAccent")
+	/// Accent colour for toggle switches.
+	static let toggleAccent = Color("ToggleAccent")
 }
 
 private struct WindowStyleModifier: ViewModifier {

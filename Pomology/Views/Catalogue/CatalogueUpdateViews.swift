@@ -18,11 +18,137 @@ private struct CatalogueDownloadsHost: ViewModifier {
 			.overlay(alignment: .top) {
 				CatalogueUpdateBanner()
 			}
+		#if os(iOS)
+			.background {
+				WindowSheet(isPresented: $store.showsChooser) {
+					CatalogueChooser()
+				}
+			}
+		#else
 			.sheet(isPresented: $store.showsChooser) {
 				CatalogueChooser()
 			}
+		#endif
 	}
 }
+
+#if os(iOS)
+	/// Presents a sheet in its own window above the floating tab bar (`windowLevel = .normal + 1`),
+	/// so the tab bar never covers it.
+	private struct WindowSheet<SheetContent: View>: UIViewRepresentable {
+		@Binding var isPresented: Bool
+		@ViewBuilder let content: () -> SheetContent
+
+		func makeCoordinator() -> Coordinator {
+			Coordinator(isPresented: $isPresented)
+		}
+
+		func makeUIView(context: Context) -> WindowAnchorView {
+			let view = WindowAnchorView()
+			view.onWindowChange = { [weak coordinator = context.coordinator] window in
+				coordinator?.hostWindow = window
+				coordinator?.sync()
+			}
+			return view
+		}
+
+		func updateUIView(_ uiView: WindowAnchorView, context: Context) {
+			context.coordinator.isPresented = $isPresented
+			context.coordinator.hostWindow = uiView.window
+			context.coordinator.wantsPresentation = isPresented
+			context.coordinator.makeContent = { AnyView(content().windowStyle()) }
+			context.coordinator.sync()
+		}
+
+		static func dismantleUIView(_: WindowAnchorView, coordinator: Coordinator) {
+			coordinator.tearDown()
+		}
+
+		final class WindowAnchorView: UIView {
+			var onWindowChange: ((UIWindow?) -> Void)?
+
+			override func didMoveToWindow() {
+				super.didMoveToWindow()
+				onWindowChange?(window)
+			}
+		}
+
+		@MainActor
+		final class Coordinator: NSObject, UIAdaptivePresentationControllerDelegate {
+			var isPresented: Binding<Bool>
+			weak var hostWindow: UIWindow?
+			var wantsPresentation = false
+			var makeContent: (() -> AnyView)?
+			private var sheetWindow: UIWindow?
+			private var presentedHost: UIHostingController<AnyView>?
+
+			init(isPresented: Binding<Bool>) {
+				self.isPresented = isPresented
+			}
+
+			func sync() {
+				if wantsPresentation {
+					guard let wrapped = makeContent?() else { return }
+					if let presentedHost {
+						presentedHost.rootView = wrapped
+						return
+					}
+					guard let scene = hostWindow?.windowScene else { return }
+					let window = UIWindow(windowScene: scene)
+					window.windowLevel = .normal + 2
+					window.backgroundColor = .clear
+					let root = UIViewController()
+					root.view.backgroundColor = .clear
+					window.rootViewController = root
+					window.makeKeyAndVisible()
+
+					let host = UIHostingController(rootView: wrapped)
+					host.isModalInPresentation = true
+					host.presentationController?.delegate = self
+					sheetWindow = window
+					presentedHost = host
+
+					Task { @MainActor [weak self, weak root, weak host] in
+						guard let self, let root, let host, presentedHost === host else { return }
+						root.present(host, animated: true)
+					}
+				} else {
+					dismiss()
+				}
+			}
+
+			func presentationControllerDidDismiss(_: UIPresentationController) {
+				cleanUpWindow()
+				isPresented.wrappedValue = false
+			}
+
+			func dismiss() {
+				guard let window = sheetWindow, let root = window.rootViewController else {
+					cleanUpWindow()
+					return
+				}
+				presentedHost = nil
+				if root.presentedViewController != nil {
+					root.dismiss(animated: true) { [weak self] in
+						self?.cleanUpWindow()
+					}
+				} else {
+					cleanUpWindow()
+				}
+			}
+
+			func tearDown() {
+				cleanUpWindow()
+			}
+
+			private func cleanUpWindow() {
+				presentedHost = nil
+				sheetWindow?.isHidden = true
+				sheetWindow = nil
+			}
+		}
+	}
+#endif
 
 // MARK: Banner
 
@@ -51,7 +177,7 @@ struct CatalogueUpdateBanner: View {
 				.transition(
 					reduceMotion
 						? .opacity
-						: .move(edge: .top).combined(with: .blurOpacity).combined(with: .scale(scale: 0.85, anchor: .top))
+						: .move(edge: .top).combined(with: AnyTransition(.blurOpacity)).combined(with: .scale(scale: 0.85, anchor: .top))
 				)
 			}
 		}

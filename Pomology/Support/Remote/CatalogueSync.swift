@@ -156,7 +156,8 @@ actor CatalogueSync {
 			return .upToDate(state)
 		}
 
-		let index = try JSONDecoder().decode(RemoteCatalogue.DataIndex.self, from: published(manifest.data.index))
+		let indexData = try await published(manifest.data.index)
+		let index = try JSONDecoder().decode(RemoteCatalogue.DataIndex.self, from: indexData)
 		let chosen = index.files.filter { collections.contains($0.collection) }
 		let missing = chosen.filter { file in
 			!FileManager.default.fileExists(atPath: CatalogueFiles.objectURL(hash: file.hash, name: file.name).path)

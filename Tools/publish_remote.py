@@ -51,34 +51,22 @@ MANIFEST_FORMAT = 2
 COLLECTIONS = [
 	{"id": "core", "title": "Catalogue basics", "group": "Required", "symbol": "square.stack.3d.up", "required": True,
 	 "data": ["properties.json"], "photos": []},
-	{"id": "iphone", "title": "iPhone", "group": "Devices", "symbol": "iphone",
-	 "data": ["Devices/iPhone"], "photos": ["Devices/iPhone"]},
-	{"id": "ipad", "title": "iPad", "group": "Devices", "symbol": "ipad",
-	 "data": ["Devices/iPad"], "photos": ["Devices/iPad"]},
-	{"id": "mac", "title": "Mac", "group": "Devices", "symbol": "macbook",
-	 "data": ["Devices/Mac"], "photos": ["Devices/Mac", "Devices/Displays"]},
-	{"id": "watch", "title": "Apple Watch", "group": "Devices", "symbol": "applewatch",
-	 "data": ["Devices/Watch"], "photos": ["Devices/Watch"]},
-	{"id": "airpods", "title": "AirPods", "group": "Devices", "symbol": "airpods.pro",
-	 "data": ["Devices/AirPods"], "photos": ["Devices/AirPods"]},
-	{"id": "home", "title": "Home", "group": "Devices", "symbol": "homepod.and.appletv",
-	 "data": ["Devices/AppleTV", "Devices/HomePod", "Devices/HomeView"], "photos": ["Devices/Apple TV", "Devices/HomePod", "Devices/HomeView"]},
-	{"id": "vision", "title": "Apple Vision", "group": "Devices", "symbol": "vision.pro",
-	 "data": ["Devices/Vision"], "photos": ["Devices/Vision"]},
+	{"id": "devices", "title": "Devices", "group": "Devices", "symbol": "laptopcomputer.and.iphone",
+	 "data": ["Devices"], "photos": ["Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision"]},
 	{"id": "accessories", "title": "Accessories", "group": "Parts", "symbol": "keyboard",
 	 "data": ["Parts/Accessories", "Parts/AirTags", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes"],
-	 "photos": ["Devices/Accessories", "Devices/AirTags", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes"]},
+	 "photos": ["Devices/Accessories", "Devices/AirTags", "Devices/Displays", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes"]},
 	{"id": "bands", "title": "Watch Bands", "group": "Parts", "symbol": "applewatch.side.right",
 	 "data": ["Parts/Bands"], "photos": ["Devices/Watch/Bands"]},
 	{"id": "components", "title": "Chips and Components", "group": "Parts", "symbol": "cpu",
 	 "data": ["Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless"], "photos": []},
 	{"id": "systems", "title": "Software", "group": "Software", "symbol": "apple.logo",
 	 "data": ["Systems"], "photos": ["Systems"]},
-	{"id": "betas", "title": "Beta Timelines", "group": "Software", "symbol": "hammer",
+	{"id": "betas", "title": "Beta Timelines", "group": "More", "symbol": "hammer",
 	 "data": ["Betas"], "photos": []},
-	{"id": "events", "title": "Events", "group": "Software", "symbol": "calendar",
+	{"id": "events", "title": "Apple Events", "group": "More", "symbol": "calendar",
 	 "data": ["Events"], "photos": ["Events"]},
-	{"id": "glossary", "title": "Glossary", "group": "Software", "symbol": "character.book.closed",
+	{"id": "glossary", "title": "Glossary", "group": "More", "symbol": "character.book.closed",
 	 "data": ["Glossary"], "photos": []},
 	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",
 	 "data": ["Wallpapers/wallpapers-iphone.json"], "photos": ["Wallpapers/iPhone"]},
@@ -86,7 +74,7 @@ COLLECTIONS = [
 	 "data": ["Wallpapers/wallpapers-ipad.json"], "photos": ["Wallpapers/iPad"]},
 	{"id": "wallpapers-mac", "title": "Mac Wallpapers", "group": "Wallpapers", "symbol": "macbook.gen2",
 	 "data": ["Wallpapers/wallpapers-mac.json"], "photos": ["Wallpapers/Mac"]},
-	{"id": "wallpapers-system", "title": "Software Wallpapers", "group": "Wallpapers", "symbol": "photo.on.rectangle",
+	{"id": "wallpapers-system", "title": "OS Wallpapers", "group": "Wallpapers", "symbol": "photo.on.rectangle",
 	 "data": ["Wallpapers/wallpapers-ios.json", "Wallpapers/wallpapers-macos.json"], "photos": ["Wallpapers/Systems"]},
 ]
 
@@ -230,11 +218,15 @@ def make_thumb(file: dict, out_dir: str, previous: dict) -> str | None:
 
 
 def fetch_json(base: str, path: str) -> dict | None:
+	request = urllib.request.Request(
+		f"{base.rstrip('/')}/{path}",
+		headers={"User-Agent": "Pomology-Publish/1.0"},
+	)
 	try:
-		with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=30) as response:
+		with urllib.request.urlopen(request, timeout=30) as response:
 			return json.load(response)
 	except urllib.error.HTTPError as error:
-		if error.code in (403, 404):
+		if error.code == 404:
 			return None
 		raise
 

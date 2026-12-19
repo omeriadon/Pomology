@@ -269,7 +269,6 @@ private struct DevicePagesSettingsSection: View {
 #endif
 
 private struct SettingsToggle: View {
-	@Environment(\.colorScheme) private var colorScheme
 	let title: String
 	@Binding var isOn: Bool
 
@@ -280,7 +279,7 @@ private struct SettingsToggle: View {
 
 	var body: some View {
 		Toggle(title, isOn: $isOn)
-			.tint(colorScheme == .dark ? .black : .white)
+			.toggleAccent()
 	}
 }
 

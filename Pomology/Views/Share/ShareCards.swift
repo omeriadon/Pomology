@@ -1,6 +1,5 @@
 import CoreGraphics
 import ImageIO
-import PomologyAssets
 import SwiftUI
 import UniformTypeIdentifiers
 

@@ -44,7 +44,7 @@ struct CatalogueChooser: View {
 			.toolbar {
 				ToolbarItem(placement: .topBarLeadingIfAvailable) {
 					Button(allSelected ? "Select None" : "Select All", systemImage: allSelected ? "circle" : "checkmark.circle") {
-						withAnimation(.smooth) {
+						withAnimation {
 							staged.collections = allSelected ? [] : Set(store.collections.map(\.id))
 							staged.offlinePhotos = staged.offlinePhotos.intersection(staged.collections)
 						}
@@ -87,7 +87,7 @@ struct CatalogueChooser: View {
 		Binding {
 			offline ? staged.offlinePhotos.contains(collection.id) : staged.collections.contains(collection.id)
 		} set: { isOn in
-			withAnimation(.smooth) {
+			withAnimation {
 				if offline {
 					if isOn {
 						staged.offlinePhotos.insert(collection.id)
@@ -111,18 +111,12 @@ private struct CatalogueChooserHeader: View {
 
 	var body: some View {
 		VStack(spacing: 12) {
-			ZStack {
-				Circle()
-					.fill(RadialGradient(colors: [Color.appAccent.opacity(0.45), .clear], center: .center, startRadius: 0, endRadius: 80))
-					.frame(width: 170, height: 170)
-					.blur(radius: 14)
-				Image(systemName: "square.stack.3d.down.forward.fill")
-					.font(.system(size: 48, weight: .semibold))
-					.foregroundStyle(.tint)
-					.symbolEffect(.bounce, options: .nonRepeating, isActive: !reduceMotion)
-			}
-			.frame(height: 110)
-			.accessibilityHidden(true)
+			Image(systemName: "square.and.arrow.down.fill")
+				.font(.system(size: 48, weight: .semibold))
+				.foregroundStyle(.tint)
+				.symbolEffect(.bounce, options: .nonRepeating, isActive: !reduceMotion)
+				.padding(.vertical, 8)
+				.accessibilityHidden(true)
 
 			Text("Choose what to download")
 				.font(.title2.weight(.semibold))
@@ -176,6 +170,7 @@ private struct CatalogueChooserBar: View {
 	private var store: CatalogueStore { .shared }
 
 	var body: some View {
+		let panelShape = ConcentricRectangle(corners: .concentric(minimum: 30), isUniform: false)
 		VStack(spacing: 12) {
 			if store.isBusy {
 				HStack(spacing: 14) {
@@ -228,12 +223,15 @@ private struct CatalogueChooserBar: View {
 							.frame(maxWidth: .infinity, alignment: .leading)
 					}
 				}
+				.padding(.horizontal, 8)
+				.padding(.top, 4)
 				.accessibilityElement(children: .combine)
 
 				Button(role: .confirm) {
 					store.choose(staged)
 				} label: {
 					Label(store.lastError == nil ? "Download" : "Try Again", systemImage: "arrow.down.circle.fill")
+						.foregroundStyle(Color.onAccent)
 						.frame(maxWidth: .infinity)
 				}
 				.buttonStyle(.glassProminent)
@@ -251,9 +249,10 @@ private struct CatalogueChooserBar: View {
 				CatalogueShimmer()
 			}
 		}
-		.glassEffect(.regular, in: .rect(cornerRadius: 28))
-		.padding(.horizontal, 12)
-		.padding(.bottom, 8)
+		.clipShape(panelShape)
+		.glassEffect(.regular.interactive(), in: panelShape)
+		.padding([.horizontal, .bottom], 12)
+		.ignoresSafeArea(edges: .bottom)
 	}
 
 	private var estimate: CatalogueEstimate {
@@ -329,13 +328,12 @@ struct CatalogueCollectionRow: View {
 				HStack(spacing: 12) {
 					Image(systemName: collection.symbol)
 						.font(.body.weight(.semibold))
-						.foregroundStyle(isDownloaded ? Color.white : Color.secondary)
+						.foregroundStyle(isDownloaded ? Color.onAccent : Color.secondary)
 						.frame(width: 34, height: 34)
 						.background {
 							RoundedRectangle(cornerRadius: 9, style: .continuous)
 								.fill(isDownloaded ? AnyShapeStyle(Color.appAccent.gradient) : AnyShapeStyle(.quaternary))
 						}
-						.contentTransition(.symbolEffect(.replace))
 						.accessibilityHidden(true)
 					VStack(alignment: .leading, spacing: 1) {
 						Text(collection.title)
@@ -346,6 +344,7 @@ struct CatalogueCollectionRow: View {
 					}
 				}
 			}
+			.toggleAccent()
 			.accessibilityLabel(collection.title)
 			.accessibilityValue(isDownloaded ? "Downloaded" : "Not downloaded")
 			.accessibilityHint(detail)
@@ -360,15 +359,15 @@ struct CatalogueCollectionRow: View {
 							.foregroundStyle(.secondary)
 					} icon: {
 						Image(systemName: keepsPhotosOffline ? "photo.stack.fill" : "photo.stack")
-							.contentTransition(.symbolEffect(.replace))
+							.foregroundStyle(.secondary)
 					}
 				}
+				.toggleAccent()
 				.padding(.leading, 46)
-				.transition(.opacity.combined(with: .move(edge: .top)))
+				.transition(.opacity)
 				.accessibilityLabel("Keep \(collection.title) photos offline")
 			}
 		}
-		.animation(.smooth, value: isDownloaded)
 	}
 
 	private var detail: String {
@@ -451,7 +450,7 @@ struct CatalogueDownloadsSheet: View {
 			}
 		}
 		#if os(macOS)
-			.frame(minWidth: 480, minHeight: 620)
+		.frame(minWidth: 480, minHeight: 620)
 		#endif
 	}
 
@@ -622,9 +621,9 @@ struct CatalogueSettingsSection: View {
 				showsDownloads = true
 			} label: {
 				HStack(spacing: 12) {
-					Image(systemName: "square.stack.3d.down.forward.fill")
+					Image(systemName: "square.and.arrow.down.fill")
 						.font(.body.weight(.semibold))
-						.foregroundStyle(.white)
+						.foregroundStyle(Color.onAccent)
 						.frame(width: 30, height: 30)
 						.background {
 							RoundedRectangle(cornerRadius: 8, style: .continuous)

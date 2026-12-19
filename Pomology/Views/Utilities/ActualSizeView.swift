@@ -32,6 +32,7 @@ struct ActualSizeView: View {
 				DevicePickerRow(title: "Device", device: $device, devices: devices)
 				if case .known = reading {
 					Toggle("Show a bank card to check the scale", isOn: $showsCard)
+						.toggleAccent()
 				}
 			} footer: {
 				switch reading {

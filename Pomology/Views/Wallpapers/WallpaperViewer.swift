@@ -157,13 +157,13 @@ struct WallpaperViewer: View {
 					.accessibilityLabel("Loading wallpaper")
 			}
 			.frame(maxWidth: .infinity, maxHeight: .infinity)
-				.ignoresSafeArea()
-				.contentShape(.rect)
-				.onTapGesture {
-					withAnimation(.easeInOut(duration: 0.2)) {
-						showsControls.toggle()
-					}
+			.ignoresSafeArea()
+			.contentShape(.rect)
+			.onTapGesture {
+				withAnimation(.easeInOut(duration: 0.2)) {
+					showsControls.toggle()
 				}
+			}
 
 			if showsControls {
 				VStack {
