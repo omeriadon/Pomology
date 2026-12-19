@@ -51,6 +51,7 @@ struct EventsView: View {
 		}
 		.scrollEdgeEffectStyle(.automatic, for: .top)
 		.scrollEdgeEffectStyle(.soft, for: .bottom)
+		.requiresCatalogue(["events"], title: "Apple Events")
 	}
 
 	/// The calendar, for jumping to any month.

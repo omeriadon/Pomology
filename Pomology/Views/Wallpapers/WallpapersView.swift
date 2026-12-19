@@ -69,6 +69,7 @@ struct WallpapersView: View {
 			}
 		}
 		.searchable(text: $query, prompt: Text("Search wallpapers, devices or OS"))
+		.requiresCatalogue(["wallpapers-iphone", "wallpapers-ipad", "wallpapers-mac", "wallpapers-system"], title: "Wallpapers")
 		.toolbarTitleView("Wallpapers")
 		#if os(iOS)
 			.fullScreenCover(item: $selected) { wallpaper in

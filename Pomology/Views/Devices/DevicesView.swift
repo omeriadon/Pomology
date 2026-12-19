@@ -22,6 +22,7 @@ struct DevicesView: View {
 	/// Reads no state, so switching device type or mode never replaces what the menus belong to.
 	var body: some View {
 		DevicesContent()
+			.requiresCatalogue(["devices"], title: "Devices")
 			.toolbarTitleDisplayMode(.inline)
 			.toolbar {
 				ToolbarItem(placement: leadingPlacement) {

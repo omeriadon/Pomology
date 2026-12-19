@@ -105,6 +105,7 @@ struct ChipsView: View {
 		ChipSectionsList(selection: selection)
 			.scrollContentBackground(.hidden)
 			.listStyle(.inset)
+			.requiresCatalogue(["components"], title: "Chips and Components")
 			.toolbarTitleView("Chips")
 			.toolbar {
 				ToolbarItem(placement: .primaryAction) {
@@ -186,6 +187,7 @@ struct AccessoryCategoryView: View {
 				.scrollEdgeEffectStyle(.soft, for: .all)
 			}
 		}
+		.requiresCatalogue([kind == .band ? "bands" : "accessories"], title: kind.title)
 		.toolbarTitleView(kind.title)
 		.toolbar {
 			if kind.sidebarKind == .keyboard {

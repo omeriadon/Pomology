@@ -21,6 +21,7 @@ struct SoftwareView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.listStyle(.inset)
 		.headersScroll()
+		.requiresCatalogue(["systems"], title: "Software")
 		.toolbarTitleView("Software")
 		.toolbar {
 			ToolbarItem(placement: .primaryAction) {

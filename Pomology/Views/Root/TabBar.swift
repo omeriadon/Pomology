@@ -176,6 +176,8 @@ struct TabScreen: View {
 
 		/// Runs when `tab` or `tabs` changes.
 		func updateUIViewController(_: UITabBarController, context: Context) {
+			// A download swaps in a new catalogue, and the first launch starts with an empty one.
+			context.coordinator.catalogue = catalogue
 			context.coordinator.updateBar()
 		}
 
@@ -188,7 +190,7 @@ struct TabScreen: View {
 		static let allIdentifier = "all"
 
 		let browser: Browser
-		let catalogue: Catalogue
+		var catalogue: Catalogue
 		let modelContext: ModelContext
 		let library: SavedLibrary
 		/// Set while the selection is being changed from code, so it isn't taken for a tap.
@@ -277,9 +279,16 @@ struct TabScreen: View {
 				dismissPanel()
 				return true
 			}
-			// Another screen's own sheet is modal, so the bar waits until it's gone.
-			guard controller.presentedViewController == nil || controller.presentedViewController === leavingPanel else { return false }
-			if isAll { openPanel(animated: true) }
+			// Another screen's own sheet is modal, so the bar waits until it's going.
+			if let presented = controller.presentedViewController, presented !== leavingPanel {
+				// One on its way out, or no longer on screen, can't hold up a tab. All has a sheet of its own to show, so it waits.
+				let isLeaving = presented.isBeingDismissed || presented.viewIfLoaded?.window == nil
+				guard isLeaving, !isAll else { return false }
+			}
+			if isAll {
+				openPanel(animated: true)
+				return isPanelOpen
+			}
 			return true
 		}
 
@@ -444,11 +453,20 @@ struct TabScreen: View {
 			if let leaving = controller.presentedViewController, leaving === leavingPanel, let coordinator = leaving.transitionCoordinator {
 				coordinator.animate(alongsideTransition: nil) { [weak self] _ in
 					guard self?.panel === host else { return }
-					controller.present(host, animated: animated)
+					self?.present(host, from: controller, animated: animated)
 				}
 			} else {
-				controller.present(host, animated: animated)
+				present(host, from: controller, animated: animated)
 			}
+		}
+
+		/// UIKit ignores a sheet when another is already up. The bar would then act as if All were open, and in
+		/// Customise it would turn down every tab, so All is closed again.
+		private func present(_ host: UIViewController, from controller: UIViewController, animated: Bool) {
+			controller.present(host, animated: animated)
+			guard host.presentingViewController == nil else { return }
+			forgetPanel()
+			reselectPage()
 		}
 
 		/// Closes the sheet and selects the tab for the page that's showing, or the one just picked from All.

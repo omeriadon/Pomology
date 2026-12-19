@@ -59,6 +59,7 @@ struct GlossaryView: View {
 				}
 			}
 			.searchable(text: $query, prompt: Text("Search terms"))
+			.requiresCatalogue(["glossary"], title: "Glossary")
 			.toolbarTitleView("Glossary")
 	}
 

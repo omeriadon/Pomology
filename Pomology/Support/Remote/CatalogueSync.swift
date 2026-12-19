@@ -76,6 +76,7 @@ actor CatalogueSync {
 
 	private let session: URLSession
 	private let logger = Logger(subsystem: "Pomology", category: "Sync")
+	private var cachedDataIndex: (path: String, index: RemoteCatalogue.DataIndex)?
 
 	private init() {
 		let configuration = URLSessionConfiguration.default
@@ -209,6 +210,63 @@ actor CatalogueSync {
 		try CatalogueFiles.writeState(state)
 		removeUnused(keeping: files)
 		return .updated(catalogue, state)
+	}
+
+	/// Fetches JSON files for `collections` on demand so any screen works online even if not downloaded for offline use.
+	func fetchOnline(
+		collections requested: Set<String>,
+		existingFiles: [CatalogueFiles.State.File]
+	) async throws -> (catalogue: Catalogue, files: [CatalogueFiles.State.File], manifest: RemoteCatalogue.Manifest) {
+		let manifest = try await manifest()
+		let hasImageIndex = FileManager.default.fileExists(atPath: CatalogueFiles.imageIndexURL.path)
+		if !hasImageIndex {
+			let data = try await published(manifest.images.index)
+			try data.write(to: CatalogueFiles.imageIndexURL, options: .atomic)
+		}
+
+		let listed = Set(manifest.collections.map(\.id))
+		let required = manifest.collections.filter(\.required).map(\.id)
+		let wanted = requested.intersection(listed).union(required)
+
+		let index: RemoteCatalogue.DataIndex
+		if let cached = cachedDataIndex, cached.path == manifest.data.index {
+			index = cached.index
+		} else {
+			let indexData = try await published(manifest.data.index)
+			let decoded = try JSONDecoder().decode(RemoteCatalogue.DataIndex.self, from: indexData)
+			cachedDataIndex = (manifest.data.index, decoded)
+			index = decoded
+		}
+
+		let chosen = index.files.filter { wanted.contains($0.collection) }
+		let missing = chosen.filter { file in
+			!FileManager.default.fileExists(atPath: CatalogueFiles.objectURL(hash: file.hash, name: file.name).path)
+		}
+		if !missing.isEmpty {
+			let missingBytes = missing.reduce(0) { $0 + $1.size }
+			if missing.count > Self.packThreshold || missingBytes > manifest.data.packBytes {
+				try await downloadPack(manifest.data, missing: missing) { _ in }
+			} else {
+				try await download(missing) { _ in }
+			}
+		}
+
+		let fetchedFiles = chosen.map { file in
+			CatalogueFiles.State.File(name: file.name, hash: file.hash, collection: file.collection, kind: Self.kind(of: file.path))
+		}
+		var byKey: [String: CatalogueFiles.State.File] = [:]
+		for file in existingFiles {
+			byKey["\(file.kind)/\(file.name)"] = file
+		}
+		for file in fetchedFiles {
+			byKey["\(file.kind)/\(file.name)"] = file
+		}
+		let merged = Array(byKey.values)
+		guard let urls = CatalogueFiles.resolve(merged) else {
+			throw RemoteCatalogue.RemoteError.damaged
+		}
+		let contents = CatalogueContents(files: urls)
+		return (Catalogue(contents: contents), fetchedFiles, manifest)
 	}
 
 	/// The collections to download: the chosen ones the manifest still lists, plus the ones everything needs.

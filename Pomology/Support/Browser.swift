@@ -586,6 +586,7 @@ final class Browser {
 
 	/// What a list of devices depends on, besides the catalogue.
 	private struct ResultsKey: Hashable {
+		let deviceIDs: [String]
 		let category: DeviceCategory
 		let families: Set<String>
 		let search: String
@@ -597,7 +598,13 @@ final class Browser {
 
 	func results(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
 		let query = search(for: category)
-		let key = ResultsKey(category: category, families: families, search: query, sortOrder: sortOrder)
+		let key = ResultsKey(
+			deviceIDs: catalogue.devices(in: category).map(\.id),
+			category: category,
+			families: families,
+			search: query,
+			sortOrder: sortOrder
+		)
 		if let lastResults, lastResults.key == key { return lastResults.devices }
 		let devices = sortedResults(in: catalogue, category: category, query: query)
 		lastResults = (key, devices)

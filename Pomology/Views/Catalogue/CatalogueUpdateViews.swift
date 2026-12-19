@@ -8,6 +8,25 @@ extension View {
 	func catalogueDownloads() -> some View {
 		modifier(CatalogueDownloadsHost())
 	}
+
+	/// Presents a sheet above the floating tab bar window on iOS, or as a normal sheet on Mac.
+	func aboveTabBarSheet(
+		isPresented: Binding<Bool>,
+		interactiveDismissDisabled: Bool = false,
+		@ViewBuilder content: @escaping () -> some View
+	) -> some View {
+		#if os(iOS)
+			background {
+				WindowSheet(
+					isPresented: isPresented,
+					interactiveDismissDisabled: interactiveDismissDisabled,
+					content: content
+				)
+			}
+		#else
+			sheet(isPresented: isPresented, content: content)
+		#endif
+	}
 }
 
 private struct CatalogueDownloadsHost: ViewModifier {
@@ -18,17 +37,12 @@ private struct CatalogueDownloadsHost: ViewModifier {
 			.overlay(alignment: .top) {
 				CatalogueUpdateBanner()
 			}
-		#if os(iOS)
-			.background {
-				WindowSheet(isPresented: $store.showsChooser) {
-					CatalogueChooser()
-				}
-			}
-		#else
-			.sheet(isPresented: $store.showsChooser) {
+			.aboveTabBarSheet(isPresented: $store.showsChooser, interactiveDismissDisabled: true) {
 				CatalogueChooser()
 			}
-		#endif
+			.aboveTabBarSheet(isPresented: $store.showsDownloads) {
+				CatalogueDownloadsSheet()
+			}
 	}
 }
 
@@ -37,6 +51,7 @@ private struct CatalogueDownloadsHost: ViewModifier {
 	/// so the tab bar never covers it.
 	private struct WindowSheet<SheetContent: View>: UIViewRepresentable {
 		@Binding var isPresented: Bool
+		var interactiveDismissDisabled = false
 		@ViewBuilder let content: () -> SheetContent
 
 		func makeCoordinator() -> Coordinator {
@@ -55,6 +70,7 @@ private struct CatalogueDownloadsHost: ViewModifier {
 		func updateUIView(_ uiView: WindowAnchorView, context: Context) {
 			context.coordinator.isPresented = $isPresented
 			context.coordinator.hostWindow = uiView.window
+			context.coordinator.interactiveDismissDisabled = interactiveDismissDisabled
 			context.coordinator.wantsPresentation = isPresented
 			context.coordinator.makeContent = { AnyView(content().windowStyle()) }
 			context.coordinator.sync()
@@ -73,14 +89,26 @@ private struct CatalogueDownloadsHost: ViewModifier {
 			}
 		}
 
+		final class SheetHostingController: UIHostingController<AnyView> {
+			var onDismiss: (() -> Void)?
+
+			override func viewDidDisappear(_ animated: Bool) {
+				super.viewDidDisappear(animated)
+				if isBeingDismissed {
+					onDismiss?()
+				}
+			}
+		}
+
 		@MainActor
 		final class Coordinator: NSObject, UIAdaptivePresentationControllerDelegate {
 			var isPresented: Binding<Bool>
 			weak var hostWindow: UIWindow?
+			var interactiveDismissDisabled = false
 			var wantsPresentation = false
 			var makeContent: (() -> AnyView)?
 			private var sheetWindow: UIWindow?
-			private var presentedHost: UIHostingController<AnyView>?
+			private var presentedHost: SheetHostingController?
 
 			init(isPresented: Binding<Bool>) {
 				self.isPresented = isPresented
@@ -91,10 +119,12 @@ private struct CatalogueDownloadsHost: ViewModifier {
 					guard let wrapped = makeContent?() else { return }
 					if let presentedHost {
 						presentedHost.rootView = wrapped
+						presentedHost.isModalInPresentation = interactiveDismissDisabled
 						return
 					}
 					guard let scene = hostWindow?.windowScene else { return }
-					let window = UIWindow(windowScene: scene)
+					// Lets touches through to the tab bar whenever the sheet itself isn't up.
+					let window = PassthroughWindow(windowScene: scene)
 					window.windowLevel = .normal + 2
 					window.backgroundColor = .clear
 					let root = UIViewController()
@@ -102,9 +132,15 @@ private struct CatalogueDownloadsHost: ViewModifier {
 					window.rootViewController = root
 					window.makeKeyAndVisible()
 
-					let host = UIHostingController(rootView: wrapped)
-					host.isModalInPresentation = true
+					let host = SheetHostingController(rootView: wrapped)
+					host.isModalInPresentation = interactiveDismissDisabled
 					host.presentationController?.delegate = self
+					host.onDismiss = { [weak self] in
+						self?.cleanUpWindow()
+						if self?.isPresented.wrappedValue == true {
+							self?.isPresented.wrappedValue = false
+						}
+					}
 					sheetWindow = window
 					presentedHost = host
 
@@ -128,9 +164,23 @@ private struct CatalogueDownloadsHost: ViewModifier {
 					return
 				}
 				presentedHost = nil
-				if root.presentedViewController != nil {
-					root.dismiss(animated: true) { [weak self] in
-						self?.cleanUpWindow()
+				window.isUserInteractionEnabled = false
+				if let presented = root.presentedViewController {
+					if let coordinator = presented.transitionCoordinator {
+						coordinator.animate(alongsideTransition: nil) { [weak self, weak root] _ in
+							guard let self else { return }
+							if let root, root.presentedViewController != nil {
+								root.dismiss(animated: true) { [weak self] in
+									self?.cleanUpWindow()
+								}
+							} else {
+								cleanUpWindow()
+							}
+						}
+					} else {
+						root.dismiss(animated: true) { [weak self] in
+							self?.cleanUpWindow()
+						}
 					}
 				} else {
 					cleanUpWindow()
@@ -143,8 +193,13 @@ private struct CatalogueDownloadsHost: ViewModifier {
 
 			private func cleanUpWindow() {
 				presentedHost = nil
-				sheetWindow?.isHidden = true
+				// This runs on every update while the sheet is down, so only a window that was up gives back the keyboard focus.
+				guard let window = sheetWindow else { return }
 				sheetWindow = nil
+				window.isUserInteractionEnabled = false
+				window.isHidden = true
+				window.rootViewController = nil
+				hostWindow?.makeKey()
 			}
 		}
 	}
@@ -155,8 +210,6 @@ private struct CatalogueDownloadsHost: ViewModifier {
 /// Floats over the top of the window while a download someone asked for runs, then says it's done.
 /// It also says when an update failed for a reason other than being offline. A tap opens Downloads, which grows out of the banner.
 struct CatalogueUpdateBanner: View {
-	@Namespace private var namespace
-	@State private var showsDetails = false
 	@Default(.haptics) private var haptics
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -166,12 +219,11 @@ struct CatalogueUpdateBanner: View {
 		ZStack {
 			if store.showsBanner {
 				Button {
-					showsDetails = true
+					store.showsDownloads = true
 				} label: {
 					CatalogueBannerContent(phase: store.phase)
 				}
 				.buttonStyle(.plain)
-				.catalogueZoomSource("catalogue-banner", in: namespace)
 				.accessibilityElement(children: .combine)
 				.accessibilityHint("Shows your downloads")
 				.transition(
@@ -185,10 +237,6 @@ struct CatalogueUpdateBanner: View {
 		.padding(.top, 6)
 		.sensoryFeedback(.success, trigger: store.phase.isFinished) { _, isFinished in
 			haptics && store.showsBanner && isFinished
-		}
-		.sheet(isPresented: $showsDetails) {
-			CatalogueDownloadsSheet()
-				.catalogueZoom("catalogue-banner", in: namespace)
 		}
 	}
 }
@@ -280,39 +328,56 @@ struct CatalogueProgressRing: View {
 
 	var body: some View {
 		ZStack {
-			Circle()
-				.stroke(.tint.opacity(0.18), lineWidth: lineWidth)
+			track
+				.stroke(phase.tint.opacity(0.18), lineWidth: lineWidth)
 
-			if let fraction = phase.ringFraction {
-				Circle()
-					.trim(from: 0, to: fraction)
-					.stroke(gradient, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-					.rotationEffect(.degrees(-90))
-					.animation(.smooth(duration: 0.4), value: fraction)
-			} else {
-				TimelineView(.animation(paused: reduceMotion)) { context in
-					let cycle = 1.1
-					let turn = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: cycle) / cycle
-					Circle()
-						.trim(from: 0, to: 0.32)
-						.stroke(gradient, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-						.rotationEffect(.degrees(turn * 360))
-				}
+			// Always here, so it drains and refills rather than being swapped for the spinner.
+			track
+				.trim(from: 0, to: phase.ringFraction ?? 0)
+				.stroke(phase.tint, style: stroke)
+				.rotationEffect(.degrees(-90))
+				.opacity(phase.ringFraction == nil ? 0 : 1)
+
+			if phase.ringFraction == nil {
+				spinner
+					.transition(.opacity)
 			}
 
 			Image(systemName: phase.symbol)
-				.foregroundStyle(.tint)
-				.contentTransition(.symbolEffect(.replace))
-				.symbolEffect(.bounce, value: phase.isFinished)
+				.foregroundStyle(phase.tint)
+				.contentTransition(reduceMotion ? .opacity : .symbolEffect(.replace))
 		}
+		.animation(.smooth(duration: 0.45), value: phase)
 		.accessibilityHidden(true)
 	}
 
-	private var gradient: AngularGradient {
-		AngularGradient(
-			colors: [phase.tint.opacity(0.55), phase.tint, phase.tint.mix(with: .white, by: 0.35), phase.tint.opacity(0.55)],
-			center: .center
-		)
+	/// The angle comes from the clock, so it never jumps when the view updates.
+	private var spinner: some View {
+		TimelineView(.animation(paused: reduceMotion)) { context in
+			let cycle = 1.2
+			let turn = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: cycle) / cycle
+			track
+				.trim(from: 0, to: 0.3)
+				.stroke(
+					AngularGradient(
+						colors: [phase.tint.opacity(0), phase.tint],
+						center: .center,
+						startAngle: .zero,
+						endAngle: .degrees(108)
+					),
+					style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt)
+				)
+				.rotationEffect(.degrees(reduceMotion ? -90 : turn * 360))
+		}
+	}
+
+	/// Inset by half the line, so the stroke stays inside the frame.
+	private var track: some InsettableShape {
+		Circle().inset(by: lineWidth / 2)
+	}
+
+	private var stroke: StrokeStyle {
+		StrokeStyle(lineWidth: lineWidth, lineCap: .round)
 	}
 }
 

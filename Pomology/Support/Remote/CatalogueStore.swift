@@ -34,8 +34,10 @@ import WidgetKit
 	private(set) var selection: CatalogueFiles.Selection
 	/// What can be downloaded, with sizes. Nil until the server has been asked once.
 	private(set) var manifest: RemoteCatalogue.Manifest?
-	/// Whether the download sheet is up. It opens when nothing is chosen, and stays open until the first download is done.
+	/// Whether the download chooser is up. It opens when nothing is chosen, and stays open until the first download is done.
 	var showsChooser = false
+	/// Whether the Downloads management sheet is up (opened from Settings or the update banner).
+	var showsDownloads = false
 	/// Whether someone asked for the work under way, so its progress and result are worth showing.
 	private(set) var isRequested = false
 	/// How much each collection takes on this device.
@@ -49,6 +51,14 @@ import WidgetKit
 	/// The chooser couldn't reach the server to list what's available.
 	private(set) var isOffline = false
 
+	/// Collections fetched on demand online during this session (not kept offline).
+	private(set) var onlineCollections: Set<String> = []
+	/// Collections currently being fetched on demand online.
+	private(set) var loadingCollections: Set<String> = []
+	/// Collections whose last on-demand online fetch failed (typically because the device is offline).
+	private(set) var failedOnlineCollections: Set<String> = []
+
+	private var onlineFiles: [CatalogueFiles.State.File] = []
 	private var showsFailure = false
 	private var hasShownNewerApp = false
 	private var running: Task<Void, Never>?
@@ -70,6 +80,48 @@ import WidgetKit
 
 	/// Nothing is chosen, so there's nothing to show yet.
 	var needsChoice: Bool { selection.isEmpty }
+
+	/// Whether `collectionID` is available right now (either downloaded offline or fetched online this session).
+	func hasLoaded(_ collectionID: String) -> Bool {
+		(state?.collections.contains(collectionID) == true) || onlineCollections.contains(collectionID)
+	}
+
+	func hasLoaded(allOf ids: Set<String>) -> Bool {
+		ids.allSatisfy { hasLoaded($0) }
+	}
+
+	func isLoading(anyOf ids: Set<String>) -> Bool {
+		!loadingCollections.isDisjoint(with: ids)
+	}
+
+	/// Ensures the requested collections are loaded in `catalogue`, fetching them on demand from R2 if online.
+	func ensureAvailable(_ ids: Set<String>) async {
+		let missing = ids.filter { !hasLoaded($0) && !loadingCollections.contains($0) }
+		guard !missing.isEmpty else { return }
+		loadingCollections.formUnion(missing)
+		failedOnlineCollections.subtract(missing)
+		defer { loadingCollections.subtract(missing) }
+
+		let existing = (state?.files ?? []) + onlineFiles
+		do {
+			let result = try await CatalogueSync.shared.fetchOnline(collections: missing, existingFiles: existing)
+			manifest = result.manifest
+			var byKey: [String: CatalogueFiles.State.File] = [:]
+			for file in onlineFiles {
+				byKey["\(file.kind)/\(file.name)"] = file
+			}
+			for file in result.files {
+				byKey["\(file.kind)/\(file.name)"] = file
+			}
+			onlineFiles = Array(byKey.values)
+			onlineCollections.formUnion(missing)
+			isOffline = false
+			apply(result.catalogue)
+		} catch {
+			isOffline = Self.isOffline(error)
+			failedOnlineCollections.formUnion(missing)
+		}
+	}
 
 	/// The collections someone can pick, in the order the server lists them.
 	var collections: [RemoteCatalogue.Collection] {
@@ -139,6 +191,8 @@ import WidgetKit
 		} else {
 			selection.collections.remove(collection.id)
 			selection.offlinePhotos.remove(collection.id)
+			onlineCollections.remove(collection.id)
+			onlineFiles.removeAll { $0.collection == collection.id }
 		}
 		choose(selection)
 		if selection.isEmpty {
@@ -200,7 +254,13 @@ import WidgetKit
 							changes = state.changes ?? changes
 						}
 						self.state = state
-						apply(catalogue)
+						// Re-apply any collections already loaded online this session so navigating tabs stays seamless.
+						let extras = onlineFiles.filter { !state.collections.contains($0.collection) }
+						if !extras.isEmpty, let urls = CatalogueFiles.resolve(state.files + extras) {
+							apply(Catalogue(contents: CatalogueContents(files: urls)))
+						} else {
+							apply(catalogue)
+						}
 				}
 				manifest = state?.manifest ?? manifest
 				try await CatalogueSync.shared.syncOfflinePhotos(used) { progress in
