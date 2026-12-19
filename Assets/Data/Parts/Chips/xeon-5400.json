@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-5400",
+	"type": "chip",
+	"name": "Intel Xeon 5400 series",
+	"summary": "Intel's quad-core Xeon 5400 series, with the Enhanced Intel Core microarchitecture, used in the Mac Pro (Early 2008).",
+	"sources": {
+		"apple-mac-pro-2008": {
+			"title": "Mac Pro (Early 2008) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112308",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-8ghz-quad-core-xeon",
+			"name": "2.8GHz quad-core Intel Xeon",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "One 2.8GHz Quad-Core Intel Xeon processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-eight-core-xeon",
+			"name": "2.8GHz 8-core Intel Xeon (two quad-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 2.8GHz Quad-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-eight-core-xeon",
+			"name": "3.0GHz 8-core Intel Xeon (two quad-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 3.0GHz or 3.2GHz Quad-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-2ghz-eight-core-xeon",
+			"name": "3.2GHz 8-core Intel Xeon (two quad-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 3.0GHz or 3.2GHz Quad-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		}
+	],
+	"predecessor": "xeon-5100"
+}

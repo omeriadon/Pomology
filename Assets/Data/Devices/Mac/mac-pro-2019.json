@@ -1,0 +1,615 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-pro-2019",
+	"category": "mac",
+	"name": "Mac Pro (2019)",
+	"line": "mac-pro",
+	"predecessor": "mac-pro-late-2013",
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-19"
+		},
+		"everymac-mp": {
+			"title": "All Mac Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-pro-model-numbers.html",
+			"checked": "2026-12-19"
+		},
+		"everymac-mp-au": {
+			"title": "All MSRP Mac Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-pro-prices-in-australia.html",
+			"checked": "2026-12-19"
+		},
+		"apple-specs": {
+			"title": "Mac Pro (2019) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118461",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils powerful, all-new Mac Pro and groundbreaking Pro Display XDR",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/06/apple-unveils-powerful-all-new-mac-pro-and-groundbreaking-pro-display-xdr/",
+			"checked": "2026-12-19"
+		},
+		"everymac": {
+			"title": "Mac Pro \"Eight Core\" 3.5 (2019) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-eight-core-3.5-xeon-w-silver-tower-workstation-2019-specs.html",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102887",
+			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Intel Xeon W processors with up to 28 cores"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 1.5TB of memory, the most ever in a Mac"
+		},
+		{
+			"symbol": "rectangle.connected.to.line.below",
+			"text": "Eight PCI Express slots, twice the previous Mac Pro tower"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Apple Afterburner accelerator card for ProRes RAW"
+		},
+		{
+			"symbol": "cube",
+			"text": "A stainless-steel frame with a lift-off aluminium housing"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2019-06-04",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "04 June 2019"
+				}
+			]
+		},
+		"released": {
+			"value": "2019-12-11",
+			"note": "Australian date. Orders opened on 10 December in the US.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "It shipped on December 10, 2019."
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2023-06-06",
+			"note": "Australian date. It was 5 June in the US, when the Mac Pro (2023) arrived.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: June 5, 2023"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 9999
+			},
+			"evidence": [
+				{
+					"source": "everymac-mp-au",
+					"quote": "Mac Pro \"Eight Core\" 3.5 (2019)"
+				},
+				{
+					"source": "everymac-mp-au",
+					"quote": "A$9999"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac Pro (2019)"
+				}
+			]
+		},
+		"height": {
+			"value": 529,
+			"note": "With the optional wheels it is 55.7 cm.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 20.8 inches (52.9 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 450,
+			"note": "Apple's page gives the 45 cm side as the width. The Mac Pro (2023) page gives it as the depth.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 17.7 inches (45.0 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 218,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 8.58 inches (21.8 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 18000,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "39.7 pounds (18.0 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "An aluminium housing on a stainless-steel frame.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "a stainless-steel space frame with an aluminium housing"
+				}
+			]
+		},
+		"chip": {
+			"value": "xeon-w",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5GHz Intel Xeon W"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Apple has never put Touch ID in a Mac Pro or its keyboard in the box before the Mac Pro (2023), which comes with the Magic Keyboard with Touch ID. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports on the top of the tower enclosure"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-C port other than any Thunderbolt ports.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports on the top of the tower enclosure"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1225,
+			"note": "For the standard 8-core.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 47, \"score\": 1225, \"multicore_score\": 7666"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 7666,
+			"note": "For the standard 8-core.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 47, \"score\": 1225, \"multicore_score\": 7666"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for Thunderbolt 3 (up to 40Gb/s)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 6,
+			"note": "With the standard Radeon Pro 580X. Other MPX Modules support more, up to eight 4K displays each.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for up to six 4K displays, two 5K displays, or two Pro Display XDRs"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K",
+			"note": "Two Pro Display XDRs, which are 6K, with the standard graphics.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for up to six 4K displays, two 5K displays, or two Pro Display XDRs"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 4,
+			"note": "Two on the I/O card and two on the top. Some MPX Modules add four more.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports on the top of the tower enclosure"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for Thunderbolt 3 (up to 40Gb/s)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"note": "On the I/O card, up to 5 Gbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Support for USB-A (up to 5Gb/s)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "The Mac itself has no HDMI port. The standard Radeon Pro 580X graphics card has two HDMI 2.0 ports.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 ports on the top of the tower enclosure"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack with headset support"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10Gb Ethernet"
+			],
+			"note": "Two ports, with Nbase-T support for 1Gb, 2.5Gb, 5Gb and 10Gb.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports:"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Eight PCI Express expansion slots"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.15",
+			"note": "Shipped with macOS Catalina, version 10.15.1.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "X 10.15.1"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 26",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS Tahoe 26"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacPro7,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: MacPro7,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1991"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A1991"
+				},
+				{
+					"source": "everymac-mp",
+					"quote": "A1991"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "3-5ghz-eight-core-xeon-w",
+			"name": "3.5GHz 8-core Intel Xeon W",
+			"specs": {
+				"memory": {
+					"value": [
+						32
+					],
+					"note": "The standard configuration, as EveryMac lists it.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Four 8GB DIMMs"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						48,
+						96,
+						192,
+						384,
+						768
+					],
+					"note": "1.5TB needs the 24-core or 28-core processor.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Six 8GB DIMMs"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Six 128GB DIMMs or 12 64GB DIMMs"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"note": "Apple raised the standard storage to 512GB on 8 March 2022, as EveryMac notes.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "One 256GB module"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "One 512GB module"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Two 4TB modules"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 9999
+					},
+					"evidence": [
+						{
+							"source": "everymac-mp-au",
+							"quote": "Mac Pro \"Eight Core\" 3.5 (2019)"
+						},
+						{
+							"source": "everymac-mp-au",
+							"quote": "A$9999"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "aluminium",
+			"name": "Aluminium",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "a stainless-steel space frame with an aluminium housing"
+				}
+			]
+		}
+	],
+	"notes": "Configure-to-order processors: 3.3GHz 12-core, 3.2GHz 16-core, 2.7GHz 24-core and 2.5GHz 28-core Intel Xeon W. Graphics: two MPX Modules with up to four GPUs, from the standard Radeon Pro 580X."
+}

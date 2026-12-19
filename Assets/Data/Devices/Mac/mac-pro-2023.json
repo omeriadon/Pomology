@@ -1,0 +1,642 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-pro-2023",
+	"category": "mac",
+	"name": "Mac Pro (2023)",
+	"line": "mac-pro",
+	"predecessor": "mac-pro-2019",
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-19"
+		},
+		"everymac-mp": {
+			"title": "All Mac Pro Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-pro-model-numbers.html",
+			"checked": "2026-12-19"
+		},
+		"everymac-mp-au": {
+			"title": "All MSRP Mac Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-pro-prices-in-australia.html",
+			"checked": "2026-12-19"
+		},
+		"apple-specs": {
+			"title": "Mac Pro (2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111343",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new Mac Studio and brings Apple silicon to Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/",
+			"checked": "2026-12-19"
+		},
+		"everymac": {
+			"title": "Mac Pro \"M2 Ultra\" 24 CPU/60 GPU Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-m2-ultra-24-core-cpu-60-core-gpu-tower-2023-specs.html",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102887",
+			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Apple silicon comes to Mac Pro, with M2 Ultra"
+		},
+		{
+			"symbol": "rectangle.connected.to.line.below",
+			"text": "Six PCI Express Gen 4 slots"
+		},
+		{
+			"symbol": "bolt",
+			"text": "Eight Thunderbolt 4 ports"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 192GB of unified memory"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E and Bluetooth 5.3"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2023-06-06",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2023-06-13",
+			"note": "US date. Apple's Australian article said only that Mac Pro would be available soon.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "June 13, 2023"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2026-03-27",
+			"note": "Australian date. It was 26 March in the US.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: March 26, 2026"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 11999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac Pro (Tower Enclosure) starts at  RRP A$11,999 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac Pro (2023)"
+				}
+			]
+		},
+		"height": {
+			"value": 529,
+			"note": "With the optional wheels it is 55.7 cm.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 52.9 cm (20.8 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 218,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 21.8 cm (8.58 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 450,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 45.0 cm (17.7 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 16860,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 16.86 kg (37.2 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "70 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"note": "The Magic Keyboard with Touch ID comes in the box.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magic Keyboard with Touch ID and Numeric Keypad"
+				}
+			]
+		},
+		"chip": {
+			"value": "m2-ultra",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M2 Ultra chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence powers Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2585,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Pro (2023)\", \"description\": \"Apple M2 Ultra @ 3.7 GHz (24 CPU cores, 60 GPU cores)\", \"samples\": 60, \"score\": 2585, \"multicore_score\": 28800"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 28800,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Pro (2023)\", \"description\": \"Apple M2 Ultra @ 3.7 GHz (24 CPU cores, 60 GPU cores)\", \"samples\": 60, \"score\": 2585, \"multicore_score\": 28800"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 8,
+			"note": "Eight displays up to 4K at 60Hz, six up to 6K at 60Hz, or three up to 8K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Simultaneous support for up to eight displays:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "8K at 60 Hz",
+			"note": "Up to three 8K displays at once. Over HDMI, one display up to 8K at 60Hz or 4K at 240Hz per port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three displays with up to 8K resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 8,
+			"note": "Six on the back and two on the top of the tower.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Eight Thunderbolt 4 (USB-C) ports"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Eight Thunderbolt 4 (USB-C) ports"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Every USB-C port is Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Eight Thunderbolt 4 (USB-C) ports"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"note": "Up to 5 Gbps. There is also one internal USB-A port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two HDMI ports"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "8K at 60 Hz or 4K at 240 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for one display with up to 8K resolution at 60Hz or 4K resolution at 240Hz"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of connections has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two HDMI ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10Gb Ethernet"
+			],
+			"note": "Two ports, with Nbase-T support for 1Gb, 2.5Gb, 5Gb and 10Gb.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two 10Gb Ethernet ports"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 7,
+			"note": "Six full-length slots and one half-length slot that holds the Apple I/O card.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Six full-length PCI Express Gen 4 slots"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One half-length x4 PCI Express Gen 3 slot with Apple I/O card installed"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 13",
+			"note": "Shipped with macOS Ventura, version 13.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac Studio and Mac Pro come with macOS Ventura"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac14,8",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac14,8"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2786"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A2786"
+				},
+				{
+					"source": "everymac-mp",
+					"quote": "A2786"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "24-core-cpu-60-core-gpu",
+			"name": "24-core CPU, 60-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						64
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						128,
+						192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128GB or 192GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 11999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Mac Pro (Tower Enclosure) starts at  RRP A$11,999 inc. GST"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "24-core-cpu-76-core-gpu",
+			"name": "24-core CPU, 76-core GPU",
+			"specs": {
+				"memory": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M2 Ultra with 24-core CPU, 76-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						64,
+						128,
+						192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB unified memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "128GB or 192GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [],
+					"note": "Configure-to-order only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M2 Ultra with 24-core CPU, 76-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048,
+						4096,
+						8192
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB or 8TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 13499
+					},
+					"note": "Configure-to-order only, so this is the cheapest build with this chip. Only EveryMac's Australian price list gives it.",
+					"evidence": [
+						{
+							"source": "everymac-mp-au",
+							"quote": "Mac Pro \"M2 Ultra\" 24 CPU/76 GPU"
+						},
+						{
+							"source": "everymac-mp-au",
+							"quote": "A$13499"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "70 per cent recycled aluminium in the enclosure"
+				}
+			]
+		}
+	]
+}
