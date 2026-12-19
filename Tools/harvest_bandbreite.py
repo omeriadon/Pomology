@@ -378,7 +378,7 @@ def cached_harvest(url: str, root: Path, refresh: bool) -> dict:
 
 def harvest_catalog(root: Path, refresh: bool) -> int:
 	parts = []
-	for path in sorted((root / "Pomology/Data/Parts").rglob("*.json")):
+	for path in sorted((root / "Assets/Data/Parts").rglob("*.json")):
 		part = json.loads(path.read_text(encoding="utf-8"))
 		if part.get("type") == "band" and part.get("chart"):
 			parts.append((path, part))

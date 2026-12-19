@@ -7,39 +7,16 @@ import WidgetKit
 	import AppKit
 #endif
 
-/// Loads catalogue artwork from the containing `Pomology.app` bundle at the size a widget needs.
-/// A widget has a small memory limit, and reading from the host app avoids duplicating assets inside the extension.
+/// Loads catalogue artwork at the size a widget needs.
+/// Photos aren't in the app any more, so a widget uses the copies the app has already downloaded into the shared app group.
+/// A widget has a small memory limit and can't wait for a download, so it shows nothing rather than fetch one.
 nonisolated enum WidgetImages {
-	private static let containingAppBundle: Bundle = {
-		var url = Bundle.main.bundleURL
-		while url.pathExtension != "app", url.path != "/" {
-			url.deleteLastPathComponent()
-		}
-		return url.pathExtension == "app" ? (Bundle(url: url) ?? .main) : .main
-	}()
+	private static var containingAppBundle: Bundle {
+		CatalogueFiles.appBundle
+	}
 
 	private static func fileURL(for asset: String) -> URL? {
-		let subbundleName: String? =
-			if asset.hasPrefix("Devices/Watch/Bands/") { "PomologyAssets_WatchBandsAssets" }
-			else if asset.hasPrefix("Devices/Watch/") { "PomologyAssets_WatchAssets" }
-			else if asset.hasPrefix("Devices/iPhone/") { "PomologyAssets_iPhoneAssets" }
-			else if asset.hasPrefix("Devices/iPad/") { "PomologyAssets_iPadAssets" }
-			else if asset.hasPrefix("Devices/Mac/") { "PomologyAssets_MacAssets" }
-			else { nil }
-
-		guard let subbundleName,
-		      let bundleURL = containingAppBundle.resourceURL?.appendingPathComponent("\(subbundleName).bundle"),
-		      let base = Bundle(url: bundleURL)?.resourceURL
-		else { return nil }
-
-		let stem = base.appendingPathComponent(asset)
-		for ext in ["heic", "jpg", "jpeg", "png"] {
-			let candidate = stem.appendingPathExtension(ext)
-			if FileManager.default.fileExists(atPath: candidate.path) {
-				return candidate
-			}
-		}
-		return nil
+		CatalogueFiles.cachedImageURL(asset: asset, dark: false, small: true)
 	}
 
 	/// A catalogue asset such as `Events/event-2026-10-14`, scaled to fit within `maxPixels` on its longer side.

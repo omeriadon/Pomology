@@ -1,4 +1,3 @@
-import PomologyAssets
 import SwiftUI
 
 /// One square photo, on white as the chart shows it.
@@ -8,9 +7,7 @@ struct BandPhoto: View {
 	var body: some View {
 		Group {
 			if let asset {
-				Image(catalogueAsset: asset)
-					.resizable()
-					.scaledToFit()
+				CatalogueImage(asset)
 			} else {
 				Part.Kind.band.image
 					.resizable()

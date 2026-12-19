@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { loadCatalogue, validate } from "./validate";
 
-const phone = "Pomology/Data/Devices/iPhone/iphone-17-pro.json";
+const phone = "Assets/Data/Devices/iPhone/iphone-17-pro.json";
 const original = await loadCatalogue();
 
 function errorsAfter(change: (phone: any) => void) {
@@ -33,7 +33,7 @@ const mistakes: [string, (p: any) => void, string][] = [
 
 test("a broken file doesn't hide mistakes in other files", () => {
 	const files = structuredClone(original);
-	files["Pomology/Data/Parts/broken.json"] = { kind: "part" };
+	files["Assets/Data/Parts/broken.json"] = { kind: "part" };
 	files[phone].specs.weight.value = "204";
 	const errors = validate(files).errors.join("\n");
 	expect(errors).toContain("broken.json");
@@ -65,8 +65,8 @@ function allowUnknown(registry: any) {
 }
 
 // Every value it adds is unknown, so it claims nothing about any real iPad.
-const ipadPath = "Pomology/Data/Devices/iPad/test-ipad.json";
-const pencil = "Pomology/Data/Parts/Pencils/apple-pencil-usb-c.json";
+const ipadPath = "Assets/Data/Devices/iPad/test-ipad.json";
+const pencil = "Assets/Data/Parts/Pencils/apple-pencil-usb-c.json";
 
 function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
@@ -114,7 +114,7 @@ const testKeyboard = () => ({
 
 test("an iPad can list a keyboard", () => {
 	const errors = withIPad((i, files) => {
-		files["Pomology/Data/Parts/test-keyboard.json"] = testKeyboard();
+		files["Assets/Data/Parts/test-keyboard.json"] = testKeyboard();
 		i.specs.keyboards = fixtureQuote(["test-keyboard"]);
 	});
 	expect(errors).toBe("");
@@ -135,7 +135,7 @@ test("a property that can't be unknown rejects null", () => {
 
 test("a nullable property can be unknown", () => {
 	const files = structuredClone(original);
-	files["Pomology/Data/properties.json"].properties.find((p: any) => p.key === "productWeight").nullable = true;
+	files["Assets/Data/properties.json"].properties.find((p: any) => p.key === "productWeight").nullable = true;
 	files[keyboardPart].specs.productWeight = { value: null, note: "Test fixture." };
 	expect(validate(files).errors.join("\n")).toBe("");
 });
@@ -164,7 +164,7 @@ const ipadMistakes: [string, (ipad: any, files: any) => void, string][] = [
 	[
 		"a keyboard under accessories",
 		(i, files) => {
-			files["Pomology/Data/Parts/test-keyboard.json"] = testKeyboard();
+			files["Assets/Data/Parts/test-keyboard.json"] = testKeyboard();
 			i.specs.accessories = fixtureQuote(["test-keyboard"]);
 		},
 		"under keyboards",
@@ -204,7 +204,7 @@ test("an Apple Pencil still counts as an iPhone accessory", () => {
 // Macs. There's no Mac data yet, so these test-only fixtures are built from the iPhone 17 Pro file.
 // Every value they add is unknown or marked as a fixture, so they claim nothing about any real Mac.
 // The A19 Pro stands in for a Mac chip because it has two versions.
-const macPath = "Pomology/Data/Devices/Mac/test-mac.json";
+const macPath = "Assets/Data/Devices/Mac/test-mac.json";
 
 function withMac(line: string, change: (mac: any, files: any) => void = () => {}) {
 	const files = structuredClone(original);
@@ -362,7 +362,7 @@ test("an M1 Mac from 2020 is in scope", () => {
 
 // Apple Watches. There's no Watch data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown or marked as a fixture, so it claims nothing about any real Apple Watch.
-const watchPath = "Pomology/Data/Devices/Watch/test-watch.json";
+const watchPath = "Assets/Data/Devices/Watch/test-watch.json";
 
 function testCase(id: string, material: string, cellular: boolean, weight: number, price: number) {
 	return {
@@ -461,13 +461,13 @@ const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	[
 		"a band under accessories",
 		(w, files) => {
-			files["Pomology/Data/Parts/test-band.json"] = testBand([46]);
+			files["Assets/Data/Parts/test-band.json"] = testBand([46]);
 			w.specs.accessories = fixtureQuote(["test-band"]);
 		},
 		"bands aren't tied to any watch",
 	],
 	["a watch that lists bands", (w) => (w.specs.bands = fixtureQuote(["sport-band"])), "bands"],
-	["a device property on a band", (w, files) => (files["Pomology/Data/Parts/test-band.json"] = { ...testBand([46]), specs: { weight: fixtureQuote(20) } }), "belongs on a device, not a band"],
+	["a device property on a band", (w, files) => (files["Assets/Data/Parts/test-band.json"] = { ...testBand([46]), specs: { weight: fixtureQuote(20) } }), "belongs on a device, not a band"],
 ];
 
 for (const [name, change, message] of watchMistakes) {
@@ -484,7 +484,7 @@ test("an Apple Watch-only property on an iPhone is caught", () => {
 
 
 // Apple Pencils and keyboards are products in their own right, with "product" facts as well as their own features.
-const keyboardPath = "Pomology/Data/Parts/test-keyboard.json";
+const keyboardPath = "Assets/Data/Parts/test-keyboard.json";
 
 function withKeyboard(change: (keyboard: any, ipad: any, files: any) => void) {
 	return withIPad((ipad, files) => {
@@ -533,7 +533,7 @@ const productMistakes: [string, (keyboard: any, ipad: any, files: any) => void, 
 	["a device property on a keyboard", (k) => (k.specs.released = fixtureQuote("2026-01-02")), "belongs on a device, not a keyboard"],
 	["a keyboard property on an Apple Pencil", (_, __, files) => (files[pencil].specs.keyTravel = fixtureQuote(1)), "belongs on a keyboard, not a pencil"],
 	["a colour with an unlisted source", (k) => (k.finishes[0].evidence[0].source = "nope"), 'no source called "nope"'],
-	["colours on a chip", (_, __, files) => (files["Pomology/Data/Parts/Chips/a19-pro.json"].finishes = [{ id: "white", name: "White", evidence: [{ source: "x", quote: "y" }] }]), "a19-pro.json"],
+	["colours on a chip", (_, __, files) => (files["Assets/Data/Parts/Chips/a19-pro.json"].finishes = [{ id: "white", name: "White", evidence: [{ source: "x", quote: "y" }] }]), "a19-pro.json"],
 ];
 
 for (const [name, change, message] of productMistakes) {
@@ -550,7 +550,7 @@ test("a keyboard with nothing known yet is only noted, not an error", () => {
 
 // AirPods. There's no AirPods data yet, so this test-only fixture is built from the iPhone 17 Pro file.
 // Every value it adds is unknown, so it claims nothing about any real AirPods.
-const airpodsPath = "Pomology/Data/Devices/AirPods/test-airpods.json";
+const airpodsPath = "Assets/Data/Devices/AirPods/test-airpods.json";
 const unknown = { value: null, note: "Test fixture." };
 
 function withAirPods(line: string, change: (airpods: any, files: any) => void = () => {}) {
@@ -675,7 +675,7 @@ test("a charging case on an iPhone is caught", () => {
 
 
 // Images. Each photo shows one finish, and there's one for every finish.
-const airpodsMax = "Pomology/Data/Devices/AirPods/airpods-max-usb-c.json";
+const airpodsMax = "Assets/Data/Devices/AirPods/airpods-max-usb-c.json";
 
 test("catches an image for a finish that isn't there", () => {
 	const files = structuredClone(original);
@@ -696,8 +696,8 @@ test("catches two images for one finish", () => {
 });
 
 // Parts. Apple Pencils, keyboards and accessories each have a photo, and a keyboard has one for each colour.
-const pencilPart = "Pomology/Data/Parts/Pencils/apple-pencil-pro.json";
-const keyboardPart = "Pomology/Data/Parts/Keyboards/magic-keyboard-for-ipad-air-11-inch-m3.json";
+const pencilPart = "Assets/Data/Parts/Pencils/apple-pencil-pro.json";
+const keyboardPart = "Assets/Data/Parts/Keyboards/magic-keyboard-for-ipad-air-11-inch-m3.json";
 
 function errorsAfterPart(path: string, change: (part: any) => void) {
 	const files = structuredClone(original);
@@ -728,7 +728,7 @@ test("catches two photos for one colourless part", () => {
 });
 
 // Band families, as Tools/extract_bands.py writes them.
-const family = "Pomology/Data/Parts/Bands/Apple/sport-band.json";
+const family = "Assets/Data/Parts/Bands/Apple/sport-band.json";
 
 function errorsAfterChart(change: (part: any) => void) {
 	const files = structuredClone(original);
@@ -752,7 +752,7 @@ for (const [name, change, message] of chartMistakes) {
 
 // Events. The fixtures are built here, so these don't depend on what any one real event lists.
 function errorsWithEvents(change: (event: any, upcoming: any, files: any) => void) {
-	const files: any = Object.fromEntries(Object.entries(structuredClone(original)).filter(([path]) => !path.startsWith("Pomology/Data/Events/")));
+	const files: any = Object.fromEntries(Object.entries(structuredClone(original)).filter(([path]) => !path.startsWith("Assets/Data/Events/")));
 	const event = {
 		kind: "event",
 		id: "event-2026-09-10",
@@ -766,8 +766,8 @@ function errorsWithEvents(change: (event: any, upcoming: any, files: any) => voi
 		sources: { apple: { title: "Test", publisher: "Apple", url: "https://www.apple.com/au/newsroom/", checked: "2026-12-17" } },
 	};
 	const upcoming = { kind: "upcomingEvent", id: "upcoming-2027-09", title: "Test", date: "2027-09", products: [{ name: "iPhone", category: "iphone", replaces: "iphone-18-pro" }] };
-	files["Pomology/Data/Events/Past/event-2026-09-10.json"] = event;
-	files["Pomology/Data/Events/Upcoming/upcoming-2027-09.json"] = upcoming;
+	files["Assets/Data/Events/Past/event-2026-09-10.json"] = event;
+	files["Assets/Data/Events/Upcoming/upcoming-2027-09.json"] = upcoming;
 	change(event, upcoming, files);
 	return validate(files).errors.join("\n");
 }
@@ -776,7 +776,7 @@ const eventMistakes: [string, (event: any, upcoming: any, files: any) => void, s
 	["event file name that isn't its id", (e) => (e.id = "event-2026-09-11"), "file name must match id"],
 	["unknown device", (e) => e.devices.push("iphone-99"), 'no device called "iphone-99"'],
 	["unknown system", (e) => e.systems.push("ios-99"), 'no operating system called "ios-99"'],
-	["device in two events", (e, _, files) => (files["Pomology/Data/Events/Past/event-2026-09-09.json"] = { ...e, id: "event-2026-09-09" }), "is already in"],
+	["device in two events", (e, _, files) => (files["Assets/Data/Events/Past/event-2026-09-09.json"] = { ...e, id: "event-2026-09-09" }), "is already in"],
 	["device announced before its event", (e) => (e.date.value = "2026-09-11"), "up to 4 days after"],
 	["device announced long after its event", (e) => (e.date.value = "2026-09-05"), "up to 4 days after"],
 	["device missing from every event", (e) => (e.date.value = "2026-09-06"), "but no event lists it"],
@@ -797,8 +797,8 @@ test("a prediction can be a quarter, half or year", () => {
 			const id = `upcoming-${date.toLowerCase()}`;
 			u.id = id;
 			u.date = date;
-			delete files["Pomology/Data/Events/Upcoming/upcoming-2027-09.json"];
-			files[`Pomology/Data/Events/Upcoming/${id}.json`] = u;
+			delete files["Assets/Data/Events/Upcoming/upcoming-2027-09.json"];
+			files[`Assets/Data/Events/Upcoming/${id}.json`] = u;
 		});
 		expect(errors).not.toContain("upcoming-");
 	}
@@ -809,7 +809,7 @@ test("an upcoming event needs no sources", () => {
 });
 
 // Beta timelines. The fixture is copied from the real iOS one, so these don't depend on what it lists later.
-const betas = "Pomology/Data/Betas/betas-ios-27-4.json";
+const betas = "Assets/Data/Betas/betas-ios-27-4.json";
 
 function errorsAfterBetas(change: (timeline: any) => void) {
 	const files = structuredClone(original);
@@ -817,7 +817,7 @@ function errorsAfterBetas(change: (timeline: any) => void) {
 	change(timeline);
 	// A new id needs its own file name.
 	delete files[betas];
-	files[`Pomology/Data/Betas/${timeline.id}.json`] = timeline;
+	files[`Assets/Data/Betas/${timeline.id}.json`] = timeline;
 	return validate(files).errors.join("\n");
 }
 

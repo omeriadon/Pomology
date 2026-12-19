@@ -2,12 +2,12 @@
 
 Pomology is a native app for iPhone, iPad and Mac that catalogues Apple hardware. People filter, sort and compare devices with this data, so **a wrong value is much worse than a missing one**.
 
-Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Watches, AirPods, HomePods, Apple TVs, HomeViews, AirTags, Apple displays, Apple TV remotes and Vision Pro, from the first model onwards. Coverage is built up over time, so a device not yet in `Pomology/Data` is a gap to fill, not a reason to leave it out.
+Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Watches, AirPods, HomePods, Apple TVs, HomeViews, AirTags, Apple displays, Apple TV remotes and Vision Pro, from the first model onwards. Coverage is built up over time, so a device not yet in `Assets/Data` is a gap to fill, not a reason to leave it out.
 
 ## Where things are
 
-- `Pomology/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
-- Finished examples in `Pomology/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/`, `AirPods/`, `HomePod/`, `AppleTV/` and `HomeView/`. Copy the one for your kind of device:
+- `Assets/Data/properties.json` lists every property, with its type, unit and allowed options. Read it first. A property with `categories` only applies to those kinds of device, such as `["ipad"]`. Every other property applies to all of them. A property with `lines` only applies to those lines of its one category, such as `["max"]` for AirPods Max. On Macs, a property with `formFactors` only applies to those form factors, such as `["Laptop"]`.
+- Finished examples in `Assets/Data/Devices/`, in a folder for each category: `iPhone/`, `iPad/`, `Mac/`, `Watch/`, `AirPods/`, `HomePod/`, `AppleTV/` and `HomeView/`. Copy the one for your kind of device:
 	- iPhone: `iPhone/iphone-17-pro.json`
 	- iPad: `iPad/ipad-pro-11-inch-m5.json`, with Apple Pencils in `Parts/Pencils/` and keyboards in `Parts/Keyboards/`
 	- Mac: `Mac/macbook-pro-14-inch-m5-pro.json`, with `m5-pro` in `Parts/Chips/`
@@ -17,14 +17,14 @@ Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Wat
 	- Apple TV: `AppleTV/apple-tv-4k-4th-generation.json`
 	- HomeView: `HomeView/apple-homeview.json`
 	- Apple Vision Pro: `Vision/apple-vision-pro-m5.json`, with `m5` and `r1` in `Parts/Chips/`
-- `Pomology/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
+- `Assets/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `scripts/check.sh`. It must finish with "All checks passed". It runs `bun run validate`, which can tell whether a value makes sense but not whether it's true, and `Tools/check_catalogue.sh`, which reads every file with the app's own decoding code, as the app does at launch, and catches a value the schema allows but the app can't read, such as an unknown scope.
 
 Then run `python3 Tools/check_quotes.py <id>` for each file you made. It checks that every quote really appears on the page it cites. Fix anything it can't find. If it can't read a page, check that quote by hand and say so in your report. Use one evidence entry per quote, rather than joining phrases together.
 
-Only change files in `Pomology/Data/Devices`, `Pomology/Data/Parts`, `Pomology/Data/Systems`, `Pomology/Data/Events` and `Pomology/Data/Betas`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
+Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Systems`, `Assets/Data/Events` and `Assets/Data/Betas`. If the schema can't describe something real, don't force the value in and don't change the schema. Say so in your report.
 
 ## Values
 
@@ -247,7 +247,7 @@ Each Apple Watch band is a part with `"type": "band"`, such as `sport-band`. A b
 
 - `bandCaseSizes` lists the case sizes Apple sells the band in, taken from the case size filter on its store page.
 - `finishes` lists every colour Apple sells that style in, using Apple's colour names. A special edition sold under a style, such as Pride Edition, is one of its colours.
-- `images` holds a photo of each colour, with the band alone and no watch. Its imageset goes in `PomologyAssets/Sources/WatchBandsAssets/Assets.xcassets/Devices/Watch/Bands/<band name>/<colour>.imageset`, so the asset name is `Devices/Watch/Bands/<band name>/<colour>`.
+- `images` holds a photo of each colour, with the band alone and no watch. Its file goes in `Assets/Photos/Devices/Watch/Bands/<band name>/<colour>.<ext>`, so the asset name is `Devices/Watch/Bands/<band name>/<colour>`.
 - `bandMaterial` is `null` with a note when Apple's store description doesn't name the material.
 - Apple's store lists only what it sells, so there's no record of a colour that Apple has stopped selling.
 
@@ -296,15 +296,12 @@ Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of
 - A part that comes in more than one colour has one photo for each of its `finishes`, named after the finish, such as `Devices/Keyboards/Magic Keyboard for iPad Air 11-inch/White` and `.../Black`.
 - Take the photo from Apple's store, as `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/<SKU>?wid=1200&hei=1200&fmt=png-alpha`, and open the file to check it. A `note` says so when the photo shows a newer generation of the same part.
 
-- Make an imageset for each finish, such as `Devices/AirPods/AirPods Pro 3/White.imageset`, with one `universal` image and a `Contents.json`. Each folder names its contents, so the image is called `Devices/AirPods/AirPods Pro 3/White`. The watchOS 8 icon shows the shape, under `Systems`.
-- Where the imageset goes depends on the asset name's prefix, and the app picks the same catalogue by that prefix (`PomologyAssets.bundle(for:)`):
-	- `Devices/iPhone/`, `Devices/iPad/`, `Devices/Mac/` and `Devices/Watch/`: `PomologyAssets/Sources/<iPhone, iPad, Mac or Watch>Assets/Assets.xcassets`.
-	- `Devices/Watch/Bands/`: `PomologyAssets/Sources/WatchBandsAssets/Assets.xcassets`.
-	- Everything else, such as `Devices/AirPods/`, `Devices/Pencils/`, `Systems/` and `Events/`: `Special/Assets.xcassets`.
+- Save one image for each finish, such as `Assets/Photos/Devices/AirPods/AirPods Pro 3/White.png`, which is called `Devices/AirPods/AirPods Pro 3/White`.
+- A photo's file is `Assets/Photos/<asset name>.<ext>`, such as `Assets/Photos/Devices/AirPods/AirPods 4/Product.png` for `Devices/AirPods/AirPods 4/Product`. A dark version goes beside it as `<name>~dark.<ext>`. Photos don't ship in the app: the Publish data workflow uploads them and the app downloads each one by its asset name.
 - Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.
 - **Every finish needs its own image.** The validator fails when one is missing, when an image isn't a finish, or when two images show the same finish. A device can still have no `images` at all.
 - AirPods photos show both earbuds in the open case. Take them from Apple's store page at `apple.com/au/shop/buy-airpods`, as `https://as-images.apple.com/is/<name>?wid=800&hei=800&fmt=png-alpha`, and open the file to check it. Apple publishes no dark photos of devices, so device photos have no dark variant.
-- Every image is a copy inside the repo, as an imageset. Never link one to an outside site, even when the copy hasn't been made yet.
+- Every image is a copy inside the repo, under `Assets/Photos`. Never link one to an outside site, even when the copy hasn't been made yet.
 
 ## Sources
 
@@ -328,21 +325,21 @@ Apple doesn't publish memory for iPhones, or model identifiers or most modem nam
 
 ## Operating systems
 
-Each major version of each platform has one file in `Pomology/Data/Systems/`, such as `ios-18.json` or `macos-15.json`, with `"kind": "system"`. Copy an existing one.
+Each major version of each platform has one file in `Assets/Data/Systems/`, such as `ios-18.json` or `macos-15.json`, with `"kind": "system"`. Copy an existing one.
 
 - `version` is the major number. Before macOS 11 the second number was the major one, so Mac OS X 10.0 to macOS 10.15 have `"version": 10` and `minor`, such as `macos-10-14` with `"minor": 14`, and devices name them as `macOS 10.14`. `name` is only for versions Apple names, such as Sequoia.
 - `introduced` is the date Apple announced it, in Australia. Its year groups the app's list and decides which versions are equivalent, so each platform has one version a year and the date can't be unknown.
 - `released` is when everyone could get it.
 - Use Apple Newsroom (`apple.com/au/newsroom`) for both dates. Versions from before iOS 13 and macOS 11 can use Wikipedia's version histories, with the US date and a note saying so.
-- `icon` names a copy in `Special/Assets.xcassets/Systems`, as `"asset": "Systems/ios-18"`. Make the imageset from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. Apple's iOS 26 and iPadOS 26 files say the platform's name instead, so those two use AppleDB's numbered `ios26` and `ipados26`. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
-- Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Add it to the same imageset as `<id>-dark.png` with a `dark` appearance, and set `"darkVariant": true` in `icon`, as `ios-27` does. The app puts every other icon on white. Where there's none, the icon looks the same in dark mode. macOS has had dark mode since 10.14, so every version from then on needs one. Where AppleDB has none, put that release's dark wallpaper inside the light icon's ring, cropped the same way, from `https://512pixels.net/projects/default-mac-wallpapers-in-5k/`.
+- `icon` names a copy in `Assets/Photos/Systems`, as `"asset": "Systems/ios-18"` for `Assets/Photos/Systems/ios-18.png`, with a dark version as `ios-18~dark.png` when there is one. Make it from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. Apple's iOS 26 and iPadOS 26 files say the platform's name instead, so those two use AppleDB's numbered `ios26` and `ipados26`. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
+- Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Save it beside the light one as `<id>~dark.png`, and set `"darkVariant": true` in `icon`, as `ios-27` does. The app puts every other icon on white. Where there's none, the icon looks the same in dark mode. macOS has had dark mode since 10.14, so every version from then on needs one. Where AppleDB has none, put that release's dark wallpaper inside the light icon's ring, cropped the same way, from `https://512pixels.net/projects/default-mac-wallpapers-in-5k/`.
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
 
 **When a new version comes out, add its file and update `latestOS` on every device that gets it.** Otherwise the device disappears from the new version's supported list. Check each platform's devices against Apple's compatibility list, such as `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`, and report any device where the list and the data disagree.
 
 ## Events
 
-Each Apple announcement since September 2017 is one file in `Pomology/Data/Events/Past/`, checked against `Schemas/event.schema.json`. Predictions go in `Pomology/Data/Events/Upcoming/`, checked against `Schemas/upcomingEvent.schema.json`.
+Each Apple announcement since September 2017 is one file in `Assets/Data/Events/Past/`, checked against `Schemas/event.schema.json`. Predictions go in `Assets/Data/Events/Upcoming/`, checked against `Schemas/upcomingEvent.schema.json`.
 
 ### Past events
 
@@ -351,13 +348,13 @@ Each Apple announcement since September 2017 is one file in `Pomology/Data/Event
 - `date` is the date in Australia. `name` is only Apple's own name, and is left out when Apple gives none.
 - `devices` lists the catalogue devices announced there. Each device is in one event at most, `announced` on the event date or up to 4 days after, and every device announced since the first event is in one. So add a new device to its event too.
 - `systems` lists the operating systems first shown there.
-- `invite` is Apple's invitation artwork, left out when there was none or no copy is available. Put one still image in `Special/Assets.xcassets/Events/<event id>.imageset`, no wider than 2000 px and never upscaled, and name it as `"invite": { "asset": "Events/<event id>" }`.
+- `invite` is Apple's invitation artwork, left out when there was none or no copy is available. Put one still image at `Assets/Photos/Events/<event id>.<ext>`, no wider than 2000 px and never upscaled, and name it as `"invite": { "asset": "Events/<event id>" }`.
 - `highlights` are the few notable announcements that aren't a catalogue device or an operating system, such as Apple Intelligence or Apple Card, each with evidence and an SF Symbol.
 - Sources and quotes work as for devices, using Apple Newsroom. Check them with `python3 Tools/check_quotes.py <id>`.
 
 ### Upcoming events
 
-These are your own predictions, written by hand, so they have no sources or evidence. Only `kind`, `id`, `title` and `date` are required. To add one, save this as `Pomology/Data/Events/Upcoming/upcoming-2027-09.json` and change it:
+These are your own predictions, written by hand, so they have no sources or evidence. Only `kind`, `id`, `title` and `date` are required. To add one, save this as `Assets/Data/Events/Upcoming/upcoming-2027-09.json` and change it:
 
 ```json
 {
@@ -390,7 +387,7 @@ These are your own predictions, written by hand, so they have no sources or evid
 
 ## Beta timelines
 
-Each update of each platform is one file in `Pomology/Data/Betas/`, checked against `Schemas/betaTimeline.schema.json`, even when Apple ships the same build to several platforms. iOS 27.4 is `betas-ios-27-4.json`, and its `id` is the same without `.json`. The platforms are iOS, iPadOS, macOS, watchOS, tvOS and visionOS.
+Each update of each platform is one file in `Assets/Data/Betas/`, checked against `Schemas/betaTimeline.schema.json`, even when Apple ships the same build to several platforms. iOS 27.4 is `betas-ios-27-4.json`, and its `id` is the same without `.json`. The platforms are iOS, iPadOS, macOS, watchOS, tvOS and visionOS.
 
 - `builds` lists every developer beta, public beta, release candidate and release, oldest first, with predictions after the real ones. A beta needs its `number`. A second build of the same beta, which Apple calls v2, adds `revision` 2.
 - A real build needs `build`, Apple's build number, and `date`, the date in Australia. Apple posts betas at 10 am Pacific, which is the next day in Australia, so say so in `note`.

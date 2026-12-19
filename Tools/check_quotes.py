@@ -57,7 +57,7 @@ def evidence_in(value, path=""):
 
 def main():
 	wanted, missing, unread, checked = set(sys.argv[1:]), 0, set(), 0
-	for file in sorted((ROOT / "Pomology" / "Data").rglob("*.json")):
+	for file in sorted((ROOT / "Assets" / "Data").rglob("*.json")):
 		record = json.loads(file.read_text(encoding="utf-8"))
 		if record.get("kind") == "properties":
 			continue

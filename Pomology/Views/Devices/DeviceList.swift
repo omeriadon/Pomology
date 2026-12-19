@@ -1,5 +1,4 @@
 import Defaults
-import PomologyAssets
 import SwiftUI
 
 struct DeviceList: View {
@@ -92,9 +91,7 @@ struct DeviceArt: View {
 	var body: some View {
 		Group {
 			if let asset = device.imageAsset {
-				Image(catalogueAsset: asset)
-					.resizable()
-					.scaledToFit()
+				CatalogueImage(asset: asset) { symbol }
 			} else {
 				RemoteImage(url: device.imageURL) { symbol }
 			}

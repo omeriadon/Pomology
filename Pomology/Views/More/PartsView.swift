@@ -1,4 +1,3 @@
-import PomologyAssets
 import SwiftUI
 
 /// One section per kind of part, headed by its title, with the parts underneath. Kinds with no parts are left out.
@@ -86,9 +85,7 @@ struct PartArt: View {
 	var body: some View {
 		Group {
 			if let asset = part.imageAsset {
-				Image(catalogueAsset: asset)
-					.resizable()
-					.scaledToFit()
+				CatalogueImage(asset)
 			} else {
 				part.type.image
 					.resizable()
@@ -288,9 +285,7 @@ struct PartView: View {
 				ForEach(images) { image in
 					VStack(spacing: 6) {
 						if let asset = image.asset {
-							Image(catalogueAsset: asset)
-								.resizable()
-								.scaledToFit()
+							CatalogueImage(asset)
 						} else {
 							part.type.image
 								.resizable()

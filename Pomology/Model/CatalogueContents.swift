@@ -1,7 +1,7 @@
 import Foundation
 
-/// Every file of the bundled catalogue, read with the types the app shows.
-/// `Catalogue` uses this at launch, and so does `Tools/check_catalogue.swift`,
+/// Every file of the downloaded catalogue, read with the types the app shows.
+/// `Catalogue` uses this for each download, and so does `Tools/check_catalogue.swift`,
 /// so the check runs the app's own reading code instead of a copy of it.
 nonisolated struct CatalogueContents {
 	/// The one property list. A second one replaces the first, which the validator rules out.

@@ -29,9 +29,6 @@
       "version": {
         "up-to-next-major-version": "1.4.0",
       },
-    }, {
-      "kind": "local",
-      "path": "PomologyAssets",
     },
   ],
   "files": [
@@ -50,6 +47,8 @@
             "Model/Device.swift",
             "Model/Event.swift",
             "Model/JSONValue.swift",
+            "Support/Remote/CatalogueFiles.swift",
+            "Support/Remote/RemoteCatalogue.swift",
           ],
         },
       ],
@@ -63,6 +62,7 @@
         {
           "target": "Pomology",
           "exclusions": [
+            "Assets.xcassets",
             "Info.plist",
           ],
         },
@@ -78,6 +78,7 @@
           "target": "PomologyWidgets",
           "exclusions": [
             "Info.plist",
+            "PomologyWidgets.entitlements",
           ],
         },
       ],
@@ -117,10 +118,6 @@
         }, {
           "package": "FuzzyMatch",
           "product-name": "FuzzyMatch",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "PomologyAssets",
-          "product-name": "PomologyAssets",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Portal",
@@ -186,6 +183,7 @@
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "PomologyWidgets/PomologyWidgets.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_APP_SANDBOX": "YES",

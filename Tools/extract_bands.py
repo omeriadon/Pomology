@@ -24,8 +24,8 @@ import pymupdf
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-PARTS = ROOT / "Pomology" / "Data" / "Parts"
-BANDS = ROOT / "PomologyAssets" / "Sources" / "WatchBandsAssets" / "Assets.xcassets" / "Devices" / "Watch" / "Bands"
+PARTS = ROOT / "Assets" / "Data" / "Parts"
+BANDS = ROOT / "Assets" / "Photos" / "Devices" / "Watch" / "Bands"
 CHART = BANDS / "Chart"
 ASSET_PREFIX = "Devices/Watch/Bands/Chart"
 CHECKED = "2026-12-14"  # The day the chart was read.
@@ -821,20 +821,12 @@ def write(document, heads, bands, sections, chart_date, ignored, card_count):
 		part["$schema"] = Path(os.path.relpath(ROOT / "Schemas/part.schema.json", path.parent)).as_posix()
 		path.write_text(dump(part), encoding="utf-8")
 
-	# Asset names are only "folder/name" when the folders provide namespaces.
-	namespace(BANDS)
-	for folder in BANDS.iterdir():
-		if folder.is_dir() and folder != CHART and folder.suffix != ".imageset":
-			namespace(folder)
+	# A photo's asset name is its path in `Assets` without the extension.
 	shutil.rmtree(CHART, ignore_errors=True)
-	namespace(CHART)
 	for name, (data, extension, _) in assets.items():
 		_, part_id, band_id = name.rsplit("/", 2)
-		namespace(CHART / part_id)
-		imageset = CHART / part_id / f"{band_id}.imageset"
-		imageset.mkdir()
-		(imageset / f"{band_id}.{extension}").write_bytes(data)
-		(imageset / "Contents.json").write_text(json.dumps({"images": [{"filename": f"{band_id}.{extension}", "idiom": "universal"}], "info": INFO}, indent=2) + "\n")
+		(CHART / part_id).mkdir(parents=True, exist_ok=True)
+		(CHART / part_id / f"{band_id}.{extension}").write_bytes(data)
 
 	all_bands = [b for p in files.values() for b in p["chart"]["bands"]]
 	print(f"Chart of {chart_date}: {len(files)} families, {card_count} bands, {len(assets)} photos, {card_count - len(assets)} without a photo")

@@ -163,9 +163,7 @@ struct InviteArt: View {
 	let invite: PastEvent.Invite
 
 	var body: some View {
-		Image(invite.asset)
-			.resizable()
-			.scaledToFit()
+		CatalogueImage(invite.asset, quality: .large)
 			.frame(maxWidth: .infinity)
 			.accessibilityLabel("Apple's invitation")
 	}

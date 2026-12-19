@@ -6,6 +6,7 @@ struct SettingsView: View {
 	var body: some View {
 		Form {
 			GeneralSettingsSection()
+			CatalogueSettingsSection()
 			ListsSettingsSection()
 			DevicePagesSettingsSection()
 			#if os(iOS)
@@ -31,6 +32,7 @@ struct SettingsView: View {
 				switch tab {
 					case .general:
 						GeneralSettingsSection()
+						CatalogueSettingsSection()
 						ListsSettingsSection()
 						ClearBookmarksSection()
 					case .devicePages:

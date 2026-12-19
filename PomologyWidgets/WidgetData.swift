@@ -1,16 +1,12 @@
 import Foundation
 
-/// The bundled catalogue files the widgets read, decoded with the app's own model types.
+/// The catalogue files the widgets read, decoded with the app's own model types.
+/// They come from the app group, so a widget shows whatever the app last downloaded, or the copy in the app before that.
 /// Only the files a widget needs are read, so a refresh stays quick and small.
 nonisolated enum WidgetData {
-	private static let jsonFiles: [URL] = {
-		guard let resources = Bundle.main.resourceURL,
-		      let files = FileManager.default.enumerator(at: resources, includingPropertiesForKeys: nil)
-		else {
-			return []
-		}
-		return files.compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
-	}()
+	private static var jsonFiles: [URL] {
+		CatalogueFiles.current()
+	}
 
 	private static func decode<T: Decodable>(_: T.Type, filePrefix: String) -> [T] {
 		let decoder = JSONDecoder()

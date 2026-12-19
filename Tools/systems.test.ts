@@ -2,8 +2,8 @@ import { expect, test } from "bun:test";
 import { parseOS } from "./systems";
 import { loadCatalogue, validate } from "./validate";
 
-const phone = "Pomology/Data/Devices/iPhone/iphone-17-pro.json";
-const system = (id: string) => `Pomology/Data/Systems/${id}.json`;
+const phone = "Assets/Data/Devices/iPhone/iphone-17-pro.json";
+const system = (id: string) => `Assets/Data/Systems/${id}.json`;
 const original = await loadCatalogue();
 
 function errorsAfter(change: (files: any) => void) {
@@ -23,7 +23,7 @@ test("macOS 10 counts by its second number", () => {
 });
 
 test("an iPad can launch with iOS and update to iPadOS", () => {
-	const ipad = "Pomology/Data/Devices/iPad/ipad-mini-4.json";
+	const ipad = "Assets/Data/Devices/iPad/ipad-mini-4.json";
 	expect(errorsAfter((f) => (f[ipad].specs.launchOS.value = "iOS 9"))).not.toContain(ipad);
 	expect(errorsAfter((f) => (f[ipad].specs.launchOS.value = "iOS 13"))).toContain("but latestOS is iPadOS");
 });

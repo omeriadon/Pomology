@@ -1,0 +1,59 @@
+# Uploads the catalogue and photos to the Cloudflare R2 bucket the app downloads from.
+# Runs when a push to main changes the data or the Assets folder. Only files the bucket doesn't
+# have yet are uploaded, and the manifest goes last, so the app never sees a half-finished publish.
+#
+# Needs these repository secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
+# And these repository variables: R2_BUCKET (the bucket's name), R2_PUBLIC_URL (its public address).
+name: Publish data
+on:
+  push:
+    branches: [main]
+    paths:
+      - Assets/**
+      - Assets/Data/**
+      - Schemas/**
+      - Tools/publish_remote.py
+      - Pomology/Support/Remote/RemoteCatalogue.swift
+      - .github/workflows/publish-data.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+jobs:
+  publish:
+    # A Mac, for sips, which makes the photos' small copies.
+    runs-on: macos-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 doesn't take the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      BUCKET: ${{ vars.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Check the data
+        # Data that fails validation never reaches anyone's app.
+        working-directory: Tools
+        run: |
+          bun install --frozen-lockfile
+          bun run validate
+      - name: Build
+        run: python3 Tools/publish_remote.py "$RUNNER_TEMP/out" --previous "${{ vars.R2_PUBLIC_URL }}" --commit "$GITHUB_SHA"
+      - name: Upload
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          command -v aws >/dev/null || brew install awscli
+          # Everything but the manifest is named after its hash, so it can be cached for good.
+          aws s3 cp . "s3://$BUCKET/" --recursive --endpoint-url "$ENDPOINT" \
+            --exclude manifest.json \
+            --cache-control "public, max-age=31536000, immutable" \
+            --only-show-errors
+          aws s3 cp manifest.json "s3://$BUCKET/manifest.json" --endpoint-url "$ENDPOINT" \
+            --content-type application/json \
+            --cache-control "public, max-age=60"

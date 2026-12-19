@@ -11,7 +11,7 @@ Things to add to Pomology later. Not urgent, not in any order.
 
 2. **Chip benchmarks**
    - Add benchmark data for every chip (Apple silicon and A-series).
-   - Add the benchmark values as properties in `Pomology/Data/properties.json`, not in Swift.
+   - Add the benchmark values as properties in `Assets/Data/properties.json`, not in Swift.
    - Leave unknown values as `null`, never `false` or a guess.
 
 3. **Consistent images**
