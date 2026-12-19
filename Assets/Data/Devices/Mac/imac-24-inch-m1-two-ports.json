@@ -1,0 +1,834 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-24-inch-m1-two-ports",
+	"category": "mac",
+	"name": "iMac (24-inch, M1, Two ports)",
+	"line": "imac",
+	"sources": {
+		"apple-specs": {
+			"title": "iMac (24-inch, M1, 2021) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111895",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "All-new iMac features stunning design in a spectrum of vibrant colours, the breakthrough M1 chip, and a brilliant 4.5K Retina display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/04/imac-features-all-new-design-in-vibrant-colors-m1-chip-and-45k-retina-display/",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your iMac model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108054",
+			"checked": "2026-12-13"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-imac": {
+			"title": "All iMac Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-imac-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"wiki-imac": {
+			"title": "iMac (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+			"checked": "2026-12-15"
+		},
+		"apple-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-19"
+		},
+		"everymac": {
+			"title": "iMac \"M1\" 8 CPU/7 GPU/2 Ports 24\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-m1-8-core-7-core-gpu-24-inch-retina-display-2021-specs.html",
+			"checked": "2026-12-19"
+		},
+		"applewiki-imac": {
+			"title": "List of iMacs",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iMacs",
+			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "The first iMac with Apple silicon, the M1 chip"
+		},
+		{
+			"symbol": "ruler",
+			"text": "An all-new design just 11.5mm thin"
+		},
+		{
+			"symbol": "display",
+			"text": "24-inch 4.5K Retina display with 500 nits brightness"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "Four vibrant colours"
+		},
+		{
+			"symbol": "touchid",
+			"text": "Touch ID comes to iMac for the first time"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2021-04-21",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "21 April 2021"
+				}
+			]
+		},
+		"released": {
+			"value": "2021-05-21",
+			"note": "Apple ordered from 30 April and said only that it would arrive in the second half of May.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "initial deliveries starting to arrive on May 21, 2021"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2023-10-31",
+			"note": "Australian date. It was 30 October in the US, when the M3 iMac arrived.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: October 30, 2023"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1899
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iMac with 7-core GPU starts at  RRP A$1899 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "iMac (24-inch, M1, 2021)"
+				}
+			]
+		},
+		"height": {
+			"value": 461,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 18.1 inches (46.1 cm)"
+				}
+			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "imac-with-accessories-silver.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from the front. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. These are the corners of the display enclosure, not the stand. Every 24-inch iMac since M1 has the same published height, width and depth, so the model's corner applies to this one too."
+		},
+		"width": {
+			"value": 547,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 21.5 inches (54.7 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 147,
+			"note": "This is the stand's depth, as Apple lists it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stand Depth: 5.8 inches (14.7 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 4460,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 2-ports: 9.83 pounds (4.46 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "Apple calls it a unibody without naming the metal; only Wikipedia names it.",
+			"evidence": [
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "The box has a Magic Keyboard without Touch ID. The Magic Keyboard with Touch ID is configure-to-order.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Configurable with: Magic Keyboard with Touch ID"
+				}
+			]
+		},
+		"chip": {
+			"value": "m1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M1 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence is the personal intelligence system"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2170,
+			"note": "Geekbench lists the two M1 iMacs together.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 312, \"score\": 2170, \"multicore_score\": 8374"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8374,
+			"note": "Geekbench lists the two M1 iMacs together.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 312, \"score\": 2170, \"multicore_score\": 8374"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Six-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-fidelity six-speaker system with force-cancelling woofers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Studio-quality three-mic array with high signal-to-noise ratio and directional beamforming"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 3 (up to 40Gb/s)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6 (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt / USB 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Both USB-C ports are Thunderbolt / USB 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's tech specs page covers both models. The two-port model has no Ethernet unless configured with it, on the power adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt / USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				},
+				{
+					"source": "everymac",
+					"quote": "Gigabit Ethernet was available via a port on the power brick if configured as an optional US$30 upgrade"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 11",
+			"note": "Shipped with macOS Big Sur, version 11.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the power of macOS Big Sur"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iMac21,2",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: iMac21,2"
+				},
+				{
+					"source": "everymac",
+					"quote": "Model ID: iMac21,2"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2439"
+			],
+			"note": "The Apple Wiki lists both M1 iMacs together. EveryMac gives A2438 to the four-port model and A2439 to the two-port model.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A2439"
+				},
+				{
+					"source": "everymac-imac",
+					"quote": "A2439"
+				},
+				{
+					"source": "applewiki-imac",
+					"quote": "Model Numbers: A2438 and A2439"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 23.5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Actual diagonal screen size is 23.5 in"
+						}
+					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "imac-with-accessories-silver.usdz"
+						}
+					],
+					"note": "0 means square. The display in Apple's 3D model is a plain rectangle. Every 24-inch iMac since M1 has the same published size."
+				},
+				"resolution": {
+					"value": [
+						4480,
+						2520
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4480-by-2520 resolution at 218 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 218,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4480-by-2520 resolution at 218 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "yes, some also have nantexture"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-inch 4.5K Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 2.1,
+					"note": "Apple gives only the 1080p resolution; 1920 × 1080 pixels is 2.1 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "8-core-cpu-7-core-gpu",
+			"name": "8-core CPU, 7-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"note": "Apple's tech specs page covers both M1 iMacs. EveryMac says which storage each came with.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD or 512GB SSD"
+						},
+						{
+							"source": "everymac",
+							"quote": "Standard Storage: 256 GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024,
+						2048
+					],
+					"note": "Apple's tech specs page covers both M1 iMacs, so it doesn't say whether every size was offered on each.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB, or 2TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1899
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "iMac with 7-core GPU starts at  RRP A$1899 inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						143
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "143W power adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"note": "Apple offers no other adapter.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "143W power adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "blue",
+			"name": "Blue",
+			"frame": "Unknown",
+			"back": "Unknown",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Blue"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"frame": "Unknown",
+			"back": "Unknown",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Pink"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"frame": "Unknown",
+			"back": "Unknown",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Green"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Unknown",
+			"back": "Unknown",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The iMac, with Apple silicon, is a line of all-in-one desktop Macs made by Apple since 2021. The first major redesign of the iMac line since 2012, the case and internals were redesigned to use Apple's custom processors, starting with the M1 system on a chip. The Apple silicon iMac features a 24-inch (610 mm) screen in a thin aluminum enclosure, elevated off the resting surface by a foot, and comes in seven colors.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390908191"
+	}
+}
