@@ -124,6 +124,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone10,2",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone10,2",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19524166",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19524166",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19384049",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19384049",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -379,12 +397,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 1079,
+			"note": "Median of 125 Geekbench 6 results for iPhone10,2 and iPhone10,5 uploaded 20 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. A batch of 20 uploads from 9 to 13 Nov scoring about 1256 and 2952, far above every other A11 result, was left out.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "1079 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 2323,
+			"note": "Median of 125 Geekbench 6 results for iPhone10,2 and iPhone10,5 uploaded 20 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. A batch of 20 uploads from 9 to 13 Nov scoring about 1256 and 2952, far above every other A11 result, was left out.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "2323 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

@@ -93,6 +93,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-air-m1/2022/648bb92f-0bb4-452c-bfbc-2898641b22f5/ar/macbook_air_m1_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacBookAir8,2",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacBookAir8,2",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19456838",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19456838",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19403022",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19403022",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -310,12 +328,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 983,
+			"note": "Median of 64 Geekbench 6 results for MacBookAir8,2 uploaded 19 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 989, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "989 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1775,
+			"note": "Median of 64 Geekbench 6 results for MacBookAir8,2 uploaded 19 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1768, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1768 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",

@@ -118,6 +118,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone9,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone9,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19524302",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19524302",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19521813",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19521813",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -382,12 +400,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 829,
+			"note": "Median of 146 Geekbench 6 results for iPhone9,1 and iPhone9,3 uploaded 20 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 831, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "831 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 1016,
+			"note": "Median of 146 Geekbench 6 results for iPhone9,1 and iPhone9,3 uploaded 20 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1017, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1017 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

@@ -145,6 +145,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad6,7",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad6,7",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 17540381",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/17540381",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19056170",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19056170",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -395,12 +413,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 776,
+			"note": "Median of 94 Geekbench 6 results for iPad6,7 and iPad6,8 uploaded 30 Jan to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "776 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 1314,
+			"note": "Median of 94 Geekbench 6 results for iPad6,7 and iPad6,8 uploaded 30 Jan to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1314 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

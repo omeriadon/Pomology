@@ -134,6 +134,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad5,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 18422751",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/18422751",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 18744836",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/18744836",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -389,12 +407,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 423,
+			"note": "Median of 76 Geekbench 6 results for iPad5,1 and iPad5,2 uploaded 11 Jun to 5 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 422, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "422 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 612,
+			"note": "Median of 76 Geekbench 6 results for iPad5,1 and iPad5,2 uploaded 11 Jun to 5 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 613, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "613 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
