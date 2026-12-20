@@ -172,7 +172,7 @@ struct EventEntity: IndexedEntity {
 	@EntityProperty(title: "Title", description: "What the event is known for, such as the products it announced.")
 	var title: String
 
-	@EntityProperty(title: "Expected", description: "True when the event hasn't happened and the date and products are only predictions, not announced by Apple.")
+	@EntityProperty(title: "Expected", description: "True when the event hasn't happened and the date and products are only expected, not announced by Apple.")
 	var isExpected: Bool
 
 	@EntityProperty(title: "Date", description: "When it happened, such as 9 Sep 2025, or when it's expected, such as March 2027, Q1 2027 or 2027.")
@@ -369,7 +369,7 @@ struct BetaTimelineEntity: IndexedEntity {
 	@EntityProperty(title: "Latest Build", description: "The newest build Apple has released, such as Beta 2 or Release. Empty when nothing has come out yet.")
 	var latestBuild: String?
 
-	@EntityProperty(title: "Expected", description: "True when nothing in it has come out yet, so every build is only a prediction.")
+	@EntityProperty(title: "Expected", description: "True when nothing in it has come out yet, so every build is only expected.")
 	var isExpected: Bool
 
 	var displayRepresentation: DisplayRepresentation {

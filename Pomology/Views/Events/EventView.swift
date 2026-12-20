@@ -570,7 +570,7 @@ struct UpcomingEventView: View {
 					.font(.largeTitle.bold())
 					.fontDesign(.serif)
 					.accessibilityAddTraits(.isHeader)
-				Label("A prediction. Apple hasn't announced this.", systemImage: "questionmark.circle")
+				Label("Apple hasn't announced this.", systemImage: "questionmark.circle")
 					.font(.footnote)
 					.foregroundStyle(.secondary)
 			}

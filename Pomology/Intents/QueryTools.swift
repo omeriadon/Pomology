@@ -229,7 +229,7 @@ struct IdentifyDeviceIntent: AppIntent {
 @AppIntent(.tool)
 struct NextEventIntent: AppIntent {
 	static let title: LocalizedStringResource = "Next Apple Event"
-	static let description = IntentDescription("Says when Apple's next event is expected and what is expected there. Upcoming events are predictions, not announced by Apple.")
+	static let description = IntentDescription("Says when Apple's next event is expected and what is expected there. Upcoming events haven't been announced by Apple.")
 
 	@MainActor
 	func perform() async throws -> some IntentResult & ReturnsValue<EventEntity> & ProvidesDialog {
@@ -237,7 +237,7 @@ struct NextEventIntent: AppIntent {
 		guard let next = UpcomingTiming.coming(in: catalogue).first else {
 			throw PomologyError("Pomology doesn't list any upcoming Apple events right now.")
 		}
-		var text = "The next Apple event is expected around \(CatalogueDates.title(next.date)): \(next.title). This is a prediction, not announced by Apple."
+		var text = "The next Apple event is expected around \(CatalogueDates.title(next.date)): \(next.title). Apple hasn't announced this."
 		if let products = next.products, !products.isEmpty {
 			text += " Expected: " + products.map(\.name).joined(separator: ", ") + "."
 		}
@@ -248,7 +248,7 @@ struct NextEventIntent: AppIntent {
 @AppIntent(.tool)
 struct ExpectedProductsIntent: AppIntent {
 	static let title: LocalizedStringResource = "Expected Products"
-	static let description = IntentDescription("Lists the Apple products that are expected at upcoming events, optionally for one kind of device. These are predictions and rumours, not announced by Apple.")
+	static let description = IntentDescription("Lists the Apple products that are expected at upcoming events, optionally for one kind of device. These are rumours, not announced by Apple.")
 
 	@Parameter(title: "Kind of Device", description: "Only list this kind of device, such as iPhone or Mac. Leave empty to list every kind.")
 	var kind: DeviceKind?
@@ -264,7 +264,7 @@ struct ExpectedProductsIntent: AppIntent {
 		let subject = kind.map { "\($0.title) products" } ?? "products"
 		let text = lines.isEmpty
 			? "Pomology lists no expected \(subject) right now."
-			: "Expected \(subject), as predictions and not announced by Apple. " + lines.joined(separator: ". ") + "."
+			: "Expected \(subject), not announced by Apple. " + lines.joined(separator: ". ") + "."
 		return .result(value: text, dialog: IntentDialog(text: text))
 	}
 }
@@ -295,7 +295,7 @@ struct LatestBetaIntent: AppIntent {
 		text += ", from \(build.dateText)."
 		if build.stage == .release { text = "\(timeline.title) has been released, on \(build.dateText)." }
 		if let upcoming = timeline.builds.first(where: \.isPredicted) {
-			text += " The next build is expected around \(upcoming.dateText), which is a prediction."
+			text += " The next build is expected around \(upcoming.dateText). Apple hasn't announced it."
 		}
 		if let source = timeline.source(for: build) { text += " Source: \(source.publisher)." }
 		return .result(value: text, dialog: IntentDialog(text: text))

@@ -23,7 +23,6 @@ struct SoftwareView: View {
 		.headersScroll()
 		.requiresCatalogue(["systems"], title: "Software")
 		.toolbarTitleView("Software")
-		.shareLinkToolbar(.software, title: "Software")
 		.toolbar {
 			ToolbarItem(placement: .primaryAction) {
 				SoftwareFilterMenu()

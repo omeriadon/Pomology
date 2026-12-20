@@ -71,7 +71,7 @@ struct EventTimelineRow: View {
 				.accessibilityAddTraits(.isHeader)
 			case .noPredictions:
 				VStack(spacing: 4) {
-					Label("No Predictions Yet", systemImage: "sparkles")
+					Label("Nothing Expected Yet", systemImage: "sparkles")
 						.font(.headline)
 					Text("Events that are expected will appear up here.")
 						.font(.footnote)

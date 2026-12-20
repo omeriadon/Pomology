@@ -35,7 +35,6 @@ struct BetasView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.requiresCatalogue(["betas"], title: "Beta Timelines")
 		.toolbarTitleView("Beta Timelines")
-		.shareLinkToolbar(.betas, title: "Beta Timelines")
 	}
 
 	@ViewBuilder

@@ -1,9 +1,4 @@
 import SwiftUI
-#if os(iOS)
-	import UIKit
-#else
-	import AppKit
-#endif
 
 /// Shows a card before it's shared, with a choice of light or dark, and of finish when there's more than one.
 struct ShareCardSheet<Card: View>: View {
@@ -18,13 +13,10 @@ struct ShareCardSheet<Card: View>: View {
 	@State private var style: ShareCardStyle?
 	@State private var finishID: String?
 	@State private var rendered: (preview: CGImage, image: ShareCardImage)?
-	@State private var copied = false
 	let title: String
 	var finishes: [Finish]
 	/// Whether the sheet offers light or dark. A card that's always one look turns it off.
 	var showsAppearance: Bool
-	/// A `pomology://` link that Copy Link puts on the clipboard. Nil leaves the button out.
-	var link: URL?
 	@ViewBuilder let card: (ShareCardStyle, Finish?) -> Card
 
 	init(
@@ -32,13 +24,11 @@ struct ShareCardSheet<Card: View>: View {
 		finishes: [Finish] = [],
 		initialFinishID: String? = nil,
 		showsAppearance: Bool = true,
-		link: URL? = nil,
 		@ViewBuilder card: @escaping (ShareCardStyle, Finish?) -> Card
 	) {
 		self.title = title
 		self.finishes = finishes
 		self.showsAppearance = showsAppearance
-		self.link = link
 		self.card = card
 		_finishID = State(initialValue: initialFinishID)
 	}
@@ -88,20 +78,6 @@ struct ShareCardSheet<Card: View>: View {
 						}
 					}
 				}
-				if let link {
-					Section {
-						Button {
-							copyLink(link)
-						} label: {
-							Label(copied ? "Copied" : "Copy Link", systemImage: copied ? "checkmark" : "link")
-						}
-						.task(id: copied) {
-							guard copied else { return }
-							try? await Task.sleep(for: .seconds(2))
-							copied = false
-						}
-					}
-				}
 			}
 			.navigationTitle(title)
 			.toolbarTitleDisplayMode(.inline)
@@ -116,16 +92,6 @@ struct ShareCardSheet<Card: View>: View {
 			// Mac sheets are only as big as their content asks for, and a List asks for very little.
 			.frame(minWidth: 420, minHeight: 600)
 		#endif
-	}
-
-	private func copyLink(_ link: URL) {
-		#if os(iOS)
-			UIPasteboard.general.url = link
-		#else
-			NSPasteboard.general.clearContents()
-			NSPasteboard.general.setString(link.absoluteString, forType: .string)
-		#endif
-		copied = true
 	}
 
 	private var preview: some View {

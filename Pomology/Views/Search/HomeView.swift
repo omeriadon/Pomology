@@ -31,18 +31,45 @@ struct HomeContent {
 		}
 	}
 
-	struct UpcomingEventItem: Identifiable {
-		let id: String
-		let title: String
-		let detail: String
-		let isPredicted: Bool
+	/// Where one platform's betas are up to: the newest one out, and the next one to come.
+	struct PlatformBetas: Identifiable {
+		struct Entry {
+			let timeline: BetaTimeline
+			let build: BetaTimeline.Build
+
+			var text: String {
+				"\(timeline.version) \(build.title), \(build.dateText)"
+			}
+		}
+
+		let id: BetaTimeline.Platform
+		let latest: Entry?
+		let next: Entry?
 	}
 
+	/// How many upcoming events the hub shows, so it never reaches years ahead.
+	static let eventLimit = 3
 	var throwback: Throwback?
-	var betas: [BetaTimeline] = []
-	var events: [UpcomingEventItem] = []
+	/// Every platform with a beta out or coming, in the platforms' usual order.
+	var betas: [PlatformBetas] = []
+	/// The next few events, confirmed ones first, then predictions soonest first.
+	var events: [TimelineEvent] = []
+	/// The newest Apple event that has already happened and has devices.
+	var latestEvent: PastEvent?
+	/// Every device launched at `latestEvent`.
+	var latestDevices: [Device] = []
 	var announced: [Device] = []
 	var term: GlossaryTerm?
+
+	var hasPredictions: Bool {
+		events.contains(where: \.isPredicted)
+	}
+
+	/// Whether a `yyyy-MM-dd` date has arrived, so it's out already and not coming soon.
+	private static func isOut(_ date: String?, on today: String) -> Bool {
+		guard let date, !date.isEmpty else { return false }
+		return date <= today
+	}
 
 	/// Today's date in the person's calendar, such as `2026-12-20`.
 	static func dayKey(_ date: Date = .now) -> String {
@@ -59,23 +86,42 @@ struct HomeContent {
 		return Int(hash % UInt64(Int.max))
 	}
 
-	/// The next build still to come, such as "Next: Beta 2, Q1 2027".
-	static func nextStep(of timeline: BetaTimeline) -> String? {
-		timeline.builds.first(where: \.isPredicted).map { "Next: \($0.title), \($0.dateText)" }
-	}
-
 	init(in catalogue: Catalogue, on date: Date = .now) {
 		let today = Self.dayKey(date)
 		throwback = Self.pickThrowback(in: catalogue, today: today)
 
-		betas = catalogue.betaTimelines.filter(\.isPredicted)
+		betas = BetaTimeline.Platform.allCases.compactMap { platform in
+			let timelines = catalogue.betaTimelines.filter { $0.platform == platform }
+			let latest = timelines
+				.compactMap { timeline in
+					timeline.builds
+						.last { !$0.isPredicted && $0.stage != .release }
+						.map { PlatformBetas.Entry(timeline: timeline, build: $0) }
+				}
+				.max { $0.build.date < $1.build.date }
+			let next = timelines
+				.compactMap { timeline in
+					timeline.builds.first(where: \.isPredicted).map { PlatformBetas.Entry(timeline: timeline, build: $0) }
+				}
+				.min { (UpcomingTiming.index($0.build.date) ?? Int.max) < (UpcomingTiming.index($1.build.date) ?? Int.max) }
+			return latest == nil && next == nil ? nil : PlatformBetas(id: platform, latest: latest, next: next)
+		}
 
 		let confirmed = catalogue.confirmedEvents
 			.filter { !$0.hasEnded(at: date) }
-			.map { UpcomingEventItem(id: $0.id, title: $0.title, detail: CatalogueDates.title($0.day), isPredicted: false) }
-		let predicted = UpcomingTiming.coming(in: catalogue)
-			.map { UpcomingEventItem(id: $0.id, title: $0.title, detail: "\(CatalogueDates.title($0.date)), predicted", isPredicted: true) }
-		events = confirmed + predicted
+			.sorted { ($0.startDate ?? .distantFuture) < ($1.startDate ?? .distantFuture) }
+			.map(TimelineEvent.confirmed)
+		let predicted = UpcomingTiming.coming(in: catalogue).map(TimelineEvent.upcoming)
+		events = Array((confirmed + predicted).prefix(Self.eventLimit))
+
+		let launched = catalogue.events
+			.filter { Self.isOut($0.day, on: today) }
+			.sorted { $0.day > $1.day }
+			.map { (event: $0, devices: catalogue.devices(at: $0)) }
+		if let latest = launched.first(where: { !$0.devices.isEmpty }) {
+			latestEvent = latest.event
+			latestDevices = latest.devices
+		}
 
 		announced = catalogue.devices.filter { catalogue.status(of: $0, on: date) == .comingSoon }
 

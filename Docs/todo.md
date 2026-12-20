@@ -56,6 +56,11 @@ Things to add to Pomology later. Not urgent, not in any order.
 - **Accessibility pass**: VoiceOver labels on every spec row, and Dynamic Type checked across the app.
 - **Price history**: track launch price and later price changes for each device.
 
+### Share cards
+
+- **Configurable CPU and storage**: for devices with adjustable CPU or storage, let the person say how much of each their device has, so the card shows their configuration rather than the base model.
+- **Wallpaper on cards**: put the device's wallpaper behind or around the card, so it can be shared with the device's own look.
+
 ### 3D, AR & visual experiences
 
 - **3D Side-by-Side & AR Compare**: place two `.usdz` models next to each other (or stacked for thickness) at exact 1:1 physical scale in a shared 3D stage or on your real desk in AR.

@@ -13,7 +13,6 @@ struct UtilitiesView: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.toolbarTitleView("Utilities")
-		.shareLinkToolbar(.utilities, title: "Utilities")
 	}
 }
 

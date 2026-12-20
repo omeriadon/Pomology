@@ -62,8 +62,6 @@ struct EventKicker: View {
 			"Live Now"
 		} else if isConfirmed {
 			"Confirmed"
-		} else if isPredicted {
-			"Predicted"
 		} else {
 			nil
 		}

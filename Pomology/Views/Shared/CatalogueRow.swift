@@ -5,6 +5,7 @@ import SwiftUI
 /// Every list uses this so row heights and artwork sizes match across devices, accessories, bands, chips and software.
 struct CatalogueRow<Art: View>: View {
 	@Default(.listImageSize) private var imageSize
+	@Environment(\.compactRows) private var isCompact
 	let title: String
 	var detail: String?
 	var isOwned = false
@@ -12,10 +13,10 @@ struct CatalogueRow<Art: View>: View {
 	@ViewBuilder let art: (CGFloat) -> Art
 
 	var body: some View {
-		let side = imageSize.length
+		let side = isCompact ? 32 : imageSize.length
 		HStack(spacing: 14) {
 			art(side)
-				.padding(imageSize.artInset)
+				.padding(isCompact ? 2 : imageSize.artInset)
 				.frame(width: side, height: side)
 				.clipShape(.rect(cornerRadius: imageSize.cornerRadius, style: .continuous))
 			HStack(spacing: 6) {
@@ -38,6 +39,11 @@ struct CatalogueRow<Art: View>: View {
 				.font(.headline)
 		}
 	}
+}
+
+extension EnvironmentValues {
+	/// Shorter rows with small artwork, whatever image size is chosen in Settings.
+	@Entry var compactRows = false
 }
 
 extension EdgeInsets {

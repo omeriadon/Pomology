@@ -114,8 +114,7 @@ struct DeviceView: View {
 				title: device.name,
 				finishes: device.finishes,
 				initialFinishID: shownFinishID.wrappedValue,
-				showsAppearance: false,
-				link: DeepLink.device(device.id).url
+				showsAppearance: false
 			) { _, finish in
 				DeviceShareCard(device: device, finish: finish)
 			}
@@ -348,9 +347,16 @@ struct DeviceView: View {
 		}
 
 		ToolbarItem(placement: .primaryAction) {
-			Button("Share", systemImage: "square.and.arrow.up") {
-				picksFinish = false
-				sharingDevice = shown
+			Menu {
+				Button("Share Card", systemImage: "photo") {
+					picksFinish = false
+					sharingDevice = shown
+				}
+				Button("Copy Link", systemImage: "link") {
+					Pasteboard.copy(DeepLink.device(shown.id).url)
+				}
+			} label: {
+				Label("Share", systemImage: "square.and.arrow.up")
 			}
 			.help("Share this device")
 			.accessibilityLabel("Share \(shown.name)")

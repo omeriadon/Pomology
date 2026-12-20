@@ -1,3 +1,4 @@
+import ColorfulX
 import SwiftUI
 
 /// Search across the whole catalogue: devices, chips and accessories, software, events, betas and the glossary.
@@ -7,6 +8,7 @@ struct SearchView: View {
 	private static let limit = 20
 
 	@Environment(\.catalogue) private var catalogue
+	@Environment(\.colorScheme) private var colorScheme
 	@Environment(Browser.self) private var browser
 	@FocusState private var isTyping: Bool
 	/// The last request to start typing that was acted on.
@@ -24,73 +26,95 @@ struct SearchView: View {
 		)
 	}
 
+	/// Near-neutral blue greys, close to the system's own background in each appearance.
+	private var backgroundColours: [Color] {
+		colorScheme == .dark
+			? [Color(red: 0.05, green: 0.06, blue: 0.08), Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.09, green: 0.09, blue: 0.12)]
+			: [Color(red: 0.95, green: 0.95, blue: 0.96), Color(red: 0.91, green: 0.93, blue: 0.95), Color(red: 0.93, green: 0.93, blue: 0.95)]
+	}
+
 	var body: some View {
 		@Bindable var browser = browser
 		let query = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
 		let results = Results(query: query, in: catalogue, limit: Self.limit)
 		List {
-			if query.isEmpty, let hub {
-				hubSections(hub)
-			}
-			if !results.devices.isEmpty {
-				Section("Devices") {
-					ForEach(results.devices) { device in
-						DeviceListRow(entry: DeviceEntry(variants: [device]))
+			Group {
+				if query.isEmpty, let hub {
+					hubSections(hub)
+				}
+				if !results.devices.isEmpty {
+					Section("Devices") {
+						ForEach(results.devices) { device in
+							DeviceListRow(entry: DeviceEntry(variants: [device]))
+						}
 					}
 				}
-			}
-			if !results.parts.isEmpty {
-				Section("Chips and Accessories") {
-					ForEach(results.parts) { part in
-						row(.part(part.id), title: part.name, detail: part.type.title) {
-							if let asset = part.imageAsset {
-								CatalogueImage(asset: asset, quality: .thumbnail) { part.type.icon }
-									.scaledToFit()
-							} else {
-								part.type.icon
+				if !results.parts.isEmpty {
+					Section("Chips and Accessories") {
+						ForEach(results.parts) { part in
+							row(.part(part.id), title: part.name, detail: part.type.title) {
+								if let asset = part.imageAsset {
+									CatalogueImage(asset: asset, quality: .thumbnail) { part.type.icon }
+										.scaledToFit()
+								} else {
+									part.type.icon
+								}
+							}
+						}
+					}
+				}
+				if !results.systems.isEmpty {
+					Section("Software") {
+						ForEach(results.systems) { system in
+							RouteLink(route: .system(system.id)) {
+								CatalogueRow(title: system.title) { SystemIcon(system: system, size: $0) }
+							}
+						}
+					}
+				}
+				if !results.events.isEmpty {
+					Section("Apple Events") {
+						ForEach(results.events, id: \.id) { event in
+							row(.event(event.id), title: event.title, detail: event.dateText) {
+								Image(AppTab.eventsSymbol)
+							}
+						}
+					}
+				}
+				if !results.betas.isEmpty {
+					Section("Beta Timelines") {
+						ForEach(results.betas) { timeline in
+							row(.betaTimeline(timeline.id), title: timeline.title) {
+								Image(systemName: AppTab.betasSymbol)
+							}
+						}
+					}
+				}
+				if !results.terms.isEmpty {
+					Section("Glossary") {
+						ForEach(results.terms) { term in
+							row(.glossaryTerm(term.id), title: term.term) {
+								Image(systemName: "character.book.closed")
 							}
 						}
 					}
 				}
 			}
-			if !results.systems.isEmpty {
-				Section("Software") {
-					ForEach(results.systems) { system in
-						RouteLink(route: .system(system.id)) {
-							CatalogueRow(title: system.title) { SystemIcon(system: system, size: $0) }
-						}
-					}
-				}
-			}
-			if !results.events.isEmpty {
-				Section("Apple Events") {
-					ForEach(results.events, id: \.id) { event in
-						row(.event(event.id), title: event.title, detail: event.dateText) {
-							Image(AppTab.eventsSymbol)
-						}
-					}
-				}
-			}
-			if !results.betas.isEmpty {
-				Section("Beta Timelines") {
-					ForEach(results.betas) { timeline in
-						row(.betaTimeline(timeline.id), title: timeline.title) {
-							Image(systemName: AppTab.betasSymbol)
-						}
-					}
-				}
-			}
-			if !results.terms.isEmpty {
-				Section("Glossary") {
-					ForEach(results.terms) { term in
-						row(.glossaryTerm(term.id), title: term.term) {
-							Image(systemName: "character.book.closed")
-						}
-					}
-				}
+			.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+		}
+		#if os(iOS)
+		.listStyle(.insetGrouped)
+		#else
+		.listStyle(.inset)
+		#endif
+		.environment(\.compactRows, true)
+		.scrollContentBackground(query.isEmpty ? .hidden : .automatic)
+		.background {
+			if query.isEmpty {
+				ColorfulView(color: backgroundColours, speed: .constant(0.15))
+					.ignoresSafeArea()
 			}
 		}
-		.listStyle(.inset)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.scrollDismissesKeyboard(.immediately)
 		.overlay {
@@ -119,41 +143,45 @@ struct SearchView: View {
 		if let throwback = content.throwback {
 			Section("On This Day") {
 				RouteLink(route: throwback.route) {
-					CatalogueRow(title: throwback.title, detail: "\(throwback.verb) \(throwback.yearsAgoText)") { _ in
-						throwbackArt(throwback)
+					CatalogueRow(title: throwback.title, detail: "\(throwback.verb) \(throwback.yearsAgoText)") { size in
+						throwbackArt(throwback, size: size)
 					}
 				}
 			}
 		}
 		if !content.betas.isEmpty {
 			Section {
-				ForEach(content.betas) { timeline in
-					RouteLink(route: .betaTimeline(timeline.id)) {
-						CatalogueRow(title: timeline.title, detail: HomeContent.nextStep(of: timeline)) { _ in
-							betaArt(timeline)
-						}
-					}
+				ForEach(content.betas) { platform in
+					betaRow(platform)
 				}
 			} header: {
-				Text("Upcoming Betas")
-			} footer: {
-				Text("Predictions, not confirmed by Apple.")
+				Text("Betas")
 			}
 		}
 		if !content.events.isEmpty {
 			Section {
 				ForEach(content.events) { event in
 					RouteLink(route: .event(event.id)) {
-						CatalogueRow(title: event.title, detail: event.detail) { _ in
-							Image(AppTab.eventsSymbol)
-						}
+						EventCard(event: event)
 					}
+					.listRowBackground(Color.clear)
+					.listRowSeparator(.hidden)
 				}
 			} header: {
 				Text("Upcoming Events")
-			} footer: {
-				if content.events.contains(where: \.isPredicted) {
-					Text("Dates for predicted events are rumours and may change.")
+			}
+		}
+		if let event = content.latestEvent {
+			Section("Latest Event") {
+				RouteLink(route: .event(event.id)) {
+					CatalogueRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
+						Image(AppTab.eventsSymbol)
+					}
+				}
+			}
+			Section("Latest Devices") {
+				ForEach(DeviceEntry.rows(for: content.latestDevices, combine: true, currentDeviceID: nil)) { entry in
+					DeviceListRow(entry: entry)
 				}
 			}
 		}
@@ -173,7 +201,7 @@ struct SearchView: View {
 						Text(term.definition)
 							.font(.subheadline)
 							.foregroundStyle(.secondary)
-							.lineLimit(3)
+							.lineLimit(2)
 					}
 					.frame(maxWidth: .infinity, alignment: .leading)
 					.contentShape(.rect)
@@ -182,20 +210,45 @@ struct SearchView: View {
 		}
 	}
 
-	@ViewBuilder private func throwbackArt(_ item: HomeContent.Throwback) -> some View {
-		switch item.art {
-			case let .device(device): DeviceArt(device: device)
-			case let .system(system): SystemIcon(system: system, size: 40)
-			case .event: Image(AppTab.eventsSymbol)
-			case let .beta(timeline): betaArt(timeline)
+	/// A platform's newest beta above its next one.
+	@ViewBuilder private func betaRow(_ platform: HomeContent.PlatformBetas) -> some View {
+		if let timeline = (platform.latest ?? platform.next)?.timeline {
+			RouteLink(route: .betaTimeline(timeline.id)) {
+				HStack(spacing: 10) {
+					Image(systemName: platform.id.symbol)
+						.foregroundStyle(.secondary)
+						.frame(width: 24)
+					Text(platform.id.rawValue)
+						.font(.subheadline.weight(.semibold))
+					Spacer(minLength: 8)
+					VStack(alignment: .trailing, spacing: 0) {
+						if let latest = platform.latest {
+							Text(latest.text)
+						}
+						if let next = platform.next {
+							Text("Next: \(next.text)")
+								.foregroundStyle(.secondary)
+						}
+					}
+					.font(.caption)
+					.lineLimit(1)
+				}
+				.contentShape(.rect)
+			}
 		}
 	}
 
-	@ViewBuilder private func betaArt(_ timeline: BetaTimeline) -> some View {
-		if let system = catalogue.system(timeline.systemID) {
-			SystemIcon(system: system, size: 40)
-		} else {
-			Image(systemName: timeline.platform.symbol)
+	@ViewBuilder private func throwbackArt(_ item: HomeContent.Throwback, size: CGFloat) -> some View {
+		switch item.art {
+			case let .device(device): DeviceArt(device: device)
+			case let .system(system): SystemIcon(system: system, size: size)
+			case .event: Image(AppTab.eventsSymbol)
+			case let .beta(timeline):
+				if let system = catalogue.system(timeline.systemID) {
+					SystemIcon(system: system, size: size)
+				} else {
+					Image(systemName: timeline.platform.symbol)
+				}
 		}
 	}
 

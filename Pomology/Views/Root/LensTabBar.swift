@@ -171,7 +171,7 @@
 		private func makeGlass(tinted: Bool) -> UIGlassEffect {
 			let effect = UIGlassEffect(style: .clear)
 			effect.isInteractive = true
-			if !hasLens, tinted { effect.tintColor = UIColor.label.withAlphaComponent(0.15) }
+			if !hasLens, tinted { effect.tintColor = UIColor.label.withAlphaComponent(0.25) }
 			return effect
 		}
 
