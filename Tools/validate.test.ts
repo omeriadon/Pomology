@@ -193,6 +193,16 @@ test("an iPad Pro doesn't need three rear cameras", () => {
 	expect(errors).toBe("");
 });
 
+test("an iPad can have no cameras, but not a front camera alone", () => {
+	expect(withIPad((i) => {
+		i.cameras = [];
+		i.specs.zoomLevels = { ...i.specs.zoomLevels, value: [] };
+	})).toBe("");
+	expect(withIPad((i) => {
+		i.cameras = i.cameras.filter((c: any) => c.specs.cameraPosition.value !== "Rear");
+	})).toContain("no rear camera");
+});
+
 test("an iPad-only property on an iPhone is caught", () => {
 	expect(errorsAfter((p) => (p.specs.smartConnector = fixtureQuote(false)))).toContain("only for ipad, not iphone");
 });

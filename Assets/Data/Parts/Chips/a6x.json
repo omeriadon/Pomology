@@ -1,0 +1,37 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "a6x",
+	"type": "chip",
+	"name": "A6X",
+	"summary": "Apple's dual-core chip with quad-core graphics, used in iPad (4th gen).",
+	"predecessor": "a5x",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad (4th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111993",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual-core A6X with quad-core graphics"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual-core A6X with quad-core graphics"
+				}
+			]
+		}
+	}
+}

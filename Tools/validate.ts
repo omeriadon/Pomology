@@ -583,7 +583,8 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	}
 
 	const rear = f.cameras.filter((c: Json) => c.specs.cameraPosition.value === "Rear").length;
-	if (rear === 0 && ["iphone", "ipad"].includes(f.category)) fail("no rear camera");
+	// The first iPad had no cameras at all, so an iPad only needs a rear camera when it has any.
+	if (rear === 0 && (f.category === "iphone" || (f.category === "ipad" && f.cameras.length))) fail("no rear camera");
 	// iPhone X and XS had two rear cameras. Every Pro iPhone since the iPhone 11 Pro has three.
 	if (f.category === "iphone" && ["pro", "pro-max"].includes(f.line) && value("released") >= "2019-09-01" && rear < 3) fail("a Pro iPhone should have three rear cameras");
 
