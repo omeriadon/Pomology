@@ -1,0 +1,135 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m3-ultra",
+	"type": "chip",
+	"name": "M3 Ultra",
+	"summary": "Two M3 Max dies joined together, for the 2025 Mac Studio, with a 28- or 32-core CPU and a 60- or 80-core GPU.",
+	"predecessor": "m2-ultra",
+	"siblings": [
+		"m3",
+		"m3-pro",
+		"m3-max"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (2025) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122211",
+			"checked": "2026-12-20"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new Mac Studio, the most powerful Mac ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "32-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "28-core-cpu-60-core-gpu",
+			"name": "28-core CPU, 60-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 28,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "28-core CPU with 20 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "20 performance, 8 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "28-core CPU with 20 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 60,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 819,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "819GB/s memory bandwidth"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "32-core-cpu-80-core-gpu",
+			"name": "32-core CPU, 80-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 32,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M3 Ultra with 32‑core CPU, 80‑core GPU and 32‑core Neural Engine"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "24 performance, 8 efficiency",
+					"note": "Apple gives 24 performance cores. The other 8 are efficiency cores, as on the 28-core version.",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "an up to 32-core CPU with 24 performance cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 80,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M3 Ultra with 32‑core CPU, 80‑core GPU and 32‑core Neural Engine"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 819,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M3 Ultra with 32‑core CPU, 80‑core GPU and 32‑core Neural Engine (819GB/s memory bandwidth)"
+						}
+					]
+				}
+			}
+		}
+	]
+}

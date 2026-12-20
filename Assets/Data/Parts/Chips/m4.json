@@ -24,6 +24,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/122209",
 			"checked": "2026-12-13"
+		},
+		"apple-imac-two-ports": {
+			"title": "iMac (24-inch, 2024, Two ports) - Tech specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121556",
+			"checked": "2026-12-20"
 		}
 	},
 	"specs": {
@@ -56,6 +62,39 @@
 		}
 	},
 	"variants": [
+		{
+			"id": "8-core-cpu-8-core-gpu",
+			"name": "8-core CPU, 8-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "8-core CPU with four performance cores and four efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "4 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "8-core CPU with four performance cores and four efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-imac-two-ports",
+							"quote": "8-core GPU"
+						}
+					]
+				}
+			}
+		},
 		{
 			"id": "8-core-cpu-9-core-gpu",
 			"name": "8-core CPU, 9-core GPU",
