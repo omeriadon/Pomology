@@ -26,6 +26,7 @@ extension AppTab {
 			case .glossary: "Glossary"
 			case .wallpapers: "Wallpapers"
 			case .utilities: "Utilities"
+			case .search: "Search"
 		}
 	}
 
@@ -48,6 +49,7 @@ extension AppTab {
 			case .glossary: "character.book.closed"
 			case .wallpapers: "photo.on.rectangle.angled"
 			case .utilities: "wrench.and.screwdriver"
+			case .search: "magnifyingglass"
 		}
 	}
 
@@ -62,29 +64,19 @@ extension AppTab {
 	}
 
 	#if os(iOS)
-		/// The picture for a bar item, with a little space below it before the label.
+		/// The picture for a bar item.
 		@MainActor func barImage(in catalogue: Catalogue) -> UIImage? {
 			if case let .accessory(kind) = self, kind == .band {
 				guard let picture = UIImage(named: Part.Kind.bandPicture) else { return nil }
 				// The band picture is much taller than a tab bar icon, so it's drawn at icon height.
 				let height: CGFloat = 25
 				let size = CGSize(width: picture.size.width * height / picture.size.height, height: height)
-				let scaled = UIGraphicsImageRenderer(size: size).image { _ in
+				return UIGraphicsImageRenderer(size: size).image { _ in
 					picture.draw(in: CGRect(origin: .zero, size: size))
-				}
-				return spaced(scaled)
+				}.withRenderingMode(.alwaysTemplate)
 			}
 			let name = symbol(in: catalogue)
-			guard let symbol = self == .events ? UIImage(named: name) : UIImage(systemName: name) else { return nil }
-			return spaced(symbol)
-		}
-
-		/// Adds empty space under an icon, so the label doesn't sit against it.
-		private func spaced(_ image: UIImage, below: CGFloat = 4) -> UIImage {
-			let size = CGSize(width: image.size.width, height: image.size.height + below)
-			return UIGraphicsImageRenderer(size: size).image { _ in
-				image.draw(at: .zero)
-			}.withRenderingMode(.alwaysTemplate)
+			return self == .events ? UIImage(named: name) : UIImage(systemName: name)
 		}
 	#endif
 }
@@ -131,6 +123,13 @@ struct TabScreen: View {
 				.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
 		.environment(\.screenScope, tab.identifier)
+		// Every page's bottom edge goes under our bar. A safe area bar is what gives the scroll edge effect there. The
+		// bar itself is drawn in its own window, so this clear space only makes room and lets touches through.
+		.safeAreaBar(edge: .bottom, spacing: 0) {
+			Color.clear
+				.frame(height: browser.barRoom)
+				.allowsHitTesting(false)
+		}
 		.windowStyle()
 	}
 
@@ -148,12 +147,15 @@ struct TabScreen: View {
 			case .glossary: GlossaryView()
 			case .wallpapers: WallpapersView()
 			case .utilities: UtilitiesView()
+			case .search: SearchView()
 		}
 	}
 }
 
 #if os(iOS)
-	/// The compact tab bar. It's UIKit's, lifted into its own window so the All sheet can slide up under it.
+	/// The compact window's pages and tab bar. The pages are a `UITabBarController`'s, which gives them their safe areas,
+	/// but its own bar is hidden and the room for a bar is added back by hand. `LensTabBar` is drawn instead, in its own
+	/// window so the All sheet can slide up under it.
 	struct TabBarHost: UIViewControllerRepresentable {
 		let tab: AppTab
 		let tabs: [AppTab]
@@ -193,58 +195,46 @@ struct TabScreen: View {
 		var catalogue: Catalogue
 		let modelContext: ModelContext
 		let library: SavedLibrary
-		/// Set while the selection is being changed from code, so it isn't taken for a tap.
-		var isSyncing = false
 		private var tabsByIdentifier: [String: UITab] = [:]
 		private weak var tabController: TabController?
-		/// The window the tab bar lives in. It sits above the main window, so the All sheet slides up under the bar.
-		/// The bar leaves the screen for every other sheet.
-		private var barWindow: PassthroughWindow?
+		/// Holds the system's own bar, below the pages. It's never seen, but UIKit still treats the bar as there.
+		private var lowerWindow: UIWindow?
 		/// Holds the bar, and slides it off the bottom of the screen and back.
 		private let barHolder = PassthroughView()
+		private let bar = LensTabBar()
 		private weak var barScene: UIScene?
 		/// The All sheet, from when it's asked for until it starts to leave.
 		private var panel: UIViewController?
 		private weak var leavingPanel: UIViewController?
-		/// What All shows behind its sheet: a picture of the page you were on. So All can be the selected tab while
-		/// your page still appears to be there.
-		private let allPage = AllPageController()
-		private weak var pageBeneath: UIViewController?
 		private var hasRestoredPanel = false
-		/// Stand-ins for the bar's tabs during Customise. They look the same, but their pages are all the same picture,
-		/// so selecting one is instant and nothing changes behind the sheet.
-		private var standIns: [AppTab: UITab] = [:]
-		private var showsStandIns = false
-		/// How far the All tab's chevron has turned: 0 points up, 1 points down.
+		/// How far the All button's chevron has turned: 0 points up, 1 points down.
 		private var chevronTurn: CGFloat = 0
 		private var chevronGoal: CGFloat = 0
-		/// How far the All tab has faded to grey for Customise: 0 on, 1 off.
+		/// How far the All button has faded to grey for Customise: 0 on, 1 off.
 		private var chevronOff: CGFloat = 0
 		private var chevronOffGoal: CGFloat = 0
 		private var chevronLink: CADisplayLink?
 		var isPanelOpen: Bool { panel != nil }
-
-		private lazy var allTab = UITab(title: "All", image: chevronImage(), identifier: TabBarCoordinator.allIdentifier) { [unowned self] _ in
-			allPage
-		}
 
 		init(browser: Browser, catalogue: Catalogue, modelContext: ModelContext, library: SavedLibrary) {
 			self.browser = browser
 			self.catalogue = catalogue
 			self.modelContext = modelContext
 			self.library = library
+			super.init()
+			bar.onSelect = { [weak self] in self?.picked($0) }
 		}
 
-		/// Reuses the tabs already in the bar, so their pages and scroll positions survive a change.
-		func tabs(for bar: [AppTab]) -> [UITab] {
+		/// Reuses the tabs already there, so their pages and scroll positions survive a change.
+		private func tabs(for shown: [AppTab]) -> [UITab] {
 			var current: [String: UITab] = [:]
-			let tabs = bar.map { appTab -> UITab in
+			let tabs = shown.map { appTab -> UITab in
 				let tab = tabsByIdentifier[appTab.identifier] ?? makeTab(appTab)
 				current[appTab.identifier] = tab
 				return tab
 			}
 			tabsByIdentifier = current
-			return tabs + [allTab]
+			return tabs
 		}
 
 		private func makeTab(_ appTab: AppTab) -> UITab {
@@ -263,54 +253,84 @@ struct TabScreen: View {
 			return UIHostingController(rootView: screen)
 		}
 
-		/// All opens and closes its sheet. Any other tab closes the sheet and opens as usual.
-		func tabBarController(_ controller: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
-			if isSyncing { return true }
-			let isAll = tab.identifier == TabBarCoordinator.allIdentifier
-			// In Customise, a tap picks the tab to edit. All is off until it's done.
+		/// A button on the bar was picked. All opens and closes its sheet, and in Customise a tab is picked to edit.
+		private func picked(_ identifier: String) {
+			guard let controller = tabController else { return }
+			let chosen = AppTab(identifier: identifier)
 			if isPanelOpen, browser.customisesAll {
-				guard let picked = standIns.first(where: { $0.value === tab })?.key else { return false }
-				browser.editingSlot = browser.barTabs.firstIndex(of: picked)
-				browser.editingTab = picked
-				return true
+				// All and Search are off until it's done.
+				guard let chosen, let slot = browser.barTabs.firstIndex(of: chosen) else { return }
+				browser.editingSlot = slot
+				browser.editingTab = chosen
+				return
 			}
 			if isPanelOpen {
-				if isAll {
-					// Selecting the page's tab from inside this call would be undone as the tap is turned down.
-					Task { closePanel() }
-					return false
+				if let chosen {
+					browser.tab = chosen
+					dismissPanel()
+					updateBar()
+				} else {
+					closePanel()
 				}
-				dismissPanel()
-				return true
+				return
 			}
-			// Another screen's own sheet is modal, so the bar waits until it's going.
+			// Another screen's own sheet is modal, so the bar waits until it's going. One on its way out, or no longer on
+			// screen, can't hold up a tab. All has a sheet of its own to show, so it waits.
 			if let presented = controller.presentedViewController, presented !== leavingPanel {
-				// One on its way out, or no longer on screen, can't hold up a tab. All has a sheet of its own to show, so it waits.
 				let isLeaving = presented.isBeingDismissed || presented.viewIfLoaded?.window == nil
-				guard isLeaving, !isAll else { return false }
+				guard isLeaving, chosen != nil else { return }
 			}
-			if isAll {
+			guard let chosen else {
 				openPanel(animated: true)
-				return isPanelOpen
+				updateBar()
+				return
 			}
-			return true
+			if browser.tab == chosen {
+				reselect(chosen)
+			} else {
+				browser.tab = chosen
+				updateBar()
+			}
+		}
+
+		/// Picking the open tab goes back to its first page, then to the top of it, as the system's bar does.
+		/// On Search it then starts typing.
+		private func reselect(_ tab: AppTab) {
+			if !browser.path(for: tab).wrappedValue.isEmpty {
+				browser.path(for: tab).wrappedValue = []
+				return
+			}
+			if let page = tabController?.selectedViewController?.viewIfLoaded, let list = Self.scrollView(in: page) {
+				list.setContentOffset(CGPoint(x: list.contentOffset.x, y: -list.adjustedContentInset.top), animated: true)
+			}
+			if tab == .search { browser.searchFocusRequests += 1 }
+		}
+
+		/// The first scroll view that goes up and down.
+		private static func scrollView(in view: UIView) -> UIScrollView? {
+			if let scroll = view as? UIScrollView, scroll.contentSize.height > scroll.contentSize.width { return scroll }
+			for child in view.subviews where !child.isHidden {
+				if let found = scrollView(in: child) { return found }
+			}
+			return nil
 		}
 
 		func attach(to controller: TabController) {
 			tabController = controller
 			controller.onLayout = { [weak self] in
-				self?.liftTabBar()
+				self?.installBar()
 				self?.restorePanel()
 			}
 			watchBar()
 		}
 
-		/// Keeps the bar in step with Customise, which SwiftUI doesn't pass to the host.
+		/// Keeps the bar in step with Customise and the pins, which SwiftUI doesn't pass to the host.
 		private func watchBar() {
 			withObservationTracking {
 				_ = browser.customisesAll
 				_ = browser.editingTab
 				_ = browser.barTabs
+				_ = browser.tab
 			} onChange: { [weak self] in
 				Task { @MainActor [weak self] in
 					self?.updateBar()
@@ -319,68 +339,42 @@ struct TabScreen: View {
 			}
 		}
 
-		/// Brings the bar in line with the pins, the recent tab, the open tab and Customise.
+		/// Brings the pages and the bar in line with the pins, the recent tab, the open tab, All and Customise.
 		func updateBar() {
 			guard let controller = tabController else { return }
-			let wasSyncing = isSyncing
-			isSyncing = true
-			defer { isSyncing = wasSyncing }
-
-			let bar = browser.barTabs
-			let isEditing = isPanelOpen && browser.customisesAll
-			let wasEditing = showsStandIns
-			let wanted = isEditing ? bar.map { standIn(for: $0) } + [allTab] : nil
-			let names = wanted?.map(\.identifier) ?? bar.map(\.identifier) + [TabBarCoordinator.allIdentifier]
-			if controller.tabs.map(\.identifier) != names {
-				// All is in both sets of tabs, so it holds the selection while they swap.
-				if isEditing || wasEditing { selectAll(in: controller) }
-				// A changed tab fades in. The first build and the swap to and from stand-ins stay still.
-				let animated = !controller.tabs.isEmpty && isEditing == wasEditing
-				// The same timing as Customise: a short, critically damped ease with no bounce.
-				UIView.animate(withDuration: 0.4, delay: 0, options: .curveEaseInOut) {
-					controller.setTabs(wanted ?? tabs(for: bar), animated: animated)
-				}
-				showsStandIns = isEditing
+			// Every page needs a tab, even one that isn't on the bar, such as a tab opened from All. The bar draws only
+			// `barTabs`; the extra tab just holds its page, and the system's bar stays hidden.
+			var shown = [AppTab.search] + browser.barTabs
+			if !shown.contains(browser.tab) { shown.append(browser.tab) }
+			if controller.tabs.map(\.identifier) != shown.map(\.identifier) {
+				controller.setTabs(tabs(for: shown), animated: false)
 			}
-			controller.prominentTabIdentifier = TabBarCoordinator.allIdentifier
-
-			// While the All sheet is up, All is selected, or the tab being edited.
-			var open: UITab? = allTab
-			if isEditing {
-				if let editing = browser.editingTab, bar.contains(editing) { open = standIn(for: editing) }
-			} else if !isPanelOpen {
-				open = controller.tab(forIdentifier: browser.tab.identifier)
-			}
-			if open === allTab {
-				selectAll(in: controller)
-			} else if let open, controller.selectedTab !== open {
+			if let open = controller.tab(forIdentifier: browser.tab.identifier), controller.selectedTab !== open {
 				controller.selectedTab = open
 			}
-			if allTab.isEnabled == isEditing {
-				allTab.isEnabled = !isEditing
-				fadeChevron(off: isEditing)
+			disconnectSystemBar(of: controller)
+
+			let isEditing = isPanelOpen && browser.customisesAll
+			// All shows it's open with its chevron, so no tab is selected under its sheet.
+			let selected: String? = if isEditing {
+				browser.editingTab?.identifier
+			} else if isPanelOpen {
+				nil
+			} else {
+				browser.tab.identifier
 			}
+			bar.update(
+				leading: item(for: .search, isEnabled: !isEditing),
+				middle: browser.barTabs.map { item(for: $0) },
+				trailing: LensTabBarItem(id: Self.allIdentifier, title: "All", image: chevronImage(), isEnabled: !isEditing),
+				selected: selected,
+				animated: true
+			)
+			fadeChevron(off: isEditing)
 		}
 
-		/// All is off during Customise, and a tab that's off might refuse the selection, so it's turned on first.
-		/// `updateBar` turns it off again.
-		private func selectAll(in controller: UITabBarController) {
-			guard controller.selectedTab !== allTab else { return }
-			allTab.isEnabled = true
-			controller.selectedTab = allTab
-		}
-
-		private func standIn(for appTab: AppTab) -> UITab {
-			if let existing = standIns[appTab] { return existing }
-			let page = AllPageController()
-			// Whatever is selected now already shows the picture.
-			if let shown = tabController?.selectedViewController?.view {
-				page.view.frame = shown.bounds
-				page.show(shown.snapshotView(afterScreenUpdates: false))
-			}
-			let tab = UITab(title: appTab.title, image: appTab.barImage(in: catalogue), identifier: "edit.\(appTab.identifier)") { _ in page }
-			standIns[appTab] = tab
-			return tab
+		private func item(for tab: AppTab, isEnabled: Bool = true) -> LensTabBarItem {
+			LensTabBarItem(id: tab.identifier, title: tab.title, image: tab.barImage(in: catalogue), isEnabled: isEnabled)
 		}
 
 		func tearDown() {
@@ -389,58 +383,95 @@ struct TabScreen: View {
 			chevronLink?.invalidate()
 			chevronLink = nil
 			if let barScene { TabBarCovers.shared.watch(barScene, changed: nil) }
-			barWindow?.isHidden = true
-			barWindow = nil
+			barHolder.removeFromSuperview()
+			lowerWindow?.isHidden = true
+			lowerWindow = nil
 		}
 
-		/// Moves the tab bar into its own window above the main one, and keeps it at the bottom as the layout changes.
-		private func liftTabBar() {
+		/// Hides the system's bar, puts ours in the main window above the pages, and keeps it at the bottom as the layout changes.
+		/// Being in the pages' own window is what lets it blur what's behind it.
+		private func installBar() {
 			guard let controller = tabController, let window = controller.view.window, let scene = window.windowScene else { return }
-			if barWindow == nil {
-				let overlay = PassthroughWindow(windowScene: scene)
-				overlay.windowLevel = .normal + 1
-				overlay.backgroundColor = .clear
-				let root = UIViewController()
-				root.view.backgroundColor = .clear
-				overlay.rootViewController = root
-				root.view.addSubview(barHolder)
-				barWindow = overlay
+			disconnectSystemBar(of: controller)
+			let host: UIView = controller.view
+			if barHolder.superview == nil {
+				host.addSubview(barHolder)
+				barHolder.addSubview(bar)
 				barScene = scene
 				TabBarCovers.shared.watch(scene) { [weak self] in self?.slideBar(down: $0) }
 				// A sheet can be up before the bar is, as on the first launch.
-				let isCovered = TabBarCovers.shared.isCovered(scene)
-				overlay.isHidden = isCovered
-				isBarDown = isCovered
+				isBarDown = TabBarCovers.shared.isCovered(scene)
+				if isBarDown { barHolder.transform = downTransform }
 			}
-			guard let overlay = barWindow, let root = overlay.rootViewController?.view else { return }
-			overlay.frame = window.bounds
+			// The controller keeps adding its pages, so the bar is brought back to the front each time.
+			host.bringSubviewToFront(barHolder)
 			// Not its frame, which means nothing while it's slid down.
-			barHolder.bounds = CGRect(origin: .zero, size: root.bounds.size)
-			barHolder.center = CGPoint(x: root.bounds.midX, y: root.bounds.midY)
-			let bar = controller.tabBar
-			if bar.superview !== barHolder {
-				let frame = bar.convert(bar.bounds, to: window)
-				bar.removeFromSuperview()
-				barHolder.addSubview(bar)
-				bar.frame = frame
+			barHolder.bounds = CGRect(origin: .zero, size: host.bounds.size)
+			barHolder.center = CGPoint(x: host.bounds.midX, y: host.bounds.midY)
+			// Where the system floats its own bar.
+			let safe = window.safeAreaInsets
+			// The same gap below as at the sides, so the bar sits evenly in the screen.
+			bottomMargin = 16
+			let left = max(safe.left, 16)
+			let right = max(safe.right, 16)
+			let barTop = host.bounds.height - bottomMargin - LensTabBar.height
+			bar.frame = CGRect(x: left, y: barTop, width: host.bounds.width - left - right, height: LensTabBar.height)
+			makeRoom(above: barTop, for: controller)
+		}
+
+		/// Pages get the room a bar would take, measured to the top of ours. The system's bar counts for what it takes up
+		/// already, so only the rest of the room is added here.
+		private func makeRoom(above barTop: CGFloat, for controller: UITabBarController) {
+			guard let view = controller.viewIfLoaded else { return }
+			let base = view.safeAreaInsets.bottom
+			let room = max(view.bounds.height - barTop - base, 0)
+			// UIKit's padding is left at zero. The room is given to SwiftUI instead, as a bottom safe area bar on each page.
+			if controller.additionalSafeAreaInsets.bottom != 0 { controller.additionalSafeAreaInsets.bottom = 0 }
+			if abs(browser.barRoom - room) > 0.5 { browser.barRoom = room }
+		}
+
+		/// The system's own bar is moved into a window below the pages, where it's still a live, visible bar to UIKit, so the
+		/// pages keep their scroll edge under it. It's made transparent and takes no touches. Ours is drawn in the window above.
+		/// Its room is given back by SwiftUI, through `barRoom`.
+		private func disconnectSystemBar(of controller: UITabBarController) {
+			if controller.isTabBarHidden { controller.setTabBarHidden(false, animated: false) }
+			guard let scene = controller.view.window?.windowScene else { return }
+			if lowerWindow == nil {
+				let lower = UIWindow(windowScene: scene)
+				lower.windowLevel = .normal - 1
+				lower.backgroundColor = .clear
+				lower.rootViewController = UIViewController()
+				lower.isHidden = false
+				lowerWindow = lower
 			}
-			bar.frame = CGRect(x: 0, y: root.bounds.height - bar.frame.height, width: root.bounds.width, height: bar.frame.height)
-			// Only once it's all the way down, or a layout during the slide would cut it short.
-			if isBarDown, overlay.isHidden { barHolder.transform = downTransform }
+			guard let root = lowerWindow?.rootViewController?.view else { return }
+			let systemBar = controller.tabBar
+			if systemBar.superview !== root {
+				root.addSubview(systemBar)
+			}
+			systemBar.isHidden = false
+			systemBar.alpha = 0
+			systemBar.isUserInteractionEnabled = false
+			systemBar.accessibilityElementsHidden = true
+		}
+
+		/// Only code changes tabs, and it sets `browser.tab` first. Anything else comes from the system's bar.
+		func tabBarController(_: UITabBarController, shouldSelectTab tab: UITab) -> Bool {
+			tab.identifier == browser.tab.identifier
 		}
 
 		private var isBarDown = false
+		private var bottomMargin: CGFloat = 21
 
-		/// Far enough that the part of the glass above the bar goes too.
+		/// Far enough that a lifted lens above the bar goes too.
 		private var downTransform: CGAffineTransform {
-			CGAffineTransform(translationX: 0, y: (tabController?.tabBar.frame.height ?? 100) + 40)
+			CGAffineTransform(translationX: 0, y: LensTabBar.height + bottomMargin + 40)
 		}
 
 		/// Takes the bar off the bottom of the screen while a sheet is up, and brings it back as the sheet leaves.
 		private func slideBar(down: Bool) {
-			guard let barWindow, isBarDown != down else { return }
+			guard barHolder.superview != nil, isBarDown != down else { return }
 			isBarDown = down
-			barWindow.isHidden = false
 			// This is called while the sheet is still being put together, when UIKit drops any animation and jumps to its end.
 			DispatchQueue.main.async { [weak self] in
 				guard let self, isBarDown == down else { return }
@@ -458,10 +489,6 @@ struct TabScreen: View {
 		private func slideDown() {
 			UIView.animate(withDuration: 0.55, delay: 0, options: [.curveEaseInOut, .beginFromCurrentState, .allowUserInteraction]) {
 				self.barHolder.transform = self.downTransform
-			} completion: { [weak self] _ in
-				// Once it's down its window goes too, as the window on top decides whether the status bar shows.
-				guard let self, isBarDown else { return }
-				barWindow?.isHidden = true
 			}
 		}
 
@@ -478,13 +505,8 @@ struct TabScreen: View {
 
 		private func openPanel(animated: Bool) {
 			guard let controller = tabController, panel == nil else { return }
-			if let page = controller.selectedViewController, page !== allPage {
-				pageBeneath = page
-				allPage.view.frame = controller.view.bounds
-				allPage.show(page.view.snapshotView(afterScreenUpdates: !animated))
-			}
-
-			let barHeight = controller.tabBar.frame.height - (controller.view.window?.safeAreaInsets.bottom ?? 0)
+			// The system's bar is hidden, so its frame means nothing. Ours stands as high above the home indicator.
+			let barHeight = LensTabBar.height + bottomMargin - (controller.view.window?.safeAreaInsets.bottom ?? 0)
 			let content = AllPanel(bottomSpace: max(barHeight, 49) + 8, close: { [weak self] in self?.closePanel() })
 				.environment(browser)
 				.environment(\.catalogue, catalogue)
@@ -518,14 +540,14 @@ struct TabScreen: View {
 			controller.present(host, animated: animated)
 			guard host.presentingViewController == nil else { return }
 			forgetPanel()
-			reselectPage()
+			updateBar()
 		}
 
 		/// Closes the sheet and selects the tab for the page that's showing, or the one just picked from All.
 		func closePanel() {
 			guard isPanelOpen else { return }
 			dismissPanel()
-			reselectPage()
+			updateBar()
 		}
 
 		private func dismissPanel() {
@@ -539,9 +561,6 @@ struct TabScreen: View {
 			panel = nil
 			browser.showsAll = false
 			browser.customisesAll = false
-			// The real tabs have to be back before one can be selected.
-			if showsStandIns { updateBar() }
-			standIns = [:]
 			turnChevron(down: false)
 		}
 
@@ -550,7 +569,7 @@ struct TabScreen: View {
 			chevronGoal = down ? 1 : 0
 			if UIAccessibility.isReduceMotionEnabled {
 				chevronTurn = chevronGoal
-				allTab.image = chevronImage()
+				bar.setImage(chevronImage(), for: Self.allIdentifier)
 			} else {
 				startChevronLink()
 			}
@@ -561,7 +580,7 @@ struct TabScreen: View {
 			chevronOffGoal = off ? 1 : 0
 			if UIAccessibility.isReduceMotionEnabled {
 				chevronOff = chevronOffGoal
-				allTab.image = chevronImage()
+				bar.setImage(chevronImage(), for: Self.allIdentifier)
 			} else {
 				startChevronLink()
 			}
@@ -578,7 +597,7 @@ struct TabScreen: View {
 			let step = min(link.targetTimestamp - link.timestamp, 1.0 / 30) / 0.3
 			chevronTurn = Self.move(chevronTurn, toward: chevronGoal, by: step)
 			chevronOff = Self.move(chevronOff, toward: chevronOffGoal, by: step)
-			allTab.image = chevronImage()
+			bar.setImage(chevronImage(), for: Self.allIdentifier)
 			if chevronTurn == chevronGoal, chevronOff == chevronOffGoal {
 				link.invalidate()
 				chevronLink = nil
@@ -628,19 +647,6 @@ struct TabScreen: View {
 			return image.withRenderingMode(.alwaysOriginal)
 		}
 
-		private func reselectPage() {
-			// A tab that isn't in the bar yet is selected when the bar catches up.
-			guard let tab = tabController?.tab(forIdentifier: browser.tab.identifier) else { return }
-			select(tab)
-		}
-
-		private func select(_ tab: UITab) {
-			guard let controller = tabController, controller.selectedTab !== tab else { return }
-			isSyncing = true
-			controller.selectedTab = tab
-			isSyncing = false
-		}
-
 		/// Customise stops the sheet being swiped away, so a change can't be dropped by accident.
 		func presentationControllerShouldDismiss(_: UIPresentationController) -> Bool {
 			!browser.customisesAll
@@ -660,32 +666,12 @@ struct TabScreen: View {
 		private func finishSwipe() {
 			guard isPanelOpen else { return }
 			forgetPanel()
-			reselectPage()
-		}
-
-		/// A tap on the bar opens that tab. It doesn't count as a pick from All.
-		func tabBarController(_: UITabBarController, didSelectTab selectedTab: UITab, previousTab _: UITab?) {
-			guard !isSyncing, let chosen = AppTab(identifier: selectedTab.identifier), browser.tab != chosen else { return }
-			browser.tab = chosen
+			updateBar()
 		}
 
 		/// Switching tabs blurs from the old page to the new one.
-		func tabBarController(_: UITabBarController, animationControllerForTransitionFrom fromController: UIViewController, to toController: UIViewController) -> UIViewControllerAnimatedTransitioning? {
-			// All shows a picture of the page you're on, so going to it and back again isn't a change.
-			if toController is AllPageController || (fromController === allPage && toController === pageBeneath) { return nil }
-			return TabFadeTransition()
-		}
-	}
-
-	/// A window that passes touches through everywhere except the tab bar, so the pages underneath stay usable.
-	final class PassthroughWindow: UIWindow {
-		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-			guard let hitView = super.hitTest(point, with: event) else { return nil }
-			// The class-name check should be re-checked after major iOS updates.
-			if hitView == rootViewController?.view || String(describing: type(of: hitView)).contains("UITransitionView") {
-				return nil
-			}
-			return hitView
+		func tabBarController(_: UITabBarController, animationControllerForTransitionFrom _: UIViewController, to _: UIViewController) -> UIViewControllerAnimatedTransitioning? {
+			TabFadeTransition()
 		}
 	}
 
@@ -704,25 +690,6 @@ struct TabScreen: View {
 		override func viewDidLayoutSubviews() {
 			super.viewDidLayoutSubviews()
 			onLayout?()
-		}
-	}
-
-	/// The All tab's page: a still picture of the page behind the sheet.
-	final class AllPageController: UIViewController {
-		private var picture: UIView?
-
-		override func viewDidLoad() {
-			super.viewDidLoad()
-			view.backgroundColor = .systemBackground
-		}
-
-		func show(_ snapshot: UIView?) {
-			picture?.removeFromSuperview()
-			picture = snapshot
-			guard let snapshot else { return }
-			snapshot.frame = view.bounds
-			snapshot.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-			view.addSubview(snapshot)
 		}
 	}
 
@@ -895,6 +862,13 @@ struct TabScreen: View {
 
 		private var listContent: some View {
 			List {
+				// The recent tab is the bar's old last slot, so it's kept at the top, where the bar's button used to be.
+				Section {
+					rows(for: browser.recentTab)
+						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+				} header: {
+					Text("Recent")
+				}
 				ForEach(AppTab.sections(in: catalogue)) { section in
 					Section {
 						ForEach(section.tabs) { tab in

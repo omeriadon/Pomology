@@ -110,14 +110,8 @@ struct DeviceView: View {
 				.hidesTabBar()
 		}
 		.sheet(item: $sharingDevice) { device in
-			ShareCardSheet(title: device.name, finishes: device.finishes) { style, finish in
-				DeviceShareCard(
-					device: device,
-					finish: finish,
-					style: style,
-					catalogue: catalogue,
-					formatter: SpecFormatter(units: units, catalogue: catalogue)
-				)
+			ShareCardSheet(title: device.name, finishes: device.finishes, showsAppearance: false) { _, finish in
+				DeviceShareCard(device: device, finish: finish)
 			}
 			.shareCardZoom("share-\(device.id)", in: art)
 		}

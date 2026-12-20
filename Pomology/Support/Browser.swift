@@ -19,6 +19,8 @@ nonisolated enum Route: Hashable, Codable {
 	case glossary
 	/// One glossary term, with its definition on its own page.
 	case glossaryTerm(String)
+	/// Search across the whole catalogue.
+	case search
 	/// Stock wallpapers for devices and operating systems.
 	case wallpapers
 	/// The list of utilities.
@@ -45,6 +47,7 @@ extension Route {
 			case .glossary: "root.glossary"
 			case let .glossaryTerm(id): "glossary.\(id)"
 			case .wallpapers: "root.wallpapers"
+			case .search: "root.search"
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
@@ -83,6 +86,8 @@ nonisolated struct OpenSheet: Codable, Hashable {
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	case devices, software, chips, collection, events, betas, settings, about, glossary, wallpapers, utilities
+	/// The bar's own button on the left. It's always there, so it can't be pinned and isn't listed in All.
+	case search
 	case accessory(Part.Kind)
 
 	var id: Self { self }
@@ -101,12 +106,13 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .glossary: "glossary"
 			case .wallpapers: "wallpapers"
 			case .utilities: "utilities"
+			case .search: "search"
 			case let .accessory(kind): "accessory.\(kind.rawValue)"
 		}
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .wallpapers, .utilities].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .wallpapers, .utilities, .search].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -130,6 +136,7 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case betas
 	case glossary
 	case wallpapers
+	case search
 	case more
 }
 
@@ -165,6 +172,12 @@ final class Browser {
 			saveNavigation()
 		}
 	}
+
+	/// What's typed into Search. Not saved.
+	var searchText = ""
+
+	/// Goes up each time something asks for the Search field to start typing. Not saved.
+	var searchFocusRequests = 0
 
 	/// Which list the Collection screen shows.
 	var collectionSection = Browser.restored.collection {
@@ -221,8 +234,12 @@ final class Browser {
 			?? .settings
 	}
 
-	/// What the bar shows, left to right, before the All button.
-	var barTabs: [AppTab] { pinnedTabs + [recentTab] }
+	/// How far our bar reaches up from the bottom of the screen, beyond the home indicator. Every page gives it room
+	/// through one bottom safe area bar, which is what gives the scroll edge effect under it. Set by the tab bar.
+	var barRoom: CGFloat = 0
+
+	/// What the bar shows, left to right, before the All button. The recent tab isn't here: it's the first row of All.
+	var barTabs: [AppTab] { pinnedTabs }
 
 	var sidebarSelection: SidebarDestination? = Browser.restored.sidebar ?? .category(Defaults[.deviceCategory]) {
 		didSet {
@@ -424,7 +441,8 @@ final class Browser {
 
 	/// Shows a tab as you move around the app. A tab that isn't in the bar becomes the recent tab.
 	func reveal(_ destination: AppTab) {
-		if barTabs.contains(destination) {
+		// Search has its own button, so it never takes the recent tab's place.
+		if destination == .search || barTabs.contains(destination) {
 			if tab != destination { tab = destination }
 		} else {
 			choose(destination)
@@ -503,6 +521,8 @@ final class Browser {
 				return .glossary
 			case .wallpapers:
 				return .wallpapers
+			case .search:
+				return .search
 			case .more:
 				return .settings
 		}
@@ -525,7 +545,7 @@ final class Browser {
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
 			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.wallpapers, .wallpapers):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.wallpapers, .wallpapers), (.search, .search):
 				return true
 			default:
 				return false
@@ -579,6 +599,8 @@ final class Browser {
 				#else
 					return current == .more ? nil : .more
 				#endif
+			case .search:
+				return current == .search ? nil : .search
 			case .settings, .about, .utilities, .utility:
 				return current == .more ? nil : .more
 			case let .kind(kind):

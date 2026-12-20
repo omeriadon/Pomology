@@ -45,6 +45,7 @@
 				case .betas: BetasView()
 				case .glossary: GlossaryView()
 				case .wallpapers: WallpapersView()
+				case .search: SearchView()
 				default: EventsView()
 			}
 		}

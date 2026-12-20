@@ -4,7 +4,8 @@ import SwiftUI
 
 /// A `pomology://` link, such as the ones the widgets and controls open, and the ones people share from a page.
 ///
-/// - `pomology://search` opens the device list, where the search field is.
+/// - `pomology://home` opens the hub that Search shows before anything is typed.
+/// - `pomology://search` opens Search, which covers the whole catalogue.
 /// - `pomology://devices/<category>` opens a device category, such as `iphone`.
 /// - `pomology://device/<id>`, `pomology://part/<id>` and `pomology://system/<id>` open a device, a chip or accessory, or an operating system.
 /// - `pomology://software`, `pomology://chips` and `pomology://kind/<kind>` open those lists, and `kind` is an accessory's kind.
@@ -13,6 +14,8 @@ import SwiftUI
 /// - `pomology://glossary` and `pomology://glossary/<id>` open the glossary and one of its terms.
 /// - `pomology://wallpapers`, `pomology://utilities` and `pomology://utility/<kind>` open those pages. `pomology://identify` opens Identify.
 nonisolated enum DeepLink: Equatable {
+	/// Search with nothing typed, which shows the hub.
+	case home
 	case search
 	/// A device category's list.
 	case category(DeviceCategory)
@@ -42,6 +45,7 @@ nonisolated enum DeepLink: Equatable {
 		let parts = url.pathComponents.dropFirst().filter { !$0.isEmpty }
 		let id = parts.first
 		switch (host, id) {
+			case ("home", _): self = .home
 			case ("search", _): self = .search
 			case let ("devices", id?):
 				guard let category = DeviceCategory(rawValue: id) else { return nil }
@@ -74,6 +78,7 @@ nonisolated enum DeepLink: Equatable {
 	/// The link that opens this, to put in a message or a note. Its IDs are plain words, so they need no escaping.
 	var url: URL {
 		let (host, parts): (String, [String]) = switch self {
+			case .home: ("home", [])
 			case .search: ("search", [])
 			case let .category(category): ("devices", [category.rawValue])
 			case let .compare(ids): ("compare", ids)
@@ -105,9 +110,12 @@ extension Browser {
 	/// Shows what a link points at. A page that no longer exists opens its list instead.
 	func open(_ link: DeepLink, in catalogue: Catalogue) {
 		switch link {
+			case .home:
+				searchText = ""
+				reveal(.search)
 			case .search:
-				Defaults[.devicesMode] = .list
-				showDevices(category)
+				reveal(.search)
+				searchFocusRequests += 1
 			case let .category(deviceCategory):
 				showDevices(deviceCategory)
 			case let .compare(ids):

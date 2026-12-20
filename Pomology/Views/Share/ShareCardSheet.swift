@@ -15,6 +15,8 @@ struct ShareCardSheet<Card: View>: View {
 	@State private var rendered: (preview: CGImage, image: ShareCardImage)?
 	let title: String
 	var finishes: [Finish] = []
+	/// Whether the sheet offers light or dark. A card that's always one look turns it off.
+	var showsAppearance = true
 	@ViewBuilder let card: (ShareCardStyle, Finish?) -> Card
 
 	private var currentStyle: ShareCardStyle {
@@ -34,19 +36,21 @@ struct ShareCardSheet<Card: View>: View {
 						.listRowInsets(EdgeInsets())
 				}
 				Section {
-					LabeledContent("Appearance") {
-						Picker("Appearance", selection: Binding {
-							currentStyle
-						} set: { newValue in
-							style = newValue
-						}) {
-							ForEach(ShareCardStyle.allCases) { option in
-								Text(option.title).tag(option)
+					if showsAppearance {
+						LabeledContent("Appearance") {
+							Picker("Appearance", selection: Binding {
+								currentStyle
+							} set: { newValue in
+								style = newValue
+							}) {
+								ForEach(ShareCardStyle.allCases) { option in
+									Text(option.title).tag(option)
+								}
 							}
+							.labelsHidden()
+							.pickerStyle(.segmented)
+							.fixedSize()
 						}
-						.labelsHidden()
-						.pickerStyle(.segmented)
-						.fixedSize()
 					}
 					if finishes.count > 1 {
 						Picker("Finish", selection: Binding {

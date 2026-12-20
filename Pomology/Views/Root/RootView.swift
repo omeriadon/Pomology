@@ -79,6 +79,7 @@ private struct NavigationKeeper: View {
 			case .betas: browser.reveal(.betas)
 			case .glossary: browser.reveal(.glossary)
 			case .wallpapers: browser.reveal(.wallpapers)
+			case .search: browser.reveal(.search)
 			case .more:
 				switch browser.detailSelection {
 					case .events?, .event(_)?: browser.reveal(.events)
@@ -100,6 +101,8 @@ private struct NavigationKeeper: View {
 				destination = .category(browser.category)
 			case .software:
 				destination = .software
+			case .search:
+				destination = .search
 			case .chips:
 				destination = .chips
 			case let .accessory(kind):
@@ -139,6 +142,7 @@ private struct NavigationKeeper: View {
 				#endif
 		}
 		if browser.sidebarSelection != destination { browser.sidebarSelection = destination }
+		if tab == .search, browser.detailSelection != .search { browser.detailSelection = .search }
 		// The Events tab opens its own page, not whichever one More had open.
 		if tab == .events, destination == .more {
 			switch browser.detailSelection {
@@ -185,7 +189,7 @@ private struct WideWindow: View {
 	private var fillsWindow: Bool {
 		switch destination {
 			case .category: mode != .list
-			case .events, .betas, .glossary, .wallpapers: true
+			case .events, .betas, .glossary, .wallpapers, .search: true
 			default: false
 		}
 	}
@@ -309,6 +313,9 @@ private struct SidebarColumn: View {
 
 	var body: some View {
 		PromptList(selection: selection) {
+			Section {
+				row("Search", .search) { Image(systemName: "magnifyingglass") }
+			}
 			Section("Devices") {
 				ForEach(DeviceCategory.allCases) { category in
 					row(category.title, .category(category)) { Image(systemName: category.symbol) }
@@ -450,7 +457,7 @@ private struct ContentColumn: View {
 				CollectionView(selection: $browser.detailSelection)
 					.toolbarTitleView(section.title)
 					.holdsToolbarSection()
-			case .events, .betas, .glossary, .wallpapers:
+			case .events, .betas, .glossary, .wallpapers, .search:
 				// Folded away: these pages fill the window.
 				Color.clear
 			case .more:
@@ -581,6 +588,8 @@ struct DestinationView: View {
 				if let term = catalogue.glossaryTerm(id) { GlossaryTermView(term: term) } else { missing }
 			case .wallpapers:
 				WallpapersView()
+			case .search:
+				SearchView()
 			case .utilities:
 				UtilitiesView()
 			case let .utility(kind):

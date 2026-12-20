@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftData
 import SwiftUI
 
@@ -44,6 +45,11 @@ import SwiftUI
 				.environment(library)
 				.onOpenURL { url in
 					if let link = DeepLink(url) { browser.open(link, in: Catalogue.bundled) }
+				}
+				// Spotlight's "Search in App" button. `CoreSpotlightContinuation` in Info.plist is what shows it.
+				.onContinueUserActivity(CSQueryContinuationActionType) { activity in
+					browser.searchText = activity.userInfo?[CSSearchQueryString] as? String ?? ""
+					browser.open(DeepLink.search, in: Catalogue.bundled)
 				}
 				.onChange(of: scenePhase) { _, phase in
 					// Every time the app comes back, the data is brought up to date without a word.

@@ -102,13 +102,23 @@ struct ShareCardFrame<Content: View>: View {
 	}
 
 	private var footer: some View {
+		ShareCardFooter()
+	}
+}
+
+/// The app's icon and name, in the bottom right of every card.
+struct ShareCardFooter: View {
+	var body: some View {
 		HStack(spacing: 6) {
-			Image(systemName: "leaf.fill")
-				.foregroundStyle(Color.appAccent)
+			Image("Icon")
+				.resizable()
+				.scaledToFit()
+				.frame(width: 18, height: 18)
+				.clipShape(.rect(cornerRadius: 4, style: .continuous))
 			Text("Pomology")
 				.fontWeight(.semibold)
 		}
-		.font(.footnote)
+		.font(.system(.footnote, design: .monospaced))
 		.foregroundStyle(.secondary)
 		.frame(maxWidth: .infinity, alignment: .trailing)
 	}
@@ -141,82 +151,56 @@ struct ShareCardPhoto: View {
 
 // MARK: Device
 
-/// One device: its photo, name and six known specs.
+/// One device: its photo on a white top third, and its name, colour and year on a solid black base.
+/// It's always this look, so it ignores the appearance the share sheet would otherwise offer.
 struct DeviceShareCard: View {
 	let device: Device
 	let finish: Finish?
-	let style: ShareCardStyle
-	let catalogue: Catalogue
-	let formatter: SpecFormatter
 
 	var body: some View {
-		ShareCardFrame(style: style) {
+		VStack(spacing: 0) {
 			ShareCardPhoto(device: device, finish: finish)
+				.padding(20)
 				.frame(maxWidth: .infinity)
-				.frame(height: 190)
-			VStack(alignment: .leading, spacing: 4) {
+				.frame(height: ShareCardLayout.size.height / 3)
+				.background(Color.white)
+				// The photo is the light version, whatever the app's appearance.
+				.environment(\.colorScheme, .light)
+			VStack(alignment: .leading, spacing: 8) {
 				Text(device.name)
-					.font(.system(size: 28, weight: .bold, design: .rounded))
+					.font(.system(size: 30, weight: .bold, design: .monospaced))
 					.lineLimit(2)
-					.minimumScaleFactor(0.7)
-				Text(subtitle)
-					.font(.subheadline)
-					.foregroundStyle(.secondary)
-					.lineLimit(1)
+					.minimumScaleFactor(0.6)
+				if !subtitle.isEmpty {
+					Text(subtitle)
+						.font(.system(.body, design: .monospaced))
+						.foregroundStyle(.white.opacity(0.6))
+						.lineLimit(1)
+				}
+				Spacer(minLength: 12)
+				ShareCardFooter()
 			}
-			.padding(.top, 18)
-			facts
-				.padding(.top, 18)
+			.foregroundStyle(.white)
+			.padding(28)
+			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+			.background(Color.black)
+			.environment(\.colorScheme, .dark)
 		}
+		.frame(width: ShareCardLayout.size.width, height: ShareCardLayout.size.height)
+		// The same text size for everyone, so a card always fits its frame.
+		.dynamicTypeSize(.large)
 	}
 
-	/// Such as "iPhone 15 Pro, Natural Titanium, 2023".
+	/// Such as "Silver, 2017".
 	private var subtitle: String {
 		var parts: [String] = []
-		if let family = device.deviceCategory?.familyTitle(device.line) {
-			parts.append(family)
-		}
-		if let finish, device.finishes.count > 1 {
+		if let finish {
 			parts.append(finish.name)
 		}
 		if let year = device.year {
 			parts.append(String(year))
 		}
 		return parts.joined(separator: ", ")
-	}
-
-	/// The launch price first when it's known, then one spec from each section.
-	private var factRows: [SpecRow] {
-		let price = catalogue.rows(for: device).first { $0.property.key == "launchPrice" && $0.isKnown }
-		let others = KeyFacts.rows(for: device, in: catalogue, limit: price == nil ? 6 : 5)
-		return [price].compactMap(\.self) + others
-	}
-
-	private var facts: some View {
-		let rows = factRows
-		return Grid(alignment: .topLeading, horizontalSpacing: 20, verticalSpacing: 14) {
-			ForEach(Array(stride(from: 0, to: rows.count, by: 2)), id: \.self) { start in
-				GridRow {
-					ForEach(rows[start ..< min(start + 2, rows.count)]) { row in
-						fact(row)
-					}
-				}
-			}
-		}
-	}
-
-	private func fact(_ row: SpecRow) -> some View {
-		VStack(alignment: .leading, spacing: 2) {
-			Text(row.label)
-				.font(.caption)
-				.foregroundStyle(.secondary)
-				.lineLimit(1)
-			formatter.text(row)
-				.font(.callout.weight(.semibold))
-				.lineLimit(2)
-				.minimumScaleFactor(0.8)
-		}
-		.frame(maxWidth: .infinity, alignment: .leading)
 	}
 }
 
