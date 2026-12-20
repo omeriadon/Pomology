@@ -72,6 +72,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
+		},
+		"pickr-review": {
+			"title": "Apple M3 iMac reviewed: delightfully minimalist",
+			"publisher": "Pickr",
+			"url": "https://www.pickr.com.au/reviews/2024/apple-imac-24-m3/",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -447,8 +453,10 @@
 			]
 		},
 		"ethernet": {
-			"value": [],
-			"note": "Gigabit Ethernet is configure-to-order, on the power adapter.",
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"note": "Configure-to-order only, as a port on the power adapter: the standard two-port model has no Ethernet.",
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -755,48 +763,64 @@
 		{
 			"id": "blue",
 			"name": "Blue",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Blue"
+				},
+				{
+					"source": "pickr-review",
+					"quote": "a colourful aluminium design encasing system, screen, and stand"
 				}
 			]
 		},
 		{
 			"id": "pink",
 			"name": "Pink",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Pink"
+				},
+				{
+					"source": "pickr-review",
+					"quote": "a colourful aluminium design encasing system, screen, and stand"
 				}
 			]
 		},
 		{
 			"id": "green",
 			"name": "Green",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Green"
+				},
+				{
+					"source": "pickr-review",
+					"quote": "a colourful aluminium design encasing system, screen, and stand"
 				}
 			]
 		},
 		{
 			"id": "silver",
 			"name": "Silver",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Silver"
+				},
+				{
+					"source": "pickr-review",
+					"quote": "a colourful aluminium design encasing system, screen, and stand"
 				}
 			]
 		}
