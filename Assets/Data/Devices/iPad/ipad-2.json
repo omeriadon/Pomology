@@ -84,6 +84,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Apple iPad 2 and iPhone 4 LCD Display Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://displaymate.com/iPad_iPhone_ShootOut.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -618,10 +624,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -649,8 +652,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 410,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 410 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

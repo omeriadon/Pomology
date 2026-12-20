@@ -54,6 +54,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2016/10/04/apple-discontinues-apple-tv-3/",
 			"checked": "2026-12-19"
+		},
+		"anandtech-atv3": {
+			"title": "Apple TV 3 (2012) Mini Review",
+			"publisher": "AnandTech",
+			"url": "https://at-web1.www.anandtech.com/show/5687/apple-tv-3-2012-mini-review/2",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -281,8 +287,14 @@
 			]
 		},
 		"bluetooth": {
-			"value": null,
-			"note": "Apple says it has Bluetooth, for a keyboard, but doesn't give the version."
+			"value": 4.0,
+			"note": "Its Broadcom BCM4330 wireless chip has Bluetooth 4.0. Apple uses it for the Apple Wireless Keyboard.",
+			"evidence": [
+				{
+					"source": "anandtech-atv3",
+					"quote": "WLAN + BT 4.0 combo device"
+				}
+			]
 		}
 	},
 	"screens": [],

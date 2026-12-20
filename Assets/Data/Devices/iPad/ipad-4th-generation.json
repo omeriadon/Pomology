@@ -78,6 +78,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPad 4 review: Marching on",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_ipad_4-review-850p3.php",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -613,10 +619,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -644,8 +647,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 476,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness GSMArena measured. Notebookcheck measured 327 nits on its unit.",
+					"evidence": [
+						{
+							"source": "gsmarena-review",
+							"quote": "Apple iPad 4 0.21 163 797 0.63 476 762"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

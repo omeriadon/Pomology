@@ -78,6 +78,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "new iPad Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/iPad_ShootOut_1.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -614,10 +620,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -645,8 +648,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 421,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 421 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

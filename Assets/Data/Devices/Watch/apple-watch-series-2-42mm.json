@@ -89,6 +89,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"gsmarena": {
+			"title": "Apple Watch Series 2 42mm - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_series_2_42mm-8329.php",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP766",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -548,8 +560,14 @@
 			"name": "Display",
 			"specs": {
 				"displayArea": {
-					"value": null,
-					"note": "Apple doesn't publish a display area for this watch."
+					"value": 740,
+					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 312 by 390 display in the same size case.",
+					"evidence": [
+						{
+							"source": "apple-specs-s3",
+							"quote": "740 sq mm display area"
+						}
+					]
 				},
 				"screenCornerRadius": {
 					"value": 0,
@@ -562,10 +580,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						312,
-						390
-					],
+					"value": [312, 390],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -574,8 +589,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish a pixel density for this screen, and third-party sites disagree (290 and 326 ppi)."
+					"value": 303,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "390 x 312 pixels (~303 ppi density)"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,

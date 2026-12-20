@@ -95,6 +95,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
 			"checked": "2026-12-20"
+		},
+		"gsmarena": {
+			"title": "Apple Watch 42mm (1st gen) - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_42mm_(1st_gen)-7696.php",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP766",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s1": {
+			"title": "Apple Watch Series 1 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP745",
+			"checked": "2026-12-20"
+		},
+		"anandtech-s2": {
+			"title": "The Apple Watch Series 2 Review",
+			"publisher": "AnandTech",
+			"url": "https://at-web1.www.anandtech.com/show/10896/the-apple-watch-series-2-review/3",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -587,12 +611,24 @@
 					]
 				},
 				"displayArea": {
-					"value": null,
-					"note": "Apple doesn't publish a display area for this watch."
+					"value": 740,
+					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 312 by 390 display in the same size case.",
+					"evidence": [
+						{
+							"source": "apple-specs-s3",
+							"quote": "740 sq mm display area"
+						}
+					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish it for this watch."
+					"value": 303,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "390 x 312 pixels (~303 ppi density)"
+						}
+					]
 				},
 				"screenCornerRadius": {
 					"value": 0,
@@ -605,10 +641,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						312,
-						390
-					],
+					"value": [312, 390],
 					"note": "Apple's tech specs page doesn't give it. EveryMac cites Apple's developer guidelines.",
 					"evidence": [
 						{
@@ -618,8 +651,18 @@
 					]
 				},
 				"brightnessPeak": {
-					"value": null,
-					"note": "Apple doesn't publish it for this watch."
+					"value": 450,
+					"note": "Apple didn't publish it for this model. AnandTech gives it, and Apple lists 450 nits for Apple Watch Series 1, which has the same display.",
+					"evidence": [
+						{
+							"source": "anandtech-s2",
+							"quote": "The first Apple Watch had a peak brightness of around 450 nits"
+						},
+						{
+							"source": "apple-specs-s1",
+							"quote": "OLED Retina display with Force Touch (450 nits)"
+						}
+					]
 				}
 			}
 		}

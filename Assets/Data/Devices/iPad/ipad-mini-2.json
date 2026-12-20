@@ -102,6 +102,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPad_Mini_2",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Mini Tablet Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/Tablet_ShootOut_4.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -658,10 +664,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -689,8 +692,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 414,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 414 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

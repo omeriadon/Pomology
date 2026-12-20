@@ -126,6 +126,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20151027120656/https://developer.apple.com/resources/cases/Case-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Apple iPad 2 and iPhone 4 LCD Display Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://displaymate.com/iPad_iPhone_ShootOut.htm",
+			"checked": "2026-12-20"
+		},
+		"apple-sim": {
+			"title": "Learn which type SIM your iPhone or iPad uses",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/118569",
+			"checked": "2026-12-20"
+		},
+		"wiki-3g": {
+			"title": "iPhone 3G",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPhone_3G",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -553,8 +571,16 @@
 			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple doesn't say which size, and two agreeing sources weren't found."
+			"value": [
+				"mini-SIM"
+			],
+			"note": "Apple lists it under \"SIM card\", the full-size card, apart from its micro-SIM and nano-SIM lists.",
+			"evidence": [
+				{
+					"source": "apple-sim",
+					"quote": "iPhone 3GS"
+				}
+			]
 		},
 		"chip": {
 			"value": "samsung-cortex-a8",
@@ -580,8 +606,18 @@
 			]
 		},
 		"frameMaterial": {
-			"value": null,
-			"note": "Apple only says the back housing is plastic, and no source names the frame's plastic."
+			"value": "Polycarbonate",
+			"note": "Its plastic back wraps around the sides. Wikipedia names the iPhone 3G's housing as polycarbonate, and the iPhone 3GS keeps that design.",
+			"evidence": [
+				{
+					"source": "wiki-3g",
+					"quote": "The housing is made of clear polycarbonate painted either black or white on the inside."
+				},
+				{
+					"source": "wiki-3gs",
+					"quote": "The iPhone 3GS retains the design of the 3G, with a glossy plastic back"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -609,10 +645,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						320,
-						480
-					],
+					"value": [320, 480],
 					"evidence": [
 						{
 							"source": "apple-spec-3gs",
@@ -689,8 +722,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish it."
+					"value": 428,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 428 cd/m2"
+						}
+					]
 				},
 				"displayName": {
 					"value": null,

@@ -48,6 +48,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"ifixit-teardown": {
+			"title": "Apple TV 2nd Generation Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/Apple+TV+2nd+Generation+Teardown/3625",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -273,8 +279,14 @@
 			]
 		},
 		"bluetooth": {
-			"value": null,
-			"note": "Apple's tech specs page lists no Bluetooth or version."
+			"value": 2.1,
+			"note": "Its Broadcom BCM4329 wireless chip includes Bluetooth 2.1. Apple left it switched off at launch and later used it for the Apple Wireless Keyboard.",
+			"evidence": [
+				{
+					"source": "ifixit-teardown",
+					"quote": "Broadcom BCM4329XKUBG IEEE 802.11 a/b/g/n MAC/Baseband/Radio w/ Integrated Bluetooth 2.1 Transceiver"
+				}
+			]
 		}
 	},
 	"screens": [],
