@@ -1,0 +1,222 @@
+{
+	"$schema": "../../../../Schemas/remote.schema.json",
+	"kind": "part",
+	"id": "apple-remote-aluminium",
+	"type": "remote",
+	"name": "Apple Remote (aluminium)",
+	"summary": "The thinner, longer aluminium infrared remote that came with the second- and third-generation Apple TV.",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your Apple TV remote",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103233",
+			"checked": "2026-12-20"
+		},
+		"apple-newsroom-2015": {
+			"title": "Apple Brings Innovation Back to Television with The All-New Apple TV",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/09/09Apple-Brings-Innovation-Back-to-Television-with-The-All-New-Apple-TV",
+			"checked": "2026-12-20"
+		},
+		"apple-newsroom-2026": {
+			"title": "Apple unveils the new Apple TV 4K, supercharged by Siri AI",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k",
+			"checked": "2026-12-20"
+		},
+		"wiki-apple-remote": {
+			"title": "Apple Remote",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Remote",
+			"checked": "2026-12-20"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-20"
+		},
+		"macworld-2009": {
+			"title": "New aluminum-clad Apple Remote arrives",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/200699/appleremote.html",
+			"checked": "2026-12-20"
+		},
+		"iospirit-aluminium": {
+			"title": "Apple Remote (aluminium)",
+			"publisher": "IOSPIRIT",
+			"url": "https://iospirit.com/products/remotebuddy/hardware/apple-remote-aluminium/",
+			"checked": "2026-12-20"
+		},
+		"ebay-a1294": {
+			"title": "Apple Aluminum A1294 Remote Apple TV 1st 2nd 3rd & 4th Gen Genuine OEM",
+			"publisher": "eBay",
+			"url": "https://www.ebay.com/itm/147187128824",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2009-10-21",
+			"note": "Australian date. Apple released it on Tuesday 20 October 2009 in the US.",
+			"evidence": [
+				{
+					"source": "macworld-2009",
+					"quote": "Lost in the hubbub of all the another announcements Apple made Tuesday was the release of a new standalone Apple Remote."
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2009-10-21",
+			"note": "Australian date for Wikipedia's US date of 20 October 2009.",
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "October 20, 2009 (second generation)"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"USD": 19
+			},
+			"note": "US price. No Australian price could be found in Apple's newsroom, retailers or news coverage.",
+			"evidence": [
+				{
+					"source": "macworld-2009",
+					"quote": "The new $19 remote, which is longer than the original model and clad in aluminum to match the new iMacs released Tuesday,"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 31,
+			"note": "Confirmed by Adon.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "27 and 31"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 119,
+			"note": "Only an eBay listing gives a size: 4.6875 by 1.1875 by 0.24 inches.",
+			"evidence": [
+				{
+					"source": "ebay-a1294",
+					"quote": "Item Length: 4.6875"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 30,
+			"note": "Only an eBay listing gives a size.",
+			"evidence": [
+				{
+					"source": "ebay-a1294",
+					"quote": "Item Width: 1.1875"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 6.1,
+			"note": "Only an eBay listing gives a size.",
+			"evidence": [
+				{
+					"source": "ebay-a1294",
+					"quote": "Item Height: .24"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1294"
+			],
+			"evidence": [
+				{
+					"source": "iospirit-aluminium",
+					"quote": "A1294"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Infrared",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "IR transmitter"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "CR2032 Battery",
+			"note": "A replaceable coin battery. It doesn't recharge.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Replaceable CR2032 or BR2032 lithium 3V coin battery"
+				}
+			]
+		},
+		"remoteInput": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "The remote has dedicated buttons for Menu and Play and a round navigation button for pressing up, down, left and right."
+				}
+			]
+		},
+		"remoteSiri": {
+			"value": false,
+			"note": "Siri arrived on Apple TV with the Siri Remote in 2015. This remote has no microphone.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2015",
+					"quote": "The new Apple TV's remote features Siri"
+				}
+			]
+		},
+		"remoteIR": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "IR transmitter"
+				}
+			]
+		},
+		"remoteFindMy": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-newsroom-2026",
+					"quote": "Find My support is available on the Siri Remote (2nd generation or later)."
+				}
+			]
+		},
+		"remoteMaterial": {
+			"value": "Aluminium silver casing",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "features an aluminium silver casing"
+				}
+			]
+		},
+		"remoteColour": {
+			"value": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "aluminium silver casing"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Remotes/Apple Remote (aluminium)/Product"
+		}
+	]
+}

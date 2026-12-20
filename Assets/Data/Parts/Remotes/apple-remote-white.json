@@ -1,0 +1,223 @@
+{
+	"$schema": "../../../../Schemas/remote.schema.json",
+	"kind": "part",
+	"id": "apple-remote-white",
+	"type": "remote",
+	"name": "Apple Remote (white)",
+	"summary": "The original six-button infrared remote in white plastic, first bundled with the iMac G5 and later with the first Apple TV.",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your Apple TV remote",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103233",
+			"checked": "2026-12-20"
+		},
+		"apple-newsroom-2015": {
+			"title": "Apple Brings Innovation Back to Television with The All-New Apple TV",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/09/09Apple-Brings-Innovation-Back-to-Television-with-The-All-New-Apple-TV",
+			"checked": "2026-12-20"
+		},
+		"apple-newsroom-2026": {
+			"title": "Apple unveils the new Apple TV 4K, supercharged by Siri AI",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k",
+			"checked": "2026-12-20"
+		},
+		"wiki-apple-remote": {
+			"title": "Apple Remote",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Remote",
+			"checked": "2026-12-20"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-20"
+		},
+		"apple-newsroom-2005": {
+			"title": "Apple Introduces the New iMac G5",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/10/12Apple-Introduces-the-New-iMac-G5/",
+			"checked": "2026-12-20"
+		},
+		"iospirit-white": {
+			"title": "Apple Remote (white)",
+			"publisher": "IOSPIRIT",
+			"url": "https://iospirit.com/products/remotebuddy/hardware/apple-remote-white",
+			"checked": "2026-12-20"
+		},
+		"ifixit-a1156": {
+			"title": "Apple remote (A1156 EMC 2086) Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/Apple+remote+(A1156+EMC+2086)+Teardown/179832",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2005-10-13",
+			"note": "Australian date. It came bundled with the new iMac G5.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2005",
+					"quote": "Sydney—13 October 2005—Apple today unveiled the new iMac G5"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2005-10-13",
+			"note": "Australian date for Wikipedia's US date of 12 October 2005. Apple's Australian release said the iMac G5 it came with would be available the next week.",
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "October 12, 2005 (first generation)"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"USD": 29
+			},
+			"note": "US price. No Australian price could be found in Apple's newsroom, retailers or news coverage.",
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "The price was set at US$29.00."
+				}
+			]
+		},
+		"productWeight": {
+			"value": 27,
+			"note": "Confirmed by Adon.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "27 and 31"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 83,
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "Size - 83*32*8 mm."
+				}
+			]
+		},
+		"productWidth": {
+			"value": 32,
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "Size - 83*32*8 mm."
+				}
+			]
+		},
+		"productDepth": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "Size - 83*32*8 mm."
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1156"
+			],
+			"evidence": [
+				{
+					"source": "iospirit-white",
+					"quote": "A1156"
+				},
+				{
+					"source": "ifixit-a1156",
+					"quote": "Apple remote (A1156 EMC 2086)"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Infrared",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "IR transmitter"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "CR2032 Battery",
+			"note": "A replaceable coin battery. It doesn't recharge.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Replaceable CR2032 lithium 3V coin battery"
+				}
+			]
+		},
+		"remoteInput": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "The remote has dedicated buttons for Menu and Play and a round navigation button for pressing up, down, left and right."
+				}
+			]
+		},
+		"remoteSiri": {
+			"value": false,
+			"note": "Siri arrived on Apple TV with the Siri Remote in 2015. This remote has no microphone.",
+			"evidence": [
+				{
+					"source": "apple-newsroom-2015",
+					"quote": "The new Apple TV's remote features Siri"
+				}
+			]
+		},
+		"remoteIR": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "IR transmitter"
+				}
+			]
+		},
+		"remoteFindMy": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-newsroom-2026",
+					"quote": "Find My support is available on the Siri Remote (2nd generation or later)."
+				}
+			]
+		},
+		"remoteMaterial": {
+			"value": "White plastic casing",
+			"evidence": [
+				{
+					"source": "wiki-apple-remote",
+					"quote": "The original Apple Remote was designed with six buttons and made of white plastic."
+				}
+			]
+		},
+		"remoteColour": {
+			"value": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "features a white casing"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Remotes/Apple Remote (white)/Product"
+		}
+	]
+}
