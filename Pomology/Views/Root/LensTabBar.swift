@@ -15,15 +15,19 @@
 	/// the same view the system's bar uses. It isn't App Store safe.
 	final class LensTabBar: UIView {
 		static let height: CGFloat = 62
-		/// The height once condensed, when a page is scrolled down. The bar's own frame stays the same, so the room for it doesn't change.
-		static let condensedHeight: CGFloat = 50
+		/// How small the middle shape gets once condensed. The bar's own frame never changes, so the room for it doesn't either.
+		private static let condensedScale: CGFloat = 0.62
+		/// How far the side shapes drop as they leave, on top of sliding off to the side.
+		private static let sideDrop: CGFloat = 70
 		private static let spacing: CGFloat = 8
 
-		/// Whether the bar is shrunk to icons. It shrinks onto its bottom edge.
+		/// Whether the bar is condensed, for a page scrolled down.
 		private(set) var isCondensed = false
 
 		/// A button was picked, by a tap or by letting go of a drag over it.
 		var onSelect: ((String) -> Void)?
+		/// A finger went down on the bar, which is when it opens back up.
+		var onTouchDown: (() -> Void)?
 
 		private let container = UIVisualEffectView()
 		/// Only the middle shape has the lens. The two side buttons take a tint instead.
@@ -41,6 +45,7 @@
 			for group in [leading, middle, trailing] {
 				container.contentView.addSubview(group)
 				group.onSelect = { [weak self] in self?.onSelect?($0) }
+				group.onTouchDown = { [weak self] in self?.onTouchDown?() }
 			}
 			addInteraction(UILargeContentViewerInteraction())
 		}
@@ -57,14 +62,13 @@
 			trailing.update([last], selected: nil, animated: animated)
 		}
 
-		/// Shrinks the bar to its condensed height, or grows it back. Inside an animation block, it animates.
+		/// Condenses the middle shape, and sends the two side shapes off the screen, or brings them all back. Inside an
+		/// animation block, it animates.
 		func setCondensed(_ condensed: Bool, animated: Bool) {
 			guard condensed != isCondensed else { return }
 			isCondensed = condensed
 			let apply = {
-				for group in [self.leading, self.middle, self.trailing] {
-					group.setCondensed(condensed)
-				}
+				self.middle.setCondensed(condensed)
 				self.setNeedsLayout()
 				self.layoutIfNeeded()
 			}
@@ -85,12 +89,46 @@
 		override func layoutSubviews() {
 			super.layoutSubviews()
 			container.frame = bounds
-			// Condensed, the shapes shrink onto the bottom edge, so the bar's bottom stays where it was.
-			let side = isCondensed ? Self.condensedHeight : bounds.height
-			let top = bounds.height - side
-			leading.frame = CGRect(x: 0, y: top, width: side, height: side)
-			trailing.frame = CGRect(x: bounds.width - side, y: top, width: side, height: side)
-			middle.frame = CGRect(x: side + Self.spacing, y: top, width: max(bounds.width - 2 * (side + Self.spacing), 0), height: side)
+			let side = bounds.height
+			// Bounds and centre, not frame, so a shape can keep its transform while it's laid out.
+			let rests = [
+				CGRect(x: 0, y: 0, width: side, height: side),
+				CGRect(x: side + Self.spacing, y: 0, width: max(bounds.width - 2 * (side + Self.spacing), 0), height: side),
+				CGRect(x: bounds.width - side, y: 0, width: side, height: side),
+			]
+			for (index, group) in [leading, middle, trailing].enumerated() {
+				let rest = rests[index]
+				group.bounds = CGRect(origin: .zero, size: rest.size)
+				group.center = CGPoint(x: rest.midX, y: rest.midY)
+				group.transform = condensedTransform(at: index, rest: rest)
+			}
+		}
+
+		/// The transform for one shape. The middle shrinks onto the bar's bottom edge. The sides shrink and drop off
+		/// diagonally, out past the screen's edges.
+		private func condensedTransform(at index: Int, rest: CGRect) -> CGAffineTransform {
+			guard isCondensed else { return .identity }
+			if index == 1 {
+				return scaled(rest, by: Self.condensedScale, about: CGPoint(x: rest.midX, y: rest.maxY), offset: .zero)
+			}
+			// Where the bar's edges are on the screen, so a side shape clears them whatever the safe area.
+			let barLeft = window == nil ? 0 : convert(.zero, to: nil).x
+			let screenWidth = window?.bounds.width ?? bounds.width
+			let barRight = barLeft + bounds.width
+			let clear = rest.width + 12
+			let dx = index == 0 ? -(barLeft + clear) : (screenWidth - barRight) + clear
+			return scaled(rest, by: 0.5, about: CGPoint(x: rest.midX, y: rest.midY), offset: CGVector(dx: dx, dy: Self.sideDrop))
+		}
+
+		/// Scales a shape about a point, then moves it by an offset. The point and offset are in this view's coordinates.
+		private func scaled(_ rest: CGRect, by scale: CGFloat, about anchor: CGPoint, offset: CGVector) -> CGAffineTransform {
+			// Transforms move a view about its centre, so the anchor is measured from there.
+			let fromCentre = CGPoint(x: anchor.x - rest.midX, y: anchor.y - rest.midY)
+			return CGAffineTransform(
+				a: scale, b: 0, c: 0, d: scale,
+				tx: (1 - scale) * fromCentre.x + offset.dx,
+				ty: (1 - scale) * fromCentre.y + offset.dy
+			)
 		}
 
 		/// Touches between the shapes go through to the page. A lifted lens sits above the shapes, so it can't block them.
@@ -110,6 +148,8 @@
 		private static let inset: CGFloat = 4
 
 		var onSelect: ((String) -> Void)?
+		/// A finger went down on the shape.
+		var onTouchDown: (() -> Void)?
 
 		/// The title's font, which is the tinted copy's, so the widest a title gets is measured.
 		private static let labelFont = UIFont.systemFont(ofSize: 10, weight: .semibold)
@@ -314,6 +354,7 @@
 
 		/// Lifts the lens to the finger, carries it along, and picks the button it's let go over.
 		@objc private func pressed(_ press: UILongPressGestureRecognizer) {
+			if press.state == .began { onTouchDown?() }
 			let point = press.location(in: self)
 			guard hasLens else {
 				// The side buttons are plain buttons: a release over one picks it, and a release anywhere else does nothing.

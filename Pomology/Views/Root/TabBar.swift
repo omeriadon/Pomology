@@ -232,6 +232,8 @@ struct TabScreen: View {
 			self.library = library
 			super.init()
 			bar.onSelect = { [weak self] in self?.picked($0) }
+			// Touching the bar opens it back up, and it stays open until the page is scrolled down again.
+			bar.onTouchDown = { [weak self] in self?.bar.setCondensed(false, animated: true) }
 		}
 
 		/// Reuses the tabs already there, so their pages and scroll positions survive a change.
