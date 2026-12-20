@@ -14,11 +14,14 @@ struct CatalogueRow<Art: View>: View {
 
 	var body: some View {
 		let side = isCompact ? 32 : imageSize.length
+		let inset = isCompact ? 2 : imageSize.artInset
+		let artSide = side - inset * 2
 		HStack(spacing: 14) {
-			art(side)
-				.padding(isCompact ? 2 : imageSize.artInset)
-				.frame(width: side, height: side)
-				.clipShape(.rect(cornerRadius: imageSize.cornerRadius, style: .continuous))
+			// Rounded at the artwork's own edge. Clipping outside the padding only shaves its corners off.
+			art(artSide)
+				.frame(width: artSide, height: artSide)
+				.clipShape(.rect(cornerRadius: artSide * 0.22, style: .continuous))
+				.padding(inset)
 			HStack(spacing: 6) {
 				titleText
 					.lineLimit(2)

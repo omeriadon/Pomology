@@ -12,6 +12,7 @@ struct RouteLink<Label: View>: View {
 	@Environment(\.replacesDetail) private var replacesDetail
 	@Environment(Browser.self) private var browser
 	let route: Route
+	var insets = EdgeInsets.catalogueRow
 	@ViewBuilder var label: () -> Label
 
 	var body: some View {
@@ -30,6 +31,6 @@ struct RouteLink<Label: View>: View {
 				.buttonStyle(.plain)
 			}
 		}
-		.listRowInsets(.catalogueRow)
+		.listRowInsets(insets)
 	}
 }

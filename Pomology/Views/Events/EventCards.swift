@@ -357,7 +357,7 @@ private struct PredictedCard: View {
 	let event: UpcomingEvent
 
 	var body: some View {
-		let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+		let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
 		VStack(alignment: .leading, spacing: 6) {
 			EventKicker(format: event.format, isPredicted: true)
 			Text(event.title)

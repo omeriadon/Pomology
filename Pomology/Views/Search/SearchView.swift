@@ -1,4 +1,5 @@
 import ColorfulX
+import SwiftData
 import SwiftUI
 
 /// Search across the whole catalogue: devices, chips and accessories, software, events, betas and the glossary.
@@ -26,11 +27,9 @@ struct SearchView: View {
 		)
 	}
 
-	/// Near-neutral blue greys, close to the system's own background in each appearance.
+	/// Plain greys, close to the system's own background in each appearance.
 	private var backgroundColours: [Color] {
-		colorScheme == .dark
-			? [Color(red: 0.05, green: 0.06, blue: 0.08), Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.09, green: 0.09, blue: 0.12)]
-			: [Color(red: 0.95, green: 0.95, blue: 0.96), Color(red: 0.91, green: 0.93, blue: 0.95), Color(red: 0.93, green: 0.93, blue: 0.95)]
+		(colorScheme == .dark ? [0.04, 0.09, 0.13] : [0.97, 0.91, 0.94]).map { Color(white: $0) }
 	}
 
 	var body: some View {
@@ -161,9 +160,11 @@ struct SearchView: View {
 		if !content.events.isEmpty {
 			Section {
 				ForEach(content.events) { event in
-					RouteLink(route: .event(event.id)) {
+					// The card is the whole row, with no insets or arrow taking width from it.
+					RouteLink(route: .event(event.id), insets: EdgeInsets()) {
 						EventCard(event: event)
 					}
+					.navigationLinkIndicatorVisibility(.hidden)
 					.listRowBackground(Color.clear)
 					.listRowSeparator(.hidden)
 				}
@@ -201,10 +202,11 @@ struct SearchView: View {
 						Text(term.definition)
 							.font(.subheadline)
 							.foregroundStyle(.secondary)
-							.lineLimit(2)
+							.lineLimit(5)
 					}
 					.frame(maxWidth: .infinity, alignment: .leading)
 					.contentShape(.rect)
+					.padding(.vertical, 6)
 				}
 			}
 		}
@@ -218,20 +220,22 @@ struct SearchView: View {
 					Image(systemName: platform.id.symbol)
 						.foregroundStyle(.secondary)
 						.frame(width: 24)
-					Text(platform.id.rawValue)
-						.font(.subheadline.weight(.semibold))
-					Spacer(minLength: 8)
-					VStack(alignment: .trailing, spacing: 0) {
-						if let latest = platform.latest {
-							Text(latest.text)
+
+					VStack(alignment: .leading) {
+						Text(platform.id.rawValue)
+							.font(.subheadline.weight(.semibold))
+
+						VStack {
+							if let latest = platform.latest {
+								Text(latest.text)
+							}
+							if let next = platform.next {
+								Text("Next: \(next.text)")
+									.foregroundStyle(.secondary)
+							}
 						}
-						if let next = platform.next {
-							Text("Next: \(next.text)")
-								.foregroundStyle(.secondary)
-						}
+						.font(.caption)
 					}
-					.font(.caption)
-					.lineLimit(1)
 				}
 				.contentShape(.rect)
 			}
@@ -290,4 +294,14 @@ struct SearchView: View {
 			terms = first(catalogue.glossary.flatMap(\.terms)) { "\($0.term) \($0.aka ?? "")" }
 		}
 	}
+}
+
+#Preview("TEMP hub") {
+	NavigationStack {
+		SearchView()
+	}
+	.environment(Browser())
+	.environment(SavedLibrary(context: PomologyStore.container.mainContext))
+	.preferredColorScheme(.dark)
+	.frame(width: 500, height: 1100)
 }
