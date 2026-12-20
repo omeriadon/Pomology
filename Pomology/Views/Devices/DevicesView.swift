@@ -75,6 +75,8 @@ private struct DevicesContent: View {
 			text: mode == .compare ? browser.compareSearchBinding(for: category) : browser.searchBinding(for: category),
 			prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 		)
+		.commandsSearchFocus()
+		.showsDevicesForCommands()
 		.haptic(.selection, trigger: category)
 		.haptic(.selection, trigger: mode)
 	}
@@ -140,6 +142,7 @@ struct DeviceCategoryContentColumn: View {
 		#endif
 		.toolbarTitleDisplayMode(.inline)
 		.modifier(DeviceListChrome(category: category, mode: mode, enabled: true))
+		.showsDevicesForCommands()
 	}
 }
 
@@ -160,6 +163,7 @@ private struct DeviceListChrome: ViewModifier {
 					text: mode == .compare ? browser.compareSearchBinding(for: category) : browser.searchBinding(for: category),
 					prompt: Text(mode == .compare ? "Search specs" : "Name, chip, year or model")
 				)
+				.commandsSearchFocus()
 				.toolbar {
 					#if os(macOS)
 						// Stays over the list in every mode, even with the list folded away.
@@ -210,6 +214,7 @@ struct DeviceCategoryDetailColumn: View {
 						Group {
 							if let selected {
 								DeviceView(device: selected)
+									.showsDeviceForCommands(selected)
 							} else {
 								ContentUnavailableView("Select a Device", systemImage: category.symbol)
 							}
@@ -241,6 +246,7 @@ struct DeviceCategoryDetailColumn: View {
 			.modifier(DeviceListChrome(category: category, mode: mode, enabled: !hasListColumn))
 			.navigationDestination(for: Route.self, destination: { DestinationView(route: $0) })
 		}
+		.showsDevicesForCommands()
 		.haptic(.selection, trigger: mode)
 		.onChange(of: location) { old, new in
 			guard case .device = new.route else { return }

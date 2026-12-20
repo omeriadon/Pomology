@@ -8,25 +8,6 @@ extension View {
 	func catalogueDownloads() -> some View {
 		modifier(CatalogueDownloadsHost())
 	}
-
-	/// Presents a sheet above the floating tab bar window on iOS, or as a normal sheet on Mac.
-	func aboveTabBarSheet(
-		isPresented: Binding<Bool>,
-		interactiveDismissDisabled: Bool = false,
-		@ViewBuilder content: @escaping () -> some View
-	) -> some View {
-		#if os(iOS)
-			background {
-				WindowSheet(
-					isPresented: isPresented,
-					interactiveDismissDisabled: interactiveDismissDisabled,
-					content: content
-				)
-			}
-		#else
-			sheet(isPresented: isPresented, content: content)
-		#endif
-	}
 }
 
 private struct CatalogueDownloadsHost: ViewModifier {
@@ -37,173 +18,27 @@ private struct CatalogueDownloadsHost: ViewModifier {
 			.overlay(alignment: .top) {
 				CatalogueUpdateBanner()
 			}
-			.aboveTabBarSheet(isPresented: $store.showsChooser, interactiveDismissDisabled: true) {
+			.sheet(isPresented: $store.showsChooser) {
 				CatalogueChooser()
+					.catalogueSheetStyle()
 			}
-			.aboveTabBarSheet(isPresented: $store.showsDownloads) {
+			.sheet(isPresented: $store.showsDownloads) {
 				CatalogueDownloadsSheet()
+					.catalogueSheetStyle()
 			}
 	}
 }
 
-#if os(iOS)
-	/// Presents a sheet in its own window above the floating tab bar (`windowLevel = .normal + 1`),
-	/// so the tab bar never covers it.
-	private struct WindowSheet<SheetContent: View>: UIViewRepresentable {
-		@Binding var isPresented: Bool
-		var interactiveDismissDisabled = false
-		@ViewBuilder let content: () -> SheetContent
-
-		func makeCoordinator() -> Coordinator {
-			Coordinator(isPresented: $isPresented)
-		}
-
-		func makeUIView(context: Context) -> WindowAnchorView {
-			let view = WindowAnchorView()
-			view.onWindowChange = { [weak coordinator = context.coordinator] window in
-				coordinator?.hostWindow = window
-				coordinator?.sync()
-			}
-			return view
-		}
-
-		func updateUIView(_ uiView: WindowAnchorView, context: Context) {
-			context.coordinator.isPresented = $isPresented
-			context.coordinator.hostWindow = uiView.window
-			context.coordinator.interactiveDismissDisabled = interactiveDismissDisabled
-			context.coordinator.wantsPresentation = isPresented
-			context.coordinator.makeContent = { AnyView(content().windowStyle()) }
-			context.coordinator.sync()
-		}
-
-		static func dismantleUIView(_: WindowAnchorView, coordinator: Coordinator) {
-			coordinator.tearDown()
-		}
-
-		final class WindowAnchorView: UIView {
-			var onWindowChange: ((UIWindow?) -> Void)?
-
-			override func didMoveToWindow() {
-				super.didMoveToWindow()
-				onWindowChange?(window)
-			}
-		}
-
-		final class SheetHostingController: UIHostingController<AnyView> {
-			var onDismiss: (() -> Void)?
-
-			override func viewDidDisappear(_ animated: Bool) {
-				super.viewDidDisappear(animated)
-				if isBeingDismissed {
-					onDismiss?()
-				}
-			}
-		}
-
-		@MainActor
-		final class Coordinator: NSObject, UIAdaptivePresentationControllerDelegate {
-			var isPresented: Binding<Bool>
-			weak var hostWindow: UIWindow?
-			var interactiveDismissDisabled = false
-			var wantsPresentation = false
-			var makeContent: (() -> AnyView)?
-			private var sheetWindow: UIWindow?
-			private var presentedHost: SheetHostingController?
-
-			init(isPresented: Binding<Bool>) {
-				self.isPresented = isPresented
-			}
-
-			func sync() {
-				if wantsPresentation {
-					guard let wrapped = makeContent?() else { return }
-					if let presentedHost {
-						presentedHost.rootView = wrapped
-						presentedHost.isModalInPresentation = interactiveDismissDisabled
-						return
-					}
-					guard let scene = hostWindow?.windowScene else { return }
-					// Lets touches through to the tab bar whenever the sheet itself isn't up.
-					let window = PassthroughWindow(windowScene: scene)
-					window.windowLevel = .normal + 2
-					window.backgroundColor = .clear
-					let root = UIViewController()
-					root.view.backgroundColor = .clear
-					window.rootViewController = root
-					window.makeKeyAndVisible()
-
-					let host = SheetHostingController(rootView: wrapped)
-					host.isModalInPresentation = interactiveDismissDisabled
-					host.presentationController?.delegate = self
-					host.onDismiss = { [weak self] in
-						self?.cleanUpWindow()
-						if self?.isPresented.wrappedValue == true {
-							self?.isPresented.wrappedValue = false
-						}
-					}
-					sheetWindow = window
-					presentedHost = host
-
-					Task { @MainActor [weak self, weak root, weak host] in
-						guard let self, let root, let host, presentedHost === host else { return }
-						root.present(host, animated: true)
-					}
-				} else {
-					dismiss()
-				}
-			}
-
-			func presentationControllerDidDismiss(_: UIPresentationController) {
-				cleanUpWindow()
-				isPresented.wrappedValue = false
-			}
-
-			func dismiss() {
-				guard let window = sheetWindow, let root = window.rootViewController else {
-					cleanUpWindow()
-					return
-				}
-				presentedHost = nil
-				window.isUserInteractionEnabled = false
-				if let presented = root.presentedViewController {
-					if let coordinator = presented.transitionCoordinator {
-						coordinator.animate(alongsideTransition: nil) { [weak self, weak root] _ in
-							guard let self else { return }
-							if let root, root.presentedViewController != nil {
-								root.dismiss(animated: true) { [weak self] in
-									self?.cleanUpWindow()
-								}
-							} else {
-								cleanUpWindow()
-							}
-						}
-					} else {
-						root.dismiss(animated: true) { [weak self] in
-							self?.cleanUpWindow()
-						}
-					}
-				} else {
-					cleanUpWindow()
-				}
-			}
-
-			func tearDown() {
-				cleanUpWindow()
-			}
-
-			private func cleanUpWindow() {
-				presentedHost = nil
-				// This runs on every update while the sheet is down, so only a window that was up gives back the keyboard focus.
-				guard let window = sheetWindow else { return }
-				sheetWindow = nil
-				window.isUserInteractionEnabled = false
-				window.isHidden = true
-				window.rootViewController = nil
-				hostWindow?.makeKey()
-			}
-		}
+private extension View {
+	/// These open from outside the window's own style, so on iPhone and iPad they bring it with them.
+	func catalogueSheetStyle() -> some View {
+		#if os(iOS)
+			windowStyle().hidesTabBar()
+		#else
+			self
+		#endif
 	}
-#endif
+}
 
 // MARK: Progress
 

@@ -69,18 +69,10 @@ struct WallpapersView: View {
 			}
 		}
 		.searchable(text: $query, prompt: Text("Search wallpapers, devices or OS"))
+		.commandsSearchFocus()
 		.requiresCatalogue(["wallpapers-iphone", "wallpapers-ipad", "wallpapers-mac", "wallpapers-system"], title: "Wallpapers")
 		.toolbarTitleView("Wallpapers")
-		#if os(iOS)
-			.fullScreenCover(item: $selected) { wallpaper in
-				WallpaperViewer(wallpaper: wallpaper)
-			}
-		#else
-			.sheet(item: $selected) { wallpaper in
-				WallpaperViewer(wallpaper: wallpaper)
-					.frame(minWidth: 720, idealWidth: 960, minHeight: 540, idealHeight: 720)
-			}
-		#endif
+		.wallpaperViewer($selected)
 	}
 
 	private var filterBar: some View {

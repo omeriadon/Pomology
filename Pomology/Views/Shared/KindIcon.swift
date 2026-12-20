@@ -10,6 +10,20 @@ extension Part.Kind {
 		self == .band ? Image(Self.bandPicture) : Image(systemName: symbol)
 	}
 
+	/// The kind's picture for a menu. Menus ignore frames, so the band picture is redrawn at the size of a symbol.
+	@MainActor
+	var menuImage: Image {
+		guard self == .band else { return image }
+		let side: CGFloat = 18
+		return Image(size: CGSize(width: side, height: side)) { context in
+			let picture = context.resolve(Image(Self.bandPicture))
+			let scale = side / max(picture.size.width, picture.size.height)
+			let size = CGSize(width: picture.size.width * scale, height: picture.size.height * scale)
+			context.draw(picture, in: CGRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height))
+		}
+		.renderingMode(.template)
+	}
+
 	/// The kind's picture for a label.
 	@MainActor
 	@ViewBuilder

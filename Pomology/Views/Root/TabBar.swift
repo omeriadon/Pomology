@@ -198,7 +198,11 @@ struct TabScreen: View {
 		private var tabsByIdentifier: [String: UITab] = [:]
 		private weak var tabController: TabController?
 		/// The window the tab bar lives in. It sits above the main window, so the All sheet slides up under the bar.
+		/// The bar leaves the screen for every other sheet.
 		private var barWindow: PassthroughWindow?
+		/// Holds the bar, and slides it off the bottom of the screen and back.
+		private let barHolder = PassthroughView()
+		private weak var barScene: UIScene?
 		/// The All sheet, from when it's asked for until it starts to leave.
 		private var panel: UIViewController?
 		private weak var leavingPanel: UIViewController?
@@ -384,6 +388,7 @@ struct TabScreen: View {
 			dismissPanel()
 			chevronLink?.invalidate()
 			chevronLink = nil
+			if let barScene { TabBarCovers.shared.watch(barScene, changed: nil) }
 			barWindow?.isHidden = true
 			barWindow = nil
 		}
@@ -398,19 +403,66 @@ struct TabScreen: View {
 				let root = UIViewController()
 				root.view.backgroundColor = .clear
 				overlay.rootViewController = root
+				root.view.addSubview(barHolder)
 				barWindow = overlay
-				overlay.isHidden = false
+				barScene = scene
+				TabBarCovers.shared.watch(scene) { [weak self] in self?.slideBar(down: $0) }
+				// A sheet can be up before the bar is, as on the first launch.
+				let isCovered = TabBarCovers.shared.isCovered(scene)
+				overlay.isHidden = isCovered
+				isBarDown = isCovered
 			}
 			guard let overlay = barWindow, let root = overlay.rootViewController?.view else { return }
 			overlay.frame = window.bounds
+			// Not its frame, which means nothing while it's slid down.
+			barHolder.bounds = CGRect(origin: .zero, size: root.bounds.size)
+			barHolder.center = CGPoint(x: root.bounds.midX, y: root.bounds.midY)
 			let bar = controller.tabBar
-			if bar.superview !== root {
+			if bar.superview !== barHolder {
 				let frame = bar.convert(bar.bounds, to: window)
 				bar.removeFromSuperview()
-				root.addSubview(bar)
+				barHolder.addSubview(bar)
 				bar.frame = frame
 			}
 			bar.frame = CGRect(x: 0, y: root.bounds.height - bar.frame.height, width: root.bounds.width, height: bar.frame.height)
+			// Only once it's all the way down, or a layout during the slide would cut it short.
+			if isBarDown, overlay.isHidden { barHolder.transform = downTransform }
+		}
+
+		private var isBarDown = false
+
+		/// Far enough that the part of the glass above the bar goes too.
+		private var downTransform: CGAffineTransform {
+			CGAffineTransform(translationX: 0, y: (tabController?.tabBar.frame.height ?? 100) + 40)
+		}
+
+		/// Takes the bar off the bottom of the screen while a sheet is up, and brings it back as the sheet leaves.
+		private func slideBar(down: Bool) {
+			guard let barWindow, isBarDown != down else { return }
+			isBarDown = down
+			barWindow.isHidden = false
+			// This is called while the sheet is still being put together, when UIKit drops any animation and jumps to its end.
+			DispatchQueue.main.async { [weak self] in
+				guard let self, isBarDown == down else { return }
+				if down { slideDown() } else { slideUp() }
+			}
+		}
+
+		private func slideUp() {
+			UIView.animate(springDuration: 0.45, bounce: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+				barHolder.transform = .identity
+			}
+		}
+
+		/// Sets off gently, so it's in sight for about as long as it is on the way up.
+		private func slideDown() {
+			UIView.animate(withDuration: 0.55, delay: 0, options: [.curveEaseInOut, .beginFromCurrentState, .allowUserInteraction]) {
+				self.barHolder.transform = self.downTransform
+			} completion: { [weak self] _ in
+				// Once it's down its window goes too, as the window on top decides whether the status bar shows.
+				guard let self, isBarDown else { return }
+				barWindow?.isHidden = true
+			}
 		}
 
 		/// Puts the All sheet back up if it was up when the app was quit.
@@ -634,6 +686,14 @@ struct TabScreen: View {
 				return nil
 			}
 			return hitView
+		}
+	}
+
+	/// Takes no touches itself, only its subviews do.
+	final class PassthroughView: UIView {
+		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+			let hitView = super.hitTest(point, with: event)
+			return hitView === self ? nil : hitView
 		}
 	}
 

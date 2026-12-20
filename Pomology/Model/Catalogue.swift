@@ -186,6 +186,22 @@ nonisolated struct Catalogue: Sendable {
 	func wallpapers(for device: Device) -> [Wallpaper] { wallpapersByDevice[device.id] ?? [] }
 	func wallpapers(for system: OperatingSystem) -> [Wallpaper] { wallpapersBySystem[system.id] ?? [] }
 	func wallpapers(in group: Wallpaper.Group) -> [Wallpaper] { wallpapersByGroup[group] ?? [] }
+	/// The kinds of device a wallpaper came on, such as "iphone", from its devices and systems.
+	func deviceCategories(for wallpaper: Wallpaper) -> Set<String> {
+		var categories = Set(wallpaper.deviceIDs.compactMap { device($0)?.category })
+		for (group, category) in [(Wallpaper.Group.iphone, "iphone"), (.ipad, "ipad"), (.mac, "mac")]
+			where wallpapers(in: group).contains(where: { $0.id == wallpaper.id })
+		{
+			categories.insert(category)
+		}
+		for (prefix, category) in [("ios-", "iphone"), ("ipados-", "ipad"), ("macos-", "mac")]
+			where wallpaper.systemIDs.contains(where: { $0.hasPrefix(prefix) })
+		{
+			categories.insert(category)
+		}
+		return categories
+	}
+
 	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
 	func confirmedEvent(_ id: String) -> ConfirmedEvent? { confirmedEvents.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }

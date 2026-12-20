@@ -93,28 +93,54 @@ struct WallpaperCard: View {
 	}
 }
 
-/// Adaptive grid of wallpapers shown on a Device or System detail page.
-struct WallpaperSectionGrid: View {
+/// The wallpapers on a Device or System page: a card that opens them all in a sheet.
+struct WallpapersButton: View {
+	@Environment(\.colorScheme) private var colorScheme
+	@State private var isShowing = false
 	let wallpapers: [Wallpaper]
-	@State private var selected: Wallpaper?
 
 	var body: some View {
-		LazyVGrid(columns: [GridItem(.adaptive(minimum: 130, maximum: 180), spacing: 14)], spacing: 16) {
+		ShowcaseCard(title: "Wallpapers") {
+			isShowing = true
+		} pictures: {
 			ForEach(wallpapers) { wallpaper in
-				WallpaperCard(wallpaper: wallpaper, subtitle: nil) {
-					selected = wallpaper
-				}
+				CatalogueImage(colorScheme == .dark ? wallpaper.darkAsset ?? wallpaper.asset : wallpaper.asset)
+					.clipShape(.rect(cornerRadius: 10, style: .continuous))
 			}
 		}
+		.sheet(isPresented: $isShowing) {
+			WallpapersSheet(wallpapers: wallpapers)
+		}
+	}
+}
+
+private struct WallpapersSheet: View {
+	@State private var selected: Wallpaper?
+	let wallpapers: [Wallpaper]
+
+	var body: some View {
+		TwoColumnSheet(title: "Wallpapers") {
+			ForEach(wallpapers) { wallpaper in
+				WallpaperCard(wallpaper: wallpaper, subtitle: nil) { selected = wallpaper }
+			}
+		}
+		.wallpaperViewer($selected)
+	}
+}
+
+extension View {
+	/// Opens a wallpaper over the whole screen, or in a sheet on the Mac.
+	func wallpaperViewer(_ selected: Binding<Wallpaper?>) -> some View {
 		#if os(iOS)
-		.fullScreenCover(item: $selected) { wallpaper in
-			WallpaperViewer(wallpaper: wallpaper)
-		}
+			fullScreenCover(item: selected) { wallpaper in
+				WallpaperViewer(wallpaper: wallpaper)
+					.hidesTabBar()
+			}
 		#else
-		.sheet(item: $selected) { wallpaper in
-			WallpaperViewer(wallpaper: wallpaper)
-				.frame(minWidth: 720, idealWidth: 960, minHeight: 540, idealHeight: 720)
-		}
+			sheet(item: selected) { wallpaper in
+				WallpaperViewer(wallpaper: wallpaper)
+					.frame(minWidth: 720, idealWidth: 960, minHeight: 540, idealHeight: 720)
+			}
 		#endif
 	}
 }
@@ -130,6 +156,11 @@ struct WallpaperViewer: View {
 	@State private var showsControls = true
 	@State private var saveMessage: String?
 
+	/// A wallpaper for this kind of device fills the screen, as it would when it's set. Any other shows whole.
+	private var fillsScreen: Bool {
+		catalogue.deviceCategories(for: wallpaper).contains(CurrentDevice.category)
+	}
+
 	private var activeAsset: String {
 		if showsDark, let dark = wallpaper.darkAsset {
 			return dark
@@ -137,43 +168,37 @@ struct WallpaperViewer: View {
 		return wallpaper.asset
 	}
 
-	private var subtitle: String {
-		let systemNames = wallpaper.systemIDs.compactMap { catalogue.system($0)?.title }
-		let deviceNames = wallpaper.deviceIDs.compactMap { catalogue.device($0)?.name }
-		let combined = systemNames + deviceNames
-		if combined.count <= 3 {
-			return combined.joined(separator: " · ")
-		}
-		return combined.prefix(2).joined(separator: " · ") + " +\(combined.count - 2) more"
-	}
-
 	var body: some View {
 		ZStack {
 			Color.black.ignoresSafeArea()
 
-			CatalogueImage(asset: activeAsset, quality: .original) {
-				ProgressView()
-					.tint(.white)
-					.accessibilityLabel("Loading wallpaper")
-			}
-			.frame(maxWidth: .infinity, maxHeight: .infinity)
-			.ignoresSafeArea()
-			.contentShape(.rect)
-			.onTapGesture {
-				withAnimation(.easeInOut(duration: 0.2)) {
-					showsControls.toggle()
+			Color.clear
+				.overlay {
+					CatalogueImage(asset: activeAsset, quality: .original, contentMode: fillsScreen ? .fill : .fit) {
+						ProgressView()
+							.tint(.white)
+							.accessibilityLabel("Loading wallpaper")
+					}
 				}
-			}
+				.clipped()
+				.ignoresSafeArea()
+				.contentShape(.rect)
+				.onTapGesture {
+					withAnimation(.easeInOut(duration: 0.2)) {
+						showsControls.toggle()
+					}
+				}
 
-			if showsControls {
-				VStack {
-					topBar
-					Spacer()
-					bottomBar
-				}
-				.padding(20)
-				.transition(.opacity)
+			// Always there, so hiding runs the same fade as showing.
+			VStack {
+				topBar
+				Spacer()
+				bottomBar
 			}
+			.padding(20)
+			.opacity(showsControls ? 1 : 0)
+			.allowsHitTesting(showsControls)
+			.accessibilityHidden(!showsControls)
 
 			if let saveMessage {
 				VStack {
@@ -183,13 +208,14 @@ struct WallpaperViewer: View {
 						.foregroundStyle(.white)
 						.padding(.horizontal, 16)
 						.padding(.vertical, 10)
-						.background(.ultraThinMaterial, in: Capsule())
-						.environment(\.colorScheme, .dark)
+						.glassEffect(.clear.interactive(), in: .capsule)
 						.padding(.bottom, 96)
 				}
 				.transition(.opacity)
 			}
 		}
+		// White symbols and text on glass that stays dark, whatever the app's appearance.
+		.environment(\.colorScheme, .dark)
 		.onAppear {
 			showsDark = colorScheme == .dark && wallpaper.hasDarkVariant
 		}
@@ -200,21 +226,12 @@ struct WallpaperViewer: View {
 
 	private var topBar: some View {
 		HStack(alignment: .center, spacing: 12) {
-			VStack(alignment: .leading, spacing: 2) {
-				Text(wallpaper.name)
-					.font(.headline)
-					.foregroundStyle(.white)
-				if !subtitle.isEmpty {
-					Text(subtitle)
-						.font(.caption)
-						.foregroundStyle(.white.opacity(0.8))
-						.lineLimit(2)
-				}
-			}
-			.padding(.horizontal, 14)
-			.padding(.vertical, 8)
-			.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-			.environment(\.colorScheme, .dark)
+			Text(wallpaper.name)
+				.font(.headline)
+				.foregroundStyle(.white)
+				.padding(.horizontal, 16)
+				.padding(.vertical, 10)
+				.glassEffect(.clear, in: .capsule)
 
 			Spacer()
 
@@ -229,8 +246,7 @@ struct WallpaperViewer: View {
 						.foregroundStyle(.white)
 						.padding(.horizontal, 12)
 						.padding(.vertical, 8)
-						.background(.ultraThinMaterial, in: Capsule())
-						.environment(\.colorScheme, .dark)
+						.glassEffect(.clear.interactive(), in: .capsule)
 				}
 				.buttonStyle(.plain)
 			}
@@ -242,8 +258,7 @@ struct WallpaperViewer: View {
 					.font(.body.weight(.semibold))
 					.foregroundStyle(.white)
 					.frame(width: 36, height: 36)
-					.background(.ultraThinMaterial, in: Circle())
-					.environment(\.colorScheme, .dark)
+					.glassEffect(.clear.interactive(), in: .circle)
 			}
 			.buttonStyle(.plain)
 			.accessibilityLabel("Close")
@@ -260,8 +275,7 @@ struct WallpaperViewer: View {
 					.foregroundStyle(.white)
 					.padding(.horizontal, 18)
 					.padding(.vertical, 11)
-					.background(.ultraThinMaterial, in: Capsule())
-					.environment(\.colorScheme, .dark)
+					.glassEffect(.clear.interactive(), in: .capsule)
 			}
 			.buttonStyle(.plain)
 
@@ -274,8 +288,7 @@ struct WallpaperViewer: View {
 					.foregroundStyle(.white)
 					.padding(.horizontal, 18)
 					.padding(.vertical, 11)
-					.background(.ultraThinMaterial, in: Capsule())
-					.environment(\.colorScheme, .dark)
+					.glassEffect(.clear.interactive(), in: .capsule)
 			}
 			.buttonStyle(.plain)
 		}

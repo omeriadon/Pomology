@@ -23,7 +23,7 @@ nonisolated enum LifecycleStatus: String, CaseIterable, Codable, Sendable {
 
 	var title: String {
 		switch self {
-			case .comingSoon: "Coming Soon"
+			case .comingSoon: "Announced"
 			case .onSale: "On Sale"
 			case .refurbished: "Refurbished by Apple"
 			case .supported: "Supported"

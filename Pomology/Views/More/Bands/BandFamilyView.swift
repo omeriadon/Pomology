@@ -95,6 +95,7 @@ struct BandFamilyView: View {
 		}
 		.sheet(item: $selected) { band in
 			BandDetail(band: band)
+				.hidesTabBar()
 		}
 		.onAppear {
 			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {

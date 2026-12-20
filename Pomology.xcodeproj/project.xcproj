@@ -25,6 +25,12 @@
       },
     }, {
       "kind": "remote",
+      "repository": "https://github.com/mrkai77/Haze",
+      "version": {
+        "branch": "main",
+      },
+    }, {
+      "kind": "remote",
       "repository": "https://github.com/ordo-one/FuzzyMatch",
       "version": {
         "up-to-next-major-version": "1.4.0",
@@ -128,6 +134,10 @@
         }, {
           "package": "FuzzyMatch",
           "product-name": "FuzzyMatch",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Haze",
+          "product-name": "Haze",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Portal",

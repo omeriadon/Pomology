@@ -33,7 +33,7 @@ struct CollectionView: View {
 				#endif
 			}
 		}
-		.sheet(item: $shownBand) { BandDetail(band: $0) }
+		.sheet(item: $shownBand) { BandDetail(band: $0).hidesTabBar() }
 		.toolbarTitleDisplayMode(.inline)
 		.fontDesign(.monospaced)
 		.haptic(.selection, trigger: section)

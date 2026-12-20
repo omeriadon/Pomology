@@ -1,4 +1,5 @@
 import Defaults
+import SwiftData
 import SwiftUI
 
 struct CompareView: View {
@@ -28,6 +29,8 @@ struct CompareView: View {
 
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
+	@Environment(\.modelContext) private var context
+	@Query private var comparisons: [SavedComparison]
 	@Default(.units) private var units
 	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.differencesOnly) private var differencesOnly
@@ -59,7 +62,13 @@ struct CompareView: View {
 		}
 		.sheet(item: $sheet) { shown in
 			sheetContent(shown, devices: devices)
+				.hidesTabBar()
 		}
+		// ⌘S in the menu bar, for the same comparison as the save button.
+		.focusedSceneValue(\.saveComparison, devices.count >= 2 ? SaveComparisonCommand(
+			isSaved: comparisons.contains { $0.matches(devices.map(\.id), in: category) },
+			perform: { sheet = .save }
+		) : nil)
 	}
 
 	@ViewBuilder private func sheetContent(_ shown: CompareSheet, devices: [Device]) -> some View {
@@ -80,7 +89,12 @@ struct CompareView: View {
 	}
 
 	private func comparison(_ devices: [Device]) -> some View {
-		let all = lines(for: devices)
+		let everything = lines(for: devices)
+		// Only a saved comparison hides specs, and changing the devices makes it a different comparison, so everything shows again.
+		let saved = comparisons.filter { $0.matches(devices.map(\.id), in: category) }
+		let hiddenKeys = Set(saved.flatMap(\.hiddenSpecs))
+		let all = everything.filter { !hiddenKeys.contains($0.property.key) }
+		let hiddenList = hiddenProperties(in: everything, hiddenKeys: hiddenKeys)
 		let matching = differencesOnly ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { showsAdvanced || $0.property.level == .simple }
 		let hiddenCount = all.filter { $0.isDifferent && $0.property.level == .advanced }.count
@@ -96,6 +110,9 @@ struct CompareView: View {
 		return ScrollView {
 			LazyVStack(alignment: .leading, spacing: 26, pinnedViews: .sectionHeaders) {
 				Section {
+					if !hiddenList.isEmpty {
+						hiddenSpecsMenu(hiddenList, saved: saved)
+					}
 					if !tokens.isEmpty, filtered.isEmpty {
 						ContentUnavailableView.search(text: compareSearch)
 							.padding(.top, 24)
@@ -110,6 +127,13 @@ struct CompareView: View {
 										.accessibilityAddTraits(.isHeader)
 									ForEach(lines) { line in
 										lineView(line, devices: devices)
+											.contextMenu {
+												if !saved.isEmpty {
+													Button("Hide Spec", systemImage: "eye.slash") {
+														hide(line.property.key, in: saved)
+													}
+												}
+											}
 										if line.id != lines.last?.id { Divider() }
 									}
 								}
@@ -134,10 +158,52 @@ struct CompareView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.sheet(isPresented: $isSharing) {
 			ShareCardSheet(title: devices.map(\.name).joined(separator: " vs ")) { style, _ in
-				CompareShareCard(devices: devices, style: style, catalogue: catalogue, formatter: formatter)
+				CompareShareCard(devices: devices, style: style, catalogue: catalogue, formatter: formatter, hiddenSpecs: hiddenKeys)
 			}
 			.shareCardZoom("compare.share", in: sheets)
 		}
+	}
+
+	/// The properties hidden in this comparison that its devices have, in the app's order.
+	private func hiddenProperties(in lines: [Line], hiddenKeys: Set<String>) -> [Property] {
+		var seen = Set<String>()
+		return lines.map(\.property).filter { hiddenKeys.contains($0.key) && seen.insert($0.key).inserted }
+	}
+
+	/// Always reachable while anything is hidden, so a comparison is never left empty with no way back.
+	private func hiddenSpecsMenu(_ properties: [Property], saved: [SavedComparison]) -> some View {
+		Menu {
+			ForEach(properties) { property in
+				Button("Show \(property.label)", systemImage: "eye") {
+					show([property.key], in: saved)
+				}
+			}
+			Divider()
+			Button("Show All Hidden Specs", systemImage: "eye") {
+				show(nil, in: saved)
+			}
+		} label: {
+			Label(properties.count == 1 ? "1 hidden spec" : "\(properties.count) hidden specs", systemImage: "eye.slash")
+				.frame(maxWidth: .infinity)
+		}
+		.accessibilityLabel(properties.count == 1 ? "1 spec hidden in this comparison" : "\(properties.count) specs hidden in this comparison")
+		.accessibilityHint("Shows them again")
+	}
+
+	/// Every saved copy changes together, as iCloud can leave two.
+	private func hide(_ key: String, in saved: [SavedComparison]) {
+		for comparison in saved where !comparison.hiddenSpecs.contains(key) {
+			comparison.hiddenSpecs.append(key)
+		}
+		try? context.save()
+	}
+
+	/// With no keys, brings back everything hidden in this comparison.
+	private func show(_ keys: [String]?, in saved: [SavedComparison]) {
+		for comparison in saved {
+			comparison.hiddenSpecs = keys.map { keys in comparison.hiddenSpecs.filter { !keys.contains($0) } } ?? []
+		}
+		try? context.save()
 	}
 
 	private func deviceHeader(_ devices: [Device]) -> some View {

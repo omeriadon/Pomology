@@ -27,9 +27,7 @@ struct SystemView: View {
 				header
 
 				if !wallpapers.isEmpty {
-					titled("Wallpapers") {
-						WallpaperSectionGrid(wallpapers: wallpapers)
-					}
+					WallpapersButton(wallpapers: wallpapers)
 				}
 
 				if !equivalents.isEmpty {

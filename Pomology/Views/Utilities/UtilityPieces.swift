@@ -25,6 +25,7 @@ struct DevicePickerRow: View {
 		.buttonStyle(.plain)
 		.sheet(isPresented: $isPicking) {
 			DevicePickerSheet(devices: devices, selection: $device)
+				.hidesTabBar()
 		}
 	}
 }

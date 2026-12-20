@@ -235,6 +235,8 @@ struct PartView: View {
 							Text(part.summary)
 								.fontDesign(.serif)
 								.lineSpacing(4)
+							let _ = CatalogueStore.shared.state?.modelIndex
+							ModelViewerCard(part: part)
 							gallery
 							details
 						}
@@ -249,12 +251,6 @@ struct PartView: View {
 			}
 		}
 		.toolbar {
-			let _ = CatalogueStore.shared.state?.modelIndex
-			if !CatalogueModels.options(for: part).isEmpty {
-				ToolbarItem(placement: .primaryAction) {
-					ModelViewerButton(part: part)
-				}
-			}
 			if part.isAccessory, part.type != .band {
 				ToolbarItemGroup(placement: .primaryAction) {
 					OwnActions(item: part)
