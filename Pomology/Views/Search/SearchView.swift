@@ -1,5 +1,4 @@
 import ColorfulX
-import SwiftData
 import SwiftUI
 
 /// Search across the whole catalogue: devices, chips and accessories, software, events, betas and the glossary.
@@ -44,7 +43,7 @@ struct SearchView: View {
 				if !results.devices.isEmpty {
 					Section("Devices") {
 						ForEach(results.devices) { device in
-							DeviceListRow(entry: DeviceEntry(variants: [device]))
+							HubDeviceRow(entry: DeviceEntry(variants: [device]))
 						}
 					}
 				}
@@ -66,7 +65,7 @@ struct SearchView: View {
 					Section("Software") {
 						ForEach(results.systems) { system in
 							RouteLink(route: .system(system.id)) {
-								CatalogueRow(title: system.title) { SystemIcon(system: system, size: $0) }
+								HubRow(title: system.title) { SystemIcon(system: system, size: $0) }
 							}
 						}
 					}
@@ -106,7 +105,6 @@ struct SearchView: View {
 		#else
 		.listStyle(.inset)
 		#endif
-		.environment(\.compactRows, true)
 		.scrollContentBackground(query.isEmpty ? .hidden : .automatic)
 		.background {
 			if query.isEmpty {
@@ -142,7 +140,7 @@ struct SearchView: View {
 		if let throwback = content.throwback {
 			Section("On This Day") {
 				RouteLink(route: throwback.route) {
-					CatalogueRow(title: throwback.title, detail: "\(throwback.verb) \(throwback.yearsAgoText)") { size in
+					HubRow(title: throwback.title, detail: "\(throwback.verb) \(throwback.yearsAgoText)") { size in
 						throwbackArt(throwback, size: size)
 					}
 				}
@@ -161,7 +159,7 @@ struct SearchView: View {
 			Section {
 				ForEach(content.events) { event in
 					// The card is the whole row, with no insets or arrow taking width from it.
-					RouteLink(route: .event(event.id), insets: EdgeInsets()) {
+					RouteLink(route: .event(event.id), insets: EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)) {
 						EventCard(event: event)
 					}
 					.navigationLinkIndicatorVisibility(.hidden)
@@ -175,21 +173,21 @@ struct SearchView: View {
 		if let event = content.latestEvent {
 			Section("Latest Event") {
 				RouteLink(route: .event(event.id)) {
-					CatalogueRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
+					HubRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
 						Image(AppTab.eventsSymbol)
 					}
 				}
 			}
 			Section("Latest Devices") {
 				ForEach(DeviceEntry.rows(for: content.latestDevices, combine: true, currentDeviceID: nil)) { entry in
-					DeviceListRow(entry: entry)
+					HubDeviceRow(entry: entry)
 				}
 			}
 		}
 		if !content.announced.isEmpty {
 			Section("Announced, Not on Sale Yet") {
 				ForEach(content.announced) { device in
-					DeviceListRow(entry: DeviceEntry(variants: [device]))
+					HubDeviceRow(entry: DeviceEntry(variants: [device]))
 				}
 			}
 		}
@@ -206,7 +204,7 @@ struct SearchView: View {
 					}
 					.frame(maxWidth: .infinity, alignment: .leading)
 					.contentShape(.rect)
-					.padding(.vertical, 6)
+					.padding(.vertical, 13)
 				}
 			}
 		}
@@ -221,11 +219,11 @@ struct SearchView: View {
 						.foregroundStyle(.secondary)
 						.frame(width: 24)
 
-					VStack(alignment: .leading) {
+					VStack(alignment: .leading, spacing: 11) {
 						Text(platform.id.rawValue)
 							.font(.subheadline.weight(.semibold))
 
-						VStack {
+						VStack(alignment: .leading, spacing: 4) {
 							if let latest = platform.latest {
 								Text(latest.text)
 							}
@@ -237,6 +235,7 @@ struct SearchView: View {
 						.font(.caption)
 					}
 				}
+				.padding(.vertical, 8)
 				.contentShape(.rect)
 			}
 		}
@@ -258,7 +257,7 @@ struct SearchView: View {
 
 	private func row(_ route: Route, title: String, detail: String? = nil, @ViewBuilder art: @escaping () -> some View) -> some View {
 		RouteLink(route: route) {
-			CatalogueRow(title: title, detail: detail) { _ in art() }
+			HubRow(title: title, detail: detail) { _ in art() }
 		}
 	}
 
@@ -294,14 +293,4 @@ struct SearchView: View {
 			terms = first(catalogue.glossary.flatMap(\.terms)) { "\($0.term) \($0.aka ?? "")" }
 		}
 	}
-}
-
-#Preview("TEMP hub") {
-	NavigationStack {
-		SearchView()
-	}
-	.environment(Browser())
-	.environment(SavedLibrary(context: PomologyStore.container.mainContext))
-	.preferredColorScheme(.dark)
-	.frame(width: 500, height: 1100)
 }

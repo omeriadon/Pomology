@@ -15,7 +15,12 @@
 	/// the same view the system's bar uses. It isn't App Store safe.
 	final class LensTabBar: UIView {
 		static let height: CGFloat = 62
+		/// The height once condensed, when a page is scrolled down. The bar's own frame stays the same, so the room for it doesn't change.
+		static let condensedHeight: CGFloat = 50
 		private static let spacing: CGFloat = 8
+
+		/// Whether the bar is shrunk to icons. It shrinks onto its bottom edge.
+		private(set) var isCondensed = false
 
 		/// A button was picked, by a tap or by letting go of a drag over it.
 		var onSelect: ((String) -> Void)?
@@ -52,6 +57,24 @@
 			trailing.update([last], selected: nil, animated: animated)
 		}
 
+		/// Shrinks the bar to its condensed height, or grows it back. Inside an animation block, it animates.
+		func setCondensed(_ condensed: Bool, animated: Bool) {
+			guard condensed != isCondensed else { return }
+			isCondensed = condensed
+			let apply = {
+				for group in [self.leading, self.middle, self.trailing] {
+					group.setCondensed(condensed)
+				}
+				self.setNeedsLayout()
+				self.layoutIfNeeded()
+			}
+			if animated, window != nil {
+				UIView.animate(springDuration: 0.4, bounce: 0.1, options: [.beginFromCurrentState, .allowUserInteraction], animations: apply)
+			} else {
+				apply()
+			}
+		}
+
 		/// The image of one button, for one that's animated frame by frame.
 		func setImage(_ image: UIImage, for id: String) {
 			for group in [leading, middle, trailing] {
@@ -62,10 +85,12 @@
 		override func layoutSubviews() {
 			super.layoutSubviews()
 			container.frame = bounds
-			let side = bounds.height
-			leading.frame = CGRect(x: 0, y: 0, width: side, height: side)
-			trailing.frame = CGRect(x: bounds.width - side, y: 0, width: side, height: side)
-			middle.frame = CGRect(x: side + Self.spacing, y: 0, width: max(bounds.width - 2 * (side + Self.spacing), 0), height: side)
+			// Condensed, the shapes shrink onto the bottom edge, so the bar's bottom stays where it was.
+			let side = isCondensed ? Self.condensedHeight : bounds.height
+			let top = bounds.height - side
+			leading.frame = CGRect(x: 0, y: top, width: side, height: side)
+			trailing.frame = CGRect(x: bounds.width - side, y: top, width: side, height: side)
+			middle.frame = CGRect(x: side + Self.spacing, y: top, width: max(bounds.width - 2 * (side + Self.spacing), 0), height: side)
 		}
 
 		/// Touches between the shapes go through to the page. A lifted lens sits above the shapes, so it can't block them.
@@ -202,6 +227,16 @@
 					button.activate = isTinted ? nil : { [weak self] in self?.onSelect?(item.id) }
 				}
 			}
+		}
+
+		/// Fades the titles out and centres the icons, for a condensed bar.
+		func setCondensed(_ condensed: Bool) {
+			for content in [plain, tinted] {
+				for case let button as LensTabBarButton in content.subviews {
+					button.isCondensed = condensed
+				}
+			}
+			setNeedsLayout()
 		}
 
 		func setImage(_ image: UIImage, for id: String) {
@@ -366,6 +401,13 @@
 		private let label = UILabel()
 		private let isTinted: Bool
 		var activate: (() -> Void)?
+		/// The title fades out and the icon centres. Set inside an animation block, it animates.
+		var isCondensed = false {
+			didSet {
+				label.alpha = isCondensed ? 0 : 1
+				setNeedsLayout()
+			}
+		}
 
 		init(isTinted: Bool) {
 			self.isTinted = isTinted
@@ -416,7 +458,7 @@
 
 		override func layoutSubviews() {
 			super.layoutSubviews()
-			if label.isHidden {
+			if label.isHidden || isCondensed {
 				imageView.frame = bounds
 			} else {
 				imageView.frame = CGRect(x: 0, y: 5, width: bounds.width, height: 29)

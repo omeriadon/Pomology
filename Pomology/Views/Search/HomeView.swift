@@ -125,10 +125,20 @@ struct HomeContent {
 
 		announced = catalogue.devices.filter { catalogue.status(of: $0, on: date) == .comingSoon }
 
-		let terms = catalogue.glossary.flatMap(\.terms)
-		if !terms.isEmpty {
-			term = terms[Self.stableHash("glossary \(today)") % terms.count]
+		if let list = catalogue.wordOfTheDay, !list.terms.isEmpty, let days = Self.days(since: list.start, until: date) {
+			// Walk on from today's place past any name that isn't in the glossary, so a stale list still shows a term.
+			let count = list.terms.count
+			let index = ((days % count) + count) % count
+			term = (0 ..< count).lazy.compactMap { catalogue.glossaryTerm(list.terms[(index + $0) % count]) }.first
 		}
+	}
+
+	/// How many days after `start` the date falls, counting the person's calendar days. Negative before the start.
+	private static func days(since start: String, until date: Date) -> Int? {
+		let parts = start.split(separator: "-").compactMap { Int($0) }
+		let calendar = Calendar.current
+		guard parts.count == 3, let first = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return nil }
+		return calendar.dateComponents([.day], from: first, to: calendar.startOfDay(for: date)).day
 	}
 
 	/// One real date from an earlier year that falls on today's day and month, chosen by the day.

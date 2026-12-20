@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -63,7 +63,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 	const byID = new Map<string, Json>();
 	for (const [path, f] of entries) {
-		if (f.kind === "properties") continue;
+		if (f.kind === "properties" || f.kind === "wordOfTheDay") continue;
 		if (byID.has(f.id)) errors.push(`${path}: id "${f.id}" is already used`);
 		if (basename(path, ".json") !== f.id) errors.push(`${path}: file name must match id "${f.id}"`);
 		byID.set(f.id, f);
@@ -72,8 +72,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	for (const [path, f] of entries) {
 		if (f.kind === "properties") continue;
 
-		// A glossary page has no sources, so checkGlossary covers it.
-		if (f.kind === "glossary") continue;
+		// A glossary page has no sources, so checkGlossary covers it. The word of the day list is checked by checkWordOfTheDay.
+		if (f.kind === "glossary" || f.kind === "wordOfTheDay") continue;
 
 		// Wallpaper collections have no sources, so checkWallpapers covers them.
 		if (f.kind === "wallpaperCollection") continue;
@@ -219,6 +219,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkEvents(entries, byID, errors);
 	checkBetas(entries, byID, errors);
 	checkGlossary(entries, errors);
+	checkWordOfTheDay(entries, errors, warnings);
 	checkWallpapers(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
@@ -733,6 +734,22 @@ function checkVariantGroups(entries: [string, Json][], errors: string[]) {
 const sortKey = (term: string) => term.toLowerCase().replace(/-/g, " ").replace(/[^a-z0-9 ]/g, "");
 
 /** Each page's terms are in order and start with the page's letter, no term repeats, and the spelling is Australian. */
+/** The word of the day lists each glossary term once. A term added to the glossary but not yet listed is a warning: rerun Tools/build_word_of_the_day.py. */
+function checkWordOfTheDay(entries: [string, Json][], errors: string[], warnings: string[]) {
+	const lists = entries.filter(([, f]) => f.kind === "wordOfTheDay");
+	if (lists.length > 1) errors.push("There must be only one word of the day list");
+	const glossary = new Set(entries.filter(([, f]) => f.kind === "glossary").flatMap(([, f]) => f.terms.map((t: Json) => t.term)));
+	const listed = new Set<string>();
+	for (const [path, f] of lists) {
+		for (const term of f.terms) {
+			if (!glossary.has(term)) errors.push(`${path}: "${term}" isn't a glossary term`);
+			listed.add(term);
+		}
+		const missing = [...glossary].filter((term) => !listed.has(term));
+		if (missing.length) warnings.push(`${path}: ${missing.length} glossary term${missing.length === 1 ? " isn't" : "s aren't"} in the word of the day yet, so run Tools/build_word_of_the_day.py`);
+	}
+}
+
 function checkGlossary(entries: [string, Json][], errors: string[]) {
 	const seen = new Map<string, string>();
 	const american = /\b(colors?|colored|optimiz\w*|organiz\w*|customiz\w*|personaliz\w*|centers?|aluminum|gray|behavior|favorite|realiz\w*|recogniz\w*|stabiliz\w*|synchroniz\w*|minimiz\w*|maximiz\w*|summariz\w*|analyz\w*|defense|catalog)\b/i;

@@ -25,7 +25,7 @@ struct CheckCatalogue {
 		}
 		for file in contents.unknown where relative(file, to: root).hasPrefix("Assets/Data/") {
 			let path = relative(file, to: root)
-			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, confirmedEvent, upcomingEvent, betaTimeline or glossary")
+			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, confirmedEvent, upcomingEvent, betaTimeline, glossary or wordOfTheDay")
 		}
 		errors += duplicates(in: contents.devices, id: \.id, name: \.name)
 		errors += duplicates(in: contents.parts.values.sorted { $0.id < $1.id }, id: \.id, name: \.name)

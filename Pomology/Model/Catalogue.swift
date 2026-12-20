@@ -36,6 +36,8 @@ nonisolated struct Catalogue: Sendable {
 	let betaTimelines: [BetaTimeline]
 	/// The glossary, A to Z with numbers first.
 	let glossary: [GlossaryPage]
+	/// The order the glossary terms come up as the word of the day, if the list has been published.
+	let wordOfTheDay: WordOfTheDay?
 	/// Deduplicated stock wallpapers, grouped by platform/device family.
 	let wallpaperCollections: [WallpaperCollection]
 	/// All unique wallpapers across every collection.
@@ -97,6 +99,7 @@ nonisolated struct Catalogue: Sendable {
 			(platforms.firstIndex(of: $0.platform)!, -$0.major, -$0.minor) < (platforms.firstIndex(of: $1.platform)!, -$1.major, -$1.minor)
 		}
 		glossary = contents.glossary.sorted { $0.letter < $1.letter }
+		wordOfTheDay = contents.wordOfTheDay
 		let groupOrder = Wallpaper.Group.allCases
 		wallpaperCollections = contents.wallpaperCollections.sorted {
 			(groupOrder.firstIndex(of: $0.group) ?? 0) < (groupOrder.firstIndex(of: $1.group) ?? 0)

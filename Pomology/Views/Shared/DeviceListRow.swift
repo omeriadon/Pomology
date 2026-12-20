@@ -51,7 +51,6 @@ struct DeviceEntry: Identifiable {
 /// It has the standard artwork and title, saved marks, a link to the device, swipe actions and a context menu.
 struct DeviceListRow: View {
 	@Environment(\.catalogue) private var catalogue
-	@Environment(Browser.self) private var browser
 	@Environment(SavedLibrary.self) private var saved
 	let entry: DeviceEntry
 	/// Set where the row picks a device in a sidebar. Otherwise the row links to the device's page.
@@ -79,19 +78,33 @@ struct DeviceListRow: View {
 				RouteLink(route: route) { row }
 			}
 		}
-		.swipeActions(edge: .trailing) {
-			Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
-				saved.toggleBookmark(for: device)
-			}
-			.tint(.orange)
-		}
-		.swipeActions(edge: .leading) {
-			let isCompared = browser.isCompared(device)
-			Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
-				.tint(.blue)
-				.disabled(!browser.canCompareMore(for: device) && !isCompared)
-		}
-		.contextMenu { DeviceActions(device: device, variants: entry.isCombined ? entry.variants : []) }
+		.modifier(DeviceRowActions(entry: entry))
 		.pickable(route, enabled: selectable)
+	}
+}
+
+/// The swipes and context menu every device row offers.
+struct DeviceRowActions: ViewModifier {
+	@Environment(Browser.self) private var browser
+	@Environment(SavedLibrary.self) private var saved
+	let entry: DeviceEntry
+
+	func body(content: Content) -> some View {
+		let device = entry.primary
+		let isBookmarked = entry.variants.contains { saved.isBookmarked($0) }
+		content
+			.swipeActions(edge: .trailing) {
+				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
+					saved.toggleBookmark(for: device)
+				}
+				.tint(.orange)
+			}
+			.swipeActions(edge: .leading) {
+				let isCompared = browser.isCompared(device)
+				Button("Compare", systemImage: "square.split.2x1") { browser.toggleCompared(device) }
+					.tint(.blue)
+					.disabled(!browser.canCompareMore(for: device) && !isCompared)
+			}
+			.contextMenu { DeviceActions(device: device, variants: entry.isCombined ? entry.variants : []) }
 	}
 }

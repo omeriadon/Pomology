@@ -188,8 +188,17 @@ struct TabScreen: View {
 		}
 	}
 
-	@MainActor final class TabBarCoordinator: NSObject, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate {
+	@MainActor final class TabBarCoordinator: NSObject, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate, UIGestureRecognizerDelegate {
 		static let allIdentifier = "all"
+
+		/// Sees every touch in the window without taking any, so the bar can find the scroll view being dragged.
+		private var scrollWatch: UIPanGestureRecognizer?
+		/// The vertical scroll view the bar follows, and where it was last seen. Only one is watched at a time.
+		private weak var followed: UIScrollView?
+		private var followObservation: NSKeyValueObservation?
+		private var followedOffset: CGFloat = 0
+		/// The tab the bar was last shown for, so a new tab starts with the bar open.
+		private var shownTab: AppTab?
 
 		let browser: Browser
 		var catalogue: Catalogue
@@ -354,6 +363,11 @@ struct TabScreen: View {
 			}
 			disconnectSystemBar(of: controller)
 
+			if shownTab != browser.tab {
+				shownTab = browser.tab
+				bar.setCondensed(false, animated: true)
+			}
+
 			let isEditing = isPanelOpen && browser.customisesAll
 			// All shows it's open with its chevron, so no tab is selected under its sheet.
 			let selected: String? = if isEditing {
@@ -382,6 +396,9 @@ struct TabScreen: View {
 			dismissPanel()
 			chevronLink?.invalidate()
 			chevronLink = nil
+			if let scrollWatch { scrollWatch.view?.removeGestureRecognizer(scrollWatch) }
+			scrollWatch = nil
+			followObservation = nil
 			if let barScene { TabBarCovers.shared.watch(barScene, changed: nil) }
 			barHolder.removeFromSuperview()
 			lowerWindow?.isHidden = true
@@ -408,6 +425,7 @@ struct TabScreen: View {
 			// Not its frame, which means nothing while it's slid down.
 			barHolder.bounds = CGRect(origin: .zero, size: host.bounds.size)
 			barHolder.center = CGPoint(x: host.bounds.midX, y: host.bounds.midY)
+			watchScreenTouches(in: window)
 			// Where the system floats its own bar.
 			let safe = window.safeAreaInsets
 			// The same gap below as at the sides, so the bar sits evenly in the screen.
@@ -417,6 +435,57 @@ struct TabScreen: View {
 			let barTop = host.bounds.height - bottomMargin - LensTabBar.height
 			bar.frame = CGRect(x: left, y: barTop, width: host.bounds.width - left - right, height: LensTabBar.height)
 			makeRoom(above: barTop, for: controller)
+		}
+
+		/// One pan over the whole window, which cancels nothing. A drag that starts on a page's scroll view makes that the
+		/// one the bar follows, so no screen or list has to report its scrolling.
+		private func watchScreenTouches(in window: UIWindow) {
+			guard scrollWatch == nil else { return }
+			let pan = UIPanGestureRecognizer(target: self, action: #selector(screenTouched(_:)))
+			pan.cancelsTouchesInView = false
+			pan.delegate = self
+			window.addGestureRecognizer(pan)
+			scrollWatch = pan
+		}
+
+		@objc private func screenTouched(_ pan: UIPanGestureRecognizer) {
+			guard pan.state == .began, let root = pan.view else { return }
+			var view = root.hitTest(pan.location(in: root), with: nil)
+			while let current = view {
+				// A carousel scrolls sideways and doesn't fill its height, so the bar follows the one that goes up and down.
+				if let scroll = current as? UIScrollView, scroll.contentSize.height > scroll.bounds.height + 1 {
+					follow(scroll)
+					return
+				}
+				view = current.superview
+			}
+		}
+
+		private func follow(_ scroll: UIScrollView) {
+			guard scroll !== followed else { return }
+			followed = scroll
+			followedOffset = scroll.contentOffset.y
+			followObservation = scroll.observe(\.contentOffset, options: [.new]) { [weak self] observed, _ in
+				MainActor.assumeIsolated { self?.scrolled(to: observed.contentOffset.y) }
+			}
+		}
+
+		/// Condenses the bar once the page is scrolled down past its top, and opens it again on the way up or back at
+		/// the top. The bar is only touched when its state changes, so scrolling costs one comparison a frame.
+		private func scrolled(to offset: CGFloat) {
+			guard let scroll = followed else { return }
+			let previous = followedOffset
+			followedOffset = offset
+			let top = -scroll.adjustedContentInset.top
+			if offset <= top + 8 || offset < previous - 0.5 {
+				bar.setCondensed(false, animated: true)
+			} else if offset > previous + 0.5, offset > top + 40 {
+				bar.setCondensed(true, animated: true)
+			}
+		}
+
+		func gestureRecognizer(_: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer) -> Bool {
+			true
 		}
 
 		/// Pages get the room a bar would take, measured to the top of ours. The system's bar counts for what it takes up

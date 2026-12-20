@@ -17,7 +17,7 @@ Each section hides itself when it has nothing to show, so the page never has emp
 2. **Upcoming betas.** Beta timelines that haven't shipped a public build yet (`isPredicted`), with the next expected step where the data has one.
 3. **Upcoming events.** The predicted and announced events from `upcomingEvents`, with their dates as written in the catalogue (for example "March 2027").
 4. **Announced, not on sale yet.** Devices whose lifecycle status is Announced, so they're shown but not yet buyable. There are none in the catalogue right now, so this section stays hidden until one appears.
-5. **Glossary word of the day.** One term per day, chosen by date so every visit that day shows the same term. Tapping it opens the term's page.
+5. **Glossary word of the day.** One term per day, taken from `Data/Glossary/word-of-the-day.json`: the first term is the word on its `start` date, then the next each day, wrapping round. Every visit that day shows the same term. Tapping it opens the term's page.
 
 ## Rules
 
@@ -36,5 +36,5 @@ Each section hides itself when it has nothing to show, so the page never has emp
 
 - The data is already in `Catalogue`: `devices`, `events`, `upcomingEvents`, `betaTimelines`, `glossary`, `systems`.
 - Date matching uses `CatalogueDates` so it respects the Australian date.
-- The daily picks are computed once per day and cached, so scrolling doesn't reshuffle them.
+- The word of the day is worked out from the date each time the hub is built, so scrolling doesn't change it. Run `Tools/build_word_of_the_day.py` after adding glossary terms; it adds them to the end of the list and keeps the order of the rest.
 - Photos come through `CatalogueImage` like every other list, with the same fallback symbols.
