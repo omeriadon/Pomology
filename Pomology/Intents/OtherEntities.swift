@@ -1,6 +1,7 @@
 import AppIntents
 import CoreSpotlight
 import Foundation
+import UniformTypeIdentifiers
 
 nonisolated func matches(_ text: String, _ query: String) -> Bool {
 	let tokens = query.split(whereSeparator: \.isWhitespace)
@@ -45,7 +46,10 @@ struct ChipEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, "chip", "processor"]
 		attributes.contentDescription = summary
 		return attributes
@@ -101,12 +105,19 @@ struct OperatingSystemEntity: IndexedEntity {
 	@EntityProperty(title: "Released", description: "The day Apple released it to the public, in Australia. Empty when the catalogue doesn't know.")
 	var released: Date?
 
+	private let photo: String?
+
 	var displayRepresentation: DisplayRepresentation {
-		DisplayRepresentation(title: "\(name)", subtitle: "\(platform)", image: .init(systemName: "gearshape.2"))
+		DisplayRepresentation(title: "\(name)", subtitle: "\(subtitle)", image: SpotlightThumbnail.image(for: photo, symbol: "gearshape.2"))
+	}
+
+	private var subtitle: String {
+		if let released { "Released \(released.formatted(date: .abbreviated, time: .omitted))" } else { "Operating system" }
 	}
 
 	init(_ system: OperatingSystem) {
 		id = system.id
+		photo = system.icon.asset
 		name = system.title
 		platform = system.platform.rawValue
 		version = system.key.number
@@ -115,8 +126,13 @@ struct OperatingSystemEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, platform, "\(platform) \(version)", "operating system", "software update"]
+		attributes.contentDescription = subtitle
+		attributes.thumbnailData = SpotlightThumbnail.data(for: photo)
 		return attributes
 	}
 }
@@ -168,16 +184,19 @@ struct EventEntity: IndexedEntity {
 	@EntityProperty(title: "Summary", description: "A short summary of what was or is expected to be announced.")
 	var summary: String?
 
+	private let photo: String?
+
 	var displayRepresentation: DisplayRepresentation {
 		DisplayRepresentation(
 			title: "\(title)",
 			subtitle: "\(isExpected ? "Expected " : "")\(dateText)",
-			image: .init(systemName: "calendar")
+			image: SpotlightThumbnail.image(for: photo, symbol: "calendar")
 		)
 	}
 
 	init(_ event: PastEvent) {
 		id = event.id
+		photo = event.invite?.asset
 		title = event.title
 		isExpected = false
 		dateText = CatalogueDates.title(event.day)
@@ -187,6 +206,7 @@ struct EventEntity: IndexedEntity {
 
 	init(_ event: ConfirmedEvent) {
 		id = event.id
+		photo = event.invite?.asset
 		title = event.title
 		isExpected = false
 		dateText = CatalogueDates.title(event.day)
@@ -196,6 +216,7 @@ struct EventEntity: IndexedEntity {
 
 	init(_ event: UpcomingEvent) {
 		id = event.id
+		photo = nil
 		title = event.title
 		isExpected = true
 		dateText = CatalogueDates.title(event.date)
@@ -214,9 +235,13 @@ struct EventEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = title
+		attributes.title = title
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [title, dateText, "Apple event", isExpected ? "expected" : "announced"]
 		attributes.contentDescription = summary
+		attributes.thumbnailData = SpotlightThumbnail.data(for: photo)
 		return attributes
 	}
 }
@@ -269,14 +294,16 @@ struct PartEntity: IndexedEntity {
 	var releaseDate: Date?
 
 	private let symbol: String
+	private let photo: String?
 
 	var displayRepresentation: DisplayRepresentation {
-		DisplayRepresentation(title: "\(name)", subtitle: "\(kind)", image: .init(systemName: symbol))
+		DisplayRepresentation(title: "\(name)", subtitle: "\(kind)", image: SpotlightThumbnail.image(for: photo, symbol: symbol))
 	}
 
 	init(_ part: Part) {
 		id = part.id
 		symbol = part.type.symbol
+		photo = part.imageAsset
 		name = part.name
 		kind = part.type.title
 		summary = part.summary
@@ -288,9 +315,13 @@ struct PartEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, kind, "Apple part", "accessory"]
 		attributes.contentDescription = summary
+		attributes.thumbnailData = SpotlightThumbnail.data(for: photo)
 		return attributes
 	}
 }
@@ -342,7 +373,11 @@ struct BetaTimelineEntity: IndexedEntity {
 	var isExpected: Bool
 
 	var displayRepresentation: DisplayRepresentation {
-		DisplayRepresentation(title: "\(name)", subtitle: "\(platform) beta", image: .init(systemName: "hammer"))
+		DisplayRepresentation(title: "\(name)", subtitle: "\(subtitle)", image: .init(systemName: "hammer"))
+	}
+
+	private var subtitle: String {
+		if let latestBuild { "Beta timeline · Latest: \(latestBuild)" } else { "Beta timeline · Expected" }
 	}
 
 	init(_ timeline: BetaTimeline) {
@@ -354,8 +389,12 @@ struct BetaTimelineEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, platform, "\(name) beta", "\(platform) beta", "beta"]
+		attributes.contentDescription = subtitle
 		return attributes
 	}
 }

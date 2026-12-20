@@ -32,7 +32,7 @@ struct CompareView: View {
 	@Environment(\.modelContext) private var context
 	@Query private var comparisons: [SavedComparison]
 	@Default(.units) private var units
-	@Default(.showsAdvanced) private var showsAdvanced
+	@SpecVisibilitySetting private var specVisibility
 	@Default(.differencesOnly) private var differencesOnly
 	@Default(.highlightsBetter) private var highlightsBetter
 	@Namespace private var sheets
@@ -96,8 +96,10 @@ struct CompareView: View {
 		let all = everything.filter { !hiddenKeys.contains($0.property.key) }
 		let hiddenList = hiddenProperties(in: everything, hiddenKeys: hiddenKeys)
 		let matching = differencesOnly ? all.filter(\.isDifferent) : all
-		let visible = matching.filter { showsAdvanced || $0.property.level == .simple }
-		let hiddenCount = all.filter { $0.isDifferent && $0.property.level == .advanced }.count
+		let visible = matching.filter { specVisibility.isVisible($0.property) }
+		let hiddenCount = all.filter {
+			$0.isDifferent && !specVisibility.isVisible($0.property) && !specVisibility.hiddenSpecs.contains($0.property.key)
+		}.count
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
 		let compareSearch = browser.compareSearch(for: category)
@@ -141,8 +143,13 @@ struct CompareView: View {
 								.padding(.horizontal, 12)
 							}
 						}
-						if !showsAdvanced, hiddenCount > 0 {
-							Button("\(hiddenCount) more differences in Advanced") { showsAdvanced = true }
+						if !specVisibility.showsAdvanced, hiddenCount > 0 {
+							Button("\(hiddenCount) more differences in Advanced") { $specVisibility.showsAdvanced.wrappedValue = true }
+								.frame(maxWidth: .infinity)
+						} else if filtered.isEmpty, !matching.isEmpty, tokens.isEmpty {
+							Text("All matching specs are hidden by your custom spec settings.")
+								.font(.subheadline)
+								.foregroundStyle(.secondary)
 								.frame(maxWidth: .infinity)
 						}
 					}
@@ -241,6 +248,14 @@ struct CompareView: View {
 				.matchedTransitionSource(id: "compare.share", in: sheets)
 				.help("Share a card of this comparison")
 				.accessibilityLabel("Share a card of this comparison")
+				ShareLink(item: DeepLink.compare(devices.map(\.id)).url) {
+					Label("Share Link", systemImage: "link")
+				}
+				.labelStyle(.iconOnly)
+				.buttonStyle(.plain)
+				.foregroundStyle(.secondary)
+				.help("Share a link to this comparison")
+				.accessibilityLabel("Share a link to this comparison")
 			}
 		}
 		.padding(12)

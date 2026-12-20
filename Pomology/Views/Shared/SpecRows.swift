@@ -5,44 +5,53 @@ import SwiftUI
 struct SpecRows: View {
 	/// Read once here, not by every row.
 	@Default(.units) private var units
-	@Default(.showsAdvanced) private var showsAdvanced
+	@SpecVisibilitySetting private var specVisibility
 	@State private var isExpanded = false
 	let rows: [SpecRow]
-	/// Shows the simple specs first and tucks the advanced ones behind a button, unless Show Advanced Specs is on.
+	/// Shows the visible specs first and tucks the rest behind a button.
 	var collapsesAdvanced = false
+	/// Collapses every row behind the button even when none are visible by default.
+	var collapsesWhenAllHidden = false
 
-	/// A section with nothing but advanced specs shows them all, so it never opens empty.
-	private var hiddenCount: Int {
-		guard collapsesAdvanced, !showsAdvanced, !isExpanded, rows.contains(where: { $0.property.level == .simple }) else { return 0 }
-		return rows.filter { $0.property.level == .advanced }.count
+	private var defaultVisibleRows: [SpecRow] {
+		let preferred = rows.filter { specVisibility.isVisible($0.property) }
+		if !preferred.isEmpty || collapsesWhenAllHidden || !collapsesAdvanced {
+			return preferred
+		}
+		// Parts pages often have only advanced specs, so keep non-hidden ones shown rather than opening empty.
+		return rows.filter { !specVisibility.hiddenSpecs.contains($0.property.key) }
 	}
 
-	private var canCollapse: Bool {
-		collapsesAdvanced && !showsAdvanced && rows.contains { $0.property.level == .simple } && rows.contains { $0.property.level == .advanced }
+	private var hiddenCount: Int {
+		guard collapsesAdvanced else { return 0 }
+		return rows.count - defaultVisibleRows.count
 	}
 
 	var body: some View {
-		let shown = hiddenCount > 0 ? rows.filter { $0.property.level == .simple } : rows
+		let hidden = hiddenCount
+		let shown = (hidden > 0 && !isExpanded) ? defaultVisibleRows : rows
 		let groups = shown.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
-		VStack(alignment: .leading, spacing: 18) {
-			ForEach(groups, id: \.self) { group in
-				VStack(alignment: .leading, spacing: 0) {
-					if let group {
-						Text(group).font(.headline).padding(.bottom, 4)
-					}
-					let groupRows = shown.filter { $0.group == group }
-					ForEach(groupRows) { row in
-						SpecRowView(row: row, units: units)
-						if row.id != groupRows.last?.id { Divider() }
+		if !shown.isEmpty || hidden > 0 {
+			VStack(alignment: .leading, spacing: 18) {
+				ForEach(groups, id: \.self) { group in
+					VStack(alignment: .leading, spacing: 0) {
+						if let group {
+							Text(group).font(.headline).padding(.bottom, 4)
+						}
+						let groupRows = shown.filter { $0.group == group }
+						ForEach(groupRows) { row in
+							SpecRowView(row: row, units: units)
+							if row.id != groupRows.last?.id { Divider() }
+						}
 					}
 				}
-			}
-			if canCollapse {
-				Button(isExpanded ? "Show Fewer" : "Show \(rows.filter { $0.property.level == .advanced }.count) More") {
-					withAnimation(.snappy) { isExpanded.toggle() }
+				if hidden > 0 {
+					Button(isExpanded ? "Show Fewer" : "Show \(hidden) More") {
+						withAnimation(.snappy) { isExpanded.toggle() }
+					}
+					.font(.subheadline)
+					.buttonStyle(.borderless)
 				}
-				.font(.subheadline)
-				.buttonStyle(.borderless)
 			}
 		}
 	}

@@ -24,50 +24,88 @@ enum AppBridge {
 	/// Set once by the app at launch.
 	static var browser: Browser?
 
-	static func open(_ route: Route) {
-		browser?.open(route, in: .bundled)
+	/// Opens a page the same way a `pomology://` link does, so the right tab is shown and the page is pushed onto it. Opening a `Route`
+	/// alone only sets the split view's detail, which doesn't show on iPhone.
+	static func open(_ link: DeepLink) {
+		browser?.open(link, in: .bundled)
 	}
 
 	/// Shows these devices side by side on the Compare screen. They have to be one kind of device, and at most `Browser.maximumCompared`.
 	static func compare(_ devices: [Device]) {
-		guard let browser, let category = devices.first?.deviceCategory else { return }
-		browser.clearCompared(for: category)
-		for device in devices.prefix(Browser.maximumCompared) where device.category == category.rawValue {
-			browser.toggleCompared(device)
-		}
-		browser.showDevices(category)
-		Defaults[.devicesMode] = .compare
+		browser?.compare(devices)
 	}
 }
 
 /// Puts the catalogue in Spotlight, so Siri can find devices, chips, parts, systems, events and betas by what they are.
 nonisolated enum CatalogueIndexer {
 	private static let versionKey = "spotlightIndexVersion"
+	private static let logger = Logger(subsystem: "Pomology", category: "Spotlight")
 
 	/// Indexes everything unless this build of the app already has. The data is in the app, so it only changes with a new build.
 	static func indexIfNeeded() async {
 		let version = currentVersion()
 		guard UserDefaults.standard.string(forKey: versionKey) != version else { return }
 		do {
-			try await indexAll()
+			let count = try await indexAll()
+			// Nothing downloaded yet means nothing was indexed, so don't mark it done. The next launch tries again.
+			guard count > 0 else { return }
 			UserDefaults.standard.set(version, forKey: versionKey)
 		} catch {
-			Logger(subsystem: "Pomology", category: "Spotlight").error("Couldn't index the catalogue: \(error)")
+			// indexAll has already logged each kind that failed and cleared the marker, so the next launch tries again.
+			logger.error("Couldn't finish indexing the catalogue: \(error)")
 		}
 	}
 
 	static let indexName = "Pomology"
 
-	static func indexAll() async throws {
+	/// Thrown after every kind has been tried, when one or more failed.
+	struct IncompleteIndex: Error, CustomStringConvertible {
+		let failed: [String]
+		var description: String { "failed to index \(failed.joined(separator: ", "))" }
+	}
+
+	/// Indexes every kind of entity, and one kind failing doesn't stop the rest. Returns how many entities were indexed. If any kind
+	/// failed, it throws after trying all of them, and clears the done marker so the next launch indexes again.
+	@discardableResult
+	static func indexAll() async throws -> Int {
 		let index = CSSearchableIndex(name: indexName)
 		let catalogue = Catalogue.bundled
-		try await index.indexAppEntities(catalogue.devices.map(DeviceEntity.init))
-		try await index.indexAppEntities(catalogue.parts(.chip).map(ChipEntity.init))
-		try await index.indexAppEntities(catalogue.systems.map(OperatingSystemEntity.init))
-		try await index.indexAppEntities(EventEntity.all(in: catalogue))
-		try await index.indexAppEntities(PartEntity.all(in: catalogue))
-		try await index.indexAppEntities(catalogue.betaTimelines.map(BetaTimelineEntity.init))
-		try await index.indexAppEntities(GlossaryTermEntity.all(in: catalogue))
+		var indexed = 0
+		var failed: [String] = []
+
+		func batch(_ name: String, _ entities: [some IndexedEntity]) async {
+			guard !entities.isEmpty else { return }
+			do {
+				try await index.indexAppEntities(entities)
+				indexed += entities.count
+			} catch {
+				logger.error("Couldn't index \(name): \(error)")
+				failed.append(name)
+			}
+		}
+
+		await SpotlightThumbnail.download(
+			catalogue.devices.compactMap(\.imageAsset)
+				+ catalogue.parts(in: PartEntity.indexedKinds).compactMap(\.imageAsset)
+				+ catalogue.systems.compactMap(\.icon.asset)
+				+ catalogue.events.compactMap(\.invite?.asset)
+				+ catalogue.confirmedEvents.compactMap(\.invite?.asset)
+		)
+
+		await batch("devices", catalogue.devices.map(DeviceEntity.init))
+		await batch("chips", catalogue.parts(.chip).map(ChipEntity.init))
+		await batch("systems", catalogue.systems.map(OperatingSystemEntity.init))
+		await batch("events", EventEntity.all(in: catalogue))
+		await batch("parts", PartEntity.all(in: catalogue))
+		await batch("betas", catalogue.betaTimelines.map(BetaTimelineEntity.init))
+		await batch("glossary", GlossaryTermEntity.all(in: catalogue))
+
+		if !failed.isEmpty {
+			UserDefaults.standard.removeObject(forKey: versionKey)
+			throw IncompleteIndex(failed: failed)
+		}
+		logger.info("Indexed \(indexed) catalogue entities")
+		return indexed
 	}
 
 	/// The app's version and when its code was built, which is what the catalogue inside it goes with.

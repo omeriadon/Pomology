@@ -72,6 +72,7 @@ struct WallpapersView: View {
 		.commandsSearchFocus()
 		.requiresCatalogue(["wallpapers-iphone", "wallpapers-ipad", "wallpapers-mac", "wallpapers-system"], title: "Wallpapers")
 		.toolbarTitleView("Wallpapers")
+		.shareLinkToolbar(.wallpapers, title: "Wallpapers")
 		.wallpaperViewer($selected)
 	}
 

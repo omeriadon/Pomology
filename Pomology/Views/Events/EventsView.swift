@@ -41,6 +41,7 @@ struct EventsView: View {
 			.toolbar {
 				ToolbarItem(placement: .primaryAction) { calendarButton(rows: rows, page: page) }
 			}
+			.shareLinkToolbar(.events, title: "Events")
 			.task {
 				guard !hasPositioned else { return }
 				hasPositioned = true

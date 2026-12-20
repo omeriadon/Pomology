@@ -9,7 +9,7 @@ import SwiftUI
 struct DeviceTable: View {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
-	@Default(.showsAdvanced) private var showsAdvanced
+	@SpecVisibilitySetting private var specVisibility
 	@Default(.units) private var units
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
@@ -20,7 +20,7 @@ struct DeviceTable: View {
 	let category: DeviceCategory
 
 	var body: some View {
-		let columns = catalogue.columns(for: category).filter { showsAdvanced || $0.level == .simple }
+		let columns = catalogue.columns(for: category).filter { specVisibility.isVisible($0) }
 		let shownColumns = visible.columns.clamped(to: 0 ..< columns.count)
 		let shownRows = visible.rows.clamped(to: 0 ..< devices.count)
 		ScrollView([.horizontal, .vertical]) {

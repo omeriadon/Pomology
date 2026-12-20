@@ -369,7 +369,12 @@ import WidgetKit
 		self.catalogue = catalogue
 		Task.detached(priority: .utility) {
 			WidgetCenter.shared.reloadAllTimelines()
-			try? await CatalogueIndexer.indexAll()
+			do {
+				try await CatalogueIndexer.indexAll()
+			} catch {
+				// indexAll has logged each kind that failed, and it tries again on the next launch.
+				Logger(subsystem: "Pomology", category: "Spotlight").error("Spotlight didn't finish after a catalogue update: \(error)")
+			}
 		}
 	}
 

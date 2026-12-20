@@ -79,6 +79,7 @@ private struct DevicesContent: View {
 		.showsDevicesForCommands()
 		.haptic(.selection, trigger: category)
 		.haptic(.selection, trigger: mode)
+		.shareLinkToolbar(.category(category), title: category.title)
 	}
 
 	@ViewBuilder private func deviceContent(_ devices: [Device], @ViewBuilder content: () -> some View) -> some View {

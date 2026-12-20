@@ -127,6 +127,7 @@ struct EventView: View {
 		}
 		.detailHeaderScroll(isWhite: !devices.isEmpty)
 		.returnsToTop(for: event.id)
+		.shareLinkToolbar(.event(event.id), title: event.title)
 	}
 
 	/// The photos on white, or the system icons, or the events symbol.
@@ -283,6 +284,7 @@ struct ConfirmedEventView: View {
 			.toolbarTitleDisplayMode(.inline)
 			.returnsToTop(for: event.id)
 		}
+		.shareLinkToolbar(.event(event.id), title: event.title)
 	}
 
 	private func header(phase: ConfirmedEvent.Phase, now: Date) -> some View {
@@ -550,6 +552,7 @@ struct UpcomingEventView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.toolbarTitleDisplayMode(.inline)
 		.returnsToTop(for: event.id)
+		.shareLinkToolbar(.event(event.id), title: event.title)
 	}
 
 	private var header: some View {

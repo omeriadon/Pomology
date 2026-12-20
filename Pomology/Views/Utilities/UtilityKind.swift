@@ -2,7 +2,7 @@ import Foundation
 
 /// The small tools in Utilities. Each is backed by the catalogue and nothing else.
 nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
-	case identify, specFinder, specHistory, benchmarks, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays
+	case identify, specFinder, specHistory, benchmarks, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays, colourBrowser
 
 	var id: Self { self }
 
@@ -18,6 +18,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .actualSize: "Actual Size"
 			case .sizeCompare: "Size Compare"
 			case .externalDisplays: "External Displays"
+			case .colourBrowser: "Colour Browser"
 		}
 	}
 
@@ -33,6 +34,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .actualSize: "ruler"
 			case .sizeCompare: "square.on.square"
 			case .externalDisplays: "display.2"
+			case .colourBrowser: "paintpalette"
 		}
 	}
 
@@ -49,6 +51,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .actualSize: "Hold a device's outline up to your screen at true size."
 			case .sizeCompare: "Lay two devices over each other at the same scale."
 			case .externalDisplays: "How many displays a Mac or iPad drives, and how sharp."
+			case .colourBrowser: "Browse every Apple finish by shade, and see which devices came in it."
 		}
 	}
 }

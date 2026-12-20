@@ -35,6 +35,7 @@ struct BetasView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.requiresCatalogue(["betas"], title: "Beta Timelines")
 		.toolbarTitleView("Beta Timelines")
+		.shareLinkToolbar(.betas, title: "Beta Timelines")
 	}
 
 	@ViewBuilder
@@ -344,6 +345,7 @@ struct BetaTimelineView: View {
 		}
 		.detailHeaderScroll(isWhite: false)
 		.returnsToTop(for: timeline.id)
+		.shareLinkToolbar(.betaTimeline(timeline.id), title: timeline.title)
 	}
 
 	private var header: some View {

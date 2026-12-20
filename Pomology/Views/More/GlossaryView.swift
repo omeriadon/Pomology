@@ -62,6 +62,7 @@ struct GlossaryView: View {
 			.commandsSearchFocus()
 			.requiresCatalogue(["glossary"], title: "Glossary")
 			.toolbarTitleView("Glossary")
+			.shareLinkToolbar(.glossary, title: "Glossary")
 	}
 }
 

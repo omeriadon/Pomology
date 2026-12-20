@@ -675,6 +675,17 @@ final class Browser {
 	func clearCompared(for category: DeviceCategory) {
 		comparedIDsByCategory[category] = []
 	}
+
+	/// Shows these devices side by side on the Compare screen. They have to be one kind of device, and at most `maximumCompared`.
+	func compare(_ devices: [Device]) {
+		guard let category = devices.first?.deviceCategory else { return }
+		clearCompared(for: category)
+		for device in devices.prefix(Self.maximumCompared) where device.category == category.rawValue && !isCompared(device) {
+			toggleCompared(device)
+		}
+		showDevices(category)
+		Defaults[.devicesMode] = .compare
+	}
 }
 
 /// Sorts devices by any spec, so the table's columns can come from the data.

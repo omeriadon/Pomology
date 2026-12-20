@@ -13,6 +13,7 @@ struct UtilitiesView: View {
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.toolbarTitleView("Utilities")
+		.shareLinkToolbar(.utilities, title: "Utilities")
 	}
 }
 
@@ -47,6 +48,7 @@ struct UtilityView: View {
 		content
 			.scrollContentBackground(.hidden)
 			.toolbarTitleView(kind.title, kind.symbol)
+			.shareLinkToolbar(.utility(kind), title: kind.title)
 		#if os(macOS)
 			.navigationTitle(kind.title)
 		#endif
@@ -64,6 +66,7 @@ struct UtilityView: View {
 			case .actualSize: ActualSizeView()
 			case .sizeCompare: SizeCompareView()
 			case .externalDisplays: ExternalDisplaysView()
+			case .colourBrowser: ColourBrowserView()
 		}
 	}
 }

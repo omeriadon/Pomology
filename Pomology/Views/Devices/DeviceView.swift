@@ -205,7 +205,11 @@ struct DeviceView: View {
 				titled(section) { about(for: shown) }
 			default:
 				titled(section) {
-					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id }, collapsesAdvanced: true)
+					SpecRows(
+						rows: catalogue.rows(for: shown).filter { $0.property.section == section.id },
+						collapsesAdvanced: true,
+						collapsesWhenAllHidden: true
+					)
 				}
 		}
 	}
@@ -345,12 +349,17 @@ struct DeviceView: View {
 		}
 
 		ToolbarItem(placement: .primaryAction) {
-			Button("Share Card", systemImage: "square.and.arrow.up") {
-				picksFinish = false
-				sharingDevice = shown
+			Menu {
+				Button("Share Card", systemImage: "photo") {
+					picksFinish = false
+					sharingDevice = shown
+				}
+				ShareLink("Share Link", item: DeepLink.device(shown.id).url)
+			} label: {
+				Label("Share", systemImage: "square.and.arrow.up")
 			}
-			.help("Share a card for this device")
-			.accessibilityLabel("Share a card for \(shown.name)")
+			.help("Share this device")
+			.accessibilityLabel("Share \(shown.name)")
 		}
 		#if os(iOS)
 		.matchedTransitionSource(id: "share-\(shown.id)", in: art)

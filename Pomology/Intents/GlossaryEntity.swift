@@ -1,6 +1,7 @@
 import AppIntents
 import CoreSpotlight
 import Foundation
+import UniformTypeIdentifiers
 
 /// One glossary term, such as ProMotion or Dynamic Island, so Spotlight and Siri can find its page.
 struct GlossaryTermEntity: IndexedEntity {
@@ -30,7 +31,10 @@ struct GlossaryTermEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, "glossary", "term"]
 		attributes.contentDescription = definition
 		return attributes

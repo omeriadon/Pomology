@@ -15,6 +15,9 @@ struct SettingsView: View {
 				HapticsSettingsSection()
 			#endif
 			ClearBookmarksSection()
+			#if DEBUG
+				SpotlightDebugSection()
+			#endif
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)
@@ -28,6 +31,7 @@ struct SettingsView: View {
 	/// Has its own tab bar, as the system's colours the picked tab blue.
 	struct MacSettingsView: View {
 		@State private var tab = SettingsTab.general
+		@State private var showsSpecVisibility = false
 
 		var body: some View {
 			Form {
@@ -38,8 +42,13 @@ struct SettingsView: View {
 						NotificationsSettingsSection()
 						ListsSettingsSection()
 						ClearBookmarksSection()
-					case .devicePages:
-						DevicePagesSettingsSection()
+						#if DEBUG
+							SpotlightDebugSection()
+						#endif
+				case .devicePages:
+						DevicePagesSettingsSection {
+							showsSpecVisibility = true
+						}
 				}
 			}
 			.formStyle(.grouped)
@@ -52,6 +61,12 @@ struct SettingsView: View {
 					ForEach(SettingsTab.allCases) { SettingsTabButton(tab: $0, selection: $tab) }
 				}
 				.padding(.bottom, 8)
+			}
+			.sheet(isPresented: $showsSpecVisibility) {
+				NavigationStack {
+					SpecVisibilityView(showsDismiss: true)
+				}
+				.frame(minWidth: 540, minHeight: 620)
 			}
 			// Names the window in the Window menu without drawing it.
 			.navigationTitle(tab.title)
@@ -116,12 +131,10 @@ struct SettingsView: View {
 #endif
 
 private struct GeneralSettingsSection: View {
-	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.units) private var units
 
 	var body: some View {
 		Section("General") {
-			SettingsToggle("Show Advanced Specs", isOn: $showsAdvanced)
 			Picker("Units", selection: $units) {
 				ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
 			}
@@ -248,13 +261,54 @@ private struct PreviewPrimaryRow: View {
 }
 
 private struct DevicePagesSettingsSection: View {
+	@Environment(\.catalogue) private var catalogue
+	@Default(.showsAdvanced) private var showsAdvanced
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
+	@SpecVisibilitySetting private var specVisibility
+	var openCustomiser: (() -> Void)?
+
+	private var customSummary: String {
+		let count = catalogue.properties.count(where: { specVisibility.isCustomised($0) })
+		return count > 0 ? "\(count) custom" : "Default"
+	}
 
 	var body: some View {
-		Section("Device Pages") {
+		Section {
+			SettingsToggle("Show Advanced Specs", isOn: $showsAdvanced)
+			if let openCustomiser {
+				Button(action: openCustomiser) {
+					HStack {
+						Text("Customise Visible Specs")
+						Spacer(minLength: 8)
+						Text(customSummary)
+							.foregroundStyle(.secondary)
+						Image(systemName: "chevron.right")
+							.font(.caption.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
+					.contentShape(.rect)
+				}
+				.buttonStyle(.plain)
+			} else {
+				NavigationLink {
+					SpecVisibilityView()
+				} label: {
+					HStack {
+						Text("Customise Visible Specs")
+						Spacer(minLength: 8)
+						Text(customSummary)
+							.foregroundStyle(.secondary)
+					}
+				}
+			}
 			SettingsToggle("Section Shortcuts", isOn: $showsRail)
 			SettingsToggle("Wikipedia Paragraph", isOn: $showsWikipedia)
+		} header: {
+			Text("Device Pages")
+		} footer: {
+			Text("Show Advanced Specs sets the default for device pages, tables and comparisons. Customise individual specs to override it.")
 		}
 	}
 }
@@ -302,6 +356,34 @@ private struct ClearBookmarksSection: View {
 		}
 	}
 }
+
+#if DEBUG
+	/// Rebuilds the Spotlight index now, without waiting for a new build. Only in debug builds.
+	private struct SpotlightDebugSection: View {
+		@State private var status = ""
+
+		var body: some View {
+			Section("Debugging") {
+				Button("Rebuild Spotlight index") {
+					status = "Rebuilding…"
+					Task.detached(priority: .utility) {
+						do {
+							let count = try await CatalogueIndexer.indexAll()
+							await MainActor.run { status = "Indexed \(count) entities" }
+						} catch {
+							await MainActor.run { status = "Failed: \(error)" }
+						}
+					}
+				}
+				if !status.isEmpty {
+					Text(status)
+						.font(.footnote)
+						.foregroundStyle(.secondary)
+				}
+			}
+		}
+	}
+#endif
 
 private struct NotificationsSettingsSection: View {
 	@Default(.notifyEventConfirmed) private var notifyConfirmed

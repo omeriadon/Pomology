@@ -1,6 +1,7 @@
 import AppIntents
 import CoreSpotlight
 import Foundation
+import UniformTypeIdentifiers
 
 /// The kinds of Apple device in the catalogue.
 nonisolated enum DeviceKind: String, AppEnum, CaseIterable {
@@ -54,10 +55,11 @@ struct DeviceEntity: IndexedEntity {
 	var modelIdentifier: String?
 
 	private let symbol: String
+	private let photo: String?
 	private let subtitle: String
 
 	var displayRepresentation: DisplayRepresentation {
-		DisplayRepresentation(title: "\(name)", subtitle: "\(subtitle)", image: .init(systemName: symbol))
+		DisplayRepresentation(title: "\(name)", subtitle: "\(subtitle)", image: SpotlightThumbnail.image(for: photo, symbol: symbol))
 	}
 
 	init(_ device: Device) {
@@ -65,13 +67,16 @@ struct DeviceEntity: IndexedEntity {
 		// The plain properties come first, because setting an entity property uses the whole entity.
 		id = device.id
 		symbol = device.artSymbol
-		subtitle = [device.deviceCategory?.title, device.year.map(String.init)].compactMap(\.self).joined(separator: ", ")
+		photo = device.imageAsset
+		// The name already says what kind of device it is, so the subtitle tells apart models that share a name.
+		let chip = device.chipID.flatMap { catalogue.parts[$0]?.name }
+		subtitle = [chip, device.year.map(String.init)].compactMap(\.self).joined(separator: " · ")
 		name = device.name
 		kind = DeviceKind(rawValue: device.category)
 		family = device.deviceCategory?.familyTitle(device.line) ?? device.line
 		releaseDate = CatalogueDates.date(device.released)
 		launchPriceAUD = DeviceEntity.price(of: device)
-		chipName = device.chipID.flatMap { catalogue.parts[$0]?.name }
+		chipName = chip
 		modelNumbers = device.specs["modelNumbers"]?.value.strings ?? []
 		modelIdentifier = device.specs["modelIdentifier"]?.value.string
 	}
@@ -82,9 +87,13 @@ struct DeviceEntity: IndexedEntity {
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {
-		let attributes = CSSearchableItemAttributeSet()
+		let attributes = defaultAttributeSet
+		attributes.displayName = name
+		attributes.title = name
+		attributes.contentType = UTType.content.identifier
 		attributes.keywords = [name, family, chipName].compactMap(\.self) + modelNumbers + [modelIdentifier].compactMap(\.self)
-		attributes.contentDescription = "\(subtitle). \(family)."
+		attributes.contentDescription = subtitle
+		attributes.thumbnailData = SpotlightThumbnail.data(for: photo)
 		return attributes
 	}
 }

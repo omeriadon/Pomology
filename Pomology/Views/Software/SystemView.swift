@@ -105,6 +105,7 @@ struct SystemView: View {
 		}
 		.detailHeaderScroll(isWhite: isWhite)
 		.returnsToTop(for: system.id)
+		.shareLinkToolbar(.system(system.id), title: system.title)
 	}
 
 	/// An icon with a dark version is drawn for both appearances, so it doesn't get the white.

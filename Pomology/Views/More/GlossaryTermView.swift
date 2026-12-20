@@ -23,5 +23,6 @@ struct GlossaryTermView: View {
 			.padding()
 		}
 		.toolbarTitleView(term.term)
+		.shareLinkToolbar(.glossaryTerm(term.id), title: term.term)
 	}
 }
