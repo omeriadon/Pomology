@@ -58,7 +58,6 @@ struct WallpapersView: View {
 			.padding(.horizontal, 20)
 			.padding(.vertical, 16)
 		}
-		.scrollEdgeEffectStyle(.soft, for: .all)
 		.overlay {
 			if collections.isEmpty {
 				if catalogue.wallpapers.isEmpty {

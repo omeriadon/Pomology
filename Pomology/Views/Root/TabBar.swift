@@ -49,7 +49,7 @@ extension AppTab {
 			case .glossary: "character.book.closed"
 			case .wallpapers: "photo.on.rectangle.angled"
 			case .utilities: "wrench.and.screwdriver"
-			case .search: "magnifyingglass"
+			case .search: "house"
 		}
 	}
 
@@ -208,6 +208,8 @@ struct TabScreen: View {
 		private weak var tabController: TabController?
 		/// Holds the system's own bar, below the pages. It's never seen, but UIKit still treats the bar as there.
 		private var lowerWindow: UIWindow?
+		/// Holds our bar above the pages and their sheets, so the All sheet slides up under it.
+		private var barWindow: PassthroughWindow?
 		/// Holds the bar, and slides it off the bottom of the screen and back.
 		private let barHolder = PassthroughView()
 		private let bar = LensTabBar()
@@ -224,6 +226,13 @@ struct TabScreen: View {
 		private var chevronOffGoal: CGFloat = 0
 		private var chevronLink: CADisplayLink?
 		var isPanelOpen: Bool { panel != nil }
+
+		/// Whether the bar may condense. It doesn't under the All sheet, or on Search's home hub, which is Search with nothing typed.
+		private var mayCondense: Bool {
+			let typed = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+			let onHub = browser.tab == .search && typed.isEmpty
+			return !isPanelOpen && !onHub
+		}
 
 		init(browser: Browser, catalogue: Catalogue, modelContext: ModelContext, library: SavedLibrary) {
 			self.browser = browser
@@ -342,6 +351,7 @@ struct TabScreen: View {
 				_ = browser.editingTab
 				_ = browser.barTabs
 				_ = browser.tab
+				_ = browser.searchText
 			} onChange: { [weak self] in
 				Task { @MainActor [weak self] in
 					self?.updateBar()
@@ -369,6 +379,8 @@ struct TabScreen: View {
 				shownTab = browser.tab
 				bar.setCondensed(false, animated: true)
 			}
+			// Under the All sheet, or on Search's home hub, the bar stays open.
+			if !mayCondense { bar.setCondensed(false, animated: true) }
 
 			let isEditing = isPanelOpen && browser.customisesAll
 			// All shows it's open with its chevron, so no tab is selected under its sheet.
@@ -405,23 +417,34 @@ struct TabScreen: View {
 			barHolder.removeFromSuperview()
 			lowerWindow?.isHidden = true
 			lowerWindow = nil
+			barWindow?.isHidden = true
+			barWindow = nil
 		}
 
-		/// Hides the system's bar, puts ours in the main window above the pages, and keeps it at the bottom as the layout changes.
-		/// Being in the pages' own window is what lets it blur what's behind it.
+		/// Hides the system's bar, puts ours in a window above the pages and their sheets, and keeps it at the bottom as the
+		/// layout changes. Sheets that should hide it, such as a page's own, slide it off through `TabBarCovers`.
 		private func installBar() {
 			guard let controller = tabController, let window = controller.view.window, let scene = window.windowScene else { return }
 			disconnectSystemBar(of: controller)
-			let host: UIView = controller.view
-			if barHolder.superview == nil {
-				host.addSubview(barHolder)
-				barHolder.addSubview(bar)
+			if barWindow == nil {
+				let overlay = PassthroughWindow(windowScene: scene)
+				overlay.windowLevel = .normal + 1
+				overlay.backgroundColor = .clear
+				let root = UIViewController()
+				root.view.backgroundColor = .clear
+				overlay.rootViewController = root
+				overlay.isHidden = false
+				barWindow = overlay
 				barScene = scene
+				root.view.addSubview(barHolder)
+				barHolder.addSubview(bar)
 				TabBarCovers.shared.watch(scene) { [weak self] in self?.slideBar(down: $0) }
 				// A sheet can be up before the bar is, as on the first launch.
 				isBarDown = TabBarCovers.shared.isCovered(scene)
 				if isBarDown { barHolder.transform = downTransform }
 			}
+			guard let overlay = barWindow, let host = overlay.rootViewController?.view else { return }
+			overlay.frame = window.bounds
 			// The controller keeps adding its pages, so the bar is brought back to the front each time.
 			host.bringSubviewToFront(barHolder)
 			// Not its frame, which means nothing while it's slid down.
@@ -479,7 +502,7 @@ struct TabScreen: View {
 			let previous = followedOffset
 			followedOffset = offset
 			let top = -scroll.adjustedContentInset.top
-			if offset <= top + 8 || offset < previous - 0.5 {
+			if offset <= top + 8 || offset < previous - 0.5 || !mayCondense {
 				bar.setCondensed(false, animated: true)
 			} else if offset > previous + 0.5, offset > top + 40 {
 				bar.setCondensed(true, animated: true)
@@ -746,6 +769,14 @@ struct TabScreen: View {
 		}
 	}
 
+	/// Lets touches through to the pages and sheets under the bar, except where the bar itself is touched.
+	final class PassthroughWindow: UIWindow {
+		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+			guard let hitView = super.hitTest(point, with: event) else { return nil }
+			return hitView === rootViewController?.view ? nil : hitView
+		}
+	}
+
 	/// Takes no touches itself, only its subviews do.
 	final class PassthroughView: UIView {
 		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
@@ -952,6 +983,7 @@ struct TabScreen: View {
 				}
 			}
 			.scrollContentBackground(.hidden)
+			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
 		}
 

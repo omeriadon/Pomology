@@ -220,7 +220,7 @@ struct WallpaperViewer: View {
 			showsDark = colorScheme == .dark && wallpaper.hasDarkVariant
 		}
 		#if os(iOS)
-		.statusBarHidden(!showsControls)
+		.toolbarVisibility(showsControls ? .automatic : .hidden, for: .statusBar)
 		#endif
 	}
 

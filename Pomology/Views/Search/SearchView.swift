@@ -132,7 +132,9 @@ struct SearchView: View {
 			answeredFocusRequests = requests
 			isTyping = browser.searchText.isEmpty
 		}
-		.toolbarTitleView("Search")
+		.navigationBarTitleDisplayMode(.inline)
+		.toolbarVisibility(.hidden, for: .navigationBar)
+		.scrollEdgeEffectStyle(.soft, for: .all)
 		.task(id: hubKey) { hub = HomeContent(in: catalogue) }
 	}
 

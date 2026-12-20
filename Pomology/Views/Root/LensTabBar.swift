@@ -145,7 +145,10 @@
 	/// The buttons are drawn twice: plain, and tinted. The lens shows the tinted copy and punches the plain one out from
 	/// under itself, so a button takes the tint exactly as far as the lens covers it.
 	private final class LensGroup: UIView, UIGestureRecognizerDelegate {
-		private static let inset: CGFloat = 4
+		/// The gap between the glass and its buttons. Condensed, the whole shape is scaled down, so the gap is wider in
+		/// points here to still read as a gap once it's small.
+		private var inset: CGFloat { isCondensed ? 6.5 : 4 }
+		private var isCondensed = false
 
 		var onSelect: ((String) -> Void)?
 		/// A finger went down on the shape.
@@ -271,6 +274,7 @@
 
 		/// Fades the titles out and centres the icons, for a condensed bar.
 		func setCondensed(_ condensed: Bool) {
+			isCondensed = condensed
 			for content in [plain, tinted] {
 				for case let button as LensTabBarButton in content.subviews {
 					button.isCondensed = condensed
@@ -291,8 +295,8 @@
 		private func itemFrames() -> [CGRect] {
 			let count = items.count
 			guard count > 0 else { return [] }
-			let height = max(bounds.height - 2 * Self.inset, 0)
-			let available = max(bounds.width - 2 * Self.inset, 0)
+			let height = max(bounds.height - 2 * inset, 0)
+			let available = max(bounds.width - 2 * inset, 0)
 			let minimum = height
 			let wants = items.map { item -> CGFloat in
 				let title = (item.title as NSString).size(withAttributes: [.font: Self.labelFont]).width
@@ -313,10 +317,10 @@
 				// Not even a square each fits, so they're shared out equally.
 				widths = Array(repeating: available / CGFloat(count), count: count)
 			}
-			var x = Self.inset
+			var x = inset
 			var frames: [CGRect] = []
 			for width in widths {
-				frames.append(CGRect(x: x, y: Self.inset, width: width, height: height))
+				frames.append(CGRect(x: x, y: inset, width: width, height: height))
 				x += width
 			}
 			return frames

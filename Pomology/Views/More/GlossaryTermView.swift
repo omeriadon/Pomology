@@ -8,6 +8,7 @@ struct GlossaryTermView: View {
 		ScrollView {
 			VStack(alignment: .leading, spacing: 14) {
 				Text(term.term)
+					.fontDesign(.serif)
 					.font(.system(.largeTitle, design: .serif, weight: .bold))
 					.accessibilityAddTraits(.isHeader)
 				if let aka = term.aka {
@@ -16,6 +17,7 @@ struct GlossaryTermView: View {
 						.foregroundStyle(.secondary)
 				}
 				Text(term.definition)
+					.fontDesign(.serif)
 					.font(.body)
 					.textSelection(.enabled)
 			}
