@@ -1,0 +1,103 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard",
+	"type": "accessory",
+	"name": "Magic Keyboard",
+	"summary": "The first Magic Keyboard, a wireless Mac keyboard with a built-in battery and a Lightning port, in silver with white keys.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112443",
+			"checked": "2026-12-20"
+		},
+		"apple-announcement": {
+			"title": "Apple Updates iMac Family with Stunning New Retina Displays",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/10/13Apple-Updates-iMac-Family-with-Stunning-New-Retina-Displays",
+			"checked": "2026-12-20"
+		},
+		"iclarified": {
+			"title": "iFixit Posts Teardowns of the New Magic Keyboard, Magic Mouse 2, Magic Trackpad 2",
+			"publisher": "iClarified",
+			"url": "https://www.iclarified.com/52029/ifixit-posts-teardowns-of-the-new-magic-keyboard-magic-mouse-2-magic-trackpad-2-photos",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2015-10-13",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "13 October 2015"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2015-10-13",
+			"note": "Apple sold it from the day it announced it.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Magic Keyboard is available starting today for RRP AUD $165 inc. GST."
+				}
+			]
+		},
+		"productWeight": {
+			"value": 231,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 0.51 pound (0.231 kg)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1644"
+			],
+			"evidence": [
+				{
+					"source": "iclarified",
+					"quote": "Model A1644"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning port"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 165
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Magic Keyboard is available starting today for RRP AUD $165 inc. GST."
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Keyboard/Product"
+		}
+	]
+}
