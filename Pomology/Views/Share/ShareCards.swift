@@ -55,7 +55,8 @@ enum ShareCardRenderer {
 	static func render(_ card: some View, named name: String) -> (preview: CGImage, image: ShareCardImage)? {
 		let renderer = ImageRenderer(content: card)
 		renderer.scale = ShareCardLayout.scale
-		renderer.isOpaque = true
+		// Transparent outside rounded corners, so a card's picture keeps them.
+		renderer.isOpaque = false
 		guard let cgImage = renderer.cgImage, let png = pngData(from: cgImage) else { return nil }
 		return (cgImage, ShareCardImage(png: png, fileName: name))
 	}
@@ -108,17 +109,19 @@ struct ShareCardFrame<Content: View>: View {
 
 /// The app's icon and name, in the bottom right of every card.
 struct ShareCardFooter: View {
+	var large = false
+
 	var body: some View {
-		HStack(spacing: 6) {
+		HStack(spacing: large ? 8 : 6) {
 			Image("Icon")
 				.resizable()
 				.scaledToFit()
-				.frame(width: 18, height: 18)
-				.clipShape(.rect(cornerRadius: 4, style: .continuous))
+				.frame(width: large ? 26 : 18, height: large ? 26 : 18)
+				.clipShape(.rect(cornerRadius: large ? 6 : 4, style: .continuous))
 			Text("Pomology")
 				.fontWeight(.semibold)
 		}
-		.font(.system(.footnote, design: .monospaced))
+		.font(.system(large ? .callout : .footnote, design: .monospaced))
 		.foregroundStyle(.secondary)
 		.frame(maxWidth: .infinity, alignment: .trailing)
 	}
@@ -162,23 +165,27 @@ struct DeviceShareCard: View {
 			ShareCardPhoto(device: device, finish: finish)
 				.padding(20)
 				.frame(maxWidth: .infinity)
-				.frame(height: ShareCardLayout.size.height / 3)
+				.frame(height: ShareCardLayout.size.height * 0.45)
 				.background(Color.white)
 				// The photo is the light version, whatever the app's appearance.
 				.environment(\.colorScheme, .light)
 			VStack(alignment: .leading, spacing: 8) {
 				Text(device.name)
 					.font(.system(size: 30, weight: .bold, design: .monospaced))
-					.lineLimit(2)
-					.minimumScaleFactor(0.6)
-				if !subtitle.isEmpty {
-					Text(subtitle)
-						.font(.system(.body, design: .monospaced))
-						.foregroundStyle(.white.opacity(0.6))
-						.lineLimit(1)
+					.lineLimit(3)
+				VStack(alignment: .leading, spacing: 2) {
+					if let finish {
+						Text(finish.name)
+					}
+					if let releaseLine {
+						Text(releaseLine)
+					}
 				}
+				.font(.system(.body, design: .monospaced))
+				.foregroundStyle(.secondary)
+				.lineLimit(1)
 				Spacer(minLength: 12)
-				ShareCardFooter()
+				ShareCardFooter(large: true)
 			}
 			.foregroundStyle(.white)
 			.padding(28)
@@ -187,20 +194,25 @@ struct DeviceShareCard: View {
 			.environment(\.colorScheme, .dark)
 		}
 		.frame(width: ShareCardLayout.size.width, height: ShareCardLayout.size.height)
+		.clipShape(.rect(cornerRadius: 20, style: .continuous))
 		// The same text size for everyone, so a card always fits its frame.
 		.dynamicTypeSize(.large)
 	}
 
-	/// Such as "Silver, 2017".
-	private var subtitle: String {
-		var parts: [String] = []
-		if let finish {
-			parts.append(finish.name)
+	/// Such as "September 2017". Only the year when the catalogue doesn't know the month, so nothing is made up.
+	private var releaseLine: String? {
+		let parts = (device.released ?? "").split(separator: "-").compactMap { Int($0) }
+		guard let year = parts.first ?? device.year else { return nil }
+		var calendar = Calendar(identifier: .gregorian)
+		calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
+		guard parts.count >= 2, let month = calendar.date(from: DateComponents(year: year, month: parts[1], day: 1)) else {
+			return String(year)
 		}
-		if let year = device.year {
-			parts.append(String(year))
-		}
-		return parts.joined(separator: ", ")
+		let formatter = DateFormatter()
+		formatter.locale = Locale(identifier: "en_AU")
+		formatter.timeZone = TimeZone(identifier: "UTC")
+		formatter.dateFormat = "LLLL yyyy"
+		return formatter.string(from: month)
 	}
 }
 

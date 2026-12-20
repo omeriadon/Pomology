@@ -1,4 +1,9 @@
 import SwiftUI
+#if os(iOS)
+	import UIKit
+#else
+	import AppKit
+#endif
 
 /// Shows a card before it's shared, with a choice of light or dark, and of finish when there's more than one.
 struct ShareCardSheet<Card: View>: View {
@@ -13,11 +18,30 @@ struct ShareCardSheet<Card: View>: View {
 	@State private var style: ShareCardStyle?
 	@State private var finishID: String?
 	@State private var rendered: (preview: CGImage, image: ShareCardImage)?
+	@State private var copied = false
 	let title: String
-	var finishes: [Finish] = []
+	var finishes: [Finish]
 	/// Whether the sheet offers light or dark. A card that's always one look turns it off.
-	var showsAppearance = true
+	var showsAppearance: Bool
+	/// A `pomology://` link that Copy Link puts on the clipboard. Nil leaves the button out.
+	var link: URL?
 	@ViewBuilder let card: (ShareCardStyle, Finish?) -> Card
+
+	init(
+		title: String,
+		finishes: [Finish] = [],
+		initialFinishID: String? = nil,
+		showsAppearance: Bool = true,
+		link: URL? = nil,
+		@ViewBuilder card: @escaping (ShareCardStyle, Finish?) -> Card
+	) {
+		self.title = title
+		self.finishes = finishes
+		self.showsAppearance = showsAppearance
+		self.link = link
+		self.card = card
+		_finishID = State(initialValue: initialFinishID)
+	}
 
 	private var currentStyle: ShareCardStyle {
 		style ?? (colorScheme == .dark ? .dark : .light)
@@ -64,6 +88,20 @@ struct ShareCardSheet<Card: View>: View {
 						}
 					}
 				}
+				if let link {
+					Section {
+						Button {
+							copyLink(link)
+						} label: {
+							Label(copied ? "Copied" : "Copy Link", systemImage: copied ? "checkmark" : "link")
+						}
+						.task(id: copied) {
+							guard copied else { return }
+							try? await Task.sleep(for: .seconds(2))
+							copied = false
+						}
+					}
+				}
 			}
 			.navigationTitle(title)
 			.toolbarTitleDisplayMode(.inline)
@@ -72,12 +110,22 @@ struct ShareCardSheet<Card: View>: View {
 				rendered = ShareCardRenderer.render(card(currentStyle, currentFinish), named: title)
 			}
 		}
-		.presentationDetents([.fraction(0.7), .large])
+		.presentationDetents([.large])
 		.hidesTabBar()
 		#if os(macOS)
 			// Mac sheets are only as big as their content asks for, and a List asks for very little.
 			.frame(minWidth: 420, minHeight: 600)
 		#endif
+	}
+
+	private func copyLink(_ link: URL) {
+		#if os(iOS)
+			UIPasteboard.general.url = link
+		#else
+			NSPasteboard.general.clearContents()
+			NSPasteboard.general.setString(link.absoluteString, forType: .string)
+		#endif
+		copied = true
 	}
 
 	private var preview: some View {
@@ -117,16 +165,5 @@ struct ShareCardSheet<Card: View>: View {
 				.accessibilityLabel("Share the card")
 			}
 		}
-	}
-}
-
-extension View {
-	/// Zooms a share sheet out of the button that opened it. The Mac has no zoom transition, so sheets there open as usual.
-	func shareCardZoom(_ id: String, in namespace: Namespace.ID) -> some View {
-		#if os(iOS)
-			navigationTransition(.zoom(sourceID: id, in: namespace))
-		#else
-			self
-		#endif
 	}
 }

@@ -110,10 +110,15 @@ struct DeviceView: View {
 				.hidesTabBar()
 		}
 		.sheet(item: $sharingDevice) { device in
-			ShareCardSheet(title: device.name, finishes: device.finishes, showsAppearance: false) { _, finish in
+			ShareCardSheet(
+				title: device.name,
+				finishes: device.finishes,
+				initialFinishID: shownFinishID.wrappedValue,
+				showsAppearance: false,
+				link: DeepLink.device(device.id).url
+			) { _, finish in
 				DeviceShareCard(device: device, finish: finish)
 			}
-			.shareCardZoom("share-\(device.id)", in: art)
 		}
 		.onAppear {
 			if let sheet = browser.openSheet, sheet.page == pageKey {
@@ -343,21 +348,13 @@ struct DeviceView: View {
 		}
 
 		ToolbarItem(placement: .primaryAction) {
-			Menu {
-				Button("Share Card", systemImage: "photo") {
-					picksFinish = false
-					sharingDevice = shown
-				}
-				ShareLink("Share Link", item: DeepLink.device(shown.id).url)
-			} label: {
-				Label("Share", systemImage: "square.and.arrow.up")
+			Button("Share", systemImage: "square.and.arrow.up") {
+				picksFinish = false
+				sharingDevice = shown
 			}
 			.help("Share this device")
 			.accessibilityLabel("Share \(shown.name)")
 		}
-		#if os(iOS)
-		.matchedTransitionSource(id: "share-\(shown.id)", in: art)
-		#endif
 	}
 }
 

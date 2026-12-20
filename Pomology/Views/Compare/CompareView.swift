@@ -167,7 +167,6 @@ struct CompareView: View {
 			ShareCardSheet(title: devices.map(\.name).joined(separator: " vs ")) { style, _ in
 				CompareShareCard(devices: devices, style: style, catalogue: catalogue, formatter: formatter, hiddenSpecs: hiddenKeys)
 			}
-			.shareCardZoom("compare.share", in: sheets)
 		}
 	}
 
@@ -245,7 +244,6 @@ struct CompareView: View {
 				.labelStyle(.iconOnly)
 				.buttonStyle(.plain)
 				.foregroundStyle(.secondary)
-				.matchedTransitionSource(id: "compare.share", in: sheets)
 				.help("Share a card of this comparison")
 				.accessibilityLabel("Share a card of this comparison")
 				ShareLink(item: DeepLink.compare(devices.map(\.id)).url) {
