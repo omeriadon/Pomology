@@ -84,6 +84,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"apple-announcement-2017": {
+			"title": "Apple Watch Series 3 features built-in cellular and more",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -453,8 +459,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's pages for this watch don't name its wireless chip."
+			"value": "none",
+			"note": "Apple's first wireless chip in a watch was W2, in Apple Watch Series 3.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "Apple designed a new custom wireless chip called W2"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -481,12 +493,24 @@
 			]
 		},
 		"cellular": {
-			"value": null,
-			"note": "It wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+			"value": "None",
+			"note": "It wasn't sold with cellular: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"sim": {
-			"value": null,
-			"note": "It wasn't sold with cellular, so it has no SIM."
+			"value": [],
+			"note": "It wasn't sold with cellular, so it has no SIM: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"gps": {
 			"value": "None",
