@@ -4,7 +4,7 @@
 	"id": "a5",
 	"type": "chip",
 	"name": "A5",
-	"summary": "Apple's A5 chip, used in Apple TV (3rd gen).",
+	"summary": "Apple's A5 chip, used in iPhone 4S, iPad 2, the first iPad mini and Apple TV (3rd gen). Apple TV has a single-core version, and the rest have two CPU cores.",
 	"sources": {
 		"apple-specs": {
 			"title": "Apple TV (3rd generation) - Technical Specifications",
@@ -17,18 +17,46 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-3rd-generation-early-2012-specs.html",
 			"checked": "2026-12-17"
+		},
+		"apple-ipad-2-specs": {
+			"title": "iPad 2 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111990",
+			"checked": "2026-12-19"
 		}
 	},
-	"specs": {
-		"cpuCores": {
-			"value": 1,
-			"note": "EveryMac says the chip's die has two cores, one of them disabled.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Apple single-core A5 chip"
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-core-cpu",
+			"name": "Single-core",
+			"specs": {
+				"cpuCores": {
+					"value": 1,
+					"note": "EveryMac says the chip's die has two cores, one of them disabled.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple single-core A5 chip"
+						}
+					]
 				}
-			]
+			}
+		},
+		{
+			"id": "2-core-cpu",
+			"name": "Dual-core",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-ipad-2-specs",
+							"quote": "1GHz dual-core Apple A5 custom-designed, high-performance, low-power system-on-a-chip"
+						}
+					]
+				}
+			}
 		}
-	}
+	]
 }

@@ -1,0 +1,716 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-1st-generation",
+	"category": "ipad",
+	"name": "iPad (1st generation)",
+	"line": "standard",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112438",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-19"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-19"
+		},
+		"apple-pencil-hover": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-19"
+		},
+		"apple-intelligence": {
+			"title": "Get started with the next generation of Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-19"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-19"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-19"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-19"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-19"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-ipad-prices": {
+			"title": "Original Prices for All iPad in Australia (2010-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/global-prices/all-msrp-ipad-prices-in-australia.html",
+			"checked": "2026-12-19"
+		},
+		"news-2010": {
+			"title": "Apple Launches iPad",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/01/27Apple-Launches-iPad/",
+			"checked": "2026-12-19"
+		},
+		"ipsw": {
+			"title": "ipsw.me device list",
+			"publisher": "ipsw.me",
+			"url": "https://api.ipsw.me/v4/devices",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "ipad",
+			"text": "Apple's first iPad, with a 9.7-inch Multi-Touch display"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Apple's own A4 chip, running at 1GHz"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 10 hours of battery life"
+		},
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "A Wi-Fi + 3G model for mobile data"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2010-01-28",
+			"note": "Australian date, from the Sydney press release. It was 27 January in the US.",
+			"evidence": [
+				{
+					"source": "news-2010",
+					"quote": "SYDNEY, Australia—28 January 2010—Apple today introduced iPad"
+				}
+			]
+		},
+		"released": {
+			"value": "2010-04-03",
+			"note": "US date. Apple's Australian release date for this model isn't on Apple's site any more.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "April 3, 2010"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2011-03-02",
+			"note": "US date, when iPad 2 was announced.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "March 2, 2011"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPad Wi-Fi + 3G"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 629
+			},
+			"note": "For the 16GB Wi-Fi model. Apple's Sydney press release gave only US prices, so this is from EveryMac.",
+			"evidence": [
+				{
+					"source": "everymac-ipad-prices",
+					"quote": "iPad Wi-Fi (Original/1st Gen) A$629, A$759, A$879"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 799
+			},
+			"note": "For the 16GB Wi-Fi + 3G model. Only EveryMac gives it.",
+			"evidence": [
+				{
+					"source": "everymac-ipad-prices",
+					"quote": "iPad Wi-Fi/3G/GPS (Original/1st Gen) A$799, A$928, A$1049"
+				}
+			]
+		},
+		"height": {
+			"value": 242.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 9.56 inches (242.8 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 189.7,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 7.47 inches (189.7 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 13.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 0.5 inch (13.4 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 680,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.5 pounds (0.68 kg) Wi-Fi model"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 730,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.6 pounds (0.73 kg) Wi-Fi + 3G model"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Recyclable aluminum and glass enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Recyclable aluminum and glass enclosure"
+				}
+			]
+		},
+		"biometrics": {
+			"value": "None",
+			"note": "Apple lists a Home button with no fingerprint sensor. Touch ID came to iPad with iPad Air 2 and iPad mini 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Home"
+				}
+			]
+		},
+		"chip": {
+			"value": "a4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1GHz Apple A4 custom-designed, high-performance, low-power system-on-a-chip"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.25,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "256 MB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "256 MB LPDDR DRAM"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				16,
+				32,
+				64
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16GB, 32GB, or 64GB flash drive"
+				}
+			]
+		},
+		"modem": {
+			"value": [
+				"infineon-pmb8878"
+			],
+			"note": "Apple doesn't name it. The Apple Wiki's baseband list gives this chip for iPad without naming a generation. This is the only iPad with 3G and no other chip listed.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "PMB8878 X-Gold 608"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple's list of the models that run Apple Intelligence doesn't include this iPad.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"geekbenchMultiCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"zoomLevels": {
+			"value": [],
+			"note": "This iPad has no camera. Apple's list of inputs and outputs names none.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dock connector port"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"landscapeFrontCamera": {
+			"value": false,
+			"note": "This iPad has no camera.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Microphone"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours of surfing the web on Wi-Fi, watching video, or listening to music"
+				}
+			]
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours of surfing the web using 3G data network"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 25,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 25-watt-hour rechargeable lithium-polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dock connector port"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "The dock connector cable runs at USB 2 speed.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dock Connector to USB Cable"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi (802.11a/b/g/n)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.1 + EDR technology"
+				}
+			]
+		},
+		"cellular": {
+			"value": "UMTS/HSDPA and GSM/EDGE",
+			"note": "Wi-Fi + 3G model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "UMTS/HSDPA (850, 1900, 2100 MHz)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "GSM/EDGE (850, 900, 1800, 1900 MHz)"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "No standard iPad has Thread, so none carries it forward.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"micro-SIM"
+			],
+			"note": "Wi-Fi + 3G model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Micro-SIM card tray (Wi-Fi + 3G model only)"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"note": "Apple lists video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for 1024 by 768 pixels with Dock Connector to VGA Adapter"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "1024 by 768",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for 1024 by 768 pixels with Dock Connector to VGA Adapter"
+				}
+			]
+		},
+		"fullExternalDisplay": {
+			"value": false,
+			"note": "Apple's list of models that support extended displays doesn't include iPad (1st generation).",
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": false,
+			"note": "Apple's list of iPads that support Apple Pencil hover doesn't include this one.",
+			"evidence": [
+				{
+					"source": "apple-pencil-hover",
+					"quote": "Apple Pencil hover works with iPad Pro (M4 and M5), iPad Pro 11-inch (4th generation), iPad Pro 12.9-inch (6th generation), iPad Air (M2, M3, and M4) and iPad mini (A17 Pro and A20 Pro)."
+				}
+			]
+		},
+		"smartConnector": {
+			"value": false,
+			"note": "iPad (7th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iPhone OS 3",
+			"note": "It shipped with iPhone OS 3.2. Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "iPhone OS 3.2"
+				},
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 5",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "iOS 5.1.1"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPad1,1",
+			"note": "The Wi-Fi and Wi-Fi + 3G models share it. Apple doesn't publish it, so it comes from ipsw.me and Wikipedia's list of iPad models.",
+			"evidence": [
+				{
+					"source": "ipsw",
+					"quote": "iPad1,1"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "iPad1,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1219",
+				"A1337"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1219 on the iPad (Wi-Fi)"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A1337 on the iPad (Wi-Fi + 3G)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 9.7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "9.7-inch (diagonal) LED-backlit glossy widescreen Multi-Touch display with IPS technology"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						768,
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1024-by-768-pixel resolution at 132 pixels per inch (ppi)"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 132,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1024-by-768-pixel resolution at 132 pixels per inch (ppi)"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+				},
+				"antireflective": {
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"displayName": {
+					"value": null,
+					"note": "Apple gives this display no name. Retina came to iPad with iPad (3rd generation)."
+				},
+				"wideColour": {
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "iPad (9th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Home Button",
+					"note": "iPad (10th gen) was the first in its line without a Home button, so earlier ones have one.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Black front bezel"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Recyclable aluminum and glass enclosure"
+				}
+			]
+		}
+	]
+}

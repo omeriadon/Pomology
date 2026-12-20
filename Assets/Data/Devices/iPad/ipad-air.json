@@ -1,0 +1,820 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipad-air",
+	"category": "ipad",
+	"name": "iPad Air",
+	"line": "air",
+	"sources": {
+		"apple-specs": {
+			"title": "iPad Air - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112020",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your iPad model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108043",
+			"checked": "2026-12-19"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-19"
+		},
+		"apple-pencil-hover": {
+			"title": "Apple Pencil",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-pencil/",
+			"checked": "2026-12-19"
+		},
+		"apple-intelligence": {
+			"title": "Get started with the next generation of Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-19"
+		},
+		"apple-extended-displays": {
+			"title": "Models that support extended displays",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
+			"checked": "2026-12-19"
+		},
+		"wikipedia-list": {
+			"title": "List of iPad models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPad_models",
+			"checked": "2026-12-19"
+		},
+		"9to5mac-ram": {
+			"title": "How much RAM does my iPad have?",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/03/25/ipad-ram-list/",
+			"checked": "2026-12-19"
+		},
+		"applewiki-baseband": {
+			"title": "Baseband Device",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Baseband_Device",
+			"checked": "2026-12-19"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"news-2013-10": {
+			"title": "Apple Announces iPad Air—Dramatically Thinner, Lighter & More Powerful iPad",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2013/10/23Apple-Announces-iPad-Air-Dramatically-Thinner-Lighter-More-Powerful-iPad/",
+			"checked": "2026-12-19"
+		},
+		"ipsw": {
+			"title": "ipsw.me device list",
+			"publisher": "ipsw.me",
+			"url": "https://api.ipsw.me/v4/devices",
+			"checked": "2026-12-19"
+		},
+		"wikipedia-air": {
+			"title": "iPad Air (1st generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_Air_(1st_generation)",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "arrow.down.right.and.arrow.up.left",
+			"text": "20 per cent thinner and 28 per cent lighter than iPad (4th generation), at 469 grams"
+		},
+		{
+			"symbol": "rectangle.inset.filled",
+			"text": "A 43 per cent narrower bezel"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A7 chip with 64-bit architecture and the M7 motion coprocessor"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Faster Wi-Fi with MIMO, and LTE on more bands"
+		},
+		{
+			"symbol": "mic",
+			"text": "Dual microphones"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2013-10-23",
+			"note": "The date on Apple's Australian press release.",
+			"evidence": [
+				{
+					"source": "news-2013-10",
+					"quote": "23 October 2013"
+				}
+			]
+		},
+		"released": {
+			"value": "2013-11-01",
+			"evidence": [
+				{
+					"source": "news-2013-10",
+					"quote": "iPad Air with Wi-Fi models will be available in silver or space grey starting on Friday, 1 November"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2016-03-21",
+			"note": "The 16GB and 32GB models. The 64GB and 128GB models ended on 16 October 2014.",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "March 21, 2016"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPad Air Wi-Fi + Cellular (TD LTE)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 598
+			},
+			"note": "For the 16GB Wi-Fi model.",
+			"evidence": [
+				{
+					"source": "news-2013-10",
+					"quote": "A$598 inc. GST for the 16GB model"
+				}
+			]
+		},
+		"launchPriceCellular": {
+			"value": {
+				"AUD": 749
+			},
+			"note": "For the 16GB Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "news-2013-10",
+					"quote": "A$749 inc. GST for the 16GB model"
+				}
+			]
+		},
+		"height": {
+			"value": 240,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 9.4 inches (240 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 169.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 6.6 inches (169.5 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 7.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 0.29 inch (7.5 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 469,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1 pounds (469 g)"
+				}
+			]
+		},
+		"weightCellular": {
+			"value": 478,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.05 pounds (478 g)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "Apple's page gives no material.",
+			"evidence": [
+				{
+					"source": "wikipedia-air",
+					"quote": "The enclosure of the iPad Air was milled from a solid block of aluminum making it 100% recyclable."
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"note": "Apple's page gives no material.",
+			"evidence": [
+				{
+					"source": "wikipedia-air",
+					"quote": "The enclosure of the iPad Air was milled from a solid block of aluminum making it 100% recyclable."
+				}
+			]
+		},
+		"biometrics": {
+			"value": "None",
+			"note": "Apple lists a Home button with no fingerprint sensor. Touch ID came to iPad Air with iPad Air 2.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Home"
+				}
+			]
+		},
+		"chip": {
+			"value": "a7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "A7 chip with 64-bit architecture and M7 motion coprocessor"
+				}
+			]
+		},
+		"ram": {
+			"value": 1,
+			"note": "Apple doesn't publish it. 9to5Mac and Wikipedia agree.",
+			"evidence": [
+				{
+					"source": "9to5mac-ram",
+					"quote": "1 GB"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "1 GB"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				16,
+				32,
+				64,
+				128
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "32GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "64GB"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "128GB"
+				}
+			]
+		},
+		"modem": {
+			"value": [
+				"qualcomm-mdm9615"
+			],
+			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
+			"evidence": [
+				{
+					"source": "applewiki-baseband",
+					"quote": "MDM9615"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple's list of the models that run Apple Intelligence doesn't include this iPad.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"geekbenchMultiCore": {
+			"value": null,
+			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		},
+		"zoomLevels": {
+			"value": [
+				1
+			],
+			"note": "One rear camera. Any zoom is digital.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "5MP photos"
+				}
+			]
+		},
+		"lidar": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"proRes": {
+			"value": false,
+			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"landscapeFrontCamera": {
+			"value": false,
+			"note": "iPad Air 11-inch (M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual microphones"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 10 hours of surfing the web on Wi-Fi, watching video, or listening to music"
+				}
+			]
+		},
+		"webBrowsingCellular": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours of surfing the web using cellular data network"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 32.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 32.4-watt-hour rechargeable lithium-polymer battery"
+				}
+			]
+		},
+		"port": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "The Lightning cable in the box runs at USB 2 speed.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning to USB Cable"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "dual channel (2.4GHz and 5GHz) and MIMO"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 technology"
+				}
+			]
+		},
+		"cellular": {
+			"value": "LTE, UMTS/HSPA/HSPA+/DC-HSDPA, GSM/EDGE and CDMA EV-DO Rev. A and Rev. B",
+			"note": "Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "LTE (Bands 1, 2, 3, 4, 5, 7, 8, 13, 17, 18, 19, 20, 25, 26)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "CDMA EV-DO Rev. A and Rev. B (800, 1900 MHz)"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "iPad Air 13-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"sim": {
+			"value": [
+				"nano-SIM"
+			],
+			"note": "Wi-Fi + Cellular model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nano-SIM card tray"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"note": "Apple lists video mirroring and video out to one display through an adapter.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter and Lightning to VGA Adapter (adapters sold separately)"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "1080p",
+			"note": "Apple gives no refresh rate.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video mirroring and video out support: Up to 1080p through Lightning Digital AV Adapter and Lightning to VGA Adapter (adapters sold separately)"
+				}
+			]
+		},
+		"fullExternalDisplay": {
+			"value": false,
+			"note": "Apple's list of models that support extended displays doesn't include iPad Air.",
+			"evidence": [
+				{
+					"source": "apple-extended-displays",
+					"quote": "Models that support extended displays iPad mini (A20 Pro) iPad Air (5th generation) iPad Air 11-inch (M2, M3, and M4) iPad Air 13-inch (M2, M3, and M4) iPad Pro 11-inch (3rd and 4th generations) iPad Pro 11-inch (M4 and M5) iPad Pro 12.9-inch (5th generation and later) iPad Pro 13-inch (M4 and M5)"
+				}
+			]
+		},
+		"pencilHover": {
+			"value": false,
+			"note": "Apple's list of iPads that support Apple Pencil hover doesn't include this one.",
+			"evidence": [
+				{
+					"source": "apple-pencil-hover",
+					"quote": "Apple Pencil hover works with iPad Pro (M4 and M5), iPad Pro 11-inch (4th generation), iPad Pro 12.9-inch (6th generation), iPad Air (M2, M3, and M4) and iPad mini (A17 Pro and A20 Pro)."
+				}
+			]
+		},
+		"smartConnector": {
+			"value": false,
+			"note": "iPad Air (3rd gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"keyboards": {
+			"value": [],
+			"note": "This iPad has no Smart Connector, so no Apple keyboard Apple sells fits it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iOS 7",
+			"evidence": [
+				{
+					"source": "news-2013-10",
+					"quote": "the newly- designed iOS 7"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "iOS 7.0.3 (Wi-Fi and Wi-Fi + cellular)"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 12",
+			"evidence": [
+				{
+					"source": "wikipedia-list",
+					"quote": "iOS 12.5.8"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iPad4,1",
+			"note": "Wi-Fi model. Wi-Fi + Cellular is iPad4,2. iPad4,3 is the TD-LTE model for China mainland. Apple doesn't publish it, so it comes from ipsw.me and Wikipedia's list of iPad models.",
+			"evidence": [
+				{
+					"source": "ipsw",
+					"quote": "iPad4,1"
+				},
+				{
+					"source": "wikipedia-list",
+					"quote": "iPad4,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1474",
+				"A1475",
+				"A1476"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1474 on the iPad Air Wi-Fi"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A1475 on the iPad Air Wi-Fi + Cellular"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A1476 on the iPad Air Wi-Fi + Cellular (TD-LTE)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 9.7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "9.7-inch (diagonal) LED-backlit Multi-Touch display with IPS technology"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						1536,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2048-by-1536 resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 264,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2048-by-1536 resolution at 264 pixels per inch (ppi)"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+				},
+				"antireflective": {
+					"value": false,
+					"note": "iPad Air 2 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "sRGB",
+					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "iPad Air (3rd gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Home Button",
+					"note": "iPad Air (4th gen) was the first in its line without a Home button, so earlier ones have one.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"fullyLaminated": {
+					"value": false,
+					"note": "iPad Air 2 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "wide",
+			"name": "Wide",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "iSight Camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5MP photos"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD Camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 1.2,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1.2MP photos"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray"
+				},
+				{
+					"source": "wikipedia-air",
+					"quote": "The enclosure of the iPad Air was milled from a solid block of aluminum making it 100% recyclable."
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "wikipedia-air",
+					"quote": "The enclosure of the iPad Air was milled from a solid block of aluminum making it 100% recyclable."
+				}
+			]
+		}
+	]
+}
