@@ -54,6 +54,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112590",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro3,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro3,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 17608736",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/17608736",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 17813412",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/17813412",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -285,12 +303,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 371,
+			"note": "Median of 27 Geekbench 6 results for MacPro3,1 with two Xeon E5462 uploaded 16 Nov 2025 to 27 Nov 2026, because Geekbench's benchmark chart doesn't list this device. Most results run on Windows or Linux, because Apple's macOS for this Mac is too old for Geekbench 6. Single-processor machines and upgraded processors were left out.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "371 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1698,
+			"note": "Median of 27 Geekbench 6 results for MacPro3,1 with two Xeon E5462 uploaded 16 Nov 2025 to 27 Nov 2026, because Geekbench's benchmark chart doesn't list this device. Most results run on Windows or Linux, because Apple's macOS for this Mac is too old for Geekbench 6. Single-processor machines and upgraded processors were left out.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1698 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

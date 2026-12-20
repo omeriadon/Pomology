@@ -66,6 +66,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102887",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro6,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro6,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19544450",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19544450",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -312,12 +324,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 795,
+			"note": "Median of 23 Geekbench 6 results for MacPro6,1 with the Xeon E5-1620 v2 uploaded 21 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Results with upgraded processors were left out. 3.5GHz six-core Xeon E5-1650 v2: 771 (median of 29). 3.0GHz eight-core Xeon E5-1680 v2: 776 (median of 39). 2.7GHz 12-core Xeon E5-2697 v2: 706 (median of 46).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "795 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 2821,
+			"note": "Median of 23 Geekbench 6 results for MacPro6,1 with the Xeon E5-1620 v2 uploaded 21 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Results with upgraded processors were left out. 3.5GHz six-core Xeon E5-1650 v2: 3543 (median of 29). 3.0GHz eight-core Xeon E5-1680 v2: 4381 (median of 39). 2.7GHz 12-core Xeon E5-2697 v2: 5091 (median of 46).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "2821 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

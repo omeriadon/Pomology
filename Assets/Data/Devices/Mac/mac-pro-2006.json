@@ -53,6 +53,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112590",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro1,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro1,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 9316834",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/9316834",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 1407008",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/1407008",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -284,12 +302,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 290,
+			"note": "Median of 17 Geekbench 6 results for MacPro1,1 with two Xeon 5150 uploaded 4 Mar 2023 to 2 Nov 2026, because Geekbench's benchmark chart doesn't list this device. Every genuine result runs on Windows or Linux: macOS results labelled MacPro1,1 come from other computers, and upgraded processors were left out.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "290 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 767,
+			"note": "Median of 17 Geekbench 6 results for MacPro1,1 with two Xeon 5150 uploaded 4 Mar 2023 to 2 Nov 2026, because Geekbench's benchmark chart doesn't list this device. Every genuine result runs on Windows or Linux: macOS results labelled MacPro1,1 come from other computers, and upgraded processors were left out.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "767 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

@@ -59,6 +59,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-max-10-core-cpu-24-core-gpu-2022-specs.html",
 			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -237,12 +243,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 2232,
+			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio\", \"description\": \"Apple M1 Max @ 3.2 GHz (10 cores)\", \"samples\": 545, \"score\": 2232, \"multicore_score\": 14341"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 14341,
+			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio\", \"description\": \"Apple M1 Max @ 3.2 GHz (10 cores)\", \"samples\": 545, \"score\": 2232, \"multicore_score\": 14341"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

@@ -59,6 +59,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m1-ultra-20-core-cpu-48-core-gpu-2022-specs.html",
 			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -242,12 +248,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 2225,
+			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio\", \"description\": \"Apple M1 Ultra @ 3.2 GHz (20 cores)\", \"samples\": 318, \"score\": 2225, \"multicore_score\": 23610"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 23610,
+			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac Studio\", \"description\": \"Apple M1 Ultra @ 3.2 GHz (20 cores)\", \"samples\": 318, \"score\": 2225, \"multicore_score\": 23610"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

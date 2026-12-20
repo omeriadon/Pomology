@@ -54,6 +54,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102887",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro5,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 16885948",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/16885948",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 13399558",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/13399558",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -278,12 +296,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 521,
+			"note": "Median of 35 Geekbench 6 results for MacPro5,1 with the Xeon W3565 uploaded 8 Mar 2025 to 21 Aug 2026, because Geekbench's benchmark chart doesn't list this device. The Mid 2010 and Mid 2012 Mac Pro share the identifier MacPro5,1, so results were split by processor, and upgraded processors left out. Geekbench labels these \"Mac Pro (Mid 2010)\". These run on macOS versions Apple doesn't support on this Mac. 2.4GHz 12-core Xeon E5645: 449 (median of 40).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "521 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1765,
+			"note": "Median of 35 Geekbench 6 results for MacPro5,1 with the Xeon W3565 uploaded 8 Mar 2025 to 21 Aug 2026, because Geekbench's benchmark chart doesn't list this device. The Mid 2010 and Mid 2012 Mac Pro share the identifier MacPro5,1, so results were split by processor, and upgraded processors left out. Geekbench labels these \"Mac Pro (Mid 2010)\". These run on macOS versions Apple doesn't support on this Mac. 2.4GHz 12-core Xeon E5645: 3308 (median of 40).",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1765 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

@@ -54,6 +54,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102887",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro5,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 15478928",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/15478928",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 16400248",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/16400248",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -278,12 +296,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 469,
+			"note": "Median of 26 Geekbench 6 results for MacPro5,1 with the Xeon W3530 uploaded 4 Dec 2025 to 18 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 467, the closest to the median. The Mid 2010 and Mid 2012 Mac Pro share the identifier MacPro5,1, so results were split by processor, and upgraded processors left out. These run on macOS versions Apple doesn't support on this Mac. 2.4GHz eight-core Xeon E5620: 431 (median of 27).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "467 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1620,
+			"note": "Median of 26 Geekbench 6 results for MacPro5,1 with the Xeon W3530 uploaded 4 Dec 2025 to 18 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1618, the closest to the median. The Mid 2010 and Mid 2012 Mac Pro share the identifier MacPro5,1, so results were split by processor, and upgraded processors left out. These run on macOS versions Apple doesn't support on this Mac. 2.4GHz eight-core Xeon E5620: 2570 (median of 27).",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1618 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

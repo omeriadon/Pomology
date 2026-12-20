@@ -54,6 +54,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102887",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacPro4,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro4,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 2536172",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/2536172",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -278,12 +290,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 452,
+			"note": "Median of 28 Geekbench 6 results for MacPro4,1 with the Xeon W3520 uploaded 17 Mar 2023 to 8 May 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 451, the closest to the median. Most results run on Windows or Linux, because Apple's macOS for this Mac is too old for Geekbench 6. 2.26GHz eight-core Xeon E5520: 392 (median of 30).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "451 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1553,
+			"note": "Median of 28 Geekbench 6 results for MacPro4,1 with the Xeon W3520 uploaded 17 Mar 2023 to 8 May 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1552, the closest to the median. Most results run on Windows or Linux, because Apple's macOS for this Mac is too old for Geekbench 6. 2.26GHz eight-core Xeon E5520: 2330 (median of 30).",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "1552 Multi-Core Score"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Built-In Speaker",

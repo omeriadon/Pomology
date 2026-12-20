@@ -48,6 +48,24 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m3-8-core-cpu-10-core-gpu-15-2024-specs.html",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for Mac15,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=Mac15,13",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19603421",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19603421",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19204788",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19204788",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -227,12 +245,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 3028,
+			"note": "Median of 74 Geekbench 6 results for Mac15,13 uploaded 28 Aug to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 3032, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "3032 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 11821,
+			"note": "Median of 74 Geekbench 6 results for Mac15,13 uploaded 28 Aug to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "11821 Multi-Core Score"
+				}
+			]
 		},
 		"centreStage": {
 			"value": false,
