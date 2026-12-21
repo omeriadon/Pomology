@@ -1,0 +1,131 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-trackpad-2",
+	"type": "accessory",
+	"name": "Magic Trackpad 2",
+	"summary": "A wireless Force Touch trackpad for the Mac with a built-in battery and a Lightning port. Apple later sold it as Magic Trackpad, in white and black.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Trackpad - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111884",
+			"checked": "2026-12-20"
+		},
+		"apple-announcement": {
+			"title": "Apple Updates iMac Family with Stunning New Retina Displays",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/10/13Apple-Updates-iMac-Family-with-Stunning-New-Retina-Displays",
+			"checked": "2026-12-20"
+		},
+		"iclarified": {
+			"title": "iFixit Posts Teardowns of the New Magic Keyboard, Magic Mouse 2, Magic Trackpad 2",
+			"publisher": "iClarified",
+			"url": "https://www.iclarified.com/52029/ifixit-posts-teardowns-of-the-new-magic-keyboard-magic-mouse-2-magic-trackpad-2-photos",
+			"checked": "2026-12-20"
+		},
+		"wiki-magic-trackpad": {
+			"title": "Magic Trackpad",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Trackpad",
+			"checked": "2026-12-20"
+		},
+		"techguide-2021": {
+			"title": "Apple releases new Magic accessories and keyboards with Touch ID for Mac users",
+			"publisher": "Tech Guide",
+			"url": "https://www.techguide.com.au/news/computers-news/apple-releases-new-magic-accessories-and-keyboards-with-touch-id-for-mac-users/",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2015-10-13",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "13 October 2015"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2015-10-13",
+			"note": "Apple sold it from the day it announced it.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "And the Magic Trackpad 2 is available starting today for RRP AUD $199 inc. GST."
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2024-10-28",
+			"note": "Replaced by Magic Trackpad (USB-C).",
+			"evidence": [
+				{
+					"source": "wiki-magic-trackpad",
+					"quote": "On October 28, 2024, Apple released an updated Magic Trackpad that replaced the Lightning charging port with a USB-C port."
+				}
+			]
+		},
+		"productWeight": {
+			"value": 230,
+			"note": "Apple's page for the Lightning Magic Trackpad gives 2010 as the year introduced, the year of the first Magic Trackpad, but it lists Force Touch and a Lightning port, which arrived with Magic Trackpad 2.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 230 g (0.51 pound)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1535"
+			],
+			"evidence": [
+				{
+					"source": "iclarified",
+					"quote": "Model A1535"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth®"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning port"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 199
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "And the Magic Trackpad 2 is available starting today for RRP AUD $199 inc. GST."
+				},
+				{
+					"source": "techguide-2021",
+					"quote": "The latest Magic Trackpad ($179) now has a new and slightly refined shape which is a perfect match for the new Magic Keyboard."
+				}
+			],
+			"note": "Price at release in 2015. Apple's refined 2021 version sold for A$179."
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Trackpad 2/Product"
+		}
+	]
+}

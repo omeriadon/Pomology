@@ -1,0 +1,925 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-24-inch-m6-two-ports",
+	"category": "mac",
+	"name": "iMac (24-inch, M6, Two ports)",
+	"line": "imac",
+	"predecessor": "imac-24-inch-m4-two-ports",
+	"images": [
+		{
+			"finish": "Blue",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Blue"
+		},
+		{
+			"finish": "Purple",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Purple"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Pink"
+		},
+		{
+			"finish": "Orange",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Orange"
+		},
+		{
+			"finish": "Yellow",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Yellow"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Green"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/iMac (24-inch, M6, Four ports)/Silver"
+		}
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "iMac (24-inch, M6, Two ports) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148298",
+			"checked": "2026-12-20"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils new iMac with M6, delivering a major boost in performance and AI capabilities",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-unveils-new-imac-with-m6/",
+			"checked": "2026-12-13"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your iMac model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108054",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-imac": {
+			"title": "All iMac Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-imac-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"appledb-macs": {
+			"title": "Device Selection (Macs)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Macs.html",
+			"checked": "2026-12-14"
+		},
+		"wiki-imac": {
+			"title": "iMac (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+			"checked": "2026-12-15"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-16"
+		},
+		"apple-buy-imac": {
+			"title": "Buy iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/buy-mac/imac",
+			"checked": "2026-12-18"
+		},
+		"apple-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-19"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "10-core CPU, two more cores than the M4 model"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "10-core GPU, two more cores, with Neural Accelerators in each core"
+		},
+		{
+			"symbol": "brain",
+			"text": "Dual 16-core Neural Engine, up to 5x faster AI performance than M4"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+		},
+		{
+			"symbol": "network",
+			"text": "Configurable with 2.5Gb Ethernet, up from Gigabit Ethernet"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2026-10-28",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "28 October 2026"
+				}
+			]
+		},
+		"released": {
+			"value": "2026-11-06",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday, 6 November"
+				}
+			]
+		},
+		"store": {
+			"value": "New",
+			"evidence": [
+				{
+					"source": "apple-buy-imac",
+					"quote": "iMac, 24”, M6 Chip, 10-core CPU, 10-core GPU, Blue, Stand, 16GB memory, 256GB storage"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 2399
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iMac with M6 featuring a 10-core CPU and 10-core GPU starts at RRP A$2,399 inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "strikingly thin all-in-one design"
+				}
+			]
+		},
+		"height": {
+			"value": 461,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 46.1 cm (18.1 inches)"
+				}
+			]
+		},
+		"bodyCornerProfile": {
+			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"evidence": [
+				{
+					"source": "apple-3d-model",
+					"quote": "imac-with-accessories-silver.usdz"
+				}
+			],
+			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from the front. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. These are the corners of the display enclosure, not the stand."
+		},
+		"width": {
+			"value": 547,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 54.7 cm (21.5 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 147,
+			"note": "This is the stand's depth, as Apple lists it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stand depth: 14.7 cm (5.8 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 4420,
+			"note": "Apple says weight varies by configuration and manufacturing process.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 4.42 kg (9.7 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "Apple calls it a unibody without naming the metal; only Wikipedia names it.",
+			"evidence": [
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "The box has a Magic Keyboard without Touch ID. The Magic Keyboard with Touch ID and Numeric Keypad is configure-to-order.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Magic Keyboard"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Magic Keyboard with Touch ID and Numeric Keypad"
+				}
+			]
+		},
+		"chip": {
+			"value": "m6",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M6 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "n1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple N1 wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence and Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3913,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2026)\", \"description\": \"Apple M6 @ 4.6 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 15, \"score\": 3913, \"multicore_score\": 18427"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 18427,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac (24-inch, 2026)\", \"description\": \"Apple M6 @ 4.6 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 15, \"score\": 3913, \"multicore_score\": 18427"
+				}
+			]
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Center Stage camera with support for Desk View"
+				}
+			]
+		},
+		"deskView": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "12MP Center Stage camera with support for Desk View"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Six-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-fidelity six-speaker system with force-cancelling woofers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Studio-quality three-mic array with high signal-to-noise ratio and directional beamforming"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 7",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 7 (802.11be)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			]
+		},
+		"thread": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thread networking technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Supports one external display over its Thunderbolt ports:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz or 4K at 165 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One display up to a native resolution of 6K at 60Hz or 4K at 165Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt / USB 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Both USB-C ports are Thunderbolt / USB 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Configurable with 2.5Gb Ethernet"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Configurable with 2.5Gb Ethernet"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) SDXC card slot"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports with support for:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Configurable with 2.5Gb Ethernet"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"2.5Gb Ethernet"
+			],
+			"note": "Configure-to-order. Apple's tech specs page offers it on this model, but a footnote in Apple's announcement ties the option to the 12-core model.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Configurable with 2.5Gb Ethernet"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "The 2.5 Gigabit Ethernet option is available on models with 12-core CPU and 12-core GPU."
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The new iMac comes to life with macOS 27."
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac18,3",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac18,3"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3589"
+			],
+			"note": "AppleDB lists A3589 and A3590 for the M6 iMac together. EveryMac gives A3589 to the two-port model.",
+			"evidence": [
+				{
+					"source": "everymac-imac",
+					"quote": "A3589"
+				},
+				{
+					"source": "appledb-macs",
+					"quote": "A3589"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 23.5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Actual diagonal screen size is 23.5 inches."
+						}
+					]
+				},
+				"screenCornerRadius": {
+					"value": 0,
+					"evidence": [
+						{
+							"source": "apple-3d-model",
+							"quote": "imac-with-accessories-silver.usdz"
+						}
+					],
+					"note": "0 means square. The display in Apple's 3D model is a plain rectangle."
+				},
+				"resolution": {
+					"value": [
+						4480,
+						2520
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4480-by-2520 resolution at 218 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 218,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4480-by-2520 resolution at 218 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "yes, some also have nantexture"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-inch 4.5K Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide colour (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "Apple offers nano-texture glass only on the 12-core model, which has four ports.",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Nano-texture display is an option on models with 12-core CPU and 12-core GPU."
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Center Stage camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Center Stage camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "10-core-cpu-10-core-gpu",
+			"name": "10-core CPU, 10-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						24
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						512,
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB or 1TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2399
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "iMac with M6 featuring a 10-core CPU and 10-core GPU starts at RRP A$2,399 inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						143
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "143W power adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "143W power adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "blue",
+			"name": "Blue",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Blue"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "purple",
+			"name": "Purple",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Purple"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Pink"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "orange",
+			"name": "Orange",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Orange"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "yellow",
+			"name": "Yellow",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Yellow"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Green"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "wiki-imac",
+					"quote": "features a 24-inch (610 mm) screen in a thin aluminum enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The iMac, with Apple silicon, is a line of all-in-one desktop Macs made by Apple since 2021. The first major redesign of the iMac line since 2012, the case and internals were redesigned to use Apple's custom processors, starting with the M1 system on a chip. The Apple silicon iMac features a 24-inch (610 mm) screen in a thin aluminum enclosure, elevated off the resting surface by a foot, and comes in seven colors.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Apple_silicon)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390908191"
+	}
+}
