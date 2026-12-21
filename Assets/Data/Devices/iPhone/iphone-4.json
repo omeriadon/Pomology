@@ -19,6 +19,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"9to5mac-battery": {
 			"title": "iPhone battery capacity list: Here's how every model compares",
 			"publisher": "9to5Mac",
@@ -357,13 +363,15 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench2": {
+			"value": 378,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs. This is the GSM model's. The CDMA model averages 372.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "378"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

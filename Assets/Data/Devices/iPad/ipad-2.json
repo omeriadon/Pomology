@@ -6,6 +6,16 @@
 	"name": "iPad 2",
 	"line": "standard",
 	"predecessor": "ipad-1st-generation",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/iPad/iPad 2/Black"
+		},
+		{
+			"finish": "White",
+			"asset": "Devices/iPad/iPad 2/White"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "iPad 2 - Technical Specifications",
@@ -84,6 +94,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Apple iPad 2 and iPhone 4 LCD Display Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://displaymate.com/iPad_iPhone_ShootOut.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -315,14 +331,6 @@
 					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
 				}
 			]
-		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
 		},
 		"zoomLevels": {
 			"value": [
@@ -618,10 +626,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -649,8 +654,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 410,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 410 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -661,10 +672,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gives this display no name. Retina came to iPad with iPad (3rd generation)."
 				},
 				"wideColour": {
 					"value": "sRGB",

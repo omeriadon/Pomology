@@ -5,6 +5,16 @@
 	"category": "ipad",
 	"name": "iPad mini",
 	"line": "mini",
+	"images": [
+		{
+			"finish": "Black & Slate",
+			"asset": "Devices/iPad/iPad mini/Black & Slate"
+		},
+		{
+			"finish": "White & Silver",
+			"asset": "Devices/iPad/iPad mini/White & Silver"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "iPad mini - Technical Specifications",
@@ -77,6 +87,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "iPad mini Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/iPad_mini_ShootOut_1.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -321,14 +337,6 @@
 					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
 				}
 			]
-		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
 		},
 		"zoomLevels": {
 			"value": [
@@ -621,10 +629,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -652,8 +657,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 388,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 388 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -664,10 +675,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gives this display no name. Retina came to iPad mini with iPad mini 2."
 				},
 				"wideColour": {
 					"value": "sRGB",

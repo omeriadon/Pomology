@@ -872,8 +872,8 @@
 				"Ultra Retina XDR",
 				"PROLED XDR"
 			],
-			"help": "The name Apple gives the display.",
-			"nullable": true
+			"help": "The name Apple gives the display. Left out where Apple gave the display no name, as on displays before Retina.",
+			"optional": true
 		},
 		{
 			"key": "wideColour",
@@ -1154,8 +1154,8 @@
 				"mac"
 			],
 			"better": "higher",
-			"nullable": true,
-			"help": "Geekbench 6 single-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note."
+			"optional": true,
+			"help": "Geekbench 6 single-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note. Left out on devices that can't run Geekbench 6."
 		},
 		{
 			"key": "geekbenchMultiCore",
@@ -1170,8 +1170,78 @@
 				"mac"
 			],
 			"better": "higher",
-			"nullable": true,
-			"help": "Geekbench 6 multi-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note."
+			"optional": true,
+			"help": "Geekbench 6 multi-core CPU score. On devices with multiple CPU configurations, this is the base configuration, with the rest in note. Left out on devices that can't run Geekbench 6."
+		},
+		{
+			"key": "geekbench2",
+			"label": "Geekbench 2",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"optional": true,
+			"help": "Geekbench 2 score (32-bit, all cores). Geekbench 2 runs on every iPhone from the first to iPhone 7, so it's the one score the oldest iPhones have. Left out on iPhones that can't run it. Scores can't be compared across Geekbench versions."
+		},
+		{
+			"key": "geekbench4SingleCore",
+			"label": "Geekbench 4 Single-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"optional": true,
+			"help": "Geekbench 4 single-core CPU score. Left out on iPhones that can't run it. Scores can't be compared across Geekbench versions."
+		},
+		{
+			"key": "geekbench4MultiCore",
+			"label": "Geekbench 4 Multi-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"optional": true,
+			"help": "Geekbench 4 multi-core CPU score. Left out on iPhones that can't run it. Scores can't be compared across Geekbench versions."
+		},
+		{
+			"key": "geekbench5SingleCore",
+			"label": "Geekbench 5 Single-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"optional": true,
+			"help": "Geekbench 5 single-core CPU score. Left out on iPhones that can't run it. Scores can't be compared across Geekbench versions."
+		},
+		{
+			"key": "geekbench5MultiCore",
+			"label": "Geekbench 5 Multi-Core",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"optional": true,
+			"help": "Geekbench 5 multi-core CPU score. Left out on iPhones that can't run it. Scores can't be compared across Geekbench versions."
 		},
 		{
 			"key": "memory",
@@ -1454,8 +1524,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver.",
-			"nullable": true
+			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver. Left out where Apple never described it.",
+			"optional": true
 		},
 		{
 			"key": "amplifier",
@@ -1467,8 +1537,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high dynamic range amplifier.",
-			"nullable": true
+			"help": "As Apple describes it, such as custom high dynamic range amplifier. Left out where Apple never described it.",
+			"optional": true
 		},
 		{
 			"key": "activeNoiseCancellation",
@@ -2317,7 +2387,9 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"better": "higher",
-			"nullable": true
+			"nullable": true,
+			"optional": true,
+			"help": "Left out on devices without Bluetooth."
 		},
 		{
 			"key": "findMyNetwork",
@@ -2377,6 +2449,7 @@
 				"watch"
 			],
 			"options": [
+				"mini-SIM",
 				"micro-SIM",
 				"nano-SIM",
 				"eSIM"
@@ -3789,6 +3862,7 @@
 			],
 			"better": "higher",
 			"options": [
+				"HDMI 1.2",
 				"HDMI 1.4",
 				"HDMI 2.0",
 				"HDMI 2.1"

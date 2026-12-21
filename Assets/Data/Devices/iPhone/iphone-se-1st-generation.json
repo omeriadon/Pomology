@@ -25,6 +25,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone SE Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-se-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone SE - Technical Specifications",
 			"publisher": "Apple",
@@ -102,6 +108,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPhone_SE_(1st_generation)",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone8,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone8,4",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19444946",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19444946",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19327609",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19327609",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -490,12 +514,74 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 636,
+			"note": "Median of 70 Geekbench 6 results for iPhone8,4 uploaded 10 Oct to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "636 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 1004,
+			"note": "Median of 70 Geekbench 6 results for iPhone8,4 uploaded 10 Oct to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1002, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1002 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 3035,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3035"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 2473,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2473"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 4223,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4223"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 546,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "546"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1002,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1002"
+				}
+			]
 		},
 		"modelIdentifier": {
 			"value": "iPhone8,4",

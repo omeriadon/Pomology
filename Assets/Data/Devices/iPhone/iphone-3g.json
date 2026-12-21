@@ -18,6 +18,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"9to5mac-battery": {
 			"title": "iPhone battery capacity list: Here's how every model compares",
 			"publisher": "9to5Mac",
@@ -125,6 +131,18 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20151027120656/https://developer.apple.com/resources/cases/Case-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"colorsync-list": {
+			"title": "colorsync-users mailing list, August 2008",
+			"publisher": "Apple",
+			"url": "https://lists.apple.com/archives/colorsync-users/2008/Aug/msg00010.html",
+			"checked": "2026-12-20"
+		},
+		"apple-sim": {
+			"title": "Learn which type SIM your iPhone or iPad uses",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/118569",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -327,13 +345,15 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench2": {
+			"value": 135,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "135"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -565,8 +585,16 @@
 			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple doesn't say which size, and two agreeing sources weren't found."
+			"value": [
+				"mini-SIM"
+			],
+			"note": "Apple lists it under \"SIM card\", the full-size card, apart from its micro-SIM and nano-SIM lists.",
+			"evidence": [
+				{
+					"source": "apple-sim",
+					"quote": "iPhone 3G"
+				}
+			]
 		},
 		"chip": {
 			"value": "samsung-arm11",
@@ -617,10 +645,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						320,
-						480
-					],
+					"value": [320, 480],
 					"evidence": [
 						{
 							"source": "apple-spec-3g",
@@ -697,12 +722,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish it."
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gave this display no name."
+					"value": 327,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness a colour-management specialist measured on an iPhone 3G with a Minolta CS-100, posted to Apple's colorsync-users list in August 2008. No review measured it.",
+					"evidence": [
+						{
+							"source": "colorsync-list",
+							"quote": "got 327 cd/m2"
+						}
+					]
 				},
 				"cover": {
 					"value": "Glass",

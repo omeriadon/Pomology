@@ -137,6 +137,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad7,3",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad7,3",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19101498",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19101498",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19263847",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19263847",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -388,12 +406,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 964,
+			"note": "Median of 137 Geekbench 6 results for iPad7,3 and iPad7,4 uploaded 24 Aug to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Seven uploads scoring 1058 to 1137 single-core, above anything an A10X does, were left out; with them the medians are 965 and 2308.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "964 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 2301,
+			"note": "Median of 137 Geekbench 6 results for iPad7,3 and iPad7,4 uploaded 24 Aug to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Seven uploads scoring 1058 to 1137 single-core, above anything an A10X does, were left out; with them the medians are 965 and 2308.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "2301 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

@@ -6,6 +6,20 @@
 	"name": "iPad Air 2",
 	"line": "air",
 	"predecessor": "ipad-air",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPad/iPad Air 2/Silver"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/iPad/iPad Air 2/Gold"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad Air 2/Space Grey"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "iPad Air 2 - Technical Specification",
@@ -78,6 +92,24 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad5,3",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad5,3",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19071758",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19071758",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19322693",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19322693",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -325,12 +357,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 449,
+			"note": "Median of 95 Geekbench 6 results for iPad5,3 and iPad5,4 uploaded 21 Aug to 15 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "449 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 979,
+			"note": "Median of 95 Geekbench 6 results for iPad5,3 and iPad5,4 uploaded 21 Aug to 15 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "979 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

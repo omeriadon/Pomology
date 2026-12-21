@@ -13,6 +13,12 @@
 		}
 	],
 	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Apple TV (2nd generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -48,6 +54,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"ifixit-teardown": {
+			"title": "Apple TV 2nd Generation Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/Apple+TV+2nd+Generation+Teardown/3625",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -240,8 +252,14 @@
 			]
 		},
 		"hdmiVersion": {
-			"value": null,
-			"note": "Apple's tech specs list HDMI without a version number, and no independent sources publish an exact HDMI version for this model."
+			"value": "HDMI 1.4",
+			"note": "Apple's tech specs list HDMI without a version number. Adon confirmed it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "1.2, 1.4 on next two"
+				}
+			]
 		},
 		"remote": {
 			"value": "Apple Remote (aluminium)",
@@ -273,8 +291,14 @@
 			]
 		},
 		"bluetooth": {
-			"value": null,
-			"note": "Apple's tech specs page lists no Bluetooth or version."
+			"value": 2.1,
+			"note": "Its Broadcom BCM4329 wireless chip includes Bluetooth 2.1. Apple left it switched off at launch and later used it for the Apple Wireless Keyboard.",
+			"evidence": [
+				{
+					"source": "ifixit-teardown",
+					"quote": "Broadcom BCM4329XKUBG IEEE 802.11 a/b/g/n MAC/Baseband/Radio w/ Integrated Bluetooth 2.1 Transceiver"
+				}
+			]
 		}
 	},
 	"screens": [],

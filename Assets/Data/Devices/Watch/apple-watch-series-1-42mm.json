@@ -7,6 +7,12 @@
 	"line": "series",
 	"predecessor": "apple-watch-1st-generation-42mm",
 	"sources": {
+		"wikipedia-ip-code": {
+			"title": "IP code",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IP_code",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Apple Watch Series 1 - Technical Specifications",
 			"publisher": "Apple",
@@ -90,6 +96,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"apple-announcement-2017": {
+			"title": "Apple Watch Series 3 features built-in cellular and more",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
+			"checked": "2026-12-20"
+		},
+		"gsmarena": {
+			"title": "Apple Watch Series 2 42mm - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_series_2_42mm-8329.php",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP766",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -402,8 +426,18 @@
 			]
 		},
 		"waterResistance": {
-			"value": null,
-			"note": "Apple rates it IPX7 and gives no depth."
+			"value": 1,
+			"note": "IPX7 under IEC 60529, which means immersion up to 1 metre for 30 minutes. It isn't an ISO 22810 rating like later models', and Apple doesn't recommend submerging it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Watch Series 1 has a water resistance rating of IPX7 under IEC standard 60529."
+				},
+				{
+					"source": "wikipedia-ip-code",
+					"quote": "Immersion, up to 1 meter (3 ft 3 in) depth"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
@@ -447,8 +481,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's pages for this watch don't name its wireless chip."
+			"value": "none",
+			"note": "Apple's first wireless chip in a watch was W2, in Apple Watch Series 3.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "Apple designed a new custom wireless chip called W2"
+				}
+			]
 		},
 		"heartSensorOptical": {
 			"value": true,
@@ -475,12 +515,24 @@
 			]
 		},
 		"cellular": {
-			"value": null,
-			"note": "It wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+			"value": "None",
+			"note": "It wasn't sold with cellular: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"sim": {
-			"value": null,
-			"note": "It wasn't sold with cellular, so it has no SIM."
+			"value": [],
+			"note": "It wasn't sold with cellular, so it has no SIM: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"gps": {
 			"value": "None",
@@ -535,10 +587,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						312,
-						390
-					],
+					"value": [312, 390],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -586,12 +635,24 @@
 					]
 				},
 				"displayArea": {
-					"value": null,
-					"note": "Apple doesn't publish a display area for this watch."
+					"value": 740,
+					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 312 by 390 display in the same size case.",
+					"evidence": [
+						{
+							"source": "apple-specs-s3",
+							"quote": "740 sq mm display area"
+						}
+					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish it for this watch."
+					"value": 303,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal. GSMArena has no page of its own for this model, so this cites its page for the Apple Watch Series 2 42mm, which has the same 312 by 390 display.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "390 x 312 pixels (~303 ppi density)"
+						}
+					]
 				}
 			}
 		}

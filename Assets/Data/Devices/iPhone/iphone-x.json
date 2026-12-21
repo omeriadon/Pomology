@@ -16,6 +16,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "iPhone X (AT&T/T-Mobile/Global/A1901) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-x-att-t-mobile-global-a1901-specs.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone X - Technical Specifications",
 			"publisher": "Apple",
@@ -111,6 +117,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone10,3",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone10,3",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19335853",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19335853",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19337897",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19337897",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -359,12 +383,64 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 1077,
+			"note": "Median of 144 Geekbench 6 results for iPhone10,3 and iPhone10,6 uploaded 7 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "1077 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 2192,
+			"note": "Median of 144 Geekbench 6 results for iPhone10,3 and iPhone10,6 uploaded 7 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 2194, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "2194 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4193,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4193"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 10025,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "10025"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 918,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "918"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2365,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2365"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

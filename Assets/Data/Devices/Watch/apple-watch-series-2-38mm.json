@@ -89,6 +89,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"gsmarena": {
+			"title": "Apple Watch Series 2 38mm - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_series_2_38mm-8330.php",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP766",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -295,8 +307,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's pages for this watch don't name its wireless chip."
+			"value": "none",
+			"note": "Apple's first wireless chip in a watch was W2, in Apple Watch Series 3.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "Apple designed a new custom wireless chip called W2"
+				}
+			]
 		},
 		"ultraWidebandChip": {
 			"value": "none",
@@ -445,12 +463,24 @@
 			]
 		},
 		"cellular": {
-			"value": null,
-			"note": "Apple Watch Series 2 wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+			"value": "None",
+			"note": "It wasn't sold with cellular: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple Watch Series 2 wasn't sold with cellular, so it has no SIM. Apple Watch Series 3 was the first in its line with it."
+			"value": [],
+			"note": "It wasn't sold with cellular, so it has no SIM: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -530,8 +560,14 @@
 			"name": "Display",
 			"specs": {
 				"displayArea": {
-					"value": null,
-					"note": "Apple doesn't publish a display area for this watch."
+					"value": 563,
+					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 272 by 340 display in the same size case.",
+					"evidence": [
+						{
+							"source": "apple-specs-s3",
+							"quote": "563 sq mm display area"
+						}
+					]
 				},
 				"screenCornerRadius": {
 					"value": 0,
@@ -544,10 +580,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						272,
-						340
-					],
+					"value": [272, 340],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -556,8 +589,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish a pixel density for this screen, and third-party sites disagree (290 and 326 ppi)."
+					"value": 290,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "340 x 272 pixels (~290 ppi density)"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,

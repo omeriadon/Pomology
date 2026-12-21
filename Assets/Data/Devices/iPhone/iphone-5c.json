@@ -29,6 +29,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 5c - Technical Specifications",
 			"publisher": "Apple",
@@ -471,13 +477,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+		"geekbench2": {
+			"value": 1637,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1637"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+		"geekbench4SingleCore": {
+			"value": 743,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "743"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 1191,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1191"
+				}
+			]
 		},
 		"modelIdentifier": {
 			"value": "iPhone5,3",

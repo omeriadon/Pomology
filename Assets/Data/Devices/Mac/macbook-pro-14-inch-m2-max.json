@@ -87,6 +87,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro-14-and-16/2021/a1c5d17e-d8e4-4fa8-b70a-bc61bd266412/ar/macbook_pro_14_silver.usdz",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for Mac14,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=Mac14,5",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19488189",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19488189",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19373266",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19373266",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -290,12 +308,24 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 2667,
+			"note": "Median of 21 Geekbench 6 results for Mac14,5 uploaded 21 Oct to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Both GPU versions have the same 12-core CPU.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "2667 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 15170,
+			"note": "Median of 21 Geekbench 6 results for Mac14,5 uploaded 21 Oct to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device. Both GPU versions have the same 12-core CPU.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "15170 Multi-Core Score"
+				}
+			]
 		},
 		"centreStage": {
 			"value": false,

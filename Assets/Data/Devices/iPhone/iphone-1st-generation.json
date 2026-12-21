@@ -12,6 +12,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"9to5mac-battery": {
 			"title": "iPhone battery capacity list: Here's how every model compares",
 			"publisher": "9to5Mac",
@@ -131,6 +137,18 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20151027120656/https://developer.apple.com/resources/cases/Case-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"apple-sim": {
+			"title": "Learn which type SIM your iPhone or iPad uses",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/118569",
+			"checked": "2026-12-20"
+		},
+		"ifixit-device": {
+			"title": "iPhone 1st Generation",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Device/iPhone_1st_Generation",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -311,13 +329,15 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench2": {
+			"value": 135,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "135"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -541,8 +561,16 @@
 			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple doesn't say which size, and two agreeing sources weren't found."
+			"value": [
+				"mini-SIM"
+			],
+			"note": "Apple lists it under \"SIM card\", the full-size card, apart from its micro-SIM and nano-SIM lists.",
+			"evidence": [
+				{
+					"source": "apple-sim",
+					"quote": "iPhone"
+				}
+			]
 		},
 		"chip": {
 			"value": "samsung-arm11",
@@ -593,8 +621,14 @@
 			]
 		},
 		"frameMaterial": {
-			"value": null,
-			"note": "Apple doesn't say what the frame is made of, and sources don't settle it."
+			"value": "Aluminium",
+			"note": "The aluminium back wraps around the sides, with a plastic section at the bottom for the antennas.",
+			"evidence": [
+				{
+					"source": "ifixit-device",
+					"quote": "It features a curved aluminum back with a black apple logo and black plastic section on the bottom."
+				}
+			]
 		}
 	},
 	"screens": [
@@ -697,12 +731,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish it."
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gave this display no name."
+					"value": 428,
+					"note": "Apple doesn't publish it. Adon confirmed it.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "428 nits"
+						}
+					]
 				},
 				"cover": {
 					"value": "Glass",

@@ -15,7 +15,14 @@
 			"asset": "Devices/iPhone/iPhone 5/White & Silver"
 		}
 	],
+	"predecessor": "iphone-4s",
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 5 - Technical Specifications",
 			"publisher": "Apple",
@@ -454,13 +461,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+		"geekbench2": {
+			"value": 1577,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1577"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+		"geekbench4SingleCore": {
+			"value": 754,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "754"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 1208,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1208"
+				}
+			]
 		},
 		"modelIdentifier": {
 			"value": "iPhone5,1",

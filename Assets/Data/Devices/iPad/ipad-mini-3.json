@@ -6,6 +6,20 @@
 	"name": "iPad mini 3",
 	"line": "mini",
 	"predecessor": "ipad-mini-2",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPad/iPad mini 3/Silver"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/iPad/iPad mini 3/Gold"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad mini 3/Space Grey"
+		}
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "iPad mini 3 - Technical Specification",
@@ -96,6 +110,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPad_Mini_2",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "iPad Air 2 and iPad mini 3 Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/iPad6_ShootOut.htm",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -332,14 +352,6 @@
 					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
 				}
 			]
-		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
 		},
 		"zoomLevels": {
 			"value": [
@@ -643,10 +655,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -674,8 +683,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 394,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 394 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
