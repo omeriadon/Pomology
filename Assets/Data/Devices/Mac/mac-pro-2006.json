@@ -12,6 +12,24 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for MacPro1,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=MacPro1,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 23921134",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/23921134",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 21891010",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/21891010",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -330,6 +348,26 @@
 				{
 					"source": "geekbench-multi",
 					"quote": "767 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 368,
+			"note": "Median of 10 Geekbench 5 results for Mac Pros with the base two 2.66GHz Xeon 5150 processors, because EveryMac hasn't averaged this model.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "368 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1188,
+			"note": "Median of 10 Geekbench 5 results for Mac Pros with the base two 2.66GHz Xeon 5150 processors, because EveryMac hasn't averaged this model.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "1201 Multi-Core Score"
 				}
 			]
 		},

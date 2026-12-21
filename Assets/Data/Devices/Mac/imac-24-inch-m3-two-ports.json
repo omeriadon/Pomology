@@ -25,6 +25,18 @@
 	],
 	"predecessor": "imac-24-inch-m1-two-ports",
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,4",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 17620445",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/17620445",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iMac (24-inch, 2023, Two ports) - Tech Specs",
 			"publisher": "Apple",
@@ -332,6 +344,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "10643"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7222,
+			"note": "Median of 2 Geekbench 4 results for Mac15,4, because EveryMac hasn't averaged this model yet. Only two results exist, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7230 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 30705,
+			"note": "Median of 2 Geekbench 4 results for Mac15,4, because EveryMac hasn't averaged this model yet. Only two results exist, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "30338 Multi-Core Score"
 				}
 			]
 		},

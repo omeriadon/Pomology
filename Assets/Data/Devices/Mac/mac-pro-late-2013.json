@@ -13,6 +13,18 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacPro6,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro6,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 789252",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/789252",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -352,6 +364,26 @@
 				{
 					"source": "geekbench-single",
 					"quote": "2821 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 848,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Windows (Boot Camp) result for the base 4-core Xeon E5-1620 v2. Linux results vary too widely to use.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "848 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 3135,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Windows (Boot Camp) result for the base 4-core Xeon E5-1620 v2. Linux results vary too widely to use.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "3135 Multi-Core Score"
 				}
 			]
 		},

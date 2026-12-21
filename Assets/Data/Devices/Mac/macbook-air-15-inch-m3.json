@@ -25,6 +25,42 @@
 	],
 	"predecessor": "macbook-air-15-inch-m2",
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for Mac15,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=Mac15,13",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 1133918",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1133918",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-multi": {
+			"title": "Geekbench 7 result 1111577",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1111577",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,13",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19864962",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19864962",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18956831",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18956831",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Air (15-inch, M3, 2024) - Tech Specs",
 			"publisher": "Apple",
@@ -288,6 +324,26 @@
 				}
 			]
 		},
+		"geekbench7SingleCore": {
+			"value": 2776,
+			"note": "Median of 25 Geekbench 7 results for Mac15,13, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "2776 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 12035,
+			"note": "Median of 25 Geekbench 7 results for Mac15,13, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench7-multi",
+					"quote": "12035 Multi-Core Score"
+				}
+			]
+		},
 		"geekbench5SingleCore": {
 			"value": 2321,
 			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
@@ -305,6 +361,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "10713"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7330,
+			"note": "Median of 15 Geekbench 4 results for Mac15,13, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7330 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 30180,
+			"note": "Median of 15 Geekbench 4 results for Mac15,13, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "30180 Multi-Core Score"
 				}
 			]
 		},

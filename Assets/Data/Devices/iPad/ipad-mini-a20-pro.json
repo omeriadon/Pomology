@@ -17,6 +17,36 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for iPad19,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPad19,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24928690",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24928690",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24905626",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24905626",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPad19,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad19,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19926335",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19926335",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPad mini (A20 Pro) - Tech Specs",
 			"publisher": "Apple",
@@ -388,6 +418,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad mini (A20 Pro)\", \"description\": \"Apple A20 Pro @ 4.9 GHz\", \"samples\": 742, \"score\": 3965, \"multicore_score\": 10710"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 3211,
+			"note": "Median of 18 Geekbench 5 results for iPad19,1 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 6-core CPU (512GB): 9829.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "3212 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8930,
+			"note": "Median of 18 Geekbench 5 results for iPad19,1 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 6-core CPU (512GB): 9829.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "8919 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 13643,
+			"note": "Median of 16 Geekbench 4 results for iPad19,1 and iPad19,2 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 6-core CPU (512GB): 37440.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "13641 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 33597,
+			"note": "Median of 16 Geekbench 4 results for iPad19,1 and iPad19,2 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 6-core CPU (512GB): 37440.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "33589 Multi-Core Score"
 				}
 			]
 		},

@@ -13,6 +13,36 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,15",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,15",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24771901",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24771901",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24922929",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24922929",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,15",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,15",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19878672",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19878672",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac Studio (M5 Max or M5 Ultra) - Tech Specs",
 			"publisher": "Apple",
@@ -302,6 +332,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (36 CPU cores, 80 GPU cores)\", \"samples\": 265, \"score\": 3728, \"multicore_score\": 51809"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2744,
+			"note": "Median of 8 Geekbench 5 results for Mac17,15 with the 30-core CPU, because EveryMac hasn't averaged this model yet. 36-core CPU: 59952.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2734 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 51664,
+			"note": "Median of 8 Geekbench 5 results for Mac17,15 with the 30-core CPU, because EveryMac hasn't averaged this model yet. 36-core CPU: 59952.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "50971 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 9980,
+			"note": "One Geekbench 4 result for Mac17,15 with the 36-core CPU, because no 30-core results have been uploaded and EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "9980 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 160593,
+			"note": "One Geekbench 4 result for Mac17,15 with the 36-core CPU, because no 30-core results have been uploaded and EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "160593 Multi-Core Score"
 				}
 			]
 		},

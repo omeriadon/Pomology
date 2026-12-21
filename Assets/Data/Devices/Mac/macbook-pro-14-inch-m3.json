@@ -22,6 +22,18 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,3",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,3",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19548271",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19548271",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (14-inch, M3, Nov 2023) - Tech Specs",
 			"publisher": "Apple",
@@ -345,6 +357,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "10761"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7332,
+			"note": "Median of 7 Geekbench 4 results for Mac15,3, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7332 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 30860,
+			"note": "Median of 7 Geekbench 4 results for Mac15,3, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "30860 Multi-Core Score"
 				}
 			]
 		},

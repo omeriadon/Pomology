@@ -22,6 +22,36 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,11",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,11",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24823008",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24823008",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24801998",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24801998",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,11",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,11",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19920132",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19920132",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro with PROLED XDR Display - Technical Specifications",
 			"publisher": "Apple",
@@ -320,6 +350,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 124, \"score\": 3668, \"multicore_score\": 34235"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2898,
+			"note": "Median of 4 Geekbench 5 results for Mac17,11, because EveryMac hasn't averaged this model yet. Only four results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2892 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 32248,
+			"note": "Median of 4 Geekbench 5 results for Mac17,11, because EveryMac hasn't averaged this model yet. Only four results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "32252 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 10083,
+			"note": "One Geekbench 4 result for Mac17,11, because EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "10083 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 93815,
+			"note": "One Geekbench 4 result for Mac17,11, because EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "93815 Multi-Core Score"
 				}
 			]
 		},

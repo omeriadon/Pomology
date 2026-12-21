@@ -22,6 +22,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPad16,3",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad16,3",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19920213",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19920213",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19922359",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19922359",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPad Pro 11-inch (M4) - Tech Specs",
 			"publisher": "Apple",
@@ -445,6 +463,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "11304"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 11436,
+			"note": "Median of 8 Geekbench 4 results for iPad16,3 and iPad16,4 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 10-core CPU (1TB and 2TB): 52109.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "11374 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 45208,
+			"note": "Median of 8 Geekbench 4 results for iPad16,3 and iPad16,4 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 10-core CPU (1TB and 2TB): 52109.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "45098 Multi-Core Score"
 				}
 			]
 		},

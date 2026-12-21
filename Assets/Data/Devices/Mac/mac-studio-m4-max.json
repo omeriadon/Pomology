@@ -13,6 +13,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac16,9",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,9",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 18952422",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18952422",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18873149",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18873149",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac Studio (2025) - Tech Specs",
 			"publisher": "Apple",
@@ -372,6 +390,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "23357"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 9520,
+			"note": "Median of 8 Geekbench 4 results for Mac16,9 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 73612.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "9496 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 62888,
+			"note": "Median of 8 Geekbench 4 results for Mac16,9 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 73612.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "62340 Multi-Core Score"
 				}
 			]
 		},

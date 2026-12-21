@@ -14,6 +14,18 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacPro3,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro3,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 323784",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/323784",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -332,6 +344,26 @@
 				{
 					"source": "geekbench-multi",
 					"quote": "1698 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 460,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Windows (Boot Camp) result for the base two 2.8GHz Xeon E5462 processors.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "460 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 2255,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Windows (Boot Camp) result for the base two 2.8GHz Xeon E5462 processors.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "2255 Multi-Core Score"
 				}
 			]
 		},

@@ -22,6 +22,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,10",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 17499866",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/17499866",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19092433",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19092433",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs",
 			"publisher": "Apple",
@@ -362,6 +380,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "19831"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7880,
+			"note": "Median of 3 Geekbench 4 results for Mac15,10 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Only three results exist, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 52578.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7880 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 54967,
+			"note": "Median of 3 Geekbench 4 results for Mac15,10 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Only three results exist, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 52578.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "54967 Multi-Core Score"
 				}
 			]
 		},

@@ -22,6 +22,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,6",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19533325",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19533325",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18796085",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18796085",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs",
 			"publisher": "Apple",
@@ -372,6 +390,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "12832"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7461,
+			"note": "Median of 8 Geekbench 4 results for Mac15,6 with the 11-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 12-core CPU: 43522.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7451 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37656,
+			"note": "Median of 8 Geekbench 4 results for Mac15,6 with the 11-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 12-core CPU: 43522.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "37181 Multi-Core Score"
 				}
 			]
 		},

@@ -13,6 +13,36 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,14",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,14",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24821157",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24821157",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24662638",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24662638",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,14",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,14",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19923194",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19923194",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac Studio (M5 Max or M5 Ultra) - Tech Specs",
 			"publisher": "Apple",
@@ -299,6 +329,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Max @ 4.6 GHz (18 CPU cores, 32 GPU cores)\", \"samples\": 1444, \"score\": 3734, \"multicore_score\": 34967"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2933,
+			"note": "Median of 22 Geekbench 5 results for Mac17,14, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2938 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 32860,
+			"note": "Median of 22 Geekbench 5 results for Mac17,14, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "32911 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 10146,
+			"note": "Median of 6 Geekbench 4 results for Mac17,14, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "10150 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 92646,
+			"note": "Median of 6 Geekbench 4 results for Mac17,14, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "92405 Multi-Core Score"
 				}
 			]
 		},

@@ -25,6 +25,42 @@
 	],
 	"predecessor": "macbook-air-15-inch-m4",
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,4",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24679174",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24679174",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24528166",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24528166",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,4",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19432203",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19432203",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19495684",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19495684",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Air (15-inch, M5) - Tech Specs",
 			"publisher": "Apple",
@@ -296,6 +332,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Air (15-inch, 2026)\", \"description\": \"Apple M5 @ 4.5 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 1816, \"score\": 3581, \"multicore_score\": 17077"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2856,
+			"note": "Median of 12 Geekbench 5 results for Mac17,4, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2848 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 14884,
+			"note": "Median of 12 Geekbench 5 results for Mac17,4, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "14910 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 9026,
+			"note": "Median of 16 Geekbench 4 results for Mac17,4, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "9004 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 41543,
+			"note": "Median of 16 Geekbench 4 results for Mac17,4, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "41668 Multi-Core Score"
 				}
 			]
 		},

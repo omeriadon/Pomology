@@ -13,6 +13,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,14",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,14",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 18804092",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18804092",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18812799",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18812799",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac Studio (2025) - Tech Specs",
 			"publisher": "Apple",
@@ -347,6 +365,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "37021"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8096,
+			"note": "Median of 8 Geekbench 4 results for Mac15,14 with the 28-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 32-core CPU: 83338 (one result).",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "8082 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 84876,
+			"note": "Median of 8 Geekbench 4 results for Mac15,14 with the 28-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 32-core CPU: 83338 (one result).",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "89650 Multi-Core Score"
 				}
 			]
 		},

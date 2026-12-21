@@ -13,6 +13,18 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacPro4,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro4,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 355672",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/355672",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -318,6 +330,26 @@
 				{
 					"source": "geekbench-single",
 					"quote": "1552 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 578,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Linux result for the base Xeon W3520.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "578 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 1806,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is a Linux result for the base Xeon W3520.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "1806 Multi-Core Score"
 				}
 			]
 		},

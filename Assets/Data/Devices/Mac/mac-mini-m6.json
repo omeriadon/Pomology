@@ -13,6 +13,36 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac18,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac18,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24814061",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24814061",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac18,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac18,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19890513",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19890513",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19924015",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19924015",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac mini (M6 or M5 Pro) - Tech Specs",
 			"publisher": "Apple",
@@ -308,6 +338,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M6 @ 4.8 GHz (12 CPU cores, 12 GPU cores)\", \"samples\": 3476, \"score\": 4008, \"multicore_score\": 21857"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 3179,
+			"note": "Median of 11 Geekbench 5 results for Mac18,5, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "3179 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 18075,
+			"note": "Median of 11 Geekbench 5 results for Mac18,5, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "18075 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 10199,
+			"note": "Median of 7 Geekbench 4 results for Mac18,5, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "10199 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 52686,
+			"note": "Median of 7 Geekbench 4 results for Mac18,5, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "52686 Multi-Core Score"
 				}
 			]
 		},

@@ -22,6 +22,18 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,11",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,11",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19885456",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19885456",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (16-inch, Nov 2023) - Tech Specs",
 			"publisher": "Apple",
@@ -362,6 +374,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "20065"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7473,
+			"note": "Median of 10 Geekbench 4 results for Mac15,11 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 62254.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7414 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 54749,
+			"note": "Median of 10 Geekbench 4 results for Mac15,11 with the 14-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 16-core CPU: 62254.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "54433 Multi-Core Score"
 				}
 			]
 		},

@@ -14,6 +14,18 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacPro5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro5,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 1017806",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1017806",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -325,6 +337,26 @@
 				{
 					"source": "geekbench-multi",
 					"quote": "1765 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 558,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is the median of 12 Windows and Linux results for the base Xeon W3565.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "559 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 1814,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is the median of 12 Windows and Linux results for the base Xeon W3565.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "1861 Multi-Core Score"
 				}
 			]
 		},

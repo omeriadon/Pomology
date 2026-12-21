@@ -14,6 +14,24 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacPro5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro5,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 1025409",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1025409",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-multi": {
+			"title": "Geekbench 7 result 1118797",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1118797",
+			"checked": "2026-12-21"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -325,6 +343,26 @@
 				{
 					"source": "geekbench-multi",
 					"quote": "1618 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 494,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is the median of two Windows (Boot Camp) results for the base Xeon W3530. Only two results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "512 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 1653,
+			"note": "Geekbench 7 doesn't run on this Mac's last macOS, so this is the median of two Windows (Boot Camp) results for the base Xeon W3530. Only two results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench7-multi",
+					"quote": "1682 Multi-Core Score"
 				}
 			]
 		},

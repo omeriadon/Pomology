@@ -13,6 +13,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac16,11",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,11",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19735946",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19735946",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18909649",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18909649",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Mac mini (2024) - Tech Specs",
 			"publisher": "Apple",
@@ -346,6 +364,26 @@
 				{
 					"source": "everymac-benchmarks",
 					"quote": "19268"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8640,
+			"note": "Median of 11 Geekbench 4 results for Mac16,11 with the 12-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 14-core CPU: 61820.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "8640 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 52770,
+			"note": "Median of 11 Geekbench 4 results for Mac16,11 with the 12-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 14-core CPU: 61820.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "52770 Multi-Core Score"
 				}
 			]
 		},
