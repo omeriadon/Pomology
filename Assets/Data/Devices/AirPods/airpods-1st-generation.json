@@ -12,6 +12,12 @@
 		}
 	],
 	"sources": {
+		"wikipedia-airpods": {
+			"title": "AirPods",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPods",
+			"checked": "2026-12-21"
+		},
 		"apple-specs-1": {
 			"title": "AirPods 1 - Tech Specs",
 			"publisher": "Apple",
@@ -403,8 +409,14 @@
 			]
 		},
 		"bluetooth": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't give the Bluetooth version."
+			"value": 4.2,
+			"note": "Apple doesn't publish it. Wikipedia gives Bluetooth 4.2, though TechInsights' teardown couldn't tell whether the W1 chip is 4.2 or 5.0.",
+			"evidence": [
+				{
+					"source": "wikipedia-airpods",
+					"quote": "helps optimize battery use as well as the Bluetooth 4.2 and audio connections"
+				}
+			]
 		},
 		"findMyNetwork": {
 			"value": true,
