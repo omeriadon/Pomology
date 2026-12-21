@@ -872,8 +872,8 @@
 				"Ultra Retina XDR",
 				"PROLED XDR"
 			],
-			"help": "The name Apple gives the display.",
-			"nullable": true
+			"help": "The name Apple gives the display. Left out where Apple gave the display no name, as on displays before Retina.",
+			"optional": true
 		},
 		{
 			"key": "wideColour",
@@ -1524,8 +1524,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver.",
-			"nullable": true
+			"help": "As Apple describes it, such as custom high-excursion, low-distortion driver. Left out where Apple never described it.",
+			"optional": true
 		},
 		{
 			"key": "amplifier",
@@ -1537,8 +1537,8 @@
 			"categories": [
 				"airpods"
 			],
-			"help": "As Apple describes it, such as custom high dynamic range amplifier.",
-			"nullable": true
+			"help": "As Apple describes it, such as custom high dynamic range amplifier. Left out where Apple never described it.",
+			"optional": true
 		},
 		{
 			"key": "activeNoiseCancellation",
@@ -2387,7 +2387,9 @@
 			"section": "connectivity",
 			"level": "advanced",
 			"better": "higher",
-			"nullable": true
+			"nullable": true,
+			"optional": true,
+			"help": "Left out on devices without Bluetooth."
 		},
 		{
 			"key": "findMyNetwork",

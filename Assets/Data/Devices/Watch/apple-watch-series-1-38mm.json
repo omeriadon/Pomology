@@ -7,6 +7,12 @@
 	"line": "series",
 	"predecessor": "apple-watch-1st-generation-38mm",
 	"sources": {
+		"wikipedia-ip-code": {
+			"title": "IP code",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IP_code",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Apple Watch Series 1 - Technical Specifications",
 			"publisher": "Apple",
@@ -426,8 +432,18 @@
 			]
 		},
 		"waterResistance": {
-			"value": null,
-			"note": "Apple rates it IPX7 and gives no depth."
+			"value": 1,
+			"note": "IPX7 under IEC 60529, which means immersion up to 1 metre for 30 minutes. It isn't an ISO 22810 rating like later models', and Apple doesn't recommend submerging it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Watch Series 1 has a water resistance rating of IPX7 under IEC standard 60529."
+				},
+				{
+					"source": "wikipedia-ip-code",
+					"quote": "Immersion, up to 1 meter (3 ft 3 in) depth"
+				}
+			]
 		},
 		"buttons": {
 			"value": [
