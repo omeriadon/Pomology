@@ -185,7 +185,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 10.99, 0.04, 9.91, 0.17, 8.84, 0.37, 7.77, 0.69, 6.72, 1.09, 5.7, 1.63, 4.73, 2.27, 3.84, 2.99, 2.99, 3.84, 2.27, 4.73, 1.63, 5.7, 1.09, 6.72, 0.69, 7.77, 0.37, 8.84, 0.17, 9.91, 0.04, 10.99, 0.0],
+			"value": [
+				0,
+				10.99,
+				0.04,
+				9.91,
+				0.17,
+				8.84,
+				0.37,
+				7.77,
+				0.69,
+				6.72,
+				1.09,
+				5.7,
+				1.63,
+				4.73,
+				2.27,
+				3.84,
+				2.99,
+				2.99,
+				3.84,
+				2.27,
+				4.73,
+				1.63,
+				5.7,
+				1.09,
+				6.72,
+				0.69,
+				7.77,
+				0.37,
+				8.84,
+				0.17,
+				9.91,
+				0.04,
+				10.99,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -260,7 +295,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Side Button"
 			],
 			"evidence": [
 				{
@@ -270,6 +307,14 @@
 				{
 					"source": "apple-specs",
 					"quote": "Ring/Silent"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -319,7 +364,9 @@
 			]
 		},
 		"modem": {
-			"value": ["intel-xmm7660"],
+			"value": [
+				"intel-xmm7660"
+			],
 			"note": "Apple doesn't name it. The Apple Wiki lists Intel's PMB9960, sold as the XMM7660, the same modem as iPhone 11.",
 			"evidence": [
 				{
@@ -433,6 +480,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},
@@ -809,7 +866,7 @@
 					"note": "Not printed for this side. It's the body's 67.27 mm, less the active area's 58.5 mm and the opposite side's 4.38 mm, all from the same drawing."
 				},
 				"screenCornerRadius": {
-					"value": 0.0,
+					"value": 0,
 					"evidence": [
 						{
 							"source": "screen-specs",

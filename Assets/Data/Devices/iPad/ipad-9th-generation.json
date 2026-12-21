@@ -125,12 +125,6 @@
 			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-9th-generation.pdf",
 			"checked": "2026-12-18"
 		},
-		"apple-drawing": {
-			"title": "iPad (9th gen) Dimensional Drawings",
-			"publisher": "Apple",
-			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-9th-generation.pdf",
-			"checked": "2026-12-18"
-		},
 		"screen-specs": {
 			"title": "Apple device screen specs, data/devices.json (not from Apple)",
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
@@ -275,6 +269,27 @@
 				}
 			]
 		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Top button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume buttons"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Home button/Touch ID"
+				}
+			]
+		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -324,7 +339,9 @@
 			]
 		},
 		"modem": {
-			"value": ["intel-xmm7560"],
+			"value": [
+				"intel-xmm7560"
+			],
 			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
 			"evidence": [
 				{
@@ -663,7 +680,20 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.02, 15.59, 0.56, 15.06, 2.87, 12.74, 6.91, 8.69, 11.43, 4.17, 15.61, 0.0],
+			"value": [
+				0.02,
+				15.59,
+				0.56,
+				15.06,
+				2.87,
+				12.74,
+				6.91,
+				8.69,
+				11.43,
+				4.17,
+				15.61,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -812,28 +842,8 @@
 					],
 					"note": "The drawing prints 9.28 mm for this side."
 				},
-				"bezelLeft": {
-					"value": 9.28,
-					"evidence": [
-						{
-							"source": "apple-drawing",
-							"quote": "9.28 ACTIVE AREA"
-						}
-					],
-					"note": "Not printed for this side. It's the body's 174.08 mm, less the active area's 155.52 mm and the opposite side's 9.28 mm, all from the same drawing."
-				},
-				"bezelRight": {
-					"value": 9.28,
-					"evidence": [
-						{
-							"source": "apple-drawing",
-							"quote": "9.28 ACTIVE AREA"
-						}
-					],
-					"note": "The drawing prints 9.28 mm for this side."
-				},
 				"screenCornerRadius": {
-					"value": 0.0,
+					"value": 0,
 					"evidence": [
 						{
 							"source": "screen-specs",

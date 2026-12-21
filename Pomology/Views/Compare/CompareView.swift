@@ -160,9 +160,9 @@ private struct CompareContentView: View {
 								hide(key, in: data.saved)
 							}
 						}
-						if !specVisibility.showsAdvanced, data.hiddenCount > 0 {
+						if specVisibility.mode != .advanced, data.hiddenCount > 0 {
 							Button("\(data.hiddenCount) more differences in Advanced") {
-								$specVisibility.showsAdvanced.wrappedValue = true
+								specVisibility.mode = .advanced
 							}
 							.frame(maxWidth: .infinity)
 						} else if data.filteredIsEmpty, data.matchingCount > 0, !data.hasSearchTokens {
@@ -211,7 +211,7 @@ private struct CompareContentView: View {
 		let matching = differencesOnly ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { specVisibility.isVisible($0.property) }
 		let hiddenCount = all.filter {
-			$0.isDifferent && !specVisibility.isVisible($0.property) && !specVisibility.hiddenSpecs.contains($0.property.key)
+			$0.isDifferent && !specVisibility.isVisible($0.property) && !specVisibility.isExplicitlyHidden($0.property)
 		}.count
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
@@ -221,7 +221,7 @@ private struct CompareContentView: View {
 			let values = line.rows.map { formatter.plain($0) }
 			return [line.label, sectionTitles[line.property.section] ?? ""] + values
 		}
-		let sections = catalogue.sections.compactMap { section -> (section: PropertySection, lines: [CompareLine])? in
+		let sections = specVisibility.orderedSections(from: catalogue.sections).compactMap { section -> (section: PropertySection, lines: [CompareLine])? in
 			let sectionLines = filtered.filter { $0.property.section == section.id }
 			return sectionLines.isEmpty ? nil : (section, sectionLines)
 		}

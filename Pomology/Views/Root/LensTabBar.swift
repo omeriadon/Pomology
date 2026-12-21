@@ -237,7 +237,8 @@
 
 		/// The glass for a shape. A side button's glass takes a light tint of the label colour while it's selected.
 		private func makeGlass(tinted: Bool) -> UIGlassEffect {
-			let effect = UIGlassEffect(style: .clear)
+			// Condensed, the middle shape turns to regular glass, which holds up better once it's small.
+			let effect = UIGlassEffect(style: isCondensed ? .regular : .clear)
 			effect.isInteractive = true
 			if !hasLens, tinted { effect.tintColor = UIColor.label.withAlphaComponent(0.25) }
 			return effect
@@ -275,6 +276,8 @@
 		/// Fades the titles out and centres the icons, for a condensed bar.
 		func setCondensed(_ condensed: Bool) {
 			isCondensed = condensed
+			// Set inside the bar's animation block, so the glass changes style along with the shrink.
+			glass.effect = makeGlass(tinted: false)
 			for content in [plain, tinted] {
 				for case let button as LensTabBarButton in content.subviews {
 					button.isCondensed = condensed

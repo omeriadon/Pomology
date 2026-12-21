@@ -225,7 +225,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 12.89, 0.04, 11.62, 0.18, 10.36, 0.42, 9.11, 0.79, 7.88, 1.28, 6.68, 1.9, 5.54, 2.65, 4.48, 3.51, 3.51, 4.48, 2.65, 5.54, 1.9, 6.68, 1.28, 7.88, 0.79, 9.11, 0.42, 10.36, 0.18, 11.62, 0.04, 12.89, 0.0],
+			"value": [
+				0,
+				12.89,
+				0.04,
+				11.62,
+				0.18,
+				10.36,
+				0.42,
+				9.11,
+				0.79,
+				7.88,
+				1.28,
+				6.68,
+				1.9,
+				5.54,
+				2.65,
+				4.48,
+				3.51,
+				3.51,
+				4.48,
+				2.65,
+				5.54,
+				1.9,
+				6.68,
+				1.28,
+				7.88,
+				0.79,
+				9.11,
+				0.42,
+				10.36,
+				0.18,
+				11.62,
+				0.04,
+				12.89,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -307,12 +342,22 @@
 		},
 		"buttons": {
 			"value": [
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Side Button"
 			],
 			"evidence": [
 				{
 					"source": "apple-compare",
 					"quote": "Ring/Silent switch"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
 				}
 			]
 		},
@@ -366,7 +411,9 @@
 			]
 		},
 		"modem": {
-			"value": ["intel-xmm7660"],
+			"value": [
+				"intel-xmm7660"
+			],
 			"note": "Apple doesn't name it. MacRumors and TechInsights both identify it as the XMM 7660, the same across the iPhone 11 line.",
 			"evidence": [
 				{
@@ -480,6 +527,15 @@
 				{
 					"source": "apple-compare",
 					"quote": "(blank) Spatial video recording"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Cinematic mode"
 				}
 			]
 		},

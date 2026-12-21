@@ -41,7 +41,17 @@ struct SpecFormatter {
 
 	private func pieces(_ row: SpecRow?) -> [Piece] {
 		guard let row, row.isKnown else { return [Piece(text: "—")] }
+		if let displayText = row.displayText {
+			return [Piece(text: displayText)]
+		}
 		let property = row.property
+		if row.label == "ProMotion" || property.key == "displayRefreshRate" {
+			guard let rate = row.value.number else { return [Piece(text: "—")] }
+			return [Piece(text: rate >= 120 ? "Yes" : "—")]
+		}
+		if property.key == "dustResistant" {
+			return [Piece(text: row.value.bool == true ? "IP6X" : "—")]
+		}
 		switch property.type {
 			case .number:
 				guard let number = row.value.number else { break }

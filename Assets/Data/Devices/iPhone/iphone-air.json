@@ -261,7 +261,9 @@
 		},
 		"buttons": {
 			"value": [
+				"Volume Buttons",
 				"Action Button",
+				"Side Button",
 				"Camera Control"
 			],
 			"evidence": [
@@ -272,6 +274,14 @@
 				{
 					"source": "apple-specs",
 					"quote": "Camera Control"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
 				}
 			]
 		},
@@ -326,7 +336,9 @@
 			]
 		},
 		"modem": {
-			"value": ["c1x"],
+			"value": [
+				"c1x"
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -434,6 +446,16 @@
 				{
 					"source": "apple-compare",
 					"quote": "(blank) Spatial video recording at 1080p at 30 fps"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Apple lists Cinematic video stabilisation, not Cinematic mode.",
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Cinematic mode"
 				}
 			]
 		},
@@ -643,7 +665,20 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.85, 0.04, 8.43, 0.91, 3.78, 3.78, 0.91, 8.43, 0.04, 13.85, 0.0],
+			"value": [
+				0,
+				13.85,
+				0.04,
+				8.43,
+				0.91,
+				3.78,
+				3.78,
+				0.91,
+				8.43,
+				0.04,
+				13.85,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",

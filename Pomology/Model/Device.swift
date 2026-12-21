@@ -253,6 +253,98 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	}
 
 	var symbol: String { artSymbol }
+
+	var rearCameras: [SpecGroup] {
+		cameras.filter { $0.id != "front" && $0.specs["cameraPosition"]?.value.string != "Front" }
+	}
+
+	var frontCamera: SpecGroup? {
+		cameras.first { $0.id == "front" || $0.specs["cameraPosition"]?.value.string == "Front" }
+	}
+
+	var supportsMacroPhotography: Bool {
+		specs["macro"]?.value.bool == true
+	}
+
+	/// Folder name under `Assets/Photos/Devices/` for this device's category.
+	var photoCategoryFolder: String {
+		switch category {
+			case "iphone": "iPhone"
+			case "ipad": "iPad"
+			case "mac": "Mac"
+			case "watch": "Watch"
+			case "vision": "Vision"
+			case "airpods": "AirPods"
+			case "homepod": "HomePod"
+			case "appletv": "Apple TV"
+			case "homeview": "HomeView"
+			default: category
+		}
+	}
+
+	/// Asset folder for this device's photos, matching `images[0].asset` when present.
+	var photoAssetFolder: String {
+		if let asset = images?.first?.asset, let slash = asset.lastIndex(of: "/") {
+			return String(asset[..<slash])
+		}
+		return "Devices/\(photoCategoryFolder)/\(name)"
+	}
+
+	var rearCameraAsset: String {
+		"\(photoAssetFolder)/Camera"
+	}
+
+	var frontCameraAsset: String {
+		"\(photoAssetFolder)/Front"
+	}
+
+	/// Marketing name for a camera lens, applying Apple's naming (e.g. 18MP Center Stage, 48MP Fusion Telephoto).
+	func cameraLabel(for camera: SpecGroup) -> String {
+		let mp = camera.specs["megapixels"]?.value.number
+		let mpText = mp.map { "\($0.formatted(.number.precision(.fractionLength(0 ... 1))))MP" }
+
+		if camera.id == "front" || camera.specs["cameraPosition"]?.value.string == "Front" {
+			if let mp, mp == 18 {
+				return "18MP Center Stage"
+			}
+			return mpText ?? camera.name
+		}
+
+		let isFusionEra = category == "iphone" && (year ?? 0) >= 2024
+		let isTriple48Fusion = category == "iphone" && (year ?? 0) >= 2025 && (line == "pro" || line == "pro-max")
+
+		switch camera.id {
+			case "main":
+				if let mpText {
+					if isFusionEra, mp == 48 {
+						return rearCameras.count > 1 ? "\(mpText) Fusion Main" : "\(mpText) Fusion"
+					}
+					return "\(mpText) \(camera.name)"
+				}
+				return camera.name
+			case "ultra-wide":
+				if let mpText {
+					if isTriple48Fusion, mp == 48 {
+						return "\(mpText) Fusion Ultra Wide"
+					}
+					return "\(mpText) Ultra Wide"
+				}
+				return "Ultra Wide"
+			case "telephoto":
+				if let mpText {
+					if isTriple48Fusion, mp == 48 {
+						return "\(mpText) Fusion Telephoto"
+					}
+					return "\(mpText) Telephoto"
+				}
+				return "Telephoto"
+			default:
+				if let mpText {
+					return "\(mpText) \(camera.name)"
+				}
+				return camera.name
+		}
+	}
 }
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {

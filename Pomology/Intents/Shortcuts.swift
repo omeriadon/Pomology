@@ -51,5 +51,14 @@ nonisolated struct PomologyShortcuts: AppShortcutsProvider {
 			shortTitle: "Watch Keynote",
 			systemImageName: "play.rectangle"
 		)
+		AppShortcut(
+			intent: SearchCatalogueIntent(),
+			phrases: [
+				"Search \(.applicationName)",
+				"Search in \(.applicationName)",
+			],
+			shortTitle: "Search",
+			systemImageName: "magnifyingglass"
+		)
 	}
 }

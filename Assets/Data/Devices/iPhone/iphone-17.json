@@ -278,7 +278,9 @@
 		},
 		"buttons": {
 			"value": [
+				"Volume Buttons",
 				"Action Button",
+				"Side Button",
 				"Camera Control"
 			],
 			"evidence": [
@@ -289,6 +291,14 @@
 				{
 					"source": "apple-specs",
 					"quote": "Camera Control"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
 				}
 			]
 		},
@@ -342,7 +352,9 @@
 			]
 		},
 		"modem": {
-			"value": ["snapdragon-x80"],
+			"value": [
+				"snapdragon-x80"
+			],
 			"note": "Apple doesn't name it. Adon confirmed the Snapdragon X80 when asked. MacRumors calls it likely, going by a Pro Max teardown.",
 			"evidence": [
 				{
@@ -456,6 +468,15 @@
 				{
 					"source": "apple-specs",
 					"quote": "Spatial video recording at 1080p at 30 fps"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Cinematic mode up to 4K Dolby Vision at 30 fps"
 				}
 			]
 		},
@@ -663,7 +684,24 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 19.23, 0.02, 14.53, 0.48, 9.87, 2.26, 5.56, 5.56, 2.26, 9.87, 0.48, 14.53, 0.02, 19.23, 0.0],
+			"value": [
+				0,
+				19.23,
+				0.02,
+				14.53,
+				0.48,
+				9.87,
+				2.26,
+				5.56,
+				5.56,
+				2.26,
+				9.87,
+				0.48,
+				14.53,
+				0.02,
+				19.23,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
