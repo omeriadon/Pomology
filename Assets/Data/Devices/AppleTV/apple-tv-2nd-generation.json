@@ -13,6 +13,12 @@
 		}
 	],
 	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "Apple TV (2nd generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -246,8 +252,14 @@
 			]
 		},
 		"hdmiVersion": {
-			"value": null,
-			"note": "Apple's tech specs list HDMI without a version number, and no independent sources publish an exact HDMI version for this model."
+			"value": "HDMI 1.4",
+			"note": "Apple's tech specs list HDMI without a version number. Adon confirmed it.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "1.2, 1.4 on next two"
+				}
+			]
 		},
 		"remote": {
 			"value": "Apple Remote (aluminium)",
