@@ -58,6 +58,8 @@ COLLECTIONS = [
 	 "data": ["Glossary"], "photos": []},
 	{"id": "leadership", "title": "Apple Leadership", "group": "Required", "symbol": "person.3", "required": True,
 	 "data": ["Leadership"], "photos": ["Leadership"]},
+	{"id": "events", "title": "Apple Events", "group": "Required", "symbol": "calendar", "required": True,
+	 "data": ["Events"], "photos": ["Events"]},
 	{"id": "devices", "title": "Hardware", "group": "Primary", "symbol": "laptopcomputer.and.iphone",
 	 "data": [
 		 "Devices",
@@ -74,8 +76,6 @@ COLLECTIONS = [
 	 "data": [], "photos": [], "models": ["Devices"]},
 	{"id": "bands", "title": "Watch Bands", "group": "More", "symbol": "applewatch.side.right",
 	 "data": ["Parts/Bands"], "photos": ["Devices/Watch/Bands"]},
-	{"id": "events", "title": "Apple Events", "group": "More", "symbol": "calendar",
-	 "data": ["Events"], "photos": ["Events"]},
 	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",
 	 "data": ["Wallpapers/wallpapers-iphone.json"], "photos": ["Wallpapers/iPhone"]},
 	{"id": "wallpapers-ipad", "title": "iPad Wallpapers", "group": "Wallpapers", "symbol": "ipad.landscape",

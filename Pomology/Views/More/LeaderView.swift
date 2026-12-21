@@ -98,7 +98,7 @@ struct LeaderView: View {
 									HStack(spacing: 12) {
 										Image(AppTab.eventsSymbol)
 											.font(.title3)
-											.foregroundStyle(Color.accentColor)
+											.foregroundStyle(.primary)
 											.frame(width: 28)
 										VStack(alignment: .leading, spacing: 2) {
 											Text(event.name?.value.string ?? event.title)
@@ -146,7 +146,7 @@ struct LeaderView: View {
 			}
 			.padding(.bottom, 24)
 		}
-		.detailHeaderScroll(isWhite: false)
+		.detailHeaderScroll(isWhite: true)
 		.returnsToTop(for: leader.id)
 		.shareLinkToolbar(.leader(leader.id), title: leader.name)
 	}
@@ -156,8 +156,13 @@ private struct LeaderHeader: View {
 	let leader: Leader
 
 	var body: some View {
-		DetailHeader(isWhite: false, title: leader.name) {
-			LeaderPortrait(leader: leader, size: 220, quality: .large)
+		DetailHeader(isWhite: true, bottomPadding: 0, title: leader.name) {
+			CatalogueImage(asset: leader.portrait, quality: .large, contentMode: .fit) {
+				Image(systemName: "person.fill")
+					.font(.system(size: 110))
+					.foregroundStyle(.secondary)
+			}
+			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
 		} subtitle: {
 			VStack(spacing: 6) {
 				Text(leader.title)
@@ -190,8 +195,8 @@ private struct LeaderBadge: View {
 			.font(.caption.weight(.semibold))
 			.padding(.horizontal, 10)
 			.padding(.vertical, 4)
-			.background(Color.accentColor.opacity(0.14), in: Capsule())
-			.foregroundStyle(Color.accentColor)
+			.background(Color.secondary.opacity(0.14), in: Capsule())
+			.foregroundStyle(.secondary)
 	}
 }
 
