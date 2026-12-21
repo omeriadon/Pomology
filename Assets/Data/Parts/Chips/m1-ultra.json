@@ -1,0 +1,125 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m1-ultra",
+	"type": "chip",
+	"name": "M1 Ultra",
+	"summary": "Apple's first Ultra chip, two M1 Max dies joined together, for the 2022 Mac Studio, with a 20-core CPU and a 48- or 64-core GPU.",
+	"siblings": [
+		"m1",
+		"m1-pro",
+		"m1-max"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (2022) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111900",
+			"checked": "2026-12-19"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "32-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 800,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "800GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "20-core-cpu-48-core-gpu",
+			"name": "20-core CPU, 48-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 20,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20-core CPU with 16 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "16 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20-core CPU with 16 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 48,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "20-core-cpu-64-core-gpu",
+			"name": "20-core CPU, 64-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 20,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20-core CPU with 16 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "16 performance, 4 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20-core CPU with 16 performance cores and 4 efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 64,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M1 Ultra with 20-core CPU, 64-core GPU, and 32-core Neural Engine"
+						}
+					]
+				}
+			}
+		}
+	]
+}

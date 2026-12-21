@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-5100",
+	"type": "chip",
+	"name": "Intel Xeon 5100 series",
+	"summary": "Intel's dual-core Xeon 5100 series, with the Core microarchitecture, used in pairs in the original Mac Pro (2006).",
+	"sources": {
+		"apple-mac-pro-2006": {
+			"title": "Mac Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112520",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-0ghz-quad-core-xeon",
+			"name": "2.0GHz quad-core Intel Xeon (two dual-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.0GHz, 2.66GHz, or 3.0GHz Dual-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-66ghz-quad-core-xeon",
+			"name": "2.66GHz quad-core Intel Xeon (two dual-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.66GHz Dual-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-quad-core-xeon",
+			"name": "3.0GHz quad-core Intel Xeon (two dual-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.0GHz, 2.66GHz, or 3.0GHz Dual-Core Intel Xeon processors"
+						}
+					]
+				}
+			}
+		}
+	]
+}

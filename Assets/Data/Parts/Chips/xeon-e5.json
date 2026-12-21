@@ -1,0 +1,65 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-e5",
+	"type": "chip",
+	"name": "Intel Xeon E5 (2013)",
+	"summary": "Intel's Xeon E5 processors in the Mac Pro (Late 2013), with 4 to 12 cores.",
+	"sources": {
+		"apple-mac-pro-2013": {
+			"title": "Mac Pro (Late 2013) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112025",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "3-7ghz-quad-core-xeon-e5",
+			"name": "3.7GHz quad-core Intel Xeon E5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2013",
+							"quote": "3.7GHz Quad-Core"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-5ghz-six-core-xeon-e5",
+			"name": "3.5GHz 6-core Intel Xeon E5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2013",
+							"quote": "3.5GHz 6-Core"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-eight-core-xeon-e5",
+			"name": "3.0GHz 8-core Intel Xeon E5",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2013",
+							"quote": "3.0GHz 8-Core"
+						}
+					]
+				}
+			}
+		}
+	],
+	"predecessor": "xeon-nehalem-westmere"
+}

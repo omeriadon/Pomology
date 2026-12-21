@@ -1,0 +1,115 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-w",
+	"type": "chip",
+	"name": "Intel Xeon W (2019)",
+	"summary": "Intel's Xeon W processors in the Mac Pro (2019), from 8 to 28 cores.",
+	"sources": {
+		"apple-mac-pro-2019": {
+			"title": "Mac Pro (2019) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118461",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "3-5ghz-eight-core-xeon-w",
+			"name": "3.5GHz 8-core Intel Xeon W",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "3.5GHz Intel Xeon W"
+						},
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "8 cores, 16 threads"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-3ghz-12-core-xeon-w",
+			"name": "3.3GHz 12-core Intel Xeon W",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "3.3GHz Intel Xeon W"
+						},
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "12 cores, 24 threads"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-2ghz-16-core-xeon-w",
+			"name": "3.2GHz 16-core Intel Xeon W",
+			"specs": {
+				"cpuCores": {
+					"value": 16,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "3.2GHz Intel Xeon W"
+						},
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "16 cores, 32 threads"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-7ghz-24-core-xeon-w",
+			"name": "2.7GHz 24-core Intel Xeon W",
+			"specs": {
+				"cpuCores": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "2.7GHz Intel Xeon W"
+						},
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "24 cores, 48 threads"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-5ghz-28-core-xeon-w",
+			"name": "2.5GHz 28-core Intel Xeon W",
+			"specs": {
+				"cpuCores": {
+					"value": 28,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "2.5GHz Intel Xeon W"
+						},
+						{
+							"source": "apple-mac-pro-2019",
+							"quote": "28 cores, 56 threads"
+						}
+					]
+				}
+			}
+		}
+	],
+	"predecessor": "xeon-e5"
+}

@@ -1,0 +1,910 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-air-15-inch-m3",
+	"category": "mac",
+	"name": "MacBook Air (15-inch, M3)",
+	"line": "macbook-air",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Air (15-inch, M2)/Silver"
+		},
+		{
+			"finish": "Starlight",
+			"asset": "Devices/Mac/MacBook Air (15-inch, M2)/Starlight"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/Mac/MacBook Air (15-inch, M2)/Space Grey"
+		},
+		{
+			"finish": "Midnight",
+			"asset": "Devices/Mac/MacBook Air (15-inch, M2)/Midnight"
+		}
+	],
+	"predecessor": "macbook-air-15-inch-m2",
+	"sources": {
+		"apple-specs": {
+			"title": "MacBook Air (15-inch, M3, 2024) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118552",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "Apple unveils the new 13- and 15-inch MacBook Air with the powerful M3 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+			"checked": "2026-12-13"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Air model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102869",
+			"checked": "2026-12-13"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"applewiki-mba": {
+			"title": "List of MacBook Airs",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_MacBook_Airs",
+			"checked": "2026-12-14"
+		},
+		"everymac-15": {
+			"title": "MacBook Air \"M3\" 8 CPU/10 GPU 15\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m3-8-core-cpu-10-core-gpu-15-2024-specs.html",
+			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for Mac15,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=Mac15,13",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19603421",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19603421",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19204788",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19204788",
+			"checked": "2026-12-20"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M3 chip with an 8-core CPU and a 10-core GPU"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Support for up to two external displays when the lid is closed"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E, up to twice as fast as the previous gen"
+		},
+		{
+			"symbol": "mic",
+			"text": "Enhanced voice clarity in audio and video calls"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2024-03-05",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "05 March 2024"
+				}
+			]
+		},
+		"released": {
+			"value": "2024-03-08",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday, 8 March"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-03-06",
+			"note": "Australian date. It was 5 March in the US, when the M4 models arrived.",
+			"evidence": [
+				{
+					"source": "everymac-15",
+					"quote": "Discontinued Date: March 5, 2025"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 2199
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the 15‑inch MacBook Air with M3 starts at RRP  A$2,199  inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "MacBook Air (15-inch, M3, 2024)"
+				}
+			]
+		},
+		"height": {
+			"value": 11.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.15 cm (0.45 inch)"
+				}
+			]
+		},
+		"width": {
+			"value": 340.4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 34.04 cm (13.40 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 237.6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 23.76 cm (9.35 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1510,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 1.51 kg (3.3 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Touch ID"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Backlit Magic Keyboard"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad"
+				}
+			]
+		},
+		"chip": {
+			"value": "m3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M3 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "its silent, fanless design"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence is available in beta on all Mac models with M1 and later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 3028,
+			"note": "Median of 74 Geekbench 6 results for Mac15,13 uploaded 28 Aug to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 3032, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "3032 Single-Core Score"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 11821,
+			"note": "Median of 74 Geekbench 6 results for Mac15,13 uploaded 28 Aug to 16 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "11821 Multi-Core Score"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Six-Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Six-speaker sound system with force-cancelling woofers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-mic array with directional beamforming"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 18,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 18 hours Apple TV app movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 15,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 15 hours wireless web"
+				}
+			]
+		},
+		"fastChargeAdapter": {
+			"value": 70,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Fast-charge–capable with 70W USB-C Power Adapter"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 66.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "66.5-watt‑hour lithium‑polymer battery"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"note": "One external display up to 6K at 60Hz alongside the built-in display. With the lid closed, a second external display up to 5K at 60Hz, so two in total.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Close the MacBook Air lid to use a second external display with up to 5K resolution at 60Hz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz",
+			"note": "The second display, with the lid closed, is up to 5K at 60Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One external display with up to 6K resolution at 60Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt / USB 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-A.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high‑impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple's list of ports has no Ethernet.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 3 port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt/USB 4 ports"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 14",
+			"note": "Apple announced it with macOS Sonoma, which is macOS 14.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "macOS Sonoma"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac15,13",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac15,13"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A3114"
+			],
+			"evidence": [
+				{
+					"source": "everymac-15",
+					"quote": "A3114"
+				},
+				{
+					"source": "applewiki-mba",
+					"quote": "Model Number: A3114"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 15.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "15.3-inch (diagonal) LED-backlit display with IPS technology"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2880,
+						1864
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2880-by-1864 native resolution at 224 pixels per inch"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 224,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2880-by-1864 native resolution at 224 pixels per inch"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Liquid Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Liquid Retina display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide colour (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "True Tone technology"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "Notch",
+					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 2.1,
+					"note": "Apple gives only the 1080p resolution; 1920 × 1080 pixels is 2.1 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "8-core-cpu-10-core-gpu",
+			"name": "8-core CPU, 10-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						8,
+						16
+					],
+					"note": "Apple raised the standard memory to 16GB on 30 October 2024, as EveryMac notes.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB unified memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "16GB unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						24
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to: 24GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256,
+						512
+					],
+					"note": "Apple's tech specs page lists only 256GB as standard; EveryMac lists 256GB and 512GB standard configurations.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						},
+						{
+							"source": "everymac-15",
+							"quote": "256, 512 GB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB or 2TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2199
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "the 15‑inch MacBook Air with M3 starts at RRP  A$2,199  inc. GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						35
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "35W Dual USB-C Port Compact Power Adapter"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [
+						70
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "70W USB-C Power Adapter"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "starlight",
+			"name": "Starlight",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Starlight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Grey"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		},
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Midnight"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The MacBook Air is a line of Mac-branded laptops made by Apple. In 2020, Apple stopped using Intel processors in the Air and switched to using their own Apple silicon M-series chips.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389153372"
+	}
+}

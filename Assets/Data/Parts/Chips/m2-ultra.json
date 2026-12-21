@@ -1,0 +1,126 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m2-ultra",
+	"type": "chip",
+	"name": "M2 Ultra",
+	"summary": "Two M2 Max dies joined together, for the 2023 Mac Studio and Mac Pro, with a 24-core CPU and a 60- or 76-core GPU.",
+	"predecessor": "m1-ultra",
+	"siblings": [
+		"m2",
+		"m2-pro",
+		"m2-max"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111835",
+			"checked": "2026-12-19"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "32-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 800,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "800GB/s memory bandwidth"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "24-core-cpu-60-core-gpu",
+			"name": "24-core CPU, 60-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-core CPU with 16 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "16 performance, 8 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-core CPU with 16 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 60,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60-core GPU"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "24-core-cpu-76-core-gpu",
+			"name": "24-core CPU, 76-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-core CPU with 16 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "16 performance, 8 efficiency",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "24-core CPU with 16 performance cores and eight efficiency cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 76,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M2 Ultra with 24-core CPU, 76-core GPU and 32-core Neural Engine"
+						}
+					]
+				}
+			}
+		}
+	]
+}

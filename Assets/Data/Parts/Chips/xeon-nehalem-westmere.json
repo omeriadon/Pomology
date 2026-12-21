@@ -1,0 +1,122 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-nehalem-westmere",
+	"type": "chip",
+	"name": "Intel Xeon (Nehalem and Westmere)",
+	"summary": "Intel's Xeon 3500, 5500, 3600 and 5600 series, with the Nehalem microarchitecture and its Westmere die shrink, used in the Mac Pro from 2009 to 2012.",
+	"sources": {
+		"apple-mac-pro-2009": {
+			"title": "Mac Pro (Early 2009) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112590",
+			"checked": "2026-12-19"
+		},
+		"apple-mac-pro-2010": {
+			"title": "Mac Pro (Mid 2010) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112578",
+			"checked": "2026-12-19"
+		},
+		"apple-mac-pro-2012": {
+			"title": "Mac Pro (Mid 2012) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118464",
+			"checked": "2026-12-19"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-66ghz-quad-core-xeon",
+			"name": "2.66GHz quad-core Intel Xeon",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2009",
+							"quote": "2.66GHz Quad-Core Intel Xeon"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-26ghz-eight-core-xeon",
+			"name": "2.26GHz 8-core Intel Xeon (two quad-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2009",
+							"quote": "Two 2.26GHz Quad-Core Intel Xeon"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-quad-core-xeon",
+			"name": "2.8GHz quad-core Intel Xeon W3530",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "One 2.8GHz Quad-Core Intel Xeon W3530"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-eight-core-xeon",
+			"name": "2.4GHz 8-core Intel Xeon E5620 (two quad-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "Two 2.4GHz Quad-Core Intel Xeon E5620"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-2ghz-quad-core-xeon",
+			"name": "3.2GHz quad-core Intel Xeon W3565",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "One 3.2GHz Quad-Core Intel Xeon W3565 processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-twelve-core-xeon",
+			"name": "2.4GHz 12-core Intel Xeon E5645 (two 6-core processors)",
+			"specs": {
+				"cpuCores": {
+					"value": 12,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "Two 2.4GHz 6-Core Intel Xeon E5645 processors"
+						}
+					]
+				}
+			}
+		}
+	],
+	"predecessor": "xeon-5400"
+}

@@ -130,7 +130,8 @@ nonisolated enum CatalogueModels {
 				if name.hasPrefix("iMac (24-inch") { return "Devices/Mac/iMac (24-inch)" }
 				if name.hasPrefix("Mac mini (M4") || name.hasPrefix("Mac mini (M6") { return "Devices/Mac/Mac mini (M4)" }
 				if name.hasPrefix("Mac Studio") { return "Devices/Mac/Mac Studio" }
-				if name.hasPrefix("Mac Pro") { return "Devices/Mac/Mac Pro" }
+				// The model is the 2019 tower, which the 2023 tower shares. The rack and older Mac Pros look different.
+				if name == "Mac Pro (2019)" || name == "Mac Pro (2023)" { return "Devices/Mac/Mac Pro" }
 				// The same enclosure in different colours, so each set has its own model (see Tools/merge_models.py).
 				if name.hasPrefix("MacBook Air (13-inch, M2") || name.hasPrefix("MacBook Air (13-inch, M3") {
 					return "Devices/Mac/MacBook Air (13-inch, Flat Edge)"
