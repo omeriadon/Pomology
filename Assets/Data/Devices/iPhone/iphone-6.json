@@ -23,6 +23,12 @@
 	],
 	"predecessor": "iphone-5s",
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 6 - Technical Specifications",
 			"publisher": "Apple",
@@ -344,13 +350,55 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "No Geekbench 6 score exists: Geekbench 6 requires iOS 15.0 or later, and this device stops at iOS 12. The Geekbench Browser has no genuine Geekbench 6 results for it."
+		"geekbench2": {
+			"value": 2421,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2421"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "No Geekbench 6 score exists: Geekbench 6 requires iOS 15.0 or later, and this device stops at iOS 12. The Geekbench Browser has no genuine Geekbench 6 results for it."
+		"geekbench4SingleCore": {
+			"value": 1459,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1459"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2455,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2455"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 308,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "308"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 569,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "569"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

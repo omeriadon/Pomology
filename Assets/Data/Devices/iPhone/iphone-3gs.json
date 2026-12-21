@@ -19,6 +19,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Benchmarks (2007-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"9to5mac-ram-list": {
 			"title": "iPhone RAM list: Here's how much memory every iPhone model has",
 			"publisher": "9to5Mac",
@@ -338,13 +344,15 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "No Geekbench 6 score exists: Geekbench 6 requires iOS 15.0 or later, and this device stops at iPhone OS 6. The Geekbench Browser has no genuine Geekbench 6 results for it."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "No Geekbench 6 score exists: Geekbench 6 requires iOS 15.0 or later, and this device stops at iPhone OS 6. The Geekbench Browser has no genuine Geekbench 6 results for it."
+		"geekbench2": {
+			"value": 280,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "280"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

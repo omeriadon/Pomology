@@ -24,7 +24,7 @@ struct AboutView: View {
 					Text("Pomology isn't affiliated with or endorsed by Apple, Nike or Hermès.")
 					Text("Band data and images from [Bandbreite by Filip Chudzinski](https://bandbreite.watch).")
 					Text("Some screen corner radii from [apple-device-screen-specs](https://github.com/aryansbtloe/apple-device-screen-specs), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and converted to millimetres.")
-					Text("CPU benchmark scores from [Geekbench 6](https://browser.geekbench.com).")
+					Text("CPU benchmark scores from [Geekbench](https://browser.geekbench.com), with Geekbench 2, 4 and 5 averages for older iPhones from [EveryMac](https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html).")
 					Text("Wikipedia excerpts are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
 				}
 				.fontDesign(nil)
