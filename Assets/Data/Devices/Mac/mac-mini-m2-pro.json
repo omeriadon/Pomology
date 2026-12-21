@@ -61,10 +61,16 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac mini Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -237,6 +243,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2654,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2654"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 12437,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12437"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2425,
 			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,424 single-core and 16,660 multi-core.",
 			"evidence": [
@@ -246,13 +272,53 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 13974,
 			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,424 single-core and 16,660 multi-core.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 430, \"score\": 2425, \"multicore_score\": 13974"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1929,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1929"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 11865,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11865"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 6784,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6784"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 35717,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "35717"
 				}
 			]
 		},

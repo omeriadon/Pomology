@@ -96,7 +96,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-19"
@@ -118,6 +118,12 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Air Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-air-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -344,6 +350,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2599,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2599"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9990,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9990"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2356,
 			"note": "Read on 19 December 2026. Geekbench's averages change as new results come in.",
 			"evidence": [
@@ -353,13 +379,33 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 9906,
 			"note": "Read on 19 December 2026. Geekbench's averages change as new results come in.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Air 11-inch (M2)\", \"description\": \"Apple M2 @ 3.5 GHz\", \"samples\": 656, \"score\": 2356, \"multicore_score\": 9906"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1894,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1894"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8579,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8579"
 				}
 			]
 		},

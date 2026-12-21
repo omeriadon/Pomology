@@ -74,7 +74,7 @@
 			"checked": "2026-12-14"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -90,6 +90,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-mini-prices-in-australia.html",
 			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac mini Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -276,6 +282,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3811,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3811"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 20160,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "20160"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3326,
 			"note": "For 12-core CPU. 14-core CPU: 3306.",
 			"evidence": [
@@ -289,7 +315,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 21925,
 			"note": "For 12-core CPU. 14-core CPU: 24765.",
 			"evidence": [
@@ -300,6 +326,26 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 394, \"score\": 3306, \"multicore_score\": 24765"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2619,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2619"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 19268,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "19268"
 				}
 			]
 		},

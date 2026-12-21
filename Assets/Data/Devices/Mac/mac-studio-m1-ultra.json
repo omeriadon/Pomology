@@ -67,10 +67,16 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac Studio Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -254,6 +260,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2402,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2402"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 18463,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "18463"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2225,
 			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
 			"evidence": [
@@ -263,13 +289,53 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 23610,
 			"note": "Both GPU versions have the same CPU, and Geekbench charts them as one.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac Studio\", \"description\": \"Apple M1 Ultra @ 3.2 GHz (20 cores)\", \"samples\": 318, \"score\": 2225, \"multicore_score\": 23610"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1757,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1757"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 23322,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "23322"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 6195,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6195"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 60840,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "60,840"
 				}
 			]
 		},

@@ -78,7 +78,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -94,6 +94,12 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-mini-a20-pro.pdf",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -338,6 +344,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4691,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4691"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 11536,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11536"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3957,
 			"note": "For base CPU configuration. 6-core CPU (512GB): 3965.",
 			"evidence": [
@@ -351,7 +377,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 10347,
 			"note": "For base CPU configuration. 6-core CPU (512GB): 10710.",
 			"evidence": [

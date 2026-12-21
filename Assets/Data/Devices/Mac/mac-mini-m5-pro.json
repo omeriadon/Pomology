@@ -62,7 +62,7 @@
 			"checked": "2026-12-14"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -84,6 +84,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-mac-mini-prices-in-australia.html",
 			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac mini Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -268,6 +274,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4234,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4234"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 25664,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "25664"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3680,
 			"note": "For 15-core CPU. 18-core CPU: 3666.",
 			"evidence": [
@@ -281,7 +307,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 29692,
 			"note": "For 15-core CPU. 18-core CPU: 33461.",
 			"evidence": [

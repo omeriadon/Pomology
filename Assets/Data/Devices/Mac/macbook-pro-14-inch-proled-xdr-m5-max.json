@@ -71,7 +71,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -87,6 +87,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/proled-xdr-display/2026/6d28dc1b-b32e-419e-8706-47639678b6da/ar/macbook-pro-14-in-space-black-variant.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 14\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -280,6 +286,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4267,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4267"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 29627,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "29627"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3668,
 			"evidence": [
 				{
@@ -288,7 +314,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 34235,
 			"evidence": [
 				{

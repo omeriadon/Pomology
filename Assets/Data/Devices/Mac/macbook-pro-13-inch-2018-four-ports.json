@@ -71,7 +71,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -87,6 +87,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro-13/2021/be0956ac-1c43-45ee-ba68-f2513326dbe2/ar/macbook_pro_13in_2port_m1_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro \"Core i5\" 2.3 13\" Bar/2018 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.3-13-mid-2018-true-tone-display-touch-bar-specs.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -307,6 +313,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 1219,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1219"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 4034,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4034"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1062,
 			"note": "For 2.3GHz quad-core Intel Core i5. 2.7GHz quad-core Intel Core i7: 1240.",
 			"evidence": [
@@ -320,7 +346,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 3567,
 			"note": "For 2.3GHz quad-core Intel Core i5. 2.7GHz quad-core Intel Core i7: 3952.",
 			"evidence": [
@@ -331,6 +357,76 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (13-inch Mid 2018)\", \"description\": \"Intel Core i7-8559U @ 2.7 GHz (4 cores)\", \"samples\": 73, \"score\": 1240, \"multicore_score\": 3952"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 890,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "890"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 3821,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3821"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4495,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4495"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 16435,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "16435"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 4031,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4031"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 15871,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "15871"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 13766,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "13766"
 				}
 			]
 		},

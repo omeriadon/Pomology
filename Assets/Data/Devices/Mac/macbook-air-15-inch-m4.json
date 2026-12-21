@@ -74,7 +74,7 @@
 			"checked": "2026-12-14"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
@@ -84,6 +84,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m4-10-core-cpu-10-core-gpu-15-2025-specs.html",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 15\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-15-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -268,6 +274,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3718,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3718"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 14655,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "14655"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3214,
 			"evidence": [
 				{
@@ -276,12 +302,32 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 15057,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Air (15-inch, 2025)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 1068, \"score\": 3214, \"multicore_score\": 15057"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2591,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2591"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 12798,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12798"
 				}
 			]
 		},

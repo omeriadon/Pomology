@@ -77,7 +77,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -87,6 +87,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/2024/00a46e4c-adb6-4301-aa38-917d219bff07/ar/macbook-pro-16in-space-black.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 16\" Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -281,6 +287,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3110,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3110"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 15247,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "15247"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2818,
 			"evidence": [
 				{
@@ -289,12 +315,32 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 16949,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (16-inch, Nov 2023)\", \"description\": \"Apple M3 Pro @ 4.1 GHz (12 CPU cores, 18 GPU cores)\", \"samples\": 585, \"score\": 2818, \"multicore_score\": 16949"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2291,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2291"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 15044,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "15044"
 				}
 			]
 		},

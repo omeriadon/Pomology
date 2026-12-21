@@ -92,7 +92,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -114,6 +114,12 @@
 			"publisher": "TechRadar",
 			"url": "https://www.techradar.com/computing/macs/ive-tested-apples-new-m6-imac-and-its-still-the-best-all-in-one-desktop-you-can-buy",
 			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "iMac Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -292,6 +298,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4556,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4556"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 20018,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "20018"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3929,
 			"evidence": [
 				{
@@ -300,7 +326,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 20920,
 			"evidence": [
 				{

@@ -62,7 +62,7 @@
 			"checked": "2026-12-14"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
@@ -78,6 +78,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m5-10-core-cpu-10-core-gpu-15-2026-specs.html",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 15\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-15-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -256,6 +262,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4152,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4152"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 16863,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "16863"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3581,
 			"evidence": [
 				{
@@ -264,7 +290,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 17077,
 			"evidence": [
 				{

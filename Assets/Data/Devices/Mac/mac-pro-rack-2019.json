@@ -61,10 +61,16 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac Pro \"Eight Core\" 3.5 (2019 - Rack) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-eight-core-3.5-xeon-w-silver-rack-mountable-2019-specs.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -300,6 +306,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 1262,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1262"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 7326,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7326"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1225,
 			"note": "For the standard 8-core. Geekbench lists the tower and rack Mac Pro (2019) together.",
 			"evidence": [
@@ -309,13 +335,53 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 7666,
 			"note": "For the standard 8-core. Geekbench lists the tower and rack Mac Pro (2019) together.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 47, \"score\": 1225, \"multicore_score\": 7666"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1033,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1033"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8027,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8027"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4887,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4887"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 32680,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "32680"
 				}
 			]
 		},

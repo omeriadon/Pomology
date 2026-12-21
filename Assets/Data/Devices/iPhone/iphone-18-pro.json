@@ -139,7 +139,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -161,6 +161,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPhone Pro Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-pro-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -413,6 +419,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4695,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4695"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 12521,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12521"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3988,
 			"evidence": [
 				{
@@ -421,32 +447,12 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 11221,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPhone 18 Pro\", \"description\": \"Apple A20 Pro @ 4.9 GHz\", \"samples\": 13515, \"score\": 3988, \"multicore_score\": 11221"
-				}
-			]
-		},
-		"geekbench4SingleCore": {
-			"value": 13648,
-			"note": "Median of 4 Geekbench 4 results for iPhone19,2 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
-			"evidence": [
-				{
-					"source": "geekbench4-single",
-					"quote": "13663 Single-Core Score"
-				}
-			]
-		},
-		"geekbench4MultiCore": {
-			"value": 37582,
-			"note": "Median of 4 Geekbench 4 results for iPhone19,2 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
-			"evidence": [
-				{
-					"source": "geekbench4-multi",
-					"quote": "37534 Multi-Core Score"
 				}
 			]
 		},
@@ -467,6 +473,26 @@
 				{
 					"source": "geekbench5-multi",
 					"quote": "9816 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 13648,
+			"note": "Median of 4 Geekbench 4 results for iPhone19,2 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "13663 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37582,
+			"note": "Median of 4 Geekbench 4 results for iPhone19,2 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "37534 Multi-Core Score"
 				}
 			]
 		},

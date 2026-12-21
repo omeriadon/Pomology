@@ -77,7 +77,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -93,6 +93,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-air-m1/2022/648bb92f-0bb4-452c-bfbc-2898641b22f5/ar/macbook_air_m1_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 13\" Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-macbook-air-13-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -315,6 +321,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 1068,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1068"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1908,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1908"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 987,
 			"note": "For 1.1GHz dual-core Intel Core i3. 1.1GHz quad-core Intel Core i5: 1058. 1.2GHz quad-core Intel Core i7: 1072.",
 			"evidence": [
@@ -332,7 +358,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 1648,
 			"note": "For 1.1GHz dual-core Intel Core i3. 1.1GHz quad-core Intel Core i5: 2331. 1.2GHz quad-core Intel Core i7: 2495.",
 			"evidence": [
@@ -347,6 +373,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Air (Early 2020)\", \"description\": \"Intel Core i7-1060NG7 @ 1.2 GHz (4 cores)\", \"samples\": 57, \"score\": 1072, \"multicore_score\": 2495"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1007,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1007"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2021,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2021"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4605,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4605"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 9241,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9241"
 				}
 			]
 		},

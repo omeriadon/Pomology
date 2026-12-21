@@ -85,10 +85,16 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "iMac Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -270,6 +276,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2349,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2349"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8374,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8374"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2170,
 			"note": "Geekbench lists the two M1 iMacs together.",
 			"evidence": [
@@ -279,13 +305,53 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 8374,
 			"note": "Geekbench lists the two M1 iMacs together.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 312, \"score\": 2170, \"multicore_score\": 8374"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1716,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1716"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 7469,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7469"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 5575,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5575"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 22039,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "22039"
 				}
 			]
 		},

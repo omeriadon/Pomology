@@ -68,10 +68,16 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac Studio Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -250,6 +256,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2719,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2719"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 14777,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "14777"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2556,
 			"note": "Geekbench lists only the 38-core GPU version. The CPU is the same 12-core CPU in both versions.",
 			"evidence": [
@@ -259,13 +285,53 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 17340,
 			"note": "Geekbench lists only the 38-core GPU version. The CPU is the same 12-core CPU in both versions.",
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"Mac Studio (2023)\", \"description\": \"Apple M2 Max @ 3.7 GHz (12 CPU cores, 38 GPU cores)\", \"samples\": 70, \"score\": 2556, \"multicore_score\": 17340"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2017,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2017"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 15014,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "15014"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7379,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7379"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 44209,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "44209"
 				}
 			]
 		},

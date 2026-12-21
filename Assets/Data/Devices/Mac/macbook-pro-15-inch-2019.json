@@ -79,7 +79,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -95,6 +95,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro-16/2019/fa0563a0-8534-4e01-a62a-081b87805fea/ar/modern/macbook-pro-16.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro \"Core i7\" 2.6 15\" Bar/2019 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.6-six-core-15-mid-2019-touch-bar-specs.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -307,6 +313,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 1295,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1295"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 5095,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5095"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1226,
 			"note": "For 2.6GHz six-core Intel Core i7. 2.3GHz eight-core Intel Core i9: 1270. 2.4GHz eight-core Intel Core i9: 1318.",
 			"evidence": [
@@ -324,7 +350,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 4938,
 			"note": "For 2.6GHz six-core Intel Core i7. 2.3GHz eight-core Intel Core i9: 5615. 2.4GHz eight-core Intel Core i9: 6055.",
 			"evidence": [
@@ -339,6 +365,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (15-inch Mid 2019)\", \"description\": \"Intel Core i9-9980HK @ 2.4 GHz (8 cores)\", \"samples\": 101, \"score\": 1318, \"multicore_score\": 6055"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1024,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1024"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 5077,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5077"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 5324,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5324"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 23572,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "23572"
 				}
 			]
 		},

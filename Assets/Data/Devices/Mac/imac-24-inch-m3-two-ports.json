@@ -86,7 +86,7 @@
 			"checked": "2026-12-19"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-19"
@@ -96,6 +96,12 @@
 			"publisher": "Pickr",
 			"url": "https://www.pickr.com.au/reviews/2024/apple-imac-24-m3/",
 			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "iMac Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -272,6 +278,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2997,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2997"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 11560,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11560"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2753,
 			"evidence": [
 				{
@@ -280,12 +306,32 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 11663,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iMac (24-inch, 2023)\", \"description\": \"Apple M3 @ 4.1 GHz (8 CPU cores, 8 GPU cores)\", \"samples\": 121, \"score\": 2753, \"multicore_score\": 11663"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2310,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2310"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 10643,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "10643"
 				}
 			]
 		},

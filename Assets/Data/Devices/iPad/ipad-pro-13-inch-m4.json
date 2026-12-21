@@ -125,7 +125,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -147,6 +147,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Pro Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -395,6 +401,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3711,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3711"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 13169,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "13169"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3220,
 			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 3207.",
 			"evidence": [
@@ -408,7 +434,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 13414,
 			"note": "For base CPU configuration. 10-core CPU (1TB and 2TB): 13614.",
 			"evidence": [
@@ -419,6 +445,26 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Pro 13-inch (M4)\", \"description\": \"Apple M4 @ 4.4 GHz\", \"samples\": 933, \"score\": 3207, \"multicore_score\": 13614"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2596,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2596"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 11261,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11261"
 				}
 			]
 		},
