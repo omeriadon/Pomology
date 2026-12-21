@@ -10,18 +10,14 @@ struct CatalogueDownloadsSheet: View {
 	var body: some View {
 		NavigationStack {
 			List {
-				ForEach(CatalogueGroup.groups(of: store.collections)) { group in
-					Section(group.title) {
-						ForEach(group.collections) { collection in
-							CatalogueCollectionRow(
-								collection: collection,
-								isDownloaded: Binding {
-									store.selection.collections.contains(collection.id)
-								} set: { isOn in
-									store.setDownloaded(isOn, for: collection)
-								},
-								onDevice: store.usage[collection.id]
-							)
+				ForEach(store.downloadGroups) { group in
+					if let title = group.title {
+						Section(title) {
+							rows(for: group.items)
+						}
+					} else {
+						Section {
+							rows(for: group.items)
 						}
 					}
 				}
@@ -33,8 +29,7 @@ struct CatalogueDownloadsSheet: View {
 			.safeAreaInset(edge: .bottom, spacing: 0) {
 				CatalogueProgressInset()
 			}
-			.navigationTitle("Downloads")
-			.toolbarTitleDisplayMode(.inline)
+			.toolbarTitleView("Downloads")
 			.toolbar {
 				ToolbarItem(placement: .cancellationAction) {
 					Button(role: .cancel) { dismiss() } label: {
@@ -59,6 +54,20 @@ struct CatalogueDownloadsSheet: View {
 		#if os(macOS)
 		.frame(minWidth: 480, minHeight: 620)
 		#endif
+	}
+
+	private func rows(for items: [CatalogueDownloadItem]) -> some View {
+		ForEach(items) { item in
+			CatalogueCollectionRow(
+				item: item,
+				isDownloaded: Binding {
+					store.selection.collections.contains(item.id)
+				} set: { isOn in
+					store.setDownloaded(isOn, for: item)
+				},
+				onDevice: item.onDevice(in: store.usage)
+			)
+		}
 	}
 
 	private var storage: some View {

@@ -20,7 +20,7 @@ struct ChipsView: View {
 		ChipSectionsList(selection: selection)
 			.scrollContentBackground(.hidden)
 			.listStyle(.inset)
-			.requiresCatalogue(["components"], title: "Chips and Components")
+			.requiresCatalogue(["devices"], title: "Chips and Components")
 			.toolbarTitleView("Chips")
 			.toolbar {
 				ToolbarItem(placement: .primaryAction) {

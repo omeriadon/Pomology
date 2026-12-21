@@ -50,7 +50,9 @@ struct CatalogueSettingsSection: View {
 			return "New data needs the latest version"
 		}
 		let total = store.usage.values.reduce(0, +)
-		let count = store.selection.collections.count
+		let count = store.manifest == nil
+			? store.selection.collections.count
+			: store.downloadItems.count { store.selection.collections.contains($0.id) }
 		return "\(count) \(count == 1 ? "collection" : "collections"), \(total.formattedSize)"
 	}
 }

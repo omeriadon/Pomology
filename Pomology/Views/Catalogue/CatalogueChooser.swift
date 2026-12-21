@@ -45,7 +45,7 @@ struct CatalogueChooser: View {
 		ToolbarItem(placement: .topBarLeadingIfAvailable) {
 			Button(allSelected ? "Select None" : "Select All", systemImage: allSelected ? "circle" : "checkmark.circle") {
 				withAnimation {
-					let chosen = allSelected ? [] : Set(store.collections.map(\.id))
+					let chosen = allSelected ? [] : Set(store.downloadItems.flatMap(\.collectionIDs))
 					staged.collections = chosen
 					staged.offlinePhotos = chosen
 				}
@@ -56,16 +56,16 @@ struct CatalogueChooser: View {
 	}
 
 	private var allSelected: Bool {
-		!store.collections.isEmpty && store.collections.allSatisfy { staged.collections.contains($0.id) }
+		!store.downloadItems.isEmpty && store.downloadItems.allSatisfy { staged.collections.contains($0.id) }
 	}
 
-	/// Only Devices starts chosen on first launch.
+	/// Only Hardware starts chosen on first launch.
 	private func stageDefaults() {
 		guard !hasStaged, store.manifest != nil else { return }
 		hasStaged = true
-		let defaultIDs: Set<String> = store.collections.contains { $0.id == "devices" }
-			? ["devices"]
-			: Set(store.collections.prefix(1).map(\.id))
+		let defaultIDs: Set<String> = store.downloadItems.first { $0.id == "devices" }?.collectionIDs
+			?? store.downloadItems.first?.collectionIDs
+			?? []
 		let chosen = store.selection.isEmpty ? defaultIDs : store.selection.collections
 		staged = CatalogueFiles.Selection(collections: chosen, offlinePhotos: chosen)
 	}
@@ -88,14 +88,14 @@ private struct CatalogueChooserList: View {
 					CatalogueManifestPlaceholder()
 				}
 			} else {
-				ForEach(CatalogueGroup.groups(of: store.collections)) { group in
-					Section(group.title) {
-						ForEach(group.collections) { collection in
-							CatalogueCollectionRow(
-								collection: collection,
-								isDownloaded: binding(for: collection),
-								onDevice: nil
-							)
+				ForEach(store.downloadGroups) { group in
+					if let title = group.title {
+						Section(title) {
+							rows(for: group.items)
+						}
+					} else {
+						Section {
+							rows(for: group.items)
 						}
 					}
 				}
@@ -106,17 +106,27 @@ private struct CatalogueChooserList: View {
 		.disabled(store.isBusy)
 	}
 
-	private func binding(for collection: RemoteCatalogue.Collection) -> Binding<Bool> {
+	private func rows(for items: [CatalogueDownloadItem]) -> some View {
+		ForEach(items) { item in
+			CatalogueCollectionRow(
+				item: item,
+				isDownloaded: binding(for: item),
+				onDevice: nil
+			)
+		}
+	}
+
+	private func binding(for item: CatalogueDownloadItem) -> Binding<Bool> {
 		Binding {
-			staged.collections.contains(collection.id)
+			staged.collections.contains(item.id)
 		} set: { isOn in
 			withAnimation {
 				if isOn {
-					staged.collections.insert(collection.id)
-					staged.offlinePhotos.insert(collection.id)
+					staged.collections.formUnion(item.collectionIDs)
+					staged.offlinePhotos.formUnion(item.collectionIDs)
 				} else {
-					staged.collections.remove(collection.id)
-					staged.offlinePhotos.remove(collection.id)
+					staged.collections.subtract(item.collectionIDs)
+					staged.offlinePhotos.subtract(item.collectionIDs)
 				}
 			}
 		}
@@ -324,16 +334,13 @@ struct CatalogueEstimate {
 			models = 0
 			return
 		}
-		let chosen = manifest.collections.filter { $0.required || selection.collections.contains($0.id) }
+		let required = CatalogueSync.requiredIDs(in: manifest)
+		let chosen = manifest.collections.filter { required.contains($0.id) || selection.collections.contains($0.id) }
 		let raw = chosen.reduce(0) { $0 + $1.data.bytes }
 		let files = chosen.reduce(0) { $0 + $1.data.files }
 		data = Int64(files > 40 ? min(raw, manifest.data.packBytes) : raw)
-		photos = Int64(manifest.collections
-			.filter { selection.collections.contains($0.id) }
-			.reduce(0) { $0 + $1.photos.bytes })
-		models = Int64(manifest.collections
-			.filter { selection.collections.contains($0.id) }
-			.reduce(0) { $0 + ($1.models?.bytes ?? 0) })
+		photos = Int64(chosen.reduce(0) { $0 + $1.photos.bytes })
+		models = Int64(chosen.reduce(0) { $0 + ($1.models?.bytes ?? 0) })
 	}
 
 	var total: Int64 { data + photos + models }

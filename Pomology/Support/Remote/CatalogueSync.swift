@@ -256,7 +256,7 @@ actor CatalogueSync {
 		}
 
 		let listed = Set(manifest.collections.map(\.id))
-		let required = manifest.collections.filter(\.required).map(\.id)
+		let required = Self.requiredIDs(in: manifest)
 		let wanted = requested.intersection(listed).union(required)
 
 		let index: RemoteCatalogue.DataIndex
@@ -300,21 +300,30 @@ actor CatalogueSync {
 		return (Catalogue(contents: contents), fetchedFiles, manifest)
 	}
 
+	/// Collections always downloaded alongside any choice, never listed in Downloads.
+	nonisolated static func requiredIDs(in manifest: RemoteCatalogue.Manifest) -> Set<String> {
+		var ids = Set(manifest.collections.filter(\.required).map(\.id))
+		for id in ["glossary", "leadership"] where manifest.collections.contains(where: { $0.id == id }) {
+			ids.insert(id)
+		}
+		return ids
+	}
+
 	/// The collections to download: the chosen ones the manifest still lists, plus the ones everything needs.
 	private static func wanted(_ selection: CatalogueFiles.Selection, in manifest: RemoteCatalogue.Manifest?) -> Set<String> {
 		guard !selection.isEmpty else { return [] }
 		guard let manifest else { return selection.collections }
 		let listed = Set(manifest.collections.map(\.id))
-		let required = manifest.collections.filter(\.required).map(\.id)
+		let required = Self.requiredIDs(in: manifest)
 		return selection.collections.intersection(listed).union(required)
 	}
 
 	// MARK: Photos kept offline
 
 	/// Downloads every photo of the collections kept offline, and removes the ones no longer kept.
-	func syncOfflinePhotos(_ selection: CatalogueFiles.Selection, onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
+	func syncOfflinePhotos(_ selection: CatalogueFiles.Selection, required: Set<String> = [], onProgress: @escaping @Sendable (SyncProgress) -> Void) async throws {
 		let index = CatalogueFiles.imageIndex()
-		let kept = selection.offlinePhotos.intersection(selection.collections)
+		let kept = selection.isEmpty ? [] : selection.offlinePhotos.intersection(selection.collections).union(required)
 		let files = index.images.values
 			.filter { kept.contains($0.collection) }
 			.flatMap(\.files)

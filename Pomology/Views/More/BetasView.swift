@@ -18,7 +18,7 @@ struct BetasView: View {
 			}
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.requiresCatalogue(["betas"], title: "Beta Timelines")
+		.requiresCatalogue(["systems"], title: "Beta Timelines")
 		.toolbarTitleView("Beta Timelines")
 	}
 }
