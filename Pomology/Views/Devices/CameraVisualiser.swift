@@ -22,32 +22,44 @@ private struct RearCameraBox: View {
 	let lenses: [SpecGroup]
 
 	private var boxHeight: CGFloat {
-		lenses.count == 1 ? 128 : 156
+		lenses.count == 1 ? 144 : 188
+	}
+
+	private var imageAspect: CGFloat {
+		device.category == "ipad" ? 1.03 : 1.25
 	}
 
 	var body: some View {
 		GeometryReader { geo in
 			let width = geo.size.width
 			let height = geo.size.height
-			let imageSize: CGFloat = lenses.count == 1 ? 86 : 112
-			let imageCenterX = lenses.count == 1 ? width / 3 : width / 2
-			let imageBottomY = height
-			let imageTopY = imageBottomY - imageSize
+			let imageHeight: CGFloat = lenses.count == 1 ? 94 : 106
+			let imageWidth = imageHeight * imageAspect
+			let imageCenterX = width / 2
+			let imageCenterY = height / 2
+			let imageRect = CGRect(
+				x: imageCenterX - imageWidth / 2,
+				y: imageCenterY - imageHeight / 2,
+				width: imageWidth,
+				height: imageHeight
+			)
+			let items = callouts(imageRect: imageRect, boxWidth: width, boxHeight: height)
 
 			ZStack {
-				// Leader lines drawn from each lens circle centre to its callout edge.
+				// Leader lines drawn from each lens circle centre to its callout label.
 				Canvas { context, _ in
-					let lineStyle = StrokeStyle(lineWidth: 1, lineCap: .round)
+					let lineStyle = StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round)
 					let strokeColor = Color.secondary.opacity(0.45)
 
-					for callout in callouts(
-						imageCenterX: imageCenterX,
-						imageTopY: imageTopY,
-						imageSize: imageSize,
-						boxWidth: width
-					) {
+					for callout in items {
 						var path = Path()
 						path.move(to: callout.lensPoint)
+						if abs(callout.lensPoint.y - callout.labelAnchor.y) > 2 {
+							let elbowX = callout.side == .left
+								? imageRect.minX - 10
+								: imageRect.maxX + 10
+							path.addLine(to: CGPoint(x: elbowX, y: callout.labelAnchor.y))
+						}
 						path.addLine(to: callout.labelAnchor)
 						context.stroke(path, with: .color(strokeColor), style: lineStyle)
 
@@ -61,18 +73,13 @@ private struct RearCameraBox: View {
 					}
 				}
 
-				// Rear camera module artwork anchored flush to the bottom of the box.
+				// Rear camera module artwork centred in the middle of the box.
 				CameraModuleArt(asset: device.rearCameraAsset, lensCount: lenses.count)
-					.frame(width: imageSize, height: imageSize, alignment: .bottom)
-					.position(x: imageCenterX, y: imageBottomY - imageSize / 2)
+					.frame(width: imageWidth, height: imageHeight)
+					.position(x: imageCenterX, y: imageCenterY)
 
 				// Callout labels on the left and right.
-				ForEach(callouts(
-					imageCenterX: imageCenterX,
-					imageTopY: imageTopY,
-					imageSize: imageSize,
-					boxWidth: width
-				)) { callout in
+				ForEach(items) { callout in
 					LensCalloutLabel(
 						lens: callout.lens,
 						label: device.cameraLabel(for: callout.lens),
@@ -105,27 +112,75 @@ private struct RearCameraBox: View {
 		let maxLabelWidth: CGFloat
 	}
 
-	private func callouts(
-		imageCenterX: CGFloat,
-		imageTopY: CGFloat,
-		imageSize: CGFloat,
-		boxWidth: CGFloat
-	) -> [LensCallout] {
+	/// Normalised `(x, y)` lens circle centre within Apple's compare-page `Camera.png` image.
+	private func normalizedLensCenter(for lens: SpecGroup, index: Int) -> CGPoint {
+		if device.category == "ipad" {
+			if lenses.count == 1 {
+				return CGPoint(x: 0.42, y: 0.43)
+			}
+			return index == 0 ? CGPoint(x: 0.42, y: 0.43) : CGPoint(x: 0.42, y: 0.74)
+		}
+
+		// iPhone layouts (all compare-page images are 174×140 with lenses in the left bump/plateau).
+		if lenses.count == 1 {
+			// iPhone Air has a wider plateau with the lens slightly further in; older single-lens models sit in the corner.
+			return device.line == "air" ? CGPoint(x: 0.26, y: 0.34) : CGPoint(x: 0.22, y: 0.28)
+		}
+
+		if lenses.count == 2 {
+			// iPhone 13, 14, 15 (non-Pro) have diagonal lenses; 11, 12, 16, 17, X, XS have vertical lenses; 7/8 Plus have horizontal.
+			let year = device.year ?? 0
+			let isDiagonal = (2021 ... 2023).contains(year) && device.line != "pro" && device.line != "pro-max"
+			let isHorizontal = year <= 2017 && (device.id.contains("7-plus") || device.id.contains("8-plus"))
+			if isDiagonal {
+				return index == 0 ? CGPoint(x: 0.26, y: 0.34) : CGPoint(x: 0.42, y: 0.55)
+			}
+			if isHorizontal {
+				return index == 0 ? CGPoint(x: 0.22, y: 0.29) : CGPoint(x: 0.36, y: 0.29)
+			}
+			return index == 0 ? CGPoint(x: 0.26, y: 0.34) : CGPoint(x: 0.26, y: 0.56)
+		}
+
+		// Triple-lens Pro iPhones (11 Pro through 18 Pro Max): triangle on the left half of the image.
+		switch lens.id {
+			case "main":
+				return CGPoint(x: 0.26, y: 0.34)
+			case "ultra-wide":
+				return CGPoint(x: 0.26, y: 0.56)
+			case "telephoto":
+				return CGPoint(x: 0.43, y: 0.45)
+			default:
+				return index == 0
+					? CGPoint(x: 0.26, y: 0.34)
+					: (index == 1 ? CGPoint(x: 0.26, y: 0.56) : CGPoint(x: 0.43, y: 0.45))
+		}
+	}
+
+	private func callouts(imageRect: CGRect, boxWidth: CGFloat, boxHeight: CGFloat) -> [LensCallout] {
 		let horizontalPadding: CGFloat = 14
 		let gapFromImage: CGFloat = 18
+		let leftAnchorX = imageRect.minX - gapFromImage
+		let rightAnchorX = imageRect.maxX + gapFromImage
+		let leftMaxW = max(72, leftAnchorX - horizontalPadding)
+		let rightMaxW = max(72, boxWidth - rightAnchorX - horizontalPadding)
+
+		func point(norm: CGPoint) -> CGPoint {
+			CGPoint(
+				x: imageRect.minX + norm.x * imageRect.width,
+				y: imageRect.minY + norm.y * imageRect.height
+			)
+		}
 
 		if lenses.count == 1, let only = lenses.first {
-			let lensPoint = CGPoint(x: imageCenterX, y: imageTopY + imageSize * 0.45)
-			let anchorX = imageCenterX + imageSize * 0.46 + gapFromImage
-			let maxW = max(80, boxWidth - anchorX - horizontalPadding)
+			let lp = point(norm: normalizedLensCenter(for: only, index: 0))
 			return [
 				LensCallout(
 					id: only.id,
 					lens: only,
-					side: .right,
-					lensPoint: lensPoint,
-					labelAnchor: CGPoint(x: anchorX, y: lensPoint.y),
-					maxLabelWidth: maxW
+					side: .left,
+					lensPoint: lp,
+					labelAnchor: CGPoint(x: leftAnchorX, y: lp.y),
+					maxLabelWidth: leftMaxW
 				),
 			]
 		}
@@ -133,19 +188,16 @@ private struct RearCameraBox: View {
 		if lenses.count == 2 {
 			let first = lenses[0]
 			let second = lenses[1]
-			let leftAnchorX = imageCenterX - imageSize * 0.48 - gapFromImage
-			let rightAnchorX = imageCenterX + imageSize * 0.48 + gapFromImage
-			let leftMaxW = max(72, leftAnchorX - horizontalPadding)
-			let rightMaxW = max(72, boxWidth - rightAnchorX - horizontalPadding)
-
-			let topY = imageTopY + imageSize * 0.34
-			let bottomY = imageTopY + imageSize * 0.68
+			let p0 = point(norm: normalizedLensCenter(for: first, index: 0))
+			let p1 = point(norm: normalizedLensCenter(for: second, index: 1))
+			let topY = max(36, boxHeight * 0.26)
+			let bottomY = min(boxHeight - 36, boxHeight * 0.74)
 			return [
 				LensCallout(
 					id: first.id,
 					lens: first,
 					side: .left,
-					lensPoint: CGPoint(x: imageCenterX - imageSize * 0.14, y: topY),
+					lensPoint: p0,
 					labelAnchor: CGPoint(x: leftAnchorX, y: topY),
 					maxLabelWidth: leftMaxW
 				),
@@ -153,50 +205,48 @@ private struct RearCameraBox: View {
 					id: second.id,
 					lens: second,
 					side: .right,
-					lensPoint: CGPoint(x: imageCenterX + imageSize * 0.14, y: bottomY),
+					lensPoint: p1,
 					labelAnchor: CGPoint(x: rightAnchorX, y: bottomY),
 					maxLabelWidth: rightMaxW
 				),
 			]
 		}
 
-		// Three (or more) lenses: two on the left (top & bottom), one on the right (middle).
-		let leftAnchorX = imageCenterX - imageSize * 0.50 - gapFromImage
-		let rightAnchorX = imageCenterX + imageSize * 0.50 + gapFromImage
-		let leftMaxW = max(72, leftAnchorX - horizontalPadding)
-		let rightMaxW = max(72, boxWidth - rightAnchorX - horizontalPadding)
-
+		// Three lenses: two well-spaced labels on the left (top & bottom), telephoto on the right.
 		let main = lenses.first(where: { $0.id == "main" }) ?? lenses[0]
 		let ultraWide = lenses.first(where: { $0.id == "ultra-wide" }) ?? lenses[1]
 		let telephoto = lenses.first(where: { $0.id == "telephoto" }) ?? lenses[2]
 
-		let topY = imageTopY + imageSize * 0.30
-		let midY = imageTopY + imageSize * 0.50
-		let bottomY = imageTopY + imageSize * 0.72
+		let pMain = point(norm: normalizedLensCenter(for: main, index: 0))
+		let pUltraWide = point(norm: normalizedLensCenter(for: ultraWide, index: 1))
+		let pTelephoto = point(norm: normalizedLensCenter(for: telephoto, index: 2))
+
+		let topLabelY: CGFloat = 38
+		let bottomLabelY: CGFloat = boxHeight - 38
 
 		return [
 			LensCallout(
 				id: main.id,
 				lens: main,
 				side: .left,
-				lensPoint: CGPoint(x: imageCenterX - imageSize * 0.16, y: topY),
-				labelAnchor: CGPoint(x: leftAnchorX, y: topY),
+				lensPoint: pMain,
+				labelAnchor: CGPoint(x: leftAnchorX, y: topLabelY),
 				maxLabelWidth: leftMaxW
 			),
 			LensCallout(
 				id: ultraWide.id,
 				lens: ultraWide,
 				side: .left,
-				lensPoint: CGPoint(x: imageCenterX - imageSize * 0.16, y: bottomY),
-				labelAnchor: CGPoint(x: leftAnchorX, y: bottomY),
+				lensPoint: pUltraWide,
+				labelAnchor: CGPoint(x: leftAnchorX, y: bottomLabelY),
 				maxLabelWidth: leftMaxW
 			),
 			LensCallout(
 				id: telephoto.id,
 				lens: telephoto,
 				side: .right,
-				lensPoint: CGPoint(x: imageCenterX + imageSize * 0.16, y: midY),
-				labelAnchor: CGPoint(x: rightAnchorX, y: midY),
+				lensPoint: pTelephoto,
+				labelAnchor: CGPoint(x: rightAnchorX, y: pTelephoto.y),
 				maxLabelWidth: rightMaxW
 			),
 		]
@@ -327,7 +377,7 @@ private struct CameraBumpSchematic: View {
 				}
 			}
 			.frame(width: side, height: side)
-			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+			.frame(maxWidth: .infinity, maxHeight: .infinity)
 		}
 	}
 

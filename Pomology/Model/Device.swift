@@ -245,6 +245,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("airpods", "max"): return "airpodsmax"
 			case ("airpods", "pro"): return "airpodspro"
 			case ("airpods", _): return "airpods.gen4"
+			case ("homepod", "mini"): return "homepodmini"
 			case ("homepod", _): return "homepod"
 			case ("appletv", _): return "appletv"
 			case ("homeview", _): return "display"

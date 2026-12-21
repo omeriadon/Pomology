@@ -1,7 +1,8 @@
 import Defaults
 import SwiftUI
 
-/// Technical-drawing style graphic visualising a device's height, width, depth (and weight).
+/// Technical-drawing style graphic using the device's SF Symbol for the main elevation
+/// alongside a depth indicator and weight badge.
 struct DeviceDimensionsGraphic: View {
 	@Default(.units) private var units
 	let device: Device
@@ -11,56 +12,72 @@ struct DeviceDimensionsGraphic: View {
 	private var depthMM: Double? { device.specs["depth"]?.value.number }
 	private var weightG: Double? { device.specs["weight"]?.value.number }
 
-	var hasDimensions: Bool {
-		heightMM != nil && widthMM != nil
+	/// Whether the device is a thin slab where a vertical side-profile bar makes visual sense.
+	private var usesSlabSideProfile: Bool {
+		switch device.category {
+			case "iphone", "ipad", "watch":
+				true
+			case "mac":
+				device.line.hasPrefix("macbook")
+			default:
+				false
+		}
 	}
 
 	var body: some View {
 		if let h = heightMM, let w = widthMM {
-			let aspect = max(0.35, min(2.2, w / h))
-			let shapeHeight: CGFloat = aspect > 1.25 ? 86 : 112
-			let shapeWidth: CGFloat = min(170, shapeHeight * aspect)
-			let sideThickness: CGFloat = depthMM.map { d in
-				max(6, min(22, shapeHeight * (d / h) * 1.45))
-			} ?? 8
+			let symbolHeight: CGFloat = 82
+			let ruleWidth: CGFloat = 88
 
 			VStack(spacing: 14) {
 				HStack(alignment: .bottom, spacing: 28) {
-					// Front elevation with Height (left) and Width (top) dimension lines.
+					// Main elevation: SF Symbol with Height (left) and Width (top) dimension lines.
 					HStack(alignment: .center, spacing: 10) {
-						DimensionVerticalRule(label: formatted(h, unit: "mm"), length: shapeHeight)
+						DimensionVerticalRule(label: formatted(h, unit: "mm"), length: symbolHeight)
 
 						VStack(spacing: 8) {
-							DimensionHorizontalRule(label: formatted(w, unit: "mm"), length: shapeWidth)
+							DimensionHorizontalRule(label: formatted(w, unit: "mm"), length: ruleWidth)
 
-							RoundedRectangle(cornerRadius: cornerRadius(width: shapeWidth, height: shapeHeight), style: .continuous)
-								.fill(.primary.opacity(0.05))
-								.overlay {
-									RoundedRectangle(cornerRadius: cornerRadius(width: shapeWidth, height: shapeHeight), style: .continuous)
-										.strokeBorder(.primary.opacity(0.38), lineWidth: 1.25)
-								}
-								.frame(width: shapeWidth, height: shapeHeight)
+							Image(systemName: device.symbol)
+								.font(.system(size: 66, weight: .ultraLight))
+								.foregroundStyle(.primary.opacity(0.65))
+								.frame(width: ruleWidth, height: symbolHeight)
 						}
 					}
 
-					// Side profile with Depth dimension callout below.
+					// Second dimension: Depth.
 					if let d = depthMM {
-						VStack(spacing: 8) {
-							Capsule(style: .continuous)
-								.fill(.primary.opacity(0.05))
-								.overlay {
-									Capsule(style: .continuous)
-										.strokeBorder(.primary.opacity(0.38), lineWidth: 1.25)
-								}
-								.frame(width: sideThickness, height: shapeHeight)
+						if usesSlabSideProfile {
+							let sideThickness = max(6, min(18, symbolHeight * (d / max(h, 1)) * 1.45))
+							VStack(spacing: 8) {
+								Capsule(style: .continuous)
+									.fill(.primary.opacity(0.06))
+									.overlay {
+										Capsule(style: .continuous)
+											.strokeBorder(.primary.opacity(0.38), lineWidth: 1.25)
+									}
+									.frame(width: sideThickness, height: symbolHeight)
 
-							VStack(spacing: 3) {
-								DimensionTickLine(length: max(20, sideThickness + 10))
+								VStack(spacing: 3) {
+									DimensionTickLine(length: max(22, sideThickness + 10))
+									Text(formatted(d, unit: "mm"))
+										.font(.caption2.monospacedDigit())
+										.foregroundStyle(.secondary)
+										.fixedSize()
+								}
+							}
+						} else {
+							VStack(spacing: 6) {
+								Text("Depth")
+									.font(.caption2)
+									.foregroundStyle(.tertiary)
+								DimensionTickLine(length: 52)
 								Text(formatted(d, unit: "mm"))
 									.font(.caption2.monospacedDigit())
 									.foregroundStyle(.secondary)
 									.fixedSize()
 							}
+							.padding(.bottom, 18)
 						}
 					}
 				}
@@ -81,10 +98,6 @@ struct DeviceDimensionsGraphic: View {
 			.padding(.vertical, 18)
 			.background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 18, style: .continuous))
 		}
-	}
-
-	private func cornerRadius(width: CGFloat, height: CGFloat) -> CGFloat {
-		min(width, height) * (device.category == "mac" ? 0.08 : 0.16)
 	}
 
 	private func formatted(_ value: Double, unit: String) -> String {

@@ -7,10 +7,11 @@ enum HardwareSymbol: Hashable {
 	case systemPair(String, String)
 }
 
-/// One physical port or button item with its symbol.
+/// One physical port or button item with its symbol and optional detail line (such as HDMI output or Thunderbolt version).
 struct HardwareSymbolItem: Identifiable, Hashable {
 	let id: String
 	let title: String
+	var detail: String?
 	let symbol: HardwareSymbol
 }
 
@@ -28,8 +29,10 @@ extension Device {
 		}
 		if let tb = specs["thunderboltPorts"]?.value.number, tb > 0 {
 			let count = Int(tb)
-			let label = count == 1 ? "Thunderbolt" : "\(count)× Thunderbolt"
-			items.append(HardwareSymbolItem(id: "tb", title: label, symbol: .custom("port.thunderbolt")))
+			let version = specs["thunderboltVersion"]?.value.string
+			let name = (version != nil && version != "None") ? version! : "Thunderbolt"
+			let label = count == 1 ? name : "\(count)× \(name)"
+			items.append(HardwareSymbolItem(id: "tb", title: label, symbol: .custom("thunderbolt")))
 		}
 		if let usbc = specs["usbCPorts"]?.value.number, usbc > 0 {
 			let count = Int(usbc)
@@ -45,9 +48,11 @@ extension Device {
 			items.append(HardwareSymbolItem(id: "magsafe", title: "MagSafe", symbol: .custom("magsafe.cable.connector")))
 		}
 		if let hdmiVersion = specs["hdmiVersion"]?.value.string, !hdmiVersion.isEmpty {
-			items.append(HardwareSymbolItem(id: "hdmiVersion", title: hdmiVersion, symbol: .custom("port.hdmi")))
+			let maxOut = specs["hdmiMax"]?.value.string
+			items.append(HardwareSymbolItem(id: "hdmiVersion", title: hdmiVersion, detail: maxOut, symbol: .custom("port.hdmi")))
 		} else if specs["hdmi"]?.value.bool == true {
-			items.append(HardwareSymbolItem(id: "hdmi", title: "HDMI", symbol: .custom("port.hdmi")))
+			let maxOut = specs["hdmiMax"]?.value.string
+			items.append(HardwareSymbolItem(id: "hdmi", title: "HDMI", detail: maxOut, symbol: .custom("port.hdmi")))
 		}
 		if specs["sdCard"]?.value.bool == true {
 			items.append(HardwareSymbolItem(id: "sdCard", title: "SDXC Card Slot", symbol: .system("sdcard")))
@@ -75,7 +80,7 @@ extension Device {
 
 	static func portSymbol(for port: String) -> HardwareSymbol {
 		let lower = port.lowercased()
-		if lower.contains("thunderbolt") { return .custom("port.thunderbolt") }
+		if lower.contains("thunderbolt") { return .custom("thunderbolt") }
 		if lower.contains("usb-c") { return .custom("port.usb.c") }
 		if lower.contains("usb-a") { return .custom("port.usb.a") }
 		if lower.contains("lightning") { return .custom("port.lightning") }
@@ -135,9 +140,17 @@ struct HardwareSymbolList: View {
 							symbolView(item.symbol)
 								.foregroundStyle(.secondary)
 								.frame(minWidth: 20)
-							Text(item.title)
-								.font(.caption.weight(.medium))
-								.lineLimit(1)
+							VStack(alignment: .leading, spacing: 1) {
+								Text(item.title)
+									.font(.caption.weight(.medium))
+									.lineLimit(1)
+								if let detail = item.detail {
+									Text(detail)
+										.font(.caption2)
+										.foregroundStyle(.secondary)
+										.lineLimit(1)
+								}
+							}
 							Spacer(minLength: 0)
 						}
 						.padding(.horizontal, 10)

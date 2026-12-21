@@ -298,17 +298,22 @@ private struct DevicePageSection: View {
 					let allRows = catalogue.rows(for: shown)
 					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
 					let showsPortsHere = section.id == "ports" || (!hasDedicatedPortsSection && section.id == "connectivity")
-					let portKeys: Set = [
-						"port", "chargingPort", "thunderboltPorts", "usbCPorts", "usbAPorts",
-						"hdmi", "hdmiVersion", "sdCard", "magSafePort", "headphoneJack", "ethernet",
-					]
+					let hasThunderbolt = (shown.specs["thunderboltPorts"]?.value.number ?? 0) > 0
+					let hasNonThunderboltUSB = (shown.specs["usbCPorts"]?.value.number ?? 0) > 0 || (shown.specs["usbAPorts"]?.value.number ?? 0) > 0
+					let excludedKeys = Set(showsPortsHere
+						? [
+							"port", "chargingPort", "thunderboltPorts", "thunderboltVersion",
+							"usbCPorts", "usbAPorts", "hdmi", "hdmiVersion", "hdmiMax",
+							"sdCard", "magSafePort", "headphoneJack", "ethernet",
+						]
+						: []).union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
 					let sectionRows = allRows.filter { $0.property.section == section.id }
 					VStack(alignment: .leading, spacing: 18) {
 						if showsPortsHere, !shown.portItems.isEmpty {
 							HardwareSymbolList(title: "Ports", items: shown.portItems)
 						}
 						SpecRows(
-							rows: showsPortsHere ? sectionRows.filter { !portKeys.contains($0.property.key) } : sectionRows,
+							rows: sectionRows.filter { !excludedKeys.contains($0.property.key) },
 							collapsesAdvanced: true,
 							collapsesWhenAllHidden: true
 						)
