@@ -45,38 +45,19 @@ struct ShareCardSheet<Card: View>: View {
 		NavigationStack {
 			List {
 				Section {
-					preview
+					ShareCardPreview(image: rendered?.preview, title: title)
 						.listRowBackground(Color.clear)
 						.listRowInsets(EdgeInsets())
 				}
 				Section {
-					if showsAppearance {
-						LabeledContent("Appearance") {
-							Picker("Appearance", selection: Binding {
-								currentStyle
-							} set: { newValue in
-								style = newValue
-							}) {
-								ForEach(ShareCardStyle.allCases) { option in
-									Text(option.title).tag(option)
-								}
-							}
-							.labelsHidden()
-							.pickerStyle(.segmented)
-							.fixedSize()
-						}
-					}
-					if finishes.count > 1 {
-						Picker("Finish", selection: Binding {
-							currentFinish?.id
-						} set: { newValue in
-							finishID = newValue
-						}) {
-							ForEach(finishes) { finish in
-								Text(finish.name).tag(Optional(finish.id))
-							}
-						}
-					}
+					ShareCardControls(
+						showsAppearance: showsAppearance,
+						finishes: finishes,
+						currentStyle: currentStyle,
+						currentFinish: currentFinish,
+						onStyleChange: { style = $0 },
+						onFinishChange: { finishID = $0 }
+					)
 				}
 			}
 			.navigationTitle(title)
@@ -92,24 +73,6 @@ struct ShareCardSheet<Card: View>: View {
 			// Mac sheets are only as big as their content asks for, and a List asks for very little.
 			.frame(minWidth: 420, minHeight: 600)
 		#endif
-	}
-
-	private var preview: some View {
-		Group {
-			if let rendered {
-				Image(decorative: rendered.preview, scale: ShareCardLayout.scale)
-					.resizable()
-					.scaledToFit()
-					.clipShape(.rect(cornerRadius: 20, style: .continuous))
-					.shadow(color: .black.opacity(0.15), radius: 12, y: 4)
-					.accessibilityLabel("Preview of the card for \(title)")
-			} else {
-				ProgressView()
-			}
-		}
-		.frame(maxWidth: .infinity)
-		.frame(height: 340)
-		.padding(.vertical, 8)
 	}
 
 	@ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -131,5 +94,67 @@ struct ShareCardSheet<Card: View>: View {
 				.accessibilityLabel("Share the card")
 			}
 		}
+	}
+}
+
+private struct ShareCardControls: View {
+	let showsAppearance: Bool
+	let finishes: [Finish]
+	let currentStyle: ShareCardStyle
+	let currentFinish: Finish?
+	let onStyleChange: (ShareCardStyle) -> Void
+	let onFinishChange: (String?) -> Void
+
+	var body: some View {
+		if showsAppearance {
+			LabeledContent("Appearance") {
+				Picker("Appearance", selection: Binding {
+					currentStyle
+				} set: { newValue in
+					onStyleChange(newValue)
+				}) {
+					ForEach(ShareCardStyle.allCases) { option in
+						Text(option.title).tag(option)
+					}
+				}
+				.labelsHidden()
+				.pickerStyle(.segmented)
+				.fixedSize()
+			}
+		}
+		if finishes.count > 1 {
+			Picker("Finish", selection: Binding {
+				currentFinish?.id
+			} set: { newValue in
+				onFinishChange(newValue)
+			}) {
+				ForEach(finishes) { finish in
+					Text(finish.name).tag(Optional(finish.id))
+				}
+			}
+		}
+	}
+}
+
+private struct ShareCardPreview: View {
+	let image: CGImage?
+	let title: String
+
+	var body: some View {
+		Group {
+			if let image {
+				Image(decorative: image, scale: ShareCardLayout.scale)
+					.resizable()
+					.scaledToFit()
+					.clipShape(.rect(cornerRadius: 20, style: .continuous))
+					.shadow(color: .black.opacity(0.15), radius: 12, y: 4)
+					.accessibilityLabel("Preview of the card for \(title)")
+			} else {
+				ProgressView()
+			}
+		}
+		.frame(maxWidth: .infinity)
+		.frame(height: 340)
+		.padding(.vertical, 8)
 	}
 }

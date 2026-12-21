@@ -14,6 +14,8 @@ struct MoreView: View {
 					.pickable(Route.betas)
 				Label("Glossary", systemImage: "character.book.closed")
 					.pickable(Route.glossary)
+				Label("Apple Leadership", systemImage: "person.3")
+					.pickable(Route.leadership)
 				Label("Wallpapers", systemImage: "photo.on.rectangle.angled")
 					.pickable(Route.wallpapers)
 				Label("Utilities", systemImage: "wrench.and.screwdriver")

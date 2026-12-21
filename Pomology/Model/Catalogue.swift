@@ -42,6 +42,8 @@ nonisolated struct Catalogue: Sendable {
 	let wallpaperCollections: [WallpaperCollection]
 	/// All unique wallpapers across every collection.
 	let wallpapers: [Wallpaper]
+	/// Apple's executive team and Board of Directors, in display order.
+	let leaders: [Leader]
 	/// Geekbench 6 scores by chip, and the highest score for each bar's scale.
 	let performance: ChipPerformance
 	private let systemsByID: [String: OperatingSystem]
@@ -63,6 +65,7 @@ nonisolated struct Catalogue: Sendable {
 	private let wallpapersByDevice: [String: [Wallpaper]]
 	private let wallpapersBySystem: [String: [Wallpaper]]
 	private let wallpapersByGroup: [Wallpaper.Group: [Wallpaper]]
+	private let leadersByID: [String: Leader]
 
 	/// The catalogue the app shows now: the newest data it has downloaded, or the copy it shipped with.
 	/// It's still called `bundled` from before downloads, so the many places that read it didn't have to change.
@@ -115,6 +118,8 @@ nonisolated struct Catalogue: Sendable {
 		wallpapersByDevice = byDevice
 		wallpapersBySystem = bySystem
 		wallpapersByGroup = Dictionary(uniqueKeysWithValues: wallpaperCollections.map { ($0.group, $0.wallpapers) })
+		leaders = contents.leadership.flatMap(\.leaders)
+		leadersByID = Dictionary(uniqueKeysWithValues: leaders.map { ($0.id, $0) })
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		performance = ChipPerformance(devices: devices, parts: contents.parts)
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
@@ -210,6 +215,26 @@ nonisolated struct Catalogue: Sendable {
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
 	func glossaryTerm(_ id: String) -> GlossaryTerm? { glossary.lazy.flatMap(\.terms).first { $0.id == id } }
+	func leader(_ id: String) -> Leader? { leadersByID[id] }
+
+	var executives: [Leader] { leaders.filter(\.isExecutive) }
+	var boardOfDirectors: [Leader] { leaders.filter(\.isOnBoard) }
+
+	func managers(of leader: Leader) -> [Leader] {
+		leader.managerIDs.compactMap { leadersByID[$0] }
+	}
+
+	func directReports(of leader: Leader) -> [Leader] {
+		leaders.filter { $0.managerIDs.contains(leader.id) }
+	}
+
+	func events(for leader: Leader) -> [PastEvent] {
+		leader.eventIDs.compactMap { event($0) }.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
+	}
+
+	func presenters(for event: PastEvent) -> [Leader] {
+		leaders.filter { $0.eventIDs.contains(event.id) }
+	}
 
 	/// The timelines of a system's updates, newest first, such as iOS 27.4 and 27.3 for iOS 27.
 	func betaTimelines(for system: OperatingSystem) -> [BetaTimeline] {

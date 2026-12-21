@@ -7,6 +7,7 @@ struct BenchmarksView: View {
 	@State private var version = Version.six
 	@State private var category: Category?
 	@State private var search = ""
+	@State private var ranked: [Row] = []
 
 	/// The kinds of device that have scores.
 	private enum Category: String, CaseIterable, Identifiable {
@@ -78,9 +79,20 @@ struct BenchmarksView: View {
 		var id: String { device.id }
 	}
 
+	private struct RankKey: Equatable {
+		let measure: ScoreKind
+		let version: Version
+		let category: Category?
+		let deviceCount: Int
+	}
+
+	private var rankKey: RankKey {
+		RankKey(measure: measure, version: version, category: category, deviceCount: catalogue.devices.count)
+	}
+
 	/// Devices ranked by the chosen measure. Devices that tie share a rank, and the rank doesn't change with the search.
-	private var ranked: [Row] {
-		let key = version.key(for: version.hasSingleCore ? measure : .multi)
+	private func computeRanked() -> [Row] {
+		let key = version.key(for: kind)
 		let scored = catalogue.devices
 			.filter { device in
 				if let category { return device.category == category.rawValue }
@@ -89,6 +101,7 @@ struct BenchmarksView: View {
 			.compactMap { device in device.number(key).map { (device, $0) } }
 			.sorted { ($0.1, $1.0.name) > ($1.1, $0.0.name) }
 		var rows: [Row] = []
+		rows.reserveCapacity(scored.count)
 		for (index, pair) in scored.enumerated() {
 			let rank = index > 0 && scored[index - 1].1 == pair.1 ? rows[index - 1].rank : index + 1
 			rows.append(Row(device: pair.0, score: pair.1, rank: rank))
@@ -96,83 +109,101 @@ struct BenchmarksView: View {
 		return rows
 	}
 
+	/// The measure in use. Geekbench 2 only has an all-core score.
+	private var kind: ScoreKind {
+		version.hasSingleCore ? measure : .multi
+	}
+
 	private func chipName(_ device: Device) -> String? {
 		device.chipID.flatMap { catalogue.parts[$0]?.name }
 	}
 
-	private func matches(_ row: Row) -> Bool {
-		let query = search.trimmingCharacters(in: .whitespaces)
-		guard !query.isEmpty else { return true }
-		return row.device.name.localizedStandardContains(query) || (chipName(row.device)?.localizedStandardContains(query) ?? false)
+	private var filteredRows: [Row] {
+		FuzzyTextSearch.filter(ranked, query: search) { row in
+			[row.device.name, chipName(row.device) ?? "", row.device.year.map(String.init) ?? ""]
+		}
 	}
 
 	var body: some View {
-		let all = ranked
-		let rows = all.filter(matches)
-		let kind = version.hasSingleCore ? measure : ScoreKind.multi
+		let rows = filteredRows
 		let maximum: Double = switch version {
 			case .six:
 				kind == .single ? catalogue.performance.maxSingle : catalogue.performance.maxMulti
 			default:
-				all.map(\.score).max() ?? 0
+				ranked.map(\.score).max() ?? 0
 		}
 		List {
-			Section {
-				Picker("Geekbench Version", selection: $version) {
-					ForEach(Version.allCases) { version in
-						Text(version.shortTitle)
-							.accessibilityLabel(version.title)
-							.tag(version)
-					}
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-				.accessibilityIdentifier("benchmarks.version")
-				Picker("Measure", selection: $measure) {
-					Text("Multi-Core").tag(ScoreKind.multi)
-					Text("Single-Core").tag(ScoreKind.single)
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-				.disabled(!version.hasSingleCore)
-				.accessibilityHint(version.hasSingleCore ? "" : "Geekbench 2 has one score, using every core.")
-				Picker("Devices", selection: $category) {
-					Text("All").tag(Category?.none)
-					ForEach(Category.allCases) { Text($0.title).tag(Category?.some($0)) }
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-			}
-			.listRowBackground(Color.clear)
-			.listRowSeparator(.hidden)
-
-			Section {
-				ForEach(rows) { row in
-					RouteLink(route: .device(row.device.id)) {
-						BenchmarkRow(
-							device: row.device,
-							chip: chipName(row.device),
-							rank: row.rank,
-							score: row.score,
-							maximum: maximum,
-							kind: kind
-						)
-					}
-				}
-			} header: {
-				Text(rows.count == 1 ? "1 Device" : "\(rows.count) Devices")
-			} footer: {
-				Text(version.footer)
-			}
+			controlsSection
+			resultsSection(rows: rows, maximum: maximum)
 		}
 		.animation(.snappy, value: measure)
 		.animation(.snappy, value: version)
 		.animation(.snappy, value: category)
 		.searchable(text: $search, prompt: Text("Name or chip"))
+		.task(id: rankKey) {
+			ranked = computeRanked()
+		}
 		.overlay {
 			if rows.isEmpty, !search.isEmpty {
 				ContentUnavailableView.search(text: search)
 			}
+		}
+	}
+
+	private var controlsSection: some View {
+		Section {
+			Picker("Geekbench Version", selection: $version) {
+				ForEach(Version.allCases) { item in
+					Text(item.shortTitle)
+						.accessibilityLabel(item.title)
+						.tag(item)
+				}
+			}
+			.pickerStyle(.segmented)
+			.labelsHidden()
+			.accessibilityIdentifier("benchmarks.version")
+
+			Picker("Measure", selection: $measure) {
+				Text("Multi-Core").tag(ScoreKind.multi)
+				Text("Single-Core").tag(ScoreKind.single)
+			}
+			.pickerStyle(.segmented)
+			.labelsHidden()
+			.disabled(!version.hasSingleCore)
+			.accessibilityHint(version.hasSingleCore ? "" : "Geekbench 2 has one score, using every core.")
+
+			Picker("Devices", selection: $category) {
+				Text("All").tag(Category?.none)
+				ForEach(Category.allCases) { item in
+					Text(item.title).tag(Category?.some(item))
+				}
+			}
+			.pickerStyle(.segmented)
+			.labelsHidden()
+		}
+		.listRowBackground(Color.clear)
+		.listRowSeparator(.hidden)
+	}
+
+	private func resultsSection(rows: [Row], maximum: Double) -> some View {
+		let headerText = rows.count == 1 ? "1 Device" : "\(rows.count) Devices"
+		return Section {
+			ForEach(rows) { row in
+				RouteLink(route: .device(row.device.id)) {
+					BenchmarkRow(
+						device: row.device,
+						chip: chipName(row.device),
+						rank: row.rank,
+						score: row.score,
+						maximum: maximum,
+						kind: kind
+					)
+				}
+			}
+		} header: {
+			Text(headerText)
+		} footer: {
+			Text(version.footer)
 		}
 	}
 }
@@ -197,6 +228,10 @@ private struct BenchmarkRow: View {
 
 	private var subtitle: String {
 		[chip, device.year.map { String($0) }].compactMap(\.self).joined(separator: " · ")
+	}
+
+	private var fraction: Double {
+		maximum > 0 ? min(score / maximum, 1) : 0
 	}
 
 	var body: some View {
@@ -230,16 +265,13 @@ private struct BenchmarkRow: View {
 						.font(.caption)
 						.foregroundStyle(.secondary)
 				}
-				GeometryReader { proxy in
-					Capsule()
-						.fill(.quaternary)
-						.overlay(alignment: .leading) {
-							Capsule()
-								.fill((medal ?? kind.tint).gradient)
-								.frame(width: max(6, proxy.size.width * (maximum > 0 ? min(score / maximum, 1) : 0)))
-						}
-				}
-				.frame(height: 6)
+				Capsule()
+					.fill(.quaternary)
+					.overlay {
+						BarFillShape(fraction: fraction, minimumWidth: 6)
+							.fill((medal ?? kind.tint).gradient)
+					}
+					.frame(height: 6)
 			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)

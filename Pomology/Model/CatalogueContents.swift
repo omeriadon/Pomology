@@ -16,6 +16,7 @@ nonisolated struct CatalogueContents {
 	var glossary: [GlossaryPage] = []
 	var wordOfTheDay: WordOfTheDay?
 	var wallpaperCollections: [WallpaperCollection] = []
+	var leadership: [LeadershipRoster] = []
 	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
 	var unreadable: [(file: URL, error: any Error)] = []
 	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
@@ -36,6 +37,7 @@ nonisolated struct CatalogueContents {
 					case let .glossary(page): glossary.append(page)
 					case let .wordOfTheDay(list): wordOfTheDay = list
 					case let .wallpaperCollection(collection): wallpaperCollections.append(collection)
+					case let .leadership(roster): leadership.append(roster)
 					case .other: unknown.append(file)
 				}
 			} catch {

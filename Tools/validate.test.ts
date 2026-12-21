@@ -52,9 +52,12 @@ test("one outside source is enough", () => {
 	expect(errors).toBe("");
 });
 
-// The made-up devices aren't in any event, so their catalogue has none.
+// The made-up devices aren't in any event, so their catalogue has none, and no leader lists one.
 function dropEvents(files: Record<string, any>) {
-	for (const path in files) if (files[path].kind === "event") delete files[path];
+	for (const path in files) {
+		if (files[path].kind === "event") delete files[path];
+		else if (files[path].kind === "leadership") for (const leader of files[path].leaders) delete leader.events;
+	}
 }
 
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.

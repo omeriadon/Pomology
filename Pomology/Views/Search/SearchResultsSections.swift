@@ -1,0 +1,172 @@
+import SwiftUI
+
+struct SearchResultsSections: View {
+	let results: SearchResults
+
+	var body: some View {
+		topResultsSection
+		ForEach(results.sectionOrder) { section in
+			sectionView(for: section)
+		}
+	}
+
+	@ViewBuilder private func sectionView(for section: SearchSection) -> some View {
+		switch section {
+			case .devices:
+				devicesSection
+			case .parts:
+				if !results.parts.isEmpty {
+					SearchPartsSection(parts: results.parts)
+				}
+			case .systems:
+				systemsSection
+			case .events:
+				eventsSection
+			case .betas:
+				betasSection
+			case .terms:
+				termsSection
+		}
+	}
+
+	@ViewBuilder private var topResultsSection: some View {
+		if results.showsTopResults {
+			Section {
+				ForEach(results.topResults) { hit in
+					topResultRow(for: hit.item)
+				}
+			} header: {
+				Text("Top Results")
+			} footer: {
+				Color.clear
+					.frame(height: 8)
+			}
+		}
+	}
+
+	@ViewBuilder private func topResultRow(for item: TopSearchItem) -> some View {
+		switch item {
+			case let .device(device):
+				HubDeviceRow(entry: DeviceEntry(variants: [device]))
+			case let .part(part):
+				SearchPartRow(part: part)
+			case let .system(system):
+				systemRow(system)
+			case let .event(event):
+				eventRow(event)
+			case let .beta(timeline):
+				betaRow(timeline)
+			case let .term(term):
+				termRow(term)
+		}
+	}
+
+	@ViewBuilder private var devicesSection: some View {
+		if !results.devices.isEmpty {
+			Section("Devices") {
+				ForEach(results.devices) { device in
+					HubDeviceRow(entry: DeviceEntry(variants: [device]))
+				}
+			}
+		}
+	}
+
+	@ViewBuilder private var systemsSection: some View {
+		if !results.systems.isEmpty {
+			Section("Software") {
+				ForEach(results.systems) { system in
+					systemRow(system)
+				}
+			}
+		}
+	}
+
+	@ViewBuilder private var eventsSection: some View {
+		if !results.events.isEmpty {
+			Section("Apple Events") {
+				ForEach(results.events) { event in
+					eventRow(event)
+				}
+			}
+		}
+	}
+
+	@ViewBuilder private var betasSection: some View {
+		if !results.betas.isEmpty {
+			Section("Beta Timelines") {
+				ForEach(results.betas) { timeline in
+					betaRow(timeline)
+				}
+			}
+		}
+	}
+
+	@ViewBuilder private var termsSection: some View {
+		if !results.terms.isEmpty {
+			Section("Glossary") {
+				ForEach(results.terms) { term in
+					termRow(term)
+				}
+			}
+		}
+	}
+
+	private func systemRow(_ system: OperatingSystem) -> some View {
+		RouteLink(route: .system(system.id)) {
+			HubRow(title: system.title) { SystemIcon(system: system, size: $0) }
+		}
+	}
+
+	private func eventRow(_ event: SearchEvent) -> some View {
+		row(.event(event.id), title: event.title, detail: event.dateText) {
+			Image(AppTab.eventsSymbol)
+		}
+	}
+
+	private func betaRow(_ timeline: BetaTimeline) -> some View {
+		row(.betaTimeline(timeline.id), title: timeline.title) {
+			Image(systemName: AppTab.betasSymbol)
+		}
+	}
+
+	private func termRow(_ term: GlossaryTerm) -> some View {
+		row(.glossaryTerm(term.id), title: term.term) {
+			Image(systemName: "character.book.closed")
+		}
+	}
+
+	private func row(_ route: Route, title: String, detail: String? = nil, @ViewBuilder art: @escaping () -> some View) -> some View {
+		RouteLink(route: route) {
+			HubRow(title: title, detail: detail) { _ in art() }
+		}
+	}
+}
+
+private struct SearchPartsSection: View {
+	let parts: [Part]
+
+	var body: some View {
+		Section("Chips and Accessories") {
+			ForEach(parts) { part in
+				SearchPartRow(part: part)
+			}
+		}
+	}
+}
+
+private struct SearchPartRow: View {
+	let part: Part
+
+	var body: some View {
+		RouteLink(route: .part(part.id)) {
+			HubRow(title: part.name, detail: part.type.title) { _ in
+				if let asset = part.imageAsset {
+					CatalogueImage(asset: asset, quality: .thumbnail) { part.type.icon }
+						.scaledToFit()
+				} else {
+					part.type.icon
+				}
+			}
+		}
+	}
+}

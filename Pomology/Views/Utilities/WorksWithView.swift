@@ -87,19 +87,24 @@ struct WorksWithView: View {
 			let users = catalogue.devices(using: part)
 			let categories = DeviceCategory.allCases.filter { category in users.contains { $0.category == category.rawValue } }
 			ForEach(categories) { category in
-				Section(category.title) {
-					ForEach(users.filter { $0.category == category.rawValue }) { user in
-						RouteLink(route: .device(user.id)) {
-							CatalogueRow(title: user.name, detail: user.year.map { String($0) }) { _ in
-								DeviceArt(device: user)
-							}
-						}
-					}
-				}
+				accessoryCategorySection(category, users: users)
 			}
 		} else {
 			Section {
 				UtilityPrompt(title: "Choose an Accessory", symbol: "puzzlepiece.extension", message: "See every device it works with.")
+			}
+		}
+	}
+
+	private func accessoryCategorySection(_ category: DeviceCategory, users: [Device]) -> some View {
+		let matching = users.filter { $0.category == category.rawValue }
+		return Section(category.title) {
+			ForEach(matching) { user in
+				RouteLink(route: .device(user.id)) {
+					CatalogueRow(title: user.name, detail: user.year.map(String.init)) { _ in
+						DeviceArt(device: user)
+					}
+				}
 			}
 		}
 	}

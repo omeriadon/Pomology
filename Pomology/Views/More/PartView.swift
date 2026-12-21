@@ -1,0 +1,224 @@
+import SwiftUI
+
+struct PartView: View {
+	let part: Part
+
+	var body: some View {
+		Group {
+			if let chart = part.chart {
+				PartBandFamilyScroll(part: part, chart: chart)
+			} else {
+				PartDetailScroll(part: part)
+			}
+		}
+		.toolbar {
+			if part.isAccessory, part.type != .band {
+				ToolbarItemGroup(placement: .primaryAction) {
+					OwnActions(item: part)
+					BookmarkButton(item: part)
+				}
+			}
+		}
+		.shareLinkToolbar(.part(part.id), title: part.name)
+	}
+}
+
+/// Band families are their own design: a heading, then a grid of photos in a wider column.
+private struct PartBandFamilyScroll: View {
+	let part: Part
+	let chart: BandChart
+
+	var body: some View {
+		ScrollView {
+			VStack(alignment: .leading, spacing: 30) {
+				BandFamilyView(part: part, chart: chart)
+					.id(part.id)
+				PartDetailsSection(part: part)
+			}
+			.frame(maxWidth: 960, alignment: .leading)
+			.padding(20)
+			.frame(maxWidth: .infinity)
+		}
+		.returnsToTop(for: part.id)
+		.toolbarTitleView(part.name)
+	}
+}
+
+private struct PartDetailScroll: View {
+	let part: Part
+
+	var body: some View {
+		ScrollView {
+			VStack(spacing: 30) {
+				PartHeaderView(part: part)
+				VStack(alignment: .leading, spacing: 30) {
+					Text(part.summary)
+						.fontDesign(.serif)
+						.lineSpacing(4)
+					let _ = CatalogueStore.shared.state?.modelIndex
+					ModelViewerCard(part: part)
+					PartGalleryView(part: part)
+					PartDetailsSection(part: part)
+				}
+				.frame(maxWidth: 680, alignment: .leading)
+				.padding(.horizontal, 20)
+				.frame(maxWidth: .infinity)
+			}
+			.padding(.bottom, 20)
+		}
+		.detailHeaderScroll()
+		.returnsToTop(for: part.id)
+	}
+}
+
+private struct PartHeaderView: View {
+	@Environment(\.catalogue) private var catalogue
+	let part: Part
+
+	var body: some View {
+		DetailHeader(title: part.name, finishes: part.finishes?.map(\.name) ?? []) {
+			if Part.Kind.chipKinds.contains(part.type) {
+				ChipArtwork(name: part.name, height: 150)
+			} else {
+				PartArt(part: part)
+					// A symbol standing in for a photo would be huge at full size.
+					.padding(part.imageAsset == nil ? 80 : 0)
+			}
+		} subtitle: {
+			if let previous {
+				RouteLink(route: .part(previous.id)) {
+					Text("Replaced \(previous.name)")
+				}
+			}
+		}
+	}
+
+	private var previous: Part? {
+		part.predecessor.flatMap { catalogue.parts[$0] }
+	}
+}
+
+/// Every photo, when there's more than the one the header shows.
+private struct PartGalleryView: View {
+	let part: Part
+
+	var body: some View {
+		if let images = part.images, images.count > 1 {
+			LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 14)], spacing: 14) {
+				ForEach(images) { image in
+					VStack(spacing: 6) {
+						if let asset = image.asset {
+							CatalogueImage(asset)
+						} else {
+							part.type.image
+								.resizable()
+								.scaledToFit()
+								.foregroundStyle(.secondary)
+						}
+						if let finish = image.finish {
+							Text(finish)
+								.font(.caption)
+								.foregroundStyle(.secondary)
+								.lineLimit(1)
+						}
+					}
+					.frame(height: 150)
+				}
+			}
+		}
+	}
+}
+
+/// What follows the top of the page: specs, then links to everything related.
+private struct PartDetailsSection: View {
+	@Environment(\.catalogue) private var catalogue
+	let part: Part
+
+	var body: some View {
+		let usedEntries = catalogue.devices(using: part)
+		if !part.specs.isEmpty {
+			SpecRows(rows: rows(part.specs, prefix: part.id), collapsesAdvanced: true)
+		}
+		ForEach(part.variants ?? []) { variant in
+			VStack(alignment: .leading, spacing: 6) {
+				Text("\(variant.name) Version").font(.headline)
+				SpecRows(rows: rows(variant.specs, prefix: variant.id), collapsesAdvanced: true)
+			}
+		}
+
+		if part.type == .chip {
+			ChipPerformanceSection(part: part)
+		}
+		if !usedEntries.isEmpty {
+			PartLinkList(title: "Used In", links: usedInLinks(for: usedEntries))
+		}
+		// A band family has no header link, so it lists what it replaced here.
+		if part.chart != nil, let previous {
+			PartLinkList(title: "Replaced", links: [(previous.name, .part(previous.id))])
+		}
+		let successors = catalogue.parts.values.filter { $0.predecessor == part.id }.sorted { $0.name < $1.name }
+		if !successors.isEmpty {
+			PartLinkList(title: "Replaced By", links: successors.map { ($0.name, .part($0.id)) })
+		}
+		if !siblings.isEmpty {
+			PartLinkList(title: "Same Generation", links: siblings.map { ($0.name, .part($0.id)) })
+		}
+	}
+
+	private var previous: Part? {
+		part.predecessor.flatMap { catalogue.parts[$0] }
+	}
+
+	private func usedInLinks(for devices: [Device]) -> [(name: String, route: Route)] {
+		devices.map { device in
+			let label = versionName(for: device).map { "\(device.name) (\($0))" } ?? device.name
+			return (label, .device(device.id))
+		}
+	}
+
+	private func versionName(for device: Device) -> String? {
+		part.variants?.first { $0.id == device.specs["chip"]?.variant }?.name
+	}
+
+	/// Siblings only need listing on one of the two parts. Both pages show the link.
+	private var siblings: [Part] {
+		catalogue.parts.values
+			.filter { $0.siblings?.contains(part.id) == true || part.siblings?.contains($0.id) == true }
+			.sorted { $0.name < $1.name }
+	}
+
+	private func rows(_ specs: [String: Spec], prefix: String) -> [SpecRow] {
+		catalogue.properties.compactMap { property in
+			specs[property.key].map { spec in
+				SpecRow(id: "\(prefix).\(property.key)", label: property.label, group: nil, property: property, spec: spec, source: spec.evidence?.first.flatMap { part.sources[$0.source] })
+			}
+		}
+	}
+}
+
+private struct PartLinkList: View {
+	let title: String
+	let links: [(name: String, route: Route)]
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 0) {
+			Text(title)
+				.font(.title2.bold())
+				.padding(.bottom, 6)
+				.accessibilityAddTraits(.isHeader)
+			ForEach(links, id: \.route) { link in
+				RouteLink(route: link.route) {
+					HStack {
+						Text(link.name)
+						Spacer()
+						Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
+					}
+					.padding(.vertical, 10)
+					.contentShape(.rect)
+				}
+				.buttonStyle(.plain)
+				if link.route != links.last?.route { Divider() }
+			}
+		}
+	}
+}

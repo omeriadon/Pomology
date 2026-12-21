@@ -80,32 +80,3 @@ struct WholePictureRow: Layout {
 		return (0, [])
 	}
 }
-
-/// Two columns of something to pick from, in a sheet with its own title and close button.
-struct TwoColumnSheet<Cells: View>: View {
-	@Environment(\.dismiss) private var dismiss
-	let title: String
-	@ViewBuilder let cells: Cells
-
-	var body: some View {
-		NavigationStack {
-			ScrollView {
-				LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: 2), spacing: 18) {
-					cells
-				}
-				.padding(20)
-			}
-			.navigationTitle(title)
-			.toolbarTitleDisplayMode(.inline)
-			.toolbar {
-				ToolbarItem(placement: .cancellationAction) {
-					Button(role: .close) { dismiss() }
-				}
-			}
-		}
-		.hidesTabBar()
-		#if os(macOS)
-			.frame(minWidth: 480, idealWidth: 560, minHeight: 560, idealHeight: 680)
-		#endif
-	}
-}

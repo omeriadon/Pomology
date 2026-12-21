@@ -34,6 +34,8 @@ nonisolated enum DeepLink: Equatable {
 	case betaTimeline(String)
 	case glossary
 	case glossaryTerm(String)
+	case leadership
+	case leader(String)
 	case wallpapers
 	case utilities
 	case utility(UtilityKind)
@@ -65,6 +67,8 @@ nonisolated enum DeepLink: Equatable {
 			case let ("beta", id?): self = .betaTimeline(id)
 			case ("glossary", _): self = .glossary
 			case let ("glossary", id?): self = .glossaryTerm(id)
+			case ("leadership", nil): self = .leadership
+			case let ("leadership", id?): self = .leader(id)
 			case ("wallpapers", _): self = .wallpapers
 			case ("utilities", _): self = .utilities
 			case ("identify", _): self = .utility(.identify)
@@ -94,6 +98,8 @@ nonisolated enum DeepLink: Equatable {
 			case let .betaTimeline(id): ("beta", [id])
 			case .glossary: ("glossary", [])
 			case let .glossaryTerm(id): ("glossary", [id])
+			case .leadership: ("leadership", [])
+			case let .leader(id): ("leadership", [id])
 			case .wallpapers: ("wallpapers", [])
 			case .utilities: ("utilities", [])
 			case let .utility(kind): ("utility", [kind.rawValue])
@@ -113,8 +119,10 @@ extension Browser {
 			case .home:
 				searchText = ""
 				reveal(.search)
+				open(Route.search, in: catalogue)
 			case .search:
 				reveal(.search)
+				open(Route.search, in: catalogue)
 				searchFocusRequests += 1
 			case let .category(deviceCategory):
 				showDevices(deviceCategory)
@@ -180,6 +188,14 @@ extension Browser {
 				if catalogue.glossaryTerm(id) != nil {
 					path(for: .glossary).wrappedValue = [.glossaryTerm(id)]
 					open(Route.glossaryTerm(id), in: catalogue)
+				}
+			case .leadership:
+				reveal(.leadership)
+			case let .leader(id):
+				reveal(.leadership)
+				if catalogue.leader(id) != nil {
+					path(for: .leadership).wrappedValue = [.leader(id)]
+					open(Route.leader(id), in: catalogue)
 				}
 			case .wallpapers:
 				reveal(.wallpapers)

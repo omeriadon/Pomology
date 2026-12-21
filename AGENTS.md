@@ -30,7 +30,7 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 
 ## Checks
 
-Run `scripts/check.sh` before you finish. It runs the formatting, data, decoding and symbol checks, and the Stop hook runs it too. It reads the catalogue with the app's own model files, so a file the app can't read fails here first.
+Don't run `scripts/check.sh` by default after every change — it's slow and runs everything (formatting, data validation, data tests, catalogue decoding and symbols). Only run `scripts/check.sh` when asked; otherwise run only the targeted check relevant to what you changed (e.g. `cd Tools && bun run validate` for data edits, `Tools/check_catalogue.sh` for model edits, `swiftformat --lint .` for Swift formatting).
 
 - `cd Tools && bun run unknowns` lists every `null` left, by property.
 - `python3 Tools/check_quotes.py` checks that quotes appear on the pages they cite. It takes minutes because it downloads every page, so it isn't part of `scripts/check.sh`. Run it when you add or edit quotes.

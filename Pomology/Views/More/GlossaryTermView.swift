@@ -24,7 +24,6 @@ struct GlossaryTermView: View {
 			.frame(maxWidth: .infinity, alignment: .leading)
 			.padding()
 		}
-		.toolbarTitleView(term.term)
 		.shareLinkToolbar(.glossaryTerm(term.id), title: term.term)
 	}
 }

@@ -64,6 +64,15 @@ struct AppCommands: Commands {
 	@FocusedValue(\.saveComparison) private var saveComparison
 
 	var body: some Commands {
+		saveCommands
+		windowCommands
+		findCommands
+		viewCommands
+		goMenu
+		utilitiesCommand
+	}
+
+	@CommandsBuilder private var saveCommands: some Commands {
 		CommandGroup(after: .saveItem) {
 			Button(saveComparison?.isSaved == true ? "Edit Saved Comparison" : "Save Comparison") {
 				saveComparison?.perform()
@@ -71,7 +80,9 @@ struct AppCommands: Commands {
 			.keyboardShortcut("s")
 			.disabled(saveComparison == nil)
 		}
+	}
 
+	@CommandsBuilder private var windowCommands: some Commands {
 		CommandGroup(after: .newItem) {
 			Button("Open in New Window") {
 				if let device { openWindow(id: "page", value: Route.device(device.id)) }
@@ -85,7 +96,9 @@ struct AppCommands: Commands {
 			.keyboardShortcut("d")
 			.disabled(device == nil)
 		}
+	}
 
+	@CommandsBuilder private var findCommands: some Commands {
 		CommandGroup(after: .textEditing) {
 			Button("Find…") {
 				searchFocus?.wrappedValue = true
@@ -97,7 +110,9 @@ struct AppCommands: Commands {
 				.keyboardShortcut("f", modifiers: [.shift, .command])
 				.disabled(!canOpenUtilities)
 		}
+	}
 
+	@CommandsBuilder private var viewCommands: some Commands {
 		CommandGroup(before: .toolbar) {
 			modeToggle(.list, key: "1")
 			modeToggle(.table, key: "2")
@@ -111,68 +126,101 @@ struct AppCommands: Commands {
 				.disabled(showsDevices == nil || mode != .compare)
 			Divider()
 		}
+	}
 
+	@CommandsBuilder private var goMenu: some Commands {
 		CommandMenu("Go") {
 			Group {
-				Button("Back", systemImage: "chevron.backward") { browser.goBack() }
-					.keyboardShortcut("[")
-					.disabled(mainCatalogue == nil || !browser.canGoBack)
-				Button("Forward", systemImage: "chevron.forward") { browser.goForward() }
-					.keyboardShortcut("]")
-					.disabled(mainCatalogue == nil || !browser.canGoForward)
+				goHistoryButtons
 				Divider()
 				// Everything in the sidebar, in the same order.
-				Section("Devices") {
-					ForEach(DeviceCategory.allCases) { category in
-						go(category.title, Image(systemName: category.symbol)) { browser.showDevices(category) }
-					}
-				}
-				Section("Catalogue") {
-					go("Software", Image(systemName: "square.stack.3d.up"), to: .software)
-					go("Chips", Image(systemName: "cpu"), to: .chips)
-				}
-				Section("Accessories") {
-					ForEach(Part.Kind.visibleAccessoryKinds(in: mainCatalogue ?? .bundled)) { kind in
-						go(kind.title, kind.menuImage, to: .accessory(kind))
-					}
-				}
-				Section("Library") {
-					ForEach(CollectionSection.allCases) { section in
-						go(section.title, Image(systemName: section.symbol)) { browser.showCollection(section) }
-					}
-				}
-				Section("More") {
-					go("Apple Events", Image(AppTab.eventsSymbol), to: .events)
-					go("Beta Timelines", Image(systemName: AppTab.betasSymbol), to: .betas)
-					go("Glossary", Image(systemName: "character.book.closed"), to: .glossary)
-					go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
-					Menu("Utilities", systemImage: "wrench.and.screwdriver") {
-						ForEach(UtilityKind.allCases) { kind in
-							Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }
-						}
-						.labelStyle(.titleAndIcon)
-					}
-					.disabled(!canOpenUtilities)
-				}
+				goDevicesSection
+				goCatalogueSection
+				goAccessoriesSection
+				goLibrarySection
+				goMoreSection
 				Divider()
-				#if os(macOS)
-					// These have windows of their own on the Mac.
-					SettingsLink { Label("Settings", systemImage: "gearshape") }
-					Button("About", systemImage: "info.circle") { openWindow(id: "about") }
-				#else
-					go("Settings", Image(systemName: "gearshape"), to: .settings)
-					go("About", Image(systemName: "info.circle"), to: .about)
-				#endif
+				goAppSection
 			}
 			// Menus leave the symbols out unless they're asked for.
 			.labelStyle(.titleAndIcon)
 		}
+	}
 
+	@CommandsBuilder private var utilitiesCommand: some Commands {
 		CommandGroup(after: .windowArrangement) {
 			Button("Utilities") { openUtilities() }
 				.keyboardShortcut("u", modifiers: [.shift, .command])
 				.disabled(!canOpenUtilities)
 		}
+	}
+
+	@ViewBuilder private var goHistoryButtons: some View {
+		Button("Back", systemImage: "chevron.backward") { browser.goBack() }
+			.keyboardShortcut("[")
+			.disabled(mainCatalogue == nil || !browser.canGoBack)
+		Button("Forward", systemImage: "chevron.forward") { browser.goForward() }
+			.keyboardShortcut("]")
+			.disabled(mainCatalogue == nil || !browser.canGoForward)
+	}
+
+	private var goDevicesSection: some View {
+		Section("Devices") {
+			ForEach(DeviceCategory.allCases) { category in
+				go(category.title, Image(systemName: category.symbol)) { browser.showDevices(category) }
+			}
+		}
+	}
+
+	private var goCatalogueSection: some View {
+		Section("Catalogue") {
+			go("Software", Image(systemName: "square.stack.3d.up"), to: .software)
+			go("Chips", Image(systemName: "cpu"), to: .chips)
+		}
+	}
+
+	private var goAccessoriesSection: some View {
+		Section("Accessories") {
+			ForEach(Part.Kind.visibleAccessoryKinds(in: mainCatalogue ?? .bundled)) { kind in
+				go(kind.title, kind.menuImage, to: .accessory(kind))
+			}
+		}
+	}
+
+	private var goLibrarySection: some View {
+		Section("Library") {
+			ForEach(CollectionSection.allCases) { section in
+				go(section.title, Image(systemName: section.symbol)) { browser.showCollection(section) }
+			}
+		}
+	}
+
+	private var goMoreSection: some View {
+		Section("More") {
+			go("Apple Events", Image(AppTab.eventsSymbol), to: .events)
+			go("Beta Timelines", Image(systemName: AppTab.betasSymbol), to: .betas)
+			go("Glossary", Image(systemName: "character.book.closed"), to: .glossary)
+			go("Apple Leadership", Image(systemName: "person.3"), to: .leadership)
+			go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
+			Menu("Utilities", systemImage: "wrench.and.screwdriver") {
+				ForEach(UtilityKind.allCases) { kind in
+					Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }
+				}
+				.labelStyle(.titleAndIcon)
+			}
+			.disabled(!canOpenUtilities)
+		}
+	}
+
+	@ViewBuilder private var goAppSection: some View {
+		#if os(macOS)
+			// These have windows of their own on the Mac.
+			SettingsLink { Label("Settings", systemImage: "gearshape") }
+			Button("About", systemImage: "info.circle") { openWindow(id: "about") }
+		#else
+			go("Settings", Image(systemName: "gearshape"), to: .settings)
+			go("About", Image(systemName: "info.circle"), to: .about)
+		#endif
 	}
 
 	private var bookmarkTitle: String {

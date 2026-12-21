@@ -41,69 +41,24 @@ struct SpecFinderView: View {
 			currentDeviceID: catalogue.currentDevice?.id
 		)
 		return List {
-			Section {
-				Picker("Kind", selection: $kind) {
-					Text("Any")
-						.tag(DeviceCategory?.none)
-					ForEach(kinds(in: index)) { category in
-						Label(category.title, systemImage: category.symbol)
-							.tag(DeviceCategory?.some(category))
-					}
-				}
-			} footer: {
-				Text("Specs that the kind doesn't have are taken off the list.")
+			SpecFinderKindSection(kind: $kind, kinds: kinds(in: index))
+
+			SpecFinderSpecsSection(
+				index: index,
+				requirements: $requirements,
+				units: units,
+				addSourceID: Self.addSourceID,
+				transition: transition,
+				remove: remove
+			) {
+				isAdding = true
 			}
 
-			Section("Specs") {
-				ForEach($requirements) { $requirement in
-					if let property = index.properties.first(where: { $0.key == requirement.key }),
-					   let input = index.input(for: property)
-					{
-						SpecRequirementRow(
-							requirement: $requirement,
-							property: property,
-							input: input,
-							choices: index.choices[property.key] ?? [],
-							units: units
-						) {
-							remove(requirement)
-						}
-					}
-				}
-				.onDelete { offsets in
-					requirements.remove(atOffsets: offsets)
-				}
-
-				addButton
-			}
-
-			if requirements.isEmpty {
-				Section {
-					UtilityPrompt(
-						title: "Add a Spec",
-						symbol: UtilityKind.specFinder.symbol,
-						message: "Add the specs you need, such as weight or refresh rate, and the list narrows to the devices that have them."
-					)
-				}
-			} else if entries.isEmpty {
-				Section {
-					UtilityPrompt(
-						title: "No Devices",
-						symbol: "questionmark.circle",
-						message: "No device in the catalogue meets every spec. Try loosening one."
-					)
-				}
-			} else {
-				Section {
-					ForEach(entries) { entry in
-						DeviceListRow(entry: entry)
-					}
-				} header: {
-					Text(matches.count == 1 ? "1 Device" : "\(matches.count) Devices")
-				} footer: {
-					Text("A device is shown when at least one of its models meets every spec.")
-				}
-			}
+			SpecFinderResultsSection(
+				hasRequirements: !requirements.isEmpty,
+				matchCount: matches.count,
+				entries: entries
+			)
 		}
 		.animation(.snappy, value: requirements)
 		.onChange(of: kind) { _, new in
@@ -126,21 +81,6 @@ struct SpecFinderView: View {
 		}
 	}
 
-	@ViewBuilder private var addButton: some View {
-		let button = Button {
-			isAdding = true
-		} label: {
-			Label("Add Spec", systemImage: "plus.circle")
-		}
-		.accessibilityLabel("Add a spec")
-		.accessibilityHint("Choose a spec to filter the devices by.")
-		#if canImport(UIKit)
-			button.matchedTransitionSource(id: Self.addSourceID, in: transition)
-		#else
-			button
-		#endif
-	}
-
 	/// The kinds of device that have at least one spec to filter by, in the usual order.
 	private func kinds(in index: SpecFinderIndex) -> [DeviceCategory] {
 		let present = Set(index.categories.values.flatMap(\.self))
@@ -159,6 +99,110 @@ struct SpecFinderView: View {
 
 	private func remove(_ requirement: SpecRequirement) {
 		requirements.removeAll { $0.id == requirement.id }
+	}
+}
+
+private struct SpecFinderKindSection: View {
+	@Binding var kind: DeviceCategory?
+	let kinds: [DeviceCategory]
+
+	var body: some View {
+		Section {
+			Picker("Kind", selection: $kind) {
+				Text("Any")
+					.tag(DeviceCategory?.none)
+				ForEach(kinds) { category in
+					Label(category.title, systemImage: category.symbol)
+						.tag(DeviceCategory?.some(category))
+				}
+			}
+		} footer: {
+			Text("Specs that the kind doesn't have are taken off the list.")
+		}
+	}
+}
+
+private struct SpecFinderSpecsSection: View {
+	let index: SpecFinderIndex
+	@Binding var requirements: [SpecRequirement]
+	let units: UnitSystem
+	let addSourceID: String
+	let transition: Namespace.ID
+	let remove: (SpecRequirement) -> Void
+	let add: () -> Void
+
+	var body: some View {
+		Section("Specs") {
+			ForEach($requirements) { $requirement in
+				if let property = index.properties.first(where: { $0.key == requirement.key }),
+				   let input = index.input(for: property)
+				{
+					SpecRequirementRow(
+						requirement: $requirement,
+						property: property,
+						input: input,
+						choices: index.choices[property.key] ?? [],
+						units: units
+					) {
+						remove(requirement)
+					}
+				}
+			}
+			.onDelete { offsets in
+				requirements.remove(atOffsets: offsets)
+			}
+
+			addButton
+		}
+	}
+
+	@ViewBuilder private var addButton: some View {
+		let button = Button(action: add) {
+			Label("Add Spec", systemImage: "plus.circle")
+		}
+		.accessibilityLabel("Add a spec")
+		.accessibilityHint("Choose a spec to filter the devices by.")
+		#if canImport(UIKit)
+			button.matchedTransitionSource(id: addSourceID, in: transition)
+		#else
+			button
+		#endif
+	}
+}
+
+private struct SpecFinderResultsSection: View {
+	let hasRequirements: Bool
+	let matchCount: Int
+	let entries: [DeviceEntry]
+
+	var body: some View {
+		if !hasRequirements {
+			Section {
+				UtilityPrompt(
+					title: "Add a Spec",
+					symbol: UtilityKind.specFinder.symbol,
+					message: "Add the specs you need, such as weight or refresh rate, and the list narrows to the devices that have them."
+				)
+			}
+		} else if entries.isEmpty {
+			Section {
+				UtilityPrompt(
+					title: "No Devices",
+					symbol: "questionmark.circle",
+					message: "No device in the catalogue meets every spec. Try loosening one."
+				)
+			}
+		} else {
+			Section {
+				ForEach(entries) { entry in
+					DeviceListRow(entry: entry)
+				}
+			} header: {
+				Text(matchCount == 1 ? "1 Device" : "\(matchCount) Devices")
+			} footer: {
+				Text("A device is shown when at least one of its models meets every spec.")
+			}
+		}
 	}
 }
 
@@ -272,10 +316,7 @@ private struct SpecPickerSheet: View {
 	let pick: (Property) -> Void
 
 	private var groups: [(section: PropertySection, properties: [Property])] {
-		let query = search.trimmingCharacters(in: .whitespaces)
-		let matching = query.isEmpty
-			? properties
-			: properties.filter { $0.label.localizedStandardContains(query) }
+		let matching = FuzzyTextSearch.filter(properties, query: search) { [$0.label, $0.help ?? ""] }
 		return sections.compactMap { section in
 			let inSection = matching.filter { $0.section == section.id }
 			return inSection.isEmpty ? nil : (section, inSection)
@@ -284,41 +325,9 @@ private struct SpecPickerSheet: View {
 
 	var body: some View {
 		NavigationStack {
-			List {
-				ForEach(groups, id: \.section.id) { group in
-					Section {
-						ForEach(group.properties) { property in
-							Button {
-								pick(property)
-								dismiss()
-							} label: {
-								VStack(alignment: .leading, spacing: 2) {
-									Text(property.label)
-									if let help = property.help {
-										Text(help)
-											.font(.caption)
-											.foregroundStyle(.secondary)
-											.lineLimit(2)
-									}
-								}
-								.frame(maxWidth: .infinity, alignment: .leading)
-								.contentShape(.rect)
-							}
-							.buttonStyle(.plain)
-							.accessibilityLabel("Add \(property.label)")
-						}
-					} header: {
-						Label(group.section.title, systemImage: group.section.symbol)
-					}
-				}
-			}
-			.overlay {
-				if groups.isEmpty {
-					ContentUnavailableView.search(text: search)
-				}
-			}
-			.searchable(text: $search, prompt: Text("Spec name"))
-			.navigationTitle("Add a Spec")
+			listContent
+				.searchable(text: $search, prompt: Text("Spec name"))
+				.navigationTitle("Add a Spec")
 			#if os(iOS)
 				.navigationBarTitleDisplayMode(.inline)
 			#endif
@@ -333,5 +342,45 @@ private struct SpecPickerSheet: View {
 		#if os(macOS)
 		.frame(minWidth: 440, minHeight: 560)
 		#endif
+	}
+
+	private var listContent: some View {
+		List {
+			ForEach(groups, id: \.section.id) { group in
+				Section {
+					ForEach(group.properties) { property in
+						propertyRow(property)
+					}
+				} header: {
+					Label(group.section.title, systemImage: group.section.symbol)
+				}
+			}
+		}
+		.overlay {
+			if groups.isEmpty {
+				ContentUnavailableView.search(text: search)
+			}
+		}
+	}
+
+	private func propertyRow(_ property: Property) -> some View {
+		Button {
+			pick(property)
+			dismiss()
+		} label: {
+			VStack(alignment: .leading, spacing: 2) {
+				Text(property.label)
+				if let help = property.help {
+					Text(help)
+						.font(.caption)
+						.foregroundStyle(.secondary)
+						.lineLimit(2)
+				}
+			}
+			.frame(maxWidth: .infinity, alignment: .leading)
+			.contentShape(.rect)
+		}
+		.buttonStyle(.plain)
+		.accessibilityLabel("Add \(property.label)")
 	}
 }

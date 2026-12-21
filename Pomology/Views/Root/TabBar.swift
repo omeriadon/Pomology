@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 #if os(iOS)
+	import Haze
 	import QuartzCore
 	import UIKit
 #endif
@@ -24,6 +25,7 @@ extension AppTab {
 			case .settings: "Settings"
 			case .about: "About"
 			case .glossary: "Glossary"
+			case .leadership: "Apple Leadership"
 			case .wallpapers: "Wallpapers"
 			case .utilities: "Utilities"
 			case .search: "Search"
@@ -47,6 +49,7 @@ extension AppTab {
 			case .settings: "gearshape"
 			case .about: "info.circle"
 			case .glossary: "character.book.closed"
+			case .leadership: "person.3"
 			case .wallpapers: "photo.on.rectangle.angled"
 			case .utilities: "wrench.and.screwdriver"
 			case .search: "house"
@@ -105,7 +108,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .betas, .glossary, .wallpapers, .utilities]),
+			TabSection(title: "More", tabs: [.events, .betas, .glossary, .leadership, .wallpapers, .utilities]),
 			// Settings and About sit in a section of their own, with no title.
 			TabSection(title: "", tabs: [.settings, .about]),
 		]
@@ -145,6 +148,7 @@ struct TabScreen: View {
 			case .settings: SettingsView()
 			case .about: AboutView()
 			case .glossary: GlossaryView()
+			case .leadership: LeadershipView()
 			case .wallpapers: WallpapersView()
 			case .utilities: UtilitiesView()
 			case .search: SearchView()
@@ -893,40 +897,9 @@ struct TabScreen: View {
 		}
 	}
 
-	/// A round glass button with one symbol. Filled, it's solid with the symbol knocked out.
-	private struct PanelButton: View {
-		static let size: CGFloat = 44
-
-		let title: String
-		let symbol: String
-		let isFilled: Bool
-		let action: () -> Void
-
-		var body: some View {
-			Button(action: action) {
-				Image(systemName: symbol)
-					.font(.system(size: 19, weight: .medium))
-					.foregroundStyle(isFilled ? Color(uiColor: .systemBackground) : Color.primary)
-					.frame(width: Self.size, height: Self.size)
-					.contentShape(.circle)
-			}
-			.buttonStyle(StillButtonStyle())
-			.glassEffect(isFilled ? .regular.tint(Color.primary).interactive() : .regular.interactive(), in: .circle)
-			.accessibilityLabel(title)
-		}
-	}
-
-	/// Keeps the label still while a finger is down.
-	private struct StillButtonStyle: ButtonStyle {
-		func makeBody(configuration: Configuration) -> some View {
-			configuration.label
-		}
-	}
-
 	/// Every screen in one list, in the glass sheet under the tab bar. Tap a screen to open it. Customise swaps the
 	/// list for a hint: tap a tab in the bar to edit it.
 	private struct AllPanel: View {
-		@Environment(\.catalogue) private var catalogue
 		@Environment(Browser.self) private var browser
 		/// Room for the tab bar at the end of the list.
 		let bottomSpace: CGFloat
@@ -944,7 +917,7 @@ struct TabScreen: View {
 						.opacity(browser.editingTab == nil ? 1 : 0)
 						.transition(.opacity)
 				} else {
-					listContent
+					AllPanelList(bottomSpace: bottomSpace, close: close)
 						.transition(.opacity)
 				}
 			}
@@ -959,14 +932,38 @@ struct TabScreen: View {
 			.safeAreaBar(edge: .top, spacing: 0) {
 				PanelBar(close: close)
 			}
+			.overlay(alignment: .bottom) {
+				// Blurs the rows as they pass under the tab bar, fading in towards it.
+				HazeEffect(
+					maskProvider: LinearGradientMaskProvider(
+						startPoint: .top,
+						endPoint: .bottom,
+						startOpacity: 0,
+						endOpacity: 1
+					),
+					maxBlurRadius: 6,
+					scale: 0.25
+				)
+				.frame(height: bottomSpace + 24)
+				.ignoresSafeArea(edges: .bottom)
+				.allowsHitTesting(false)
+				.accessibilityHidden(true)
+			}
 			.windowStyle()
 		}
+	}
 
-		private var listContent: some View {
+	private struct AllPanelList: View {
+		@Environment(\.catalogue) private var catalogue
+		@Environment(Browser.self) private var browser
+		let bottomSpace: CGFloat
+		let close: () -> Void
+
+		var body: some View {
 			List {
 				// The recent tab is the bar's old last slot, so it's kept at the top, where the bar's button used to be.
 				Section {
-					rows(for: browser.recentTab)
+					AllPanelTabRows(tab: browser.recentTab, close: close)
 						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 				} header: {
 					Text("Recent")
@@ -974,11 +971,13 @@ struct TabScreen: View {
 				ForEach(AppTab.sections(in: catalogue)) { section in
 					Section {
 						ForEach(section.tabs) { tab in
-							rows(for: tab)
+							AllPanelTabRows(tab: tab, close: close)
 								.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 						}
 					} header: {
-						if !section.title.isEmpty { sectionHeader(section) }
+						if !section.title.isEmpty {
+							AllPanelSectionHeader(section: section)
+						}
 					}
 				}
 			}
@@ -986,41 +985,14 @@ struct TabScreen: View {
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
 		}
+	}
 
-		/// A tab's row, or for a tab that's a list of lists, a row for each list.
-		@ViewBuilder private func rows(for tab: AppTab) -> some View {
-			switch tab {
-				case .collection:
-					ForEach(CollectionSection.allCases) { list in
-						row(for: list)
-					}
-				case .devices:
-					ForEach(DeviceCategory.allCases) { category in
-						row(for: category)
-					}
-				case .chips:
-					ForEach(Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty }) { kind in
-						row(for: kind)
-					}
-				default:
-					row(for: tab)
-			}
-		}
+	/// A list of lists shows the pin in its header, since its rows are what's listed underneath.
+	private struct AllPanelSectionHeader: View {
+		@Environment(Browser.self) private var browser
+		let section: TabSection
 
-		private func row(for tab: AppTab) -> some View {
-			openButton(isPinned: browser.pinnedTabs.contains(tab)) {
-				browser.choose(tab)
-			} label: {
-				Label {
-					Text(tab.title)
-				} icon: {
-					tab.icon(in: catalogue)
-				}
-			}
-		}
-
-		/// A list of lists shows the pin in its header, since its rows are what's listed underneath.
-		@ViewBuilder private func sectionHeader(_ section: TabSection) -> some View {
+		var body: some View {
 			let showsPin = section.tabs.count == 1 && section.tabs[0].hasLists && browser.pinnedTabs.contains(section.tabs[0])
 			HStack(spacing: 4) {
 				Text(section.title)
@@ -1033,28 +1005,51 @@ struct TabScreen: View {
 			.monospaced()
 			.animation(.smooth(duration: 0.3), value: showsPin)
 		}
+	}
 
-		private func row(for list: CollectionSection) -> some View {
-			openButton(isPinned: false) {
-				browser.showCollection(list)
-			} label: {
-				Label(list.title, systemImage: list.symbol)
-			}
-		}
+	/// A tab's row, or for a tab that's a list of lists, a row for each list.
+	private struct AllPanelTabRows: View {
+		@Environment(\.catalogue) private var catalogue
+		@Environment(Browser.self) private var browser
+		let tab: AppTab
+		let close: () -> Void
 
-		private func row(for category: DeviceCategory) -> some View {
-			openButton(isPinned: false) {
-				browser.showDevices(category)
-			} label: {
-				Label(category.title, systemImage: category.symbol)
-			}
-		}
-
-		private func row(for kind: Part.Kind) -> some View {
-			openButton(isPinned: false) {
-				browser.showChips(kind)
-			} label: {
-				Label(kind.title, systemImage: kind.symbol)
+		var body: some View {
+			switch tab {
+				case .collection:
+					ForEach(CollectionSection.allCases) { list in
+						openButton(isPinned: false) {
+							browser.showCollection(list)
+						} label: {
+							Label(list.title, systemImage: list.symbol)
+						}
+					}
+				case .devices:
+					ForEach(DeviceCategory.allCases) { category in
+						openButton(isPinned: false) {
+							browser.showDevices(category)
+						} label: {
+							Label(category.title, systemImage: category.symbol)
+						}
+					}
+				case .chips:
+					ForEach(Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty }) { kind in
+						openButton(isPinned: false) {
+							browser.showChips(kind)
+						} label: {
+							Label(kind.title, systemImage: kind.symbol)
+						}
+					}
+				default:
+					openButton(isPinned: browser.pinnedTabs.contains(tab)) {
+						browser.choose(tab)
+					} label: {
+						Label {
+							Text(tab.title)
+						} icon: {
+							tab.icon(in: catalogue)
+						}
+					}
 			}
 		}
 
@@ -1108,6 +1103,9 @@ struct TabScreen: View {
 				}
 				.scrollContentBackground(.hidden)
 				.scrollEdgeEffectStyle(.soft, for: .all)
+				// Each slot's list is its own view, so switching slots cross-fades the whole list instead of
+				// blending its rows into the last one's.
+				.id(slot)
 			} else if tab != nil {
 				Text("This tab shows your most recent tab. You can't edit this.")
 					.foregroundStyle(.secondary)

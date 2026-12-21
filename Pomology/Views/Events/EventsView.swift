@@ -2,12 +2,7 @@ import SwiftUI
 
 /// Apple's events on one timeline: predictions above today, what has happened below it.
 struct EventsView: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
-	@Environment(Browser.self) private var browser
-	@State private var visibleRow: String?
-	@State private var hasPositioned = false
-	@State private var showsCalendar = false
 	/// Stands in for the catalogue's predictions in previews.
 	var sampleUpcoming: [UpcomingEvent]?
 	/// Stands in for the catalogue's confirmed/live events in previews.
@@ -20,6 +15,23 @@ struct EventsView: View {
 			upcoming: sampleUpcoming ?? catalogue.upcomingEvents,
 			today: .current
 		)
+		EventsTimelineScroll(rows: rows)
+			.scrollEdgeEffectStyle(.automatic, for: .top)
+			.scrollEdgeEffectStyle(.soft, for: .bottom)
+			.requiresCatalogue(["events"], title: "Apple Events")
+	}
+}
+
+/// Keeps scroll-position tracking separate from `EventsView` so scrolling past a month row never rebuilds `TimelineRow.rows`.
+private struct EventsTimelineScroll: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@Environment(Browser.self) private var browser
+	let rows: [TimelineRow]
+	@State private var visibleRow: String?
+	@State private var hasPositioned = false
+	@State private var showsCalendar = false
+
+	var body: some View {
 		ScrollViewReader { page in
 			ScrollView {
 				LazyVStack(spacing: 0) {
@@ -39,7 +51,7 @@ struct EventsView: View {
 			}
 			.scrollPosition(id: $visibleRow, anchor: .top)
 			.toolbar {
-				ToolbarItem(placement: .primaryAction) { calendarButton(rows: rows, page: page) }
+				ToolbarItem(placement: .primaryAction) { calendarButton(page: page) }
 			}
 			.task {
 				guard !hasPositioned else { return }
@@ -56,13 +68,10 @@ struct EventsView: View {
 				if let row { browser.timelineRow = row }
 			}
 		}
-		.scrollEdgeEffectStyle(.automatic, for: .top)
-		.scrollEdgeEffectStyle(.soft, for: .bottom)
-		.requiresCatalogue(["events"], title: "Apple Events")
 	}
 
 	/// The calendar, for jumping to any month.
-	private func calendarButton(rows: [TimelineRow], page: ScrollViewProxy) -> some View {
+	private func calendarButton(page: ScrollViewProxy) -> some View {
 		Button("Calendar", systemImage: "calendar") { showsCalendar = true }
 			.popover(isPresented: $showsCalendar) {
 				EventCalendar(rows: rows) { id in
@@ -117,66 +126,74 @@ extension ConfirmedEvent {
 	/// Made-up confirmed and live events, only for previews. Real ones live in `Data/Events/Confirmed`.
 	static var samples: [ConfirmedEvent] {
 		let formatter = ISO8601DateFormatter()
-		let liveStart = Date.now.addingTimeInterval(-18 * 60)
-		let liveEnd = Date.now.addingTimeInterval(102 * 60)
-		let futureStart = Date.now.addingTimeInterval(6 * 86400)
-		let futureEnd = futureStart.addingTimeInterval(7200)
 		let dayFormatter = DateFormatter()
 		dayFormatter.calendar = Calendar(identifier: .gregorian)
 		dayFormatter.timeZone = .gmt
 		dayFormatter.dateFormat = "yyyy-MM-dd"
 		let source = Source(title: "Apple Events", publisher: "Apple", url: URL(string: "https://www.apple.com/au/apple-events/")!, checked: "2026-12-19")
-
 		return [
-			ConfirmedEvent(
-				id: "confirmed-\(dayFormatter.string(from: liveStart))-live",
-				title: "Sample Live Keynote",
-				name: Spec(value: .string("Glowtime"), evidence: [Evidence(source: "apple", quote: "Glowtime")]),
-				format: .keynote,
-				date: Spec(value: .string(dayFormatter.string(from: liveStart)), evidence: [Evidence(source: "apple", quote: "Today")]),
-				startsAt: formatter.string(from: liveStart),
-				endsAt: formatter.string(from: liveEnd),
-				location: "Apple Park, Cupertino",
-				summary: "Apple's live keynote presentation, currently underway.",
-				invite: nil,
-				watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
-				products: [
-					UpcomingEvent.Product(name: "Sample iPhone Pro", category: "iphone", replaces: Catalogue.bundled.devices(in: .iphone).first?.id, note: nil),
-				],
-				highlights: nil,
-				live: LiveState(
-					isLive: true,
-					status: "Tim Cook on stage",
-					headline: "Introducing the next generation of iPhone",
-					announcements: [
-						Announcement(time: formatter.string(from: liveStart.addingTimeInterval(5 * 60)), title: "Apple Watch update", detail: "Faster S-series chip and brighter display.", symbol: "applewatch"),
-						Announcement(time: formatter.string(from: liveStart.addingTimeInterval(15 * 60)), title: "New iPhone previewed", detail: "Redesigned camera system and new silicon.", symbol: "iphone"),
-					]
-				),
-				sources: ["apple": source]
-			),
-			ConfirmedEvent(
-				id: "confirmed-\(dayFormatter.string(from: futureStart))",
-				title: "Sample Confirmed Event",
-				name: Spec(value: .string("WWDC"), evidence: [Evidence(source: "apple", quote: "WWDC")]),
-				format: .keynote,
-				date: Spec(value: .string(dayFormatter.string(from: futureStart)), evidence: [Evidence(source: "apple", quote: "Confirmed date")]),
-				startsAt: formatter.string(from: futureStart),
-				endsAt: formatter.string(from: futureEnd),
-				location: "Apple Park, Cupertino",
-				summary: "Apple's officially confirmed keynote with a live countdown.",
-				invite: nil,
-				watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
-				products: [
-					UpcomingEvent.Product(name: "Sample Mac", category: "mac", replaces: nil, note: "Expected on stage."),
-				],
-				highlights: [
-					UpcomingEvent.Highlight(title: "Next major OS releases", description: "First look at upcoming software.", symbol: "sparkles"),
-				],
-				live: nil,
-				sources: ["apple": source]
-			),
+			liveSample(iso: formatter, day: dayFormatter, source: source),
+			confirmedSample(iso: formatter, day: dayFormatter, source: source),
 		]
+	}
+
+	private static func liveSample(iso: ISO8601DateFormatter, day: DateFormatter, source: Source) -> ConfirmedEvent {
+		let start = Date.now.addingTimeInterval(-18 * 60)
+		let end = Date.now.addingTimeInterval(102 * 60)
+		let dayText = day.string(from: start)
+		let announcements: [Announcement] = [
+			Announcement(time: iso.string(from: start.addingTimeInterval(5 * 60)), title: "Apple Watch update", detail: "Faster S-series chip and brighter display.", symbol: "applewatch"),
+			Announcement(time: iso.string(from: start.addingTimeInterval(15 * 60)), title: "New iPhone previewed", detail: "Redesigned camera system and new silicon.", symbol: "iphone"),
+		]
+		let liveState = LiveState(
+			isLive: true,
+			status: "Tim Cook on stage",
+			headline: "Introducing the next generation of iPhone",
+			announcements: announcements
+		)
+		let product = UpcomingEvent.Product(name: "Sample iPhone Pro", category: "iphone", replaces: Catalogue.bundled.devices(in: .iphone).first?.id, note: nil)
+		return ConfirmedEvent(
+			id: "confirmed-\(dayText)-live",
+			title: "Sample Live Keynote",
+			name: Spec(value: .string("Glowtime"), evidence: [Evidence(source: "apple", quote: "Glowtime")]),
+			format: .keynote,
+			date: Spec(value: .string(dayText), evidence: [Evidence(source: "apple", quote: "Today")]),
+			startsAt: iso.string(from: start),
+			endsAt: iso.string(from: end),
+			location: "Apple Park, Cupertino",
+			summary: "Apple's live keynote presentation, currently underway.",
+			invite: nil,
+			watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
+			products: [product],
+			highlights: nil,
+			live: liveState,
+			sources: ["apple": source]
+		)
+	}
+
+	private static func confirmedSample(iso: ISO8601DateFormatter, day: DateFormatter, source: Source) -> ConfirmedEvent {
+		let start = Date.now.addingTimeInterval(6 * 86400)
+		let end = start.addingTimeInterval(7200)
+		let dayText = day.string(from: start)
+		let product = UpcomingEvent.Product(name: "Sample Mac", category: "mac", replaces: nil, note: "Expected on stage.")
+		let highlight = UpcomingEvent.Highlight(title: "Next major OS releases", description: "First look at upcoming software.", symbol: "sparkles")
+		return ConfirmedEvent(
+			id: "confirmed-\(dayText)",
+			title: "Sample Confirmed Event",
+			name: Spec(value: .string("WWDC"), evidence: [Evidence(source: "apple", quote: "WWDC")]),
+			format: .keynote,
+			date: Spec(value: .string(dayText), evidence: [Evidence(source: "apple", quote: "Confirmed date")]),
+			startsAt: iso.string(from: start),
+			endsAt: iso.string(from: end),
+			location: "Apple Park, Cupertino",
+			summary: "Apple's officially confirmed keynote with a live countdown.",
+			invite: nil,
+			watch: PastEvent.WatchLinks(youtube: nil, appleTV: URL(string: "https://tv.apple.com/"), podcasts: nil),
+			products: [product],
+			highlights: [highlight],
+			live: nil,
+			sources: ["apple": source]
+		)
 	}
 }
 

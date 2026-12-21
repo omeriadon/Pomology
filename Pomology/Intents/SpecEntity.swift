@@ -77,9 +77,6 @@ nonisolated struct SpecQuery: EnumerableEntityQuery, EntityStringQuery {
 
 	func entities(matching string: String) async throws -> [SpecEntity] {
 		let catalogue = Catalogue.bundled
-		let tokens = string.split(whereSeparator: \.isWhitespace)
-		return SpecEntity.all(in: catalogue).filter { spec in
-			tokens.allSatisfy { spec.name.localizedStandardContains($0) || spec.id.localizedStandardContains($0) }
-		}
+		return FuzzyTextSearch.rank(SpecEntity.all(in: catalogue), query: string) { [$0.name, $0.id] }
 	}
 }

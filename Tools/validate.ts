@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -77,6 +77,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		// Wallpaper collections have no sources, so checkWallpapers covers them.
 		if (f.kind === "wallpaperCollection") continue;
+
+		// Leadership rosters link directly to apple.com/leadership profiles, so checkLeadership covers them.
+		if (f.kind === "leadership") continue;
 
 		// Predictions have no sources or evidence, so checkEvents covers all of them.
 		if (f.kind === "upcomingEvent") continue;
@@ -221,6 +224,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkGlossary(entries, errors);
 	checkWordOfTheDay(entries, errors, warnings);
 	checkWallpapers(entries, byID, errors);
+	checkLeadership(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -792,6 +796,39 @@ function checkWallpapers(entries: [string, Json][], byID: Map<string, Json>, err
 			for (const a of assetList) {
 				if (seenAssets.has(a)) errors.push(`${path}: wallpaper asset "${a}" is duplicated (also used by ${seenAssets.get(a)})`);
 				seenAssets.set(a, `${path} (${w.id})`);
+			}
+		}
+	}
+}
+
+/** Every leader has a unique id, valid reporting lines, valid event links, an existing portrait and Australian spelling. */
+function checkLeadership(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seenIDs = new Map<string, string>();
+	const leaderIDs = new Set<string>();
+	const american = /\b(colors?|colored|optimiz\w*|organiz\w*|customiz\w*|personaliz\w*|centers?|aluminum|gray|behavior|favorite|realiz\w*|recogniz\w*|stabiliz\w*|synchroniz\w*|minimiz\w*|maximiz\w*|summariz\w*|analyz\w*|defense|catalog|fulfillment|honor|honors|honoring)\b/i;
+
+	for (const [path, f] of entries) {
+		if (f.kind !== "leadership") continue;
+		for (const leader of f.leaders) {
+			if (seenIDs.has(leader.id)) errors.push(`${path}: leader id "${leader.id}" is already in ${seenIDs.get(leader.id)}`);
+			seenIDs.set(leader.id, path);
+			leaderIDs.add(leader.id);
+		}
+	}
+
+	for (const [path, f] of entries) {
+		if (f.kind !== "leadership") continue;
+		for (const leader of f.leaders) {
+			for (const managerID of leader.reportsTo ?? []) {
+				if (managerID === leader.id) errors.push(`${path}: leader "${leader.id}" cannot report to themselves`);
+				else if (!leaderIDs.has(managerID)) errors.push(`${path}: leader "${leader.id}" reports to unknown leader "${managerID}"`);
+			}
+			for (const eventID of leader.events ?? []) {
+				if (byID.get(eventID)?.kind !== "event") errors.push(`${path}: leader "${leader.id}" references unknown event "${eventID}"`);
+			}
+			checkAssets(`${path} (${leader.id})`, [leader.portrait], errors);
+			for (const text of [leader.summary, ...leader.bio]) {
+				if (american.test(text)) errors.push(`${path}: leader "${leader.id}" may use American spelling: ${text.match(american)![0]}`);
 			}
 		}
 	}

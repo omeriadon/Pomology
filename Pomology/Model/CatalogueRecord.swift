@@ -15,6 +15,7 @@ nonisolated enum CatalogueRecord: Sendable {
 	case glossary(GlossaryPage)
 	case wordOfTheDay(WordOfTheDay)
 	case wallpaperCollection(WallpaperCollection)
+	case leadership(LeadershipRoster)
 	/// A file with no kind, or one the app doesn't know. The app leaves it out.
 	case other
 
@@ -32,6 +33,7 @@ nonisolated enum CatalogueRecord: Sendable {
 			case "glossary": return try .glossary(decoder.decode(GlossaryPage.self, from: data))
 			case "wordOfTheDay": return try .wordOfTheDay(decoder.decode(WordOfTheDay.self, from: data))
 			case "wallpaperCollection": return try .wallpaperCollection(decoder.decode(WallpaperCollection.self, from: data))
+			case "leadership": return try .leadership(decoder.decode(LeadershipRoster.self, from: data))
 			default: return .other
 		}
 	}

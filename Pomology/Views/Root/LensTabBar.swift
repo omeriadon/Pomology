@@ -225,9 +225,9 @@
 				return
 			}
 			guard movedSelection, animated, window != nil, tracked == nil else { return }
-			// A lens that wasn't showing appears where it belongs rather than flying in.
-			if lens.view.alpha == 0 {
-				UIView.performWithoutAnimation { placeLens() }
+			// A lens that wasn't showing is moved to where it belongs before it fades in, rather than flying in or popping on.
+			if lens.view.alpha == 0, let index = items.firstIndex(where: { $0.id == newSelection }) {
+				UIView.performWithoutAnimation { lens.move(to: itemFrame(index)) }
 			}
 			UIView.animate(springDuration: 0.4, bounce: 0.15, options: [.beginFromCurrentState, .allowUserInteraction]) {
 				self.layoutIfNeeded()
@@ -371,8 +371,12 @@
 				case .began:
 					guard let index = index(at: point), items[index].isEnabled else { return }
 					tracked = index
+					// A hidden lens is put in place and lifted before it shows, so it never appears unlifted.
 					if lens.view.alpha == 0 {
-						UIView.performWithoutAnimation { lens.move(to: itemFrame(index)) }
+						UIView.performWithoutAnimation {
+							lens.move(to: itemFrame(index))
+							lens.setLifted(true, animated: false)
+						}
 					}
 					lens.setShown(true)
 					lens.setLifted(true)
@@ -587,15 +591,16 @@
 			}
 		}
 
-		func setLifted(_ lifted: Bool) {
+		/// Animated unless Reduce Motion is on, or the caller says not to (a lens that's being shown for the first time).
+		func setLifted(_ lifted: Bool, animated: Bool = true) {
 			guard lifted != isLifted else { return }
 			isLifted = lifted
 			guard isLiquid else { return }
 			let selector = NSSelectorFromString("setLifted:animated:alongsideAnimations:completion:")
 			guard view.responds(to: selector), let implementation = view.method(for: selector) else { return }
 			typealias Function = @convention(c) (AnyObject, Selector, Bool, Bool, (@convention(block) () -> Void)?, (@convention(block) (Bool) -> Void)?) -> Void
-			let animated = !UIAccessibility.isReduceMotionEnabled
-			unsafeBitCast(implementation, to: Function.self)(view, selector, lifted, animated, {}, nil)
+			let isAnimated = animated && !UIAccessibility.isReduceMotionEnabled
+			unsafeBitCast(implementation, to: Function.self)(view, selector, lifted, isAnimated, {}, nil)
 		}
 
 		private func set(_ name: String, _ value: UIView) {

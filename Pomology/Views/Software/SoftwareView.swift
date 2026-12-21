@@ -5,6 +5,13 @@ struct SoftwareView: View {
 	@Environment(Browser.self) private var browser
 	var selection: Binding<Route?>?
 
+	private var groupedSystems: [(year: Int, systems: [OperatingSystem])] {
+		let years = Dictionary(grouping: catalogue.systems.filter(browser.isShown)) { $0.year ?? 0 }
+		return years.keys.sorted(by: >).map { year in
+			(year: year, systems: years[year] ?? [])
+		}
+	}
+
 	var body: some View {
 		Group {
 			if let selection {
@@ -31,27 +38,51 @@ struct SoftwareView: View {
 	}
 
 	@ViewBuilder private func sections(selectable: Bool) -> some View {
-		let years = Dictionary(grouping: catalogue.systems.filter(browser.isShown)) { $0.year ?? 0 }
-		let sortedYears = years.keys.sorted(by: >)
-		ForEach(sortedYears, id: \.self) { year in
-			Section {
-				ForEach(years[year] ?? []) { system in
-					let route = Route.system(system.id)
-					let row = CatalogueRow(title: system.title) { side in
-						SystemIcon(system: system, size: side)
-					}
-					if selectable {
-						row.pickable(route)
-					} else {
-						NavigationLink(value: route) { row }
-					}
-				}
-			} header: {
-				Text(String(year)).monospaced()
+		let groups = groupedSystems
+		ForEach(groups, id: \.year) { group in
+			SoftwareYearSection(
+				year: group.year,
+				systems: group.systems,
+				isFirst: group.year == groups.first?.year,
+				selectable: selectable
+			)
+		}
+	}
+}
+
+private struct SoftwareYearSection: View {
+	let year: Int
+	let systems: [OperatingSystem]
+	let isFirst: Bool
+	let selectable: Bool
+
+	var body: some View {
+		Section {
+			ForEach(systems) { system in
+				SoftwareSystemRow(system: system, selectable: selectable)
 			}
-			#if os(iOS)
-			.listSectionMargins(.top, year == sortedYears.first ? 0 : nil)
-			#endif
+		} header: {
+			Text(String(year)).monospaced()
+		}
+		#if os(iOS)
+		.listSectionMargins(.top, isFirst ? 0 : nil)
+		#endif
+	}
+}
+
+private struct SoftwareSystemRow: View {
+	let system: OperatingSystem
+	let selectable: Bool
+
+	var body: some View {
+		let route = Route.system(system.id)
+		let row = CatalogueRow(title: system.title) { side in
+			SystemIcon(system: system, size: side)
+		}
+		if selectable {
+			row.pickable(route)
+		} else {
+			NavigationLink(value: route) { row }
 		}
 	}
 }

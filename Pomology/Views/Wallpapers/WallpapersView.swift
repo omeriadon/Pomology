@@ -5,7 +5,6 @@ struct WallpapersView: View {
 	@Environment(\.catalogue) private var catalogue
 	@State private var query = ""
 	@State private var filter: Wallpaper.Group?
-	@State private var selected: Wallpaper?
 
 	private var tokens: [String] { query.split(separator: " ").map(String.init) }
 
@@ -13,13 +12,45 @@ struct WallpapersView: View {
 		let base = filter.map { group in catalogue.wallpaperCollections.filter { $0.group == group } } ?? catalogue.wallpaperCollections
 		guard !tokens.isEmpty else { return base }
 		return base.compactMap { collection in
-			let matched = collection.wallpapers.filter { matches($0) }
+			let matched = FuzzyTextSearch.rank(collection.wallpapers, query: query) { searchFields(for: $0) }
 			return matched.isEmpty ? nil : WallpaperCollection(id: collection.id, title: collection.title, group: collection.group, wallpapers: matched)
 		}
 	}
 
 	var body: some View {
 		let collections = visibleCollections
+		WallpapersScrollContent(
+			collections: collections,
+			query: query,
+			showsFooter: tokens.isEmpty && filter == nil && !catalogue.wallpapers.isEmpty,
+			totalCount: catalogue.wallpapers.count,
+			filter: $filter
+		)
+		.searchable(text: $query, prompt: Text("Search wallpapers, devices or OS"))
+		.commandsSearchFocus()
+		.requiresCatalogue(["wallpapers-iphone", "wallpapers-ipad", "wallpapers-mac", "wallpapers-system"], title: "Wallpapers")
+		.toolbarTitleView("Wallpapers")
+	}
+
+	private func searchFields(for wallpaper: Wallpaper) -> [String] {
+		let devices = wallpaper.deviceIDs.compactMap { catalogue.device($0)?.name }
+		let systems = wallpaper.systemIDs.compactMap { catalogue.system($0)?.title }
+		let year = wallpaper.year.map { [String($0)] } ?? []
+		return [wallpaper.name] + devices + systems + year
+	}
+}
+
+/// Holds `selected` separately so tapping a wallpaper doesn't re-filter and re-rank every collection.
+private struct WallpapersScrollContent: View {
+	@Environment(\.catalogue) private var catalogue
+	let collections: [WallpaperCollection]
+	let query: String
+	let showsFooter: Bool
+	let totalCount: Int
+	@Binding var filter: Wallpaper.Group?
+	@State private var selected: Wallpaper?
+
+	var body: some View {
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 28) {
 				filterBar
@@ -47,8 +78,8 @@ struct WallpapersView: View {
 					}
 				}
 
-				if tokens.isEmpty, filter == nil, !catalogue.wallpapers.isEmpty {
-					Text("\(catalogue.wallpapers.count) unique wallpapers")
+				if showsFooter {
+					Text("\(totalCount) unique wallpapers")
 						.font(.footnote)
 						.foregroundStyle(.secondary)
 						.frame(maxWidth: .infinity)
@@ -60,17 +91,13 @@ struct WallpapersView: View {
 		}
 		.overlay {
 			if collections.isEmpty {
-				if catalogue.wallpapers.isEmpty {
+				if totalCount == 0 {
 					ContentUnavailableView("No Wallpapers Yet", systemImage: "photo.on.rectangle.angled")
 				} else {
 					ContentUnavailableView.search(text: query)
 				}
 			}
 		}
-		.searchable(text: $query, prompt: Text("Search wallpapers, devices or OS"))
-		.commandsSearchFocus()
-		.requiresCatalogue(["wallpapers-iphone", "wallpapers-ipad", "wallpapers-mac", "wallpapers-system"], title: "Wallpapers")
-		.toolbarTitleView("Wallpapers")
 		.wallpaperViewer($selected)
 	}
 
@@ -97,13 +124,6 @@ struct WallpapersView: View {
 				.foregroundStyle(isSelected ? .white : .primary)
 		}
 		.buttonStyle(.plain)
-	}
-
-	private func matches(_ wallpaper: Wallpaper) -> Bool {
-		let devices = wallpaper.deviceIDs.compactMap { catalogue.device($0)?.name }
-		let systems = wallpaper.systemIDs.compactMap { catalogue.system($0)?.title }
-		let haystack = ([wallpaper.name] + devices + systems).joined(separator: " ")
-		return tokens.allSatisfy { haystack.localizedStandardContains($0) }
 	}
 
 	private func subtitle(for wallpaper: Wallpaper) -> String? {
