@@ -26,15 +26,17 @@ struct BenchmarksView: View {
 
 	/// Geekbench versions with scores in the catalogue. Scores can't be compared across versions, so the list shows one at a time.
 	private enum Version: String, CaseIterable, Identifiable {
-		case six, five, four, two
+		case seven, six, five, four, three, two
 
 		var id: Self { self }
 
 		var number: Int {
 			switch self {
+				case .seven: 7
 				case .six: 6
 				case .five: 5
 				case .four: 4
+				case .three: 3
 				case .two: 2
 			}
 		}
@@ -48,12 +50,16 @@ struct BenchmarksView: View {
 
 		func key(for measure: ScoreKind) -> String {
 			switch self {
+				case .seven:
+					measure == .single ? "geekbench7SingleCore" : "geekbench7MultiCore"
 				case .six:
 					measure == .single ? "geekbenchSingleCore" : "geekbenchMultiCore"
 				case .five:
 					measure == .single ? "geekbench5SingleCore" : "geekbench5MultiCore"
 				case .four:
 					measure == .single ? "geekbench4SingleCore" : "geekbench4MultiCore"
+				case .three:
+					measure == .single ? "geekbench3SingleCore" : "geekbench3MultiCore"
 				case .two:
 					"geekbench2"
 			}
@@ -61,12 +67,16 @@ struct BenchmarksView: View {
 
 		var footer: String {
 			switch self {
+				case .seven:
+					"Geekbench 7, from Geekbench's own benchmark charts, for each device's base configuration. Devices with too few results aren't ranked. These scores can't be compared with other Geekbench versions."
 				case .six:
-					"Geekbench 6, for each device's base configuration. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device."
+					"Geekbench 6, for each device's base configuration. Most are EveryMac's averages. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device."
 				case .five, .four:
-					"\(title), for iPhones that ran it. Most are EveryMac's averages, and the newest iPhones are medians of recent results. These scores can't be compared with other Geekbench versions."
+					"\(title), for devices that ran it. Most are EveryMac's averages, and the newest iPhones are medians of recent results. These scores can't be compared with other Geekbench versions."
+				case .three:
+					"Geekbench 3, 64-bit, for devices that ran it. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
 				case .two:
-					"Geekbench 2, using every core, for iPhones from the first iPhone to iPhone 7. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
+					"Geekbench 2, 32-bit, using every core, for the oldest iPhones, iPads and Intel Macs. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
 			}
 		}
 	}
