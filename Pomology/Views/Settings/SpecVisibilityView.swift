@@ -1,20 +1,19 @@
 import Defaults
 import SwiftUI
 
+private enum SpecVisibilityScope: Hashable {
+	case preview, all
+}
+
 /// Interactive preview and picker for customising which specs appear by default across device pages,
 /// tables and comparisons.
 struct SpecVisibilityView: View {
-	private enum Scope: Hashable {
-		case preview, all
-	}
-
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.dismiss) private var dismiss
 	@SpecVisibilitySetting private var specVisibility
-	@Default(.units) private var units
 	@State private var selectedDeviceID: String?
-	@State private var scope: Scope = .preview
+	@State private var scope: SpecVisibilityScope = .preview
 	@State private var searchText = ""
 	var showsDismiss = false
 
@@ -43,18 +42,49 @@ struct SpecVisibilityView: View {
 		}
 	}
 
+	private var summaryText: String {
+		if customCount > 0 {
+			return "\(customCount) custom \(customCount == 1 ? "spec" : "specs") — tap any row to show or hide"
+		}
+		if specVisibility.showsAdvanced {
+			return "Showing all specs. Tap any row to hide it."
+		}
+		return "Advanced specs are dimmed. Tap any row to show or hide it."
+	}
+
 	var body: some View {
 		ScrollView {
 			VStack(alignment: .leading, spacing: 28) {
-				controlsCard
+				SpecVisibilityControlsCard(
+					showsAdvanced: showsAdvancedBinding,
+					previewDevice: previewDevice,
+					selectedDeviceID: $selectedDeviceID,
+					scope: $scope,
+					summaryText: summaryText,
+					hasOverrides: specVisibility.hasOverrides,
+					onReset: resetCustomisations
+				)
 
 				switch scope {
 					case .preview:
 						if let device = previewDevice {
-							previewContent(for: device)
+							SpecVisibilityPreviewScope(
+								device: device,
+								searchText: searchText,
+								searchTokens: searchTokens,
+								onToggle: toggle,
+								onSetSection: setSection,
+								onShowAll: showAllSpecs
+							)
 						}
 					case .all:
-						allSpecsContent
+						SpecVisibilityAllSpecsScope(
+							previewDevice: previewDevice,
+							searchText: searchText,
+							searchTokens: searchTokens,
+							onToggle: toggle,
+							onSetSection: setSection
+						)
 				}
 			}
 			.frame(maxWidth: 680, alignment: .leading)
@@ -82,11 +112,49 @@ struct SpecVisibilityView: View {
 		.haptic(.selection, trigger: specVisibility)
 	}
 
-	// MARK: Controls
+	private func showAllSpecs() {
+		withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+			scope = .all
+		}
+	}
 
-	private var controlsCard: some View {
+	private func toggle(_ property: Property) {
+		withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+			var updated = specVisibility
+			updated.toggle(property)
+			specVisibility = updated
+		}
+	}
+
+	private func setSection(_ properties: [Property], visible: Bool) {
+		withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+			var updated = specVisibility
+			updated.setAll(properties, visible: visible)
+			specVisibility = updated
+		}
+	}
+
+	private func resetCustomisations() {
+		withAnimation(reduceMotion ? nil : .snappy(duration: 0.25)) {
+			var updated = specVisibility
+			updated.resetOverrides()
+			specVisibility = updated
+		}
+	}
+}
+
+private struct SpecVisibilityControlsCard: View {
+	@Binding var showsAdvanced: Bool
+	let previewDevice: Device?
+	@Binding var selectedDeviceID: String?
+	@Binding var scope: SpecVisibilityScope
+	let summaryText: String
+	let hasOverrides: Bool
+	let onReset: () -> Void
+
+	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
-			Toggle("Show Advanced Specs", isOn: showsAdvancedBinding)
+			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
 				.toggleAccent()
 
 			if let device = previewDevice {
@@ -95,15 +163,15 @@ struct SpecVisibilityView: View {
 					Text("Preview Device")
 						.foregroundStyle(.secondary)
 					Spacer(minLength: 8)
-					previewDeviceMenu(current: device)
+					SpecVisibilityDeviceMenu(current: device, selectedDeviceID: $selectedDeviceID)
 				}
 			}
 
 			Divider()
 
 			Picker("Scope", selection: $scope) {
-				Text("Preview").tag(Scope.preview)
-				Text("All Specs").tag(Scope.all)
+				Text("Preview").tag(SpecVisibilityScope.preview)
+				Text("All Specs").tag(SpecVisibilityScope.all)
 			}
 			.pickerStyle(.segmented)
 
@@ -112,30 +180,24 @@ struct SpecVisibilityView: View {
 					.font(.caption)
 					.foregroundStyle(.secondary)
 				Spacer(minLength: 8)
-				if specVisibility.hasOverrides {
-					Button("Reset Custom Specs") {
-						resetCustomisations()
-					}
-					.font(.caption)
-					.buttonStyle(.borderless)
+				if hasOverrides {
+					Button("Reset Custom Specs", action: onReset)
+						.font(.caption)
+						.buttonStyle(.borderless)
 				}
 			}
 		}
 		.padding(16)
 		.background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 16, style: .continuous))
 	}
+}
 
-	private var summaryText: String {
-		if customCount > 0 {
-			return "\(customCount) custom \(customCount == 1 ? "spec" : "specs") — tap any row to show or hide"
-		}
-		if specVisibility.showsAdvanced {
-			return "Showing all specs. Tap any row to hide it."
-		}
-		return "Advanced specs are dimmed. Tap any row to show or hide it."
-	}
+private struct SpecVisibilityDeviceMenu: View {
+	@Environment(\.catalogue) private var catalogue
+	let current: Device
+	@Binding var selectedDeviceID: String?
 
-	private func previewDeviceMenu(current: Device) -> some View {
+	var body: some View {
 		Menu {
 			if let own = catalogue.currentDevice {
 				Button {
@@ -175,10 +237,19 @@ struct SpecVisibilityView: View {
 		}
 		.buttonStyle(.plain)
 	}
+}
 
-	// MARK: Preview Scope
+private struct SpecVisibilityPreviewScope: View {
+	@Environment(\.catalogue) private var catalogue
+	@Default(.units) private var units
+	let device: Device
+	let searchText: String
+	let searchTokens: [Substring]
+	let onToggle: (Property) -> Void
+	let onSetSection: ([Property], Bool) -> Void
+	let onShowAll: () -> Void
 
-	@ViewBuilder private func previewContent(for device: Device) -> some View {
+	var body: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let allRows = catalogue.rows(for: device)
 		let matchingSections = catalogue.sections.compactMap { section -> (section: PropertySection, rows: [SpecRow])? in
@@ -207,28 +278,44 @@ struct SpecVisibilityView: View {
 				.padding(.top, 24)
 		} else {
 			ForEach(matchingSections, id: \.section.id) { entry in
-				previewSection(entry.section, rows: entry.rows, formatter: formatter)
+				SpecVisibilityPreviewSection(
+					section: entry.section,
+					rows: entry.rows,
+					formatter: formatter,
+					onToggle: onToggle,
+					onSetSection: onSetSection
+				)
 			}
 			if searchTokens.isEmpty {
-				Button("View All \(catalogue.properties.count) Specs") {
-					withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
-						scope = .all
-					}
-				}
-				.font(.subheadline)
-				.buttonStyle(.borderless)
+				Button("View All \(catalogue.properties.count) Specs", action: onShowAll)
+					.font(.subheadline)
+					.buttonStyle(.borderless)
 			}
 		}
 	}
 
-	private func previewSection(_ section: PropertySection, rows: [SpecRow], formatter: SpecFormatter) -> some View {
+	private func matches(_ row: SpecRow, sectionTitle: String, formatter: SpecFormatter) -> Bool {
+		guard !searchTokens.isEmpty else { return true }
+		return FuzzyTextSearch.matches([row.label, sectionTitle, formatter.plain(row)], query: searchText)
+	}
+}
+
+private struct SpecVisibilityPreviewSection: View {
+	@SpecVisibilitySetting private var specVisibility
+	let section: PropertySection
+	let rows: [SpecRow]
+	let formatter: SpecFormatter
+	let onToggle: (Property) -> Void
+	let onSetSection: ([Property], Bool) -> Void
+
+	var body: some View {
 		let groups = rows.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
 		let properties = uniqueProperties(in: rows)
 		let anyVisible = properties.contains { specVisibility.isVisible($0) }
 
-		return VStack(alignment: .leading, spacing: 14) {
-			sectionHeader(section, anyVisible: anyVisible) {
-				setSection(properties, visible: !anyVisible)
+		VStack(alignment: .leading, spacing: 14) {
+			SpecVisibilitySectionHeader(section: section, anyVisible: anyVisible) {
+				onSetSection(properties, !anyVisible)
 			}
 			VStack(alignment: .leading, spacing: 18) {
 				ForEach(groups, id: \.self) { group in
@@ -246,7 +333,7 @@ struct SpecVisibilityView: View {
 								isVisible: specVisibility.isVisible(row.property),
 								isCustomised: specVisibility.isCustomised(row.property)
 							) {
-								toggle(row.property)
+								onToggle(row.property)
 							}
 							if row.id != groupRows.last?.id { Divider() }
 						}
@@ -256,9 +343,23 @@ struct SpecVisibilityView: View {
 		}
 	}
 
-	// MARK: All Specs Scope
+	private func uniqueProperties(in rows: [SpecRow]) -> [Property] {
+		var seen = Set<String>()
+		return rows.map(\.property).filter { seen.insert($0.key).inserted }
+	}
+}
 
-	@ViewBuilder private var allSpecsContent: some View {
+private struct SpecVisibilityAllSpecsScope: View {
+	@Environment(\.catalogue) private var catalogue
+	@SpecVisibilitySetting private var specVisibility
+	@Default(.units) private var units
+	let previewDevice: Device?
+	let searchText: String
+	let searchTokens: [Substring]
+	let onToggle: (Property) -> Void
+	let onSetSection: ([Property], Bool) -> Void
+
+	var body: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let previewRows = previewDevice.map(catalogue.rows(for:)) ?? []
 		let firstRowByKey = Dictionary(previewRows.map { ($0.property.key, $0) }) { first, _ in first }
@@ -277,8 +378,8 @@ struct SpecVisibilityView: View {
 			ForEach(matchingSections, id: \.section.id) { entry in
 				let anyVisible = entry.properties.contains { specVisibility.isVisible($0) }
 				VStack(alignment: .leading, spacing: 14) {
-					sectionHeader(entry.section, anyVisible: anyVisible) {
-						setSection(entry.properties, visible: !anyVisible)
+					SpecVisibilitySectionHeader(section: entry.section, anyVisible: anyVisible) {
+						onSetSection(entry.properties, !anyVisible)
 					}
 					VStack(alignment: .leading, spacing: 0) {
 						ForEach(entry.properties) { property in
@@ -292,7 +393,7 @@ struct SpecVisibilityView: View {
 								isVisible: specVisibility.isVisible(property),
 								isCustomised: specVisibility.isCustomised(property)
 							) {
-								toggle(property)
+								onToggle(property)
 							}
 							if property.id != entry.properties.last?.id { Divider() }
 						}
@@ -300,32 +401,6 @@ struct SpecVisibilityView: View {
 				}
 			}
 		}
-	}
-
-	// MARK: Helpers
-
-	private func sectionHeader(_ section: PropertySection, anyVisible: Bool, toggleAll: @escaping () -> Void) -> some View {
-		HStack(alignment: .firstTextBaseline, spacing: 8) {
-			Label(section.title, systemImage: section.symbol)
-				.font(.title2.bold())
-				.accessibilityAddTraits(.isHeader)
-			Spacer(minLength: 8)
-			Button(anyVisible ? "Hide All" : "Show All", action: toggleAll)
-				.font(.caption)
-				.foregroundStyle(.secondary)
-				.buttonStyle(.borderless)
-		}
-	}
-
-	private func uniqueProperties(in rows: [SpecRow]) -> [Property] {
-		var seen = Set<String>()
-		return rows.map(\.property).filter { seen.insert($0.key).inserted }
-	}
-
-	private func matches(_ row: SpecRow, sectionTitle: String, formatter: SpecFormatter) -> Bool {
-		guard !searchTokens.isEmpty else { return true }
-		let searchable = [row.label, sectionTitle, formatter.plain(row)].joined(separator: " ")
-		return searchTokens.allSatisfy { searchable.localizedStandardContains($0) }
 	}
 
 	private func matches(_ property: Property, sample: SpecRow?, sectionTitle: String, formatter: SpecFormatter) -> Bool {
@@ -336,8 +411,7 @@ struct SpecVisibilityView: View {
 			sample.map { formatter.plain($0) } ?? applicabilityLabel(for: property),
 			property.help ?? "",
 		]
-		let searchable = parts.joined(separator: " ")
-		return searchTokens.allSatisfy { searchable.localizedStandardContains($0) }
+		return FuzzyTextSearch.matches(parts, query: searchText)
 	}
 
 	private func applicabilityLabel(for property: Property) -> String {
@@ -363,77 +437,23 @@ struct SpecVisibilityView: View {
 			case .chargingCase: "AirPods Charging Cases"
 		}
 	}
-
-	private func toggle(_ property: Property) {
-		withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
-			var updated = specVisibility
-			updated.toggle(property)
-			specVisibility = updated
-		}
-	}
-
-	private func setSection(_ properties: [Property], visible: Bool) {
-		withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
-			var updated = specVisibility
-			updated.setAll(properties, visible: visible)
-			specVisibility = updated
-		}
-	}
-
-	private func resetCustomisations() {
-		withAnimation(reduceMotion ? nil : .snappy(duration: 0.25)) {
-			var updated = specVisibility
-			updated.resetOverrides()
-			specVisibility = updated
-		}
-	}
 }
 
-/// One interactive spec row inside `SpecVisibilityView`, dimming in place when hidden.
-private struct SpecVisibilityToggleRow: View {
-	let label: String
-	let valueText: Text
-	let plainValue: String
-	let isKnownValue: Bool
-	let isVisible: Bool
-	let isCustomised: Bool
-	let action: () -> Void
+private struct SpecVisibilitySectionHeader: View {
+	let section: PropertySection
+	let anyVisible: Bool
+	let toggleAll: () -> Void
 
 	var body: some View {
-		Button(action: action) {
-			HStack(alignment: .firstTextBaseline, spacing: 12) {
-				Image(systemName: isVisible ? "eye.fill" : "eye.slash")
-					.font(.subheadline)
-					.foregroundStyle(isCustomised ? AnyShapeStyle(Color.appAccent) : AnyShapeStyle(isVisible ? .secondary : .tertiary))
-					.frame(width: 20)
-					.accessibilityHidden(true)
-
-				HStack(alignment: .firstTextBaseline, spacing: 6) {
-					Text(label)
-						.foregroundStyle(.secondary)
-					if isCustomised {
-						Text("Custom")
-							.font(.caption2.weight(.semibold))
-							.padding(.horizontal, 6)
-							.padding(.vertical, 2)
-							.background(Color.appAccent.opacity(0.15), in: .capsule)
-							.foregroundStyle(Color.appAccent)
-					}
-				}
-
-				Spacer(minLength: 8)
-
-				valueText
-					.foregroundStyle(isKnownValue ? .primary : .tertiary)
-					.multilineTextAlignment(.trailing)
-			}
-			.padding(.vertical, 9)
-			.opacity(isVisible ? 1 : 0.38)
-			.contentShape(.rect)
+		HStack(alignment: .firstTextBaseline, spacing: 8) {
+			Label(section.title, systemImage: section.symbol)
+				.font(.title2.bold())
+				.accessibilityAddTraits(.isHeader)
+			Spacer(minLength: 8)
+			Button(anyVisible ? "Hide All" : "Show All", action: toggleAll)
+				.font(.caption)
+				.foregroundStyle(.secondary)
+				.buttonStyle(.borderless)
 		}
-		.buttonStyle(.plain)
-		.accessibilityLabel("\(label), \(plainValue)")
-		.accessibilityValue(isVisible ? (isCustomised ? "Shown, custom" : "Shown") : (isCustomised ? "Hidden, custom" : "Hidden"))
-		.accessibilityHint("Double-tap to \(isVisible ? "hide" : "show") this spec")
 	}
 }

@@ -73,6 +73,8 @@ COLLECTIONS = [
 	 "data": ["Events"], "photos": ["Events"]},
 	{"id": "glossary", "title": "Glossary", "group": "More", "symbol": "character.book.closed",
 	 "data": ["Glossary"], "photos": []},
+	{"id": "leadership", "title": "Apple Leadership", "group": "More", "symbol": "person.3",
+	 "data": ["Leadership"], "photos": ["Leadership"]},
 	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",
 	 "data": ["Wallpapers/wallpapers-iphone.json"], "photos": ["Wallpapers/iPhone"]},
 	{"id": "wallpapers-ipad", "title": "iPad Wallpapers", "group": "Wallpapers", "symbol": "ipad.landscape",

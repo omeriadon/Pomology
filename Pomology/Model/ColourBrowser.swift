@@ -281,15 +281,15 @@ nonisolated struct FinishGroup: Identifiable, Hashable, Sendable {
 	/// True when a search matched a device inside this finish rather than the finish name itself.
 	var matchesByDevice = false
 
-	func matchesFinish(query: String) -> Bool {
+	func matchesFinish(query: String, prepared: FuzzyTextSearch.PreparedQuery? = nil) -> Bool {
 		let stripped = query.hasPrefix("#") ? String(query.dropFirst()) : query
-		if aliases.contains(where: { $0.localizedStandardContains(query) }) {
-			return true
-		}
 		if !stripped.isEmpty, swatch.hexString.dropFirst().localizedStandardContains(stripped) {
 			return true
 		}
-		return false
+		if let prepared {
+			return prepared.score(fields: aliases) != nil
+		}
+		return FuzzyTextSearch.matches(aliases, query: query)
 	}
 }
 
@@ -364,6 +364,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 		query: String
 	) -> [ShadeSection] {
 		let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+		let prepared = FuzzyTextSearch.PreparedQuery(trimmed)
 		let filtered: [FinishGroup] = groups.compactMap { group in
 			if let shade, group.shade != shade { return nil }
 
@@ -374,7 +375,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 				}
 			guard !categoryDevices.isEmpty else { return nil }
 
-			guard !trimmed.isEmpty else {
+			guard let prepared else {
 				return FinishGroup(
 					id: group.id,
 					name: group.name,
@@ -385,7 +386,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 				)
 			}
 
-			if group.matchesFinish(query: trimmed) {
+			if group.matchesFinish(query: trimmed, prepared: prepared) {
 				return FinishGroup(
 					id: group.id,
 					name: group.name,
@@ -396,7 +397,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 				)
 			}
 
-			let matchingDevices = categoryDevices.filter { Self.device($0, matches: trimmed) }
+			let matchingDevices = categoryDevices.filter { Self.device($0, matches: prepared) }
 			guard !matchingDevices.isEmpty else { return nil }
 			return FinishGroup(
 				id: group.id,
@@ -416,10 +417,15 @@ nonisolated struct ColourBrowserIndex: Sendable {
 		}
 	}
 
-	private static func device(_ device: Device, matches query: String) -> Bool {
-		if device.name.localizedStandardContains(query) { return true }
-		if let year = device.year, String(year).localizedStandardContains(query) { return true }
-		return false
+	private static func device(_ device: Device, matches prepared: FuzzyTextSearch.PreparedQuery) -> Bool {
+		var fields = [device.name]
+		if let category = device.deviceCategory {
+			fields.append(category.familyTitle(device.family))
+		}
+		if let year = device.year {
+			fields.append(String(year))
+		}
+		return prepared.score(fields: fields) != nil
 	}
 
 	/// Sorts neutral shades from lightest to darkest, and chromatic shades around the hue wheel.

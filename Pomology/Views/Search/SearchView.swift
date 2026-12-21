@@ -6,16 +6,21 @@ import SwiftUI
 struct SearchView: View {
 	/// Enough of each kind to find something, without one burying the rest.
 	private static let limit = 20
+	private static let debounceDelay: Duration = .milliseconds(250)
 
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.colorScheme) private var colorScheme
+	@Environment(\.isWideWindow) private var isWideWindow
 	@Environment(Browser.self) private var browser
 	@FocusState private var isTyping: Bool
 	/// The last request to start typing that was acted on.
 	@State private var answeredFocusRequests = 0
-	/// Today's picks for the hub. The sections are written into the List itself, not in a view of their own, because
-	/// a List only turns sections into sections when they come straight from its own content.
+	/// The last request to run search immediately (e.g. Spotlight continuation) that was acted on.
+	@State private var answeredSubmitRequests = 0
 	@State private var hub: HomeContent?
+	@State private var results = SearchResults()
+	@State private var isSearching = false
+	@State private var searchTask: Task<Void, Never>?
 
 	private var hubKey: HomeKey {
 		HomeKey(
@@ -34,265 +39,120 @@ struct SearchView: View {
 	var body: some View {
 		@Bindable var browser = browser
 		let query = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-		let results = Results(query: query, in: catalogue, limit: Self.limit)
+		let showsHub = query.isEmpty && !isTyping
+		searchList(showsHub: showsHub)
+			.scrollContentBackground(query.isEmpty ? .hidden : .automatic)
+			.background {
+				if query.isEmpty {
+					ColorfulView(color: backgroundColours, speed: .constant(0.15))
+						.ignoresSafeArea()
+				}
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.scrollDismissesKeyboard(.immediately)
+			.animation(.smooth(duration: 0.25), value: showsHub)
+			.overlay {
+				if !query.isEmpty, !isSearching, results.isEmpty {
+					ContentUnavailableView.search(text: query)
+				}
+			}
+		#if os(iOS)
+			.modifier(
+				IOSSearchModifier(
+					text: $browser.searchText,
+					isTyping: $isTyping,
+					isWideWindow: isWideWindow,
+					showsTitle: showsHub,
+					onSubmit: { scheduleSearch(immediate: true) }
+				)
+			)
+		#else
+			.searchable(text: $browser.searchText, prompt: Text("Search"))
+			.searchFocused($isTyping)
+			.onSubmit(of: .search) { scheduleSearch(immediate: true) }
+			.commandsSearchFocus()
+			.safeAreaBar(edge: .top) {
+				if showsHub {
+					PomologyTitle()
+						.transition(.opacity)
+				}
+			}
+			.animation(.smooth(duration: 0.25), value: showsHub)
+		#endif
+			.onChange(of: browser.searchFocusRequests, initial: true) { _, requests in
+				guard requests != answeredFocusRequests else { return }
+				answeredFocusRequests = requests
+				isTyping = browser.searchText.isEmpty
+			}
+			.onChange(of: browser.searchSubmitRequests, initial: true) { _, requests in
+				guard requests != answeredSubmitRequests else { return }
+				answeredSubmitRequests = requests
+				scheduleSearch(immediate: true)
+			}
+			.onChange(of: browser.searchText) { _, _ in
+				scheduleSearch(immediate: false)
+			}
+			.onAppear {
+				if !query.isEmpty, results.isEmpty, !isSearching {
+					scheduleSearch(immediate: true)
+				}
+			}
+			.onDisappear {
+				searchTask?.cancel()
+				searchTask = nil
+			}
+			.task(id: hubKey) {
+				hub = HomeContent(in: catalogue)
+				if !browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+					scheduleSearch(immediate: true)
+				}
+			}
+	}
+
+	private func searchList(showsHub: Bool) -> some View {
 		List {
 			Group {
-				if query.isEmpty, let hub {
-					hubSections(hub)
+				if showsHub, let hub {
+					HomeHubSections(content: hub)
 				}
-				if !results.devices.isEmpty {
-					Section("Devices") {
-						ForEach(results.devices) { device in
-							HubDeviceRow(entry: DeviceEntry(variants: [device]))
-						}
-					}
-				}
-				if !results.parts.isEmpty {
-					Section("Chips and Accessories") {
-						ForEach(results.parts) { part in
-							row(.part(part.id), title: part.name, detail: part.type.title) {
-								if let asset = part.imageAsset {
-									CatalogueImage(asset: asset, quality: .thumbnail) { part.type.icon }
-										.scaledToFit()
-								} else {
-									part.type.icon
-								}
-							}
-						}
-					}
-				}
-				if !results.systems.isEmpty {
-					Section("Software") {
-						ForEach(results.systems) { system in
-							RouteLink(route: .system(system.id)) {
-								HubRow(title: system.title) { SystemIcon(system: system, size: $0) }
-							}
-						}
-					}
-				}
-				if !results.events.isEmpty {
-					Section("Apple Events") {
-						ForEach(results.events, id: \.id) { event in
-							row(.event(event.id), title: event.title, detail: event.dateText) {
-								Image(AppTab.eventsSymbol)
-							}
-						}
-					}
-				}
-				if !results.betas.isEmpty {
-					Section("Beta Timelines") {
-						ForEach(results.betas) { timeline in
-							row(.betaTimeline(timeline.id), title: timeline.title) {
-								Image(systemName: AppTab.betasSymbol)
-							}
-						}
-					}
-				}
-				if !results.terms.isEmpty {
-					Section("Glossary") {
-						ForEach(results.terms) { term in
-							row(.glossaryTerm(term.id), title: term.term) {
-								Image(systemName: "character.book.closed")
-							}
-						}
-					}
-				}
+				SearchResultsSections(results: results)
 			}
 			.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 		}
+		.animation(.smooth(duration: 0.28), value: results)
 		#if os(iOS)
-		.listStyle(.insetGrouped)
+			.listStyle(.insetGrouped)
 		#else
-		.listStyle(.inset)
+			.listStyle(.inset)
 		#endif
-		.scrollContentBackground(query.isEmpty ? .hidden : .automatic)
-		.background {
-			if query.isEmpty {
-				ColorfulView(color: backgroundColours, speed: .constant(0.15))
-					.ignoresSafeArea()
-			}
-		}
-		.scrollEdgeEffectStyle(.soft, for: .all)
-		.scrollDismissesKeyboard(.immediately)
-		.overlay {
-			if !query.isEmpty, results.isEmpty {
-				ContentUnavailableView.search(text: query)
-			}
-		}
-		#if os(iOS)
-		// Always out, and at the top, so the tab bar has the bottom to itself.
-		.searchable(text: $browser.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search"))
-		#else
-		.searchable(text: $browser.searchText, prompt: Text("Search"))
-		#endif
-		.searchFocused($isTyping)
-		.commandsSearchFocus()
-		.onChange(of: browser.searchFocusRequests, initial: true) { _, requests in
-			guard requests != answeredFocusRequests else { return }
-			answeredFocusRequests = requests
-			isTyping = browser.searchText.isEmpty
-		}
-		.navigationBarTitleDisplayMode(.inline)
-		.toolbarVisibility(.hidden, for: .navigationBar)
-		.scrollEdgeEffectStyle(.soft, for: .all)
-		.task(id: hubKey) { hub = HomeContent(in: catalogue) }
 	}
 
-	@ViewBuilder private func hubSections(_ content: HomeContent) -> some View {
-		if let throwback = content.throwback {
-			Section("On This Day") {
-				RouteLink(route: throwback.route) {
-					HubRow(title: throwback.title, detail: "\(throwback.verb) \(throwback.yearsAgoText)") { size in
-						throwbackArt(throwback, size: size)
-					}
-				}
+	private func scheduleSearch(immediate: Bool) {
+		searchTask?.cancel()
+		let query = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+		guard !query.isEmpty else {
+			isSearching = false
+			withAnimation(.smooth(duration: 0.25)) {
+				results = SearchResults()
 			}
-		}
-		if !content.betas.isEmpty {
-			Section {
-				ForEach(content.betas) { platform in
-					betaRow(platform)
-				}
-			} header: {
-				Text("Betas")
-			}
-		}
-		if !content.events.isEmpty {
-			Section {
-				ForEach(content.events) { event in
-					// The card is the whole row, with no insets or arrow taking width from it.
-					RouteLink(route: .event(event.id), insets: EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)) {
-						EventCard(event: event)
-					}
-					.navigationLinkIndicatorVisibility(.hidden)
-					.listRowBackground(Color.clear)
-					.listRowSeparator(.hidden)
-				}
-			} header: {
-				Text("Upcoming Events")
-			}
-		}
-		if let event = content.latestEvent {
-			Section("Latest Event") {
-				RouteLink(route: .event(event.id)) {
-					HubRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
-						Image(AppTab.eventsSymbol)
-					}
-				}
-			}
-			Section("Latest Devices") {
-				ForEach(DeviceEntry.rows(for: content.latestDevices, combine: true, currentDeviceID: nil)) { entry in
-					HubDeviceRow(entry: entry)
-				}
-			}
-		}
-		if !content.announced.isEmpty {
-			Section("Announced, Not on Sale Yet") {
-				ForEach(content.announced) { device in
-					HubDeviceRow(entry: DeviceEntry(variants: [device]))
-				}
-			}
-		}
-		if let term = content.term {
-			Section("Glossary Word of the Day") {
-				RouteLink(route: .glossaryTerm(term.id)) {
-					VStack(alignment: .leading, spacing: 4) {
-						Text(term.term)
-							.font(.headline)
-						Text(term.definition)
-							.font(.subheadline)
-							.foregroundStyle(.secondary)
-							.lineLimit(5)
-					}
-					.frame(maxWidth: .infinity, alignment: .leading)
-					.contentShape(.rect)
-					.padding(.vertical, 13)
-				}
-			}
-		}
-	}
-
-	/// A platform's newest beta above its next one.
-	@ViewBuilder private func betaRow(_ platform: HomeContent.PlatformBetas) -> some View {
-		if let timeline = (platform.latest ?? platform.next)?.timeline {
-			RouteLink(route: .betaTimeline(timeline.id)) {
-				HStack(spacing: 10) {
-					Image(systemName: platform.id.symbol)
-						.foregroundStyle(.secondary)
-						.frame(width: 24)
-
-					VStack(alignment: .leading, spacing: 11) {
-						Text(platform.id.rawValue)
-							.font(.subheadline.weight(.semibold))
-
-						VStack(alignment: .leading, spacing: 4) {
-							if let latest = platform.latest {
-								Text(latest.text)
-							}
-							if let next = platform.next {
-								Text("Next: \(next.text)")
-									.foregroundStyle(.secondary)
-							}
-						}
-						.font(.caption)
-					}
-				}
-				.padding(.vertical, 8)
-				.contentShape(.rect)
-			}
-		}
-	}
-
-	@ViewBuilder private func throwbackArt(_ item: HomeContent.Throwback, size: CGFloat) -> some View {
-		switch item.art {
-			case let .device(device): DeviceArt(device: device)
-			case let .system(system): SystemIcon(system: system, size: size)
-			case .event: Image(AppTab.eventsSymbol)
-			case let .beta(timeline):
-				if let system = catalogue.system(timeline.systemID) {
-					SystemIcon(system: system, size: size)
-				} else {
-					Image(systemName: timeline.platform.symbol)
-				}
-		}
-	}
-
-	private func row(_ route: Route, title: String, detail: String? = nil, @ViewBuilder art: @escaping () -> some View) -> some View {
-		RouteLink(route: route) {
-			HubRow(title: title, detail: detail) { _ in art() }
-		}
-	}
-
-	private struct Results {
-		var devices: [Device] = []
-		var parts: [Part] = []
-		var systems: [OperatingSystem] = []
-		var events: [EventEntity] = []
-		var betas: [BetaTimeline] = []
-		var terms: [GlossaryTerm] = []
-
-		var isEmpty: Bool {
-			devices.isEmpty && parts.isEmpty && systems.isEmpty && events.isEmpty && betas.isEmpty && terms.isEmpty
+			return
 		}
 
-		init(query: String, in catalogue: Catalogue, limit: Int) {
-			guard !query.isEmpty else { return }
-			if let scores = DeviceSearch.scores(for: catalogue.devices, query: query, in: catalogue) {
-				devices = Array(
-					catalogue.devices
-						.filter { scores[$0.id] != nil }
-						.sorted { (scores[$0.id] ?? 0) > (scores[$1.id] ?? 0) }
-						.prefix(limit)
-				)
+		let currentCatalogue = catalogue
+		isSearching = true
+		searchTask = Task {
+			if !immediate {
+				try? await Task.sleep(for: Self.debounceDelay)
+				guard !Task.isCancelled else { return }
 			}
-			func first<Item>(_ items: [Item], _ text: (Item) -> String) -> [Item] {
-				Array(items.filter { matches(text($0), query) }.prefix(limit))
+			for await snapshot in GlobalSearch.stream(query: query, in: currentCatalogue, limit: Self.limit) {
+				guard !Task.isCancelled else { return }
+				withAnimation(.smooth(duration: 0.28)) {
+					results = snapshot
+				}
 			}
-			parts = first(catalogue.parts(in: Part.Kind.allCases)) { "\($0.name) \($0.type.title)" }
-			systems = first(catalogue.systems) { $0.title }
-			events = first(EventEntity.all(in: catalogue)) { "\($0.title) \($0.dateText)" }
-			betas = first(catalogue.betaTimelines) { "\($0.title) beta" }
-			terms = first(catalogue.glossary.flatMap(\.terms)) { "\($0.term) \($0.aka ?? "")" }
+			guard !Task.isCancelled else { return }
+			isSearching = false
 		}
 	}
 }

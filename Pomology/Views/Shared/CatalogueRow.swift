@@ -1,10 +1,9 @@
-import Defaults
 import SwiftUI
 
 /// One row in any catalogue or collection list: a square image, the title, and an optional inline note.
 /// Every list uses this so row heights and artwork sizes match across devices, accessories, bands, chips and software.
 struct CatalogueRow<Art: View>: View {
-	@Default(.listImageSize) private var imageSize
+	@Environment(\.listImageSize) private var imageSize
 	let title: String
 	var detail: String?
 	var isOwned = false

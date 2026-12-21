@@ -175,6 +175,8 @@ extension EnvironmentValues {
 	@Entry var catalogue = Catalogue.bundled
 	/// Which stack a page is in, so the same page in two tabs is remembered separately.
 	@Entry var screenScope = "window"
+	/// List artwork size, read once per window so every row doesn't subscribe to `UserDefaults`.
+	@Entry var listImageSize = ListImageSize.standard
 }
 
 extension View {
@@ -250,12 +252,14 @@ extension Color {
 }
 
 private struct WindowStyleModifier: ViewModifier {
+	@Default(.listImageSize) private var listImageSize
 	let roundsTopCorners: Bool
 
 	func body(content: Content) -> some View {
 		content
 			// Read from the store, so every window redraws when an update arrives.
 			.environment(\.catalogue, CatalogueStore.shared.catalogue)
+			.environment(\.listImageSize, listImageSize)
 			.tint(.appAccent)
 			.fontDesign(.monospaced)
 			.scrollEdgeEffectStyle(.soft, for: .all)

@@ -1,63 +1,22 @@
 import Foundation
-import FuzzyMatch
 
 /// Fuzzy search across a device's name, year, chip, model numbers, family and model identifier.
 nonisolated enum DeviceSearch {
-	private static let fuzzyMatcher = FuzzyMatcher(
-		config: MatchConfig(
-			minScore: 0.45,
-			algorithm: .editDistance()
-		)
-	)
-
-	/// Literal prefix/substring matching for short or numeric tokens (years, model numbers, chip numbers, identifiers)
-	/// so "2024" doesn't match "2023" and "M4" doesn't match "M3".
-	private static let exactMatcher = FuzzyMatcher(
-		config: MatchConfig(
-			minScore: 0.3,
-			algorithm: .editDistance(
-				EditDistanceConfig(
-					maxEditDistance: 0,
-					longQueryMaxEditDistance: 0,
-					acronymWeight: 0,
-					isSubsequenceMatchingEnabled: false
-				)
-			)
-		)
-	)
-
 	private struct Field {
 		let value: String
 		let weight: Double
 	}
 
-	private struct PreparedToken {
-		let query: FuzzyQuery
-		let isExact: Bool
-	}
-
 	/// Scores every matching device against `searchText`, or returns `nil` when the query is blank.
 	static func scores(for devices: [Device], query searchText: String, in catalogue: Catalogue) -> [String: Double]? {
-		let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-		guard !trimmed.isEmpty else { return nil }
+		guard let plan = FuzzyTextSearch.PreparedQuery(searchText) else { return nil }
 
-		let rawTokens = trimmed.split(whereSeparator: \.isWhitespace).map(String.init)
-		let preparedTokens = rawTokens.map(prepare)
-		let fullQuery = rawTokens.count > 1 ? prepare(trimmed) : nil
-
-		var fuzzyBuffer = fuzzyMatcher.makeBuffer()
-		var exactBuffer = exactMatcher.makeBuffer()
+		var buffers = FuzzyTextSearch.Buffers()
 		var results: [String: Double] = [:]
 
 		for device in devices {
 			let fields = searchableFields(for: device, in: catalogue)
-			guard let score = score(
-				fields: fields,
-				tokens: preparedTokens,
-				fullQuery: fullQuery,
-				fuzzyBuffer: &fuzzyBuffer,
-				exactBuffer: &exactBuffer
-			) else {
+			guard let score = score(fields: fields, plan: plan, buffers: &buffers) else {
 				continue
 			}
 			results[device.id] = score
@@ -66,40 +25,22 @@ nonisolated enum DeviceSearch {
 		return results
 	}
 
-	private static func prepare(_ text: String) -> PreparedToken {
-		let isExact = text.count <= 2 || text.contains(where: \.isNumber)
-		let matcher = isExact ? exactMatcher : fuzzyMatcher
-		return PreparedToken(query: matcher.prepare(text), isExact: isExact)
-	}
-
 	private static func score(
 		fields: [Field],
-		tokens: [PreparedToken],
-		fullQuery: PreparedToken?,
-		fuzzyBuffer: inout ScoringBuffer,
-		exactBuffer: inout ScoringBuffer
+		plan: FuzzyTextSearch.PreparedQuery,
+		buffers: inout FuzzyTextSearch.Buffers
 	) -> Double? {
 		var total = 0.0
-		for token in tokens {
-			guard let best = bestFieldScore(
-				for: token,
-				in: fields,
-				fuzzyBuffer: &fuzzyBuffer,
-				exactBuffer: &exactBuffer
-			) else {
+		for token in plan.tokens {
+			guard let best = bestFieldScore(for: token, in: fields, buffers: &buffers) else {
 				return nil
 			}
 			total += best
 		}
 
-		let average = total / Double(tokens.count)
-		guard let fullQuery,
-		      let fullScore = bestFieldScore(
-		      	for: fullQuery,
-		      	in: fields,
-		      	fuzzyBuffer: &fuzzyBuffer,
-		      	exactBuffer: &exactBuffer
-		      )
+		let average = total / Double(plan.tokens.count)
+		guard let fullQuery = plan.fullQuery,
+		      let fullScore = bestFieldScore(for: fullQuery, in: fields, buffers: &buffers)
 		else {
 			return average
 		}
@@ -107,20 +48,14 @@ nonisolated enum DeviceSearch {
 	}
 
 	private static func bestFieldScore(
-		for token: PreparedToken,
+		for token: FuzzyTextSearch.PreparedToken,
 		in fields: [Field],
-		fuzzyBuffer: inout ScoringBuffer,
-		exactBuffer: inout ScoringBuffer
+		buffers: inout FuzzyTextSearch.Buffers
 	) -> Double? {
 		var best: Double?
 		for field in fields {
-			let match: ScoredMatch? = if token.isExact {
-				exactMatcher.score(field.value, against: token.query, buffer: &exactBuffer)
-			} else {
-				fuzzyMatcher.score(field.value, against: token.query, buffer: &fuzzyBuffer)
-			}
-			if let match {
-				let weighted = match.score * field.weight
+			if let rawScore = token.score(in: field.value, kind: .structured, buffers: &buffers) {
+				let weighted = rawScore * field.weight
 				if best.map({ weighted > $0 }) ?? true {
 					best = weighted
 				}

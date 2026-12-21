@@ -319,39 +319,6 @@ extension CatalogueImage where Placeholder == CatalogueImagePlaceholder {
 	}
 }
 
-/// A light sweep across a soft shape, for a photo that's on its way.
-struct CatalogueImagePlaceholder: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-	var body: some View {
-		RoundedRectangle(cornerRadius: 12, style: .continuous)
-			.fill(.quaternary.opacity(0.5))
-			.overlay {
-				if !reduceMotion {
-					TimelineView(.animation) { context in
-						let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6
-						GeometryReader { proxy in
-							LinearGradient(
-								colors: [.clear, .primary.opacity(0.08), .clear],
-								startPoint: .leading,
-								endPoint: .trailing
-							)
-							.frame(width: proxy.size.width * 0.6)
-							.offset(x: (proxy.size.width * 1.6) * phase - proxy.size.width * 0.6)
-						}
-					}
-					.clipShape(.rect(cornerRadius: 12, style: .continuous))
-				}
-			}
-			.overlay {
-				Image(systemName: "photo")
-					.font(.title3)
-					.foregroundStyle(.tertiary)
-			}
-			.accessibilityLabel("Loading photo")
-	}
-}
-
 extension Image {
 	/// A catalogue photo for places that draw once and can't wait, such as Siri's cards. Falls back to the app's asset catalogue.
 	init(catalogueAsset asset: String, dark: Bool = false) {

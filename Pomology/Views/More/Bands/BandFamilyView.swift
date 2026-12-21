@@ -1,4 +1,3 @@
-import Defaults
 import SwiftUI
 
 /// One band family's page: its heading, then a card for every colour.
@@ -10,82 +9,14 @@ struct BandFamilyView: View {
 	@State private var selected: Band?
 
 	var body: some View {
+		let bands = part.bands
+		let cardBands = bands.compactMap { band in band.card.map { (band: band, card: $0) } }
+		let store = bands.filter { $0.card == nil }
 		VStack(alignment: .leading, spacing: 30) {
-			VStack(alignment: .leading, spacing: 12) {
-				HStack(spacing: 10) {
-					MakerLogo(maker: chart.maker, height: 20)
-					if let wordmark = chart.wordmark {
-						Text(wordmark).font(.subheadline.weight(.medium))
-					}
-				}
-				Text(part.name)
-					.font(.largeTitle.bold())
-					.accessibilityAddTraits(.isHeader)
-				if let section = chart.section {
-					Text(section)
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-				}
-				Text(chart.description)
-					.fontDesign(.serif)
-					.lineSpacing(4)
-					.textSelection(.enabled)
-				ForEach(chart.notes, id: \.self) { note in
-					Text(note)
-						.fontDesign(.serif)
-						.foregroundStyle(.secondary)
-						.textSelection(.enabled)
-				}
-				if let sizes = chart.caseSizes {
-					Label(sizeText(sizes), systemImage: "applewatch")
-						.font(.subheadline.monospaced())
-						.foregroundStyle(.secondary)
-				}
-			}
-
-			let bands = part.bands
-			BandGridFade { columns in
-				LazyVGrid(columns: columns, spacing: 16) {
-					ForEach(bands) { band in
-						if let card = band.card {
-							button(for: band) {
-								BandCardView(band: card)
-									.overlay(alignment: .topTrailing) {
-										BandMarks(band: band)
-									}
-							}
-						}
-					}
-				}
-			}
-
-			let store = bands.filter { $0.card == nil }
+			BandFamilyHeader(name: part.name, chart: chart)
+			BandFamilyGrid(items: cardBands) { selected = $0 }
 			if !store.isEmpty {
-				VStack(alignment: .leading, spacing: 14) {
-					Text("Also From Apple's Store")
-						.font(.title2.bold())
-						.accessibilityAddTraits(.isHeader)
-					BandGridFade { columns in
-						LazyVGrid(columns: columns, spacing: 16) {
-							ForEach(store) { band in
-								button(for: band) {
-									VStack(spacing: 6) {
-										BandPhoto(asset: band.image)
-											.aspectRatio(1, contentMode: .fit)
-											.overlay(alignment: .topTrailing) {
-												BandMarks(band: band)
-											}
-										Text(band.name)
-											.font(.subheadline)
-											.multilineTextAlignment(.center)
-									}
-									.contentShape(.rect)
-									.accessibilityElement(children: .combine)
-								}
-							}
-						}
-					}
-				}
+				BandStoreSection(bands: store) { selected = $0 }
 			}
 		}
 		.toolbar {
@@ -106,16 +37,105 @@ struct BandFamilyView: View {
 			browser.setSheet(newValue, on: "\(scope)/part.\(part.id)")
 		}
 	}
+}
 
-	/// A card that opens its band's sheet.
-	private func button(for band: Band, @ViewBuilder label: () -> some View) -> some View {
-		Button {
-			selected = band
-		} label: {
-			label()
+private struct BandFamilyHeader: View {
+	let name: String
+	let chart: BandChart
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 12) {
+			HStack(spacing: 10) {
+				MakerLogo(maker: chart.maker, height: 20)
+				if let wordmark = chart.wordmark {
+					Text(wordmark).font(.subheadline.weight(.medium))
+				}
+			}
+			Text(name)
+				.font(.largeTitle.bold())
+				.accessibilityAddTraits(.isHeader)
+			if let section = chart.section {
+				Text(section)
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
+			}
+			Text(chart.description)
+				.fontDesign(.serif)
+				.lineSpacing(4)
+				.textSelection(.enabled)
+			ForEach(chart.notes, id: \.self) { note in
+				Text(note)
+					.fontDesign(.serif)
+					.foregroundStyle(.secondary)
+					.textSelection(.enabled)
+			}
+			if let sizes = chart.caseSizes {
+				Label(sizeText(sizes), systemImage: "applewatch")
+					.font(.subheadline.monospaced())
+					.foregroundStyle(.secondary)
+			}
 		}
-		.buttonStyle(.plain)
-		.contextMenu { BandActions(band: band) }
+	}
+}
+
+private struct BandFamilyGrid: View {
+	let items: [(band: Band, card: ChartBand)]
+	let onSelect: (Band) -> Void
+
+	var body: some View {
+		BandGridFade { columns in
+			LazyVGrid(columns: columns, spacing: 16) {
+				ForEach(items, id: \.band.id) { item in
+					Button {
+						onSelect(item.band)
+					} label: {
+						BandCardView(band: item.card)
+							.overlay(alignment: .topTrailing) {
+								BandMarks(band: item.band)
+							}
+					}
+					.buttonStyle(.plain)
+					.contextMenu { BandActions(band: item.band) }
+				}
+			}
+		}
+	}
+}
+
+private struct BandStoreSection: View {
+	let bands: [Band]
+	let onSelect: (Band) -> Void
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 14) {
+			Text("Also From Apple's Store")
+				.font(.title2.bold())
+				.accessibilityAddTraits(.isHeader)
+			BandGridFade { columns in
+				LazyVGrid(columns: columns, spacing: 16) {
+					ForEach(bands) { band in
+						Button {
+							onSelect(band)
+						} label: {
+							VStack(spacing: 6) {
+								BandPhoto(asset: band.image)
+									.aspectRatio(1, contentMode: .fit)
+									.overlay(alignment: .topTrailing) {
+										BandMarks(band: band)
+									}
+								Text(band.name)
+									.font(.subheadline)
+									.multilineTextAlignment(.center)
+							}
+							.contentShape(.rect)
+							.accessibilityElement(children: .combine)
+						}
+						.buttonStyle(.plain)
+						.contextMenu { BandActions(band: band) }
+					}
+				}
+			}
+		}
 	}
 }
 

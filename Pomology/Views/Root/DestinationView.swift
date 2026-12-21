@@ -1,0 +1,91 @@
+import SwiftUI
+
+struct DestinationView: View {
+	@Environment(\.catalogue) private var catalogue
+	let route: Route
+
+	var body: some View {
+		switch route {
+			case let .device(id):
+				deviceView(id)
+			case let .part(id):
+				partView(id)
+			case let .system(id):
+				systemView(id)
+			case .settings:
+				SettingsView()
+			case .about:
+				AboutView()
+			case .events:
+				EventsView()
+			case let .event(id):
+				eventView(id)
+			case .betas:
+				BetasView()
+			case let .betaTimeline(id):
+				betaTimelineView(id)
+			case .glossary:
+				GlossaryView()
+			case let .glossaryTerm(id):
+				glossaryTermView(id)
+			case .leadership:
+				LeadershipView()
+			case let .leader(id):
+				leaderView(id)
+			case .wallpapers:
+				WallpapersView()
+			case .search:
+				SearchView()
+			case .utilities:
+				UtilitiesView()
+			case let .utility(kind):
+				UtilityView(kind: kind)
+			case let .kind(kind):
+				AccessoryCategoryView(kind: kind)
+		}
+	}
+
+	@ViewBuilder private func deviceView(_ id: String) -> some View {
+		if let device = catalogue.device(id) {
+			DeviceView(device: device).showsDeviceForCommands(device)
+		} else {
+			missing
+		}
+	}
+
+	@ViewBuilder private func partView(_ id: String) -> some View {
+		if let part = catalogue.parts[id] { PartView(part: part) } else { missing }
+	}
+
+	@ViewBuilder private func systemView(_ id: String) -> some View {
+		if let system = catalogue.system(id) { SystemView(system: system) } else { missing }
+	}
+
+	@ViewBuilder private func eventView(_ id: String) -> some View {
+		if let event = catalogue.event(id) {
+			EventView(event: event)
+		} else if let event = catalogue.confirmedEvent(id) {
+			ConfirmedEventView(event: event)
+		} else if let event = catalogue.upcomingEvent(id) {
+			UpcomingEventView(event: event)
+		} else {
+			missing
+		}
+	}
+
+	@ViewBuilder private func betaTimelineView(_ id: String) -> some View {
+		if let timeline = catalogue.betaTimeline(id) { BetaTimelineView(timeline: timeline) } else { missing }
+	}
+
+	@ViewBuilder private func glossaryTermView(_ id: String) -> some View {
+		if let term = catalogue.glossaryTerm(id) { GlossaryTermView(term: term) } else { missing }
+	}
+
+	@ViewBuilder private func leaderView(_ id: String) -> some View {
+		if let leader = catalogue.leader(id) { LeaderView(leader: leader) } else { missing }
+	}
+
+	private var missing: some View {
+		ContentUnavailableView("Not in the Catalogue", systemImage: "questionmark")
+	}
+}

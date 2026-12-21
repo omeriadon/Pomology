@@ -1,0 +1,30 @@
+import Defaults
+import SwiftUI
+
+struct CompareOptionsMenu: View {
+	@Environment(Browser.self) private var browser
+	@Default(.differencesOnly) private var differencesOnly
+	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.highlightsBetter) private var highlightsBetter
+	let category: DeviceCategory
+
+	var body: some View {
+		Menu("Options", systemImage: "ellipsis") {
+			Toggle("Only Show Differences", isOn: $differencesOnly)
+			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
+			Toggle("Highlight Better Values", isOn: $highlightsBetter)
+			if !browser.comparedIDs(for: category).isEmpty {
+				Divider()
+				Button("Clear Comparison", systemImage: "xmark", role: .destructive) {
+					browser.clearCompared(for: category)
+				}
+			}
+		}
+		#if os(iOS)
+		.menuActionDismissBehavior(.disabled)
+		#endif
+		.haptic(.selection, trigger: differencesOnly)
+		.haptic(.selection, trigger: showsAdvanced)
+		.haptic(.selection, trigger: highlightsBetter)
+	}
+}

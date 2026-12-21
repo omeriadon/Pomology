@@ -16,21 +16,20 @@ struct RouteLink<Label: View>: View {
 	@ViewBuilder var label: () -> Label
 
 	var body: some View {
-		Group {
-			if replacesDetail {
-				Button {
-					browser.open(route, in: catalogue)
-				} label: {
-					label()
-				}
-				.buttonStyle(.plain)
-			} else {
-				NavigationLink(value: route) {
-					label()
-				}
-				.buttonStyle(.plain)
+		link
+			.buttonStyle(.plain)
+			.listRowInsets(insets)
+	}
+
+	@ViewBuilder private var link: some View {
+		if replacesDetail {
+			Button {
+				browser.open(route, in: catalogue)
+			} label: {
+				label()
 			}
+		} else {
+			NavigationLink(value: route, label: label)
 		}
-		.listRowInsets(insets)
 	}
 }

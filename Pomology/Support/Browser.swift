@@ -19,6 +19,10 @@ nonisolated enum Route: Hashable, Codable {
 	case glossary
 	/// One glossary term, with its definition on its own page.
 	case glossaryTerm(String)
+	/// Apple's executive team, Board of Directors and reporting hierarchy.
+	case leadership
+	/// One Apple executive or Board of Directors member.
+	case leader(String)
 	/// Search across the whole catalogue.
 	case search
 	/// Stock wallpapers for devices and operating systems.
@@ -46,6 +50,8 @@ extension Route {
 			case let .betaTimeline(id): "betas.\(id)"
 			case .glossary: "root.glossary"
 			case let .glossaryTerm(id): "glossary.\(id)"
+			case .leadership: "root.leadership"
+			case let .leader(id): "leader.\(id)"
 			case .wallpapers: "root.wallpapers"
 			case .search: "root.search"
 			case .utilities: "root.utilities"
@@ -85,7 +91,7 @@ nonisolated struct OpenSheet: Codable, Hashable {
 
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
-	case devices, software, chips, collection, events, betas, settings, about, glossary, wallpapers, utilities
+	case devices, software, chips, collection, events, betas, settings, about, glossary, leadership, wallpapers, utilities
 	/// The bar's own button on the left. It's always there, so it can't be pinned and isn't listed in All.
 	case search
 	case accessory(Part.Kind)
@@ -104,6 +110,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .settings: "settings"
 			case .about: "about"
 			case .glossary: "glossary"
+			case .leadership: "leadership"
 			case .wallpapers: "wallpapers"
 			case .utilities: "utilities"
 			case .search: "search"
@@ -112,7 +119,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .wallpapers, .utilities, .search].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .leadership, .wallpapers, .utilities, .search].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -135,6 +142,7 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case events
 	case betas
 	case glossary
+	case leadership
 	case wallpapers
 	case search
 	case more
@@ -178,6 +186,9 @@ final class Browser {
 
 	/// Goes up each time something asks for the Search field to start typing. Not saved.
 	var searchFocusRequests = 0
+
+	/// Goes up each time something asks Search to run immediately without waiting for debounce. Not saved.
+	var searchSubmitRequests = 0
 
 	/// Which list the Collection screen shows.
 	var collectionSection = Browser.restored.collection {
@@ -519,6 +530,8 @@ final class Browser {
 				return .betas
 			case .glossary:
 				return .glossary
+			case .leadership:
+				return .leadership
 			case .wallpapers:
 				return .wallpapers
 			case .search:
@@ -543,9 +556,9 @@ final class Browser {
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.wallpapers, .wallpapers), (.search, .search):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.wallpapers, .wallpapers), (.search, .search):
 				return true
 			default:
 				return false
@@ -590,6 +603,12 @@ final class Browser {
 			case .glossary, .glossaryTerm:
 				#if os(macOS)
 					return current == .glossary ? nil : .glossary
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .leadership, .leader:
+				#if os(macOS)
+					return current == .leadership ? nil : .leadership
 				#else
 					return current == .more ? nil : .more
 				#endif

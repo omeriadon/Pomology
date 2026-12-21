@@ -7,13 +7,12 @@ struct GlossaryView: View {
 
 	private var tokens: [String] { query.split(separator: " ").map(String.init) }
 
-	/// The pages with only the terms that match every word of the search.
+	/// The pages with only the terms that match the search.
 	private var pages: [GlossaryPage] {
 		guard !tokens.isEmpty else { return catalogue.glossary }
 		return catalogue.glossary.compactMap { page in
-			let terms = page.terms.filter { term in
-				let text = [term.term, term.aka ?? "", term.definition].joined(separator: " ")
-				return tokens.allSatisfy { text.localizedStandardContains($0) }
+			let terms = FuzzyTextSearch.filter(page.terms, query: query) { term in
+				[term.term, term.aka ?? "", term.definition]
 			}
 			return terms.isEmpty ? nil : GlossaryPage(id: page.id, letter: page.letter, terms: terms)
 		}

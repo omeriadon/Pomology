@@ -9,7 +9,6 @@ struct ColourBrowserView: View {
 	@State private var selectedShade: ShadeFamily?
 	@State private var selectedCategories: Set<DeviceCategory> = []
 	@State private var search = ""
-	@State private var expandedFinishes: Set<String> = []
 
 	var body: some View {
 		Group {
@@ -33,56 +32,16 @@ struct ColourBrowserView: View {
 		let sections = index.sections(shade: selectedShade, categories: selectedCategories, query: search)
 		let totalVisibleFinishes = sections.reduce(0) { $0 + $1.finishes.count }
 
-		return List {
-			Section {
-				shadeFilterBar(shades: availableShades)
-			}
-			.listRowBackground(Color.clear)
-			.listRowSeparator(.hidden)
-			.listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
-
-			ForEach(sections) { section in
-				Section {
-					ForEach(section.finishes) { finish in
-						let entries = DeviceEntry.rows(
-							for: finish.devices,
-							combine: combineVariants,
-							currentDeviceID: catalogue.currentDevice?.id
-						)
-						let isExpanded = expandedFinishes.contains(finish.id)
-							|| finish.matchesByDevice
-							|| totalVisibleFinishes == 1
-
-						FinishSwatchRow(
-							finish: finish,
-							deviceCount: entries.count,
-							isExpanded: isExpanded
-						) {
-							toggle(finish.id)
-						}
-
-						if isExpanded {
-							ForEach(entries) { entry in
-								DeviceListRow(entry: entry)
-									.padding(.leading, 12)
-							}
-						}
-					}
-				} header: {
-					HStack(spacing: 8) {
-						SwatchDot(hex: section.shade.representativeHex, size: 11)
-						Text(section.shade.title)
-						Spacer(minLength: 0)
-						Text("\(section.finishes.count)")
-							.font(.subheadline.monospacedDigit())
-							.foregroundStyle(.secondary)
-					}
-				}
-			}
-		}
+		return ColourBrowserList(
+			availableShades: availableShades,
+			sections: sections,
+			combineVariants: combineVariants,
+			currentDeviceID: catalogue.currentDevice?.id,
+			totalVisibleFinishes: totalVisibleFinishes,
+			selectedShade: $selectedShade
+		)
 		.animation(.snappy, value: selectedShade)
 		.animation(.snappy, value: selectedCategories)
-		.animation(.snappy, value: expandedFinishes)
 		.onChange(of: selectedCategories) { _, newCategories in
 			guard let selectedShade else { return }
 			if !index.availableShades(for: newCategories).contains(selectedShade) {
@@ -91,21 +50,12 @@ struct ColourBrowserView: View {
 		}
 		.overlay {
 			if sections.isEmpty {
-				if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-					ContentUnavailableView.search(text: search)
-				} else {
-					ContentUnavailableView {
-						Label("No Colours", systemImage: UtilityKind.colourBrowser.symbol)
-					} description: {
-						Text("Nothing matches the current filters.")
-					} actions: {
-						if selectedShade != nil || !selectedCategories.isEmpty {
-							Button("Clear Filters") {
-								selectedShade = nil
-								selectedCategories = []
-							}
-						}
-					}
+				ColourEmptyOverlay(
+					search: search,
+					hasFilters: selectedShade != nil || !selectedCategories.isEmpty
+				) {
+					selectedShade = nil
+					selectedCategories = []
 				}
 			}
 		}
@@ -122,8 +72,55 @@ struct ColourBrowserView: View {
 			}
 		}
 	}
+}
 
-	private func shadeFilterBar(shades: [ShadeFamily]) -> some View {
+/// Holds `expandedFinishes` separately so toggling one finish never re-runs `index.sections(...)` across all colours.
+private struct ColourBrowserList: View {
+	let availableShades: [ShadeFamily]
+	let sections: [ShadeSection]
+	let combineVariants: Bool
+	let currentDeviceID: String?
+	let totalVisibleFinishes: Int
+	@Binding var selectedShade: ShadeFamily?
+	@State private var expandedFinishes: Set<String> = []
+
+	var body: some View {
+		List {
+			Section {
+				ColourShadeFilterBar(shades: availableShades, selectedShade: $selectedShade)
+			}
+			.listRowBackground(Color.clear)
+			.listRowSeparator(.hidden)
+			.listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+
+			ForEach(sections) { section in
+				ColourShadeSection(
+					section: section,
+					combineVariants: combineVariants,
+					currentDeviceID: currentDeviceID,
+					totalVisibleFinishes: totalVisibleFinishes,
+					expandedFinishes: expandedFinishes,
+					toggle: toggle
+				)
+			}
+		}
+		.animation(.snappy, value: expandedFinishes)
+	}
+
+	private func toggle(_ id: String) {
+		if expandedFinishes.contains(id) {
+			expandedFinishes.remove(id)
+		} else {
+			expandedFinishes.insert(id)
+		}
+	}
+}
+
+private struct ColourShadeFilterBar: View {
+	let shades: [ShadeFamily]
+	@Binding var selectedShade: ShadeFamily?
+
+	var body: some View {
 		ScrollView(.horizontal, showsIndicators: false) {
 			HStack(spacing: 8) {
 				shadeChip("All", hex: nil, isSelected: selectedShade == nil) {
@@ -161,12 +158,78 @@ struct ColourBrowserView: View {
 		.buttonStyle(.plain)
 		.accessibilityAddTraits(isSelected ? [.isSelected] : [])
 	}
+}
 
-	private func toggle(_ id: String) {
-		if expandedFinishes.contains(id) {
-			expandedFinishes.remove(id)
+private struct ColourShadeSection: View {
+	let section: ShadeSection
+	let combineVariants: Bool
+	let currentDeviceID: String?
+	let totalVisibleFinishes: Int
+	let expandedFinishes: Set<String>
+	let toggle: (String) -> Void
+
+	var body: some View {
+		Section {
+			ForEach(section.finishes) { finish in
+				finishRows(finish)
+			}
+		} header: {
+			HStack(spacing: 8) {
+				SwatchDot(hex: section.shade.representativeHex, size: 11)
+				Text(section.shade.title)
+				Spacer(minLength: 0)
+				Text("\(section.finishes.count)")
+					.font(.subheadline.monospacedDigit())
+					.foregroundStyle(.secondary)
+			}
+		}
+	}
+
+	@ViewBuilder private func finishRows(_ finish: FinishGroup) -> some View {
+		let entries = DeviceEntry.rows(
+			for: finish.devices,
+			combine: combineVariants,
+			currentDeviceID: currentDeviceID
+		)
+		let isExpanded = expandedFinishes.contains(finish.id)
+			|| finish.matchesByDevice
+			|| totalVisibleFinishes == 1
+
+		FinishSwatchRow(
+			finish: finish,
+			deviceCount: entries.count,
+			isExpanded: isExpanded
+		) {
+			toggle(finish.id)
+		}
+
+		if isExpanded {
+			ForEach(entries) { entry in
+				DeviceListRow(entry: entry)
+					.padding(.leading, 12)
+			}
+		}
+	}
+}
+
+private struct ColourEmptyOverlay: View {
+	let search: String
+	let hasFilters: Bool
+	let clearFilters: () -> Void
+
+	var body: some View {
+		if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+			ContentUnavailableView.search(text: search)
 		} else {
-			expandedFinishes.insert(id)
+			ContentUnavailableView {
+				Label("No Colours", systemImage: UtilityKind.colourBrowser.symbol)
+			} description: {
+				Text("Nothing matches the current filters.")
+			} actions: {
+				if hasFilters {
+					Button("Clear Filters", action: clearFilters)
+				}
+			}
 		}
 	}
 }
@@ -181,67 +244,61 @@ private struct FinishSwatchRow: View {
 		deviceCount == 1 ? "1 device" : "\(deviceCount) devices"
 	}
 
+	private var accessibilityLabelText: String {
+		"\(finish.name), \(finish.swatch.hexString), \(countText)"
+	}
+
+	private var accessibilityValueText: String {
+		isExpanded ? "Expanded" : "Collapsed"
+	}
+
+	private var chevronRotation: Angle {
+		.degrees(isExpanded ? 90 : 0)
+	}
+
 	var body: some View {
 		Button(action: toggle) {
-			HStack(spacing: 14) {
-				SwatchDot(hex: finish.swatch.hex, size: 36)
-
-				VStack(alignment: .leading, spacing: 2) {
-					Text(finish.name)
-						.font(.headline)
-						.lineLimit(2)
-					HStack(spacing: 6) {
-						Text(finish.swatch.hexString)
-							.font(.caption.monospaced())
-						Text("·")
-						Text(countText)
-							.font(.caption)
-					}
-					.foregroundStyle(.secondary)
-				}
-
-				Spacer(minLength: 8)
-
-				Image(systemName: "chevron.right")
-					.font(.footnote.weight(.semibold))
-					.foregroundStyle(.tertiary)
-					.rotationEffect(.degrees(isExpanded ? 90 : 0))
-			}
-			.frame(maxWidth: .infinity, alignment: .leading)
-			.contentShape(.rect)
-			.padding(.vertical, 2)
+			rowContent
 		}
 		.buttonStyle(.plain)
 		.accessibilityElement(children: .ignore)
-		.accessibilityLabel("\(finish.name), \(finish.swatch.hexString), \(countText)")
-		.accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+		.accessibilityLabel(accessibilityLabelText)
+		.accessibilityValue(accessibilityValueText)
 		.accessibilityHint("Shows the devices available in this finish.")
 	}
-}
 
-private struct SwatchDot: View {
-	let hex: UInt32
-	let size: CGFloat
-
-	var body: some View {
-		Circle()
-			.fill(Color(hex: hex).gradient)
-			.frame(width: size, height: size)
-			.overlay {
-				Circle()
-					.strokeBorder(.primary.opacity(0.16), lineWidth: size >= 24 ? 1 : 0.75)
-			}
-			.accessibilityHidden(true)
+	private var rowContent: some View {
+		HStack(spacing: 14) {
+			SwatchDot(hex: finish.swatch.hex, size: 36)
+			details
+			Spacer(minLength: 8)
+			chevron
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.contentShape(.rect)
+		.padding(.vertical, 2)
 	}
-}
 
-private extension Color {
-	init(hex: UInt32) {
-		self.init(
-			.sRGB,
-			red: Double((hex >> 16) & 0xFF) / 255,
-			green: Double((hex >> 8) & 0xFF) / 255,
-			blue: Double(hex & 0xFF) / 255
-		)
+	private var details: some View {
+		VStack(alignment: .leading, spacing: 2) {
+			Text(finish.name)
+				.font(.headline)
+				.lineLimit(2)
+			HStack(spacing: 6) {
+				Text(finish.swatch.hexString)
+					.font(.caption.monospaced())
+				Text("·")
+				Text(countText)
+					.font(.caption)
+			}
+			.foregroundStyle(.secondary)
+		}
+	}
+
+	private var chevron: some View {
+		Image(systemName: "chevron.right")
+			.font(.footnote.weight(.semibold))
+			.foregroundStyle(.tertiary)
+			.rotationEffect(chevronRotation)
 	}
 }

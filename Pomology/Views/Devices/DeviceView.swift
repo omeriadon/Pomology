@@ -4,8 +4,6 @@ import SwiftUI
 
 struct DeviceView: View {
 	static let pageSpace = "devicePage"
-	/// Shown by the status tag's history rather than in the header.
-	private static let statusHistoryKeys: Set<String> = ["announced", "released", "discontinued", "serviceStatus", "productAnnounced", "productReleased", "productDiscontinued"]
 
 	struct Section: Identifiable, Hashable {
 		let id: String
@@ -13,12 +11,10 @@ struct DeviceView: View {
 		let symbol: String
 	}
 
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(\.catalogue) private var catalogue
 	@Environment(Browser.self) private var browser
 	@Environment(\.screenScope) private var scope
 	@Namespace private var art
-	@Environment(SavedLibrary.self) private var saved
 	@Default(.showsRail) private var showsRail
 	@Default(.showsWikipedia) private var showsWikipedia
 	@Default(.units) private var units
@@ -48,61 +44,38 @@ struct DeviceView: View {
 	var body: some View {
 		let shown = activeDevice
 		let sections = visibleSections(for: shown)
-		ScrollViewReader { page in
-			ScrollView {
-				// Not lazy: making each section as it came into view made scrolling stutter.
-				VStack(alignment: .leading, spacing: 40) {
-					ForEach(sections) { section in
-						content(for: section, of: shown)
-							.id(section.id)
-					}
-				}
-				.scrollTargetLayout()
-				.padding(.bottom)
-			}
-			.scrollPosition(id: Binding { scroll.section } set: { scroll.section = $0 }, anchor: .top)
-			.detailHeaderScroll()
-			.overlay(alignment: .trailing) {
-				if showsRail {
-					DevicePageRail(scroll: scroll, page: shown.id, sections: sections) { id in
-						// Scrolls even when the section is already current but partly scrolled past.
-						withAnimation(reduceMotion ? nil : .snappy) {
-							page.scrollTo(id, anchor: .top)
-							scroll.section = id
-						}
-					}
-				}
-			}
-			.overlay {
-				DevicePageFinishes(
-					scroll: scroll,
-					isOpen: picksFinish,
-					finishes: shown.finishes,
-					selectedID: shownFinish(of: shown)?.id,
-					choose: { shownFinishID.wrappedValue = $0.id },
-					close: { picksFinish = false }
-				)
-			}
-			.onScrollPhaseChange { _, phase in
-				if phase != .idle { picksFinish = false }
-			}
-			.haptic(.selection, trigger: shownFinish(of: shown)?.id, on: shown.id)
-			.coordinateSpace(name: Self.pageSpace)
-			// The page stays and takes on the next device, which is much quicker than making another.
-			.onChange(of: device.id) {
-				selectedVariantID = nil
-				picksFinish = false
-				owningDevice = nil
-				sharingDevice = nil
-				scroll.section = nil
-				page.scrollTo("top", anchor: .top)
-			}
-			.onChange(of: selectedVariantID) {
-				owningDevice = nil
-				sharingDevice = nil
-			}
+		DevicePageScrollView(
+			deviceID: device.id,
+			shown: shown,
+			sections: sections,
+			showsRail: showsRail,
+			showsWikipedia: showsWikipedia,
+			art: art,
+			scroll: scroll,
+			finish: shownFinish(of: shown),
+			picksFinish: $picksFinish,
+			chooseFinish: { shownFinishID.wrappedValue = $0.id }
+		)
+		// The page stays and takes on the next device, which is much quicker than making another.
+		.onChange(of: device.id) {
+			selectedVariantID = nil
+			picksFinish = false
+			owningDevice = nil
+			sharingDevice = nil
 		}
-		.toolbar { actions(for: shown) }
+		.onChange(of: selectedVariantID) {
+			owningDevice = nil
+			sharingDevice = nil
+		}
+		.toolbar {
+			DevicePageToolbar(
+				shown: shown,
+				selectedVariantID: $selectedVariantID,
+				owningDevice: $owningDevice,
+				sharingDevice: $sharingDevice,
+				picksFinish: $picksFinish
+			)
+		}
 		// Lets Siri resolve "this" and "how heavy is it" to the device on screen.
 		.appEntityIdentifier(EntityIdentifier(for: DeviceEntity.self, identifier: shown.id))
 		.sheet(item: $owningDevice) { device in
@@ -172,13 +145,103 @@ struct DeviceView: View {
 		}
 		return result
 	}
+}
 
-	@ViewBuilder private func content(for section: Section, of shown: Device) -> some View {
+private struct DevicePageScrollView: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	let deviceID: String
+	let shown: Device
+	let sections: [DeviceView.Section]
+	let showsRail: Bool
+	let showsWikipedia: Bool
+	let art: Namespace.ID
+	let scroll: DevicePageScroll
+	let finish: Finish?
+	@Binding var picksFinish: Bool
+	let chooseFinish: (Finish) -> Void
+
+	var body: some View {
+		ScrollViewReader { page in
+			ScrollView {
+				// Not lazy: making each section as it came into view made scrolling stutter.
+				VStack(alignment: .leading, spacing: 40) {
+					ForEach(sections) { section in
+						DevicePageSection(
+							section: section,
+							shown: shown,
+							showsRail: showsRail,
+							showsWikipedia: showsWikipedia,
+							art: art,
+							scroll: scroll,
+							finish: finish,
+							picksFinish: $picksFinish
+						)
+						.id(section.id)
+					}
+				}
+				.scrollTargetLayout()
+				.padding(.bottom)
+			}
+			.scrollPosition(id: Binding { scroll.section } set: { scroll.section = $0 }, anchor: .top)
+			.detailHeaderScroll()
+			.overlay(alignment: .trailing) {
+				if showsRail {
+					DevicePageRail(scroll: scroll, page: shown.id, sections: sections) { id in
+						// Scrolls even when the section is already current but partly scrolled past.
+						withAnimation(reduceMotion ? nil : .snappy) {
+							page.scrollTo(id, anchor: .top)
+							scroll.section = id
+						}
+					}
+				}
+			}
+			.overlay {
+				DevicePageFinishes(
+					scroll: scroll,
+					isOpen: picksFinish,
+					finishes: shown.finishes,
+					selectedID: finish?.id,
+					choose: chooseFinish,
+					close: { picksFinish = false }
+				)
+			}
+			.onScrollPhaseChange { _, phase in
+				if phase != .idle { picksFinish = false }
+			}
+			.haptic(.selection, trigger: finish?.id, on: shown.id)
+			.coordinateSpace(name: DeviceView.pageSpace)
+			.onChange(of: deviceID) {
+				scroll.section = nil
+				page.scrollTo("top", anchor: .top)
+			}
+		}
+	}
+}
+
+private struct DevicePageSection: View {
+	@Environment(\.catalogue) private var catalogue
+	let section: DeviceView.Section
+	let shown: Device
+	let showsRail: Bool
+	let showsWikipedia: Bool
+	let art: Namespace.ID
+	let scroll: DevicePageScroll
+	let finish: Finish?
+	@Binding var picksFinish: Bool
+
+	var body: some View {
 		switch section.id {
 			case "top":
-				header(for: shown)
+				DevicePageHeader(
+					shown: shown,
+					showsRail: showsRail,
+					art: art,
+					scroll: scroll,
+					finish: finish,
+					picksFinish: $picksFinish
+				)
 			case "whatChanged":
-				titled(section) {
+				titled {
 					VStack(alignment: .leading, spacing: 14) {
 						ForEach(shown.whatChanged, id: \.self) { change in
 							Label {
@@ -191,18 +254,18 @@ struct DeviceView: View {
 					.labelReservedIconWidth(26)
 				}
 			case "wallpapers":
-				column(alignment: .leading) {
-					WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
-				}
+				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
+					.devicePageColumn(alignment: .leading, showsRail: showsRail)
 			case "model":
-				column(alignment: .leading) {
-					ModelViewerCard(device: shown)
-						.id(shown.id)
-				}
+				ModelViewerCard(device: shown)
+					.id(shown.id)
+					.devicePageColumn(alignment: .leading, showsRail: showsRail)
 			case "about":
-				titled(section) { about(for: shown) }
+				titled {
+					DevicePageAbout(shown: shown, showsWikipedia: showsWikipedia)
+				}
 			default:
-				titled(section) {
+				titled {
 					SpecRows(
 						rows: catalogue.rows(for: shown).filter { $0.property.section == section.id },
 						collapsesAdvanced: true,
@@ -212,28 +275,31 @@ struct DeviceView: View {
 		}
 	}
 
-	private func titled(_ section: Section, @ViewBuilder content: () -> some View) -> some View {
-		column(alignment: .leading) {
-			VStack(alignment: .leading, spacing: 14) {
-				Label(section.title, systemImage: section.symbol)
-					.font(.title2.bold())
-					.accessibilityAddTraits(.isHeader)
-				content()
-			}
+	private func titled(@ViewBuilder content: () -> some View) -> some View {
+		VStack(alignment: .leading, spacing: 14) {
+			Label(section.title, systemImage: section.symbol)
+				.font(.title2.bold())
+				.accessibilityAddTraits(.isHeader)
+			content()
 		}
+		.devicePageColumn(alignment: .leading, showsRail: showsRail)
 	}
+}
 
-	private func column(alignment: Alignment, @ViewBuilder content: () -> some View) -> some View {
-		content()
-			.frame(maxWidth: 680, alignment: alignment)
-			.padding(.leading, 20)
-			.padding(.trailing, showsRail ? 50 : 20)
-			.frame(maxWidth: .infinity)
-	}
+private struct DevicePageHeader: View {
+	/// Shown by the status tag's history rather than in the header.
+	private static let statusHistoryKeys: Set<String> = ["announced", "released", "discontinued", "serviceStatus", "productAnnounced", "productReleased", "productDiscontinued"]
 
-	private func header(for shown: Device) -> some View {
+	@Environment(\.catalogue) private var catalogue
+	let shown: Device
+	let showsRail: Bool
+	let art: Namespace.ID
+	let scroll: DevicePageScroll
+	let finish: Finish?
+	@Binding var picksFinish: Bool
+
+	var body: some View {
 		VStack(spacing: 20) {
-			let finish = shownFinish(of: shown)
 			let hasChoice = shown.finishes.count > 1
 			DetailHeader(
 				hasRail: showsRail,
@@ -261,14 +327,18 @@ struct DeviceView: View {
 					}
 				}
 			}
-			column(alignment: .center) {
-				// The status tag opens their history, so these dates and the service status don't repeat here.
-				SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) })
-			}
+			// The status tag opens their history, so these dates and the service status don't repeat here.
+			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) })
+				.devicePageColumn(alignment: .center, showsRail: showsRail)
 		}
 	}
+}
 
-	private func about(for shown: Device) -> some View {
+private struct DevicePageAbout: View {
+	let shown: Device
+	let showsWikipedia: Bool
+
+	var body: some View {
 		VStack(alignment: .leading, spacing: 16) {
 			if let notes = shown.notes {
 				Text(notes).fontDesign(.serif)
@@ -285,10 +355,18 @@ struct DeviceView: View {
 			}
 		}
 	}
+}
 
-	// MARK: Toolbar
+private struct DevicePageToolbar: ToolbarContent {
+	@Environment(\.catalogue) private var catalogue
+	@Environment(SavedLibrary.self) private var saved
+	let shown: Device
+	@Binding var selectedVariantID: String?
+	@Binding var owningDevice: Device?
+	@Binding var sharingDevice: Device?
+	@Binding var picksFinish: Bool
 
-	@ToolbarContentBuilder private func actions(for shown: Device) -> some ToolbarContent {
+	var body: some ToolbarContent {
 		let currentDeviceID = catalogue.currentDevice?.id
 		let isCurrent = shown.id == currentDeviceID
 		let isBookmarked = saved.isBookmarked(shown)
@@ -361,6 +439,15 @@ struct DeviceView: View {
 			.help("Share this device")
 			.accessibilityLabel("Share \(shown.name)")
 		}
+	}
+}
+
+private extension View {
+	func devicePageColumn(alignment: Alignment, showsRail: Bool) -> some View {
+		frame(maxWidth: 680, alignment: alignment)
+			.padding(.leading, 20)
+			.padding(.trailing, showsRail ? 50 : 20)
+			.frame(maxWidth: .infinity)
 	}
 }
 

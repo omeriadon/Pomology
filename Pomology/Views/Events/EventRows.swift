@@ -15,17 +15,31 @@ struct EventTimelineRow: View {
 	let row: TimelineRow
 	let jump: (String) -> Void
 
-	var body: some View {
-		content
-			.frame(maxWidth: .infinity)
-			.padding(.trailing, Rail.width + Rail.gutter)
-			.overlay(alignment: .trailing) { rail }
-			.overlayPreferenceValue(CardAnchorKey.self) { cards in
-				arrows(to: cards)
-			}
+	private var hasEvents: Bool {
+		if case .events = row.kind { true } else { false }
 	}
 
-	@ViewBuilder private var content: some View {
+	var body: some View {
+		let base = EventTimelineRowContent(row: row)
+			.frame(maxWidth: .infinity)
+			.padding(.trailing, Rail.width + Rail.gutter)
+			.overlay(alignment: .trailing) { EventTimelineRail(row: row, hasEvents: hasEvents, jump: jump) }
+		if hasEvents {
+			base.overlayPreferenceValue(CardAnchorKey.self) { cards in
+				if !cards.isEmpty {
+					EventTimelineArrows(cards: cards)
+				}
+			}
+		} else {
+			base
+		}
+	}
+}
+
+private struct EventTimelineRowContent: View {
+	let row: TimelineRow
+
+	var body: some View {
 		switch row.kind {
 			case .year:
 				HStack(spacing: 14) {
@@ -87,12 +101,14 @@ struct EventTimelineRow: View {
 				.padding(.vertical, 14)
 		}
 	}
+}
 
-	private var hasEvents: Bool {
-		if case .events = row.kind { true } else { false }
-	}
+private struct EventTimelineRail: View {
+	let row: TimelineRow
+	let hasEvents: Bool
+	let jump: (String) -> Void
 
-	private var rail: some View {
+	var body: some View {
 		Button {
 			jump(row.id)
 		} label: {
@@ -137,9 +153,13 @@ struct EventTimelineRow: View {
 			.frame(width: size, height: size)
 			.padding(.leading, Rail.line - size / 2)
 	}
+}
 
-	/// An arrow from the middle of the month to each of its cards.
-	private func arrows(to cards: [CardAnchor]) -> some View {
+/// An arrow from the middle of the month to each of its cards.
+private struct EventTimelineArrows: View {
+	let cards: [CardAnchor]
+
+	var body: some View {
 		GeometryReader { proxy in
 			let start = CGPoint(x: proxy.size.width - Rail.width + Rail.line, y: proxy.size.height / 2)
 			ForEach(cards.indices, id: \.self) { index in

@@ -25,51 +25,26 @@ struct DeviceTable: View {
 		let shownRows = visible.rows.clamped(to: 0 ..< devices.count)
 		ScrollView([.horizontal, .vertical]) {
 			VStack(alignment: .leading, spacing: 0) {
-				row {
-					header("Name", id: "name")
-				} values: {
-					windowed(shownColumns, of: columns.count) {
-						ForEach(columns[shownColumns]) { header($0.label, id: Catalogue.columnRowID(for: $0)) }
-					}
-				}
-				// Titles are cut off at the edge of the glass, not the window's.
-				.mask(alignment: .leading) {
-					Rectangle()
-						.frame(width: headerWidth)
-						.padding(.horizontal, 8)
-						.pinnedToLeading()
-				}
-				.background(alignment: .leading) {
-					Color.clear
-						.frame(width: headerWidth)
-						.glassEffect(in: .rect(cornerRadius: 18))
-						.padding(.horizontal, 8)
-						.pinnedToLeading()
-				}
-				.pinnedToTop()
-				.zIndex(1)
-
+				DeviceTableHeaderRow(
+					columns: columns,
+					shownColumns: shownColumns,
+					headerWidth: headerWidth,
+					columnWidth: columnWidth,
+					rowHeight: rowHeight
+				)
+				.equatable()
 				Color.clear.frame(height: CGFloat(shownRows.lowerBound) * rowHeight)
 				ForEach(devices[shownRows]) { device in
-					row {
-						name(device)
-					} values: {
-						windowed(shownColumns, of: columns.count) {
-							ForEach(columns[shownColumns]) { property in
-								DeviceTableCell(
-									deviceName: device.name,
-									label: property.label,
-									row: catalogue.row(Catalogue.columnRowID(for: property), for: device),
-									units: units,
-									width: columnWidth,
-									height: rowHeight
-								)
-								.equatable()
-							}
-						}
-					}
-					// As wide as the window even when the table isn't, without making it scroll sideways.
-					.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
+					DeviceTableDataRow(
+						device: device,
+						columns: columns,
+						shownColumns: shownColumns,
+						units: units,
+						columnWidth: columnWidth,
+						rowHeight: rowHeight,
+						visibleWidth: visibleWidth
+					)
+					.equatable()
 				}
 				Color.clear.frame(height: CGFloat(devices.count - shownRows.upperBound) * rowHeight)
 			}
@@ -92,39 +67,67 @@ struct DeviceTable: View {
 	}
 
 	private var headerWidth: CGFloat { max(0, visibleWidth - 16) }
+}
 
-	private func row(@ViewBuilder name: () -> some View, @ViewBuilder values: () -> some View) -> some View {
-		HStack(spacing: 0) {
-			name()
+private struct DeviceTableHeaderRow: View, Equatable {
+	let columns: [Property]
+	let shownColumns: Range<Int>
+	let headerWidth: CGFloat
+	let columnWidth: CGFloat
+	let rowHeight: CGFloat
+
+	static func == (lhs: Self, rhs: Self) -> Bool {
+		lhs.shownColumns == rhs.shownColumns
+			&& lhs.headerWidth == rhs.headerWidth
+			&& lhs.columnWidth == rhs.columnWidth
+			&& lhs.rowHeight == rhs.rowHeight
+			&& lhs.columns.count == rhs.columns.count
+			&& lhs.columns[lhs.shownColumns].map(\.key) == rhs.columns[rhs.shownColumns].map(\.key)
+	}
+
+	var body: some View {
+		DeviceTableRow(columnWidth: columnWidth, rowHeight: rowHeight, shownColumns: shownColumns, totalColumns: columns.count) {
+			DeviceTableHeaderCell(title: "Name", id: "name", width: columnWidth, height: rowHeight)
+		} values: {
+			ForEach(columns[shownColumns]) { property in
+				DeviceTableHeaderCell(
+					title: property.label,
+					id: Catalogue.columnRowID(for: property),
+					width: columnWidth,
+					height: rowHeight
+				)
+			}
+		}
+		// Titles are cut off at the edge of the glass, not the window's.
+		.mask(alignment: .leading) {
+			Rectangle()
+				.frame(width: headerWidth)
+				.padding(.horizontal, 8)
 				.pinnedToLeading()
-				.zIndex(1)
-			HStack(spacing: 0, content: values)
-				.hidden(underLeading: columnWidth)
 		}
-	}
-
-	/// Holds open the space of the columns that are scrolled off to either side.
-	@ViewBuilder private func windowed(_ range: Range<Int>, of count: Int, @ViewBuilder cells: () -> some View) -> some View {
-		Color.clear.frame(width: CGFloat(range.lowerBound) * columnWidth, height: rowHeight)
-		cells()
-		Color.clear.frame(width: CGFloat(count - range.upperBound) * columnWidth, height: rowHeight)
-	}
-
-	private func name(_ device: Device) -> some View {
-		RouteLink(route: .device(device.id)) {
-			Text(device.name)
-				.font(.subheadline.weight(.semibold))
-				.lineLimit(2)
-				.cell(width: columnWidth, height: rowHeight)
+		.background(alignment: .leading) {
+			Color.clear
+				.frame(width: headerWidth)
+				.glassEffect(in: .rect(cornerRadius: 18))
+				.padding(.horizontal, 8)
+				.pinnedToLeading()
 		}
-		.buttonStyle(.plain)
-		.contextMenu { DeviceActions(device: device) }
+		.pinnedToTop()
+		.zIndex(1)
 	}
+}
 
-	private func header(_ title: String, id: String) -> some View {
+private struct DeviceTableHeaderCell: View {
+	@Environment(Browser.self) private var browser
+	let title: String
+	let id: String
+	let width: CGFloat
+	let height: CGFloat
+
+	var body: some View {
 		let current = browser.sortOrder.first
 		let isSorted = current?.rowID == id
-		return Button {
+		Button {
 			let order: SortOrder = isSorted && current?.order == .forward ? .reverse : .forward
 			browser.sortOrder = [SpecComparator(rowID: id, order: order)]
 		} label: {
@@ -138,9 +141,83 @@ struct DeviceTable: View {
 			}
 			.font(.caption.weight(.semibold))
 			.foregroundStyle(isSorted ? .primary : .secondary)
-			.cell(width: columnWidth, height: rowHeight)
+			.cell(width: width, height: height)
 		}
 		.buttonStyle(.plain)
+	}
+}
+
+private struct DeviceTableDataRow: View, Equatable {
+	@Environment(\.catalogue) private var catalogue
+	let device: Device
+	let columns: [Property]
+	let shownColumns: Range<Int>
+	let units: UnitSystem
+	let columnWidth: CGFloat
+	let rowHeight: CGFloat
+	let visibleWidth: CGFloat
+
+	static func == (lhs: Self, rhs: Self) -> Bool {
+		lhs.device.id == rhs.device.id
+			&& lhs.shownColumns == rhs.shownColumns
+			&& lhs.units == rhs.units
+			&& lhs.columnWidth == rhs.columnWidth
+			&& lhs.rowHeight == rhs.rowHeight
+			&& lhs.visibleWidth == rhs.visibleWidth
+			&& lhs.columns.count == rhs.columns.count
+			&& lhs.columns[lhs.shownColumns].map(\.key) == rhs.columns[rhs.shownColumns].map(\.key)
+	}
+
+	var body: some View {
+		DeviceTableRow(columnWidth: columnWidth, rowHeight: rowHeight, shownColumns: shownColumns, totalColumns: columns.count) {
+			RouteLink(route: .device(device.id)) {
+				Text(device.name)
+					.font(.subheadline.weight(.semibold))
+					.lineLimit(2)
+					.cell(width: columnWidth, height: rowHeight)
+			}
+			.buttonStyle(.plain)
+			.contextMenu { DeviceActions(device: device) }
+		} values: {
+			ForEach(columns[shownColumns]) { property in
+				DeviceTableCell(
+					deviceName: device.name,
+					label: property.label,
+					row: catalogue.row(Catalogue.columnRowID(for: property), for: device),
+					units: units,
+					width: columnWidth,
+					height: rowHeight
+				)
+				.equatable()
+			}
+		}
+		// As wide as the window even when the table isn't, without making it scroll sideways.
+		.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
+	}
+}
+
+/// Pinned leading column beside horizontally windowed value columns.
+private struct DeviceTableRow<Name: View, Values: View>: View {
+	let columnWidth: CGFloat
+	let rowHeight: CGFloat
+	let shownColumns: Range<Int>
+	let totalColumns: Int
+	@ViewBuilder let name: Name
+	@ViewBuilder let values: Values
+
+	var body: some View {
+		HStack(spacing: 0) {
+			name
+				.pinnedToLeading()
+				.zIndex(1)
+			HStack(spacing: 0) {
+				// Holds open the space of the columns that are scrolled off to either side.
+				Color.clear.frame(width: CGFloat(shownColumns.lowerBound) * columnWidth, height: rowHeight)
+				values
+				Color.clear.frame(width: CGFloat(totalColumns - shownColumns.upperBound) * columnWidth, height: rowHeight)
+			}
+			.hidden(underLeading: columnWidth)
+		}
 	}
 }
 

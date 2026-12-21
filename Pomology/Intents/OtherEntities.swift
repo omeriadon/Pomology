@@ -4,8 +4,7 @@ import Foundation
 import UniformTypeIdentifiers
 
 nonisolated func matches(_ text: String, _ query: String) -> Bool {
-	let tokens = query.split(whereSeparator: \.isWhitespace)
-	return !tokens.isEmpty && tokens.allSatisfy { text.localizedStandardContains($0) }
+	FuzzyTextSearch.matches([text], query: query)
 }
 
 // MARK: Chip

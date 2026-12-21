@@ -48,7 +48,9 @@ import SwiftUI
 				}
 				// Spotlight's "Search in App" button. `CoreSpotlightContinuation` in Info.plist is what shows it.
 				.onContinueUserActivity(CSQueryContinuationActionType) { activity in
-					browser.searchText = activity.userInfo?[CSSearchQueryString] as? String ?? ""
+					guard let query = activity.userInfo?[CSSearchQueryString] as? String else { return }
+					browser.searchText = query
+					browser.searchSubmitRequests += 1
 					browser.open(DeepLink.search, in: Catalogue.bundled)
 				}
 				.onChange(of: scenePhase) { _, phase in

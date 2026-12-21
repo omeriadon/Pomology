@@ -6,6 +6,7 @@ struct BenchmarksView: View {
 	@State private var measure = ScoreKind.multi
 	@State private var category: Category?
 	@State private var search = ""
+	@State private var ranked: [Row] = []
 
 	/// The kinds of device that have scores.
 	private enum Category: String, CaseIterable, Identifiable {
@@ -30,8 +31,18 @@ struct BenchmarksView: View {
 		var id: String { device.id }
 	}
 
+	private struct RankKey: Equatable {
+		let measure: ScoreKind
+		let category: Category?
+		let deviceCount: Int
+	}
+
+	private var rankKey: RankKey {
+		RankKey(measure: measure, category: category, deviceCount: catalogue.devices.count)
+	}
+
 	/// Devices ranked by the chosen measure. Devices that tie share a rank, and the rank doesn't change with the search.
-	private var ranked: [Row] {
+	private func computeRanked() -> [Row] {
 		let key = measure == .single ? "geekbenchSingleCore" : "geekbenchMultiCore"
 		let scored = catalogue.devices
 			.filter { device in
@@ -41,6 +52,7 @@ struct BenchmarksView: View {
 			.compactMap { device in device.number(key).map { (device, $0) } }
 			.sorted { ($0.1, $1.0.name) > ($1.1, $0.0.name) }
 		var rows: [Row] = []
+		rows.reserveCapacity(scored.count)
 		for (index, pair) in scored.enumerated() {
 			let rank = index > 0 && scored[index - 1].1 == pair.1 ? rows[index - 1].rank : index + 1
 			rows.append(Row(device: pair.0, score: pair.1, rank: rank))
@@ -52,60 +64,73 @@ struct BenchmarksView: View {
 		device.chipID.flatMap { catalogue.parts[$0]?.name }
 	}
 
-	private func matches(_ row: Row) -> Bool {
-		let query = search.trimmingCharacters(in: .whitespaces)
-		guard !query.isEmpty else { return true }
-		return row.device.name.localizedStandardContains(query) || (chipName(row.device)?.localizedStandardContains(query) ?? false)
+	private var filteredRows: [Row] {
+		FuzzyTextSearch.filter(ranked, query: search) { row in
+			[row.device.name, chipName(row.device) ?? "", row.device.year.map(String.init) ?? ""]
+		}
 	}
 
 	var body: some View {
-		let all = ranked
-		let rows = all.filter(matches)
+		let rows = filteredRows
 		let maximum = measure == .single ? catalogue.performance.maxSingle : catalogue.performance.maxMulti
 		List {
-			Section {
-				Picker("Measure", selection: $measure) {
-					Text("Multi-Core").tag(ScoreKind.multi)
-					Text("Single-Core").tag(ScoreKind.single)
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-				Picker("Devices", selection: $category) {
-					Text("All").tag(Category?.none)
-					ForEach(Category.allCases) { Text($0.title).tag(Category?.some($0)) }
-				}
-				.pickerStyle(.segmented)
-				.labelsHidden()
-			}
-			.listRowBackground(Color.clear)
-			.listRowSeparator(.hidden)
-
-			Section {
-				ForEach(rows) { row in
-					RouteLink(route: .device(row.device.id)) {
-						BenchmarkRow(
-							device: row.device,
-							chip: chipName(row.device),
-							rank: row.rank,
-							score: row.score,
-							maximum: maximum,
-							kind: measure
-						)
-					}
-				}
-			} header: {
-				Text(rows.count == 1 ? "1 Device" : "\(rows.count) Devices")
-			} footer: {
-				Text("Geekbench 6, for each device's base configuration. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device.")
-			}
+			controlsSection
+			resultsSection(rows: rows, maximum: maximum)
 		}
 		.animation(.snappy, value: measure)
 		.animation(.snappy, value: category)
 		.searchable(text: $search, prompt: Text("Name or chip"))
+		.task(id: rankKey) {
+			ranked = computeRanked()
+		}
 		.overlay {
 			if rows.isEmpty, !search.isEmpty {
 				ContentUnavailableView.search(text: search)
 			}
+		}
+	}
+
+	private var controlsSection: some View {
+		Section {
+			Picker("Measure", selection: $measure) {
+				Text("Multi-Core").tag(ScoreKind.multi)
+				Text("Single-Core").tag(ScoreKind.single)
+			}
+			.pickerStyle(.segmented)
+			.labelsHidden()
+
+			Picker("Devices", selection: $category) {
+				Text("All").tag(Category?.none)
+				ForEach(Category.allCases) { item in
+					Text(item.title).tag(Category?.some(item))
+				}
+			}
+			.pickerStyle(.segmented)
+			.labelsHidden()
+		}
+		.listRowBackground(Color.clear)
+		.listRowSeparator(.hidden)
+	}
+
+	private func resultsSection(rows: [Row], maximum: Double) -> some View {
+		let headerText = rows.count == 1 ? "1 Device" : "\(rows.count) Devices"
+		return Section {
+			ForEach(rows) { row in
+				RouteLink(route: .device(row.device.id)) {
+					BenchmarkRow(
+						device: row.device,
+						chip: chipName(row.device),
+						rank: row.rank,
+						score: row.score,
+						maximum: maximum,
+						kind: measure
+					)
+				}
+			}
+		} header: {
+			Text(headerText)
+		} footer: {
+			Text("Geekbench 6, for each device's base configuration. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device.")
 		}
 	}
 }
@@ -130,6 +155,10 @@ private struct BenchmarkRow: View {
 
 	private var subtitle: String {
 		[chip, device.year.map { String($0) }].compactMap(\.self).joined(separator: " · ")
+	}
+
+	private var fraction: Double {
+		maximum > 0 ? min(score / maximum, 1) : 0
 	}
 
 	var body: some View {
@@ -163,16 +192,13 @@ private struct BenchmarkRow: View {
 						.font(.caption)
 						.foregroundStyle(.secondary)
 				}
-				GeometryReader { proxy in
-					Capsule()
-						.fill(.quaternary)
-						.overlay(alignment: .leading) {
-							Capsule()
-								.fill((medal ?? kind.tint).gradient)
-								.frame(width: max(6, proxy.size.width * (maximum > 0 ? min(score / maximum, 1) : 0)))
-						}
-				}
-				.frame(height: 6)
+				Capsule()
+					.fill(.quaternary)
+					.overlay {
+						BarFillShape(fraction: fraction, minimumWidth: 6)
+							.fill((medal ?? kind.tint).gradient)
+					}
+					.frame(height: 6)
 			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
