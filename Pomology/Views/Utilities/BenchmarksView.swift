@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Every iPhone, iPad and Mac with a Geekbench 6 score, fastest first.
+/// Every iPhone, iPad and Mac with a Geekbench score, fastest first, one Geekbench version at a time.
 struct BenchmarksView: View {
 	@Environment(\.catalogue) private var catalogue
 	@State private var measure = ScoreKind.multi
+	@State private var version = Version.six
 	@State private var category: Category?
 	@State private var search = ""
 
@@ -22,6 +23,53 @@ struct BenchmarksView: View {
 		}
 	}
 
+	/// Geekbench versions with scores in the catalogue. Scores can't be compared across versions, so the list shows one at a time.
+	private enum Version: String, CaseIterable, Identifiable {
+		case six, five, four, two
+
+		var id: Self { self }
+
+		var number: Int {
+			switch self {
+				case .six: 6
+				case .five: 5
+				case .four: 4
+				case .two: 2
+			}
+		}
+
+		var shortTitle: String { "GB \(number)" }
+
+		var title: String { "Geekbench \(number)" }
+
+		/// Geekbench 2 has one score, using every core.
+		var hasSingleCore: Bool { self != .two }
+
+		func key(for measure: ScoreKind) -> String {
+			switch self {
+				case .six:
+					measure == .single ? "geekbenchSingleCore" : "geekbenchMultiCore"
+				case .five:
+					measure == .single ? "geekbench5SingleCore" : "geekbench5MultiCore"
+				case .four:
+					measure == .single ? "geekbench4SingleCore" : "geekbench4MultiCore"
+				case .two:
+					"geekbench2"
+			}
+		}
+
+		var footer: String {
+			switch self {
+				case .six:
+					"Geekbench 6, for each device's base configuration. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device."
+				case .five, .four:
+					"\(title), for iPhones that ran it. Most are EveryMac's averages, and the newest iPhones are medians of recent results. These scores can't be compared with other Geekbench versions."
+				case .two:
+					"Geekbench 2, using every core, for iPhones from the first iPhone to iPhone 7. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
+			}
+		}
+	}
+
 	private struct Row: Identifiable {
 		let device: Device
 		let score: Double
@@ -32,7 +80,7 @@ struct BenchmarksView: View {
 
 	/// Devices ranked by the chosen measure. Devices that tie share a rank, and the rank doesn't change with the search.
 	private var ranked: [Row] {
-		let key = measure == .single ? "geekbenchSingleCore" : "geekbenchMultiCore"
+		let key = version.key(for: version.hasSingleCore ? measure : .multi)
 		let scored = catalogue.devices
 			.filter { device in
 				if let category { return device.category == category.rawValue }
@@ -61,15 +109,33 @@ struct BenchmarksView: View {
 	var body: some View {
 		let all = ranked
 		let rows = all.filter(matches)
-		let maximum = measure == .single ? catalogue.performance.maxSingle : catalogue.performance.maxMulti
+		let kind = version.hasSingleCore ? measure : ScoreKind.multi
+		let maximum: Double = switch version {
+			case .six:
+				kind == .single ? catalogue.performance.maxSingle : catalogue.performance.maxMulti
+			default:
+				all.map(\.score).max() ?? 0
+		}
 		List {
 			Section {
+				Picker("Geekbench Version", selection: $version) {
+					ForEach(Version.allCases) { version in
+						Text(version.shortTitle)
+							.accessibilityLabel(version.title)
+							.tag(version)
+					}
+				}
+				.pickerStyle(.segmented)
+				.labelsHidden()
+				.accessibilityIdentifier("benchmarks.version")
 				Picker("Measure", selection: $measure) {
 					Text("Multi-Core").tag(ScoreKind.multi)
 					Text("Single-Core").tag(ScoreKind.single)
 				}
 				.pickerStyle(.segmented)
 				.labelsHidden()
+				.disabled(!version.hasSingleCore)
+				.accessibilityHint(version.hasSingleCore ? "" : "Geekbench 2 has one score, using every core.")
 				Picker("Devices", selection: $category) {
 					Text("All").tag(Category?.none)
 					ForEach(Category.allCases) { Text($0.title).tag(Category?.some($0)) }
@@ -89,17 +155,18 @@ struct BenchmarksView: View {
 							rank: row.rank,
 							score: row.score,
 							maximum: maximum,
-							kind: measure
+							kind: kind
 						)
 					}
 				}
 			} header: {
 				Text(rows.count == 1 ? "1 Device" : "\(rows.count) Devices")
 			} footer: {
-				Text("Geekbench 6, for each device's base configuration. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device.")
+				Text(version.footer)
 			}
 		}
 		.animation(.snappy, value: measure)
+		.animation(.snappy, value: version)
 		.animation(.snappy, value: category)
 		.searchable(text: $search, prompt: Text("Name or chip"))
 		.overlay {
