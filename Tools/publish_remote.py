@@ -64,11 +64,13 @@ COLLECTIONS = [
 	 "data": [
 		 "Devices",
 		 "Parts/Accessories", "Parts/AirTags", "Parts/Bands", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes",
+		 "Parts/Chargers", "Parts/MagSafe", "Parts/AirPort",
 		 "Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless",
 	 ],
 	 "photos": [
 		 "Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/iPod", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision",
 		 "Devices/Accessories", "Devices/AirTags", "Devices/Displays", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes",
+		 "Devices/Chargers", "Devices/MagSafe", "Devices/AirPort",
 	 ]},
 	{"id": "systems", "title": "Software", "group": "Primary", "symbol": "app",
 	 "data": ["Systems", "Betas"], "photos": ["Systems"]},

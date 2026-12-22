@@ -52,6 +52,20 @@ Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Sy
 - `cutout` says what the display gives up at the top. iPhones: `Square Display` (Home button below the display, no cutout), `Notch` (iPhone X to 12), `Smaller Notch` (iPhone 13 and later notched phones), `Dynamic Island`, `Smaller Dynamic Island` (iPhone 18 Pro), `Side Dynamic Island` (iPhone Duo's outer display) and `Under Display` (iPhone Duo's inner display). iPads: `Home Button` or `No Home Button`. Macs: `None`, `Notch` or `Dynamic Island`.
 - `threeDTouch` is the pressure-sensitive display on iPhone 6s to iPhone XS. iPhone XR and every iPhone since use Haptic Touch, a long press, so they're `false`.
 
+## Cameras, sensors and Mac hardware
+
+These fields are filled in from Apple's tech specs page first.
+
+- Each entry in `cameras` is one lens, with its own `aperture`, `focalLength`, `fieldOfView`, `pixelSize`, `lensElements`, `stabilisation`, `cameraAutofocus`, `slowMotion` and `cameraVideo`. Apple rarely gives `sensorSize`, so it needs two independent sources that agree.
+- When Apple lists a feature for the phone and not for a lens, only record it on the lens Apple names. Otherwise use `null` with a note.
+- `null` is only for a value you looked for and couldn't find. The note says what was missing, such as "Apple gives no focal length."
+- `stabilisation` is `None` and `slowMotion` is `None` only when Apple's list of camera features is there and doesn't have it. Quote the list.
+- `gyroscope`, `accelerometer`, `barometer`, `compass`, `proximitySensor` and `ambientLightSensor` come from the Sensors list. A sensor missing from a complete list is `false`, quoting a line of the list, with a note.
+- `nfc` is `Reader Mode` when Apple lists NFC with reader mode, and `Apple Pay Only` when NFC only pays.
+- Mac `configurations` hold `memoryType`, `storageKind`, `graphics` and `graphicsMemory`, because they change with the processor. The last two are for Intel Macs only.
+- `opticalDrive`, `fireWire` and `displayOutput` go on the Mac.
+- `clockSpeed` and `turboSpeed` go on the chip, or on each of its variants. Apple gives them for Intel Macs. It doesn't for its own chips, so those need two independent sources that agree.
+
 ## iPads
 
 Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above all apply. These are the differences.
@@ -274,13 +288,22 @@ In a part:
 - `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design.
 - A family that only the chart knows has `bandbreite` as its only source and no `specs`.
 
-## Magic accessories
+## Accessories
 
-Magic Keyboards for a Mac, and the Magic Mouse and Magic Trackpad, are parts with `"type": "accessory"`.
+Accessories sold on their own are parts, and each `type` has its own list in the app:
 
-- They take the `product` facts, and the accessory's `accessoryConnection` and `accessoryCharging`.
-- Apple's tech specs page gives the year only, so dates stay `null` with a note.
-- A colour, such as white or black keys, has nowhere to go yet, so it goes in the summary.
+| Kind | `type` | Folder in `Parts/` and `Photos/Devices/` |
+|---|---|---|
+| Mac keyboards, mice and trackpads | `accessory` | `Accessories/` |
+| Power adapters and charging cables | `charger` | `Chargers/` |
+| MagSafe chargers, battery packs, wallets and stands | `magsafe` | `MagSafe/` |
+| AirPort base stations and Time Capsules | `airport` | `AirPort/` |
+
+- They take the `product` facts and any `accessory` ones that apply, such as `chargerOutput` or `routerWiFi`. Leave out the ones that don't.
+- Cover everything Apple sold in 2015 or later, even if it came out earlier.
+- One file for each version Apple gives its own model number, unless only the colour or the plug differs.
+- Each one needs a photo (see Images). One sold in several colours can have `finishes`, with a photo for each.
+- Older tech specs pages give the year only. Leave a date `null` with a note when no source gives the day.
 
 ## Layout
 

@@ -1,11 +1,15 @@
 """Checks that every quote in the catalogue really appears on the page it cites.
 
 Usage: python3 Tools/check_quotes.py [id ...]     (no ids checks everything)
+       python3 Tools/check_quotes.py --read <url>  (prints a page's text, for finding quotes)
 Pages are downloaded once, slowly, and kept in .cache/pages, which isn't committed.
+Several copies can run at once: they share the pages and take turns at each site.
 """
+import fcntl
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -24,18 +28,35 @@ def simplify(text):
 	return re.sub(r"\s+", "", text.translate(HYPHENS).translate(QUOTES)).lower()
 
 
+def download(url):
+	"""The page's bytes, from the cache or the site, or None if it can't be read. Only one copy of this script reads a site at a time."""
+	path = CACHE / hashlib.sha256(url.encode()).hexdigest()
+	if path.exists():
+		return path.read_bytes()
+	CACHE.mkdir(parents=True, exist_ok=True)
+	host = urlparse(url).hostname or "unknown"
+	with open(CACHE / f"{host}.lock", "w") as lock:
+		fcntl.flock(lock, fcntl.LOCK_EX)
+		if not path.exists():
+			partial = path.with_suffix(f".{os.getpid()}")
+			result = subprocess.run(["curl", "-sfL", "-m", "40", "-A", "Mozilla/5.0", "-o", str(partial), "--", url])
+			time.sleep(4 if host == "support.apple.com" else 1)
+			if result.returncode:
+				partial.unlink(missing_ok=True)
+				return None
+			partial.rename(path)
+	return path.read_bytes()
+
+
+def readable(data):
+	source = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", data.decode("utf-8", "ignore"))
+	return re.sub(r"\s*\n\s*", "\n", re.sub(r"[ \t\r\xa0]+", " ", html.unescape(re.sub(r"<[^>]+>", "\n", source)))).strip()
+
+
 def page_text(url):
 	"""The page's text with and without footnote numbers, or None if it can't be read."""
-	path = CACHE / hashlib.sha256(url.encode()).hexdigest()
-	if not path.exists():
-		CACHE.mkdir(parents=True, exist_ok=True)
-		result = subprocess.run(["curl", "-sfL", "-m", "40", "-A", "Mozilla/5.0", "-o", str(path), "--", url])
-		time.sleep(4 if urlparse(url).hostname == "support.apple.com" else 1)
-		if result.returncode:
-			path.unlink(missing_ok=True)
-			return None
-	data = path.read_bytes()
-	if data.startswith(b"%PDF"):
+	data = download(url)
+	if data is None or data.startswith(b"%PDF"):
 		return None
 	source = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", data.decode("utf-8", "ignore"))
 	without_notes = re.sub(r"(?s)<sup\b.*?</sup>", " ", source)
@@ -56,6 +77,12 @@ def evidence_in(value, path=""):
 
 
 def main():
+	if sys.argv[1:2] == ["--read"]:
+		data = download(sys.argv[2])
+		if data is None or data.startswith(b"%PDF"):
+			sys.exit("couldn't read that page")
+		print(readable(data))
+		return
 	wanted, missing, unread, checked = set(sys.argv[1:]), 0, set(), 0
 	for file in sorted((ROOT / "Assets" / "Data").rglob("*.json")):
 		record = json.loads(file.read_text(encoding="utf-8"))

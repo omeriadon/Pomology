@@ -187,12 +187,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			checkImages(path, f, errors);
 			checkAssets(path, (f.images ?? []).map((i: Json) => i.asset).filter(Boolean), errors);
 			// Apple Pencils, keyboards and every other stand-alone accessory are products, so each one has a photo.
-			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote"].includes(f.type) && !f.images?.length) {
+			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type) && !f.images?.length) {
 				errors.push(`${path}: no photo. An Apple Pencil, keyboard or other accessory needs one`);
 			}
 			if (f.type === "band") checkChart(path, f, errors, warnings);
 			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
-			if (["pencil", "keyboard", "band", "airtag", "display", "remote"].includes(f.type)) {
+			if (["pencil", "keyboard", "band", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
 				// Families that only the chart knows have no store page to quote.
 				const chartOnly = f.chart && Object.keys(f.sources).join() === "bandbreite";
@@ -330,6 +330,9 @@ const partScopes: Record<string, string[]> = {
 	airtag: ["airtag", "product"],
 	display: ["display", "product"],
 	remote: ["remote", "accessory", "product"],
+	charger: ["accessory", "product"],
+	magsafe: ["accessory", "product"],
+	airport: ["accessory", "product"],
 };
 
 /** The extra schema each kind of part has, beyond the part schema. */
@@ -350,6 +353,10 @@ function checkProduct(path: string, f: Json, errors: string[]) {
 		airtag: [5, 50],
 		remote: [20, 200],
 		display: [3000, 20000],
+		accessory: [40, 1000],
+		charger: [5, 1000],
+		magsafe: [5, 500],
+		airport: [100, 2000],
 	};
 	const [lightest, heaviest] = ranges[f.type] ?? [100, 1000];
 	if (value("productWeight") < lightest || value("productWeight") > heaviest) fail(`a weight of ${value("productWeight")} g isn't believable`);

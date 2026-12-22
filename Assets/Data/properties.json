@@ -1395,6 +1395,56 @@
 			"help": "Sizes Apple only offers configure-to-order. Empty when there are none."
 		},
 		{
+			"key": "memoryType",
+			"nullable": true,
+			"label": "Memory Type",
+			"type": "text",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "The type and speed Apple lists, such as 1600MHz DDR3L."
+		},
+		{
+			"key": "storageKind",
+			"nullable": true,
+			"label": "Storage Type",
+			"type": "choices",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"options": [
+				"Hard Drive",
+				"Fusion Drive",
+				"Flash Storage",
+				"SSD"
+			],
+			"help": "Every type in the standard sizes with this chip. Flash Storage and SSD are Apple's own names for the time."
+		},
+		{
+			"key": "graphics",
+			"nullable": true,
+			"label": "Graphics",
+			"type": "texts",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "Intel Macs only: every graphics processor it comes with, such as AMD Radeon Pro 5300M. Left out on Apple silicon, which has its graphics in the chip."
+		},
+		{
+			"key": "graphicsMemory",
+			"nullable": true,
+			"label": "Graphics Memory",
+			"type": "text",
+			"scope": "configuration",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "Intel Macs only: the memory Apple lists for the graphics above, such as 4GB of GDDR6 or shared with main memory. Left out on Apple silicon."
+		},
+		{
 			"key": "startingPrice",
 			"label": "Starting Price",
 			"type": "money",
@@ -1436,7 +1486,10 @@
 			"section": "cameras",
 			"level": "advanced",
 			"categories": [
-				"mac"
+				"mac",
+				"iphone",
+				"ipad",
+				"ipod"
 			],
 			"better": "higher",
 			"options": [
@@ -1445,7 +1498,172 @@
 				"1080p",
 				"4K"
 			],
-			"help": "The highest video resolution Apple lists for the camera."
+			"help": "The highest video resolution Apple lists for the camera.",
+			"optional": true
+		},
+		{
+			"key": "aperture",
+			"nullable": true,
+			"label": "Aperture",
+			"type": "text",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"help": "As Apple writes it, such as ƒ/1.78. A range, such as ƒ/1.48–ƒ/2.8, on a variable aperture."
+		},
+		{
+			"key": "focalLength",
+			"nullable": true,
+			"label": "Focal Length",
+			"type": "number",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"unit": "mm",
+			"help": "The 35 mm equivalent Apple gives."
+		},
+		{
+			"key": "fieldOfView",
+			"nullable": true,
+			"label": "Field of View",
+			"type": "number",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"unit": "°",
+			"better": "higher",
+			"help": "The angle Apple gives, such as 120° on an Ultra Wide."
+		},
+		{
+			"key": "sensorSize",
+			"nullable": true,
+			"label": "Sensor Size",
+			"type": "text",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"help": "The optical format, such as 1/1.28-inch. Apple rarely gives it, so it needs two independent sources."
+		},
+		{
+			"key": "pixelSize",
+			"nullable": true,
+			"label": "Pixel Size",
+			"type": "number",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"unit": "µm",
+			"better": "higher",
+			"help": "The size of one pixel before any are combined."
+		},
+		{
+			"key": "lensElements",
+			"nullable": true,
+			"label": "Lens Elements",
+			"type": "number",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"help": "How many elements Apple says the lens has."
+		},
+		{
+			"key": "stabilisation",
+			"nullable": true,
+			"label": "Image Stabilisation",
+			"type": "choice",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"options": [
+				"None",
+				"Optical",
+				"Sensor-Shift Optical",
+				"3D Sensor-Shift Optical"
+			],
+			"better": "higher",
+			"help": "How the lens or sensor moves to steady a photo. None when only software steadies it, or nothing does."
+		},
+		{
+			"key": "cameraAutofocus",
+			"nullable": true,
+			"label": "Autofocus",
+			"type": "choice",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"options": [
+				"Fixed Focus",
+				"Autofocus",
+				"Focus Pixels",
+				"100% Focus Pixels",
+				"Hybrid Focus Pixels"
+			],
+			"better": "higher",
+			"help": "Fixed Focus is a camera that cannot focus. Focus Pixels is Apple's name for its phase-detection autofocus."
+		},
+		{
+			"key": "slowMotion",
+			"nullable": true,
+			"label": "Slow Motion",
+			"type": "text",
+			"scope": "camera",
+			"section": "cameras",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"help": "The fastest slo-mo Apple lists for this camera, such as 1080p at 240 fps. None when it has none."
 		},
 		{
 			"key": "zoomLevels",
@@ -1744,7 +1962,8 @@
 			"level": "advanced",
 			"categories": [
 				"ipad",
-				"mac"
+				"mac",
+				"iphone"
 			],
 			"better": "higher",
 			"options": [
@@ -1754,7 +1973,9 @@
 				"Four-Speaker",
 				"Six-Speaker"
 			],
-			"help": "Macs: the speaker system Apple lists, such as a six-speaker sound system."
+			"help": "Macs: the speaker system Apple lists, such as a six-speaker sound system.",
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "microphones",
@@ -1770,7 +1991,8 @@
 				"homepod",
 				"appletv",
 				"homeview",
-				"vision"
+				"vision",
+				"iphone"
 			],
 			"formFactors": [
 				"Laptop",
@@ -1778,7 +2000,9 @@
 			],
 			"better": "higher",
 			"help": "AirPods: in each earbud, or in AirPods Max, counting every microphone Apple lists. 0 when only the remote has one, as on Apple TV 4K (3rd gen).",
-			"allowNone": true
+			"allowNone": true,
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "driver",
@@ -2298,9 +2522,13 @@
 			"section": "health",
 			"level": "advanced",
 			"categories": [
-				"watch"
+				"watch",
+				"iphone",
+				"ipad"
 			],
-			"better": "higher"
+			"better": "higher",
+			"optional": true,
+			"nullable": true
 		},
 		{
 			"key": "altimeter",
@@ -2598,9 +2826,79 @@
 			"section": "health",
 			"level": "advanced",
 			"categories": [
-				"airpods"
+				"airpods",
+				"iphone",
+				"ipad",
+				"watch"
 			],
-			"better": "higher"
+			"better": "higher",
+			"optional": true,
+			"nullable": true
+		},
+		{
+			"key": "accelerometer",
+			"nullable": true,
+			"label": "Accelerometer",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"watch"
+			],
+			"better": "higher",
+			"help": "As listed under Sensors on Apple's tech specs page."
+		},
+		{
+			"key": "barometer",
+			"nullable": true,
+			"label": "Barometer",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad"
+			],
+			"better": "higher",
+			"help": "As listed under Sensors on Apple's tech specs page."
+		},
+		{
+			"key": "proximitySensor",
+			"nullable": true,
+			"label": "Proximity Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone"
+			],
+			"better": "higher",
+			"help": "As listed under Sensors on Apple's tech specs page."
+		},
+		{
+			"key": "ambientLightSensor",
+			"nullable": true,
+			"label": "Ambient Light Sensor",
+			"type": "boolean",
+			"scope": "device",
+			"section": "health",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"watch"
+			],
+			"better": "higher",
+			"help": "As listed under Sensors on Apple's tech specs page."
 		},
 		{
 			"key": "heartRateSensor",
@@ -2704,6 +3002,28 @@
 			],
 			"better": "higher",
 			"help": "Nearby Apple devices can help find them, not only your own devices."
+		},
+		{
+			"key": "nfc",
+			"nullable": true,
+			"label": "NFC",
+			"type": "choice",
+			"scope": "device",
+			"section": "connectivity",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"iphone",
+				"ipad",
+				"watch"
+			],
+			"options": [
+				"None",
+				"Apple Pay Only",
+				"Reader Mode"
+			],
+			"better": "higher",
+			"help": "Apple Pay Only is NFC that apps can't read tags with. Reader Mode is NFC apps can read tags with."
 		},
 		{
 			"key": "cellular",
@@ -2956,9 +3276,56 @@
 			"section": "ports",
 			"level": "advanced",
 			"categories": [
+				"mac",
+				"iphone",
+				"ipad",
+				"ipod"
+			],
+			"better": "higher",
+			"optional": true,
+			"nullable": true
+		},
+		{
+			"key": "opticalDrive",
+			"nullable": true,
+			"label": "Optical Drive",
+			"type": "text",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
 				"mac"
 			],
-			"better": "higher"
+			"help": "The built-in drive, such as 8x SuperDrive. None without one."
+		},
+		{
+			"key": "fireWire",
+			"nullable": true,
+			"label": "FireWire",
+			"type": "texts",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"mac"
+			],
+			"help": "Every FireWire port, such as FireWire 800. Left out on a Mac without one."
+		},
+		{
+			"key": "displayOutput",
+			"nullable": true,
+			"label": "Display Output",
+			"type": "text",
+			"scope": "device",
+			"section": "ports",
+			"level": "advanced",
+			"optional": true,
+			"categories": [
+				"mac"
+			],
+			"help": "A port only for a display, such as Mini DisplayPort or Mini-DVI. Left out when Thunderbolt, USB-C or HDMI does it."
 		},
 		{
 			"key": "highImpedanceHeadphones",
@@ -3248,6 +3615,32 @@
 			"scope": "chip",
 			"section": "performance",
 			"level": "advanced"
+		},
+		{
+			"key": "clockSpeed",
+			"nullable": true,
+			"label": "Clock Speed",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"unit": "GHz",
+			"better": "higher",
+			"help": "The highest speed of its fastest cores without Turbo Boost. On Intel chips this is the base speed Apple lists."
+		},
+		{
+			"key": "turboSpeed",
+			"nullable": true,
+			"label": "Turbo Boost",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"unit": "GHz",
+			"better": "higher",
+			"help": "Intel only: the fastest Turbo Boost speed Apple lists."
 		},
 		{
 			"key": "gpuCores",
@@ -3635,7 +4028,7 @@
 			"scope": "accessory",
 			"section": "connectivity",
 			"level": "simple",
-			"help": "How it pairs with a Mac, such as Bluetooth."
+			"help": "How it connects, such as Bluetooth, USB or Wi-Fi."
 		},
 		{
 			"key": "accessoryCharging",
@@ -3648,9 +4041,144 @@
 				"USB-C",
 				"Lightning",
 				"AA Batteries",
-				"CR2032 Battery"
+				"CR2032 Battery",
+				"MagSafe",
+				"Mains Power",
+				"USB"
 			],
-			"help": "How it charges. Some accessories have a built-in battery."
+			"help": "How it charges or gets its power. Some accessories have a built-in battery.",
+			"nullable": true
+		},
+		{
+			"key": "chargerOutput",
+			"nullable": true,
+			"label": "Maximum Output",
+			"type": "number",
+			"scope": "accessory",
+			"section": "battery",
+			"level": "simple",
+			"optional": true,
+			"unit": "W",
+			"better": "higher",
+			"help": "The most power it gives, across all its ports."
+		},
+		{
+			"key": "chargerPorts",
+			"nullable": true,
+			"label": "Charging Ports",
+			"type": "texts",
+			"scope": "accessory",
+			"section": "ports",
+			"level": "simple",
+			"optional": true,
+			"help": "Every port or connector that gives power, such as USB-C ×2."
+		},
+		{
+			"key": "chargerProfiles",
+			"nullable": true,
+			"label": "Power Profiles",
+			"type": "text",
+			"scope": "accessory",
+			"section": "battery",
+			"level": "advanced",
+			"optional": true,
+			"help": "The voltages and currents printed on it, such as 20V 3A."
+		},
+		{
+			"key": "cableLength",
+			"nullable": true,
+			"label": "Cable Length",
+			"type": "number",
+			"scope": "accessory",
+			"section": "design",
+			"level": "advanced",
+			"optional": true,
+			"unit": "m",
+			"help": "A cable's length, or the length of one attached."
+		},
+		{
+			"key": "cableData",
+			"nullable": true,
+			"label": "Data Speed",
+			"type": "text",
+			"scope": "accessory",
+			"section": "connectivity",
+			"level": "advanced",
+			"optional": true,
+			"help": "A cable's fastest data rate, such as USB 2 (480 Mbps)."
+		},
+		{
+			"key": "wirelessOutput",
+			"nullable": true,
+			"label": "Wireless Charging",
+			"type": "number",
+			"scope": "accessory",
+			"section": "battery",
+			"level": "simple",
+			"optional": true,
+			"unit": "W",
+			"better": "higher",
+			"help": "The most power it gives an iPhone without a cable."
+		},
+		{
+			"key": "batteryPackEnergy",
+			"nullable": true,
+			"label": "Battery",
+			"type": "number",
+			"scope": "accessory",
+			"section": "battery",
+			"level": "advanced",
+			"optional": true,
+			"unit": "Wh",
+			"better": "higher",
+			"help": "A battery pack's capacity."
+		},
+		{
+			"key": "routerWiFi",
+			"nullable": true,
+			"label": "Wi-Fi",
+			"type": "text",
+			"scope": "accessory",
+			"section": "connectivity",
+			"level": "simple",
+			"optional": true,
+			"help": "AirPort only: the fastest standard, such as 802.11ac."
+		},
+		{
+			"key": "routerSpeed",
+			"nullable": true,
+			"label": "Maximum Wi-Fi Speed",
+			"type": "number",
+			"scope": "accessory",
+			"section": "connectivity",
+			"level": "advanced",
+			"optional": true,
+			"unit": "Mbps",
+			"better": "higher",
+			"help": "AirPort only: the fastest rate Apple lists."
+		},
+		{
+			"key": "routerPorts",
+			"nullable": true,
+			"label": "Ports",
+			"type": "texts",
+			"scope": "accessory",
+			"section": "ports",
+			"level": "advanced",
+			"optional": true,
+			"help": "AirPort only: every port on it."
+		},
+		{
+			"key": "routerStorage",
+			"nullable": true,
+			"label": "Storage",
+			"type": "numbers",
+			"scope": "accessory",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"unit": "GB",
+			"help": "AirPort Time Capsule only: the drive sizes."
 		},
 		{
 			"key": "productAnnounced",
