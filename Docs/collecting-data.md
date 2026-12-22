@@ -466,7 +466,8 @@ The app works out each device's status (Coming Soon, On Sale, Refurbished by App
 
 ## Writing
 
-- `whatChanged`: up to 5 bullets comparing the device with its predecessor, each with a fitting SF Symbol. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.
+- `whatChanged`: what someone would care about compared with its predecessor, each with a fitting SF Symbol. There's no set length: a small update may have one or two bullets, and a big one as many as it needs. Leave out minor things, such as a slightly newer Bluetooth version or a few grams. Put the most important first. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.
+- `"breakthrough": true` on a `whatChanged` bullet marks a landmark, which the app puts at the top with a bright gradient. Most devices have none. Use one, or two at most, for something people still remember the device for, such as the first iPad without a Home button or the first M1 Macs.
 - `finishes`: Apple's exact colour names plus the frame and back materials. `appearance` is measured from the photo (see Finish appearance).
 - `wikipedia`: one short paragraph copied exactly from the article's introduction, with the article link and a permanent `oldid` link. If the model has no article of its own, use its product line's.
 - Use Australian spelling, except inside quotes.

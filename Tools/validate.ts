@@ -578,6 +578,10 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	const value = (key: string) => f.specs[key]?.value ?? undefined;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 
+	const landmarks = (f.whatChanged ?? []).map((c: Json) => c.breakthrough === true);
+	if (landmarks.filter(Boolean).length > 2) fail("more than two breakthroughs in whatChanged");
+	if (landmarks.lastIndexOf(true) >= landmarks.filter(Boolean).length) fail("breakthroughs go first in whatChanged");
+
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
 	// A device can't be sold new once it has a discontinued date, and Apple's vintage and obsolete lists only hold products it has stopped selling.

@@ -88,10 +88,13 @@
 		},
 		"whatChanged": {
 			"type": "array",
-			"maxItems": 5,
 			"items": {
 				"type": "object",
 				"properties": {
+					"breakthrough": {
+						"const": true,
+						"description": "A landmark, shown at the top with a bright gradient. Only for a real first, such as the first iPad without a Home button. One on a device, or two at most, listed first."
+					},
 					"symbol": {
 						"type": "string",
 						"minLength": 1,
