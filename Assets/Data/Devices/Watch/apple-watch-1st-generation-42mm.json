@@ -125,6 +125,18 @@
 			"publisher": "AnandTech",
 			"url": "https://at-web1.www.anandtech.com/show/10896/the-apple-watch-series-2-review/3",
 			"checked": "2026-12-20"
+		},
+		"apple-specs-sport": {
+			"title": "Apple Watch Sport (1st generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112010",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-edition": {
+			"title": "Apple Watch Edition (1st generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112011",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -232,12 +244,12 @@
 			]
 		},
 		"weight": {
-			"value": 50,
-			"note": "The stainless steel case, the only one Apple lists on this page.",
+			"value": 30,
+			"note": "The lightest case, the aluminium one.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Case : 50g"
+					"source": "apple-specs-sport",
+					"quote": "Case: 30g"
 				}
 			]
 		},
@@ -584,13 +596,13 @@
 		},
 		"launchPrice": {
 			"value": {
-				"AUD": 879
+				"AUD": 579
 			},
-			"note": "Starting price of the stainless steel collection.",
+			"note": "Apple Watch Sport, the cheapest collection.",
 			"evidence": [
 				{
-					"source": "everymac-prices",
-					"quote": "A$879-A$1629"
+					"source": "apple-newsroom-2015",
+					"quote": "RRP AUD$579 inc. GST"
 				}
 			]
 		}
@@ -693,6 +705,70 @@
 	"cameras": [],
 	"cases": [
 		{
+			"id": "aluminium",
+			"name": "Aluminium",
+			"specs": {
+				"caseMaterial": {
+					"value": "Aluminium",
+					"evidence": [
+						{
+							"source": "apple-specs-sport",
+							"quote": "Silver, space gray, gold, or rose gold anodized aluminum case"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"note": "Apple Watch Series 3 was the first in its line with cellular, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs-sport",
+							"quote": "Case: 30g"
+						}
+					]
+				},
+				"caseCrystal": {
+					"value": "Ion-X Glass",
+					"evidence": [
+						{
+							"source": "apple-specs-sport",
+							"quote": "Ion-X glass"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Composite",
+					"evidence": [
+						{
+							"source": "apple-specs-sport",
+							"quote": "Composite back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": {
+						"AUD": 579
+					},
+					"note": "Apple Watch Sport.",
+					"evidence": [
+						{
+							"source": "apple-newsroom-2015",
+							"quote": "RRP AUD$579 inc. GST"
+						}
+					]
+				}
+			}
+		},
+		{
 			"id": "stainless-steel",
 			"name": "Stainless Steel",
 			"specs": {
@@ -746,13 +822,70 @@
 					"value": {
 						"AUD": 879
 					},
-					"note": "Starting price of the stainless steel collection.",
+					"note": "Apple gives one starting price for the stainless steel Apple Watch collection.",
 					"evidence": [
 						{
 							"source": "everymac-prices",
 							"quote": "A$879-A$1629"
 						}
 					]
+				}
+			}
+		},
+		{
+			"id": "18-karat-gold",
+			"name": "18-Karat Gold",
+			"specs": {
+				"caseMaterial": {
+					"value": "18-Karat Gold",
+					"evidence": [
+						{
+							"source": "apple-specs-edition",
+							"quote": "18-karat yellow or rose gold case"
+						}
+					]
+				},
+				"caseCellular": {
+					"value": false,
+					"note": "Apple Watch Series 3 was the first in its line with cellular, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"caseWeight": {
+					"value": 67,
+					"evidence": [
+						{
+							"source": "apple-specs-edition",
+							"quote": "Case (rose gold): 67g"
+						}
+					],
+					"note": "The rose gold case. Yellow gold weighs 69 g."
+				},
+				"caseCrystal": {
+					"value": "Sapphire Crystal",
+					"evidence": [
+						{
+							"source": "apple-specs-edition",
+							"quote": "Sapphire crystal"
+						}
+					]
+				},
+				"caseBack": {
+					"value": "Ceramic",
+					"evidence": [
+						{
+							"source": "apple-specs-edition",
+							"quote": "Ceramic back"
+						}
+					]
+				},
+				"casePrice": {
+					"value": null,
+					"note": "Apple gives only a starting price for the Edition collection, with no price for this size."
 				}
 			}
 		}
@@ -763,6 +896,98 @@
 		{ "part": "sensor-dome", "face": "back", "x": 17.95, "y": 21, "width": 25.69, "height": 25.69, "rise": 1.96, "source": "apple-guidelines-2020" }
 	],
 	"finishes": [
+		{
+			"id": "silver-aluminium",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Composite",
+			"appearance": {
+				"colour": "#D3D3D5",
+				"highlight": "#E9E9EB",
+				"shadow": "#98989A",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "composite back"
+				}
+			]
+		},
+		{
+			"id": "space-grey-aluminium",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Composite",
+			"appearance": {
+				"colour": "#696969",
+				"highlight": "#808080",
+				"shadow": "#3A3A3A",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "composite back"
+				}
+			]
+		},
+		{
+			"id": "gold-aluminium",
+			"name": "Gold",
+			"frame": "Aluminium",
+			"back": "Composite",
+			"appearance": {
+				"colour": "#E2CDB7",
+				"highlight": "#F2E2D1",
+				"shadow": "#B19B85",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "composite back"
+				}
+			]
+		},
+		{
+			"id": "rose-gold-aluminium",
+			"name": "Rose Gold",
+			"frame": "Aluminium",
+			"back": "Composite",
+			"appearance": {
+				"colour": "#E5C5BD",
+				"highlight": "#ECD4CF",
+				"shadow": "#AD8B86",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Space grey, gold, rose gold or silver aluminium"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "composite back"
+				}
+			]
+		},
 		{
 			"id": "stainless-steel",
 			"name": "Stainless Steel",
@@ -808,6 +1033,52 @@
 					"quote": "Ceramic back"
 				}
 			]
+		},
+		{
+			"id": "18-karat-yellow-gold",
+			"name": "18-Karat Yellow Gold",
+			"frame": "18-Karat Gold",
+			"back": "Ceramic",
+			"appearance": {
+				"colour": "#D9B76A",
+				"highlight": "#F3E2AE",
+				"shadow": "#8C6F33",
+				"material": "other",
+				"treatment": "polished"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "18-carat yellow gold"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
+		},
+		{
+			"id": "18-karat-rose-gold",
+			"name": "18-Karat Rose Gold",
+			"frame": "18-Karat Gold",
+			"back": "Ceramic",
+			"appearance": {
+				"colour": "#D9A78F",
+				"highlight": "#F1D0C1",
+				"shadow": "#8E6251",
+				"material": "other",
+				"treatment": "polished"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "18-carat rose gold"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "ceramic back"
+				}
+			]
 		}
 	],
 	"images": [
@@ -818,6 +1089,26 @@
 		{
 			"finish": "Space Black Stainless Steel",
 			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/Space Black Stainless Steel"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/Silver"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/Space Grey"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/Gold"
+		},
+		{
+			"finish": "Rose Gold",
+			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/Rose Gold"
+		},
+		{
+			"finish": "18-Karat Rose Gold",
+			"asset": "Devices/Watch/Apple Watch (1st generation) 42mm/18-Karat Rose Gold"
 		}
 	]
 }
