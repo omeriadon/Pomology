@@ -59,6 +59,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-isight": {
+			"title": "MacBook - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112511",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -491,8 +497,13 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 290,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Typical brightness: 290 cd/m2 (20-inch model); 385 cd/m2 (24-inch models)"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -541,12 +552,22 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"value": 0.3,
+					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in iSight camera"
+						},
+						{
+							"source": "apple-isight",
+							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"note": "480p isn’t one of the listed video resolutions."
 				}
 			}
 		}
