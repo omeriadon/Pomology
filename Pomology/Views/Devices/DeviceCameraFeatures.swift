@@ -60,6 +60,12 @@ struct DeviceCameraFeatures: View {
 				letters: "ProRes",
 				isAvailable: specs["proRes"]?.value.bool == true
 			),
+			Feature(
+				key: "proRAW",
+				title: "Apple\nProRAW",
+				letters: "ProRAW",
+				isAvailable: specs["proRAW"]?.value.bool == true
+			),
 		]
 	}
 
