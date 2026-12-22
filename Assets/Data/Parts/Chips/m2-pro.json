@@ -23,6 +23,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-news-m2p": {
+			"title": "Apple unveils M2 Pro and M2 Max: next-generation chips for next-level workflows",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -51,6 +63,81 @@
 				{
 					"source": "apple-specs-14",
 					"quote": "200GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-news-m2p",
+					"quote": "M2 Pro features 40 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"note": "Apple calls it \"second-generation 5 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-m2p",
+					"quote": "Built using a second-generation 5-nanometer process technology, M2 Pro"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 32,
+			"evidence": [
+				{
+					"source": "apple-news-m2p",
+					"quote": "up to 32GB of fast unified memory"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m2p",
+					"quote": "Apple’s latest image signal processor"
 				}
 			]
 		}

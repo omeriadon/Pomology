@@ -42,6 +42,7 @@ nonisolated struct SpecVisibility: Equatable, Sendable {
 		"modem",
 		"wirelessChip",
 		"ultraWidebandChip",
+		"magSafe",
 		"macro",
 		"lidar",
 	]

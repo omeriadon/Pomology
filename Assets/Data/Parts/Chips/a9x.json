@@ -29,6 +29,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_A9X",
 			"checked": "2026-12-15"
+		},
+		"techinsights-10nm": {
+			"title": "The 10nm Process Rollout Continues to Evolve",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/10nm-process-rollout-continues-evolve",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -68,6 +80,32 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"process": {
+			"value": "16 nm",
+			"note": "TSMC 16FF-Turbo.",
+			"evidence": [
+				{
+					"source": "techinsights-10nm",
+					"quote": "which was built on TSMC’s 16 FF-Turbo technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Motion Coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPad models starting with iPad Air or later"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Embedded M9 coprocessor"
 				}
 			]
 		}

@@ -23,6 +23,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"anandtech-a9": {
+			"title": "The Apple iPhone 6s and iPhone 6s Plus Review: A9 system on chip",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240423180006/https://www.anandtech.com/show/9686/the-apple-iphone-6s-and-iphone-6s-plus-review/3",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -62,6 +74,32 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"process": {
+			"value": "14 nm or 16 nm",
+			"note": "Apple had two makers build the A9, TSMC on 16 nm and Samsung on 14 nm.",
+			"evidence": [
+				{
+					"source": "anandtech-a9",
+					"quote": "14nm/16nm"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Motion Coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Embedded M9 coprocessor"
 				}
 			]
 		}

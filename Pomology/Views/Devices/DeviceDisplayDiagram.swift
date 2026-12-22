@@ -223,7 +223,7 @@ struct DeviceDisplayDiagram: View {
 			.overlay {
 				if let badge = feature.badge {
 					Text(badge)
-						.font(.system(.caption2, design: .rounded, weight: .bold))
+						.font(.system(.caption2, weight: .bold))
 				}
 			}
 			.frame(minHeight: 28)

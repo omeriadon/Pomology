@@ -57,7 +57,7 @@ struct ChargerCheckView: View {
 	}
 
 	@ViewBuilder private func wireless(_ device: Device) -> some View {
-		let keys = ["wirelessCharging", "magSafe", "magSafePort"].filter { catalogue.row($0, for: device) != nil }
+		let keys = ["wirelessCharging", "magSafePort"].filter { catalogue.row($0, for: device) != nil }
 		if !keys.isEmpty {
 			Section(device.category == "mac" ? "MagSafe" : "Wireless") {
 				SpecLines(device: device, keys: keys)

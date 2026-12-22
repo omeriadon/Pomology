@@ -11,6 +11,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111865",
 			"checked": "2026-12-13"
+		},
+		"anandtech-a14": {
+			"title": "Apple Announces 5nm A14 SoC",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20231208134638/https://www.anandtech.com/show/16088/apple-announces-5nm-a14-soc-meagre-upgrades-or-less-power-hungry",
+			"checked": "2026-12-22"
+		},
+		"anandtech-a13": {
+			"title": "The Apple iPhone 11, 11 Pro & 11 Pro Max Review: the A13",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240225014827/https://www.anandtech.com/show/14892/the-apple-iphone-11-pro-and-max-review/2",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -59,6 +77,36 @@
 				}
 			],
 			"note": "Apple first lists hardware-accelerated ray tracing as a chip feature with the A17 Pro, so this chip has none."
+		},
+		"transistors": {
+			"value": 8.5,
+			"evidence": [
+				{
+					"source": "anandtech-a14",
+					"quote": "A13’s 8.5bn figures"
+				}
+			]
+		},
+		"process": {
+			"value": "7 nm",
+			"note": "Apple calls it \"second generation 7nm\".",
+			"evidence": [
+				{
+					"source": "anandtech-a13",
+					"quote": "second generation 7nm manufacturing process"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				}
+			]
 		}
 	}
 }

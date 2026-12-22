@@ -52,9 +52,13 @@ private struct PartDetailScroll: View {
 			VStack(spacing: 30) {
 				PartHeaderView(part: part)
 				VStack(alignment: .leading, spacing: 30) {
-					Text(part.summary)
-						.fontDesign(.serif)
-						.lineSpacing(4)
+					// A chip's page opens on what's in it, which says more than a summary.
+					if Part.Kind.chipKinds.contains(part.type) {
+						ChipConfigurationsSection(part: part)
+					} else {
+						Text(part.summary)
+							.lineSpacing(4)
+					}
 					let _ = CatalogueStore.shared.state?.modelIndex
 					ModelViewerCard(part: part)
 					PartGalleryView(part: part)
@@ -146,11 +150,14 @@ private struct PartDetailsSection: View {
 		if connectivity.hasItems {
 			connectivity
 		}
+		// What the chip's boxes already show isn't listed again.
+		let boxes = ChipConfigurationsSection(part: part)
 		if !part.specs.isEmpty {
-			let remaining = rows(part.specs, prefix: part.id).filter { !connectivity.shownKeys.contains($0.property.key) }
+			let excluded = connectivity.shownKeys.union(boxes.shownKeys)
+			let remaining = rows(part.specs, prefix: part.id).filter { !excluded.contains($0.property.key) }
 			SpecRows(rows: remaining, fallsBackWhenAllHidden: true)
 		}
-		ForEach(part.variants ?? []) { variant in
+		ForEach(boxes.hasItems ? [] : part.variants ?? []) { variant in
 			VStack(alignment: .leading, spacing: 6) {
 				Text("\(variant.name) Version").font(.headline)
 				SpecRows(rows: rows(variant.specs, prefix: variant.id), fallsBackWhenAllHidden: true)

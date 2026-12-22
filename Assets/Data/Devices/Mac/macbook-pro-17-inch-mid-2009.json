@@ -71,6 +71,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
+		},
+		"notebookcheck-mbp17-09": {
+			"title": "Review MacBook Pro 17 Unibody Non Glare",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-MacBook-Pro-17-Unibody-Non-Glare.16952.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -497,6 +503,17 @@
 					"quote": "A1297"
 				}
 			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power port"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -546,8 +563,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 224,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average for a model with the same display size and body.",
+					"evidence": [
+						{
+							"source": "notebookcheck-mbp17-09",
+							"quote": "Average: 223.8 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

@@ -2118,6 +2118,31 @@
 			"optional": true
 		},
 		{
+			"key": "chargingConnector",
+			"label": "Charging Connector",
+			"type": "choices",
+			"scope": "device",
+			"section": "battery",
+			"level": "advanced",
+			"categories": [
+				"mac",
+				"watch",
+				"vision"
+			],
+			"formFactors": [
+				"Laptop"
+			],
+			"options": [
+				"MagSafe",
+				"MagSafe 2",
+				"MagSafe 3",
+				"USB-C",
+				"Magnetic Charger"
+			],
+			"help": "Every way Apple lists to charge it by cable. On Vision Pro, this is how its battery charges.",
+			"optional": true
+		},
+		{
 			"key": "wirelessCharging",
 			"label": "Wireless Charging",
 			"type": "wirelessCharging",
@@ -3262,6 +3287,88 @@
 			"level": "advanced",
 			"better": "higher",
 			"unit": "GB/s"
+		},
+		{
+			"key": "transistors",
+			"label": "Transistors",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"better": "higher",
+			"unit": "billion"
+		},
+		{
+			"key": "process",
+			"label": "Process",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true
+		},
+		{
+			"key": "maxMemory",
+			"label": "Maximum Memory",
+			"type": "number",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"better": "higher",
+			"unit": "GB",
+			"help": "Apple's stated maximum unified memory. Put this on variants only where their maximums differ."
+		},
+		{
+			"key": "mediaEngine",
+			"label": "Media Engine",
+			"type": "texts",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "The video formats Apple says the chip accelerates."
+		},
+		{
+			"key": "videoEngines",
+			"label": "Video Engines",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "How many of each video engine, where Apple says."
+		},
+		{
+			"key": "dieLayout",
+			"label": "Die Layout",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "Only on chips made of more than one die: Two Max dies, Two dies or Four dies."
+		},
+		{
+			"key": "interconnect",
+			"label": "Die Interconnect",
+			"type": "text",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "What joins the dies of a chip made of more than one."
+		},
+		{
+			"key": "chipBlocks",
+			"label": "Other Blocks",
+			"type": "texts",
+			"scope": "chip",
+			"section": "performance",
+			"level": "advanced",
+			"optional": true,
+			"help": "Other parts of the chip that Apple or a teardown names."
 		},
 		{
 			"key": "pressureSensitivity",

@@ -134,8 +134,28 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 		self = .accessory(kind.sidebarKind)
 	}
 
-	/// What the recent tab shows before anything is picked, in order of preference.
+	/// What the recent tabs show before anything is picked, in order of preference.
 	static let resting: [AppTab] = [.settings, .about, .chips, .software, .collection, .devices]
+}
+
+/// One row of Recent in All: a tab, or the one list that was open in a tab that's a list of lists.
+nonisolated enum RecentItem: Hashable, Codable, Identifiable {
+	case tab(AppTab)
+	case devices(DeviceCategory)
+	case chips(Part.Kind)
+	case collection(CollectionSection)
+
+	var id: Self { self }
+
+	/// The tab it opens in.
+	var tab: AppTab {
+		switch self {
+			case let .tab(tab): tab
+			case .devices: .devices
+			case .chips: .chips
+			case .collection: .collection
+		}
+	}
 }
 
 nonisolated enum SidebarDestination: Hashable, Codable {
@@ -167,6 +187,9 @@ final class Browser {
 	private static let maximumRemembered = 50
 
 	static let maximumPinned = 3
+	static let maximumRecent = 2
+	/// More than Recent shows, so there are still enough after some are pinned.
+	private static let maximumPicks = 10
 	/// Where you were when the app was last quit.
 	private static let restored = Defaults[.navigation]
 	/// What was last written to Defaults, so an unchanged save is skipped rather than encoded and written again.
@@ -198,7 +221,10 @@ final class Browser {
 
 	/// Which list the Collection screen shows.
 	var collectionSection = Browser.restored.collection {
-		didSet { saveNavigation() }
+		didSet {
+			if collectionSection != oldValue, tab == .collection { recordPick(of: .collection) }
+			saveNavigation()
+		}
 	}
 
 	/// Whether the All sheet is up.
@@ -239,23 +265,47 @@ final class Browser {
 		didSet { Defaults[.pinnedTabs] = pinnedTabs.map(\.identifier) }
 	}
 
-	/// The last two tabs picked from All, oldest first.
+	/// The last few tabs and lists opened outside the pinned tabs, oldest first.
 	private var picks = Browser.restored.picks {
 		didSet { saveNavigation() }
 	}
 
-	/// The bar's last slot: the newest pick that isn't pinned, or Settings until something is picked.
-	var recentTab: AppTab {
-		picks.reversed().first { !pinnedTabs.contains($0) }
-			?? AppTab.resting.first { !pinnedTabs.contains($0) }
-			?? .settings
+	/// The first rows of All: the newest picks that aren't pinned, newest first, filled out with the resting tabs
+	/// until enough are picked.
+	var recentItems: [RecentItem] {
+		var recent: [RecentItem] = []
+		for item in picks.reversed() + AppTab.resting.map(openItem) where !pinnedTabs.contains(item.tab) && !recent.contains(item) {
+			recent.append(item)
+			if recent.count == Self.maximumRecent { break }
+		}
+		return recent
+	}
+
+	/// What a tab is showing now: its open list, or the tab itself if it has no lists or shows several at once.
+	private func openItem(in tab: AppTab) -> RecentItem {
+		switch tab {
+			case .devices: .devices(category)
+			case .collection: .collection(collectionSection)
+			case .chips: chipKinds.count == 1 ? chipKinds.first.map(RecentItem.chips) ?? .tab(tab) : .tab(tab)
+			default: .tab(tab)
+		}
+	}
+
+	/// Makes what a tab is showing the newest recent item, unless the tab is pinned.
+	private func recordPick(of tab: AppTab) {
+		guard !pinnedTabs.contains(tab) else { return }
+		let item = openItem(in: tab)
+		// Several chip classes at once is often just a step between two of them, so it gives way to the next one.
+		picks.removeAll { $0 == item || $0 == .tab(tab) }
+		picks.append(item)
+		if picks.count > Self.maximumPicks { picks.removeFirst(picks.count - Self.maximumPicks) }
 	}
 
 	/// How far our bar reaches up from the bottom of the screen, beyond the home indicator. Every page gives it room
 	/// through one bottom safe area bar, which is what gives the scroll edge effect under it. Set by the tab bar.
 	var barRoom: CGFloat = 0
 
-	/// What the bar shows, left to right, before the All button. The recent tab isn't here: it's the first row of All.
+	/// What the bar shows, left to right, before the All button. The recent tabs aren't here: they're the first rows of All.
 	var barTabs: [AppTab] { pinnedTabs }
 
 	var sidebarSelection: SidebarDestination? = Browser.restored.sidebar ?? .category(Defaults[.deviceCategory]) {
@@ -271,7 +321,9 @@ final class Browser {
 	/// The device type last looked at, kept while other screens are open.
 	private(set) var category = Defaults[.deviceCategory] {
 		didSet {
-			if category != oldValue { Defaults[.deviceCategory] = category }
+			guard category != oldValue else { return }
+			Defaults[.deviceCategory] = category
+			if tab == .devices { recordPick(of: .devices) }
 		}
 	}
 
@@ -328,7 +380,10 @@ final class Browser {
 
 	/// The chip classes the Chips list shows. Empty shows them all. Saved with the navigation.
 	var chipKinds = Browser.restored.chipKinds {
-		didSet { saveNavigation() }
+		didSet {
+			if chipKinds != oldValue, tab == .chips { recordPick(of: .chips) }
+			saveNavigation()
+		}
 	}
 
 	/// The platforms the Software list shows. Empty shows them all. Saved with the navigation.
@@ -450,9 +505,7 @@ final class Browser {
 
 	/// Opens a tab the user picked from All, and makes it the recent tab unless it's pinned.
 	func choose(_ choice: AppTab) {
-		picks.removeAll { $0 == choice }
-		picks.append(choice)
-		if picks.count > 2 { picks.removeFirst(picks.count - 2) }
+		recordPick(of: choice)
 		if tab != choice { tab = choice }
 	}
 

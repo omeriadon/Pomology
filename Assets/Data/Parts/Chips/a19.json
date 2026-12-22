@@ -21,6 +21,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/126470",
 			"checked": "2026-12-12"
+		},
+		"apple-news-17": {
+			"title": "Apple debuts iPhone 17",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2025/09/apple-debuts-iphone-17",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -57,6 +69,42 @@
 				{
 					"source": "apple-specs",
 					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "Apple calls it \"third-generation 3 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-17",
+					"quote": "Built on third-generation 3-nanometer technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine",
+				"Image Signal Processor",
+				"Neural Accelerators"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-17",
+					"quote": "An updated display engine, ISP, and Apple Neural Engine"
+				},
+				{
+					"source": "apple-news-17",
+					"quote": "An updated display engine, ISP, and Apple Neural Engine"
+				},
+				{
+					"source": "apple-news-17",
+					"quote": "Neural Accelerators are also built into each GPU core"
 				}
 			]
 		}

@@ -30,6 +30,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_A15",
 			"checked": "2026-12-12"
+		},
+		"apple-news-13": {
+			"title": "Apple introduces iPhone 13 and iPhone 13 mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini",
+			"checked": "2026-12-22"
+		},
+		"apple-news-13p": {
+			"title": "Apple unveils iPhone 13 Pro and iPhone 13 Pro Max — more pro than ever before",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/09/apple-unveils-iphone-13-pro-and-iphone-13-pro-max-more-pro-than-ever-before",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -66,6 +84,46 @@
 				{
 					"source": "apple-compare",
 					"quote": "(blank) Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"transistors": {
+			"value": 15,
+			"note": "Apple says \"nearly 15 billion\".",
+			"evidence": [
+				{
+					"source": "apple-news-13",
+					"quote": "has nearly 15 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"evidence": [
+				{
+					"source": "apple-news-13p",
+					"quote": "With 5-nanometre technology, A15 Bionic"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-13p",
+					"quote": "new display engine of A15 Bionic"
+				},
+				{
+					"source": "apple-news-13p",
+					"quote": "new image signal processor (ISP) in A15 Bionic"
 				}
 			]
 		}

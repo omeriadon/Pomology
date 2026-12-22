@@ -12,7 +12,6 @@ struct ConfirmedEventView: View {
 				EventSection {
 					Text(event.summary)
 						.font(.title3)
-						.fontDesign(.serif)
 						.lineSpacing(4)
 				}
 
@@ -83,7 +82,6 @@ private struct ConfirmedEventHeader: View {
 
 					Text(event.title)
 						.font(.largeTitle.bold())
-						.fontDesign(.serif)
 						.accessibilityAddTraits(.isHeader)
 
 					if let start = event.startDate {

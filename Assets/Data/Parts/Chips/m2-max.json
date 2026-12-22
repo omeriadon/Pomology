@@ -29,6 +29,30 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-news-m2p": {
+			"title": "Apple unveils M2 Pro and M2 Max: next-generation chips for next-level workflows",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m2m": {
+			"title": "Apple M2 Max Processor - Benchmarks and Specs",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Max-Processor-Benchmarks-and-Specs.682771.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-m2us": {
+			"title": "Mac Studio (2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111835",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -57,6 +81,72 @@
 				{
 					"source": "apple-specs-14",
 					"quote": "400GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 67,
+			"evidence": [
+				{
+					"source": "apple-news-m2p",
+					"quote": "M2 Max features 67 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"note": "Second-generation 5 nm.",
+			"evidence": [
+				{
+					"source": "notebookcheck-m2m",
+					"quote": "The M2 Max is manufactured in 5 nm at TSMC (second generation)"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 2 video encode, 2 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "Two video encode engines"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "Two ProRes encode and decode engines"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m2p",
+					"quote": "Apple’s latest image signal processor"
 				}
 			]
 		}
@@ -92,6 +182,15 @@
 							"quote": "30-core GPU"
 						}
 					]
+				},
+				"maxMemory": {
+					"value": 64,
+					"evidence": [
+						{
+							"source": "apple-m2us",
+							"quote": "64GB (M2 Max)"
+						}
+					]
 				}
 			}
 		},
@@ -123,6 +222,15 @@
 						{
 							"source": "apple-specs-16",
 							"quote": "38-core GPU"
+						}
+					]
+				},
+				"maxMemory": {
+					"value": 96,
+					"evidence": [
+						{
+							"source": "apple-m2us",
+							"quote": "96GB (M2 Max with 38‑core GPU)"
 						}
 					]
 				}

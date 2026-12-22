@@ -22,6 +22,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/mac/compare/",
 			"checked": "2026-12-13"
+		},
+		"apple-news-m4p": {
+			"title": "Apple introduces M4 Pro and M4 Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -40,6 +52,68 @@
 				{
 					"source": "apple-specs",
 					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "Apple calls it \"second-generation 3 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-m4p",
+					"quote": "All three chips are built using industry-leading, second-generation 3-nanometer technology"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 2 video encode, 2 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two video encode engines"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two ProRes encode and decode engines"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m4p",
+					"quote": "The display engine of the M4 family"
 				}
 			]
 		}
@@ -84,6 +158,15 @@
 							"quote": "410GB/s memory bandwidth"
 						}
 					]
+				},
+				"maxMemory": {
+					"value": 36,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "36GB (M4 Max with 14-core CPU)"
+						}
+					]
 				}
 			}
 		},
@@ -124,6 +207,15 @@
 						{
 							"source": "apple-specs",
 							"quote": "M4 Max with 16-core CPU and 40-core GPU (546GB/s memory bandwidth)"
+						}
+					]
+				},
+				"maxMemory": {
+					"value": 128,
+					"evidence": [
+						{
+							"source": "apple-news-m4p",
+							"quote": "M4 Max supports up to 128GB of fast unified memory"
 						}
 					]
 				}

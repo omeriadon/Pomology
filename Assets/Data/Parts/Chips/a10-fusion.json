@@ -23,6 +23,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"techinsights-7": {
+			"title": "Apple iPhone 7 Teardown",
+			"publisher": "TechInsights",
+			"url": "https://techinsights.com/about-techinsights/overview/blog/apple-iphone-7-teardown",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -61,6 +73,40 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 3.3,
+			"evidence": [
+				{
+					"source": "techinsights-7",
+					"quote": "with a reported 3.3 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "16 nm",
+			"evidence": [
+				{
+					"source": "techinsights-7",
+					"quote": "We have confirmed the process to be TSMC 16FF-based"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Motion Coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Embedded M10 coprocessor"
 				}
 			]
 		}

@@ -65,6 +65,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
+		},
+		"notebookcheck-mbp13-09": {
+			"title": "Review Apple MacBook Pro 13 Mid 2009 2 53 GHz",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-13-Mid-2009-2-53-GHz.18780.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -498,6 +504,17 @@
 					"quote": "A1278"
 				}
 			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power port"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -547,8 +564,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 209,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average.",
+					"evidence": [
+						{
+							"source": "notebookcheck-mbp13-09",
+							"quote": "Average: 209.2 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

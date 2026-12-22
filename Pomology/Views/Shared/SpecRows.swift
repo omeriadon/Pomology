@@ -73,10 +73,14 @@ struct SpecRowView: View {
 			case "satellite":
 				Label { Text(row.label) } icon: { Image("satellite").imageScale(.small) }
 					.foregroundStyle(.secondary)
-			case "wirelessCharging", "chargingCaseQi":
+			case "wirelessCharging":
+				let hasMagSafe = magSafeSpeed != nil
+				Label { Text(hasMagSafe ? "MagSafe" : row.label) } icon: { Image(hasMagSafe ? "magsafe.charger" : "wirelesscharging").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			case "chargingCaseQi":
 				Label { Text(row.label) } icon: { Image("wirelesscharging").imageScale(.small) }
 					.foregroundStyle(.secondary)
-			case "magSafe", "chargingCaseMagSafe":
+			case "chargingCaseMagSafe":
 				Label { Text(row.label) } icon: { Image("magsafe.charger").imageScale(.small) }
 					.foregroundStyle(.secondary)
 			case "bluetooth", "airtagBluetooth":
@@ -88,6 +92,12 @@ struct SpecRowView: View {
 			default:
 				Text(row.label).foregroundStyle(.secondary)
 		}
+	}
+
+	/// The wattage on an iPhone with MagSafe, whose row is named MagSafe and so only needs this as its value.
+	private var magSafeSpeed: Double? {
+		guard row.property.key == "wirelessCharging", let charging = WirelessCharging(row.value), charging.standard.hasMagSafe else { return nil }
+		return charging.speed
 	}
 
 	/// The pages this value leads to: parts, or an operating system.
@@ -107,7 +117,10 @@ struct SpecRowView: View {
 	}
 
 	@ViewBuilder private var value: some View {
-		if links.isEmpty {
+		if let magSafeSpeed {
+			Text("\(Text(verbatim: magSafeSpeed.formatted()).fontDesign(.monospaced))\u{00A0}W")
+				.modifier(SelectableOnReach())
+		} else if links.isEmpty {
 			SpecFormatter(units: units, catalogue: catalogue).text(row)
 				.foregroundStyle(row.isKnown ? .primary : .tertiary)
 				.modifier(SelectableOnReach())

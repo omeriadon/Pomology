@@ -59,6 +59,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
+		},
+		"notebookcheck-air13-10": {
+			"title": "Review Apple MacBook Air 13 Inch 2010 Subnotebook",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Air-13-Inch-2010-Subnotebook.40961.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -491,6 +497,17 @@
 					"quote": "A1369"
 				}
 			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power port"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -540,8 +557,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 307,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average.",
+					"evidence": [
+						{
+							"source": "notebookcheck-air13-10",
+							"quote": "Average: 306.8 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

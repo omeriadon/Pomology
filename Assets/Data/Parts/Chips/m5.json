@@ -21,6 +21,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/126320",
 			"checked": "2026-12-13"
+		},
+		"apple-news-m5": {
+			"title": "Apple unleashes M5, the next big leap in AI performance for Apple silicon",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -48,6 +60,77 @@
 				{
 					"source": "apple-macbook-air",
 					"quote": "153GB/s memory bandwidth"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "Apple calls it \"third-generation 3 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-m5",
+					"quote": "Built using third-generation 3-nanometer technology"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 32,
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "24GB or 32GB"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-macbook-air",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-macbook-air",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-macbook-air",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Neural Accelerators"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m5",
+					"quote": "a Neural Accelerator in each core"
 				}
 			]
 		}

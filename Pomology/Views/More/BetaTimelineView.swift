@@ -24,7 +24,6 @@ struct BetaTimelineView: View {
 					BetaTimelineSection(title: "Expected") {
 						Text(expected)
 							.font(.title3)
-							.fontDesign(.serif)
 							.lineSpacing(3)
 							.textSelection(.enabled)
 					}

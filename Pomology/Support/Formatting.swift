@@ -19,14 +19,13 @@ nonisolated enum UnitSystem: String, CaseIterable, Identifiable, Defaults.Serial
 	}
 }
 
-/// Turns raw values into text, with numbers in SF Mono and everything else in SF Pro.
+/// Turns raw values into text in SF Mono.
 struct SpecFormatter {
 	var units: UnitSystem
 	var catalogue: Catalogue
 
 	struct Piece {
 		let text: String
-		var isNumber = false
 	}
 
 	func plain(_ row: SpecRow?) -> String {
@@ -44,9 +43,7 @@ struct SpecFormatter {
 	}
 
 	private static func text(of pieces: [Piece]) -> Text {
-		pieces.reduce(Text(verbatim: "")) { result, piece in
-			Text("\(result)\(Text(verbatim: piece.text).fontDesign(piece.isNumber ? .monospaced : .default))")
-		}
+		Text(verbatim: pieces.map(\.text).joined()).fontDesign(.monospaced)
 	}
 
 	private func pieces(_ row: SpecRow?) -> [Piece] {
@@ -81,12 +78,12 @@ struct SpecFormatter {
 				return [Piece(text: values.isEmpty ? "None" : values.joined(separator: ", "))]
 			case .date:
 				guard let date = Self.date(row.value.string) else { break }
-				return [Piece(text: date.formatted(Self.dateStyle), isNumber: true)]
+				return [Piece(text: date.formatted(Self.dateStyle))]
 			case .money:
 				guard case let .object(prices) = row.value, let amount = prices["AUD"]?.number else { break }
-				return [Piece(text: "A$" + amount.formatted(.number.precision(.fractionLength(0 ... 2))), isNumber: true)]
+				return [Piece(text: "A$" + amount.formatted(.number.precision(.fractionLength(0 ... 2))))]
 			case .resolution:
-				let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never)), isNumber: true) }
+				let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never))) }
 				return Array(sides.map { [$0] }.joined(separator: [Piece(text: " × ")]))
 			case .wirelessCharging:
 				guard let charging = WirelessCharging(row.value) else { break }
@@ -105,13 +102,13 @@ struct SpecFormatter {
 		let text = value.formatted(.number.precision(.fractionLength(digits)))
 		// "×" and "MP" sit tight against the number. Everything else gets a space that won't break.
 		let gap = unit.isEmpty || unit == "×" || unit == "MP" ? "" : "\u{00A0}"
-		return [Piece(text: text, isNumber: true), Piece(text: gap + unit)]
+		return [Piece(text: text), Piece(text: gap + unit)]
 	}
 
 	private func storage(_ gigabytes: Double) -> [Piece] {
 		let isTerabytes = gigabytes >= 1024
 		let value = isTerabytes ? gigabytes / 1024 : gigabytes
-		return [Piece(text: value.formatted(), isNumber: true), Piece(text: isTerabytes ? "TB" : "GB")]
+		return [Piece(text: value.formatted()), Piece(text: isTerabytes ? "TB" : "GB")]
 	}
 
 	private func joined(_ groups: [[Piece]]) -> [Piece] {

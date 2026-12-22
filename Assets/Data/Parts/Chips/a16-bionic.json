@@ -36,6 +36,24 @@
 			"publisher": "Low End Mac",
 			"url": "https://lowendmac.com/2026/apple-a16-chip-specs/",
 			"checked": "2026-12-15"
+		},
+		"toms-hardware-a16": {
+			"title": "Apple A16 Bionic SoC to Power iPhone 14 Pro",
+			"publisher": "Tom's Hardware",
+			"url": "https://www.tomshardware.com/news/apple-a16-bionic-soc-to-power-iphone-14-pro",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-news-14p": {
+			"title": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -54,6 +72,40 @@
 				{
 					"source": "apple-compare",
 					"quote": "(blank) Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"transistors": {
+			"value": 16,
+			"evidence": [
+				{
+					"source": "toms-hardware-a16",
+					"quote": "The new chip features 16 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "4 nm",
+			"evidence": [
+				{
+					"source": "toms-hardware-a16",
+					"quote": "Apple's first chip on a 4 nm process"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-14p",
+					"quote": "The CPU, GPU, Neural Engine, and image signal processor"
 				}
 			]
 		}

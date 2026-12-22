@@ -53,6 +53,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"notebookcheck-mbp17-10": {
+			"title": "Review Apple MacBook Pro 17 inch 2010 04 Notebook",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-17-inch-2010-04-Notebook.32424.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -477,6 +483,17 @@
 					"quote": "A1297"
 				}
 			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power port"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -526,8 +543,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 293,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average for a model with the same display size and body.",
+					"evidence": [
+						{
+							"source": "notebookcheck-mbp17-10",
+							"quote": "Average: 292.7 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

@@ -27,6 +27,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/126322",
 			"checked": "2026-12-13"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -63,6 +69,32 @@
 				{
 					"source": "apple-announcement",
 					"quote": "Hardware-accelerated ray tracing gets up to 2x faster"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "Apple calls it \"second-generation 3 nm\".",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Built with second-generation 3-nanometer technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "new image signal processor (ISP) of A18 Pro"
 				}
 			]
 		}

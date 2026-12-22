@@ -30,6 +30,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/121456",
 			"checked": "2026-12-13"
+		},
+		"toms-hardware-a17": {
+			"title": "Apple's A17 Pro Is a 3nm Chip Powering iPhone 15 Pro, Pro Max",
+			"publisher": "Tom's Hardware",
+			"url": "https://www.tomshardware.com/news/apple-a17-pro-3nm-iphone-15-pro",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -70,6 +82,53 @@
 				{
 					"source": "apple-announcement",
 					"quote": "Now with hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"transistors": {
+			"value": 19,
+			"evidence": [
+				{
+					"source": "toms-hardware-a17",
+					"quote": "The A17 Pro boasts 19 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the industry’s first 3-nanometer chip"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"AV1 decode"
+			],
+			"note": "The AV1 decoder is the only part of this chip's media engine Apple names.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A17 Pro includes a dedicated AV1 decoder"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"USB Controller"
+			],
+			"note": "The USB controller is USB 3, up to 10Gb/s.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "a new USB controller enables USB 3 speeds"
 				}
 			]
 		}

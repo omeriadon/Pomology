@@ -10,10 +10,12 @@ nonisolated struct WirelessCharging: Hashable, Sendable {
 			switch self {
 				case .none: "None"
 				case .qi: "Qi"
-				case .magsafe: "MagSafe"
-				case .qi2MagSafe: "Qi2 with MagSafe"
+				// MagSafe says enough by itself, whichever Qi it's built on.
+				case .magsafe, .qi2MagSafe: "MagSafe"
 			}
 		}
+
+		var hasMagSafe: Bool { self == .magsafe || self == .qi2MagSafe }
 	}
 
 	let standard: Standard

@@ -18,6 +18,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/iphone/compare/",
 			"checked": "2026-12-12"
+		},
+		"techinsights-a19p": {
+			"title": "Apple A19 Pro SoC (TSMC N3P) Floorplan Analysis",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-a19-pro-soc-tsmc-n3p-floorplan-analysis",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-news-17p": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -54,6 +72,32 @@
 				{
 					"source": "apple-specs",
 					"quote": "Hardware‑accelerated ray tracing"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "TSMC N3P, one of TSMC's 3 nm processes.",
+			"evidence": [
+				{
+					"source": "techinsights-a19p",
+					"quote": "Apple A19 Pro SoC (TSMC N3P)"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Neural Accelerators"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-17p",
+					"quote": "Neural Accelerators built into each GPU core"
 				}
 			]
 		}

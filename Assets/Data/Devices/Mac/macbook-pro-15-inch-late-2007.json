@@ -59,6 +59,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
+		},
+		"notebookcheck-mbp15-07": {
+			"title": "Review Apple MacBook Pro 15 Notebook Santa Rosa",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Notebook-Santa-Rosa.4227.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -481,6 +487,17 @@
 					"quote": "A1226"
 				}
 			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power adapter port"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -530,8 +547,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 290,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average for a model with the same display size and body.",
+					"evidence": [
+						{
+							"source": "notebookcheck-mbp15-07",
+							"quote": "The average brightness of 290.4 cd/m² is also very good."
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

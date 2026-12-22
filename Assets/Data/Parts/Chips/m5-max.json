@@ -17,6 +17,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/128107",
 			"checked": "2026-12-13"
+		},
+		"apple-news-m5p": {
+			"title": "Apple debuts M5 Pro and M5 Max to supercharge the most demanding pro workflows",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/",
+			"checked": "2026-12-22"
+		},
+		"counterpoint-research-m5p": {
+			"title": "Apple M5 Pro Chip Teardown Analysis: Apple Silicon Chiplet Era Beckons",
+			"publisher": "Counterpoint Research",
+			"url": "https://counterpointresearch.com/en/insights/apple-m5-pro-chip-teardown-analysis",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-m5p": {
+			"title": "MacBook Pro (14-inch, M5 Pro or M5 Max) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126318",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -35,6 +59,102 @@
 				{
 					"source": "apple-specs",
 					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"note": "Apple calls it \"third-generation 3 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-m5p",
+					"quote": "two third-generation 3-nanometer dies"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 2 video encode, 2 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two video encode engines"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two ProRes encode and decode engines"
+				}
+			]
+		},
+		"dieLayout": {
+			"value": "Two dies",
+			"note": "Apple doesn't say which die holds what. Counterpoint's teardown of the M5 Pro says the M5 Max uses the same CPU die, which holds the CPU, Neural Engine and Thunderbolt 5 controllers, with a different GPU die.",
+			"evidence": [
+				{
+					"source": "apple-news-m5p",
+					"quote": "connects two dies into a single SoC"
+				},
+				{
+					"source": "apple-news-m5p",
+					"quote": "The two dies include a powerful new CPU, scalable GPU, Media Engine, unified memory controller, Neural Engine, and Thunderbolt 5 capabilities."
+				},
+				{
+					"source": "counterpoint-research-m5p",
+					"quote": "Apple uses the same CPU die for both M5 Pro and M5 Max."
+				}
+			]
+		},
+		"interconnect": {
+			"value": "Fusion Architecture",
+			"note": "Apple doesn't give its bandwidth.",
+			"evidence": [
+				{
+					"source": "apple-news-m5p",
+					"quote": "Apple-designed Fusion Architecture"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Thunderbolt Controllers",
+				"Neural Accelerators"
+			],
+			"note": "Thunderbolt 5.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m5p",
+					"quote": "each supported by its own custom-designed controller directly on the chip"
+				},
+				{
+					"source": "apple-news-m5p",
+					"quote": "With a Neural Accelerator in each GPU core"
 				}
 			]
 		}
@@ -79,6 +199,15 @@
 							"quote": "460GB/s memory bandwidth"
 						}
 					]
+				},
+				"maxMemory": {
+					"value": 36,
+					"evidence": [
+						{
+							"source": "apple-m5p",
+							"quote": "36GB (M5 Max with 32-core GPU)"
+						}
+					]
 				}
 			}
 		},
@@ -119,6 +248,15 @@
 						{
 							"source": "apple-specs",
 							"quote": "M5 Max with 18-core CPU, 40-core GPU and 16-core Neural Engine (614GB/s memory bandwidth)"
+						}
+					]
+				},
+				"maxMemory": {
+					"value": 128,
+					"evidence": [
+						{
+							"source": "apple-m5p",
+							"quote": "48GB, 64GB or 128GB (M5 Max with 40-core GPU)"
 						}
 					]
 				}
