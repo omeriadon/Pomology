@@ -30,10 +30,11 @@ struct PartRows: View {
 					CatalogueRow(
 						title: part.name,
 						isOwned: section != .owned && saved.isOwned(part),
-						isBookmarked: section != .bookmarks && saved.isBookmarked(part)
+						isBookmarked: section != .bookmarks && saved.isBookmarked(part),
+						roundsArt: !Part.Kind.chipKinds.contains(part.type)
 					) { side in
 						if Part.Kind.chipKinds.contains(part.type) {
-							ChipArtwork(name: part.name, fitting: side)
+							ChipBadge(name: part.name, fitting: side)
 						} else {
 							PartArt(part: part)
 						}

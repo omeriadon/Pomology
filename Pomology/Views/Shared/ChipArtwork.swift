@@ -23,6 +23,34 @@ struct ChipArtwork: View {
 	}
 }
 
+/// A chip small enough to sit in a line of text or a link: its shape and colours, with just the name and tier on it.
+struct ChipBadge: View {
+	let name: String
+	@ScaledMetric private var scaledSize: CGFloat
+	private var fixedSize: CGFloat?
+
+	/// Grows with the text beside it.
+	init(name: String, size: CGFloat = 32) {
+		self.name = name
+		_scaledSize = ScaledMetric(wrappedValue: size, relativeTo: .body)
+	}
+
+	/// Always this size, for a list that sets its own artwork size.
+	init(name: String, fitting size: CGFloat) {
+		self.init(name: name, size: size)
+		fixedSize = size
+	}
+
+	var body: some View {
+		let chip = ChipName(name)
+		let size = fixedSize ?? scaledSize
+		ChipTile(chip: chip, height: size / chip.aspectRatio, isBadge: true)
+			// Every badge takes the same square, so they line up in a list.
+			.frame(width: size, height: size)
+			.accessibilityHidden(true)
+	}
+}
+
 /// The parts of a chip name that the tile uses: the mark, the tier and the finish.
 nonisolated struct ChipName: Hashable, Sendable {
 	enum Style: Hashable, Sendable {

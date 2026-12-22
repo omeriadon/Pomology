@@ -131,7 +131,7 @@ struct DeviceView: View {
 		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
 		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
 		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
-		let hasPortsVisual = !shown.portItems.isEmpty
+		let hasPortsVisual = hasDedicatedPortsSection && !shown.portItems.isEmpty
 		let hasBatteryVisual = DeviceBatteryDiagram(device: shown).hasItems
 		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
 			let hasVisual = switch section.id {
@@ -389,7 +389,10 @@ private struct DevicePageSection: View {
 				}
 			default:
 				titled {
-					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id })
+					SpecRows(rows: catalogue.rows(for: shown).filter {
+						// The header says so when it's supported.
+						$0.property.section == section.id && $0.property.key != "appleIntelligence"
+					})
 				}
 		}
 	}
@@ -422,7 +425,6 @@ private struct DevicePageHeader: View {
 			DetailHeader(
 				hasRail: true,
 				title: shown.name,
-				finishes: shown.finishes.map(\.name),
 				bottomChanged: { [scroll] in scroll.whiteBottom = $0 },
 				showcaseTapped: hasChoice ? { picksFinish.toggle() } : nil
 			) {
@@ -437,19 +439,24 @@ private struct DevicePageHeader: View {
 					.accessibilityAddTraits(hasChoice ? [.isImage, .isButton] : .isImage)
 					.accessibilityAction { if hasChoice { picksFinish.toggle() } }
 			} subtitle: {
-				StatusHistoryButton(device: shown)
-					.padding(.vertical, 2)
-				if let previous = shown.predecessor.flatMap(catalogue.device) {
-					RouteLink(route: .device(previous.id)) {
-						HStack(spacing: 4) {
-							Text("Replaced \(previous.name)")
-							Image(systemName: "chevron.right")
-								.imageScale(.small)
-								.foregroundStyle(.tertiary)
-								.accessibilityHidden(true)
+				VStack(spacing: 16) {
+					if shown.supportsAppleIntelligence {
+						AppleIntelligenceLabel()
+					}
+					StatusHistoryButton(device: shown)
+					if let previous = shown.predecessor.flatMap(catalogue.device) {
+						RouteLink(route: .device(previous.id)) {
+							HStack(spacing: 4) {
+								Text("Replaced \(previous.name)")
+								Image(systemName: "chevron.right")
+									.imageScale(.small)
+									.foregroundStyle(.tertiary)
+									.accessibilityHidden(true)
+							}
 						}
 					}
 				}
+				.padding(.top, 8)
 			}
 			// The status tag opens their history, so these dates and the service status don't repeat here.
 			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) }, filtersByVisibility: false)

@@ -4,20 +4,41 @@ import SwiftUI
 struct ChipDiagram: View {
 	@ScaledMetric(relativeTo: .caption2) private var textScale = 1.0
 	@Environment(\.colorScheme) private var colorScheme
+	@Environment(\.dynamicTypeSize) private var typeSize
 	let configuration: ChipConfiguration
 	let capacity: ChipCapacity
 	var isCompact = false
 
 	var body: some View {
-		ChipSchematicLayout(configuration: configuration, capacity: capacity, textScale: textScale, isCompact: isCompact) {
-			Canvas { context, size in
-				let schematic = ChipSchematic(configuration: configuration, capacity: capacity, width: size.width, textScale: textScale, isCompact: isCompact)
-				ChipDiagramDrawing(schematic: schematic, chip: ChipName(configuration.chip), isDark: colorScheme == .dark).draw(in: context)
+		// Lines and labels can't grow with the largest text sizes, so those get a plain list.
+		let showsCallouts = !typeSize.isAccessibilitySize
+		VStack(spacing: 14) {
+			ChipSchematicLayout(configuration: configuration, capacity: capacity, textScale: textScale, isCompact: isCompact, showsCallouts: showsCallouts) {
+				Canvas { context, size in
+					let schematic = schematic(width: size.width, showsCallouts: showsCallouts)
+					ChipDiagramDrawing(schematic: schematic, chip: ChipName(configuration.chip), isDark: colorScheme == .dark).draw(in: context, showsCallouts: showsCallouts)
+				}
+			}
+			.accessibilityElement()
+			.accessibilityLabel(spoken)
+			.accessibilityAddTraits(.isImage)
+
+			if !showsCallouts {
+				VStack(alignment: .leading, spacing: 8) {
+					ForEach(Array(schematic(width: 320, showsCallouts: false).callouts.enumerated()), id: \.offset) { _, callout in
+						Text([callout.title, callout.detail].compactMap(\.self).joined(separator: ": "))
+							.font(.caption)
+					}
+				}
+				.frame(maxWidth: .infinity, alignment: .leading)
+				// The drawing's own description already says these.
+				.accessibilityHidden(true)
 			}
 		}
-		.accessibilityElement()
-		.accessibilityLabel(spoken)
-		.accessibilityAddTraits(.isImage)
+	}
+
+	private func schematic(width: CGFloat, showsCallouts: Bool) -> ChipSchematic {
+		ChipSchematic(configuration: configuration, capacity: capacity, width: width, textScale: textScale, isCompact: isCompact, showsCallouts: showsCallouts)
 	}
 
 	private var spoken: String {
@@ -57,10 +78,11 @@ private struct ChipSchematicLayout: Layout {
 	let capacity: ChipCapacity
 	let textScale: CGFloat
 	let isCompact: Bool
+	let showsCallouts: Bool
 
 	func sizeThatFits(proposal: ProposedViewSize, subviews _: Subviews, cache _: inout ()) -> CGSize {
 		let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 320
-		return ChipSchematic(configuration: configuration, capacity: capacity, width: width, textScale: textScale, isCompact: isCompact).size
+		return ChipSchematic(configuration: configuration, capacity: capacity, width: width, textScale: textScale, isCompact: isCompact, showsCallouts: showsCallouts).size
 	}
 
 	func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {

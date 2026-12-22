@@ -91,6 +91,8 @@ nonisolated enum OSNotificationLevel: String, CaseIterable, Identifiable, Codabl
 nonisolated enum PushConfig {
 	/// Default base URL of the deployed Pomology Vapor push server (e.g. `https://push.pomology.app`).
 	static let defaultServerURL = "https://pomology.adonis.pt"
+	/// The privacy policy, which the same server hosts. App Store Connect links to it too.
+	static let privacyPolicyURL = URL(string: "\(defaultServerURL)/privacy")!
 
 	enum Environment: String, Codable, Sendable {
 		case development

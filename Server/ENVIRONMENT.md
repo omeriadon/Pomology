@@ -13,6 +13,7 @@ What to put in Dokploy's environment list for `pomology-server`. `compose.yaml` 
 | `APNS_PRIVATE_KEY_PATH` | one of the three key vars | none | Path to a mounted `.p8` file on disk. |
 | `APNS_SANDBOX_KEY_ID` | no | `APNS_KEY_ID` | Optional separate Key ID for Sandbox (Xcode debug) builds when using Topic-Specific keys. |
 | `APNS_SANDBOX_PRIVATE_KEY_BASE64` | no | `APNS_PRIVATE_KEY_BASE64` | Base64-encoded `.p8` file for the Sandbox Topic-Specific key (also supports `APNS_SANDBOX_PRIVATE_KEY` and `APNS_SANDBOX_PRIVATE_KEY_PATH`). |
+| `POMOLOGY_CONTACT_EMAIL` | before release | none | Public email address shown on the privacy policy at `/privacy`. |
 | `POMOLOGY_DATA_DIR` | no | `./data` locally, `/data` in Docker | Directory where `state.json` (device & Live Activity tokens) is stored. Mounted as `pomology-data` in `compose.yaml`. |
 | `HOST` | no | `127.0.0.1` | Bind address for local `swift run`. Docker overrides this to `0.0.0.0`. |
 | `PORT` | no | `8080` | Port for local `swift run`. Docker overrides this to `8080`. |
