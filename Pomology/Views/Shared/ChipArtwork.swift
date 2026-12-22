@@ -73,12 +73,12 @@ nonisolated struct ChipName: Hashable, Sendable {
 		}
 
 		if lower.contains("intel") {
-			let digits = String(name.filter(\.isNumber))
+			let generations = Self.generations(in: name)
 			style = .intel
-			title = "Core"
+			title = lower.contains("xeon") ? "Xeon" : "Core"
 			tier = nil
-			number = Int(digits) ?? 0
-			caption = digits.isEmpty ? "Intel" : "Intel · \(digits)\(Self.ordinal(for: number)) Gen"
+			number = generations.first ?? 0
+			caption = Self.intelCaption(for: generations)
 			return
 		}
 
@@ -90,6 +90,29 @@ nonisolated struct ChipName: Hashable, Sendable {
 		self.tier = tier
 		caption = tier?.rawValue ?? extras.first
 		number = Int(mark.filter(\.isNumber)) ?? 0
+	}
+
+	/// The Intel generations a name gives, such as 8 and 9 in `Intel Core (8th and 9th gen)`.
+	/// Years and model numbers, such as the 2019 in `Intel Xeon W (2019)`, aren't generations.
+	private static func generations(in name: String) -> [Int] {
+		let words = name.split { character in
+			!character.isLetter && !character.isNumber
+		}
+		return words.compactMap { word in
+			let digits = word.prefix { $0.isNumber }
+			let suffix = word.dropFirst(digits.count).lowercased()
+			guard !digits.isEmpty, ["st", "nd", "rd", "th"].contains(suffix) else { return nil }
+			return Int(digits)
+		}
+	}
+
+	/// The small text under an Intel chip, such as `Intel · 8th Gen` or `Intel · 8th & 9th Gen`.
+	private static func intelCaption(for generations: [Int]) -> String {
+		guard !generations.isEmpty else { return "Intel" }
+		let names = generations.map { generation in
+			"\(generation)\(ordinal(for: generation))"
+		}
+		return "Intel · \(names.joined(separator: " & ")) Gen"
 	}
 
 	private static func ordinal(for number: Int) -> String {
