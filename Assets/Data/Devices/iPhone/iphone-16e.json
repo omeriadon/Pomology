@@ -763,6 +763,8 @@
 				16.14,
 				0.06,
 				11.63,
+				0.89,
+				7.2,
 				3.22,
 				3.4,
 				6.97,
@@ -778,7 +780,7 @@
 					"quote": "CORNER PROFILE (ALL FOUR CORNERS)"
 				}
 			],
-			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners. The drawing's row of distances along the top edge has no figure for the point 7.20 mm down, so that point is left out."
+			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners. The drawing's row of distances along the top edge has no figure for the point 7.20 mm down, so its 0.89 mm is measured from the drawing's outline."
 		}
 	},
 	"screens": [
@@ -1018,6 +1020,18 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "action-button", "face": "left", "y": 31.28, "height": 7.54, "source": "apple-drawing" },
+		{ "part": "volume-button", "face": "left", "y": 45.43, "height": 11.84, "source": "apple-drawing" },
+		{ "part": "volume-button", "face": "left", "y": 59.63, "height": 11.84, "source": "apple-drawing" },
+		{ "part": "side-button", "face": "right", "y": 52.53, "height": 18.34, "source": "apple-drawing" },
+		{ "part": "notch", "face": "front", "x": 35.75, "y": 6.26, "width": 26.79, "height": 5.58, "radius": 3.72, "source": "apple-drawing" },
+		{ "part": "front-camera", "face": "front", "x": 27.45, "y": 6.17, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
+		{ "part": "main-camera", "face": "back", "x": 13.32, "y": 13.32, "width": 14.97, "height": 14.97, "rise": 1.68, "source": "apple-drawing" },
+		{ "part": "microphone", "face": "back", "x": 24.3, "y": 13.32, "width": 1.3, "height": 1.3, "source": "apple-drawing" },
+		{ "part": "flash", "face": "back", "x": 29.68, "y": 13.32, "width": 3.75, "height": 3.75, "label": "True Tone Flash", "source": "apple-drawing" },
+		{ "part": "port", "face": "bottom", "x": 35.75, "width": 8.54, "source": "apple-drawing", "estimated": true }
 	],
 	"finishes": [
 		{

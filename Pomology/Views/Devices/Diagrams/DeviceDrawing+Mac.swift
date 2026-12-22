@@ -1,33 +1,8 @@
 import SwiftUI
 
-/// Line drawings of Macs and Apple TV, with port positions from Apple's 3D models and support pictures.
+/// Line drawings of Macs and Apple TV.
 extension DeviceDrawing {
-	/// A port on a face of a Mac, as a share of the face's width and height.
-	struct Port {
-		enum Kind { case thunderbolt, usbC, usbA, hdmi, ethernet, headphone, sdCard, magSafe, power }
-
-		let kind: Kind
-		let x: Double
-		let y: Double
-	}
-
 	// MARK: MacBook
-
-	/// The space around a MacBook's display. Its size is known, and the gap above it is measured from Apple's 3D models.
-	private static func macBookScreen(_ device: Device, width: Double) -> CGRect? {
-		guard let size = device.screenNumber("screenSize"),
-		      let pixels = device.screens.first?.specs["resolution"]?.value.numbers, let long = pixels.max(), let short = pixels.min(), long > 0
-		else { return nil }
-		let ratio = short / long
-		let across = size * 25.4 / (1 + ratio * ratio).squareRoot()
-		let side = (width - across) / 2
-		let top: Double = switch device.screens.first?.specs["cutout"]?.value.string {
-			case "Notch": device.line == "macbook-air" ? 5.8 : 4.25
-			case "Dynamic Island": 4.1
-			default: device.line == "macbook-neo" ? side : side + 3.6
-		}
-		return CGRect(x: side, y: top, width: across, height: across * ratio)
-	}
 
 	/// The lid, seen square on from the display side.
 	static func macBookLid(_ device: Device, width: Double, depth: Double, scale: CGFloat) -> DiagramArt {
@@ -39,26 +14,25 @@ extension DeviceDrawing {
 	private static func drawLid(_ art: inout DiagramArt, _ device: Device, width: Double, depth: Double) {
 		let profile = DeviceOutline(device)?.profile
 		art.body(art.cornered(0, 0, width, depth, profile: profile, radius: 10))
-		guard let screen = macBookScreen(device, width: width) else { return }
-		let middle = width / 2
-		let cutout = device.screens.first?.specs["cutout"]?.value.string
-		let rounded = cutout == "Notch" || cutout == "Dynamic Island" ? 3.6 : (device.line == "macbook-neo" ? 5 : 0)
-		var lit = art.uneven(screen.minX, screen.minY, screen.width, screen.height, topLeft: rounded, bottomLeft: cutout == "Dynamic Island" ? rounded : 0, bottomRight: cutout == "Dynamic Island" ? rounded : 0, topRight: rounded)
-		if cutout == "Notch" {
-			let notch = art.uneven(middle - 18.2, screen.minY - 2, 36.4, 8, topLeft: 0, bottomLeft: 1.4, bottomRight: 1.4, topRight: 0)
-			lit = lit.subtracting(notch)
-			art.screen(lit)
-			art.dark(art.circle(middle, screen.minY + 1.6, diameter: 2.6), fill: 0.32)
-		} else {
-			art.screen(lit)
-			if cutout == "Dynamic Island" {
-				art.dark(art.capsule(middle, screen.minY + 4.7, 11.7, 6), fill: 0.4)
-				art.dark(art.circle(middle + 2.9, screen.minY + 4.7, diameter: 2.4), fill: 0.4)
-			} else {
-				art.dark(art.circle(middle, screen.minY / 2, diameter: 2.6), fill: 0.32)
-			}
+		guard let display = device.part(.display, on: .front), let spot = display.centre, let across = display.width, let down = display.height else { return }
+		let radius = display.radius ?? 0, hasIsland = device.part(.dynamicIsland, on: .front) != nil
+		// Only a display with a Dynamic Island is rounded at the bottom.
+		let whole = art.uneven(
+			spot.x - across / 2, spot.y - down / 2, across, down,
+			topLeft: radius, bottomLeft: hasIsland ? radius : 0, bottomRight: hasIsland ? radius : 0, topRight: radius
+		)
+		var lit = whole
+		for notch in device.parts(.notch, on: .front) {
+			guard let centre = notch.centre, let across = notch.width, let down = notch.height else { continue }
+			let corner = notch.radius ?? 0
+			lit = lit.subtracting(art.uneven(centre.x - across / 2, centre.y - down / 2 - 2, across, down + 2, topLeft: 0, bottomLeft: corner, bottomRight: corner, topRight: 0))
 		}
-		art.display(art.rect(screen.minX, screen.minY, screen.width, screen.height), inches: device.screenNumber("screenSize"))
+		art.screen(lit)
+		for part in device.parts(on: .front) where part.kind == .dynamicIsland || part.kind == .frontCamera {
+			guard let centre = part.centre, let across = part.width, let down = part.height else { continue }
+			art.dark(art.capsule(centre.x, centre.y, across, down), fill: hasIsland ? 0.4 : 0.32)
+		}
+		art.display(whole, inches: device.screenNumber("screenSize"))
 	}
 
 	/// The closed Mac from the front edge: lid over base, with the notch for opening it.
@@ -76,21 +50,23 @@ extension DeviceDrawing {
 		return art
 	}
 
-	/// The open Mac laid flat: display straight on, then hinge, keyboard and trackpad. The base starts below the lid.
+	/// How thick the upright lid is drawn, seen from above. A real one is about 4 mm, too thin to see at this size.
+	static func macBookLidThickness(scale: CGFloat) -> Double { max(4, 5 / scale) }
+
+	/// The open Mac from above: the lid stands straight up at the hinge, so only its top edge shows, then the keyboard and trackpad.
 	static func macBookOpen(_ device: Device, width: Double, depth: Double, scale: CGFloat) -> DiagramArt {
-		let lid = depth
+		let lid = macBookLidThickness(scale: scale)
 		var art = DiagramArt(width: width, height: depth + lid, scale: scale)
 		let profile = DeviceOutline(device)?.profile
 		let cutout = device.screens.first?.specs["cutout"]?.value.string
 
-		drawLid(&art, device, width: width, depth: lid)
-		art.dark(art.rounded(width * 0.14, lid - 2.5, width * 0.72, 5, radius: 1), fill: 0.24)
 		art.body(art.cornered(0, lid, width, depth, profile: profile, radius: 10))
+		art.body(art.rounded(0, 0, width, lid, radius: lid * 0.35), fill: 0.22)
 
 		// The keyboard is the same size on every model, so wider ones have more metal on each side.
 		let isNeo = device.line == "macbook-neo"
 		let board = min(278, width * 0.92), left = (width - board) / 2
-		let top = lid + depth * 0.06, height = depth * 0.53
+		let top = lid + depth * 0.075, height = depth * 0.515
 		art.detail(art.rounded(left, top, board, height, radius: 3), fill: isNeo ? 0.02 : 0.07)
 		keys(&art, left: left + 1.6, top: top + 1.6, width: board - 3.2, height: height - 3.2, hasTouchBar: device.line == "macbook-pro" && cutout == "None")
 		if left > 28 {
@@ -154,39 +130,6 @@ extension DeviceDrawing {
 		art.detail(path, fill: 0.13, stroke: 0)
 	}
 
-	/// Every port on each side, by its distance from the hinge as a share of the base's depth.
-	static func macBookPorts(_ device: Device) -> (left: [Port], right: [Port]) {
-		func ports(_ x: Double, _ list: [(Port.Kind, Double)]) -> [Port] { list.map { Port(kind: $0.0, x: x, y: $0.1) } }
-		let thunderbolt = Int(device.specs["thunderboltPorts"]?.value.number ?? 0)
-		let hasMagSafe = device.specs["magSafePort"]?.value.bool == true
-		if device.line == "macbook-neo" {
-			return (ports(0, [(.usbC, 0.11), (.usbC, 0.185), (.headphone, 0.74)]), [])
-		}
-		if device.specs["hdmi"]?.value.bool == true {
-			let left = ports(0, [(.magSafe, 0.13), (.thunderbolt, 0.21), (.thunderbolt, 0.276), (.headphone, 0.333)])
-			let right: [(Port.Kind, Double)] = thunderbolt >= 3 ? [(.hdmi, 0.127), (.thunderbolt, 0.21), (.sdCard, 0.32)] : [(.hdmi, 0.127), (.sdCard, 0.32)]
-			return (left, ports(1, right))
-		}
-		if hasMagSafe {
-			return (ports(0, [(.magSafe, 0.106), (.thunderbolt, 0.195), (.thunderbolt, 0.264)]), ports(1, [(.headphone, 0.106)]))
-		}
-		if thunderbolt >= 4 {
-			return (ports(0, [(.thunderbolt, 0.1), (.thunderbolt, 0.165)]), ports(1, [(.headphone, 0.09), (.thunderbolt, 0.14), (.thunderbolt, 0.205)]))
-		}
-		return (ports(0, [(.thunderbolt, 0.1), (.thunderbolt, 0.171)]), ports(1, [(.headphone, 0.1)]))
-	}
-
-	/// How long each port is along an edge, in millimetres.
-	static func edgeLength(of kind: Port.Kind) -> Double {
-		switch kind {
-			case .magSafe: 17
-			case .sdCard: 25
-			case .hdmi: 15
-			case .headphone: 4.5
-			default: 9
-		}
-	}
-
 	// MARK: iMac
 
 	/// From the front: display, chin and stand.
@@ -195,14 +138,13 @@ extension DeviceDrawing {
 		iMacStand(&art, width: width, height: height)
 		art.body(art.rounded(0, 0, width, 370, radius: 9))
 		art.detail(art.line([(0.8, 317), (width - 0.8, 317)]), stroke: 0.3)
-		if let size = device.screenNumber("screenSize"), let pixels = device.screens.first?.specs["resolution"]?.value.numbers, let long = pixels.max(), let short = pixels.min() {
-			let ratio = short / long
-			let across = size * 25.4 / (1 + ratio * ratio).squareRoot()
-			let side = (width - across) / 2
-			let rect = art.rect(side, 13.4, across, across * ratio)
-			art.screen(Path(rect))
-			art.display(rect, inches: size)
-			art.dark(art.circle(width / 2, 6.8, diameter: 4.4), fill: 0.32)
+		if let display = device.part(.display, on: .front), let centre = display.centre, let across = display.width, let down = display.height {
+			let lit = Path(art.rect(centre.x - across / 2, centre.y - down / 2, across, down))
+			art.screen(lit)
+			art.display(lit, inches: device.screenNumber("screenSize"))
+		}
+		if let camera = device.part(.frontCamera, on: .front), let centre = camera.centre, let size = camera.width {
+			art.dark(art.circle(centre.x, centre.y, diameter: size), fill: 0.32)
 		}
 		return art
 	}
@@ -214,13 +156,15 @@ extension DeviceDrawing {
 	}
 
 	/// The iMac from behind, with its ports along the bottom.
-	static func iMacBack(width: Double, height: Double, scale: CGFloat) -> DiagramArt {
+	static func iMacBack(_ device: Device, width: Double, height: Double, scale: CGFloat) -> DiagramArt {
 		var art = DiagramArt(width: width, height: height, scale: scale)
 		art.body(art.rounded(0, 0, width, 370, radius: 9))
-		// The power adapter, which holds the Ethernet port, and its cable.
+		// The power adapter on the desk, and its cable. Ethernet goes into the adapter.
 		art.detail(art.curve([(width / 2 + 11, 333), (390, 372), (408, 430), (432, 448)], closed: false), stroke: 0.42)
 		art.body(art.rounded(430, 430, 88, height - 430, radius: 7), fill: 0.1)
-		art.dark(art.rounded(iMacAdapterPort.x - 6, iMacAdapterPort.y - 5, 12, 10, radius: 1.5), fill: 0.4)
+		if device.part(.ethernet, on: .powerAdapter) != nil {
+			art.dark(art.rounded(iMacAdapterPort.x - 6, iMacAdapterPort.y - 5, 12, 10, radius: 1.5), fill: 0.4)
+		}
 		// Seen from behind, the stand and its hinge are in front.
 		let stand = 130.0, left = (width - stand) / 2
 		art.body(art.uneven(left, 274, stand, height - 274, topLeft: 3, bottomLeft: 5, bottomRight: 5, topRight: 3), fill: 0.1)
@@ -228,18 +172,15 @@ extension DeviceDrawing {
 		art.detail(art.line([(left + 1, height - 8), (left + stand - 1, height - 8)]))
 		art.detail(art.circle(width / 2, 333, diameter: 22), fill: 0.1, stroke: 0.3)
 		appleLogo(&art, middle: width / 2, y: 128, width: 66, opacity: 0.32)
-		for port in iMacPorts where port.kind == .thunderbolt {
-			art.dark(art.capsule(port.x * width, port.y * height, max(3.4, 2.2 / scale), max(9, 5 / scale)), fill: 0.45)
+		for port in device.parts(.thunderbolt, on: .back) {
+			guard let centre = port.centre, let across = port.width, let down = port.height else { continue }
+			art.dark(art.capsule(centre.x, centre.y, max(across, 2.2 / scale), max(down, 5 / scale)), fill: 0.45)
 		}
 		return art
 	}
 
-	/// Where Ethernet goes into the power adapter on the desk, in millimetres.
+	/// Where the power adapter's Ethernet port is in the drawing. The adapter can go anywhere on the desk.
 	static let iMacAdapterPort = (x: 474.0, y: 446.0)
-
-	/// The four Thunderbolt ports seen from behind, and the headphone jack in the edge.
-	static let iMacPorts: [Port] = [0.15, 0.177, 0.204, 0.232].map { Port(kind: .thunderbolt, x: $0, y: 0.745) }
-		+ [Port(kind: .headphone, x: 1, y: 0.765)]
 
 	/// From the side: the thin display leaning on its hinge, and the foot.
 	static func iMacSide(depth: Double, height: Double, scale: CGFloat) -> DiagramArt {
@@ -305,97 +246,47 @@ extension DeviceDrawing {
 		art.symbol("apple.logo", in: art.rect(middle - width / 2, y - height / 2, width, height), opacity: opacity)
 	}
 
-	/// The ports on the front and back of a box, seen facing each side, from Apple's 3D models and support pictures.
-	static func boxPorts(_ device: Device) -> (front: [Port], back: [Port]) {
-		switch device.line {
-			case "mac-mini":
-				(
-					[Port(kind: .usbC, x: 0.213, y: 0.55), Port(kind: .usbC, x: 0.328, y: 0.55), Port(kind: .headphone, x: 0.78, y: 0.55)],
-					[
-						Port(kind: .power, x: 0.25, y: 0.58), Port(kind: .ethernet, x: 0.42, y: 0.56), Port(kind: .hdmi, x: 0.57, y: 0.58),
-						Port(kind: .thunderbolt, x: 0.68, y: 0.58), Port(kind: .thunderbolt, x: 0.75, y: 0.58), Port(kind: .thunderbolt, x: 0.82, y: 0.58),
-					]
-				)
-			case "mac-studio":
-				(
-					[Port(kind: .usbC, x: 0.17, y: 0.745), Port(kind: .usbC, x: 0.243, y: 0.745), Port(kind: .sdCard, x: 0.378, y: 0.745)],
-					[0.16, 0.21, 0.26, 0.31].map { Port(kind: .thunderbolt, x: $0, y: 0.745) } + [
-						Port(kind: .ethernet, x: 0.385, y: 0.735), Port(kind: .power, x: 0.5, y: 0.745),
-						Port(kind: .usbA, x: 0.605, y: 0.745), Port(kind: .usbA, x: 0.67, y: 0.745),
-						Port(kind: .hdmi, x: 0.75, y: 0.745), Port(kind: .headphone, x: 0.84, y: 0.745),
-					]
-				)
-			default:
-				switch device.id {
-					case "apple-tv-1st-generation":
-						([], [Port(kind: .power, x: 0.14, y: 0.5), Port(kind: .ethernet, x: 0.38, y: 0.5), Port(kind: .hdmi, x: 0.5, y: 0.52)])
-					case "apple-tv-2nd-generation", "apple-tv-3rd-generation":
-						([], [Port(kind: .power, x: 0.22, y: 0.5), Port(kind: .hdmi, x: 0.44, y: 0.45), Port(kind: .ethernet, x: 0.78, y: 0.5)])
-					case "apple-tv-4k-3rd-generation", "apple-tv-4k-4th-generation":
-						([], [Port(kind: .power, x: 0.24, y: 0.47), Port(kind: .ethernet, x: 0.5, y: 0.44), Port(kind: .hdmi, x: 0.745, y: 0.47)])
-					default:
-						([], [Port(kind: .power, x: 0.265, y: 0.66), Port(kind: .hdmi, x: 0.5, y: 0.66), Port(kind: .ethernet, x: 0.727, y: 0.59)])
-				}
-		}
-	}
-
 	/// A box's front or back with every port drawn facing the reader.
 	static func boxWithPorts(_ device: Device, width: Double, height: Double, isBack: Bool, scale: CGFloat) -> DiagramArt {
 		var art = boxFace(device, width: width, height: height, scale: scale)
-		let ports = boxPorts(device)
 		if isBack, device.line == "mac-studio" {
 			// The vent across the top half.
 			art.detail(speaker(art, x: width * 0.09, y: height * 0.09, width: width * 0.82, height: height * 0.42), fill: 0.2, stroke: 0)
-			art.detail(art.circle(width * 0.905, height * 0.745, diameter: 9), stroke: 0.42)
 		}
-		if !isBack {
-			let light = device.line == "mac-studio" ? (0.83, 0.745) : (0.69, 0.55)
-			art.dark(art.circle(width * light.0, height * light.1, diameter: 2), fill: 0.3)
-		}
-		if isBack {
-			switch device.id {
-				case "apple-tv-1st-generation":
-					// USB, then component video, analogue audio and optical audio.
-					art.detail(art.rounded(width * 0.25, height * 0.42, 6, 12, radius: 1), fill: 0.12, stroke: 0.3)
-					for x in [0.6, 0.66, 0.72, 0.79, 0.85] { art.detail(art.circle(width * x, height * 0.5, diameter: 8), fill: 0.12, stroke: 0.3) }
-					art.detail(art.rounded(width * 0.9, height * 0.4, 7, 7, radius: 1.4), fill: 0.12, stroke: 0.3)
-				case "apple-tv-2nd-generation", "apple-tv-3rd-generation":
-					art.detail(art.rounded(width * 0.4, height * 0.68, 7.5, 2.6, radius: 1), fill: 0.12, stroke: 0.3)
-					art.detail(art.circle(width * 0.61, height * 0.5, diameter: 6), fill: 0.12, stroke: 0.3)
-				case "apple-tv-hd-4th-generation":
-					art.detail(art.capsule(width * 0.5, height * 0.82, 8.6, 2.8), fill: 0.12, stroke: 0.3)
-				default: break
-			}
-		}
-		for port in isBack ? ports.back : ports.front { draw(port, on: &art, width: width, height: height, isTV: device.category == "appletv") }
+		for part in device.parts(on: isBack ? .back : .front) { draw(part, on: &art) }
 		return art
 	}
 
-	private static func draw(_ port: Port, on art: inout DiagramArt, width: Double, height: Double, isTV: Bool) {
-		let x = port.x * width, y = port.y * height
-		switch port.kind {
-			case .thunderbolt, .usbC:
-				art.detail(art.capsule(x, y, 3.6, 9.4), fill: 0.34, stroke: 0.42)
+	private static func draw(_ part: LayoutPart, on art: inout DiagramArt) {
+		guard let centre = part.centre, let width = part.width, let height = part.height else { return }
+		let x = centre.x, y = centre.y, right = width / 2, low = height / 2
+		switch part.kind {
+			case .thunderbolt, .usbC, .sdCard, .headphone:
+				art.detail(art.capsule(x, y, width, height), fill: 0.34, stroke: 0.42)
 			case .usbA:
-				art.detail(art.rounded(x - 3, y - 6.8, 6, 13.6, radius: 0.8), fill: 0.12, stroke: 0.42)
-				art.dark(art.rounded(x - 1.7, y - 5.4, 1.6, 10.8, radius: 0.3), fill: 0.3)
+				art.detail(art.rounded(x - right, y - low, width, height, radius: 0.8), fill: 0.12, stroke: 0.42)
+				art.dark(art.rounded(x - right * 0.57, y - low * 0.8, width * 0.27, height * 0.8, radius: 0.3), fill: 0.3)
 			case .hdmi:
-				art.detail(art.polygon([(x - 7.5, y - 2.7), (x + 7.5, y - 2.7), (x + 7.5, y + 0.8), (x + 5.6, y + 2.8), (x - 5.6, y + 2.8), (x - 7.5, y + 0.8)]), fill: 0.12, stroke: 0.42)
-				art.dark(art.rounded(x - 5.4, y - 0.9, 10.8, 1.3, radius: 0.5), fill: 0.34)
+				art.detail(art.polygon([(x - right, y - low), (x + right, y - low), (x + right, y + low * 0.3), (x + right * 0.75, y + low), (x - right * 0.75, y + low), (x - right, y + low * 0.3)]), fill: 0.12, stroke: 0.42)
+				art.dark(art.rounded(x - right * 0.72, y - low * 0.33, width * 0.72, height * 0.24, radius: 0.5), fill: 0.34)
 			case .ethernet:
-				art.detail(art.rounded(x - 6.6, y - 5.6, 13.2, 11.2, radius: 1), fill: 0.1, stroke: 0.42)
-				art.dark(art.polygon([(x - 2.4, y - 4.4), (x + 2.4, y - 4.4), (x + 2.4, y - 2.8), (x + 4.6, y - 2.8), (x + 4.6, y + 4), (x - 4.6, y + 4), (x - 4.6, y - 2.8), (x - 2.4, y - 2.8)]), fill: 0.24)
-			case .headphone:
-				art.detail(art.circle(x, y, diameter: 5), fill: 0.34, stroke: 0.42)
-			case .sdCard:
-				art.detail(art.capsule(x, y, 26, 3), fill: 0.34, stroke: 0.42)
+				art.detail(art.rounded(x - right, y - low, width, height, radius: 1), fill: 0.1, stroke: 0.42)
+				let inner: [(Double, Double)] = [(-0.36, -0.79), (0.36, -0.79), (0.36, -0.5), (0.7, -0.5), (0.7, 0.71), (-0.7, 0.71), (-0.7, -0.5), (-0.36, -0.5)]
+				art.dark(art.polygon(inner.map { (x + $0.0 * right, y + $0.1 * low) }), fill: 0.24)
+			case .powerPort:
+				// Two round pins in a figure of eight.
+				let pin = right - low
+				let shape = art.circle(x - pin, y, diameter: height).union(art.circle(x + pin, y, diameter: height)).union(art.rounded(x - pin, y - height * 0.32, pin * 2, height * 0.64, radius: 0))
+				art.detail(shape, fill: 0.1, stroke: 0.42)
+				for side in [-pin, pin] { art.dark(art.circle(x + side, y, diameter: 2.6), fill: 0.4) }
 			case .power:
-				let half = isTV ? 5.0 : 6.0
-				let size = isTV ? 7.4 : 9.6
-				art.detail(art.circle(x - half + 1, y, diameter: size).union(art.circle(x + half - 1, y, diameter: size)).union(art.rounded(x - half + 1, y - size * 0.32, (half - 1) * 2, size * 0.64, radius: 0)), fill: 0.1, stroke: 0.42)
-				for offset in [-half + 1, half - 1] { art.dark(art.circle(x + offset, y, diameter: 2.6), fill: 0.4) }
-			case .magSafe:
-				break
+				art.detail(art.capsule(x, y, width, height), stroke: 0.42)
+			case .statusLight:
+				art.dark(art.capsule(x, y, width, height), fill: 0.3)
+			case .componentVideo, .audio, .opticalAudio, .service:
+				let isRound = part.kind != .service && part.kind != .opticalAudio
+				art.detail(art.rounded(x - right, y - low, width, height, radius: isRound ? right : 1.2), fill: 0.12, stroke: 0.3)
+			default: break
 		}
 	}
 }

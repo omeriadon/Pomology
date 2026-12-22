@@ -24,39 +24,49 @@
 			],
 			"changes": [
 				{
-					"text": "Siri AI can act in more apps, including Calendar, Journal, Mail, Messages, Music and Weather",
+					"text": "Siri AI can do more in Messages, Music, Calendar, Photos and Reminders, and manage files and folders",
 					"symbol": "apple.intelligence",
-					"source": "owner"
+					"source": "9to5-20261119-macos-27-3-public-beta-2-now-available-heres-e"
 				},
 				{
 					"text": "Siri AI speaks Traditional Chinese, Vietnamese, Turkish and Norwegian",
 					"symbol": "translate",
-					"source": "owner"
+					"source": "9to5-20261119-macos-27-3-public-beta-2-now-available-heres-e"
+				},
+				{
+					"text": "Vertical tabs in Safari, and Siri AI can organise tabs",
+					"symbol": "safari",
+					"source": "9to5-20261103-macos-27-3-golden-gate-beta-1-now-available-here"
+				},
+				{
+					"text": "Adaptive Dark Mode in Safari",
+					"symbol": "circle.lefthalf.filled",
+					"source": "9to5-20261103-macos-27-3-golden-gate-beta-1-now-available-here"
+				},
+				{
+					"text": "Live Activities from Mac apps and the system appear in the menu bar",
+					"symbol": "menubar.rectangle",
+					"source": "mr-20261104-macos-27-3-live-activities-in-menu-bar"
 				},
 				{
 					"text": "Quick Look shows Markdown formatted, instead of the raw text",
 					"symbol": "doc.text",
-					"source": "owner"
+					"source": "9to5-20261103-macos-27-3-adds-native-markdown-rendering-to-q"
 				},
 				{
-					"text": "Mac apps can show their own Live Activities in the menu bar, or in the Dynamic Island on the touchscreen MacBook Pro",
-					"symbol": "menubar.rectangle",
-					"source": "owner"
+					"text": "Command-line tools no longer accept compromised web certificates",
+					"symbol": "lock.shield",
+					"source": "mr-20261104-macos-27-3-important-security-fix"
 				},
 				{
 					"text": "A new Pro Light screen saver, from the touchscreen MacBook Pro's wallpaper",
 					"symbol": "light.max",
-					"source": "owner"
+					"source": "9to5-20261103-macos-27-3-includes-cool-looking-pro-screensav"
 				},
 				{
-					"text": "macOS warns about Intel audio plug-ins, print extensions and printer drivers that still need Rosetta",
+					"text": "Warnings for Intel audio plug-ins, print extensions and printer drivers that still need Rosetta",
 					"symbol": "exclamationmark.triangle",
-					"source": "owner"
-				},
-				{
-					"text": "Linux and other systems can use every CPU core on M5 Pro, M5 Max and M5 Ultra Macs",
-					"symbol": "cpu",
-					"source": "owner"
+					"source": "rn-27-3"
 				}
 			]
 		},
@@ -80,12 +90,27 @@
 				{
 					"text": "Accessibility and System & App Protection Override are separate settings, each app set to Ask First or At Any Time, with a menu bar indicator",
 					"symbol": "accessibility",
-					"source": "owner"
+					"source": "9to5-20261116-macos-27-3-beta-2-now-available"
+				},
+				{
+					"text": "New privacy controls for Full Disk Access and automation tools",
+					"symbol": "lock.shield",
+					"source": "9to5-20261116-macos-27-3-beta-2-now-available"
+				},
+				{
+					"text": "Developers can add deeper Siri AI actions with Markdown instructions",
+					"symbol": "sparkles",
+					"source": "9to5-20261116-macos-27-3-beta-2-now-available"
+				},
+				{
+					"text": "Apple Intelligence reaches China",
+					"symbol": "globe",
+					"source": "9to5-20261119-macos-27-3-public-beta-2-now-available-heres-e"
 				},
 				{
 					"text": "The Apple TV app has a Video Podcasts section, synced with Podcasts",
 					"symbol": "tv",
-					"source": "owner"
+					"source": "rn-27-3"
 				}
 			]
 		},
@@ -107,19 +132,29 @@
 			],
 			"changes": [
 				{
-					"text": "System Settings can turn off an app's Live Activity banner for System & App Protection Override, leaving a smaller privacy indicator",
-					"symbol": "bell.slash",
-					"source": "owner"
-				},
-				{
 					"text": "Mission Control previews the windows in every Space",
 					"symbol": "rectangle.3.group",
 					"source": "owner"
 				},
 				{
-					"text": "Bug fixes and polish before the release candidate",
-					"symbol": "ladybug",
-					"source": "owner"
+					"text": "Fixes apps allowed under System & App Protection Override having trouble with Safari and other WebKit apps",
+					"symbol": "safari",
+					"source": "rn-27-3"
+				},
+				{
+					"text": "Fixes Siri not finding third-party apps' content in Spotlight",
+					"symbol": "magnifyingglass",
+					"source": "think-b3"
+				},
+				{
+					"text": "Fixes Linux and other systems using only one CPU core on M5 Pro, Max and Ultra Macs",
+					"symbol": "cpu",
+					"source": "think-b3"
+				},
+				{
+					"text": "Apps that recently asked for Full Disk Access or Accessibility are listed when you add one",
+					"symbol": "plus.app",
+					"source": "9t565pub"
 				}
 			]
 		},
@@ -140,14 +175,9 @@
 			],
 			"changes": [
 				{
-					"text": "Terminal can no longer hide the System & App Protection Override indicator, so only System Settings turns off the banner",
+					"text": "Terminal can no longer hide the privacy indicator, and a new System Settings switch turns it off per app",
 					"symbol": "terminal",
-					"source": "owner"
-				},
-				{
-					"text": "Command-line tools no longer accept compromised web certificates",
-					"symbol": "lock.shield",
-					"source": "owner"
+					"source": "9to5-20261208-macos-27-3-rc-makes-more-changes-to-the-new-priv"
 				}
 			]
 		},
@@ -168,9 +198,24 @@
 			],
 			"changes": [
 				{
-					"text": "268 security fixes, and final bug fixes",
+					"text": "Siri AI finds and acts on large batches of emails, messages, photos and files in one request",
+					"symbol": "square.stack.3d.up",
+					"source": "apple127257"
+				},
+				{
+					"text": "Siri AI finds videos in Photos from a description",
+					"symbol": "video",
+					"source": "apple127257"
+				},
+				{
+					"text": "Usage limits for Siri AI and Apple Intelligence, with more access on iCloud+",
+					"symbol": "gauge.with.needle",
+					"source": "mr-20261214-apple-releases-macos-27-3"
+				},
+				{
+					"text": "268 security fixes",
 					"symbol": "lock.shield",
-					"source": "owner"
+					"source": "sec150143"
 				}
 			]
 		},
@@ -250,6 +295,90 @@
 			"title": "About the security content of macOS Golden Gate 27.3.1",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/150285",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261103-macos-27-3-golden-gate-beta-1-now-available-here": {
+			"title": "macOS 27.3 Golden Gate beta 1 now available, here’s what to expect",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/03/macos-27-3-golden-gate-beta-1-now-available-heres-what-to-expect/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261116-macos-27-3-beta-2-now-available": {
+			"title": "macOS 27.3 beta 2 now available with vertical tabs in Safari, native Live Activities, more",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/16/macos-27-3-beta-2-now-available/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261208-macos-27-3-rc-makes-more-changes-to-the-new-priv": {
+			"title": "macOS 27.3 RC makes more changes to the new privacy Live Activity",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/12/08/macos-27-3-rc-makes-more-changes-to-the-new-privacy-live-activity/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261119-macos-27-3-public-beta-2-now-available-heres-e": {
+			"title": "macOS 27.3 public beta 2 now available, here’s everything new",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/19/macos-27-3-public-beta-2-now-available-heres-everything-new/",
+			"checked": "2026-12-22"
+		},
+		"mr-20261104-macos-27-3-live-activities-in-menu-bar": {
+			"title": "macOS 27.3 Brings Live Activities to Macs Without Dynamic Island",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/11/04/macos-27-3-live-activities-in-menu-bar/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261103-macos-27-3-adds-native-markdown-rendering-to-q": {
+			"title": "macOS 27.3 adds native Markdown rendering to Quick Look",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/03/macos-27-3-adds-native-markdown-rendering-to-quick-look/",
+			"checked": "2026-12-22"
+		},
+		"mr-20261104-macos-27-3-important-security-fix": {
+			"title": "macOS 27.3 Includes an Important Security Fix",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/11/04/macos-27-3-important-security-fix/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261103-macos-27-3-includes-cool-looking-pro-screensav": {
+			"title": "macOS 27.3 includes cool-looking ‘Pro’ screensaver from new touchscreen MacBook Pro",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/03/macos-27-3-includes-cool-looking-pro-screensaver-from-new-touchscreen-macbook-pro/",
+			"checked": "2026-12-22"
+		},
+		"rn-27-3": {
+			"title": "macOS 27.3 Release Notes",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes",
+			"checked": "2026-12-22"
+		},
+		"think-b3": {
+			"title": "macOS 27.3 Beta 3 Is Out With Safari and Live Activity Fixes",
+			"publisher": "iThinkDifferent",
+			"url": "https://www.ithinkdiff.com/?p=358698",
+			"checked": "2026-12-22"
+		},
+		"9t565pub": {
+			"title": "macOS 27.3 public beta 3 now available, here’s what to expect",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/?p=1084947",
+			"checked": "2026-12-22"
+		},
+		"apple127257": {
+			"title": "What's new in the updates for macOS 27 Golden Gate",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127257",
+			"checked": "2026-12-22"
+		},
+		"mr-20261214-apple-releases-macos-27-3": {
+			"title": "Apple Releases macOS Golden Gate 27.3 With Live Activities, Safari Vertical Tabs, AI Privacy Controls and More",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/12/14/apple-releases-macos-27-3/",
+			"checked": "2026-12-22"
+		},
+		"sec150143": {
+			"title": "About the security content of macOS Golden Gate 27.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150143",
 			"checked": "2026-12-22"
 		}
 	}

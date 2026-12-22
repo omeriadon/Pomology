@@ -67,9 +67,10 @@ struct BetaTimelineView: View {
 		var facts = [BetaFact]()
 		facts.append(BetaFact(title: "Builds", value: "\(real.count)"))
 		facts.append(BetaFact(title: "First build", value: first.dateText))
-		if let release = real.last, release.stage == .release {
+		// Point releases follow the first release, so they don't count as time in beta.
+		if let release = real.first(where: { $0.stage == .release }) {
 			facts.append(BetaFact(title: "Released", value: release.dateText))
-			if let start = first.day, let end = release.day {
+			if first.stage != .release, let start = first.day, let end = release.day {
 				facts.append(BetaFact(title: "In beta", value: dayCount(wholeDays(from: start, to: end))))
 			}
 		} else if let start = first.day {
