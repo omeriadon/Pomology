@@ -96,6 +96,6 @@ struct StatusHistoryView: View {
 
 	private func updatesText(_ support: SoftwareSupport) -> String {
 		guard let updates = support.updates else { return "Updates" }
-		return "\(support.isEstimate ? "~" : "")\(updates) \(updates == 1 ? "update" : "updates") in all"
+		return "\(support.isEstimate ? "~" : "")\(updates) \(updates == 1 ? "update" : "updates") total"
 	}
 }

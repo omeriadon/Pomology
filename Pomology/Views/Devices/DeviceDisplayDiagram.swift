@@ -12,9 +12,12 @@ struct DeviceDisplayDiagram: View {
 		let key: String
 		let title: String
 		let symbol: HardwareSymbol
+		/// Turned on its side.
+		var isSideways = false
 		var id: String { key }
 	}
 
+	@Environment(\.colorScheme) private var colorScheme
 	@ScaledMetric(relativeTo: .subheadline) private var lineHeight: CGFloat = 18
 	let device: Device
 
@@ -40,19 +43,35 @@ struct DeviceDisplayDiagram: View {
 		if device.category != "vision", let rate = specs["refreshRate"]?.value.number, rate >= 120 {
 			result.append(Feature(key: "refreshRate", title: "ProMotion", symbol: .custom("circle.motion")))
 		}
-		if device.category == "iphone", specs["alwaysOn"]?.value.bool == true {
-			result.append(Feature(key: "alwaysOn", title: "Always-On", symbol: .custom(device.line == "duo" ? "iphone.duo.always.on.display" : "iphone.always.on.display")))
+		if specs["alwaysOn"]?.value.bool == true {
+			let name = device.category == "watch" ? "applewatch" : device.line == "duo" ? "iphone.duo" : "iphone"
+			result.append(Feature(key: "alwaysOn", title: "Always-On", symbol: .custom("\(name).always.on.display")))
 		}
 		if specs["touchscreen"]?.value.bool == true {
 			result.append(Feature(key: "touchscreen", title: "Touchscreen", symbol: .system("hand.tap")))
 		}
-		if ["ipad", "mac"].contains(device.category), specs["antireflective"]?.value.bool == true {
-			result.append(Feature(key: "antireflective", title: "Antireflective", symbol: device.category == "ipad" ? .custom("ipad.display.clean") : .system("laptopcomputer.display.clean")))
+		if specs["antireflective"]?.value.bool == true, let symbol = antireflectiveSymbol {
+			result.append(Feature(key: "antireflective", title: "Antireflective", symbol: symbol, isSideways: device.line == "duo"))
 		}
 		if specs["nanoTexture"]?.value.bool == true {
 			result.append(Feature(key: "nanoTexture", title: "Nano-Texture Option", symbol: .system("circle.hexagongrid")))
 		}
 		return result
+	}
+
+	/// The iPhone Duo's open screen is shaped like an iPad on its side.
+	private var antireflectiveSymbol: HardwareSymbol? {
+		switch device.category {
+			case "iphone": .custom(device.line == "duo" ? "ipad.display.clean" : "iphone.display.clean")
+			case "ipad": .custom("ipad.display.clean")
+			case "mac": .system("laptopcomputer.display.clean")
+			default: nil
+		}
+	}
+
+	/// The same for every device whose diagram looks the same.
+	var signature: String {
+		([device.category, displayName ?? ""] + levels.map { "\($0.name) \($0.nits)" } + features.map { "\($0.key) \($0.symbol)" }).joined(separator: "|")
 	}
 
 	var hasItems: Bool {
@@ -95,15 +114,34 @@ struct DeviceDisplayDiagram: View {
 				.accessibilityElement(children: .combine)
 				.padding(.bottom, gap(below: index, in: levels, zoom: zoom))
 			}
-			Capsule()
-				.frame(height: 5)
-				.accessibilityHidden(true)
+			screenEdge
 			if let displayName {
 				Text(displayName)
 					.font(.subheadline.weight(.semibold))
 					.padding(.top, 8)
 			}
 		}
+	}
+
+	/// The screen itself, with a soft glow that's a little stronger on brighter screens.
+	private var screenEdge: some View {
+		let strength = min((levels.last?.nits ?? 0) / 3000, 1)
+		// White light wouldn't show on a light background.
+		let light: Color = colorScheme == .dark ? .white : .blue
+		return Capsule()
+			.frame(height: 5)
+			.background {
+				Capsule()
+					.fill(light.opacity(0.35 + 0.25 * strength))
+					.padding(.vertical, -3)
+					.blur(radius: 7 + 5 * strength)
+			}
+			.background {
+				Capsule()
+					.fill(light.opacity(0.5))
+					.blur(radius: 3)
+			}
+			.accessibilityHidden(true)
 	}
 
 	/// Heights are to one scale on every device, so a brighter screen is taller. Levels too close together to fit are pushed apart.
@@ -119,6 +157,7 @@ struct DeviceDisplayDiagram: View {
 				VStack(spacing: 6) {
 					image(feature.symbol)
 						.font(.title2)
+						.rotationEffect(.degrees(feature.isSideways ? 90 : 0))
 						.frame(minHeight: 28)
 						.accessibilityHidden(true)
 					Text(feature.title)
