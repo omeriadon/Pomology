@@ -287,6 +287,21 @@ private struct DevicePageSection: View {
 						)
 					}
 				}
+			case "display":
+				titled {
+					let diagram = DeviceDisplayDiagram(device: shown)
+					// The size diagram draws the screen, with its size and cutout.
+					let drawsScreen = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
+					let excluded = diagram.shownKeys.union(drawsScreen ? ["screenSize", "cutout"] : [])
+					VStack(alignment: .leading, spacing: 18) {
+						diagram
+						SpecRows(
+							rows: catalogue.rows(for: shown).filter { $0.property.section == "display" && !excluded.contains($0.property.key) },
+							collapsesAdvanced: true,
+							collapsesWhenAllHidden: true
+						)
+					}
+				}
 			case "connectivity", "ports":
 				titled {
 					let allRows = catalogue.rows(for: shown)

@@ -95,16 +95,34 @@ extension DeviceDrawing {
 		return art
 	}
 
-	/// The closed charging case. The lid is a little under a third of it.
+	/// The closed charging case. Its corners are long, soft curves: from the front only the middle of the top and bottom is flat, and the sides are straight only from the lid's seam to a little below the middle.
 	static func airPodsCase(_ device: Device, width: Double, height: Double, isSide: Bool, scale: CGFloat) -> DiagramArt {
 		var art = DiagramArt(width: width, height: height, scale: scale)
 		let early = isEarly(device)
-		let radius = isSide ? width / 2 : (early ? min(width, height) * 0.44 : height * 0.4)
-		art.body(art.rounded(0, 0, width, height, radius: radius))
-		let lid = height * (early ? 0.33 : 0.31)
-		art.detail(art.line([(0.4, lid), (width - 0.4, lid)]), stroke: 0.34)
-		if !isSide, device.id != "airpods-1st-generation" {
-			art.dark(art.circle(width / 2, lid + 5.6, diameter: 1.5), fill: 0.4)
+		let seam = height * (early ? 0.255 : 0.33)
+		if isSide {
+			art.body(art.capsule(width / 2, height / 2, width, height))
+		} else {
+			let flat = width * (early ? 0.32 : 0.42) / 2, middle = width / 2
+			let upper = early ? seam : seam * 0.97, lower = early ? height * 0.66 : height * 0.56
+			let bend = 0.62
+			func corner(_ path: inout Path, from start: (Double, Double), to end: (Double, Double), around corner: (Double, Double)) {
+				func toward(_ point: (Double, Double)) -> CGPoint { art.point(point.0 + (corner.0 - point.0) * bend, point.1 + (corner.1 - point.1) * bend) }
+				path.addLine(to: art.point(start.0, start.1))
+				path.addCurve(to: art.point(end.0, end.1), control1: toward(start), control2: toward(end))
+			}
+			art.body(Path { path in
+				path.move(to: art.point(middle - flat, 0))
+				corner(&path, from: (middle + flat, 0), to: (width, upper), around: (width, 0))
+				corner(&path, from: (width, lower), to: (middle + flat, height), around: (width, height))
+				corner(&path, from: (middle - flat, height), to: (0, lower), around: (0, height))
+				corner(&path, from: (0, upper), to: (middle - flat, 0), around: (0, 0))
+				path.closeSubpath()
+			})
+		}
+		art.detail(art.line([(0.3, seam), (width - 0.3, seam)]), stroke: 0.34)
+		if !isSide, let light = device.part(.statusLight, on: .front, state: .chargingCase), let centre = light.centre, let size = light.width {
+			art.dark(art.circle(centre.x, centre.y, diameter: max(size, 1.6 / scale)), fill: 0.4)
 		}
 		return art
 	}
@@ -150,7 +168,7 @@ extension DeviceDrawing {
 	}
 
 	/// The right cup from outside, with the Digital Crown towards the back of the head and the button towards the front.
-	static func airPodsMaxSide(width: Double, height: Double, scale: CGFloat) -> DiagramArt {
+	static func airPodsMaxSide(_ device: Device, width: Double, height: Double, scale: CGFloat) -> DiagramArt {
 		var art = DiagramArt(width: width, height: height, scale: scale)
 		func at(_ x: Double, _ y: Double) -> (Double, Double) { ((x - 1180) / 161 * width, (y - 797) / 375 * height) }
 		// The canopy between the two arms of the frame.
@@ -166,8 +184,10 @@ extension DeviceDrawing {
 		))
 		// The cushion shows just past the cup, then the cup with its two controls on top.
 		art.body(art.curve([(1200, 1012), (1222, 992), (1261, 984), (1300, 992), (1322, 1012), (1316, 1060), (1206, 1060)].map { at($0.0, $0.1) }), fill: 0.12)
-		art.body(art.capsule(at(1225, 0).0, at(0, 991).1, 11, 8, degrees: -14), fill: 0.24)
-		art.body(art.capsule(at(1297, 0).0, at(0, 991).1, 14, 5, degrees: 14), fill: 0.24)
+		for part in device.parts(on: .right) where part.kind == .crown || part.kind == .listeningMode {
+			guard let centre = part.centre, let across = part.width, let down = part.height else { continue }
+			art.body(art.capsule(centre.x, centre.y, across, down, degrees: centre.x < width / 2 ? -14 : 14), fill: 0.24)
+		}
 		art.body(art.curve([(1180, 1082), (1183, 1042), (1194, 1012), (1220, 997), (1261, 993), (1302, 997), (1328, 1012), (1338, 1042), (1341, 1082), (1336, 1122), (1319, 1152), (1292, 1168), (1261, 1172), (1230, 1168), (1203, 1152), (1186, 1122)].map { at($0.0, $0.1) }))
 		return art
 	}
@@ -220,10 +240,7 @@ extension DeviceDrawing {
 
 	// MARK: Apple Vision Pro
 
-	/// Where the crown and top button stand on the visor's top edge, as shares of its width and height.
-	static let visionControls = (crown: CGPoint(x: 0.17, y: 0.1), button: CGPoint(x: 0.83, y: 0.1))
-
-	static func visionFront(width: Double, height: Double, scale: CGFloat) -> DiagramArt {
+	static func visionFront(_ device: Device, width: Double, height: Double, scale: CGFloat) -> DiagramArt {
 		var art = DiagramArt(width: width, height: height, scale: scale)
 		func at(_ x: Double, _ y: Double) -> (Double, Double) { (x * width, y * height) }
 		func both(_ half: [(Double, Double)]) -> [(Double, Double)] {
@@ -232,8 +249,12 @@ extension DeviceDrawing {
 		}
 		// The audio straps, seen end on.
 		for x in [0.0, 0.93] { art.body(art.rounded(x * width, height * 0.31, width * 0.07, height * 0.34, radius: 4), fill: 0.12) }
-		art.body(art.turned(art.rounded(visionControls.crown.x * width - 6, visionControls.crown.y * height - 5, 12, 9, radius: 2), about: at(visionControls.crown.x, visionControls.crown.y), degrees: -24), fill: 0.22)
-		art.body(art.turned(art.capsule(visionControls.button.x * width, visionControls.button.y * height - 0.8, 15, 5), about: at(visionControls.button.x, visionControls.button.y), degrees: 24), fill: 0.22)
+		for part in device.parts(on: .front) where part.kind == .crown || part.kind == .top {
+			guard let centre = part.centre, let across = part.width, let down = part.height else { continue }
+			// They follow the curve of the frame's top edge.
+			let shape = art.rounded(centre.x - across / 2, centre.y - down / 2 - 0.6, across, down, radius: part.kind == .crown ? 2 : down / 2)
+			art.body(art.turned(shape, about: centre, degrees: centre.x < width / 2 ? -24 : 24), fill: 0.22)
+		}
 		// Aluminium frame, then the glass inset in it.
 		art.body(art.curve(both([(0.5, 0), (0.64, 0.012), (0.775, 0.06), (0.885, 0.165), (0.95, 0.33), (0.962, 0.52), (0.935, 0.72), (0.87, 0.88), (0.775, 0.972), (0.685, 0.985), (0.612, 0.93), (0.555, 0.845), (0.5, 0.812)])))
 		art.detail(art.curve(both([(0.5, 0.05), (0.635, 0.062), (0.76, 0.108), (0.86, 0.205), (0.918, 0.35), (0.928, 0.52), (0.903, 0.695), (0.845, 0.83), (0.768, 0.905), (0.7, 0.915), (0.636, 0.866), (0.575, 0.782), (0.5, 0.745)])), fill: 0.09, stroke: 0.3)

@@ -50,30 +50,28 @@ struct DeviceHardwareDiagram: View {
 	// MARK: iPhone and iPad
 
 	@ViewBuilder private func slab(_ zoom: CGFloat) -> some View {
-		let isDuo = device.line == "duo"
-		let width = isDuo ? DeviceDrawing.duoClosedSize.width : device.number("width") ?? 70
-		let height = isDuo ? DeviceDrawing.duoClosedSize.height : device.number("height") ?? 150
-		let scale = min(178 / height, 116 / width) * zoom
-		if var art = DeviceDrawing.front(of: device, scale: scale, fold: .closed) {
-			let _ = drawPort(on: &art, width: width, height: height)
-			CalloutDiagram(art: art, callouts: slabCallouts(art, width: width, height: height))
+		let width = device.number("widthClosed") ?? device.number("width") ?? 70
+		let height = device.number("heightClosed") ?? device.number("height") ?? 150
+		let scale = min(178 / height, 102 / width) * zoom
+		if var art = DeviceDrawing.front(of: device, scale: scale, state: .closed) {
+			let _ = drawPort(on: &art, height: height)
+			CalloutDiagram(art: art, callouts: slabCallouts(art, width: width), showsDiagonal: false)
 		}
 	}
 
-	private func drawPort(on art: inout DiagramArt, width: Double, height: Double) {
-		guard let port = device.specs["port"]?.value.string else { return }
-		let length = port.contains("30-pin") ? 21.0 : port.contains("Lightning") ? 7.6 : 9
+	private func drawPort(on art: inout DiagramArt, height: Double) {
+		guard let port = device.part(.port, on: .bottom, state: .closed), let x = port.x, let length = port.width else { return }
 		let thickness = 2.2 / art.scale
-		art.dark(art.rounded(width / 2 - length / 2, height - thickness / 2, length, thickness, radius: thickness / 2), fill: 0.5)
+		art.dark(art.rounded(x - length / 2, height - thickness / 2, length, thickness, radius: thickness / 2), fill: 0.5)
 	}
 
-	private func slabCallouts(_ art: DiagramArt, width: Double, height: Double) -> [DiagramCallout] {
+	private func slabCallouts(_ art: DiagramArt, width: Double) -> [DiagramCallout] {
 		let clearance: CGFloat = 4.5
 		var result: [DiagramCallout] = []
-		let placed = DeviceControl.all(for: device, width: width, height: height)
-		var seen = Set<DeviceControl.Kind>()
+		let placed = DeviceControl.all(for: device, state: .closed)
+		var seen = Set<LayoutPart.Kind>()
 		for control in placed where seen.insert(control.kind).inserted {
-			guard let name = controls.first(where: { control.kind.names.contains($0) }) else { continue }
+			guard let name = control.name else { continue }
 			let parts = placed.filter { $0.kind == control.kind }
 			let points = parts.map { part in
 				switch part.edge {
@@ -92,16 +90,14 @@ struct DeviceHardwareDiagram: View {
 		}
 		// The Home button and port are in the middle, so each takes the side with more room.
 		let isLeftBusier = result.count { $0.side == .left } > result.count { $0.side == .right }
-		if let screen = DeviceOutline(device)?.screen {
-			let below = height - screen.y - screen.height
-			let radius = DeviceDrawing.homeDiameter(of: device) / 2
+		if let home = device.part(.home, on: .front), let centre = home.centre, let size = home.width {
 			let side: DiagramCallout.Side = isLeftBusier ? .left : .right
-			let edge = CGPoint(x: (width / 2 + (side == .left ? -radius : radius)) * art.scale, y: (height - below / 2) * art.scale)
-			if let home = button("Home Button", points: [edge], side: side) { result.append(home) }
+			let edge = CGPoint(x: (centre.x + (side == .left ? -size : size) / 2) * art.scale, y: centre.y * art.scale)
+			if let callout = button("Home Button", points: [edge], side: side) { result.append(callout) }
 		}
-		if let port = device.specs["port"]?.value.string, !port.isEmpty {
+		if let port = device.specs["port"]?.value.string, !port.isEmpty, let x = device.part(.port, on: .bottom, state: .closed)?.x {
 			let side: DiagramCallout.Side = controls.contains("Home Button") ? (isLeftBusier ? .right : .left) : (isLeftBusier ? .right : .left)
-			result.append(DiagramCallout(id: "port", title: port, symbols: [Device.portSymbol(for: port)], points: [CGPoint(x: art.size.width / 2, y: art.size.height + 3)], side: side, exit: .down))
+			result.append(DiagramCallout(id: "port", title: port, symbols: [Device.portSymbol(for: port)], points: [CGPoint(x: x * art.scale, y: art.size.height + 3)], side: side, exit: .down))
 		}
 		return result
 	}
@@ -111,77 +107,82 @@ struct DeviceHardwareDiagram: View {
 	@ViewBuilder private func watch(_ zoom: CGFloat) -> some View {
 		let height = device.number("height") ?? 45, width = device.number("width") ?? 38
 		if let art = DeviceDrawing.watchFront(device, scale: min(136 / height, 112 / width) * zoom) {
-			let places = DeviceDrawing.WatchControls(device, height: height)
-			let centre = height / 2
-			let buttonMiddle = (places.button.lowerBound + places.button.upperBound) / 2
-			let isUltra = device.line == "ultra"
-			let crownEdge = isUltra ? art.size.width + 3 : art.size.width + max(2.27 * art.scale, 3) + 3
+			let hasGuard = device.part(.crownGuard, on: .right) != nil
+			let crownEdge = art.size.width + (hasGuard ? 3 : max(2.27 * art.scale, 3) + 3)
 			CalloutDiagram(art: art, callouts: [
-				button("Digital Crown", points: [CGPoint(x: crownEdge, y: (centre + places.crown) * art.scale)], side: .right),
-				button("Side Button", points: [CGPoint(x: isUltra ? (width - 2.2) * art.scale + 4 : art.size.width + 4.5, y: (centre + buttonMiddle) * art.scale)], side: .right),
-				button("Action Button", points: [CGPoint(x: -4.5, y: (centre + 4.2) * art.scale)], side: .left),
-			].compactMap(\.self))
+				device.part(.crown, on: .right)?.y.flatMap { button("Digital Crown", points: [CGPoint(x: crownEdge, y: $0 * art.scale)], side: .right) },
+				device.part(.side, on: .right)?.y.flatMap { button("Side Button", points: [CGPoint(x: art.size.width + (hasGuard ? 3 : 4.5), y: $0 * art.scale)], side: .right) },
+				device.part(.action, on: .left)?.y.flatMap { button("Action Button", points: [CGPoint(x: -4.5, y: $0 * art.scale)], side: .left) },
+			].compactMap(\.self), showsDiagonal: false)
 		}
 	}
 
 	private func vision(_ zoom: CGFloat) -> some View {
 		let width = device.number("width") ?? 159, height = device.number("height") ?? 89
-		let art = DeviceDrawing.visionFront(width: width, height: height, scale: 128 / width * zoom)
-		let crown = DeviceDrawing.visionControls.crown, top = DeviceDrawing.visionControls.button
+		let art = DeviceDrawing.visionFront(device, width: width, height: height, scale: 128 / width * zoom)
 		return CalloutDiagram(art: art, callouts: [
-			button("Digital Crown", points: [CGPoint(x: crown.x * art.size.width - 7 * zoom, y: crown.y * art.size.height - 5)], side: .left),
-			button("Top Button", points: [CGPoint(x: top.x * art.size.width + 8 * zoom, y: top.y * art.size.height - 5)], side: .right),
-		].compactMap(\.self), gap: 18)
+			beside(.crown, named: "Digital Crown", on: .front, in: art, raised: 5), beside(.top, named: "Top Button", on: .front, in: art, raised: 5),
+		].compactMap(\.self), showsDiagonal: false, gap: 18)
+	}
+
+	/// A label for a control on the drawing itself, on whichever side it's nearer unless one is given.
+	private func beside(
+		_ kind: LayoutPart.Kind, named name: String, on face: LayoutPart.Face, in art: DiagramArt, side: DiagramCallout.Side? = nil, detail: String? = nil, raised: CGFloat = 0
+	) -> DiagramCallout? {
+		guard let part = device.part(kind, on: face), let centre = part.centre, let width = part.width else { return nil }
+		let side = side ?? (centre.x * art.scale < art.size.width / 2 ? .left : .right)
+		let x = centre.x * art.scale + (width / 2 * art.scale + 2) * (side == .left ? -1 : 1)
+		return button(name, detail: detail, points: [CGPoint(x: x, y: centre.y * art.scale - raised)], side: side)
 	}
 
 	// MARK: AirPods
 
 	private func headphones(_ zoom: CGFloat) -> some View {
 		let height = device.number("height") ?? 187.3, depth = device.number("depth") ?? 83.4
-		var art = DeviceDrawing.airPodsMaxSide(width: depth, height: height, scale: 178 / height * zoom)
+		var art = DeviceDrawing.airPodsMaxSide(device, width: depth, height: height, scale: 178 / height * zoom)
 		let port = device.specs["chargingPort"]?.value.string
-		let thickness = 2.2 / art.scale
-		art.dark(art.rounded(depth / 2 - 4.5, height - thickness / 2, 9, thickness, radius: thickness / 2), fill: 0.5)
-		var callouts = [
-			button("Digital Crown", points: [CGPoint(x: 0.205 * art.size.width - 2, y: 0.515 * art.size.height)], side: .left),
-			button("Listening Mode Button", points: [CGPoint(x: 0.81 * art.size.width + 2, y: 0.515 * art.size.height)], side: .right),
-		].compactMap(\.self)
-		if let port, !port.isEmpty {
-			callouts.append(DiagramCallout(id: "port", title: port, detail: "Charging Port", symbols: [Device.portSymbol(for: port)], points: [CGPoint(x: art.size.width / 2, y: art.size.height + 3)], side: .right, exit: .down))
+		let place = device.part(.port, on: .right)
+		if let centre = place?.centre, let length = place?.width {
+			let thickness = 2.2 / art.scale
+			art.dark(art.rounded(centre.x - length / 2, centre.y - thickness / 2, length, thickness, radius: thickness / 2), fill: 0.5)
 		}
-		return CalloutDiagram(art: art, callouts: callouts)
+		var callouts = [
+			beside(.crown, named: "Digital Crown", on: .right, in: art), beside(.listeningMode, named: "Listening Mode Button", on: .right, in: art),
+		].compactMap(\.self)
+		if let port, !port.isEmpty, let x = place?.x {
+			callouts.append(DiagramCallout(id: "port", title: port, detail: "Charging Port", symbols: [Device.portSymbol(for: port)], points: [CGPoint(x: x * art.scale, y: art.size.height + 3)], side: .right, exit: .down))
+		}
+		return CalloutDiagram(art: art, callouts: callouts, showsDiagonal: false)
 	}
 
 	private func earbuds(_ zoom: CGFloat) -> some View {
 		let height = device.number("height") ?? 30.9, width = device.number("width") ?? 20
 		let art = DeviceDrawing.airPodFront(device, width: width, height: height, scale: 134 / height * zoom)
-		let isPro = device.line == "pro"
-		let stem = isPro ? (0.103, 0.415) : (0.094, 0.457)
 		// Both are in the stem, so say what each one is for.
 		let hasBoth = controls.contains("Force Sensor") && controls.contains("Touch Control")
 		return CalloutDiagram(art: art, callouts: [
-			button("Force Sensor", detail: hasBoth ? "Press the stem" : nil, points: [CGPoint(x: stem.0 * art.size.width - 2, y: (isPro ? 0.72 : 0.76) * art.size.height)], side: .left),
-			button("Touch Control", detail: hasBoth ? "Swipe for volume" : nil, points: [CGPoint(x: stem.1 * art.size.width + 2, y: 0.72 * art.size.height)], side: .right),
-			button("Double-Tap", points: [CGPoint(x: -2, y: 0.185 * art.size.height)], side: .left),
-		].compactMap(\.self))
+			beside(.forceSensor, named: "Force Sensor", on: .front, in: art, side: .left, detail: hasBoth ? "Press the stem" : nil),
+			beside(.touchControl, named: "Touch Control", on: .front, in: art, side: .right, detail: hasBoth ? "Swipe for volume" : nil),
+			beside(.doubleTap, named: "Double-Tap", on: .front, in: art, side: .left),
+		].compactMap(\.self), showsDiagonal: false)
 	}
 
 	// MARK: HomeView
 
 	@ViewBuilder private func homeView(_ zoom: CGFloat) -> some View {
-		if let port = device.specs["port"]?.value.string {
+		if let port = device.specs["port"]?.value.string, let place = device.part(.port, on: .back), let centre = place.centre {
 			let symbol = Device.portSymbol(for: port)
 			if device.line == "wall-mount" {
 				let size = device.number("width") ?? 145.5
 				let art = DeviceDrawing.homeViewBack(device, scale: 138 / size * zoom)
 				CalloutDiagram(art: art, callouts: [
-					DiagramCallout(id: "port", title: port, symbols: [symbol], points: [CGPoint(x: art.size.width / 2 + 5 * art.scale, y: DeviceDrawing.homeViewBackPort * art.size.height)], side: .right),
-				])
+					DiagramCallout(id: "port", title: port, symbols: [symbol], points: [CGPoint(x: (centre.x + (place.width ?? 0) / 2 + 0.5) * art.scale, y: centre.y * art.scale)], side: .right),
+				], showsDiagonal: false)
 			} else {
 				let art = DeviceDrawing.homeViewStandSide(scale: 170 / DeviceDrawing.homeViewStand.height * zoom)
 				CalloutDiagram(art: art, callouts: [
-					DiagramCallout(id: "port", title: port, symbols: [symbol], points: [CGPoint(x: art.size.width + 3, y: art.size.height - 7 * art.scale)], side: .right),
-				])
+					DiagramCallout(id: "port", title: port, symbols: [symbol], points: [CGPoint(x: art.size.width + 3, y: centre.y * art.scale)], side: .right),
+				], showsDiagonal: false)
 			}
 		}
 	}
@@ -193,7 +194,7 @@ struct DeviceHardwareDiagram: View {
 		return version
 	}
 
-	private func label(for kind: DeviceDrawing.Port.Kind) -> (title: String, detail: String?, symbol: HardwareSymbol)? {
+	private func label(for kind: LayoutPart.Kind?) -> (title: String, detail: String?, symbol: HardwareSymbol)? {
 		switch kind {
 			case .thunderbolt: (thunderboltName, nil, .custom("thunderbolt"))
 			case .usbC: ("USB-C", nil, .custom("port.usb.c"))
@@ -203,7 +204,7 @@ struct DeviceHardwareDiagram: View {
 			case .sdCard: ("SDXC Card Slot", nil, .system("sdcard"))
 			case .magSafe: ("MagSafe", nil, .custom("magsafe.cable.connector"))
 			case .ethernet: ethernetName.map { ($0, nil, .custom("port.ethernet")) }
-			case .power: nil
+			default: nil
 		}
 	}
 
@@ -217,37 +218,40 @@ struct DeviceHardwareDiagram: View {
 	private func macBook(_ zoom: CGFloat) -> some View {
 		let width = device.number("width") ?? 304, depth = device.number("depth") ?? 215
 		var art = DeviceDrawing.macBookOpen(device, width: width, depth: depth, scale: 116 / width * zoom)
-		let ports = DeviceDrawing.macBookPorts(device)
-		let hinge = depth
+		let hinge = DeviceDrawing.macBookLidThickness(scale: art.scale)
 		let thickness = 2.4 / art.scale
 		var callouts: [DiagramCallout] = []
-		for (index, port) in (ports.left + ports.right).enumerated() {
-			let y = hinge + port.y * depth, length = DeviceDrawing.edgeLength(of: port.kind)
-			art.dark(art.rounded(port.x * width - thickness / 2, y - length / 2, thickness, length, radius: thickness / 2), fill: 0.5)
-			guard let label = label(for: port.kind) else { continue }
-			let isLeft = port.x < 0.5
-			let edge: CGFloat = isLeft ? -3.5 : art.size.width + 3.5
-			callouts.append(DiagramCallout(
-				id: "\(index)", title: label.title, detail: label.detail, symbols: [label.symbol],
-				points: [CGPoint(x: edge, y: y * art.scale)], side: isLeft ? .left : .right
-			))
+		for face in [LayoutPart.Face.left, .right] {
+			let isLeft = face == .left
+			for (index, port) in device.parts(on: face).enumerated() {
+				guard let along = port.y, let length = port.height else { continue }
+				let y = hinge + along
+				art.dark(art.rounded((isLeft ? 0 : width) - thickness / 2, y - length / 2, thickness, length, radius: thickness / 2), fill: 0.5)
+				guard let label = label(for: port.kind) else { continue }
+				callouts.append(DiagramCallout(
+					id: "\(face)\(index)", title: label.title, detail: label.detail, symbols: [label.symbol],
+					points: [CGPoint(x: isLeft ? -3.5 : art.size.width + 3.5, y: y * art.scale)], side: isLeft ? .left : .right
+				))
+			}
 		}
-		return CalloutDiagram(art: art, callouts: callouts, gap: 21)
+		return CalloutDiagram(art: art, callouts: callouts, showsDiagonal: false, gap: 21)
 	}
 
 	private func iMac(_ zoom: CGFloat) -> some View {
 		let width = device.number("width") ?? 547, height = device.number("height") ?? 461
-		let art = DeviceDrawing.iMacBack(width: width, height: height, scale: 142 / width * zoom)
-		var ports = DeviceDrawing.iMacPorts.enumerated().compactMap { index, port -> PortFaceDiagram.Port? in
-			guard let label = label(for: port.kind) else { return nil }
-			let isJack = port.kind == .headphone
+		let art = DeviceDrawing.iMacBack(device, width: width, height: height, scale: 142 / width * zoom)
+		var ports = device.parts(on: .back).enumerated().compactMap { index, port -> PortFaceDiagram.Port? in
+			guard let label = label(for: port.kind), let centre = port.centre else { return nil }
 			return PortFaceDiagram.Port(
 				id: "\(index)", title: label.title, symbol: label.symbol,
-				point: CGPoint(x: port.x * art.size.width + (isJack ? 3 : 0), y: port.y * art.size.height + (isJack ? 0 : 5)),
-				side: isJack ? .right : .left, isBeside: isJack
+				point: CGPoint(x: centre.x * art.scale, y: centre.y * art.scale + 5), side: centre.x < width / 2 ? .left : .right
 			)
 		}
-		if let ethernetName {
+		// From behind, the left edge is on the right.
+		if let label = label(for: .headphone), let y = device.part(.headphone, on: .left)?.y {
+			ports.append(PortFaceDiagram.Port(id: "headphone", title: label.title, symbol: label.symbol, point: CGPoint(x: art.size.width + 3, y: y * art.scale), side: .right, isBeside: true))
+		}
+		if let ethernetName, device.part(.ethernet, on: .powerAdapter) != nil {
 			let spot = DeviceDrawing.iMacAdapterPort
 			ports.append(PortFaceDiagram.Port(id: "ethernet", title: ethernetName, detail: "On the power adapter", symbol: .custom("port.ethernet"), point: CGPoint(x: spot.x * art.scale, y: spot.y * art.scale + 4), side: .right))
 		}
@@ -257,32 +261,30 @@ struct DeviceHardwareDiagram: View {
 	/// The front and back of a box, for the faces that have ports.
 	private func boxFaces(_ zoom: CGFloat) -> some View {
 		let width = device.number("width") ?? 127, height = device.number("height") ?? 50
-		let ports = DeviceDrawing.boxPorts(device)
 		let scale = (device.line == "mac-studio" ? 160 : 190) / width * (zoom > 1 ? 1.3 : 1)
 		return VStack(spacing: 20) {
-			if !ports.front.isEmpty {
-				face("Front", ports: ports.front, isBack: false, width: width, height: height, scale: scale)
+			ForEach([LayoutPart.Face.front, .back], id: \.self) { side in
+				let ports = device.parts(on: side).filter { label(for: $0.kind) != nil }
+				if !ports.isEmpty {
+					face(side == .front ? "Front" : "Back", ports: ports, isBack: side == .back, width: width, height: height, scale: scale)
+				}
 			}
-			face("Back", ports: ports.back, isBack: true, width: width, height: height, scale: scale)
 		}
 	}
 
-	private func face(_ title: LocalizedStringKey, ports: [DeviceDrawing.Port], isBack: Bool, width: Double, height: Double, scale: CGFloat) -> some View {
+	private func face(_ title: LocalizedStringKey, ports: [LayoutPart], isBack: Bool, width: Double, height: Double, scale: CGFloat) -> some View {
 		let art = DeviceDrawing.boxWithPorts(device, width: width, height: height, isBack: isBack, scale: scale)
 		let labelled = ports.enumerated().compactMap { index, port -> PortFaceDiagram.Port? in
-			guard let label = label(for: port.kind) else { return nil }
-			let reach = switch port.kind {
-				case .usbA: 7.6
-				case .ethernet: 6.4
-				case .thunderbolt, .usbC: 5.4
-				default: 3.4
+			guard let label = label(for: port.kind), let centre = port.centre, let tall = port.height else { return nil }
+			// Where another port is right below, the line leaves from one side.
+			let isCrowded = device.parts(on: isBack ? .back : .front).contains { other in
+				guard let below = other.centre, let across = port.width else { return false }
+				return below.y > centre.y + 1 && abs(below.x - centre.x) < across / 3
 			}
-			// These have another port right below HDMI, so its line leaves from one side.
-			let isCrowded = port.kind == .hdmi && ["apple-tv-hd-4th-generation", "apple-tv-2nd-generation", "apple-tv-3rd-generation"].contains(device.id)
 			return PortFaceDiagram.Port(
 				id: "\(index)", title: label.title, detail: label.detail, symbol: label.symbol,
-				point: CGPoint(x: (port.x * width - (isCrowded ? 6 : 0)) * scale, y: (port.y * height + reach) * scale + 1),
-				side: port.x < 0.52 ? .left : .right
+				point: CGPoint(x: (centre.x - (isCrowded ? (port.width ?? 0) * 0.4 : 0)) * scale, y: (centre.y + tall / 2 + 0.7) * scale + 1),
+				side: centre.x < width * 0.52 ? .left : .right
 			)
 		}
 		return VStack(spacing: 9) {

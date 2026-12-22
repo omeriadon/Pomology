@@ -146,6 +146,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 		};
 
+		if (f.layout) checkLayout(path, f, formFactor === "Laptop", errors);
+
 		if (f.predecessor && !byID.has(f.predecessor)) warnings.push(`${path}: predecessor "${f.predecessor}" isn't in the catalogue yet`);
 		for (const [id, s] of Object.entries<Json>(f.sources)) {
 			const host = new URL(s.url).hostname;
@@ -666,6 +668,36 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 
 /** The platforms the catalogue has operating systems for. A beta timeline on one of them belongs to its system. */
 const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS"];
+
+/** Each part on a device's diagrams has a listed source, is there once, and fits on the face it's on. */
+function checkLayout(path: string, f: Json, isLaptop: boolean, errors: string[]) {
+	const size = (key: string) => f.specs[key]?.value ?? undefined;
+	const chargingCase = f.chargingCases?.find((c: Json) => c.specs.chargingCaseHeight?.value)?.specs;
+	const seen = new Set<string>();
+	for (const p of f.layout) {
+		const at = `${path} layout ${p.part} on the ${p.face}`;
+		if (!f.sources[p.source]) errors.push(`${at}: no source called "${p.source}"`);
+		const place = [p.part, p.face, p.state, p.x, p.y].join();
+		if (seen.has(place)) errors.push(`${at}: listed twice in the same place`);
+		seen.add(place);
+
+		const isEdge = p.face === "left" || p.face === "right";
+		let across = isEdge ? size("depth") : size("width");
+		// A MacBook's sides run from its hinge to its front, and its lid is as tall as it is deep.
+		let down = isLaptop ? size("depth") : size("height");
+		// Apple gives the size of HomeView's display, and its stand reaches lower.
+		if (f.category === "homeview") down = undefined;
+		if (p.state === "closed") [across, down] = [size("widthClosed"), size("heightClosed")];
+		if (p.state === "case") [across, down] = [chargingCase?.chargingCaseWidth?.value, chargingCase?.chargingCaseHeight?.value];
+		// Rounding, and Apple's drawings being up to half a millimetre away from its tech specs.
+		const slack = 0.5;
+		// A touch area can have a width and no height.
+		const fits = (middle: number | undefined, length = 0, whole: number | undefined) =>
+			middle === undefined || whole === undefined || (middle - length / 2 >= -slack && middle + length / 2 <= whole + slack);
+		if (!fits(p.x, p.width, across)) errors.push(`${at}: goes past the device's side`);
+		if (!fits(p.y, p.height, down)) errors.push(`${at}: goes past the device's top or bottom`);
+	}
+}
 
 /** A beta timeline's builds are in order, cite their sources, and belong to an operating system in the catalogue. */
 function checkBetas(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {

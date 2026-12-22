@@ -72,6 +72,7 @@
 
 			let macs = catalogue.devices(in: .mac)
 			add("MacBook Pro", macs.first { $0.line == "macbook-pro" })
+			add("MacBook Pro (PROLED)", macs.first { $0.line == "macbook-pro" && $0.id.contains("proled") })
 			add("MacBook Air", macs.first { $0.line == "macbook-air" })
 			add("iMac", macs.first { $0.line == "imac" })
 			add("Mac mini", macs.first { $0.line == "mac-mini" })
@@ -230,6 +231,7 @@
 
 			let macs = catalogue.devices(in: .mac)
 			add("MacBook Pro (3× TB + HDMI + SD)", macs.first { $0.line == "macbook-pro" && ($0.specs["thunderboltPorts"]?.value.number ?? 0) == 3 })
+			add("MacBook Pro (PROLED)", macs.first { $0.line == "macbook-pro" && $0.id.contains("proled") })
 			add("MacBook Air (MagSafe + 2× TB)", macs.first { $0.line == "macbook-air" && $0.specs["magSafePort"]?.value.bool == true })
 			add("MacBook Neo (USB-C)", macs.first { $0.line == "macbook-neo" })
 			add("Mac mini (M4)", macs.first { $0.line == "mac-mini" })

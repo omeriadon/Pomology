@@ -77,6 +77,32 @@ nonisolated struct DeviceImage: Decodable, Hashable, Identifiable, Sendable {
 	var id: String { asset ?? finish ?? "" }
 }
 
+/// Where one button, port, lens or sensor is on a device, in millimetres. The drawings on the device page are built from these.
+nonisolated struct LayoutPart: Decodable, Hashable, Sendable {
+	/// What it is, such as `volume-button`. The app skips the ones it doesn't know.
+	let part: String
+	/// The side it's on, seen facing that side.
+	let face: String
+	/// The state it's for, on a device that folds or has a case.
+	let state: String?
+	/// Its centre, from the left of the face.
+	let x: Double?
+	/// Its centre, from the top of the face, or from the hinge on the left and right of a MacBook.
+	let y: Double?
+	let width: Double?
+	let height: Double?
+	let radius: Double?
+	/// How far it stands out from the face.
+	let rise: Double?
+	let dark: Bool?
+	/// Its name, where that differs from one device to the next.
+	let label: String?
+	let source: String
+	/// Measured from a drawing, 3D model or photo rather than printed by Apple.
+	let estimated: Bool?
+	let note: String?
+}
+
 nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
 	case iphone, ipad, mac, watch, vision, airpods, ipod, homepod, appletv, homeview
 
@@ -210,6 +236,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let cases: [SpecGroup]?
 	/// AirPods only: one entry for each charging case these AirPods have been sold with.
 	let chargingCases: [SpecGroup]?
+	/// Where its buttons, ports and cameras are.
+	let layout: [LayoutPart]?
 	let finishes: [Finish]
 	let wikipedia: WikipediaExcerpt?
 
