@@ -1,0 +1,163 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-6th-generation",
+	"type": "chip",
+	"name": "Intel Core (6th gen)",
+	"summary": "Intel's sixth-gen Core processors.",
+	"sources": {
+		"apple-macbook-pro-15-inch-2016": {
+			"title": "MacBook Pro (15-inch, 2016) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111975",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2016-four-ports": {
+			"title": "MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112003",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2016-two-ports": {
+			"title": "MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111999",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-27-inch-retina-5k-late-2015": {
+			"title": "iMac (Retina 5K, 27-inch, Late 2015) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112035",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-12-inch-early-2016": {
+			"title": "MacBook (Retina, 12-inch, Early 2016) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP741?locale=en_AU",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-6ghz-quad-core-i7",
+			"name": "2.6GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2016",
+							"quote": "2.6GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-7ghz-quad-core-i7",
+			"name": "2.7GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2016",
+							"quote": "2.7GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-9ghz-dual-core-i5",
+			"name": "2.9GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2016-four-ports",
+							"quote": "2.9GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-0ghz-dual-core-i5",
+			"name": "2.0GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2016-two-ports",
+							"quote": "2.0GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-2ghz-quad-core-i5",
+			"name": "3.2GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-late-2015",
+							"quote": "3.2GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-3ghz-quad-core-i5",
+			"name": "3.3GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-late-2015",
+							"quote": "3.3GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-1ghz-dual-core-m3",
+			"name": "1.1GHz dual-core Intel Core m3",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-early-2016",
+							"quote": "1.1GHz dual-core Intel Core m3 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-2ghz-dual-core-m5",
+			"name": "1.2GHz dual-core Intel Core m5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-early-2016",
+							"quote": "1.2GHz dual-core Intel Core m5 processo"
+						}
+					]
+				}
+			}
+		}
+	]
+}

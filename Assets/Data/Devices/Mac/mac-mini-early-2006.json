@@ -1,0 +1,595 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-mini-early-2006",
+	"category": "mac",
+	"name": "Mac mini (Early 2006)",
+	"line": "mac-mini",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/Mac mini (Early 2006)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "Mac mini (Early 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112456",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "Apple Unveils Mac mini with Intel Core Duo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/02/28Apple-Unveils-Mac-mini-with-Intel-Core-Duo/",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (Mac mini)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Mac-mini.html",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-mini-2009": {
+			"title": "Mac mini (Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111345",
+			"checked": "2026-12-22"
+		},
+		"appledb-os": {
+			"title": "macOS 10.6.8",
+			"publisher": "AppleDB",
+			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/10x%20-%2010.6.x/10K1128.json",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "First Mac mini with Intel processors"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi and Bluetooth built in"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "Gigabit Ethernet and four USB 2.0 ports"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2006-03-01",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "1 March 2006"
+				}
+			]
+		},
+		"released": {
+			"value": "2006-03-01",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "1 March 2006"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2006-09-06",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2006-09-06"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "Mac mini (Early 2006)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$999"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mac mini (Early 2006)"
+				}
+			]
+		},
+		"height": {
+			"value": 50.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 2 inches (5.08 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 165.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 6.5 inches (16.51 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 165.1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 6.5 inches (16.51 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1310,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 2.9 pounds (1.31 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "This page doesn’t name the enclosure; this is Apple’s description of the same design.",
+			"evidence": [
+				{
+					"source": "apple-specs-mini-2009",
+					"quote": "aluminum and polycarbonate enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-duo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.5GHz Intel Core Solo"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speakers, combine"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11g)3; built-in Bluetooth 2.0+EDR"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.0+EDR (Enhanced Data Rate) module."
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "DVI video output to support digital resolutions up to 1920 by 1200 pixels; supports 20-inch Apple Cinema Display and 23-inch Apple Cinema HD Display; supports coherent digital displays up to 154MHz; supports noncoherent digital displays up to 135MHz"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "2560 × 1600",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "DVI video output to support digital resolutions up to 1920 by 1200 pixels; supports 20-inch Apple Cinema Display and 23-inch Apple Cinema HD Display; supports coherent digital displays up to 154MHz; supports noncoherent digital displays up to 135MHz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "Apple lists the ports and no Thunderbolt port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple’s list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "audio output/headphone out"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100/1000BASE-T (Gigabit)"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple’s list of ports has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.4",
+			"note": "The macOS release current when this Mac went on sale.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.6",
+			"note": "The newest macOS whose installer lists this model.",
+			"evidence": [
+				{
+					"source": "appledb-os",
+					"quote": "Macmini1,1"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Macmini1,1",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Macmini1,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1176"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1176"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "1-5ghz-core-solo",
+			"name": "1.5GHz Intel Core Solo",
+			"specs": {
+				"memory": {
+					"value": [
+						0.5
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						1,
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB = 1 billion bytes; actual formatted capacity less."
+						},
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60GB 5400-rpm Serial ATA2"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						80,
+						100,
+						120
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB 5400-rpm Serial ATA"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "60GB or 80GB 5400-rpm Serial ATA hard disk drive; optional 100GB or 120GB drive2"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$999"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-66ghz-core-duo",
+			"name": "1.66GHz Intel Core Duo",
+			"specs": {
+				"memory": {
+					"value": [
+						0.5
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						1,
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB = 1 billion bytes; actual formatted capacity less."
+						},
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						80
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB 5400-rpm Serial ATA"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						100,
+						120
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60GB or 80GB 5400-rpm Serial ATA hard disk drive; optional 100GB or 120GB drive2"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1299
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$1299"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs-mini-2009",
+					"quote": "aluminum and polycarbonate enclosure"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,199 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-7th-generation",
+	"type": "chip",
+	"name": "Intel Core (7th gen)",
+	"summary": "Intel's seventh-gen Core processors.",
+	"sources": {
+		"apple-macbook-pro-15-inch-2017": {
+			"title": "MacBook Pro (15-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111947",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2017-four-ports": {
+			"title": "MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111972",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2017-two-ports": {
+			"title": "MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111951",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-21-5-inch-retina-4k-2017": {
+			"title": "iMac (Retina 4K, 21.5-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112026",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-27-inch-retina-5k-2017": {
+			"title": "iMac (Retina 5K, 27-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111969",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-12-inch-2017": {
+			"title": "MacBook (Retina, 12-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP757?locale=en_AU",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-8ghz-quad-core-i7",
+			"name": "2.8GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.8GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-9ghz-quad-core-i7",
+			"name": "2.9GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.9GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-1ghz-dual-core-i5",
+			"name": "3.1GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-four-ports",
+							"quote": "3.1GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-dual-core-i5",
+			"name": "2.3GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-two-ports",
+							"quote": "2.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-quad-core-i5",
+			"name": "3.0GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-2017",
+							"quote": "3.0GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-4ghz-quad-core-i5",
+			"name": "3.4GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-2017",
+							"quote": "3.4GHz quad-core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-5ghz-quad-core-i5",
+			"name": "3.5GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.5GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-8ghz-quad-core-i5",
+			"name": "3.8GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.8GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-2ghz-dual-core-m3",
+			"name": "1.2GHz dual-core Intel Core m3",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "1.2GHz dual-core Intel Core m3, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-3ghz-dual-core-i5",
+			"name": "1.3GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "1.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,358 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-2-duo",
+	"type": "chip",
+	"name": "Intel Core 2 Duo",
+	"summary": "Intel's Core 2 Duo dual-core processors.",
+	"sources": {
+		"apple-mac-mini-early-2009": {
+			"title": "Mac mini (Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111345",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-late-2009": {
+			"title": "Mac mini (Late 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112482",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-mid-2010": {
+			"title": "Mac mini (Mid 2010) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112588",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-air-11-inch-late-2010": {
+			"title": "MacBook Air (11-inch, Late 2010) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112580",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-air-13-inch-late-2010": {
+			"title": "MacBook Air (13-inch, Late 2010) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112585",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-17-inch-early-2009": {
+			"title": "MacBook Pro (17-inch, Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112526",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-mid-2009": {
+			"title": "MacBook Pro (15-inch, Mid 2009) and (15-inch, 2.53 GHz, Mid 2009)  - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112624",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-24-inch-early-2009": {
+			"title": "iMac (Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112427",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-13-inch-mid-2009": {
+			"title": "MacBook (13-inch, Mid 2009) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP512?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-mid-2007": {
+			"title": "Mac mini (Mid 2007) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112504",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-20-inch-late-2006": {
+			"title": "iMac (Late 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112523",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-mid-2007": {
+			"title": "MacBook Pro (Mid 2007, 2.4/2.2GHz) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112453",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-13-inch-early-2008": {
+			"title": "MacBook (Early 2008 and Late 2008) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112467",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-air-13-inch-early-2008": {
+			"title": "MacBook Air - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112533",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-late-2006": {
+			"title": "MacBook Pro (Late 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112489",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-0ghz-dual-core-2-duo",
+			"name": "2.0GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-early-2009",
+							"quote": "2.0GHz or 2.26GHz Intel Core 2 Duo processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-26ghz-dual-core-2-duo",
+			"name": "2.26GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.26GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-53ghz-dual-core-2-duo",
+			"name": "2.53GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.53GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-dual-core-2-duo",
+			"name": "2.4GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2010",
+							"quote": "2.4GHz or 2.66GHz Intel Core 2 Duo processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-4ghz-dual-core-2-duo",
+			"name": "1.4GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-late-2010",
+							"quote": "1.4GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-86ghz-dual-core-2-duo",
+			"name": "1.86GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-late-2010",
+							"quote": "1.86GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-66ghz-dual-core-2-duo",
+			"name": "2.66GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-17-inch-early-2009",
+							"quote": "2.66GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-dual-core-2-duo",
+			"name": "2.8GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2009",
+							"quote": "2.8GHz or 3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-93ghz-dual-core-2-duo",
+			"name": "2.93GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-imac-24-inch-early-2009",
+							"quote": "2.93GHz, or 3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-06ghz-dual-core-2-duo",
+			"name": "3.06GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-imac-24-inch-early-2009",
+							"quote": "3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-13ghz-dual-core-2-duo",
+			"name": "2.13GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-13-inch-mid-2009",
+							"quote": "2.13GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-83ghz-dual-core-2-duo",
+			"name": "1.83GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2007",
+							"quote": "1.83GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-16ghz-dual-core-2-duo",
+			"name": "2.16GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-imac-20-inch-late-2006",
+							"quote": "2.16GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-2ghz-dual-core-2-duo",
+			"name": "2.2GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2007",
+							"quote": "2.2GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-1ghz-dual-core-2-duo",
+			"name": "2.1GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-13-inch-early-2008",
+							"quote": "2.1GHz or 2.4GHz Intel Core 2 Duo proce"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-6ghz-dual-core-2-duo",
+			"name": "1.6GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-early-2008",
+							"quote": "Standard 1.6 GHz"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-33ghz-dual-core-2-duo",
+			"name": "2.33GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2006",
+							"quote": "2.33GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		}
+	]
+}

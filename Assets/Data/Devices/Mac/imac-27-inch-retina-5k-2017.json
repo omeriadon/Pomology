@@ -1,0 +1,863 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-27-inch-retina-5k-2017",
+	"category": "mac",
+	"name": "iMac (Retina 5K, 27-inch, 2017)",
+	"line": "imac",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/iMac (Retina 5K, 27-inch, 2017)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "iMac (Retina 5K, 27-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111969",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "iMac receives major update",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your iMac model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108054",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (iMac)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/iMac.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-price": {
+			"title": "All MSRP iMac Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-mics": {
+			"title": "iMac (27-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111970",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Seventh-gen Intel Core processors"
+		},
+		{
+			"symbol": "display",
+			"text": "Brighter 500-nit display"
+		},
+		{
+			"symbol": "bolt",
+			"text": "Thunderbolt 3"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2017-06-06",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2017"
+				}
+			]
+		},
+		"released": {
+			"value": "2017-06-06",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "06 June 2017"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2019-03-19",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2019-03-19"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Vintage",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iMac (Retina 5K, 27-inch, 2017)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 2699
+			},
+			"evidence": [
+				{
+					"source": "everymac-price",
+					"quote": "A$2699"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "iMac (Retina 5K, 27-inch, 2017)"
+				}
+			]
+		},
+		"height": {
+			"value": 516.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 20.3 inches (51.6 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 650.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 25.6 inches (65.0 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 203.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stand depth: 8 inches (20.3 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 9440,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 20.8 pounds (9.44 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"note": "This page says only Microphone. The earlier iMac of the same design lists dual microphones.",
+			"evidence": [
+				{
+					"source": "apple-specs-mics",
+					"quote": "Dual microphones"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-7th-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.4GHz quad‑core Intel Core i5 (Turbo B"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 wireless technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two 3840-by-2160 (4K UHD) external displays at 60Hz with support for 1 billion colors, or"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "5K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One 5120‑by‑2880 (5K) external display at 60Hz with support for 1 billion colors, or"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All its USB-C ports are Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports (compatible with USB 2)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports (compatible with USB 2)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "headphone jack"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100/1000BASE-T Gigabit Ethernet (RJ-45 connector)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.12",
+			"note": "The macOS release current when this Mac went on sale.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 13",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS Ventura"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iMac18,3",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "iMac18,3"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1419"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1419"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 27,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						5120,
+						2880
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5120‑by‑2880"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 218,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5120‑by‑2880"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.9,
+					"note": "Apple’s name for its 720p cameras; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "3-4ghz-quad-core-i5",
+			"name": "3.4GHz quad-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory; four SO-DIMM slots, user accessible"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16,
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB or 32GB memory upgrade"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB Fusion Drive"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 2TB Fusion Drive or 256GB, 512GB, or 1TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2699
+					},
+					"evidence": [
+						{
+							"source": "everymac-price",
+							"quote": "A$2699"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"note": "The power supply is built in, so there is no power adapter.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-5ghz-quad-core-i5",
+			"name": "3.5GHz quad-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory; four SO-DIMM slots, user accessible"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16,
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB or 32GB memory upgrade"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB Fusion Drive"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						3072
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 2TB Fusion Drive or 256GB, 512GB, or 1TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 2TB or 3TB Fusion Drive or 256GB, 512GB, or 1TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2999
+					},
+					"evidence": [
+						{
+							"source": "everymac-price",
+							"quote": "A$2999"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"note": "The power supply is built in, so there is no power adapter.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-8ghz-quad-core-i5",
+			"name": "3.8GHz quad-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory; four SO-DIMM slots, user accessible"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16,
+						32,
+						64
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "16GB or 32GB memory upgrade"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "16GB, 32GB, or 64GB memory upgrade"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 2TB Fusion Drive or 256GB, 512GB, or 1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						3072
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 2TB or 3TB Fusion Drive or 256GB, 512GB, or 1TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 3449
+					},
+					"evidence": [
+						{
+							"source": "everymac-price",
+							"quote": "A$3449"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"note": "The power supply is built in, so there is no power adapter.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "aluminum enclosure"
+				}
+			]
+		}
+	],
+	"predecessor": "imac-27-inch-retina-5k-late-2015"
+}

@@ -1,0 +1,578 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-mini-late-2012",
+	"category": "mac",
+	"name": "Mac mini (Late 2012)",
+	"line": "mac-mini",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/Mac mini (Late 2012)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "Mac mini (Late 2012) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111926",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "All New iMac Features Stunning Design, Brilliant Display, Faster Performance",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2012/10/23All-New-iMac-Features-Stunning-Design-Brilliant-Display-Faster-Performance/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac mini model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102852",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (Mac mini)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/Mac-mini.html",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Third-gen Intel Core processors, with a quad-core option as standard"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "Four USB 3 ports"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Fusion Drive option"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2012-10-23",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "23 October 2012"
+				}
+			]
+		},
+		"released": {
+			"value": "2012-10-23",
+			"note": "Apple said it was available from that day.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "23 October 2012"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2014-10-16",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2014-10-16"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "Mac mini (Late 2012)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 699
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "recommended retail price of A$699"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mac mini (Late 2012)"
+				}
+			]
+		},
+		"height": {
+			"value": 36,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.4 inches (3.6 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 7.7 inches (19.7 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 7.7 inches (19.7 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1220,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 2.7 pounds (1.22 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "aluminium design"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-3rd-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.5GHz dual-core Intel Core i5 (Turbo Boost up to 3.1GHz) with 3MB L3 cache"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every Mac mini has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Mac mini (M1) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Mac mini (M2) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt port (up to 10 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11n Wi-Fi"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for up to two displays at 2560 by 1600 pixels"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "2560 × 1600",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for up to two displays at 2560 by 1600 pixels"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt port (up to 10 Gbps)"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt port (up to 10 Gbps)"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple’s list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt port (up to 10 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "1080p at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for 1080p resolution at up to 60Hz"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Audio line out/headphone minijack"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100/1000BASE-T Ethernet (RJ-45 connector)"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple’s list of ports has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt port (up to 10 Gbps)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.8",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "OS X Mountain Lion"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.15",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS Catalina"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Macmini6,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Macmini6,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1347"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1347"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "2-5ghz-dual-core-i5",
+			"name": "2.5GHz dual-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						4
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						8,
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 8GB or 16GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						500
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500GB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB solid-state drive or 1TB Fusion Drive"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 699
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "recommended retail price of A$699"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-quad-core-i7",
+			"name": "2.3GHz quad-core Intel Core i7",
+			"specs": {
+				"memory": {
+					"value": [
+						4
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						8,
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 8GB or 16GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB solid-state drive or 1TB Fusion Drive"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 899
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$899"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "aluminium design"
+				}
+			]
+		}
+	],
+	"notes": "Configure-to-order processor: 2.6GHz quad-core Intel Core i7. A 256GB SSD can also be ordered. Graphics: Intel HD Graphics 4000. The quad-core models are Macmini6,2. Also sold with OS X Server and two 1TB drives.",
+	"predecessor": "mac-mini-mid-2011"
+}

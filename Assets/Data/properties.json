@@ -1418,6 +1418,7 @@
 		},
 		{
 			"key": "megapixels",
+			"nullable": true,
 			"label": "Resolution",
 			"type": "number",
 			"scope": "camera",
@@ -1428,6 +1429,7 @@
 		},
 		{
 			"key": "cameraVideo",
+			"nullable": true,
 			"label": "Video Resolution",
 			"type": "choice",
 			"scope": "camera",
@@ -1438,6 +1440,7 @@
 			],
 			"better": "higher",
 			"options": [
+				"480p",
 				"720p",
 				"1080p",
 				"4K"
@@ -1965,6 +1968,7 @@
 		},
 		{
 			"key": "videoPlayback",
+			"optional": true,
 			"ipodOptional": true,
 			"label": "Video Playback",
 			"type": "number",
@@ -2831,6 +2835,7 @@
 			"better": "higher",
 			"options": [
 				"None",
+				"Thunderbolt",
 				"Thunderbolt 2",
 				"Thunderbolt 3",
 				"Thunderbolt / USB 4",
@@ -3144,7 +3149,8 @@
 				"Aluminium",
 				"Stainless Steel",
 				"Titanium",
-				"Ceramic"
+				"Ceramic",
+				"18-Karat Gold"
 			]
 		},
 		{

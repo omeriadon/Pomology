@@ -125,10 +125,8 @@ struct DeviceView: View {
 		let visibleRows = allRows.filter { specVisibility.isVisible($0.property) }
 		let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" }
 		let hasDrawing = shown.category != "ipod"
-		let hasDesignVisual = hasDrawing && (
-			(shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil)
-				|| (!hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty))
-		)
+		let hasDesignVisual = (shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil)
+			|| (hasDrawing && !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty))
 		let hasCameraVisual = !shown.cameras.isEmpty || DeviceCameraFeatures(device: shown).hasItems
 		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
 		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
@@ -284,7 +282,7 @@ private struct DevicePageSection: View {
 					let sectionRows = allRows.filter { $0.property.section == "design" }
 					// iPods have no drawings yet, so their sizes stay in the list.
 					let hasDrawing = shown.category != "ipod"
-					let hasDims = hasDrawing && shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
+					let hasDims = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
 					let showsDiagramHere = hasDrawing && !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty)
 					VStack(alignment: .leading, spacing: 18) {
 						if hasDims {

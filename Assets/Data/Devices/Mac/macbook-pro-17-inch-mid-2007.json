@@ -1,0 +1,715 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-17-inch-mid-2007",
+	"category": "mac",
+	"name": "MacBook Pro (17-inch, Mid 2007)",
+	"line": "macbook-pro",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Pro (17-inch, Mid 2007)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "MacBook Pro (Mid 2007, 2.4/2.2GHz) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112453",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "Apple Updates MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/06/05Apple-Updates-MacBook-Pro/",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-sibling": {
+			"title": "iMac (Retina 4K, 21.5-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112026",
+			"checked": "2026-12-22"
+		},
+		"appledb-os": {
+			"title": "macOS 10.11.6",
+			"publisher": "AppleDB",
+			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/15x%20-%2010.11.x/15G1212.json",
+			"checked": "2026-12-22"
+		},
+		"apple-isight": {
+			"title": "MacBook - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112511",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Faster Core 2 Duo processors and NVIDIA GeForce 8600M GT graphics"
+		},
+		{
+			"symbol": "display",
+			"text": "LED-backlit 15-inch display"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 4GB of memory"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2007-06-06",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "6 June 2007"
+				}
+			]
+		},
+		"released": {
+			"value": "2007-06-06",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "6 June 2007"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2007-11-01",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2007-11-01"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 3999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$3,999"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook Pro (Mid 2007, 2.4/2.2GHz)"
+				}
+			]
+		},
+		"height": {
+			"value": 25.9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.0 inch (2.59 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 392.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 15.4 inches (39.2 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 265.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 10.4 inches (26.5 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 3080,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 6.8 pounds (3.08 kg) with battery and optical drive installed4"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "This page doesn’t name the enclosure; the 4K model of the same design does.",
+			"evidence": [
+				{
+					"source": "apple-specs-sibling",
+					"quote": "aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Backlit keyboard"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": false,
+			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"microphones": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "stereo speakers, microphone"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-2-duo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.4GHz Intel Core 2 Duo"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "stereo speakers, microphone"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 5.75,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "up to 5.75 hours"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 60.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "60-watt-hour"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11n); built-in Bluetooth 2.0+EDR"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.0+EDR"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual display and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 2560 by 1600 pixels on an external display, both at millions of colors"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "2560 × 1600",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual display and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 2560 by 1600 pixels on an external display, both at millions of colors"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "Apple lists the ports and no Thunderbolt port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple’s list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three 480-Mbps USB 2.0 ports"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe Power"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "headphone out, stereo speakers, microph"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100/1000BASE-T (Gigabit)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.4",
+			"note": "The macOS release current when this Mac went on sale.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.11",
+			"note": "The newest macOS whose installer lists this model.",
+			"evidence": [
+				{
+					"source": "appledb-os",
+					"quote": "MacBookPro3,1"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookPro3,1",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MacBookPro3,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1229"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1229"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 17,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "17-inch"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						1680,
+						1050
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1680 by 1050"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 117,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1680 by 1050"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple published no brightness figure for this Mac."
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "iSight"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "iSight camera, DVI, VGA (D"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.3,
+					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in iSight camera"
+						},
+						{
+							"source": "apple-isight",
+							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "480p",
+					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in iSight camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "2-4ghz-dual-core-2-duo",
+			"name": "2.4GHz Intel Core 2 Duo",
+			"specs": {
+				"memory": {
+					"value": [
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2GB (two SO-DIMMs) 667MHz DDR2 SDRAM (PC2-5300)"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						4
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2GB (two SO-DIMMs) of PC2-5300 (667MHz) DDR2 memory; two SO-DIMM slots support up to 4GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						160
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "160GB Serial ATA; 5400 rpm"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						250
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "160GB 5400-rpm Serial ATA hard drive; optional 160GB 7200-rpm or 250GB 4200-rpm drive1"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 3999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$3,999"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						85
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "85W MagSafe Power Adapter, AC w"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "85W MagSafe Power Adapter, AC w"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs-sibling",
+					"quote": "aluminum enclosure"
+				}
+			]
+		}
+	],
+	"predecessor": "macbook-pro-17-inch-late-2006"
+}
