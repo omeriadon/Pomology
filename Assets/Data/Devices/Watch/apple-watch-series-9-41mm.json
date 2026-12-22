@@ -154,6 +154,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/Watch7,1.json",
 			"checked": "2026-12-22"
+		},
+		"macrumors-capacities": {
+			"title": "Apple Watch Series 9 and Ultra 2 Battery Capacities Revealed in Regulatory Database",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/09/15/apple-watch-series-9-ultra-2-battery-capacities/",
+			"checked": "2026-12-22"
+		},
+		"macrumors-s9-teardown": {
+			"title": "Apple Watch Ultra 2 Teardown Confirms Slightly Larger Battery Capacity",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/09/24/apple-watch-ultra-2-and-series-9-teardowns/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -635,6 +647,20 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1m)"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 282,
+			"note": "From a certification filing, confirmed by iFixit's teardown.",
+			"evidence": [
+				{
+					"source": "macrumors-capacities",
+					"quote": "Apple Watch Series 9 (41mm) 282 mAh"
+				},
+				{
+					"source": "macrumors-s9-teardown",
+					"quote": "41mm Series 9's battery capacity is 282 mAh"
 				}
 			]
 		}

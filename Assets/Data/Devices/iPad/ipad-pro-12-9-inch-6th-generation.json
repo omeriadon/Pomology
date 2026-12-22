@@ -141,6 +141,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(6th_generation)",
 			"checked": "2026-12-19"
+		},
+		"notebookcheck": {
+			"title": "Apple iPad Pro 12.9 (2022) review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iPad-Pro-12-9-2022-review-Apple-s-giant-tablet-now-runs-with-the-M2-SoC.671454.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -306,11 +312,35 @@
 		},
 		"ram": {
 			"value": 8,
-			"note": "8GB on 128GB, 256GB and 512GB models. 1TB and 2TB models have 16GB of memory.",
+			"byStorage": [
+				{
+					"memory": [
+						8
+					],
+					"storage": [
+						128,
+						256,
+						512
+					]
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					]
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "8GB RAM on models with 128GB, 256GB, or 512GB storage"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "16GB RAM on models with 1TB or 2TB storage"
 				}
 			]
 		},
@@ -538,6 +568,16 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 10 hours of surfing the web on Wi-Fi or watching video"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 10702,
+			"note": "From Notebookcheck alone; Apple publishes no figure.",
+			"evidence": [
+				{
+					"source": "notebookcheck",
+					"quote": "40.88 Wh, 10702 mAh"
 				}
 			]
 		},

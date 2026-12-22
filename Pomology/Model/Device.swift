@@ -13,15 +13,25 @@ nonisolated struct Source: Decodable, Hashable, Sendable {
 	let checked: String?
 }
 
+/// Memory sizes that are only sold with some storage sizes, both in gigabytes.
+nonisolated struct MemoryByStorage: Decodable, Hashable, Sendable {
+	let memory: [Double]
+	let storage: [Double]
+	/// The version of the chip these come with, when that depends on storage too.
+	let variant: String?
+}
+
 /// One value and where it came from. A `null` value means unknown, never "no".
 nonisolated struct Spec: Decodable, Hashable, Sendable {
 	let value: JSONValue
 	let variant: String?
 	let note: String?
 	let evidence: [Evidence]?
+	/// On memory only, when the storage size decides which memory sizes are sold.
+	var byStorage: [MemoryByStorage]?
 
 	private enum CodingKeys: String, CodingKey {
-		case value, variant, note, evidence
+		case value, variant, note, evidence, byStorage
 	}
 
 	init(value: JSONValue, variant: String? = nil, note: String? = nil, evidence: [Evidence]? = nil) {
@@ -37,6 +47,7 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 		variant = try container.decodeIfPresent(String.self, forKey: .variant)
 		note = try container.decodeIfPresent(String.self, forKey: .note)
 		evidence = try container.decodeIfPresent([Evidence].self, forKey: .evidence)
+		byStorage = try container.decodeIfPresent([MemoryByStorage].self, forKey: .byStorage)
 	}
 }
 
@@ -247,6 +258,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var released: String? { specs["released"]?.value.string }
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
+	/// Such as iPad Pro (M5), whose larger storage sizes have another CPU core.
+	var chipVersionDependsOnStorage: Bool { Set((specs["ram"]?.byStorage ?? []).compactMap(\.variant)).count > 1 }
 	var supportsAppleIntelligence: Bool { specs["appleIntelligence"]?.value.bool == true }
 	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
 	var family: String { line }

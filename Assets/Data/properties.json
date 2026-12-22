@@ -2060,11 +2060,21 @@
 			"section": "battery",
 			"level": "advanced",
 			"categories": [
-				"iphone"
+				"iphone",
+				"ipad",
+				"mac",
+				"watch",
+				"airpods",
+				"ipod",
+				"vision"
+			],
+			"formFactors": [
+				"Laptop"
 			],
 			"better": "higher",
 			"unit": "mAh",
-			"help": "For the Australian model."
+			"help": "The rated capacity, for the Australian model where it differs. For AirPods, one earbud, or the headphones on AirPods Max, not the charging case. For Apple Vision Pro, the external battery pack.",
+			"nullable": true
 		},
 		{
 			"key": "fastChargeTime",
@@ -2169,7 +2179,7 @@
 		},
 		{
 			"key": "batteryEnergy",
-			"label": "Battery Capacity",
+			"label": "Battery Energy",
 			"type": "number",
 			"scope": "device",
 			"section": "battery",

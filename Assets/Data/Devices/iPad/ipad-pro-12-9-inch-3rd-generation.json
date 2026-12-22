@@ -153,6 +153,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"cultofmac": {
+			"title": "12.9-inch iPad Pro teardown video reveals smaller battery",
+			"publisher": "Cult of Mac",
+			"url": "https://www.cultofmac.com/590178/12-9-inch-ipad-pro-teardown-video-smaller-battery-size/",
+			"checked": "2026-12-22"
+		},
+		"macitynet": {
+			"title": "iPad 2018 da 12,9 smontato",
+			"publisher": "Macitynet",
+			"url": "https://www.macitynet.it/ipad-2018-da-129-smontato/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -385,7 +397,27 @@
 		},
 		"ram": {
 			"value": 4,
-			"note": "For 64GB, 256GB and 512GB. The 1TB model has 6GB. Apple doesn't publish memory; EveryMac and Wikipedia agree.",
+			"note": "Apple doesn't publish memory; EveryMac and Wikipedia agree.",
+			"byStorage": [
+				{
+					"memory": [
+						4
+					],
+					"storage": [
+						64,
+						256,
+						512
+					]
+				},
+				{
+					"memory": [
+						6
+					],
+					"storage": [
+						1024
+					]
+				}
+			],
 			"evidence": [
 				{
 					"source": "everymac",
@@ -627,6 +659,20 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 9 hours of surfing the web using cellular data network"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 9720,
+			"note": "Both report iFixit's teardown.",
+			"evidence": [
+				{
+					"source": "cultofmac",
+					"quote": "it has a 9720 mAh battery"
+				},
+				{
+					"source": "macitynet",
+					"quote": "batteria a due celle che è da 9720 mAh"
 				}
 			]
 		},

@@ -144,6 +144,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-13-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"everymac-8gpu": {
+			"title": "MacBook Air \"M5\" 10 CPU/8 GPU 13\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m5-10-core-cpu-8-core-gpu-13-2026-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -471,6 +477,10 @@
 					"quote": "Fast-charge–capable with 70W or higher USB PD power source"
 				}
 			]
+		},
+		"batteryCapacity": {
+			"value": null,
+			"note": "No teardown, filing or review found that gives the rated mAh."
 		},
 		"batteryEnergy": {
 			"value": 53.8,
@@ -892,14 +902,12 @@
 					]
 				},
 				"memoryToOrder": {
-					"value": [
-						24,
-						32
-					],
+					"value": [],
+					"note": "Apple sells larger sizes only with the 10-core GPU.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "24GB or 32GB"
+							"source": "everymac-8gpu",
+							"quote": "Both the RAM and the SSD can be configured with higher capacities at the time of initial notebook purchase (which also automatically upgrades the integrated GPU to one with 10-cores)"
 						}
 					]
 				},
@@ -915,15 +923,12 @@
 					]
 				},
 				"storageToOrder": {
-					"value": [
-						1024,
-						2048,
-						4096
-					],
+					"value": [],
+					"note": "Apple sells larger sizes only with the 10-core GPU.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "1TB, 2TB or 4TB"
+							"source": "everymac-8gpu",
+							"quote": "Both the RAM and the SSD can be configured with higher capacities at the time of initial notebook purchase (which also automatically upgrades the integrated GPU to one with 10-cores)"
 						}
 					]
 				},

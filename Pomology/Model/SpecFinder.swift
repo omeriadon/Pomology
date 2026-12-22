@@ -151,10 +151,8 @@ nonisolated struct SpecFinderIndex: Sendable {
 	private static func numbers(in row: SpecRow, units: UnitSystem) -> [Double] {
 		let property = row.property
 		let raw: [Double] = switch property.type {
-			case .number:
-				row.value.number.map { [$0] } ?? []
-			case .numbers:
-				row.value.numbers
+			case .number, .numbers:
+				row.numbers
 			case .money:
 				if case let .object(prices) = row.value, let aud = prices["AUD"]?.number {
 					[aud]

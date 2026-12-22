@@ -120,6 +120,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"everymac": {
+			"title": "iMac \"M6\" 12 CPU/12 GPU (Four Ports) 24\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-m6-12-core-cpu-12-core-gpu-four-ports-24-inch-2026-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -758,10 +764,37 @@
 					"value": [
 						16
 					],
+					"byStorage": [
+						{
+							"memory": [
+								16,
+								24
+							],
+							"storage": [
+								256
+							]
+						},
+						{
+							"memory": [
+								16,
+								24,
+								32
+							],
+							"storage": [
+								512,
+								1024,
+								2048
+							]
+						}
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
 							"quote": "16GB unified memory"
+						},
+						{
+							"source": "everymac",
+							"quote": "It also can be configured with 32 GB of RAM, but this also automatically includes 512 GB of storage"
 						}
 					]
 				},

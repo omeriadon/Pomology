@@ -127,8 +127,7 @@ nonisolated enum DeviceFiltering {
 			case .number, .numbers, .money:
 				guard let target = number(in: wanted) else { return nil }
 				let values: [Double] = switch row.property.type {
-					case .number: row.value.number.map { [$0] } ?? []
-					case .numbers: row.value.numbers
+					case .number, .numbers: row.numbers
 					default: if case let .object(prices) = row.value, let aud = prices["AUD"]?.number { [aud] } else { [] }
 				}
 				return values.contains { compare($0, comparison, target) }

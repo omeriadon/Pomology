@@ -62,6 +62,9 @@ struct SpecFormatter {
 		switch property.type {
 			case .number:
 				guard let number = row.value.number else { break }
+				if row.spec?.byStorage != nil {
+					return Array(row.numbers.map { measurement($0, unit: property.unit) }.joined(separator: [Piece(text: " or ")]))
+				}
 				return measurement(number, unit: property.unit)
 			case .numbers:
 				if row.value.numbers.isEmpty { return [Piece(text: "None")] }
@@ -105,6 +108,11 @@ struct SpecFormatter {
 		return [Piece(text: text), Piece(text: gap + unit)]
 	}
 
+	/// A storage size, such as `512GB` or `2TB`.
+	func storageSize(_ gigabytes: Double) -> String {
+		storage(gigabytes).map(\.text).joined()
+	}
+
 	private func storage(_ gigabytes: Double) -> [Piece] {
 		let isTerabytes = gigabytes >= 1024
 		let value = isTerabytes ? gigabytes / 1024 : gigabytes
@@ -127,7 +135,7 @@ extension SpecRow {
 	/// A number for sorting and "better" highlighting. Nil when there's no meaningful order.
 	var rank: Double? {
 		switch property.type {
-			case .number: value.number
+			case .number: numbers.max()
 			case .numbers: value.numbers.max()
 			case .boolean: value.bool.map { $0 ? 1 : 0 }
 			case .choice: value.string.flatMap { property.options?.firstIndex(of: $0) }.map(Double.init)

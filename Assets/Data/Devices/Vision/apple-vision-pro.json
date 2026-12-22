@@ -66,6 +66,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/RealityDevice14,1.json",
 			"checked": "2026-12-22"
+		},
+		"chargerlab-vision": {
+			"title": "Teardown of Apple Vision Pro Battery",
+			"publisher": "ChargerLAB",
+			"url": "https://chargerlab.com/teardown-of-apple-vision-pro-battery",
+			"checked": "2026-12-22"
+		},
+		"ifixit-vision": {
+			"title": "Vision Pro Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/90137",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -377,6 +389,20 @@
 				{
 					"source": "apple-specs",
 					"quote": "USB‑C Charge Cable (1.5 m)"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 3166,
+			"note": "The external battery pack: three 3166 mAh cells in series, so the pack is rated 3166 mAh at 11.34 V.",
+			"evidence": [
+				{
+					"source": "chargerlab-vision",
+					"quote": "the rated capacity is 3166mAh, and the rated energy is 35.9Wh"
+				},
+				{
+					"source": "ifixit-vision",
+					"quote": "3166 mAh each"
 				}
 			]
 		}

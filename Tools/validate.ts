@@ -121,6 +121,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 				}
 				checkEvidence(at, spec.evidence);
 				const problem = typeProblem(property, spec.value);
+				if (spec.byStorage) checkByStorage(at, key, spec, specs, byID.get(specs.chip?.value), errors);
 				if (problem) errors.push(`${at}: ${problem}`);
 				else if (property.type === "link" || property.type === "links") {
 					for (const id of [spec.value].flat()) {
@@ -526,6 +527,32 @@ function checkImages(path: string, f: Json, errors: string[]) {
 	}
 	if (!finishes.length && images.length > 1) fail("one image is enough when there are no finishes");
 	if (new Set(images).size !== images.length) fail("two images for one finish");
+}
+
+/** Memory that depends on storage: every size the device lists must be in a group, and the groups must differ. */
+function checkByStorage(at: string, key: string, spec: Json, specs: Json, chip: Json | undefined, errors: string[]) {
+	if (key !== "ram" && key !== "memory") {
+		errors.push(`${at}: only "ram" and "memory" can have "byStorage"`);
+		return;
+	}
+	const list = (values: number[]) => [...new Set(values)].sort((a, b) => a - b).join(", ");
+	const memory = list(spec.byStorage.flatMap((g: Json) => g.memory));
+	const storage = list(spec.byStorage.flatMap((g: Json) => g.storage));
+	const values = (name: string): number[] => specs[name]?.value ?? [];
+	if (key === "ram") {
+		const smallest = [...spec.byStorage].sort((a: Json, b: Json) => Math.min(...a.storage) - Math.min(...b.storage))[0];
+		if (!smallest.memory.includes(spec.value)) errors.push(`${at}: the value must be the memory for the smallest storage size`);
+	} else {
+		const all = list([...spec.value, ...values("memoryToOrder")]);
+		if (memory !== all) errors.push(`${at}: "byStorage" has memory ${memory}, but the configuration has ${all}`);
+	}
+	const allStorage = list(key === "ram" ? values("storage") : [...values("storageOptions"), ...values("storageToOrder")]);
+	if (storage !== allStorage) errors.push(`${at}: "byStorage" has storage ${storage}, but the device has ${allStorage}`);
+	if (new Set(spec.byStorage.map((g: Json) => list(g.storage))).size !== spec.byStorage.length) errors.push(`${at}: two "byStorage" groups have the same storage, so join them`);
+	for (const { variant } of spec.byStorage) {
+		if (variant && key === "memory") errors.push(`${at}: Macs name the chip version in configurations, not here`);
+		else if (variant && !chip?.variants?.some((v: Json) => v.id === variant)) errors.push(`${at}: the chip has no version "${variant}"`);
+	}
 }
 
 function typeProblem(p: Json, value: Json): string | undefined {
