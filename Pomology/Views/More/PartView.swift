@@ -87,7 +87,13 @@ private struct PartHeaderView: View {
 		} subtitle: {
 			if let previous {
 				RouteLink(route: .part(previous.id)) {
-					Text("Replaced \(previous.name)")
+					HStack(spacing: 4) {
+						Text("Replaced \(previous.name)")
+						Image(systemName: "chevron.right")
+							.imageScale(.small)
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
 				}
 			}
 		}

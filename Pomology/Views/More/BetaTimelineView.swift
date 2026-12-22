@@ -46,7 +46,7 @@ struct BetaTimelineView: View {
 				if let system {
 					BetaTimelineSection(title: "System") {
 						RouteLink(route: .system(system.id)) {
-							CatalogueRow(title: system.title) { side in
+							CatalogueRow(title: system.title, showsChevron: true) { side in
 								SystemIcon(system: system, size: side)
 							}
 						}

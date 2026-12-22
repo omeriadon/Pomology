@@ -100,10 +100,16 @@ private struct BandFamilyCardView: View {
 					BandPhoto(asset: image ?? part.images?.first?.asset)
 				}
 			VStack(spacing: 2) {
-				Text(part.name)
-					.font(.subheadline.weight(.medium))
-					.multilineTextAlignment(.center)
-					.lineLimit(3)
+				HStack(spacing: 3) {
+					Text(part.name)
+						.font(.subheadline.weight(.medium))
+						.multilineTextAlignment(.center)
+						.lineLimit(3)
+					Image(systemName: "chevron.right")
+						.font(.caption2.weight(.semibold))
+						.foregroundStyle(.tertiary)
+						.accessibilityHidden(true)
+				}
 				Text(sizeLine)
 					.font(.caption)
 					.foregroundStyle(.secondary)

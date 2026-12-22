@@ -19,13 +19,19 @@ struct RailButton: View, Equatable {
 		Button {
 			jump(section.id)
 		} label: {
-			Image(systemName: section.symbol)
-				.font(.footnote)
-				.fontWeight(isCurrent ? .semibold : .regular)
-				.foregroundStyle(isCurrent ? AnyShapeStyle(scheme.ink) : AnyShapeStyle(.secondary))
-				.environment(\.colorScheme, scheme)
-				.frame(width: 44, height: Self.height)
-				.contentShape(.rect)
+			Group {
+				if section.isCustomSymbol {
+					Image(section.symbol)
+				} else {
+					Image(systemName: section.symbol)
+				}
+			}
+			.font(.footnote)
+			.fontWeight(isCurrent ? .semibold : .regular)
+			.foregroundStyle(isCurrent ? AnyShapeStyle(scheme.ink) : AnyShapeStyle(.secondary))
+			.environment(\.colorScheme, scheme)
+			.frame(width: 44, height: Self.height)
+			.contentShape(.rect)
 		}
 		.buttonStyle(.plain)
 		.help(section.title)

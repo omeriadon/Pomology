@@ -7,13 +7,13 @@ struct WatchMenu: View {
 	var body: some View {
 		Menu {
 			if let url = watch.youtube {
-				Link(destination: url) { Label("YouTube", systemImage: "play.rectangle.fill") }
+				Link(destination: url) { Label("YouTube", systemImage: "arrowtriangle.forward.square.fill") }
 			}
 			if let url = watch.appleTV {
 				Link(destination: url) { Label("Apple TV", systemImage: "appletv.fill") }
 			}
 			if let url = watch.podcasts {
-				Link(destination: url) { Label("Apple Podcasts", systemImage: "headphones") }
+				Link(destination: url) { Label("Apple Podcasts", image: "apple.podcasts") }
 			}
 		} label: {
 			Label("Watch", systemImage: "play.fill")

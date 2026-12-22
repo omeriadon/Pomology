@@ -10,6 +10,156 @@
 			"type": "string",
 			"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
 		},
+		"finishAppearance": {
+			"type": "object",
+			"description": "What a finish looks like, measured from its photo. It's drawn by the app, not quoted, so it has no evidence. The treatment sets how it handles light; the numbers override it and are left out when it already looks right.",
+			"properties": {
+				"colour": {
+					"type": "string",
+					"pattern": "^#[0-9A-F]{6}$",
+					"description": "The colour in even light, away from reflections."
+				},
+				"highlight": {
+					"type": "string",
+					"pattern": "^#[0-9A-F]{6}$",
+					"description": "The colour where light catches it."
+				},
+				"shadow": {
+					"type": "string",
+					"pattern": "^#[0-9A-F]{6}$",
+					"description": "The colour where it falls into shade."
+				},
+				"material": {
+					"enum": [
+						"aluminium",
+						"titanium",
+						"stainless-steel",
+						"ceramic",
+						"glass",
+						"plastic",
+						"fabric",
+						"other"
+					]
+				},
+				"treatment": {
+					"enum": [
+						"anodised",
+						"blasted",
+						"brushed",
+						"polished",
+						"glossy",
+						"frosted",
+						"matte",
+						"woven"
+					]
+				},
+				"metallic": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How much it reflects like bare metal, tinting reflections with its own colour."
+				},
+				"roughness": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "0 is a mirror and 1 scatters light completely."
+				},
+				"gloss": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "A clear shine over the colour."
+				},
+				"grain": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How strong the speckle is."
+				},
+				"grainSize": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How coarse the speckle is."
+				},
+				"brushing": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How strong the lines of brushed metal are."
+				},
+				"weave": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How strong a knitted or woven pattern is."
+				},
+				"depth": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"description": "How far the colour seems to sit below the surface, as in colour-infused glass."
+				},
+				"edge": {
+					"type": "object",
+					"description": "A body that shows around the face. Only iPhone 17 Pro and 18 Pro models, whose aluminium body surrounds the glass on the back.",
+					"properties": {
+						"colour": {
+							"type": "string",
+							"pattern": "^#[0-9A-F]{6}$",
+							"description": "The colour in even light, away from reflections."
+						},
+						"highlight": {
+							"type": "string",
+							"pattern": "^#[0-9A-F]{6}$",
+							"description": "The colour where light catches it."
+						},
+						"shadow": {
+							"type": "string",
+							"pattern": "^#[0-9A-F]{6}$",
+							"description": "The colour where it falls into shade."
+						},
+						"material": {
+							"enum": [
+								"aluminium",
+								"titanium",
+								"stainless-steel",
+								"ceramic",
+								"glass",
+								"plastic",
+								"fabric",
+								"other"
+							]
+						},
+						"treatment": {
+							"enum": [
+								"anodised",
+								"blasted",
+								"brushed",
+								"polished",
+								"glossy",
+								"frosted",
+								"matte",
+								"woven"
+							]
+						}
+					},
+					"required": [
+						"colour",
+						"material",
+						"treatment"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"colour",
+				"material",
+				"treatment"
+			],
+			"additionalProperties": false
+		},
 		"images": {
 			"description": "One photo for each finish, named by the finish, or a single photo with no finish for a product sold in one colour. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. They can't be quoted, so they have no evidence.",
 			"type": "array",

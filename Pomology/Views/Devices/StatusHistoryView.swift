@@ -16,20 +16,21 @@ struct StatusHistoryView: View {
 	var body: some View {
 		let history = catalogue.statusHistory(of: device)
 		let support = catalogue.softwareSupport(for: device)
-		HStack(alignment: .top, spacing: 16) {
-			if let support { supportColumn(support) }
-			// Its pills are the wider ones, so it takes what it needs first.
-			historyColumn(history)
-				.layoutPriority(1)
+		CappedWidth(maxWidth: maxWidth) {
+			HStack(alignment: .top, spacing: 16) {
+				if let support { supportColumn(support) }
+				// Its pills are the wider ones, so it takes what it needs first.
+				historyColumn(history)
+					.layoutPriority(1)
+			}
+			.padding(.horizontal, 16)
+			.padding(.vertical, 20)
 		}
-		.padding(.horizontal, 16)
-		.padding(.vertical, 20)
-		.frame(maxWidth: maxWidth, alignment: .leading)
 	}
 
 	private func supportColumn(_ support: SoftwareSupport) -> some View {
 		VStack(alignment: .leading, spacing: 18) {
-			Text("Software Support")
+			Text("Software\nSupport")
 				.font(.headline)
 			supportRow(support.launch.label, symbol: "shippingbox", tint: .blue, caption: "Started on")
 			supportRow(yearsText(support), symbol: "calendar", tint: yearsTint(support), caption: updatesText(support))
@@ -99,5 +100,26 @@ struct StatusHistoryView: View {
 	private func updatesText(_ support: SoftwareSupport) -> String {
 		guard let updates = support.updates else { return "Updates" }
 		return "\(support.isEstimate ? "~" : "")\(updates) \(updates == 1 ? "update" : "updates") total"
+	}
+}
+
+/// Caps the width proposed to its child without stretching to fill that width when the child needs less.
+private struct CappedWidth: Layout {
+	let maxWidth: CGFloat?
+
+	func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+		guard let subview = subviews.first else { return .zero }
+		let width: CGFloat? = switch (proposal.width, maxWidth) {
+			case let (proposed?, limit?): min(proposed, limit)
+			case let (proposed?, nil): proposed
+			case let (nil, limit?): limit
+			case (nil, nil): nil
+		}
+		return subview.sizeThatFits(ProposedViewSize(width: width, height: proposal.height))
+	}
+
+	func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+		guard let subview = subviews.first else { return }
+		subview.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
 	}
 }

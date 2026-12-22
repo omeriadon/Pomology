@@ -3,6 +3,7 @@ import SwiftUI
 /// A row on the Search screen: artwork, title and an optional note. It's separate from `CatalogueRow`, so changing it
 /// leaves every other list alone.
 struct HubRow<Art: View>: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	private let side: CGFloat = 32
 	private let inset: CGFloat = 2
 
@@ -35,6 +36,12 @@ struct HubRow<Art: View>: View {
 				}
 			}
 			Spacer(minLength: 0)
+			if replacesDetail {
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
+			}
 		}
 		.padding(.vertical, 8)
 		.frame(maxWidth: .infinity, alignment: .leading)

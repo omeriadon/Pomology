@@ -29,6 +29,7 @@ swiftc -parse-as-library \
 	-o "$build/check-search" \
 	Pomology/Model/JSONValue.swift \
 	Pomology/Model/Property.swift \
+	Pomology/Model/FinishAppearance.swift \
 	Pomology/Model/Device.swift \
 	Pomology/Model/BandChart.swift \
 	Pomology/Model/OperatingSystem.swift \

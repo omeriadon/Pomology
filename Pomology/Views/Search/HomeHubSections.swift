@@ -56,8 +56,8 @@ struct HomeHubSections: View {
 		if let event = content.latestEvent {
 			Section("Latest Event") {
 				RouteLink(route: .event(event.id)) {
-					HubRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
-						Image(AppTab.eventsSymbol)
+					HubRow(title: event.title, detail: eventDayTitle(event.day)) { side in
+						EventIcon(event: event, size: side)
 					}
 				}
 			}
@@ -81,20 +81,29 @@ struct HomeHubSections: View {
 }
 
 private struct HomeGlossarySection: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let term: GlossaryTerm
 
 	var body: some View {
 		Section("Glossary Word of the Day") {
 			RouteLink(route: .glossaryTerm(term.id)) {
-				VStack(alignment: .leading, spacing: 4) {
-					Text(term.term)
-						.font(.headline)
-					Text(term.definition)
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-						.lineLimit(5)
+				HStack(spacing: 12) {
+					VStack(alignment: .leading, spacing: 4) {
+						Text(term.term)
+							.font(.headline)
+						Text(term.definition)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.lineLimit(5)
+					}
+					.frame(maxWidth: .infinity, alignment: .leading)
+					if replacesDetail {
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
 				}
-				.frame(maxWidth: .infinity, alignment: .leading)
 				.contentShape(.rect)
 				.padding(.vertical, 13)
 			}
@@ -104,6 +113,7 @@ private struct HomeGlossarySection: View {
 
 /// A platform's newest beta above its next one.
 private struct HomeBetaRow: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let platform: HomeContent.PlatformBetas
 
 	var body: some View {
@@ -129,6 +139,13 @@ private struct HomeBetaRow: View {
 						}
 						.font(.caption)
 					}
+					Spacer(minLength: 0)
+					if replacesDetail {
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
 				}
 				.padding(.vertical, 8)
 				.contentShape(.rect)
@@ -146,7 +163,7 @@ private struct HomeThrowbackArt: View {
 		switch item.art {
 			case let .device(device): DeviceArt(device: device)
 			case let .system(system): SystemIcon(system: system, size: size)
-			case .event: Image(AppTab.eventsSymbol)
+			case let .event(event): EventIcon(event: event, size: size)
 			case let .beta(timeline):
 				if let system = catalogue.system(timeline.systemID) {
 					SystemIcon(system: system, size: size)

@@ -158,6 +158,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		if (f.kind === "event") {
 			checkEvidence(`${path} date`, f.date.evidence);
 			if (f.invite) checkAssets(path, [f.invite.asset], errors);
+			if (f.icon) checkAssets(path, [f.icon.asset], errors);
 			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
 			for (const h of f.highlights) checkEvidence(`${path} highlight ${h.title}`, h.evidence);
 			continue;
@@ -166,6 +167,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		if (f.kind === "confirmedEvent") {
 			checkEvidence(`${path} date`, f.date.evidence);
 			if (f.invite) checkAssets(path, [f.invite.asset], errors);
+			if (f.icon) checkAssets(path, [f.icon.asset], errors);
 			if (f.name) checkEvidence(`${path} name`, f.name.evidence);
 			continue;
 		}

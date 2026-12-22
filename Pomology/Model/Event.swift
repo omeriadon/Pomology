@@ -46,6 +46,7 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 	let systems: [String]
 	let highlights: [Highlight]
 	let invite: Invite?
+	let icon: Invite?
 	let watch: WatchLinks?
 	let sources: [String: Source]
 
@@ -128,6 +129,7 @@ nonisolated struct ConfirmedEvent: Decodable, Hashable, Identifiable, Sendable {
 	let location: String?
 	let summary: String
 	let invite: PastEvent.Invite?
+	let icon: PastEvent.Invite?
 	let watch: PastEvent.WatchLinks?
 	let products: [UpcomingEvent.Product]?
 	let highlights: [UpcomingEvent.Highlight]?

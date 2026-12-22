@@ -58,6 +58,8 @@ nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
 	/// iPhones, iPads, Macs and Apple Watches only. AirPods, Apple Pencil and keyboard colours have none.
 	let frame: String?
 	let back: String?
+	/// Its colours and materials, measured from its photo.
+	var appearance: FinishAppearance?
 }
 
 nonisolated struct WikipediaExcerpt: Decodable, Hashable, Sendable {

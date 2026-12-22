@@ -3,6 +3,7 @@ import SwiftUI
 /// Type a model number such as A2848, or a model identifier such as iPhone15,2, and see which devices it belongs to.
 struct IdentifyView: View {
 	@Environment(\.catalogue) private var catalogue
+	@Environment(\.replacesDetail) private var replacesDetail
 	@State private var query = ""
 
 	var body: some View {
@@ -54,7 +55,7 @@ struct IdentifyView: View {
 	private func deviceRow(_ device: Device) -> some View {
 		let numbers = (device.specs["modelNumbers"]?.value.strings ?? []) + (device.specs["modelIdentifier"]?.value.strings ?? [])
 		return RouteLink(route: .device(device.id)) {
-			CatalogueRow(title: device.name, detail: numbers.isEmpty ? nil : numbers.joined(separator: ", ")) { _ in
+			CatalogueRow(title: device.name, detail: numbers.isEmpty ? nil : numbers.joined(separator: ", "), showsChevron: replacesDetail) { _ in
 				DeviceArt(device: device)
 			}
 		}

@@ -96,10 +96,7 @@ struct LeaderView: View {
 								if index > 0 { Divider() }
 								RouteLink(route: .event(event.id)) {
 									HStack(spacing: 12) {
-										Image(AppTab.eventsSymbol)
-											.font(.title3)
-											.foregroundStyle(.primary)
-											.frame(width: 28)
+										EventIcon(event: event, size: 32)
 										VStack(alignment: .leading, spacing: 2) {
 											Text(event.name?.value.string ?? event.title)
 												.font(.subheadline.weight(.semibold))

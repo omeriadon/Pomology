@@ -180,10 +180,17 @@ private struct DeviceTableDataRow: View, Equatable {
 	var body: some View {
 		DeviceTableRow(columnWidth: columnWidth, rowHeight: rowHeight, shownColumns: shownColumns, totalColumns: columns.count) {
 			RouteLink(route: .device(device.id)) {
-				Text(device.name)
-					.font(.subheadline.weight(.semibold))
-					.lineLimit(2)
-					.cell(width: columnWidth, height: rowHeight)
+				HStack(spacing: 6) {
+					Text(device.name)
+						.font(.subheadline.weight(.semibold))
+						.lineLimit(2)
+					Spacer(minLength: 0)
+					Image(systemName: "chevron.right")
+						.font(.caption2.weight(.semibold))
+						.foregroundStyle(.tertiary)
+						.accessibilityHidden(true)
+				}
+				.cell(width: columnWidth, height: rowHeight)
 			}
 			.buttonStyle(.plain)
 			.contextMenu { DeviceActions(device: device) }

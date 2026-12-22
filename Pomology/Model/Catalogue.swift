@@ -69,6 +69,7 @@ final nonisolated class Catalogue: Sendable {
 	private let wallpapersBySystem: [String: [Wallpaper]]
 	private let wallpapersByGroup: [Wallpaper.Group: [Wallpaper]]
 	private let leadersByID: [String: Leader]
+	private let eventByDevice: [String: PastEvent]
 
 	/// The catalogue the app shows now: the newest data it has downloaded, or the copy it shipped with.
 	/// It's still called `bundled` from before downloads, so the many places that read it didn't have to change.
@@ -96,6 +97,13 @@ final nonisolated class Catalogue: Sendable {
 		}
 		systemsByID = Dictionary(uniqueKeysWithValues: contents.systems.map { ($0.id, $0) })
 		events = contents.events.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
+		var byDeviceEvent: [String: PastEvent] = [:]
+		for event in events.reversed() {
+			for id in event.devices where byDeviceEvent[id] == nil {
+				byDeviceEvent[id] = event
+			}
+		}
+		eventByDevice = byDeviceEvent
 		confirmedEvents = contents.confirmedEvents.sorted { ($0.startsAt, $0.id) < ($1.startsAt, $1.id) }
 		upcomingEvents = contents.upcomingEvents.sorted {
 			($0.expected?.last.index ?? 0, $0.id) > ($1.expected?.last.index ?? 0, $1.id)
@@ -214,6 +222,8 @@ final nonisolated class Catalogue: Sendable {
 	}
 
 	func event(_ id: String) -> PastEvent? { events.first { $0.id == id } }
+	/// The keynote or press release where this device was announced.
+	func event(for device: Device) -> PastEvent? { eventByDevice[device.id] }
 	func confirmedEvent(_ id: String) -> ConfirmedEvent? { confirmedEvents.first { $0.id == id } }
 	func upcomingEvent(_ id: String) -> UpcomingEvent? { upcomingEvents.first { $0.id == id } }
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }

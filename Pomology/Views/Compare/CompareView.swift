@@ -371,7 +371,13 @@ private struct CompareDeviceHeader: View {
 			ForEach(devices) { device in
 				VStack(alignment: .leading, spacing: 4) {
 					RouteLink(route: .device(device.id)) {
-						Text(device.name).font(.headline).multilineTextAlignment(.leading)
+						HStack(alignment: .firstTextBaseline, spacing: 4) {
+							Text(device.name).font(.headline).multilineTextAlignment(.leading)
+							Image(systemName: "chevron.right")
+								.font(.caption2.weight(.semibold))
+								.foregroundStyle(.tertiary)
+								.accessibilityHidden(true)
+						}
 					}
 					.buttonStyle(.plain)
 					Button("Remove", systemImage: "xmark.circle.fill") { browser.toggleCompared(device) }

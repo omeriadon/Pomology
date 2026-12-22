@@ -275,9 +275,12 @@ nonisolated struct FinishGroup: Identifiable, Hashable, Sendable {
 	let id: String
 	let name: String
 	let aliases: [String]
-	let swatch: ColourSwatch
+	/// How it looks on the newest device that comes in it, as one name covers a slightly different colour each year.
+	let appearance: FinishAppearance
 	let shade: ShadeFamily
 	let devices: [Device]
+	var swatch: ColourSwatch { ColourSwatch(hex: appearance.colour.hex) }
+
 	/// True when a search matched a device inside this finish rather than the finish name itself.
 	var matchesByDevice = false
 
@@ -310,6 +313,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 		struct Bucket {
 			var aliases: Set<String> = []
 			var devices: [Device] = []
+			var newest: (released: String, finish: Finish)?
 			var seenDeviceIDs: Set<String> = []
 		}
 
@@ -323,6 +327,8 @@ nonisolated struct ColourBrowserIndex: Sendable {
 				let key = ColourSwatch.normaliseName(finish.name)
 				var bucket = buckets[key] ?? Bucket()
 				bucket.aliases.insert(finish.name)
+				let released = device.released ?? ""
+				if bucket.newest.map({ released > $0.released }) ?? true { bucket.newest = (released, finish) }
 				if bucket.seenDeviceIDs.insert(device.id).inserted {
 					bucket.devices.append(device)
 				}
@@ -330,14 +336,15 @@ nonisolated struct ColourBrowserIndex: Sendable {
 			}
 		}
 
-		groups = buckets.map { name, bucket in
-			let swatch = ColourSwatch.swatch(forFinishName: name)
+		groups = buckets.compactMap { name, bucket in
+			guard let newest = bucket.newest else { return nil }
 			return FinishGroup(
 				id: name,
 				name: name,
 				aliases: bucket.aliases.sorted(),
-				swatch: swatch,
-				shade: swatch.shade,
+				appearance: newest.finish.shownAppearance,
+				// The name sorts it into a family, so Midnight stays with the blacks however blue it measures.
+				shade: ColourSwatch.swatch(forFinishName: name).shade,
 				devices: bucket.devices
 			)
 		}
@@ -380,7 +387,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 					id: group.id,
 					name: group.name,
 					aliases: group.aliases,
-					swatch: group.swatch,
+					appearance: group.appearance,
 					shade: group.shade,
 					devices: categoryDevices
 				)
@@ -391,7 +398,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 					id: group.id,
 					name: group.name,
 					aliases: group.aliases,
-					swatch: group.swatch,
+					appearance: group.appearance,
 					shade: group.shade,
 					devices: categoryDevices
 				)
@@ -403,7 +410,7 @@ nonisolated struct ColourBrowserIndex: Sendable {
 				id: group.id,
 				name: group.name,
 				aliases: group.aliases,
-				swatch: group.swatch,
+				appearance: group.appearance,
 				shade: group.shade,
 				devices: matchingDevices,
 				matchesByDevice: true

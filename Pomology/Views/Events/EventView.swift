@@ -7,6 +7,10 @@ struct EventView: View {
 	@Default(.combineVariants) private var combineVariants
 	let event: PastEvent
 
+	private var displayTitle: String {
+		event.name?.value.string ?? event.title
+	}
+
 	var body: some View {
 		let devices = catalogue.devices(at: event)
 		let systems = catalogue.systems(at: event)
@@ -14,24 +18,10 @@ struct EventView: View {
 		let entries = DeviceEntry.rows(for: devices, combine: combineVariants, currentDeviceID: catalogue.currentDevice?.id)
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 30) {
-				EventHeader(event: event, devices: devices.withoutRepeatedVariants, systems: systems)
+				EventHeader(event: event, title: displayTitle)
 
-				EventSection {
-					Text(event.summary)
-						.font(.title3)
-						.fontDesign(.serif)
-						.lineSpacing(4)
-						.textSelection(.enabled)
-				}
-
-				EventFactsSection(event: event)
-
-				if !event.highlights.isEmpty {
-					EventHighlightsSection(event: event)
-				}
-
-				if !entries.isEmpty {
-					EventDevicesSection(entries: entries, count: devices.count)
+				if !event.highlights.isEmpty || !entries.isEmpty {
+					EventAnnouncedSection(event: event, entries: entries)
 				}
 
 				if !systems.isEmpty {
@@ -71,57 +61,31 @@ struct EventView: View {
 				}
 
 				if let invite = event.invite {
-					EventSection(title: "Invitation") {
+					EventSection(title: "Poster") {
 						InviteArt(invite: invite)
 							.clipShape(.rect(cornerRadius: 20, style: .continuous))
 					}
 				}
-
-				EventSourcesSection(sources: event.sources)
 			}
 			.padding(.bottom, 20)
 		}
-		.detailHeaderScroll(isWhite: !devices.isEmpty)
+		.detailHeaderScroll(isWhite: false)
 		.returnsToTop(for: event.id)
-		.shareLinkToolbar(.event(event.id), title: event.title)
+		.shareLinkToolbar(.event(event.id), title: displayTitle)
 	}
 }
 
-/// The photos on white, or the system icons, or the events symbol.
+/// The circular event icon, or the events symbol when there is none.
 private struct EventHeader: View {
 	let event: PastEvent
-	let devices: [Device]
-	let systems: [OperatingSystem]
+	let title: String
 
 	var body: some View {
-		DetailHeader(isWhite: !devices.isEmpty, title: event.title) {
-			if !devices.isEmpty {
-				let shown = Array(devices.prefix(6))
-				let perRow = shown.count > 3 ? (shown.count + 1) / 2 : max(shown.count, 1)
-				VStack(spacing: 14) {
-					ForEach(Array(stride(from: 0, to: shown.count, by: perRow)), id: \.self) { start in
-						HStack(spacing: 14) {
-							ForEach(shown[start ..< min(start + perRow, shown.count)]) { device in
-								DeviceArt(device: device)
-							}
-						}
-					}
-				}
-			} else if !systems.isEmpty {
-				HStack(spacing: 14) {
-					ForEach(systems.prefix(3)) { system in
-						SystemIcon(system: system, size: systems.count == 1 ? 200 : 96)
-					}
-				}
-			} else {
-				Image(AppTab.eventsSymbol)
-					.font(.system(size: 130))
-					.foregroundStyle(.tint)
-					.accessibilityHidden(true)
-			}
+		DetailHeader(isWhite: false, title: title) {
+			EventIcon(event: event, size: 180, quality: .large)
 		} subtitle: {
 			VStack(spacing: 6) {
-				EventKicker(format: event.format, name: event.name?.value.string)
+				EventKicker(format: event.format)
 				Text(eventDayTitle(event.day))
 					.foregroundStyle(.secondary)
 				if let watch = event.watch, watch.youtube != nil || watch.appleTV != nil || watch.podcasts != nil {
@@ -133,75 +97,33 @@ private struct EventHeader: View {
 	}
 }
 
-private struct EventFactsSection: View {
+private struct EventAnnouncedSection: View {
 	let event: PastEvent
+	let entries: [DeviceEntry]
 
 	var body: some View {
-		EventSection {
-			VStack(spacing: 0) {
-				if let name = event.name, let value = name.value.string {
-					fact("Apple's Name", value, source: source(name.evidence))
-					Divider()
-				}
-				fact("Date", eventDayTitle(event.day), source: source(event.date.evidence))
-				Divider()
-				fact("Format", event.format.title, source: nil)
-			}
-			.eventCard()
-		}
-	}
-
-	private func source(_ evidence: [Evidence]?) -> Source? {
-		evidence?.first.flatMap { event.sources[$0.source] }
-	}
-
-	private func fact(_ label: String, _ value: String, source: Source?) -> some View {
-		HStack(alignment: .firstTextBaseline, spacing: 16) {
-			Text(label).foregroundStyle(.secondary)
-			Spacer(minLength: 0)
-			Text(value).multilineTextAlignment(.trailing)
-		}
-		.padding(.vertical, 9)
-		.contentShape(.rect)
-		.accessibilityElement(children: .combine)
-		.contextMenu { SourceLink(source: source) }
-	}
-}
-
-private struct EventHighlightsSection: View {
-	let event: PastEvent
-
-	var body: some View {
-		EventSection(title: "What Was Announced") {
-			VStack(alignment: .leading, spacing: 18) {
-				ForEach(event.highlights, id: \.self) { highlight in
+		EventSection(title: "Announced") {
+			VStack(alignment: .leading, spacing: 0) {
+				ForEach(Array(event.highlights.enumerated()), id: \.element) { index, highlight in
+					if index > 0 { Divider() }
 					EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
+						.padding(.vertical, 10)
 						.contextMenu { SourceLink(source: source(highlight.evidence)) }
 				}
-			}
-			.eventCard()
-		}
-	}
-
-	private func source(_ evidence: [Evidence]?) -> Source? {
-		evidence?.first.flatMap { event.sources[$0.source] }
-	}
-}
-
-private struct EventDevicesSection: View {
-	let entries: [DeviceEntry]
-	let count: Int
-
-	var body: some View {
-		EventSection(title: "Devices", detail: "\(count)") {
-			VStack(alignment: .leading, spacing: 0) {
+				if !event.highlights.isEmpty, !entries.isEmpty {
+					Divider()
+				}
 				ForEach(entries) { entry in
-					DeviceListRow(entry: entry)
+					DeviceListRow(entry: entry, showsChevron: true)
 					if entry.id != entries.last?.id { Divider() }
 				}
 			}
 			.eventCard()
 		}
+	}
+
+	private func source(_ evidence: [Evidence]?) -> Source? {
+		evidence?.first.flatMap { event.sources[$0.source] }
 	}
 }
 
@@ -213,44 +135,12 @@ private struct EventSystemsSection: View {
 			VStack(alignment: .leading, spacing: 0) {
 				ForEach(systems) { system in
 					RouteLink(route: .system(system.id)) {
-						CatalogueRow(title: system.title) { side in
+						CatalogueRow(title: system.title, showsChevron: true) { side in
 							SystemIcon(system: system, size: side)
 						}
 					}
 					if system != systems.last { Divider() }
 				}
-			}
-			.eventCard()
-		}
-	}
-}
-
-private struct EventSourcesSection: View {
-	@State private var showsSources = false
-	let sources: [String: Source]
-
-	var body: some View {
-		EventSection {
-			DisclosureGroup(isExpanded: $showsSources) {
-				VStack(alignment: .leading, spacing: 14) {
-					ForEach(sources.sorted { $0.key < $1.key }, id: \.key) { item in
-						Link(destination: item.value.url) {
-							VStack(alignment: .leading, spacing: 2) {
-								Text(item.value.title)
-									.multilineTextAlignment(.leading)
-								Text(item.value.publisher)
-									.font(.caption)
-									.foregroundStyle(.secondary)
-							}
-						}
-					}
-				}
-				.frame(maxWidth: .infinity, alignment: .leading)
-				.padding(.top, 10)
-			} label: {
-				Text("Sources (\(sources.count))")
-					.font(.title3.bold())
-					.accessibilityAddTraits(.isHeader)
 			}
 			.eventCard()
 		}

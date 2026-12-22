@@ -84,6 +84,21 @@
 			],
 			"additionalProperties": false
 		},
+		"icon": {
+			"description": "A square crop of the event's Apple logo or emblem from its invitation artwork, shown in a circle.",
+			"type": "object",
+			"properties": {
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The asset name, such as Events/Icons/confirmed-2027-09-10."
+				}
+			},
+			"required": [
+				"asset"
+			],
+			"additionalProperties": false
+		},
 		"watch": {
 			"description": "Apple's livestream or event page links.",
 			"type": "object",

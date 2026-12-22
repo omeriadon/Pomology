@@ -14,7 +14,7 @@ struct HomeContent {
 		enum Art {
 			case device(Device)
 			case system(OperatingSystem)
-			case event
+			case event(PastEvent)
 			case beta(BetaTimeline)
 		}
 
@@ -162,7 +162,7 @@ struct HomeContent {
 		}
 		for event in catalogue.events {
 			if let years = years(event.day) {
-				found.append(Throwback(id: "event.\(event.id)", title: event.title, verb: "Held", years: years, route: .event(event.id), art: .event))
+				found.append(Throwback(id: "event.\(event.id)", title: event.title, verb: "Held", years: years, route: .event(event.id), art: .event(event)))
 			}
 		}
 		for system in catalogue.systems {

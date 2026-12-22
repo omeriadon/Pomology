@@ -11,40 +11,99 @@ struct ShowcaseCard<Pictures: View>: View {
 	@ViewBuilder let pictures: Pictures
 
 	var body: some View {
-		let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
 		Button(action: action) {
-			VStack(alignment: .leading, spacing: 14) {
-				HStack {
-					VStack(alignment: .leading, spacing: 2) {
-						Text(title)
-							.font(.title2.bold())
-						if let subtitle {
-							Text(subtitle)
-								.font(.subheadline)
-								.foregroundStyle(.secondary)
-						}
-					}
-					Spacer()
-					if isLoading {
-						ProgressView().controlSize(.small)
-					} else {
-						Image(systemName: "chevron.right")
-							.font(.headline)
-							.foregroundStyle(.secondary)
-					}
-				}
-				WholePictureRow { pictures }
-					.accessibilityHidden(true)
-					.allowsHitTesting(false)
+			ShowcaseCardBody(title: title, subtitle: subtitle, isLoading: isLoading) {
+				pictures
 			}
-			.padding(16)
-			.background(.primary.opacity(0.06), in: shape)
-			.overlay { shape.strokeBorder(.primary.opacity(0.1), lineWidth: 2) }
-			.contentShape(shape)
 		}
 		.buttonStyle(.plain)
 		.disabled(isLoading)
 		.accessibilityLabel(subtitle.map { "\(title), \($0)" } ?? title)
+	}
+}
+
+/// The visual chrome shared by showcase cards, whether wrapped in a `Button` or a `RouteLink`.
+struct ShowcaseCardBody<Kicker: View, Pictures: View>: View {
+	let title: String
+	var subtitle: String?
+	var isLoading = false
+	var showsPictures = true
+	@ViewBuilder let kicker: Kicker
+	@ViewBuilder let pictures: Pictures
+
+	init(
+		title: String,
+		subtitle: String? = nil,
+		isLoading: Bool = false,
+		showsPictures: Bool = true,
+		@ViewBuilder kicker: () -> Kicker,
+		@ViewBuilder pictures: () -> Pictures
+	) {
+		self.title = title
+		self.subtitle = subtitle
+		self.isLoading = isLoading
+		self.showsPictures = showsPictures
+		self.kicker = kicker()
+		self.pictures = pictures()
+	}
+
+	var body: some View {
+		let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+		VStack(alignment: .leading, spacing: 14) {
+			HStack {
+				VStack(alignment: .leading, spacing: 4) {
+					kicker
+					VStack(alignment: .leading, spacing: 2) {
+						Text(title)
+							.font(.title2.bold())
+							.multilineTextAlignment(.leading)
+							.fixedSize(horizontal: false, vertical: true)
+						if let subtitle {
+							Text(subtitle)
+								.font(.subheadline)
+								.foregroundStyle(.secondary)
+								.multilineTextAlignment(.leading)
+						}
+					}
+				}
+				Spacer()
+				if isLoading {
+					ProgressView().controlSize(.small)
+				} else {
+					Image(systemName: "chevron.right")
+						.font(.headline)
+						.foregroundStyle(.secondary)
+				}
+			}
+			if showsPictures {
+				WholePictureRow { pictures }
+					.accessibilityHidden(true)
+					.allowsHitTesting(false)
+			}
+		}
+		.padding(16)
+		.background(.primary.opacity(0.06), in: shape)
+		.overlay { shape.strokeBorder(.primary.opacity(0.1), lineWidth: 2) }
+		.contentShape(shape)
+	}
+}
+
+extension ShowcaseCardBody where Kicker == EmptyView {
+	init(
+		title: String,
+		subtitle: String? = nil,
+		isLoading: Bool = false,
+		showsPictures: Bool = true,
+		@ViewBuilder pictures: () -> Pictures
+	) {
+		self.init(
+			title: title,
+			subtitle: subtitle,
+			isLoading: isLoading,
+			showsPictures: showsPictures,
+			kicker: { EmptyView() },
+			pictures: pictures
+		)
 	}
 }
 
