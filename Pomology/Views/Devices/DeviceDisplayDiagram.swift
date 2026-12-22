@@ -7,12 +7,15 @@ struct DeviceDisplayDiagram: View {
 		/// Missing where the screen doesn't have this brightness, or nobody gives a figure.
 		let nits: Double?
 		var id: String { name }
+		var unit: String { nits == 1 ? "nit" : "nits" }
 	}
 
 	private struct Feature: Identifiable {
 		let key: String
 		let title: String
-		let symbol: HardwareSymbol
+		var symbol: HardwareSymbol?
+		/// Letters in place of a symbol.
+		var letters: String?
 		/// Turned on its side.
 		var isSideways = false
 		/// Drawn inside the symbol.
@@ -30,8 +33,9 @@ struct DeviceDisplayDiagram: View {
 	private var brightnesses: [(key: String, name: String)] {
 		guard !device.screens.isEmpty else { return [] }
 		return switch device.category {
-			case "iphone", "ipad", "mac", "homeview":
+			case "iphone", "ipad", "mac":
 				[("brightnessMinimum", "Minimum"), ("brightnessTypical", "Typical"), ("brightnessHDR", "HDR"), ("brightnessOutdoor", "Outdoor")]
+			case "homeview": [("brightnessMinimum", "Minimum"), ("brightnessTypical", "Typical")]
 			case "watch": [("brightnessMinimum", "Minimum"), ("brightnessPeak", "Peak")]
 			default: []
 		}
@@ -55,15 +59,22 @@ struct DeviceDisplayDiagram: View {
 			result.append(Feature(key: key, title: title, symbol: symbol, isSideways: isSideways, isAvailable: isAvailable))
 		}
 		if ["iphone", "ipad", "mac"].contains(category) { add("refreshRate", "ProMotion", .custom("circle.motion")) }
+		if ["iphone", "ipad", "mac"].contains(category) { add("trueTone", "True Tone", .system("slider.horizontal.below.sun.max")) }
+		if ["iphone", "ipad", "mac"].contains(category) {
+			let gamut = specs["wideColour"]?.value.string ?? ""
+			let isWide = gamut.hasPrefix("P3")
+			result.append(Feature(key: "wideColour", title: isWide && gamut != "P3" ? gamut : "Wide Colour", letters: "P3", isAvailable: isWide))
+		}
 		if ["iphone", "watch"].contains(category) {
 			let name = category == "watch" ? "applewatch" : device.line == "duo" ? "iphone.duo" : "iphone"
 			add("alwaysOn", "Always-On", .custom("\(name).always.on.display"))
 		}
+		if category == "watch" { add("wideAngleOLED", "Wide-Angle OLED", .system("field.of.view.ultrawide")) }
 		if category == "mac" { add("touchscreen", "Touchscreen", .system("hand.tap")) }
 		if let symbol = antireflectiveSymbol { add("antireflective", "Antireflective", symbol, isSideways: device.line == "duo") }
 		if category == "iphone" { result.append(glass) }
 		if ["ipad", "mac"].contains(category) { add("nanoTexture", "Nano-Texture Option", .system("circle.hexagongrid")) }
-		if category == "ipad" { add("fullyLaminated", "Fully Laminated", .system("rectangle.on.rectangle")) }
+		if category == "ipad" { add("fullyLaminated", "Laminated", .system("rectangle.on.rectangle")) }
 		return result
 	}
 
@@ -89,7 +100,7 @@ struct DeviceDisplayDiagram: View {
 
 	/// The same for every device whose diagram looks the same.
 	var signature: String {
-		([device.category, displayName ?? ""] + levels.map { "\($0.name) \($0.nits ?? 0)" } + features.map { "\($0.title) \($0.symbol) \($0.isAvailable)" }).joined(separator: "|")
+		([device.category, displayName ?? ""] + levels.map { "\($0.name) \($0.nits ?? 0)" } + features.map { "\($0.title) \($0.symbol.map { "\($0)" } ?? "") \($0.isAvailable)" }).joined(separator: "|")
 	}
 
 	var hasItems: Bool {
@@ -101,6 +112,8 @@ struct DeviceDisplayDiagram: View {
 		var keys = Set(features.map(\.key))
 		keys.formUnion(brightnesses.map(\.key))
 		if displayName != nil { keys.insert("displayName") }
+		// Not known on the oldest iPhones, which the row says.
+		if specs["wideColour"]?.value.string == nil { keys.remove("wideColour") }
 		return keys.filter { key in device.screens.allSatisfy { $0.specs[key]?.value == specs[key]?.value } }
 	}
 
@@ -109,7 +122,7 @@ struct DeviceDisplayDiagram: View {
 			DiagramPanel { zoom in
 				VStack(spacing: 20) {
 					screen
-					if !features.isEmpty { symbols }
+					if !features.isEmpty { symbols(zoom) }
 				}
 				.frame(maxWidth: 320 * zoom)
 			}
@@ -127,7 +140,7 @@ struct DeviceDisplayDiagram: View {
 						Text(level.nits?.formatted() ?? "–")
 							.font(.headline)
 							.monospacedDigit()
-						Text("nits")
+						Text(level.unit)
 							.font(.caption2)
 							.foregroundStyle(.secondary)
 							.opacity(level.nits == nil ? 0 : 1)
@@ -135,10 +148,10 @@ struct DeviceDisplayDiagram: View {
 					.opacity(level.nits == nil ? Self.dimmed : 1)
 					.accessibilityElement(children: .ignore)
 					.accessibilityLabel("\(level.name) brightness")
-					.accessibilityValue(level.nits.map { "\($0.formatted()) nits" } ?? "Not available")
+					.accessibilityValue(level.nits.map { "\($0.formatted()) \(level.unit)" } ?? "Not available")
 				}
 			}
-			.padding(.bottom, levels.isEmpty ? 0 : 22)
+			.padding(.bottom, levels.isEmpty ? 0 : 46)
 			screenEdge
 			if let displayName {
 				Text(displayName)
@@ -153,6 +166,8 @@ struct DeviceDisplayDiagram: View {
 		let strength = min((levels.compactMap(\.nits).max() ?? 0) / 3000, 1)
 		// White light wouldn't show on a light background.
 		let light: Color = colorScheme == .dark ? .white : .blue
+		// Blue looks weaker on a light background than white does on a dark one.
+		let opacity = (colorScheme == .dark ? 0.35 : 0.7) + 0.25 * strength
 		let spill: CGFloat = 24
 		return Capsule()
 			.frame(height: 5)
@@ -162,7 +177,7 @@ struct DeviceDisplayDiagram: View {
 					.frame(height: 64)
 					.overlay(alignment: .bottom) {
 						Capsule()
-							.fill(light.opacity(0.35 + 0.25 * strength))
+							.fill(light.opacity(opacity))
 							.frame(height: 14)
 							.padding(.horizontal, spill + 8)
 							.blur(radius: 12 + 4 * strength)
@@ -178,30 +193,48 @@ struct DeviceDisplayDiagram: View {
 		Array(repeating: GridItem(.flexible(), spacing: 4, alignment: .top), count: max(typeSize.isAccessibilitySize ? min(count, 2) : count, 1))
 	}
 
-	private var symbols: some View {
-		LazyVGrid(columns: columns(features.count), spacing: 16) {
-			ForEach(features) { feature in
-				VStack(spacing: 6) {
-					image(feature.symbol)
-						.font(.title2)
-						.rotationEffect(.degrees(feature.isSideways ? 90 : 0))
-						.overlay {
-							if let badge = feature.badge {
-								Text(badge)
-									.font(.system(.caption2, design: .rounded, weight: .bold))
-							}
-						}
-						.frame(minHeight: 28)
-						.accessibilityHidden(true)
-					Text(feature.title)
-						.font((features.count > 3 ? Font.caption2 : .caption).weight(.medium))
-						.multilineTextAlignment(.center)
+	/// One row of up to four, or centred rows of three.
+	private func symbols(_ zoom: CGFloat) -> some View {
+		let features = features
+		let perRow = typeSize.isAccessibilitySize ? 2 : features.count > 4 ? 3 : max(features.count, 1)
+		return VStack(spacing: 16) {
+			ForEach(Array(stride(from: 0, to: features.count, by: perRow)), id: \.self) { start in
+				HStack(alignment: .top, spacing: 4) {
+					ForEach(features[start ..< min(start + perRow, features.count)]) { feature in
+						symbol(feature, isSmall: perRow > 3)
+							.frame(maxWidth: 320 * zoom / CGFloat(perRow))
+					}
 				}
-				.opacity(feature.isAvailable ? 1 : Self.dimmed)
-				.accessibilityElement(children: .combine)
-				.accessibilityValue(feature.isAvailable ? "Yes" : "No")
 			}
 		}
+	}
+
+	private func symbol(_ feature: Feature, isSmall: Bool) -> some View {
+		VStack(spacing: 6) {
+			Group {
+				if let letters = feature.letters {
+					Text(letters).fontDesign(.monospaced).fontWeight(.semibold)
+				} else if let symbol = feature.symbol {
+					image(symbol)
+				}
+			}
+			.font(.title2)
+			.rotationEffect(.degrees(feature.isSideways ? 90 : 0))
+			.overlay {
+				if let badge = feature.badge {
+					Text(badge)
+						.font(.system(.caption2, design: .rounded, weight: .bold))
+				}
+			}
+			.frame(minHeight: 28)
+			.accessibilityHidden(true)
+			Text(feature.title)
+				.font((isSmall ? Font.caption2 : .caption).weight(.medium))
+				.multilineTextAlignment(.center)
+		}
+		.opacity(feature.isAvailable ? 1 : Self.dimmed)
+		.accessibilityElement(children: .combine)
+		.accessibilityValue(feature.isAvailable ? "Yes" : "No")
 	}
 
 	@ViewBuilder private func image(_ symbol: HardwareSymbol) -> some View {

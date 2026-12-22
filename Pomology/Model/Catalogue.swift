@@ -442,7 +442,7 @@ final nonisolated class Catalogue: Sendable {
 		for (index, screen) in device.screens.enumerated() {
 			for property in properties where property.scope == .screen && property.applies(to: device.category) {
 				let group = device.screens.count > 1 ? screen.name : nil
-				let label = (property.key == "refreshRate" && device.category != "vision") ? "ProMotion" : property.label
+				let label = (property.key == "refreshRate" && ["iphone", "ipad", "mac"].contains(device.category)) ? "ProMotion" : property.label
 				rows.append(row("screen.\(index).\(property.key)", label, property, screen.specs[property.key], device.sources, group: group))
 			}
 		}
