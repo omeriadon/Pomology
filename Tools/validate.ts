@@ -519,7 +519,9 @@ function checkImages(path: string, f: Json, errors: string[]) {
 	const images = f.images.map((x: Json) => x.finish ?? null);
 	// Apple no longer has a photo of every colour of an iPod or an Intel MacBook from before 2018.
 	const isOldMac = f.category === "mac" && f.specs?.released?.value < "2018";
-	if (f.category !== "ipod" && !isOldMac) for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
+	// Apple has no front photo of the yellow gold first Apple Watch Edition on its own.
+	const unphotographed = f.id?.startsWith("apple-watch-1st-generation") ? ["18-Karat Yellow Gold"] : [];
+	if (f.category !== "ipod" && !isOldMac) for (const name of finishes) if (!images.includes(name) && !unphotographed.includes(name)) fail(`no image for the ${name} finish`);
 	for (const finish of images) {
 		if (finish && !finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
 		else if (!finish && finishes.length) fail("an image with no finish, but this has finishes");

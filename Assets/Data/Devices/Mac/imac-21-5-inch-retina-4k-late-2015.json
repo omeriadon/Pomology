@@ -59,6 +59,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-imac-2017": {
+			"title": "iMac receives major update",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -489,8 +495,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 350,
+					"note": "Worked out from Apple’s 2017 figure: 500 nits, 43 per cent brighter than before.",
+					"evidence": [
+						{
+							"source": "apple-imac-2017",
+							"quote": "now 43 percent brighter at 500 nits"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -539,12 +551,24 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"value": 0.9,
+					"note": "Apple’s name for its 720p cameras; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
 				},
 				"cameraVideo": {
-					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"value": "720p",
+					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
 				}
 			}
 		}

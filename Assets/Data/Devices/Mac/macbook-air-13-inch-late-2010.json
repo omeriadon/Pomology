@@ -5,6 +5,12 @@
 	"category": "mac",
 	"name": "MacBook Air (13-inch, Late 2010)",
 	"line": "macbook-air",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Air (13-inch, Late 2010)/Silver"
+		}
+	],
 	"sources": {
 		"owner": {
 			"title": "Confirmed by Adon",
@@ -46,6 +52,12 @@
 			"title": "Device Selection (MacBook Air)",
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/MacBook-Air.html",
+			"checked": "2026-12-22"
+		},
+		"apple-isight": {
+			"title": "MacBook - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
 		}
 	},
@@ -578,12 +590,22 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution."
+					"value": 0.3,
+					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime camera"
+						},
+						{
+							"source": "apple-isight",
+							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution."
+					"note": "480p isn’t one of the listed video resolutions."
 				}
 			}
 		}

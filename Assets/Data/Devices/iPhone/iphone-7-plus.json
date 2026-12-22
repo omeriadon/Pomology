@@ -26,6 +26,14 @@
 		{
 			"finish": "Rose Gold",
 			"asset": "Devices/iPhone/iPhone 7 Plus/Rose Gold"
+		},
+		{
+			"finish": "Jet Black",
+			"asset": "Devices/iPhone/iPhone 7 Plus/Jet Black"
+		},
+		{
+			"finish": "(PRODUCT)RED",
+			"asset": "Devices/iPhone/iPhone 7 Plus/(PRODUCT)RED"
 		}
 	],
 	"predecessor": "iphone-6s-plus",
@@ -149,6 +157,12 @@
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v6/cpu/19591077",
 			"checked": "2026-12-20"
+		},
+		"apple-identify-models": {
+			"title": "Identify your iPhone model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108044",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -1191,6 +1205,44 @@
 				{
 					"source": "apple-compare",
 					"quote": "Black, Silver, Gold and Rose Gold"
+				}
+			]
+		},
+		{
+			"id": "jet-black",
+			"name": "Jet Black",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"appearance": {
+				"colour": "#0A0A0B",
+				"highlight": "#3A3B3E",
+				"shadow": "#000000",
+				"material": "aluminium",
+				"treatment": "polished"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify-models",
+					"quote": "Black, jet black, gold, rose gold, silver, (PRODUCT)RED"
+				}
+			]
+		},
+		{
+			"id": "product-red",
+			"name": "(PRODUCT)RED",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"appearance": {
+				"colour": "#B11224",
+				"highlight": "#C9293A",
+				"shadow": "#8A0D1C",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-identify-models",
+					"quote": "Black, jet black, gold, rose gold, silver, (PRODUCT)RED"
 				}
 			]
 		}

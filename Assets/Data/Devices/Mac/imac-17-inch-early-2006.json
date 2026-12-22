@@ -5,6 +5,12 @@
 	"category": "mac",
 	"name": "iMac (17-inch, Early 2006)",
 	"line": "imac",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/Mac/iMac (17-inch, Early 2006)/White"
+		}
+	],
 	"sources": {
 		"owner": {
 			"title": "Confirmed by Adon",
@@ -52,6 +58,12 @@
 			"title": "macOS 10.6.8",
 			"publisher": "AppleDB",
 			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/10x%20-%2010.6.x/10K1128.json",
+			"checked": "2026-12-22"
+		},
+		"apple-isight": {
+			"title": "MacBook - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
 		}
 	},
@@ -487,8 +499,13 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 250,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Typical brightness: 250 cd/m (17-inch model); 280 cd/m (20-inch model)"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -537,12 +554,22 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"value": 0.3,
+					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in iSight"
+						},
+						{
+							"source": "apple-isight",
+							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": null,
-					"note": "Apple doesn’t give this camera’s resolution on the page."
+					"note": "480p isn’t one of the listed video resolutions."
 				}
 			}
 		}
