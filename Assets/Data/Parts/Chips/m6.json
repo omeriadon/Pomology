@@ -18,6 +18,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/148298",
 			"checked": "2026-12-13"
+		},
+		"apple-news-m6": {
+			"title": "Apple introduces M6 and M5 Ultra for a big leap in performance and AI compute",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -50,6 +62,76 @@
 				{
 					"source": "apple-mac-mini",
 					"quote": "24GB or 32GB (170GB/s memory bandwidth)"
+				}
+			]
+		},
+		"process": {
+			"value": "2 nm",
+			"evidence": [
+				{
+					"source": "apple-news-m6",
+					"quote": "M6 is built using cutting-edge 2 nm process technology"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 32,
+			"evidence": [
+				{
+					"source": "apple-news-m6",
+					"quote": "M6 supports up to 32GB of unified memory"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-mac-mini",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-mac-mini",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-mac-mini",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-mac-mini",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-mac-mini",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Neural Accelerators"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m6",
+					"quote": "12-core GPU with Neural Accelerators"
 				}
 			]
 		}

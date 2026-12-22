@@ -23,6 +23,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"anandtech-a8": {
+			"title": "The iPhone 6 Review: A8 System on Chip",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240525053800/https://www.anandtech.com/show/8554/the-iphone-6-review/2",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-news-6": {
+			"title": "Apple Announces iPhone 6 & iPhone 6 Plus—The Biggest Advancements in iPhone History",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2014/09/09Apple-Announces-iPhone-6-iPhone-6-Plus-The-Biggest-Advancements-in-iPhone-History",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -62,6 +80,40 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "anandtech-a8",
+					"quote": "A8 weighs in at around 2 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "20 nm",
+			"evidence": [
+				{
+					"source": "anandtech-a8",
+					"quote": "we are seeing a 20nm SoC from Apple"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-6",
+					"quote": "The A8 chip also includes a new, powerful Apple-designed image signal processor"
 				}
 			]
 		}

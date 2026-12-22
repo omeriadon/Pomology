@@ -29,6 +29,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"apple-news-m2": {
+			"title": "Apple unveils M2 with breakthrough performance and capabilities",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -57,6 +69,81 @@
 				{
 					"source": "apple-macbook-air",
 					"quote": "100GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-news-m2",
+					"quote": "consists of 20 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"note": "Apple calls it \"enhanced, second-generation 5 nm\".",
+			"evidence": [
+				{
+					"source": "apple-news-m2",
+					"quote": "second-generation 5-nanometre technology"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-news-m2",
+					"quote": "up to 24GB of fast unified memory"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW"
+			],
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-macbook-air",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-macbook-air",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m2",
+					"quote": "A new image signal processor (ISP)"
 				}
 			]
 		}

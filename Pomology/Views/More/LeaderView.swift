@@ -19,7 +19,6 @@ struct LeaderView: View {
 						ForEach(Array(leader.bio.enumerated()), id: \.offset) { _, paragraph in
 							Text(paragraph)
 								.font(.body)
-								.fontDesign(.serif)
 								.lineSpacing(4)
 								.textSelection(.enabled)
 						}

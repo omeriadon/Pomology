@@ -23,6 +23,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
+		},
+		"apple-news-air4": {
+			"title": "Apple unveils all-new iPad Air with A14 Bionic, Apple’s most advanced chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/09/apple-unveils-all-new-ipad-air-with-a14-bionic-apples-most-advanced-chip",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"anandtech-a14": {
+			"title": "Apple Announces 5nm A14 SoC",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20231208134638/https://www.anandtech.com/show/16088/apple-announces-5nm-a14-soc-meagre-upgrades-or-less-power-hungry",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -69,6 +87,40 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 11.8,
+			"evidence": [
+				{
+					"source": "apple-news-air4",
+					"quote": "A14 Bionic is packed with 11.8 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"evidence": [
+				{
+					"source": "apple-news-air4",
+					"quote": "Using breakthrough 5-nanometer process technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "anandtech-a14",
+					"quote": "Apple does advertise a new image signal processor amongst new features of the SoC"
 				}
 			]
 		}

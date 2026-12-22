@@ -34,6 +34,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_M1",
 			"checked": "2026-12-15"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -63,6 +69,60 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 16,
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "packed with an astounding 16 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "5-nanometre-process technology"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 16,
+			"evidence": [
+				{
+					"source": "apple-macbook-air",
+					"quote": "Configurable to 16GB"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor",
+				"Thunderbolt Controllers",
+				"Storage Controller"
+			],
+			"note": "Thunderbolt 3 with USB 4, up to 40Gb/s.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "Apple’s latest image signal processor (ISP)"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "An Apple-designed Thunderbolt controller with support for USB 4"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "A high-performance storage controller"
 				}
 			]
 		}

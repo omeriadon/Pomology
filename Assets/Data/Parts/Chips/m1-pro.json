@@ -28,6 +28,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-news-m1p": {
+			"title": "Introducing M1 Pro and M1 Max: the most powerful chips Apple has ever built",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -56,6 +68,91 @@
 				{
 					"source": "apple-specs-14",
 					"quote": "200GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 33.7,
+			"evidence": [
+				{
+					"source": "apple-news-m1p",
+					"quote": "M1 Pro features 33.7 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"evidence": [
+				{
+					"source": "apple-news-m1p",
+					"quote": "Utilising the industry-leading 5-nanometre-process technology, M1 Pro"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 32,
+			"evidence": [
+				{
+					"source": "apple-news-m1p",
+					"quote": "support for up to 32GB of unified memory"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine",
+				"Image Signal Processor",
+				"Thunderbolt Controllers"
+			],
+			"note": "Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m1p",
+					"quote": "A powerful display engine in M1 Pro and M1 Max"
+				},
+				{
+					"source": "apple-news-m1p",
+					"quote": "Apple’s custom image signal processor"
+				},
+				{
+					"source": "apple-news-m1p",
+					"quote": "Additional integrated Thunderbolt 4 controllers"
 				}
 			]
 		}

@@ -35,6 +35,24 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-A12X-Bionic-SoC.354571.0.html",
 			"checked": "2026-12-15"
+		},
+		"toms-hardware-a12x": {
+			"title": "A12X Bionic Processor Debuts in Apple's New iPad Pros",
+			"publisher": "Tom's Hardware",
+			"url": "https://www.tomshardware.com/news/apple-a12x-bionic-processor,37999.html",
+			"checked": "2026-12-22"
+		},
+		"apple-news-ipp18": {
+			"title": "New iPad Pro with all-screen design is most advanced, powerful iPad ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/10/new-ipad-pro-with-all-screen-design-is-most-advanced-powerful-ipad-ever",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -86,6 +104,41 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 10,
+			"note": "Apple said \"more than 10 billion\".",
+			"evidence": [
+				{
+					"source": "toms-hardware-a12x",
+					"quote": "It has more than 10 billion transistors."
+				}
+			]
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "apple-news-ipp18",
+					"quote": "Built on industry-leading seven-nanometer technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Motion Coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPad models starting with iPad Air or later"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Embedded M12 coprocessor"
 				}
 			]
 		}

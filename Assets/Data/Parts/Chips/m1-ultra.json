@@ -22,6 +22,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-news-m1u": {
+			"title": "Apple unveils M1 Ultra, the world’s most powerful chip for a personal computer",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/",
+			"checked": "2026-12-22"
+		},
+		"anandtech-m1u": {
+			"title": "Apple Announces M1 Ultra",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240120070022/https://www.anandtech.com/show/17306/apple-announces-m1-ultra-combining-two-m1-maxes-for-even-more-performance",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -50,6 +68,109 @@
 				{
 					"source": "apple-specs",
 					"quote": "800GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 114,
+			"evidence": [
+				{
+					"source": "apple-news-m1u",
+					"quote": "M1 Ultra consists of 114 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "5 nm",
+			"evidence": [
+				{
+					"source": "anandtech-m1u",
+					"quote": "using TSMC’s N5 process"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 128,
+			"evidence": [
+				{
+					"source": "apple-news-m1u",
+					"quote": "M1 Ultra can be configured with up to 128GB"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes, and ProRes RAW"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "2 video decode, 4 video encode, 4 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two video decode engines"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Four video encode engines"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Four ProRes encode and decode engines"
+				}
+			]
+		},
+		"dieLayout": {
+			"value": "Two Max dies",
+			"evidence": [
+				{
+					"source": "apple-news-m1u",
+					"quote": "the die of two M1 Max are connected using UltraFusion"
+				}
+			]
+		},
+		"interconnect": {
+			"value": "UltraFusion",
+			"note": "A silicon interposer with more than 10,000 signals and 2.5TB/s of bandwidth between the dies.",
+			"evidence": [
+				{
+					"source": "apple-news-m1u",
+					"quote": "UltraFusion"
+				},
+				{
+					"source": "apple-news-m1u",
+					"quote": "a massive 2.5TB/s of low-latency, inter-processor bandwidth"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine",
+				"Thunderbolt Controllers"
+			],
+			"note": "Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
+				},
+				{
+					"source": "apple-news-m1u",
+					"quote": "a display engine capable of driving multiple external displays"
+				},
+				{
+					"source": "apple-news-m1u",
+					"quote": "integrated Thunderbolt 4 controllers"
 				}
 			]
 		}

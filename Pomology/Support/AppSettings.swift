@@ -42,8 +42,8 @@ nonisolated extension Defaults.Keys {
 nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 	var tab: AppTab = .devices
 	var paths: [AppTab: [Route]] = [:]
-	/// The last two tabs picked from All, oldest first. The recent tab is the newest of them that isn't pinned.
-	var picks: [AppTab] = []
+	/// The last few tabs and lists opened, oldest first. Recent in All shows the newest of them that aren't pinned.
+	var picks: [RecentItem] = []
 	var sidebar: SidebarDestination?
 	var detail: Route?
 	/// The page last open under each sidebar item.

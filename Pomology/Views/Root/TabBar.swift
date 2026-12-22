@@ -991,10 +991,12 @@ struct TabScreen: View {
 				#if DEBUG
 					AllPanelDebugSection(close: close)
 				#endif
-				// The recent tab is the bar's old last slot, so it's kept at the top, where the bar's button used to be.
+				// The recent tabs come first, so they're quick to get back to.
 				Section {
-					AllPanelTabRows(tab: browser.recentTab, close: close)
-						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+					ForEach(browser.recentItems) { item in
+						AllPanelRow(item: item, close: close)
+							.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+					}
 				} header: {
 					Text("Recent")
 				}
@@ -1067,56 +1069,43 @@ struct TabScreen: View {
 	/// A tab's row, or for a tab that's a list of lists, a row for each list.
 	private struct AllPanelTabRows: View {
 		@Environment(\.catalogue) private var catalogue
-		@Environment(Browser.self) private var browser
 		let tab: AppTab
 		let close: () -> Void
 
-		var body: some View {
+		private var items: [RecentItem] {
 			switch tab {
-				case .collection:
-					ForEach(CollectionSection.allCases) { list in
-						openButton(isPinned: false) {
-							browser.showCollection(list)
-						} label: {
-							Label(list.title, systemImage: list.symbol)
-						}
-					}
-				case .devices:
-					ForEach(DeviceCategory.allCases) { category in
-						openButton(isPinned: false) {
-							browser.showDevices(category)
-						} label: {
-							Label(category.title, systemImage: category.symbol)
-						}
-					}
-				case .chips:
-					ForEach(Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty }) { kind in
-						openButton(isPinned: false) {
-							browser.showChips(kind)
-						} label: {
-							Label(kind.title, systemImage: kind.symbol)
-						}
-					}
-				default:
-					openButton(isPinned: browser.pinnedTabs.contains(tab)) {
-						browser.choose(tab)
-					} label: {
-						Label {
-							Text(tab.title)
-						} icon: {
-							tab.icon(in: catalogue)
-						}
-					}
+				case .collection: CollectionSection.allCases.map { .collection($0) }
+				case .devices: DeviceCategory.allCases.map { .devices($0) }
+				case .chips: Part.Kind.chipKinds.filter { !catalogue.parts($0).isEmpty }.map { .chips($0) }
+				default: [.tab(tab)]
 			}
 		}
 
-		private func openButton(isPinned: Bool, open: @escaping () -> Void, @ViewBuilder label: () -> some View) -> some View {
+		var body: some View {
+			ForEach(items) { item in
+				AllPanelRow(item: item, close: close)
+			}
+		}
+	}
+
+	/// One row: a tab, or one list in a tab.
+	private struct AllPanelRow: View {
+		@Environment(\.catalogue) private var catalogue
+		@Environment(Browser.self) private var browser
+		let item: RecentItem
+		let close: () -> Void
+
+		private var isPinned: Bool {
+			if case let .tab(tab) = item { browser.pinnedTabs.contains(tab) } else { false }
+		}
+
+		var body: some View {
 			Button {
 				open()
 				close()
 			} label: {
 				HStack {
-					label()
+					label
 					Spacer()
 					if isPinned {
 						Image(systemName: "pin.fill")
@@ -1126,6 +1115,29 @@ struct TabScreen: View {
 				.contentShape(.rect)
 			}
 			.buttonStyle(.plain)
+		}
+
+		@ViewBuilder private var label: some View {
+			switch item {
+				case let .tab(tab):
+					Label {
+						Text(tab.title)
+					} icon: {
+						tab.icon(in: catalogue)
+					}
+				case let .devices(category): Label(category.title, systemImage: category.symbol)
+				case let .chips(kind): Label(kind.title, systemImage: kind.symbol)
+				case let .collection(list): Label(list.title, systemImage: list.symbol)
+			}
+		}
+
+		private func open() {
+			switch item {
+				case let .tab(tab): browser.choose(tab)
+				case let .devices(category): browser.showDevices(category)
+				case let .chips(kind): browser.showChips(kind)
+				case let .collection(list): browser.showCollection(list)
+			}
 		}
 	}
 

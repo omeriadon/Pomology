@@ -8,6 +8,8 @@
 		case cameraVisualisers
 		case hardwareDiagrams
 		case displayDiagrams
+		case batteryDiagrams
+		case chipDiagrams
 		case finishes
 
 		var id: Self { self }
@@ -18,6 +20,8 @@
 				case .cameraVisualisers: "Camera Visualisers"
 				case .hardwareDiagrams: "Ports & Buttons Diagrams"
 				case .displayDiagrams: "Display Diagrams"
+				case .batteryDiagrams: "Battery Diagrams"
+				case .chipDiagrams: "Chip Diagrams"
 				case .finishes: "Finishes"
 			}
 		}
@@ -28,6 +32,8 @@
 				case .cameraVisualisers: "camera"
 				case .hardwareDiagrams: "cable.connector.horizontal"
 				case .displayDiagrams: "sun.max"
+				case .batteryDiagrams: "battery.75percent"
+				case .chipDiagrams: "cpu"
 				case .finishes: "paintpalette"
 			}
 		}
@@ -46,6 +52,10 @@
 					HardwareDiagramsDebugView()
 				case .displayDiagrams:
 					DisplayDiagramsDebugView()
+				case .batteryDiagrams:
+					BatteryDiagramsDebugView()
+				case .chipDiagrams:
+					ChipDiagramsDebugView()
 				case .finishes:
 					FinishesDebugView()
 			}
@@ -358,6 +368,108 @@
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.navigationTitle("Display Diagrams")
 			.toolbarTitleView("Display Diagrams")
+		}
+	}
+
+	/// Shows one representative device for every distinct battery diagram.
+	struct BatteryDiagramsDebugView: View {
+		@Environment(\.catalogue) private var catalogue
+
+		private struct Sample: Identifiable {
+			let id: String
+			let group: String
+			let device: Device
+		}
+
+		private var samples: [Sample] {
+			var result: [Sample] = []
+			var seenIDs = Set<String>()
+
+			func add(_ group: String, _ device: Device?) {
+				guard let device, DeviceBatteryDiagram(device: device).hasItems, seenIDs.insert(device.id).inserted else { return }
+				result.append(Sample(id: device.id, group: group, device: device))
+			}
+
+			func has(_ device: Device, _ key: String) -> Bool {
+				device.specs[key]?.value.number != nil
+			}
+
+			func wireless(_ device: Device) -> WirelessCharging.Standard? {
+				device.specs["wirelessCharging"].flatMap { WirelessCharging($0.value)?.standard }
+			}
+
+			let iphones = catalogue.devices(in: .iphone)
+			add("iPhone with MagSafe", iphones.first { wireless($0)?.hasMagSafe == true && has($0, "fastChargeTime") })
+			add("iPhone with Qi", iphones.first { wireless($0) == .qi })
+			add("iPhone, no wireless or fast charging", iphones.first { wireless($0) == WirelessCharging.Standard.none && !has($0, "fastChargeTime") })
+			add("iPhone with two displays", iphones.first { has($0, "videoPlaybackOuter") })
+
+			let ipads = catalogue.devices(in: .ipad)
+			add("iPad with fast charge", ipads.first { has($0, "fastChargeTime") })
+			add("iPad without fast charge", ipads.first { !has($0, "fastChargeTime") })
+
+			let macs = catalogue.devices(in: .mac).filter { has($0, "batteryEnergy") }
+			add("MacBook with fast charge", macs.first { has($0, "fastChargeAdapter") })
+			add("Older MacBook with MagSafe", macs.last { $0.specs["magSafePort"]?.value.bool == true && !has($0, "fastChargeAdapter") })
+			add("MacBook with USB-C only", macs.first { $0.specs["chargingConnector"]?.value.strings == ["USB-C"] })
+
+			let watches = catalogue.devices(in: .watch)
+			add("Apple Watch with Low Power Mode", watches.first { has($0, "batteryLifeLowPower") })
+			add("Apple Watch without Low Power Mode", watches.first { !has($0, "batteryLifeLowPower") })
+			add("Apple Watch without fast charging", watches.first { !has($0, "fastChargeTo80") && !has($0, "fastChargeAdapter") })
+
+			let airpods = catalogue.devices(in: .airpods)
+			func cases(_ device: Device, have key: String) -> Int {
+				(device.chargingCases ?? []).count { $0.specs[key]?.value.bool == true }
+			}
+			func connectors(_ device: Device) -> Set<String> {
+				Set((device.chargingCases ?? []).compactMap { $0.specs["chargingCaseConnector"]?.value.string })
+			}
+			func count(_ device: Device) -> Int { device.chargingCases?.count ?? 0 }
+
+			add("AirPods with MagSafe", airpods.first { count($0) > 0 && cases($0, have: "chargingCaseMagSafe") == count($0) })
+			add("AirPods, MagSafe depends on the case", airpods.first { (1 ..< max(count($0), 1)).contains(cases($0, have: "chargingCaseMagSafe")) })
+			add("AirPods with Qi", airpods.first { cases($0, have: "chargingCaseQi") > 0 && cases($0, have: "chargingCaseMagSafe") == 0 })
+			add("AirPods, no wireless", airpods.first { count($0) > 0 && cases($0, have: "chargingCaseQi") == 0 && cases($0, have: "chargingCaseMagSafe") == 0 })
+			add("AirPods with Lightning or USB-C cases", airpods.first { connectors($0).count > 1 })
+			add("AirPods Max", airpods.first { $0.line == "max" })
+
+			let ipods = catalogue.devices(in: .ipod)
+			add("iPod with video", ipods.first { has($0, "videoPlayback") })
+			add("iPod, audio only", ipods.first { !has($0, "videoPlayback") })
+
+			add("Apple Vision Pro", catalogue.devices(in: .vision).first)
+
+			return result
+		}
+
+		var body: some View {
+			ScrollView {
+				VStack(alignment: .leading, spacing: 24) {
+					ForEach(samples) { sample in
+						VStack(alignment: .leading, spacing: 8) {
+							HStack(alignment: .firstTextBaseline) {
+								Text(sample.group)
+									.font(.headline)
+								Spacer()
+								RouteLink(route: .device(sample.device.id)) {
+									Text(sample.device.name)
+										.font(.caption)
+										.foregroundStyle(.secondary)
+								}
+								.buttonStyle(.plain)
+							}
+							DeviceBatteryDiagram(device: sample.device)
+						}
+					}
+				}
+				.frame(maxWidth: 680, alignment: .leading)
+				.padding(20)
+				.frame(maxWidth: .infinity)
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Battery Diagrams")
+			.toolbarTitleView("Battery Diagrams")
 		}
 	}
 #endif

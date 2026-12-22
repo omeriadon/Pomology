@@ -12,7 +12,49 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112017",
 			"checked": "2026-12-19"
+		},
+		"anandtech-a8x": {
+			"title": "Apple A8X's GPU - GXA6850, Even Better Than I Thought",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240404094741/https://www.anandtech.com/show/8716/apple-a8xs-gpu-gxa6850-even-better-than-i-thought",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"transistors": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "anandtech-a8x",
+					"quote": "At roughly 3 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "20 nm",
+			"evidence": [
+				{
+					"source": "anandtech-a8x",
+					"quote": "the 20nm A8X"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPad models starting with iPad Air or later"
+				}
+			]
+		}
+	}
 }

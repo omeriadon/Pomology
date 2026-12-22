@@ -16,6 +16,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/117736",
 			"checked": "2026-12-16"
+		},
+		"apple-news-m3": {
+			"title": "Apple unveils M3, M3 Pro, and M3 Max, the most advanced chips for a personal computer",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -43,6 +55,80 @@
 				{
 					"source": "apple-specs-14",
 					"quote": "150GB/s memory bandwidth"
+				}
+			]
+		},
+		"transistors": {
+			"value": 37,
+			"evidence": [
+				{
+					"source": "apple-news-m3",
+					"quote": "M3 Pro consists of 37 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"evidence": [
+				{
+					"source": "apple-news-m3",
+					"quote": "The M3 family of chips is built using the industry-leading 3-nanometer process technology"
+				}
+			]
+		},
+		"maxMemory": {
+			"value": 36,
+			"evidence": [
+				{
+					"source": "apple-news-m3",
+					"quote": "Support for unified memory goes up to 36GB"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 1 video encode, 1 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs-14",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "Video encode engine"
+				},
+				{
+					"source": "apple-specs-14",
+					"quote": "ProRes encode and decode engine"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
 				}
 			]
 		}

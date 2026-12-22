@@ -60,12 +60,10 @@ private struct BandFamilyHeader: View {
 					.foregroundStyle(.secondary)
 			}
 			Text(chart.description)
-				.fontDesign(.serif)
 				.lineSpacing(4)
 				.textSelection(.enabled)
 			ForEach(chart.notes, id: \.self) { note in
 				Text(note)
-					.fontDesign(.serif)
 					.foregroundStyle(.secondary)
 					.textSelection(.enabled)
 			}
@@ -191,7 +189,6 @@ private struct BandCardView: View {
 			.padding(.horizontal, 8)
 			Spacer(minLength: 0)
 		}
-		.fontDesign(.default)
 		.multilineTextAlignment(.center)
 		.padding(.bottom, 4)
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

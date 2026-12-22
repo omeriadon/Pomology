@@ -23,6 +23,30 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"notebookcheck-a11": {
+			"title": "Apple A11 Bionic SoC - Benchmarks and Specs",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-A11-Bionic-SoC-Benchmarks-and-Specs.250986.0.html",
+			"checked": "2026-12-22"
+		},
+		"anandtech-a12": {
+			"title": "The iPhone XS & XS Max Review: Unveiling the Silicon Secrets (the A12)",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/20240120064539/https://www.anandtech.com/show/13392/the-iphone-xs-xs-max-review-unveiling-the-silicon-secrets/2",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
+		},
+		"apple-news-x": {
+			"title": "The future is here: iPhone X",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/the-future-is-here-iphone-x",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -70,6 +94,40 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 4.3,
+			"evidence": [
+				{
+					"source": "notebookcheck-a11",
+					"quote": "With 4.3 Billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "10 nm",
+			"evidence": [
+				{
+					"source": "anandtech-a12",
+					"quote": "TSMC 10FF"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-x",
+					"quote": "while the image signal processor does real-time lighting estimation"
 				}
 			]
 		}

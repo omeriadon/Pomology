@@ -17,6 +17,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/117737",
 			"checked": "2026-12-16"
+		},
+		"apple-news-m3": {
+			"title": "Apple unveils M3, M3 Pro, and M3 Max, the most advanced chips for a personal computer",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -35,6 +47,71 @@
 				{
 					"source": "apple-specs-16",
 					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		},
+		"transistors": {
+			"value": 92,
+			"evidence": [
+				{
+					"source": "apple-news-m3",
+					"quote": "M3 Max consists of 92 billion transistors"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"evidence": [
+				{
+					"source": "apple-news-m3",
+					"quote": "The M3 family of chips is built using the industry-leading 3-nanometer process technology"
+				}
+			]
+		},
+		"mediaEngine": {
+			"value": [
+				"H.264",
+				"HEVC",
+				"ProRes",
+				"ProRes RAW",
+				"AV1 decode"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW"
+				},
+				{
+					"source": "apple-specs-16",
+					"quote": "AV1 decode"
+				}
+			]
+		},
+		"videoEngines": {
+			"value": "1 video decode, 2 video encode, 2 ProRes",
+			"evidence": [
+				{
+					"source": "apple-specs-16",
+					"quote": "Video decode engine"
+				},
+				{
+					"source": "apple-specs-16",
+					"quote": "Two video encode engines"
+				},
+				{
+					"source": "apple-specs-16",
+					"quote": "Two ProRes encode and decode engines"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Mac computers with Apple silicon"
 				}
 			]
 		}
@@ -79,6 +156,15 @@
 							"quote": "M3 Max with 14-core CPU and 30-core GPU (300GB/s memory bandwidth)"
 						}
 					]
+				},
+				"maxMemory": {
+					"value": 96,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "96GB (M3 Max with 14-core CPU)"
+						}
+					]
 				}
 			}
 		},
@@ -119,6 +205,15 @@
 						{
 							"source": "apple-specs-16",
 							"quote": "M3 Max with 16-core CPU and 40-core GPU (400GB/s memory bandwidth)"
+						}
+					]
+				},
+				"maxMemory": {
+					"value": 128,
+					"evidence": [
+						{
+							"source": "apple-specs-16",
+							"quote": "48GB, 64GB or 128GB (M3 Max with 16-core CPU)"
 						}
 					]
 				}

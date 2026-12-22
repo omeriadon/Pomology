@@ -24,6 +24,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/149482",
 			"checked": "2026-12-13"
+		},
+		"apple-news-18p": {
+			"title": "Apple debuts iPhone 18 Pro and iPhone 18 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -42,6 +54,36 @@
 				{
 					"source": "apple-specs",
 					"quote": "7‑core GPU with Neural Accelerators"
+				}
+			]
+		},
+		"process": {
+			"value": "2 nm",
+			"evidence": [
+				{
+					"source": "apple-news-18p",
+					"quote": "Built using the latest 2-nanometre process technology"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Display Engine",
+				"Neural Accelerators"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "A new display engine drives the inner and outer displays simultaneously"
+				},
+				{
+					"source": "apple-news-18p",
+					"quote": "integrated Neural Accelerators"
 				}
 			]
 		}

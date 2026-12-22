@@ -132,6 +132,7 @@ struct DeviceView: View {
 		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
 		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
 		let hasPortsVisual = !shown.portItems.isEmpty
+		let hasBatteryVisual = DeviceBatteryDiagram(device: shown).hasItems
 		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
 			let hasVisual = switch section.id {
 				case "design": hasDesignVisual
@@ -140,6 +141,7 @@ struct DeviceView: View {
 				case "connectivity": hasConnectivityVisual
 				case "safety": hasSafetyVisual
 				case "ports": hasPortsVisual
+				case "battery": hasBatteryVisual
 				default: false
 			}
 			if hasVisual || visibleRows.contains(where: { $0.property.section == section.id }) {
@@ -353,6 +355,17 @@ private struct DevicePageSection: View {
 					}
 					VStack(alignment: .leading, spacing: 18) {
 						features
+						SpecRows(rows: sectionRows)
+					}
+				}
+			case "battery":
+				titled {
+					let diagram = DeviceBatteryDiagram(device: shown)
+					let sectionRows = catalogue.rows(for: shown).filter {
+						$0.property.section == "battery" && !diagram.shownKeys.contains($0.property.key)
+					}
+					VStack(alignment: .leading, spacing: 18) {
+						diagram
 						SpecRows(rows: sectionRows)
 					}
 				}

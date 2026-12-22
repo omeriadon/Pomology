@@ -23,6 +23,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"toms-hardware-a12": {
+			"title": "Apple Introduces 7nm A12 Bionic CPU for iPhone XS",
+			"publisher": "Tom's Hardware",
+			"url": "https://www.tomshardware.com/news/apple-a12-bionic-iphone-xs,37786.html",
+			"checked": "2026-12-22"
+		},
+		"apple-news-xs": {
+			"title": "iPhone Xs and iPhone Xs Max bring the best and biggest displays to iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/09/iphone-xs-and-iphone-xs-max-bring-the-best-and-biggest-displays-to-iphone",
+			"checked": "2026-12-22"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -71,6 +89,50 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"transistors": {
+			"value": 6.9,
+			"evidence": [
+				{
+					"source": "toms-hardware-a12",
+					"quote": "The 7nm chip has 6.9 billion transistors."
+				}
+			]
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "apple-news-xs",
+					"quote": "the first 7-nanometer chip ever in a smartphone"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image Signal Processor",
+				"Storage Controller",
+				"Motion Coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All iPhone models starting with iPhone 5s or later"
+				},
+				{
+					"source": "apple-news-xs",
+					"quote": "Apple-designed Image Signal Processor (ISP)"
+				},
+				{
+					"source": "apple-news-xs",
+					"quote": "A fast storage controller"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Embedded M12 coprocessor"
 				}
 			]
 		}

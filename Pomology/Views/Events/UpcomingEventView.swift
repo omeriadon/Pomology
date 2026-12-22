@@ -13,7 +13,6 @@ struct UpcomingEventView: View {
 					EventSection {
 						Text(summary)
 							.font(.title3)
-							.fontDesign(.serif)
 							.lineSpacing(4)
 					}
 				}
@@ -58,12 +57,11 @@ private struct UpcomingEventHeader: View {
 				EventKicker(format: event.format, isPredicted: true)
 				if let expected {
 					Text(expected.title)
-						.font(.system(.largeTitle, design: .serif, weight: .light))
+						.font(.system(.largeTitle, weight: .light))
 						.foregroundStyle(.secondary)
 				}
 				Text(event.title)
 					.font(.largeTitle.bold())
-					.fontDesign(.serif)
 					.accessibilityAddTraits(.isHeader)
 				Label("Apple hasn't announced this.", systemImage: "questionmark.circle")
 					.font(.footnote)

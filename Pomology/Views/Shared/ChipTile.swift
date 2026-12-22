@@ -1,122 +1,151 @@
 import SwiftUI
 
-/// The tile itself: base colour, corner glow, a faint die drawing and the label.
-struct ChipTile<Content: View>: View {
-	let palette: ChipPalette
-	let width: CGFloat
+/// The tile itself, drawn in one canvas because long lists are full of them.
+struct ChipTile: View {
+	let chip: ChipName
 	let height: CGFloat
-	/// The corner cut off the package. Zero gives Apple's rounded corners.
-	var cut: CGFloat = 0
-	let content: Content
 
-	init(palette: ChipPalette, width: CGFloat, height: CGFloat, cut: CGFloat = 0, @ViewBuilder content: () -> Content) {
-		self.palette = palette
-		self.width = width
-		self.height = height
-		self.cut = cut
-		self.content = content()
-	}
+	private var width: CGFloat { height * chip.aspectRatio }
 
-	private var side: CGFloat { min(width, height) }
 	private var shape: ChipTileShape {
-		ChipTileShape(radius: side * (cut > 0 ? 0.05 : 0.07), cut: cut)
+		ChipTileShape(
+			radius: max(height * 0.022, min(2.5, height * 0.06)),
+			cut: chip.style == .snapdragon ? height * 0.2 : 0
+		)
 	}
 
 	var body: some View {
-		ZStack {
-			ChipTileBackground(palette: palette, width: width, height: height)
-			if height >= 44 {
-				// Fades out towards the middle. The gradient is the line's own colour, as a mask costs a pass per tile.
-				DieFloorplan()
-					.stroke(
-						RadialGradient(
-							stops: [
-								.init(color: palette.ink.opacity(0), location: 0.5),
-								.init(color: palette.ink.opacity(0.22), location: 1),
-							],
-							center: .center,
-							startRadius: 0,
-							endRadius: side * 0.62
-						),
-						lineWidth: max(0.5, side * 0.006)
-					)
-					.padding(side * 0.06)
-			}
-			content
-				.padding(.horizontal, width * 0.06)
+		let palette = ChipPalette(chip)
+		Canvas { context, size in
+			let rect = CGRect(origin: .zero, size: size)
+			face(context, rect, palette)
+			label(context, rect, palette)
+			bevel(context, rect, palette)
 		}
+		// Apple's badges are set in SF Pro, not the window's monospaced type.
+		.fontDesign(.default)
 		.frame(width: width, height: height)
-		.overlay {
-			shape.stroke(rim, lineWidth: max(1, side * 0.016))
-		}
 		.clipShape(shape)
-		.shadow(color: .black.opacity(0.18), radius: height * 0.06, y: height * 0.02)
+		.shadow(color: .black.opacity(0.28), radius: height * 0.045, y: height * 0.02)
 	}
 
-	private var rim: LinearGradient {
-		if palette.matte {
-			LinearGradient(
-				stops: [
-					.init(color: .white.opacity(0.3), location: 0),
-					.init(color: .white.opacity(0.06), location: 0.5),
-					.init(color: .white.opacity(0.14), location: 1),
-				],
-				startPoint: .topLeading,
-				endPoint: .bottomTrailing
+	private func face(_ context: GraphicsContext, _ rect: CGRect, _ palette: ChipPalette) {
+		context.fill(
+			Path(rect),
+			with: .linearGradient(
+				Gradient(colors: palette.face),
+				startPoint: rect.origin,
+				// Silver is lit from above, the rest from the top left.
+				endPoint: CGPoint(x: palette.ink.first == Color(chipHex: 0x101010) ? rect.minX + rect.width * 0.2 : rect.maxX, y: rect.maxY)
 			)
-		} else {
-			LinearGradient(
-				stops: [
-					.init(color: palette.corner, location: 0),
-					.init(color: palette.rim, location: 0.3),
-					.init(color: palette.rim.opacity(0.45), location: 0.62),
-					.init(color: palette.rim, location: 1),
-				],
-				startPoint: .bottomLeading,
-				endPoint: .topTrailing
+		)
+		guard palette.glow.count == 5 else { return }
+		// Circles around a point past the top right, so the glow curves round the bottom left corner.
+		let centre = CGPoint(x: rect.width * 1.1, y: -rect.height * 0.1)
+		let radius = hypot(centre.x, rect.height - centre.y)
+		let along: [Double] = [0.03, 0.13, 0.18, 0.24, 0.32]
+		var stops = zip(along, palette.glow).map { Gradient.Stop(color: $1, location: 1 - $0 * 0.833) }
+		stops.insert(Gradient.Stop(color: palette.glow[4].opacity(0), location: 1 - 0.52 * 0.833), at: stops.count)
+		stops.reverse()
+		context.fill(Path(rect), with: .radialGradient(Gradient(stops: stops), center: centre, startRadius: 0, endRadius: radius))
+	}
+
+	private func bevel(_ context: GraphicsContext, _ rect: CGRect, _ palette: ChipPalette) {
+		let line = max(0.75, height * 0.012)
+		if !palette.halo.isEmpty {
+			var soft = context
+			soft.addFilter(.blur(radius: height * 0.025))
+			soft.stroke(
+				shape.path(in: rect),
+				with: .conicGradient(Gradient(colors: palette.halo), center: CGPoint(x: rect.midX, y: rect.midY), angle: .degrees(150)),
+				lineWidth: height * 0.055
 			)
 		}
+		context.stroke(
+			shape.path(in: rect.insetBy(dx: line / 2, dy: line / 2)),
+			with: .linearGradient(
+				Gradient(colors: palette.rim),
+				startPoint: CGPoint(x: rect.minX, y: rect.maxY),
+				endPoint: CGPoint(x: rect.maxX, y: rect.minY)
+			),
+			lineWidth: line
+		)
+		// A hairline keeps a silver tile's edge on a white page.
+		if palette.ink.first == Color(chipHex: 0x101010) {
+			context.stroke(shape.path(in: rect), with: .color(.black.opacity(0.22)), lineWidth: max(1, height * 0.008))
+		}
+	}
+
+	private func label(_ context: GraphicsContext, _ rect: CGRect, _ palette: ChipPalette) {
+		let small = height < 64
+		let hasTier = chip.tier != nil && height >= 36
+		let caption = hasTier || (!small && chip.caption != nil) ? chip.caption?.uppercased() : nil
+		let isLong = chip.title.count > 5
+		// Cap heights as a share of the tile, made bigger where the tile is small.
+		let nameCap: CGFloat = isLong ? 0.12 : small ? (hasTier ? 0.235 : 0.25) : 0.19
+		let tierCap: CGFloat = small ? 0.15 : 0.10
+		let capRatio: CGFloat = 0.705
+		var nameSize = height * nameCap / capRatio
+		let showsLogo = chip.style == .apple && !isLong
+
+		func measured(_ size: CGFloat) -> (name: GraphicsContext.ResolvedText, logo: GraphicsContext.ResolvedText?, nameWidth: CGFloat, logoWidth: CGFloat, gap: CGFloat) {
+			let unlimited = CGSize(width: 10000, height: 10000)
+			let name = context.resolve(Text(verbatim: chip.title).font(.system(size: size, weight: .semibold)).tracking(size * -0.01))
+			let logo = showsLogo ? context.resolve(Text(Image(systemName: "apple.logo")).font(.system(size: size * 1.05, weight: .medium))) : nil
+			let logoWidth = logo?.measure(in: unlimited).width ?? 0
+			return (name, logo, name.measure(in: unlimited).width, logoWidth, logo == nil ? 0 : size * 0.06)
+		}
+
+		var line = measured(nameSize)
+		let limit = rect.width * (small ? 0.88 : 0.82)
+		let total = line.nameWidth + line.logoWidth + line.gap
+		if total > limit {
+			nameSize *= limit / total
+			line = measured(nameSize)
+		}
+
+		let unlimited = CGSize(width: 10000, height: 10000)
+		// With a tier under it, the name sits a little high, as on Apple's badges.
+		let baseline = rect.height * (caption == nil ? 0.5 : (small ? 0.53 : 0.59)) + (caption == nil ? nameSize * capRatio / 2 : 0)
+		var x = rect.midX - (line.nameWidth + line.logoWidth + line.gap) / 2
+		let shading = GraphicsContext.Shading.linearGradient(
+			Gradient(colors: palette.ink),
+			startPoint: CGPoint(x: 0, y: baseline - nameSize * capRatio),
+			endPoint: CGPoint(x: 0, y: baseline)
+		)
+		if var logo = line.logo {
+			logo.shading = shading
+			context.draw(logo, at: CGPoint(x: x, y: baseline - logo.firstBaseline(in: unlimited)), anchor: .topLeading)
+			x += line.logoWidth + line.gap
+		}
+		var name = line.name
+		name.shading = shading
+		context.draw(name, at: CGPoint(x: x, y: baseline - name.firstBaseline(in: unlimited)), anchor: .topLeading)
+
+		guard let caption else { return }
+		var size = height * tierCap / capRatio
+		func captionText(_ size: CGFloat) -> GraphicsContext.ResolvedText {
+			context.resolve(Text(verbatim: caption).font(.system(size: size, weight: .semibold)).tracking(size * 0.02))
+		}
+		var text = captionText(size)
+		let width = text.measure(in: unlimited).width
+		if width > rect.width * 0.84 {
+			size *= rect.width * 0.84 / width
+			text = captionText(size)
+		}
+		let tierWidth = text.measure(in: unlimited).width
+		text.shading = .linearGradient(
+			Gradient(colors: palette.tierInk),
+			startPoint: CGPoint(x: rect.midX - tierWidth / 2, y: 0),
+			endPoint: CGPoint(x: rect.midX + tierWidth / 2, y: 0)
+		)
+		let tierBaseline = baseline + rect.height * (small ? 0.23 : 0.16)
+		context.draw(text, at: CGPoint(x: rect.midX - tierWidth / 2, y: tierBaseline - text.firstBaseline(in: unlimited)), anchor: .topLeading)
 	}
 }
 
-private struct ChipTileBackground: View {
-	let palette: ChipPalette
-	let width: CGFloat
-	let height: CGFloat
-
-	var body: some View {
-		if palette.matte {
-			LinearGradient(
-				colors: ChipPalette.matteBase,
-				startPoint: .topLeading,
-				endPoint: .bottomTrailing
-			)
-		} else {
-			let radius = (width * width + height * height).squareRoot() * 0.62
-			ZStack {
-				LinearGradient(
-					colors: [palette.shadow, ChipPalette.glowBase],
-					startPoint: .topTrailing,
-					endPoint: .bottomLeading
-				)
-				RadialGradient(
-					stops: [
-						.init(color: palette.corner.opacity(0.9), location: 0),
-						.init(color: palette.mid.opacity(0.85), location: 0.18),
-						.init(color: palette.deep.opacity(0.7), location: 0.4),
-						.init(color: .clear, location: 0.72),
-					],
-					center: .bottomLeading,
-					startRadius: 0,
-					endRadius: radius
-				)
-			}
-		}
-	}
-}
-
-/// A tile with rounded corners, or with one corner cut off for a Snapdragon package.
-private struct ChipTileShape: Shape {
+/// A nearly square-cornered tile, or with one corner cut off for a Snapdragon package.
+private nonisolated struct ChipTileShape: Shape {
 	let radius: CGFloat
 	var cut: CGFloat = 0
 
@@ -128,47 +157,10 @@ private struct ChipTileShape: Shape {
 		path.move(to: CGPoint(x: rect.minX + radius, y: rect.minY))
 		path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.minY))
 		path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + cut))
-		path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - radius))
-		path.addQuadCurve(
-			to: CGPoint(x: rect.maxX - radius, y: rect.maxY),
-			control: CGPoint(x: rect.maxX, y: rect.maxY)
-		)
-		path.addLine(to: CGPoint(x: rect.minX + radius, y: rect.maxY))
-		path.addQuadCurve(
-			to: CGPoint(x: rect.minX, y: rect.maxY - radius),
-			control: CGPoint(x: rect.minX, y: rect.maxY)
-		)
-		path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + radius))
-		path.addQuadCurve(
-			to: CGPoint(x: rect.minX + radius, y: rect.minY),
-			control: CGPoint(x: rect.minX, y: rect.minY)
-		)
+		path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.maxY), radius: radius)
+		path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.minY), radius: radius)
+		path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.minY), radius: radius)
 		path.closeSubpath()
-		return path
-	}
-}
-
-/// The blocks of a die, drawn faintly behind the name.
-private struct DieFloorplan: Shape {
-	private static let blocks: [(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)] = [
-		(0.06, 0.06, 0.32, 0.18), (0.42, 0.06, 0.18, 0.18), (0.64, 0.06, 0.30, 0.18),
-		(0.06, 0.28, 0.18, 0.22), (0.28, 0.28, 0.32, 0.22), (0.64, 0.28, 0.30, 0.22),
-		(0.06, 0.54, 0.46, 0.16), (0.56, 0.54, 0.18, 0.16), (0.78, 0.54, 0.16, 0.16),
-		(0.06, 0.74, 0.18, 0.20), (0.28, 0.74, 0.32, 0.20), (0.64, 0.74, 0.30, 0.20),
-	]
-
-	func path(in rect: CGRect) -> Path {
-		var path = Path()
-		let corner = min(rect.width, rect.height) * 0.02
-		for block in Self.blocks {
-			let frame = CGRect(
-				x: rect.minX + block.x * rect.width,
-				y: rect.minY + block.y * rect.height,
-				width: block.width * rect.width,
-				height: block.height * rect.height
-			)
-			path.addRoundedRect(in: frame, cornerSize: CGSize(width: corner, height: corner))
-		}
 		return path
 	}
 }

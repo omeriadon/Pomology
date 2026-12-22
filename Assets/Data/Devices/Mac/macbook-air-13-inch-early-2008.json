@@ -406,12 +406,11 @@
 			]
 		},
 		"magSafePort": {
-			"value": false,
-			"note": "Apple lists the ports and no MagSafe port.",
+			"value": true,
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "USB 2.0 port (up to 480 Mbps)"
+					"quote": "MagSafe power adapter port"
 				}
 			]
 		},
@@ -471,6 +470,17 @@
 				{
 					"source": "appledb",
 					"quote": "A1237"
+				}
+			]
+		},
+		"chargingConnector": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe power adapter port"
 				}
 			]
 		}
