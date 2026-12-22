@@ -77,6 +77,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro3,1-17-inch-Late-2007.json",
 			"checked": "2026-12-23"
+		},
+		"apple-mbp17-2006-left": {
+			"title": "MacBook Pro design page: left side of the 17-inch model (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20060529204403/http://images.apple.com/macbookpro/images/designtop20060426.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mbp-core2duo-guide": {
+			"title": "MacBook Pro Core 2 Duo User’s Guide, 15 and 17-inch (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20131228194449/http://manuals.info.apple.com:80/MANUALS/0/MA196/en_US/MacBookPro_15and17-inch_Core2Duo_UserGuide.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -832,6 +844,19 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 22.2, "height": 14, "source": "apple-mbp17-2006-left", "estimated": true, "note": "Distances from the hinge measured on Apple’s straight-on picture of the left side, scaled by the published depth. The picture shows the early 2006 17-inch model, which has the same body and ports." },
+		{ "part": "usb-a-port", "face": "left", "y": 43.3, "height": 15, "source": "apple-mbp17-2006-left", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 63.9, "height": 15, "source": "apple-mbp17-2006-left", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 80.5, "height": 6, "label": "Audio in", "source": "apple-mbp17-2006-left", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 93.6, "height": 6, "source": "apple-mbp17-2006-left", "estimated": true },
+		{ "part": "port", "face": "left", "y": 123.4, "height": 40, "label": "ExpressCard/34", "source": "apple-mbp17-2006-left", "estimated": true },
+		{ "part": "port", "face": "right", "y": 38.9, "height": 30, "label": "DVI", "source": "apple-mbp-core2duo-guide", "estimated": true, "note": "Distances from the hinge measured on the drawing of the right side in Apple’s guide, scaled by the published depth, and may be out by a few millimetres. The guide covers the late 2006 models, which have the same body and ports." },
+		{ "part": "ethernet-port", "face": "right", "y": 69.4, "height": 13, "source": "apple-mbp-core2duo-guide", "estimated": true },
+		{ "part": "port", "face": "right", "y": 89.7, "height": 12, "label": "FireWire 800", "source": "apple-mbp-core2duo-guide", "estimated": true },
+		{ "part": "port", "face": "right", "y": 109.7, "height": 13, "label": "FireWire 400", "source": "apple-mbp-core2duo-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "right", "y": 130.8, "height": 13, "source": "apple-mbp-core2duo-guide", "estimated": true }
 	],
 	"finishes": [
 		{

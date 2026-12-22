@@ -84,6 +84,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/121115",
 			"checked": "2026-12-23"
+		},
+		"apple-mac-pro-2019-io": {
+			"title": "Mac Pro (2019) overview: straight-on picture of the back (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200302234400/https://www.apple.com/v/mac-pro/f/images/overview/connections_tiles_modular__29mxokah9jme_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mac-pro-2019-top": {
+			"title": "Mac Pro (2019) overview: picture of the ports on top (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200302234400/https://www.apple.com/v/mac-pro/f/images/overview/connections_tiles_top_ports__vb0u9kgbb7ma_large_2x.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -187,21 +199,22 @@
 			]
 		},
 		"width": {
-			"value": 450,
-			"note": "Apple's page gives the 45 cm side as the width. The Mac Pro (2023) page gives it as the depth.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Width: 17.7 inches (45.0 cm)"
-				}
-			]
-		},
-		"depth": {
 			"value": 218,
+			"note": "Apple's page swaps width and depth. This follows the Mac Pro (2023), which has the same enclosure.",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Depth: 8.58 inches (21.8 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 450,
+			"note": "Apple's page calls this side the width.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 17.7 inches (45.0 cm)"
 				}
 			]
 		},
@@ -763,6 +776,21 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 68.3, "y": 203.1, "width": 5, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true, "note": "Measured on Apple’s straight-on picture of the end with the ports, scaled by the published 21.8 cm across it and measured down from the top of the handles. Ports on add-in graphics modules are left out." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 84.5, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 100.7, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.2, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 141.6, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 446.7, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 462.4, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 108.8, "y": 453.9, "width": 38, "height": 28, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "status-light", "face": "back", "x": 72.1, "y": 454.5, "width": 3, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "status-light", "face": "top", "x": 75.1, "y": 349.9, "width": 3, "height": 3, "source": "apple-mac-pro-2019-top", "estimated": true, "note": "Measured on Apple’s straight-on picture of the top, scaled by the published 21.8 cm across it. The end with the buttons is the front, shown at the bottom." },
+		{ "part": "power-button", "face": "top", "x": 109, "y": 349.9, "width": 15, "height": 15, "source": "apple-mac-pro-2019-top", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "top", "x": 142.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "top", "x": 157.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true }
 	],
 	"finishes": [
 		{

@@ -71,6 +71,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro1,1.json",
 			"checked": "2026-12-23"
+		},
+		"apple-mbp15-2006-guide": {
+			"title": "MacBook Pro User’s Guide, early 2006 15-inch (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20131101205050/http://manuals.info.apple.com:80/MANUALS/0/MA144/en_US/MacBook_Pro_Users_Guide.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -922,6 +928,17 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 28.7, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true, "note": "Distances from the hinge measured on the drawings of both sides in Apple’s guide, scaled by the published depth, and may be out by a few millimetres." },
+		{ "part": "usb-a-port", "face": "left", "y": 49.4, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 65.3, "height": 5, "label": "Audio in", "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 78.8, "height": 5, "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "port", "face": "left", "y": 106.5, "height": 39, "label": "ExpressCard/34", "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "port", "face": "right", "y": 38.1, "height": 27.5, "label": "DVI", "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "ethernet-port", "face": "right", "y": 69.3, "height": 13.5, "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "port", "face": "right", "y": 90.4, "height": 12, "label": "FireWire 400", "source": "apple-mbp15-2006-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "right", "y": 111.8, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true }
 	],
 	"finishes": [
 		{
