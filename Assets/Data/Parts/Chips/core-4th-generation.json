@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-4th-generation",
+	"type": "chip",
+	"name": "Intel Core (4th gen)",
+	"summary": "Intel's fourth-gen Core processors.",
+	"sources": {
+		"apple-mac-mini-late-2014": {
+			"title": "Mac mini (Late 2014) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111931",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-4ghz-dual-core-i5",
+			"name": "1.4GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "1.4GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-6ghz-dual-core-i5",
+			"name": "2.6GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.6GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-dual-core-i5",
+			"name": "2.8GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.8GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		}
+	]
+}

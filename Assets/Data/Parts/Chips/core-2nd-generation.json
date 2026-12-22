@@ -1,0 +1,49 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-2nd-generation",
+	"type": "chip",
+	"name": "Intel Core (2nd gen)",
+	"summary": "Intel's second-gen Core processors.",
+	"sources": {
+		"apple-mac-mini-mid-2011": {
+			"title": "Mac mini (Mid 2011) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112007",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-3ghz-dual-core-i5",
+			"name": "2.3GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2011",
+							"quote": "2.3GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-5ghz-dual-core-i5",
+			"name": "2.5GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2011",
+							"quote": "2.5GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		}
+	]
+}

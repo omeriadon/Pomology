@@ -1,0 +1,49 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-3rd-generation",
+	"type": "chip",
+	"name": "Intel Core (3rd gen)",
+	"summary": "Intel's third-gen Core processors.",
+	"sources": {
+		"apple-mac-mini-late-2012": {
+			"title": "Mac mini (Late 2012) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111926",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-5ghz-dual-core-i5",
+			"name": "2.5GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2012",
+							"quote": "2.5GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-quad-core-i7",
+			"name": "2.3GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2012",
+							"quote": "2.3GHz quad-core Intel Core i7"
+						}
+					]
+				}
+			}
+		}
+	]
+}

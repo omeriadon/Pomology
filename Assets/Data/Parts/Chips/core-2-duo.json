@@ -1,0 +1,91 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-2-duo",
+	"type": "chip",
+	"name": "Intel Core 2 Duo",
+	"summary": "Intel's Core 2 Duo dual-core processors.",
+	"sources": {
+		"apple-mac-mini-early-2009": {
+			"title": "Mac mini (Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111345",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-late-2009": {
+			"title": "Mac mini (Late 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112482",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-mid-2010": {
+			"title": "Mac mini (Mid 2010) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112588",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-0ghz-dual-core-2-duo",
+			"name": "2.0GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-early-2009",
+							"quote": "2.0GHz or 2.26GHz Intel Core 2 Duo processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-26ghz-dual-core-2-duo",
+			"name": "2.26GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.26GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-53ghz-dual-core-2-duo",
+			"name": "2.53GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.53GHz Intel Core 2 Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-dual-core-2-duo",
+			"name": "2.4GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2010",
+							"quote": "2.4GHz or 2.66GHz Intel Core 2 Duo processor"
+						}
+					]
+				}
+			}
+		}
+	]
+}
