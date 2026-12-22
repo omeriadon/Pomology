@@ -46,6 +46,12 @@ struct DeviceDimensionsGraphic: View {
 					)
 				case "appletv":
 					box(width: width, height: height, depth: depth, zoom: zoom)
+				case "ipod":
+					let scale = min(168 / height, 150 / (width + depth), 3.4) * zoom
+					pair(
+						DeviceDrawing.iPodFront(device, width: width, height: height, scale: scale), DeviceDrawing.iPodSide(device, height: height, depth: depth, scale: scale),
+						width: width, height: height, depth: depth
+					)
 				case "mac":
 					if device.line.hasPrefix("macbook") {
 						macBook(width: width, height: height, depth: depth, zoom: zoom)
