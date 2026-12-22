@@ -141,9 +141,14 @@
 			],
 			"changes": [
 				{
-					"text": "97 security fixes",
-					"symbol": "lock.shield",
-					"source": "apple-security-26-6"
+					"text": "Fixes an iPhone Mirroring flaw exposing sensitive data",
+					"symbol": "iphone",
+					"source": "sec-128066"
+				},
+				{
+					"text": "Fixes ImageIO flaws where an image could run code",
+					"symbol": "photo",
+					"source": "sec-128066"
 				}
 			]
 		},
@@ -176,6 +181,18 @@
 				{
 					"source": "r-23g83",
 					"quote": "August 17, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that bypassed IPSec authentication",
+					"symbol": "network",
+					"source": "sec-148282"
+				},
+				{
+					"text": "Fixes Private Relay revealing your IP address",
+					"symbol": "safari",
+					"source": "sec-148282"
 				}
 			]
 		},
@@ -288,7 +305,13 @@
 			"url": "https://support.apple.com/en-au/123075",
 			"checked": "2026-12-22"
 		},
-		"apple-security-26-6": {
+		"sec-148282": {
+			"title": "About the security content of iOS 26.6.1 and iPadOS 26.6.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148282",
+			"checked": "2026-12-22"
+		},
+		"sec-128066": {
 			"title": "About the security content of iOS 26.6 and iPadOS 26.6",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/128066",

@@ -13,22 +13,10 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac18,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac18,5",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24814061",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24814061",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac18,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac18,5",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -65,12 +53,6 @@
 			"title": "Compare Mac models",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/mac/compare/",
-			"checked": "2026-12-13"
-		},
-		"apple-mac-mini-m4": {
-			"title": "Mac mini (2024) - Tech Specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/121555",
 			"checked": "2026-12-13"
 		},
 		"apple-us-announcement": {
@@ -120,28 +102,40 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"notebookcheck-m6": {
+			"title": "Apple M6 Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M6-Processor-Benchmarks-and-Specs.1400249.0.html",
+			"checked": "2026-12-22"
+		},
+		"macworld-m6": {
+			"title": "M6 deep dive: Brilliant 2nm design, but short on bandwidth",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/3252009/m6-deep-dive-a-brilliant-2nm-design-held-back-by-bandwidth.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "12-core CPU, two more cores than before"
-		},
-		{
-			"symbol": "sparkles",
-			"text": "12-core GPU with Neural Accelerators in each core"
+			"text": "M6 chip, with a 12-core CPU and 12-core GPU"
 		},
 		{
 			"symbol": "brain",
-			"text": "Dual 16-core Neural Engine, up to 2x faster than before"
+			"text": "Dual 16-core Neural Engine, up to 2x faster"
 		},
 		{
-			"symbol": "memorychip",
-			"text": "Memory bandwidth up to 170GB/s"
+			"symbol": "dollarsign.circle",
+			"text": "A much higher starting price of A$1,449"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+			"text": "Wi-Fi 7"
+		},
+		{
+			"symbol": "network",
+			"text": "2.5Gb Ethernet as standard"
 		}
 	],
 	"specs": {
@@ -203,7 +197,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 35.78, 0.02, 32.26, 0.08, 28.68, 0.24, 25.0, 0.64, 21.23, 1.46, 17.44, 2.83, 13.76, 4.8, 10.36, 7.33, 7.33, 10.36, 4.8, 13.76, 2.83, 17.44, 1.46, 21.23, 0.64, 25.0, 0.24, 28.68, 0.08, 32.26, 0.02, 35.78, 0.0],
+			"value": [
+				0.0,
+				35.78,
+				0.02,
+				32.26,
+				0.08,
+				28.68,
+				0.24,
+				25.0,
+				0.64,
+				21.23,
+				1.46,
+				17.44,
+				2.83,
+				13.76,
+				4.8,
+				10.36,
+				7.33,
+				7.33,
+				10.36,
+				4.8,
+				13.76,
+				2.83,
+				17.44,
+				1.46,
+				21.23,
+				0.64,
+				25.0,
+				0.24,
+				28.68,
+				0.08,
+				32.26,
+				0.02,
+				35.78,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -503,11 +532,15 @@
 		},
 		"hdmiMax": {
 			"value": "8K at 60 Hz or 4K at 240 Hz",
-			"note": "Adon confirmed the port is HDMI 2.1. The figure is what Apple lists for HDMI 2.1 on the M4 Mac mini and Mac Studio.",
+			"note": "Apple gives this for displays over any combination of Thunderbolt and HDMI ports.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "2.1"
+					"source": "apple-specs",
+					"quote": "Supports up to three external displays over any combination of Thunderbolt and HDMI ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Up to two displays: One display up to a native resolution of 8K at 60Hz or 5K at 120Hz or 4K at 240Hz, plus a second display up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI"
 				}
 			]
 		},
@@ -689,6 +722,31 @@
 						{
 							"source": "apple-announcement",
 							"quote": "Mac mini with M6 starts at RRP A$1,449 inc. GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources. Speed is left out: it is reported as 9600 MT/s with 16GB and 10,667 MT/s with more.",
+					"evidence": [
+						{
+							"source": "notebookcheck-m6",
+							"quote": "16, 24, or 32 GB of 128-bit LPDDR5X memory"
+						},
+						{
+							"source": "macworld-m6",
+							"quote": "LPDDR 5x RAM at 10,667 MT/sec"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}

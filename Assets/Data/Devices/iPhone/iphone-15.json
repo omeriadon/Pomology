@@ -130,12 +130,6 @@
 			"url": "https://www.tomsguide.com/reviews/iphone-15",
 			"checked": "2026-12-12"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"macrumors-haptic": {
 			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
 			"publisher": "MacRumors",
@@ -165,6 +159,12 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"ifixit-microphone": {
+			"title": "iPhone 15 Microphone Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPhone+15+Microphone+Replacement/165725",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -181,12 +181,16 @@
 			"text": "USB-C replaces Lightning"
 		},
 		{
+			"symbol": "sun.max",
+			"text": "Much brighter display, up to 2000 nits outdoors"
+		},
+		{
 			"symbol": "paintpalette",
 			"text": "Colour-infused back glass with a textured matte finish"
 		},
 		{
-			"symbol": "sun.max",
-			"text": "Outdoor brightness up to 2000 nits, twice that of the previous gen"
+			"symbol": "cpu",
+			"text": "A16 Bionic chip"
 		}
 	],
 	"specs": {
@@ -935,6 +939,101 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't mention speakers."
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "ifixit-microphone",
+					"quote": "The microphone in this guide is the primary of three microphones"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -1032,11 +1131,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1173,6 +1272,74 @@
 							"quote": "48MP Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 26 mm, ƒ/1.6 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 26 mm, ƒ/1.6 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 26 mm, ƒ/1.6 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 26 mm, ƒ/1.6 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1197,6 +1364,69 @@
 							"quote": "12MP Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple's list doesn't say how this camera focuses."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1219,6 +1449,68 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow-motion video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1337,7 +1629,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 15 and iPhone 15 Plus are smartphones developed and marketed by Apple. They are part of the seventeenth gen of iPhones, succeeding the iPhone 14 and iPhone 14 Plus. The devices were announced on September 12, 2023, during the Apple Event at Apple Park in Cupertino, California, alongside the higher-priced flagship iPhone 15 Pro and 15 Pro Max. Pre-orders began on September 15, 2023, and the devices were made available on September 22, 2023.",
+		"text": "The iPhone 15 and iPhone 15 Plus are smartphones developed and marketed by Apple. They are part of the seventeenth generation of iPhones, succeeding the iPhone 14 and iPhone 14 Plus. The devices were announced on September 12, 2023, during the Apple Event at Apple Park in Cupertino, California, alongside the higher-priced flagship iPhone 15 Pro and 15 Pro Max. Pre-orders began on September 15, 2023, and the devices were made available on September 22, 2023.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_15",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389263536"
 	}

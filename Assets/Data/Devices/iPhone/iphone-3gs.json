@@ -17,6 +17,12 @@
 		}
 	],
 	"sources": {
+		"apple-au-mbp-2009": {
+			"title": "Apple Updates MacBook Pro Family with New Models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2009/06/08Apple-Updates-MacBook-Pro-Family-with-New-Models-Innovative-Built-in-Battery-for-Up-to-40-Percent-Longer-Battery-Life/",
+			"checked": "2026-12-23"
+		},
 		"everymac-benchmarks": {
 			"title": "All iPhone Benchmarks (2007-Current)",
 			"publisher": "EveryMac",
@@ -57,12 +63,6 @@
 			"title": "Apple Announces the New iPhone 3GS",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/06/08Apple-Announces-the-New-iPhone-3GS-The-Fastest-Most-Powerful-iPhone-Yet/",
-			"checked": "2026-12-17"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-17"
 		},
 		"wiki-3gs": {
@@ -148,29 +148,84 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPhone_3G",
 			"checked": "2026-12-20"
+		},
+		"ann-magsafe": {
+			"title": "Apple announces iPhone 12 and iPhone 12 mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/",
+			"checked": "2026-12-22"
+		},
+		"ann-15pro": {
+			"title": "Apple unveils iPhone 15 Pro and iPhone 15 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
+			"checked": "2026-12-22"
+		},
+		"ann-14pro": {
+			"title": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+			"checked": "2026-12-22"
+		},
+		"apple-ai": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"ann-u1": {
+			"title": "iPhone 11 Pro and iPhone 11 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/",
+			"checked": "2026-12-22"
+		},
+		"lowendmac-3gs": {
+			"title": "iPhone 3GS",
+			"publisher": "Low End Mac",
+			"url": "https://lowendmac.com/2009/iphone-3gs/",
+			"checked": "2026-12-23"
+		},
+		"apple-us-4": {
+			"title": "Apple Presents iPhone 4",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "camera",
-			"text": "3 megapixel autofocus camera with video recording"
+			"symbol": "speedometer",
+			"text": "Much faster, with twice the memory"
+		},
+		{
+			"symbol": "video",
+			"text": "3MP autofocus camera that records video"
+		},
+		{
+			"symbol": "mic",
+			"text": "Voice Control for calls and music"
 		},
 		{
 			"symbol": "location.north.line",
 			"text": "Built-in digital compass"
 		},
 		{
-			"symbol": "speaker.wave.2",
-			"text": "Voice control for iPhone and iPod functions"
+			"symbol": "internaldrive",
+			"text": "A new 32GB model"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2009-06-08",
+			"value": "2009-06-09",
+			"note": "It was 8 June 2009 in the US, which is 9 June in Australia.",
 			"evidence": [
 				{
 					"source": "apple-au-3gs",
 					"quote": "08 June 2009"
+				},
+				{
+					"source": "apple-au-mbp-2009",
+					"quote": "9 June 2009"
 				}
 			]
 		},
@@ -185,8 +240,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2012-09-12",
-			"note": "The US date. The Australian date isn't confirmed.",
+			"value": "2012-09-13",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 12 September 2012.",
 			"evidence": [
 				{
 					"source": "wiki-3gs",
@@ -347,15 +402,18 @@
 		},
 		"storage": {
 			"value": [
-				8,
 				16,
 				32
 			],
-			"note": "Every capacity Apple's identify page lists, including ones added or dropped after launch. AppleDB lists them too.",
+			"note": "Apple added an 8GB size in June 2010.",
 			"evidence": [
 				{
-					"source": "apple-identify",
-					"quote": "Capacity: 8 GB, 16 GB, 32 GB Colours: Black and white Model number on the back cover: A1325, A1303"
+					"source": "apple-us-3gs",
+					"quote": "$199 (US) for the 16GB model and just $299 (US) for the new 32GB model"
+				},
+				{
+					"source": "apple-us-4",
+					"quote": "a new iPhone 3GS 8GB model will be available for just $99 (US)"
 				}
 			]
 		},
@@ -374,18 +432,18 @@
 			"note": "The U1 chip arrived with iPhone 11 in 2019, after this phone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-u1",
+					"quote": "The new Apple-designed U1 chip uses Ultra Wideband technology, the first ever in a smartphone"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Intelligence needs iPhone 15 Pro or later.",
+			"note": "Not on Apple's list of models with Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-ai",
+					"quote": "iPhone 16 models or later, iPhone 15 Pro, iPhone 15 Pro Max"
 				}
 			]
 		},
@@ -413,181 +471,181 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "LiDAR arrived with iPhone 12 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"macro": {
 			"value": false,
-			"note": "Macro photography arrived with iPhone 13 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "ProRes arrived with iPhone 13 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"proRAW": {
 			"value": false,
-			"note": "Apple ProRAW arrived with iPhone 12 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"spatialVideo": {
 			"value": false,
-			"note": "Spatial video arrived with iPhone 15 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"cinematicVideo": {
 			"value": false,
-			"note": "Cinematic mode arrived with iPhone 13.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "Cinematic mode arrived with iPhone 13"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"variableAperture": {
 			"value": false,
-			"note": "Variable aperture arrived with iPhone 18 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"photographicStyles": {
 			"value": "None",
-			"note": "Photographic Styles arrived with iPhone 13.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"nightMode": {
 			"value": false,
-			"note": "Night mode arrived with iPhone 11.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"actionMode": {
 			"value": false,
-			"note": "Action mode arrived with iPhone 14.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"spatialPhotos": {
 			"value": false,
-			"note": "Spatial photos arrived with iPhone 16.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"dualCapture": {
 			"value": false,
-			"note": "Dual Capture arrived with iPhone 17.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"audioMix": {
 			"value": false,
-			"note": "Audio Mix arrived with iPhone 16.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"appleLog": {
 			"value": "None",
-			"note": "Apple Log arrived with iPhone 15 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"proResRAW": {
 			"value": false,
-			"note": "ProRes RAW arrived with iPhone 17 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"genlock": {
 			"value": false,
-			"note": "Genlock support arrived with iPhone 17 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-spec-3gs",
+					"quote": "3-megapixel still camera"
 				}
 			]
 		},
 		"magSafe": {
 			"value": false,
-			"note": "MagSafe arrived with iPhone 12.",
+			"note": "MagSafe arrived with iPhone 12, after this phone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-magsafe",
+					"quote": "iPhone 12 models also introduce MagSafe"
 				}
 			]
 		},
 		"usbSpeed": {
 			"value": 0.48,
-			"note": "The dock connector cable runs at USB 2 speed.",
+			"note": "USB 2.0.",
 			"evidence": [
 				{
-					"source": "apple-spec-3gs",
-					"quote": "Dock Connector to USB Cable"
+					"source": "lowendmac-3gs",
+					"quote": "USB 2.0 30-pin dock cable"
 				}
 			]
 		},
@@ -611,21 +669,21 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Thread arrived with iPhone 15 Pro.",
+			"note": "The first iPhones with Thread were the iPhone 15 Pro and Pro Max.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-15pro",
+					"quote": "introduce the first Thread-enabled smartphones"
 				}
 			]
 		},
 		"satellite": {
 			"value": [],
-			"note": "No satellite features. Emergency SOS via satellite arrived with iPhone 14.",
+			"note": "Satellite features arrived with iPhone 14.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-14pro",
+					"quote": "The iPhone 14 lineup also introduces Emergency SOS via satellite"
 				}
 			]
 		},
@@ -634,8 +692,8 @@
 			"note": "Crash Detection arrived with iPhone 14.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-14pro",
+					"quote": "The entire iPhone 14 line-up introduces groundbreaking"
 				}
 			]
 		},
@@ -747,11 +805,11 @@
 			"value": [
 				"mini-SIM"
 			],
-			"note": "Apple lists it under \"SIM card\", the full-size card, apart from its micro-SIM and nano-SIM lists.",
+			"note": "Apple calls the full-size mini-SIM a \"SIM card\", apart from micro-SIM and nano-SIM.",
 			"evidence": [
 				{
 					"source": "apple-sim",
-					"quote": "iPhone 3GS"
+					"quote": "SIM card iPhone iPhone 3GS iPhone 3G iPhone"
 				}
 			]
 		},
@@ -791,6 +849,104 @@
 					"quote": "The iPhone 3GS retains the design of the 3G, with a glossy plastic back"
 				}
 			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "Centre Stage came to the iPhone after this phone.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "Centre Stage for photos uses AI to automatically expand the field of view"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "No source was found that counts the microphones. Looked at Apple's announcements and specs, iFixit teardowns, Wikipedia and EveryMac."
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"note": "Not in Apple's list of sensors and features for this phone.",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"note": "Not in Apple's list of sensors and features for this phone.",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"note": "Apple's wireless list for this phone doesn't include NFC.",
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Bluetooth 2.1 + EDR wireless technology"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-spec-3gs",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -818,7 +974,10 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [320, 480],
+					"value": [
+						320,
+						480
+					],
 					"evidence": [
 						{
 							"source": "apple-spec-3gs",
@@ -837,21 +996,21 @@
 				},
 				"alwaysOn": {
 					"value": false,
-					"note": "Always-On arrived with iPhone 14 Pro.",
+					"note": "Apple's display features for this phone don't include Always-On.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-spec-3gs",
+							"quote": "3.5-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 Pro was the first iPhone with it.",
+					"note": "Apple's display features for this phone don't include an anti-reflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-spec-3gs",
+							"quote": "3.5-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
@@ -867,21 +1026,21 @@
 				},
 				"threeDTouch": {
 					"value": false,
-					"note": "3D Touch arrived with iPhone 6s. This phone has none.",
+					"note": "Apple's display features for this phone don't include 3D Touch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-spec-3gs",
+							"quote": "3.5-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
 				"trueTone": {
 					"value": false,
-					"note": "True Tone arrived with iPhone 8 and iPhone X.",
+					"note": "Apple's display features for this phone don't include True Tone.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-spec-3gs",
+							"quote": "3.5-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
@@ -939,6 +1098,64 @@
 							"quote": "3-megapixel still camera"
 						}
 					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view, and none was found."
+				},
+				"cameraVideo": {
+					"value": "480p",
+					"evidence": [
+						{
+							"source": "apple-spec-3gs",
+							"quote": "Video recording, VGA up to 30 frames per second with audio"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"note": "Apple's camera list for this phone has no slo-mo.",
+					"evidence": [
+						{
+							"source": "apple-spec-3gs",
+							"quote": "Video recording, VGA up to 30 frames per second with audio"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera. Any steadying is done in software.",
+					"evidence": [
+						{
+							"source": "apple-spec-3gs",
+							"quote": "3-megapixel still camera"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-au-3gs",
+							"quote": "3 megapixel autofocus camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple gives no aperture for this camera, and none was found."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size for this camera, and none was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this camera's lens has."
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length, and none was found."
 				}
 			}
 		}
@@ -1007,5 +1224,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPhone 3GS, stylized as iPhone 3G🅂, is a smartphone that was developed and marketed by Apple. It is the third generation of the iPhone and the successor to the iPhone 3G. It was unveiled on June 8, 2009 at WWDC 2009, which took place at the Moscone Center in San Francisco.",
+		"url": "https://en.wikipedia.org/wiki/IPhone_3GS",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390073296"
+	}
 }

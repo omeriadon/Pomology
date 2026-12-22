@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-18w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 18W USB-C Power Adapter",
+	"summary": "The first small USB-C adaptor, supplied with iPad Pro from 2018 and iPhone 11 Pro. The model number is the Australian one; the photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "18W USB-C Power Adapter (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/18W%20USB-C%20Power%20Adapter%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "18W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20181207031834/https://www.apple.com/shop/product/MU7T2LL/A/18w-usb-c-power-adapter",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"USD": 29
+			},
+			"note": "US price on Apple's store in December 2018, from an archived copy; no Australian price found.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "18W USB-C Power Adapter $29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1693"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1693\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 18,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "18W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 18W USB-C Power Adapter/Product"
+		}
+	]
+}

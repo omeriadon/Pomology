@@ -53,16 +53,58 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Mac-mini.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-vram-1": {
+			"title": "Apple Mac mini specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-core-i5-2.5-late-2012-specs.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-vram-2": {
+			"title": "Apple Mac mini specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-core-i7-2.3-late-2012-specs.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All Mac mini Benchmarks (2005-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-mini-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"everymac-discontinued": {
+			"title": "Apple Mac mini specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-core-i5-2.5-late-2012-specs.html",
+			"checked": "2026-12-23"
+		},
+		"appledb-device": {
+			"title": "Mac mini (Late 2012) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macmini6%2C1.json",
+			"checked": "2026-12-23"
+		},
+		"apple-mac-mini-late-2012-quick-start": {
+			"title": "Mac mini (late 2012) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20131228195426/http://manuals.info.apple.com:80/MANUALS/1000/MA1631/en_US/mac_mini-late-2012-quick_start.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Third-gen Intel Core processors, with a quad-core option as standard"
+			"text": "Third-generation Intel processors, with a quad-core model"
 		},
 		{
 			"symbol": "cable.connector",
-			"text": "Four USB 3 ports"
+			"text": "USB 3"
 		},
 		{
 			"symbol": "internaldrive",
@@ -71,8 +113,8 @@
 	],
 	"specs": {
 		"announced": {
-			"value": "2012-10-23",
-			"note": "Australian date.",
+			"value": "2012-10-24",
+			"note": "The source gives the US date, 23 October 2012, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -81,8 +123,8 @@
 			]
 		},
 		"released": {
-			"value": "2012-10-23",
-			"note": "Apple said it was available from that day.",
+			"value": "2012-10-24",
+			"note": "Apple said it was available from that day. The source gives the US date, 23 October 2012, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -91,11 +133,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2014-10-16",
+			"value": "2014-10-17",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 16 October 2014.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2014-10-16"
+					"source": "everymac-discontinued",
+					"quote": "Discontinued Date: October 16, 2014"
 				}
 			]
 		},
@@ -175,11 +218,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple includes no keyboard with Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "In the Box"
 				}
 			]
 		},
@@ -214,31 +257,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac mini (M1) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac mini (M2) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Audio line out/headphone minijack (digital/analog)"
 				}
 			]
 		},
@@ -427,6 +470,117 @@
 					"quote": "A1347"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "No built-in drive. The USB SuperDrive is sold separately.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple USB SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "FireWire 800 port (up to 800 Mbps)"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 6643,
+			"note": "EveryMac's average of Geekbench 2 32-bit, all cores submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 10626.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 6643"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2757,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 2986.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 2757"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5666,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 11639.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 5666"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 2931,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 3241.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 2931"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 5654,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 10607.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 5654"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 569,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 667.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 569"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1265,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 2624.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 1265"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 534,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 621.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 534"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1083,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.3GHz quad-core: 2157.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 1083"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -491,6 +645,47 @@
 							"quote": "recommended retail price of A$699"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500GB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 4000"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 4000"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "512MB shared with main memory",
+					"note": "EveryMac's figure for the standard memory.",
+					"evidence": [
+						{
+							"source": "everymac-vram-1",
+							"quote": "Standard VRAM: 512 MB"
+						}
+					]
 				}
 			}
 		},
@@ -551,9 +746,66 @@
 							"quote": "A$899"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 4000"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 4000"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "512MB shared with main memory",
+					"note": "EveryMac's figure for the standard memory.",
+					"evidence": [
+						{
+							"source": "everymac-vram-2",
+							"quote": "Standard VRAM: 512 MB"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 9.4, "y": 11.3, "width": 6, "height": 6, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true, "note": "Measured on Apple’s view of the back of the late 2012 model, scaled by the published width." },
+		{ "part": "power-port", "face": "back", "x": 27.4, "y": 11.3, "width": 16.5, "height": 8.3, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 46.7, "y": 11.3, "width": 13, "height": 10, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "port", "face": "back", "x": 62.0, "y": 11.1, "width": 8.3, "height": 10, "label": "FireWire 800", "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 79.3, "y": 9.7, "width": 14.6, "height": 4.7, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 96.0, "y": 10.4, "width": 8, "height": 5.2, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 109.2, "y": 11.3, "width": 5.2, "height": 13.7, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 119.4, "y": 11.3, "width": 5.2, "height": 13.7, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.8, "y": 11.3, "width": 5.2, "height": 13.7, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 139.9, "y": 11.3, "width": 5.2, "height": 13.7, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "sd-card-slot", "face": "back", "x": 164.0, "y": 11.1, "width": 27, "height": 3.5, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 158.3, "y": 22.6, "width": 4.2, "height": 4.2, "label": "Audio in", "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 170.6, "y": 22.6, "width": 4.2, "height": 4.2, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 171.8, "y": 4.2, "width": 1.5, "height": 1.5, "source": "apple-mac-mini-late-2012-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -563,16 +815,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-announcement",
 					"quote": "aluminium design"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#F2F2F4",
+				"highlight": "#F7F7F8",
+				"shadow": "#CECFD2",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio. From its launch, the device has been sold without a display, keyboard, or mouse, and was originally marketed with the slogan \"BYODKM\" (Bring Your Own Display, Keyboard, and Mouse). This strategic pitch targeted current owners of Windows desktop computers; by leveraging peripherals users likely already owned, the computer offered a cost-effective way to switch to a Mac.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	},
 	"notes": "Configure-to-order processor: 2.6GHz quad-core Intel Core i7. A 256GB SSD can also be ordered. Graphics: Intel HD Graphics 4000. The quad-core models are Macmini6,2. Also sold with OS X Server and two 1TB drives.",
 	"predecessor": "mac-mini-mid-2011"
 }

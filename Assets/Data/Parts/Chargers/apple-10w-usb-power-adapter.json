@@ -1,0 +1,88 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-10w-usb-power-adapter",
+	"type": "charger",
+	"name": "Apple 10W USB Power Adapter",
+	"summary": "The USB-A adaptor that came with several iPads, such as iPad Air 2 and iPad mini 4.",
+	"sources": {
+		"appledb": {
+			"title": "10W USB Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/10W%20USB%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2010-04-03",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2010-04-03\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "Looked in Apple's Australian store and Newsroom; no Australian launch price found."
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1357"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1357\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "10W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-A"
+			],
+			"note": "Apple calls its USB-A port USB.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 10W USB Power Adapter/Product"
+		}
+	]
+}

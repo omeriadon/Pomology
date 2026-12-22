@@ -4,6 +4,10 @@
 	"id": "s1p",
 	"type": "chip",
 	"name": "S1P",
+	"predecessor": "s1",
+	"siblings": [
+		"s2"
+	],
 	"summary": "Apple's dual-core chip for Apple Watch Series 1.",
 	"sources": {
 		"apple-announcement": {
@@ -23,6 +27,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_S1",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -32,6 +48,31 @@
 				{
 					"source": "apple-announcement",
 					"quote": "combines the new powerful dual-core processor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 0.52,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "520 MHz"
+				},
+				{
+					"source": "everymac",
+					"quote": "Processor Speed: 520 MHz"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
 				}
 			]
 		}

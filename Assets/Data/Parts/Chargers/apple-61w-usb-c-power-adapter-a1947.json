@@ -1,0 +1,81 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-61w-usb-c-power-adapter-a1947",
+	"type": "charger",
+	"name": "Apple 61W USB-C Power Adapter (A1947)",
+	"summary": "A revised 61W USB-C adaptor for the 13-inch MacBook Pro. The photo shows the earlier model, which looks the same.",
+	"sources": {
+		"appledb": {
+			"title": "61W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/61W%20USB-C%20Power%20Adapter-2.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": null,
+			"note": "The only archived price found is from 2016, before the A1947 model."
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1947"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1947\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "61W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 61W USB-C Power Adapter (A1947)/Product"
+		}
+	]
+}

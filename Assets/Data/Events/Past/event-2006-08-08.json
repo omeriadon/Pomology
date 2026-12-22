@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2006-08-08",
+	"name": {
+		"value": "WWDC 2006",
+		"evidence": [
+			{
+				"source": "apple-previews-mac-os-x-leopard",
+				"quote": "WWDC 2006"
+			}
+		]
+	},
+	"title": "WWDC 2006: Mac Pro and Leopard preview",
+	"format": "keynote",
+	"date": {
+		"value": "2006-08-08",
+		"note": "It was 7 August 2006 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-unveils-new-mac-pro-featuring-quad-64-bit",
+				"quote": "August 7, 2006"
+			}
+		]
+	},
+	"summary": "Apple unveiled the Intel-based Mac Pro and Xserve and previewed Mac OS X Leopard.",
+	"devices": [
+		"mac-pro-2006"
+	],
+	"systems": [
+		"macos-10-5"
+	],
+	"highlights": [
+		{
+			"title": "Time Machine",
+			"description": "Automatic backups that let you go back in time.",
+			"symbol": "clock.arrow.circlepath",
+			"evidence": [
+				{
+					"source": "apple-previews-mac-os-x-leopard",
+					"quote": "August 7, 2006 Apple Previews Mac OS X Leopard Time Machine, Spaces, Plus Enhanced Mail & iChat Extend Apple’s Leadership in"
+				}
+			]
+		},
+		{
+			"title": "Intel Xserve",
+			"description": "The rack-mounted server moved to Intel Xeon processors.",
+			"symbol": "server.rack",
+			"evidence": [
+				{
+					"source": "apple-introduces-xserve-with-quad-64-bit-xeon-pr",
+					"quote": "Apple® today announced the new Xserve®, a quad Xeon, 64-bit server featuring Mac OS® X Server Tiger on two Dual-Core Intel Xeon"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-previews-mac-os-x-leopard": {
+			"title": "Apple Previews Mac OS X Leopard",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/08/07Apple-Previews-Mac-OS-X-Leopard/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-xserve-with-quad-64-bit-xeon-pr": {
+			"title": "Apple Introduces Xserve with Quad 64-bit Xeon Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/08/07Apple-Introduces-Xserve-with-Quad-64-bit-Xeon-Processors/",
+			"checked": "2026-12-22"
+		},
+		"apple-unveils-new-mac-pro-featuring-quad-64-bit": {
+			"title": "Apple Unveils New Mac Pro Featuring Quad 64-bit Xeon Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/08/07Apple-Unveils-New-Mac-Pro-Featuring-Quad-64-bit-Xeon-Processors/",
+			"checked": "2026-12-22"
+		}
+	}
+}

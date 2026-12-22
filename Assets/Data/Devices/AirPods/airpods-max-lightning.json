@@ -58,35 +58,35 @@
 			"url": "https://en.wikipedia.org/wiki/AirPods_Max",
 			"checked": "2026-12-17"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
 		"appledb-api": {
 			"title": "AppleDB device data",
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/AirPodsMax1,1.json",
 			"checked": "2026-12-22"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
+		{
+			"symbol": "headphones",
+			"text": "Apple's first over-ear headphones"
+		},
 		{
 			"symbol": "ear",
 			"text": "Active Noise Cancellation and Transparency mode"
 		},
 		{
 			"symbol": "speaker.wave.2",
-			"text": "Personalised Spatial Audio with dynamic head tracking"
+			"text": "Spatial Audio with dynamic head tracking"
 		},
 		{
-			"symbol": "cpu",
-			"text": "Apple H1 headphone chip in each ear cup"
-		},
-		{
-			"symbol": "battery.100",
-			"text": "Up to 20 hours of listening time on a single charge"
+			"symbol": "battery.100percent",
+			"text": "Up to 20 hours of listening"
 		}
 	],
 	"specs": {
@@ -435,11 +435,10 @@
 		},
 		"findMyNetwork": {
 			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		}

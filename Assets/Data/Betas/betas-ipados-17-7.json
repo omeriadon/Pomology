@@ -40,6 +40,18 @@
 					"source": "security-releases",
 					"quote": "16 Sep 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes VPN traffic leaking outside the tunnel",
+					"symbol": "network",
+					"source": "apple-security-121246"
+				},
+				{
+					"text": "Fixes Siri reading contact numbers from the Lock Screen",
+					"symbol": "lock.open",
+					"source": "apple-security-121246"
+				}
 			]
 		},
 		{
@@ -72,6 +84,18 @@
 					"source": "wf",
 					"quote": "28 October 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes Siri reaching contacts from the Lock Screen",
+					"symbol": "lock.open",
+					"source": "apple-security-121567"
+				},
+				{
+					"text": "Fixes a flaw where an image could disclose memory",
+					"symbol": "photo",
+					"source": "apple-security-121567"
+				}
 			]
 		},
 		{
@@ -87,6 +111,13 @@
 				{
 					"source": "wf",
 					"quote": "19 November 2024"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes exploited JavaScriptCore and WebKit flaws",
+					"symbol": "safari",
+					"source": "apple-security-121754"
 				}
 			]
 		},
@@ -120,6 +151,18 @@
 					"source": "wf",
 					"quote": "11 December 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a font flaw that could disclose memory",
+					"symbol": "textformat",
+					"source": "apple-security-121838"
+				},
+				{
+					"text": "Fixes Private Relay revealing your IP address via Reading List",
+					"symbol": "safari",
+					"source": "apple-security-121838"
+				}
 			]
 		},
 		{
@@ -152,6 +195,18 @@
 					"source": "wf",
 					"quote": "27 January 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an ImageIO flaw where an image could cause a crash",
+					"symbol": "photo",
+					"source": "apple-security-122067"
+				},
+				{
+					"text": "Fixes apps being able to write to kernel memory",
+					"symbol": "lock.shield",
+					"source": "apple-security-122067"
+				}
 			]
 		},
 		{
@@ -167,6 +222,18 @@
 				{
 					"source": "wf",
 					"quote": "10 February 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an exploited flaw that could turn off USB Restricted Mode",
+					"symbol": "cable.connector",
+					"source": "apple-security-122173"
+				},
+				{
+					"text": "Fixes an exploited flaw with media shared by iCloud Link",
+					"symbol": "message",
+					"source": "apple-security-122173"
 				}
 			]
 		},
@@ -200,6 +267,18 @@
 					"source": "wf",
 					"quote": "31 March 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes Hidden photos being viewable without authentication",
+					"symbol": "photo",
+					"source": "apple-security-122372"
+				},
+				{
+					"text": "Fixes exploited CoreMedia and WebKit flaws",
+					"symbol": "safari",
+					"source": "apple-security-122372"
+				}
 			]
 		},
 		{
@@ -231,6 +310,18 @@
 				{
 					"source": "wf",
 					"quote": "12 May 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a FaceTime flaw where web content could cause a denial of service",
+					"symbol": "video",
+					"source": "apple-security-122405"
+				},
+				{
+					"text": "Fixes apps reading file details through AirDrop",
+					"symbol": "airplay.audio",
+					"source": "apple-security-122405"
 				}
 			]
 		},
@@ -280,6 +371,18 @@
 					"source": "wf",
 					"quote": "29 July 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes microphone and camera privacy indicators not showing correctly",
+					"symbol": "mic",
+					"source": "apple-security-124148"
+				},
+				{
+					"text": "Fixes a remote flaw that could crash the system",
+					"symbol": "lock.shield",
+					"source": "apple-security-124148"
+				}
 			]
 		},
 		{
@@ -296,6 +399,13 @@
 					"source": "wf",
 					"quote": "20 August 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an exploited flaw where a malicious image could corrupt memory",
+					"symbol": "photo",
+					"source": "apple-security-124926"
+				}
 			]
 		},
 		{
@@ -311,6 +421,13 @@
 				{
 					"source": "wf",
 					"quote": "11 May 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes deleted notifications being kept on the device",
+					"symbol": "bell",
+					"source": "apple-security-127112"
 				}
 			]
 		},
@@ -380,6 +497,72 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
 			"checked": "2026-12-22"
+		},
+		"apple-security-121246": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121246",
+			"checked": "2026-12-23"
+		},
+		"apple-security-121567": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121567",
+			"checked": "2026-12-23"
+		},
+		"apple-security-121754": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121754",
+			"checked": "2026-12-23"
+		},
+		"apple-security-121838": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121838",
+			"checked": "2026-12-23"
+		},
+		"apple-security-122067": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122067",
+			"checked": "2026-12-23"
+		},
+		"apple-security-122173": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122173",
+			"checked": "2026-12-23"
+		},
+		"apple-security-122372": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122372",
+			"checked": "2026-12-23"
+		},
+		"apple-security-122405": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122405",
+			"checked": "2026-12-23"
+		},
+		"apple-security-124148": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/124148",
+			"checked": "2026-12-23"
+		},
+		"apple-security-124926": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/124926",
+			"checked": "2026-12-23"
+		},
+		"apple-security-127112": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127112",
+			"checked": "2026-12-23"
 		}
 	}
 }

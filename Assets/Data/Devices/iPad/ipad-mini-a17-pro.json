@@ -109,12 +109,6 @@
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1386560655",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
 			"publisher": "The Apple Wiki",
@@ -160,20 +154,20 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "internaldrive",
-			"text": "Starts with 128GB of storage, double the previous gen"
-		},
-		{
 			"symbol": "apple.intelligence",
 			"text": "A17 Pro chip brings Apple Intelligence to iPad mini"
 		},
 		{
-			"symbol": "applepencil",
+			"symbol": "internaldrive",
+			"text": "Storage starts at 128GB, double the previous gen"
+		},
+		{
+			"symbol": "pencil",
 			"text": "Supports Apple Pencil Pro"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 6E, up to twice as fast as the previous gen"
+			"text": "Faster Wi-Fi 6E"
 		}
 	],
 	"specs": {
@@ -529,13 +523,13 @@
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "12MP Center Stage camera"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"centreStage": {
 			"value": true,
@@ -642,13 +636,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -787,7 +781,22 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0, 18.79, 0.01, 14.68, 0.07, 12.88, 1.53, 6.76, 6.76, 1.53, 13.15, 0.05, 18.79, 0],
+			"value": [
+				0,
+				18.79,
+				0.01,
+				14.68,
+				0.07,
+				12.88,
+				1.53,
+				6.76,
+				6.76,
+				1.53,
+				13.15,
+				0.05,
+				18.79,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -795,6 +804,71 @@
 				}
 			],
 			"note": "From the drawing's 4X CORNER PROFILE detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB‑C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -834,11 +908,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -993,6 +1066,65 @@
 							"quote": "12MP Wide camera, ƒ/1.8 aperture"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1015,6 +1147,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1126,7 +1308,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The seventh-gen iPad Mini (stylized and marketed as iPad mini (A17 Pro) and colloquially referred to as iPad Mini 7) is a tablet computer in the iPad Mini line, developed and marketed by Apple Inc. It was announced on October 15, 2024, and released on October 23, 2024. Its predecessor, the sixth-gen iPad Mini, was discontinued on the same day. It is available in four colors: Space Gray, Starlight, Blue, and Purple.",
+		"text": "The seventh-generation iPad Mini (stylized and marketed as iPad mini (A17 Pro) and colloquially referred to as iPad Mini 7) is a tablet computer in the iPad Mini line, developed and marketed by Apple Inc. It was announced on October 15, 2024, and released on October 23, 2024. Its predecessor, the sixth-generation iPad Mini, was discontinued on the same day. It is available in four colors: Space Gray, Starlight, Blue, and Purple.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Mini_(A17_Pro)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1386560655"
 	}

@@ -18,6 +18,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (16-inch, 2019) - Technical Specifications",
 			"publisher": "Apple",
@@ -95,31 +101,52 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-intel-macbook-pro-16-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"everymac-specs": {
+			"title": "MacBook Pro (16-inch, 2019) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.6-six-core-16-2019-scissor-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "keyboard",
-			"text": "Magic Keyboard with a scissor mechanism and 1mm travel"
-		},
-		{
-			"symbol": "speaker.wave.3",
-			"text": "Six-speaker sound system with force-cancelling woofers"
+			"text": "A new Magic Keyboard replaces the butterfly keyboard"
 		},
 		{
 			"symbol": "display",
-			"text": "A 16-inch Retina display in place of 15.4-inch"
+			"text": "A larger 16-inch Retina display"
+		},
+		{
+			"symbol": "speaker.wave.3",
+			"text": "A six-speaker sound system"
 		},
 		{
 			"symbol": "escape",
-			"text": "A physical Escape key and an inverted-T arrow key arrangement"
+			"text": "A physical Escape key returns"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "A 100-watt-hour battery, up to 11 hours of wireless web"
+			"text": "A 100Wh battery, with an extra hour of use"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "introduced in 2018 to 2020, excluding MacBook Pro (13-inch, M1, 2020)"
+				}
+			]
+		},
 		"announced": {
 			"value": "2019-11-14",
 			"evidence": [
@@ -139,7 +166,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2021-10-18",
+			"value": "2021-10-19",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 18 October 2021.",
 			"evidence": [
 				{
 					"source": "wiki-mac-list",
@@ -178,7 +206,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 14.0, 0.05, 12.63, 0.07, 11.23, 0.18, 9.81, 0.39, 8.36, 0.76, 6.92, 1.32, 5.53, 2.09, 4.22, 3.06, 3.06, 4.22, 2.09, 5.53, 1.32, 6.92, 0.76, 8.36, 0.39, 9.81, 0.18, 11.23, 0.07, 12.63, 0.05, 14.0, 0.0],
+			"value": [
+				0.0,
+				14.0,
+				0.05,
+				12.63,
+				0.07,
+				11.23,
+				0.18,
+				9.81,
+				0.39,
+				8.36,
+				0.76,
+				6.92,
+				1.32,
+				5.53,
+				2.09,
+				4.22,
+				3.06,
+				3.06,
+				4.22,
+				2.09,
+				5.53,
+				1.32,
+				6.92,
+				0.76,
+				8.36,
+				0.39,
+				9.81,
+				0.18,
+				11.23,
+				0.07,
+				12.63,
+				0.05,
+				14.0,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -281,31 +344,31 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "MacBook Pro (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
@@ -499,11 +562,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
@@ -604,13 +667,23 @@
 				}
 			]
 		},
-		"highImpedanceHeadphones": {
-			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -626,11 +699,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.15",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.15.1"
 				}
 			]
 		},
@@ -746,11 +819,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "16-inch (diagonal) LED-backlit display with IPS technology; 3072-by-1920 native resolution at 226 pixels per inch"
 						}
 					]
 				},
@@ -857,6 +930,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2666MHz DDR4"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						512
@@ -879,6 +961,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB, 2TB, 4TB, or 8TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel UHD Graphics 630",
+						"AMD Radeon Pro 5300M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel UHD Graphics 630"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300M with 4GB of GDDR6 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300M with 4GB of GDDR6 memory"
 						}
 					]
 				},
@@ -943,6 +1061,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2666MHz DDR4"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						1024
@@ -964,6 +1091,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 2TB, 4TB, or 8TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel UHD Graphics 630",
+						"AMD Radeon Pro 5500M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel UHD Graphics 630"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5500M with 4GB of GDDR6 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5500M with 4GB of GDDR6 memory"
 						}
 					]
 				},

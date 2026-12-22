@@ -60,11 +60,29 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
 			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
+			"url": "https://www.apple.com/au/apple-intelligence/",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-late-2009-guide": {
+			"title": "iMac User Guide (late 2009) (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20131008122421/https://manuals.info.apple.com/MANUALS/1000/MA1206/en_US/iMac_Late2009_UG.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -98,7 +116,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2011-05-03",
+			"value": "2011-05-04",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 3 May 2011.",
 			"evidence": [
 				{
 					"source": "appledb",
@@ -182,11 +201,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists no Touch ID, on the Mac or its keyboard.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Wireless Keyboard"
 				}
 			]
 		},
@@ -230,51 +249,51 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "AirPort Extreme 802.11n Wi-Fi wireless networking;"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Headphone/optical digital audio output (minijack)"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "iSight camera"
 				}
 			]
 		},
@@ -292,7 +311,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "USB 2.0 ports"
+					"quote": "Four USB 2.0 ports"
 				}
 			]
 		},
@@ -338,7 +357,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "USB 2.0 ports"
+					"quote": "Four USB 2.0 ports"
 				}
 			]
 		},
@@ -362,11 +381,11 @@
 			]
 		},
 		"usbAPorts": {
-			"value": 2,
+			"value": 4,
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "USB 2.0 ports"
+					"quote": "Four USB 2.0 ports"
 				}
 			]
 		},
@@ -414,8 +433,8 @@
 			"note": "The macOS release current when this Mac went on sale.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X Snow Leopard"
 				}
 			]
 		},
@@ -445,6 +464,125 @@
 				{
 					"source": "appledb",
 					"quote": "A1312"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading 8x SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 800 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini DisplayPort",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini DisplayPort output"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 5922,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 6726.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 5922"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2074,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 2296.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 2074"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 4389,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 6912.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 4389"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 2301,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 2534.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 2301"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 4648,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 6857.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 4648"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 471,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 528.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 471"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1031,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 1624.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 1031"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 450,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 461.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 450"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 887,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 1244.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 887"
 				}
 			]
 		}
@@ -516,11 +654,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Built-in 27-inch (viewable) LED-backlit glossy widescreen TFT active-matrix liquid crystal display with IPS technology"
 						}
 					]
 				},
@@ -530,6 +668,16 @@
 						{
 							"source": "apple-specs",
 							"quote": "iSight"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple’s description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in 27-inch (viewable) LED-backlit glossy widescreen TFT active-matrix liquid crystal display with IPS technology"
 						}
 					]
 				}
@@ -552,25 +700,19 @@
 				},
 				"megapixels": {
 					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "iSight camera"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+							"source": "wikipedia-imac",
+							"quote": "iSight camera (640 × 480, 0.3 MP)"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "480p",
-					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "iSight camera"
+							"source": "wikipedia-imac",
+							"quote": "iSight camera (640 × 480, 0.3 MP)"
 						}
 					]
 				}
@@ -655,6 +797,46 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1333MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB SO-DIMMs) of 1333MHz DDR3 SDRAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB 7200-rpm Serial ATA hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon HD 5670"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 5670 graphics processor with 512MB of GDDR3 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "512MB of GDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 5670 graphics processor with 512MB of GDDR3 memory"
+						}
+					]
 				}
 			}
 		},
@@ -735,9 +917,61 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1333MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB (two 2GB SO-DIMMs) of 1333MHz DDR3 SDRAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB 7200-rpm Serial ATA hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon HD 5750"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 5750 graphics processor with 1GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "1GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 5750 graphics processor with 1GB of GDDR5 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 59.1, "y": 406.8, "width": 7, "height": 7, "source": "apple-imac-late-2009-guide", "estimated": true, "note": "Measured on the drawing of the back of the 27-inch iMac in Apple’s late 2009 guide, scaled by the published width. The SD card slot is on the side, which the drawing does not show." },
+		{ "part": "audio-port", "face": "back", "x": 71.7, "y": 406.8, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 84.9, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 97.1, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 109.4, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.6, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 134.7, "y": 406.8, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 147.8, "y": 406.8, "width": 9, "height": 11, "label": "Mini DisplayPort", "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 163.6, "y": 406.8, "width": 16, "height": 12, "source": "apple-imac-late-2009-guide", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 606.7, "y": 406.8, "width": 16, "height": 16, "source": "apple-imac-late-2009-guide", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -754,8 +988,20 @@
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum and glass enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#B8B9BD",
+				"highlight": "#C8C9CD",
+				"shadow": "#A7A8AC",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"predecessor": "imac-27-inch-late-2009"
 }

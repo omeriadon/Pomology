@@ -232,6 +232,13 @@
 					"source": "release",
 					"quote": "October 26, 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a PDF flaw in CoreGraphics that could corrupt memory",
+					"symbol": "doc",
+					"source": "apple-security-149230"
+				}
 			]
 		},
 		{
@@ -247,6 +254,18 @@
 				{
 					"source": "r-24b156",
 					"quote": "November 9, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes strangers being able to join iMessage group chats",
+					"symbol": "message",
+					"source": "apple-security-149715"
+				},
+				{
+					"text": "Fixes a Bluetooth flaw that could corrupt memory",
+					"symbol": "bolt.horizontal",
+					"source": "apple-security-149715"
 				}
 			]
 		}
@@ -335,6 +354,18 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2026/10/06/ios-27-2-beta-3-heres-everything-new/",
 			"checked": "2026-12-22"
+		},
+		"apple-security-149230": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149230",
+			"checked": "2026-12-23"
+		},
+		"apple-security-149715": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149715",
+			"checked": "2026-12-23"
 		}
 	}
 }

@@ -1046,10 +1046,12 @@
 			"section": "performance",
 			"level": "advanced",
 			"categories": [
-				"vision"
+				"vision",
+				"mac"
 			],
 			"linksTo": "chip",
-			"help": "The chip Apple pairs with the main one to do a separate job, such as the R1, which handles input from the cameras and sensors."
+			"optional": true,
+			"help": "The chip Apple pairs with the main one to do a separate job, such as the R1, which handles input from the cameras and sensors, or the T2, which handles security on later Intel Macs."
 		},
 		{
 			"key": "ram",
@@ -1085,7 +1087,7 @@
 				"ipod"
 			],
 			"unit": "GB",
-			"help": "Every size sold at launch. 1TB is 1024."
+			"help": "Every size sold at launch, with any size Apple added later in the note. 1TB is 1024."
 		},
 		{
 			"key": "modem",
@@ -1396,7 +1398,6 @@
 		},
 		{
 			"key": "memoryType",
-			"nullable": true,
 			"label": "Memory Type",
 			"type": "text",
 			"scope": "configuration",
@@ -1407,7 +1408,6 @@
 		},
 		{
 			"key": "storageKind",
-			"nullable": true,
 			"label": "Storage Type",
 			"type": "choices",
 			"scope": "configuration",
@@ -1424,7 +1424,6 @@
 		},
 		{
 			"key": "graphics",
-			"nullable": true,
 			"label": "Graphics",
 			"type": "texts",
 			"scope": "configuration",
@@ -1509,7 +1508,6 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -1525,11 +1523,8 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
-				"iphone",
-				"ipad",
-				"ipod"
+				"iphone"
 			],
 			"unit": "mm",
 			"help": "The 35 mm equivalent Apple gives."
@@ -1542,31 +1537,13 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
-				"ipad",
-				"ipod"
+				"ipad"
 			],
 			"unit": "°",
 			"better": "higher",
 			"help": "The angle Apple gives, such as 120° on an Ultra Wide."
-		},
-		{
-			"key": "sensorSize",
-			"nullable": true,
-			"label": "Sensor Size",
-			"type": "text",
-			"scope": "camera",
-			"section": "cameras",
-			"level": "advanced",
-			"optional": true,
-			"categories": [
-				"iphone",
-				"ipad",
-				"ipod"
-			],
-			"help": "The optical format, such as 1/1.28-inch. Apple rarely gives it, so it needs two independent sources."
 		},
 		{
 			"key": "pixelSize",
@@ -1576,11 +1553,8 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
-				"iphone",
-				"ipad",
-				"ipod"
+				"iphone"
 			],
 			"unit": "µm",
 			"better": "higher",
@@ -1594,7 +1568,6 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -1610,7 +1583,6 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -1633,7 +1605,6 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -1657,7 +1628,6 @@
 			"scope": "camera",
 			"section": "cameras",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -1974,7 +1944,6 @@
 				"Six-Speaker"
 			],
 			"help": "Macs: the speaker system Apple lists, such as a six-speaker sound system.",
-			"optional": true,
 			"nullable": true
 		},
 		{
@@ -2215,6 +2184,7 @@
 		},
 		{
 			"key": "wirelessWeb",
+			"nullable": true,
 			"label": "Wireless Web",
 			"type": "number",
 			"scope": "device",
@@ -2526,9 +2496,7 @@
 				"iphone",
 				"ipad"
 			],
-			"better": "higher",
-			"optional": true,
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "altimeter",
@@ -2831,19 +2799,15 @@
 				"ipad",
 				"watch"
 			],
-			"better": "higher",
-			"optional": true,
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "accelerometer",
-			"nullable": true,
 			"label": "Accelerometer",
 			"type": "boolean",
 			"scope": "device",
 			"section": "health",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -2854,13 +2818,11 @@
 		},
 		{
 			"key": "barometer",
-			"nullable": true,
 			"label": "Barometer",
 			"type": "boolean",
 			"scope": "device",
 			"section": "health",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad"
@@ -2870,13 +2832,11 @@
 		},
 		{
 			"key": "proximitySensor",
-			"nullable": true,
 			"label": "Proximity Sensor",
 			"type": "boolean",
 			"scope": "device",
 			"section": "health",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone"
 			],
@@ -2885,13 +2845,11 @@
 		},
 		{
 			"key": "ambientLightSensor",
-			"nullable": true,
 			"label": "Ambient Light Sensor",
 			"type": "boolean",
 			"scope": "device",
 			"section": "health",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
 				"ipad",
@@ -3005,17 +2963,14 @@
 		},
 		{
 			"key": "nfc",
-			"nullable": true,
 			"label": "NFC",
 			"type": "choice",
 			"scope": "device",
 			"section": "connectivity",
 			"level": "advanced",
-			"optional": true,
 			"categories": [
 				"iphone",
-				"ipad",
-				"watch"
+				"ipad"
 			],
 			"options": [
 				"None",
@@ -3281,13 +3236,10 @@
 				"ipad",
 				"ipod"
 			],
-			"better": "higher",
-			"optional": true,
-			"nullable": true
+			"better": "higher"
 		},
 		{
 			"key": "opticalDrive",
-			"nullable": true,
 			"label": "Optical Drive",
 			"type": "text",
 			"scope": "device",
@@ -3301,7 +3253,6 @@
 		},
 		{
 			"key": "fireWire",
-			"nullable": true,
 			"label": "FireWire",
 			"type": "texts",
 			"scope": "device",
@@ -3315,7 +3266,6 @@
 		},
 		{
 			"key": "displayOutput",
-			"nullable": true,
 			"label": "Display Output",
 			"type": "text",
 			"scope": "device",
@@ -4046,12 +3996,10 @@
 				"Mains Power",
 				"USB"
 			],
-			"help": "How it charges or gets its power. Some accessories have a built-in battery.",
-			"nullable": true
+			"help": "How it charges or gets its power. Some accessories have a built-in battery."
 		},
 		{
 			"key": "chargerOutput",
-			"nullable": true,
 			"label": "Maximum Output",
 			"type": "number",
 			"scope": "accessory",
@@ -4064,7 +4012,6 @@
 		},
 		{
 			"key": "chargerPorts",
-			"nullable": true,
 			"label": "Charging Ports",
 			"type": "texts",
 			"scope": "accessory",
@@ -4074,19 +4021,7 @@
 			"help": "Every port or connector that gives power, such as USB-C ×2."
 		},
 		{
-			"key": "chargerProfiles",
-			"nullable": true,
-			"label": "Power Profiles",
-			"type": "text",
-			"scope": "accessory",
-			"section": "battery",
-			"level": "advanced",
-			"optional": true,
-			"help": "The voltages and currents printed on it, such as 20V 3A."
-		},
-		{
 			"key": "cableLength",
-			"nullable": true,
 			"label": "Cable Length",
 			"type": "number",
 			"scope": "accessory",
@@ -4098,7 +4033,6 @@
 		},
 		{
 			"key": "cableData",
-			"nullable": true,
 			"label": "Data Speed",
 			"type": "text",
 			"scope": "accessory",
@@ -4109,7 +4043,6 @@
 		},
 		{
 			"key": "wirelessOutput",
-			"nullable": true,
 			"label": "Wireless Charging",
 			"type": "number",
 			"scope": "accessory",
@@ -4121,21 +4054,7 @@
 			"help": "The most power it gives an iPhone without a cable."
 		},
 		{
-			"key": "batteryPackEnergy",
-			"nullable": true,
-			"label": "Battery",
-			"type": "number",
-			"scope": "accessory",
-			"section": "battery",
-			"level": "advanced",
-			"optional": true,
-			"unit": "Wh",
-			"better": "higher",
-			"help": "A battery pack's capacity."
-		},
-		{
 			"key": "routerWiFi",
-			"nullable": true,
 			"label": "Wi-Fi",
 			"type": "text",
 			"scope": "accessory",
@@ -4145,21 +4064,7 @@
 			"help": "AirPort only: the fastest standard, such as 802.11ac."
 		},
 		{
-			"key": "routerSpeed",
-			"nullable": true,
-			"label": "Maximum Wi-Fi Speed",
-			"type": "number",
-			"scope": "accessory",
-			"section": "connectivity",
-			"level": "advanced",
-			"optional": true,
-			"unit": "Mbps",
-			"better": "higher",
-			"help": "AirPort only: the fastest rate Apple lists."
-		},
-		{
 			"key": "routerPorts",
-			"nullable": true,
 			"label": "Ports",
 			"type": "texts",
 			"scope": "accessory",
@@ -4170,7 +4075,6 @@
 		},
 		{
 			"key": "routerStorage",
-			"nullable": true,
 			"label": "Storage",
 			"type": "numbers",
 			"scope": "accessory",
@@ -4518,7 +4422,6 @@
 		},
 		{
 			"key": "displayHostCharging",
-			"nullable": true,
 			"label": "Host Charging",
 			"type": "number",
 			"scope": "display",

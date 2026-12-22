@@ -16,6 +16,18 @@
 		}
 	],
 	"sources": {
+		"apple-atmos": {
+			"title": "Play audio in Dolby Atmos or surround sound on your Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/102218",
+			"checked": "2026-12-23"
+		},
+		"apple-homepod-software": {
+			"title": "About HomePod software updates",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/108045",
+			"checked": "2026-12-23"
+		},
 		"apple-specs": {
 			"title": "HomePod (1st generation) - Technical Specifications",
 			"publisher": "Apple",
@@ -55,20 +67,16 @@
 	},
 	"whatChanged": [
 		{
+			"symbol": "homepod",
+			"text": "Apple's first smart speaker"
+		},
+		{
 			"symbol": "waveform",
-			"text": "A high-excursion woofer and seven horn-loaded tweeters"
+			"text": "High-excursion woofer and seven tweeters that adapt to the room"
 		},
 		{
 			"symbol": "mic",
-			"text": "Six microphones for far-field Siri"
-		},
-		{
-			"symbol": "speaker.wave.2",
-			"text": "Multiroom audio with AirPlay 2 and stereo pairing"
-		},
-		{
-			"symbol": "wifi",
-			"text": "802.11ac Wi-Fi with MIMO and Bluetooth 5.0"
+			"text": "Six microphones for hands-free Siri"
 		}
 	],
 	"specs": {
@@ -256,12 +264,12 @@
 			]
 		},
 		"spatialAudio": {
-			"value": false,
-			"note": "Apple's audio list has no Spatial Audio.",
+			"value": true,
+			"note": "Added by HomePod software 15.1.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Computational audio for real-time tuning"
+					"source": "apple-homepod-software",
+					"quote": "Spatial audio with Dolby Atmos support on HomePod"
 				}
 			]
 		},
@@ -314,12 +322,12 @@
 			]
 		},
 		"dolbyAtmos": {
-			"value": false,
-			"note": "Apple's audio list has no Dolby Atmos.",
+			"value": true,
+			"note": "With Apple TV 4K, or in Apple Music since HomePod software 15.1.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Computational audio for real-time tuning"
+					"source": "apple-atmos",
+					"quote": "One or two HomePod (1st generation) or HomePod (2nd generation) speakers"
 				}
 			]
 		},
@@ -377,5 +385,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The HomePod is a series of smart speakers developed by Apple. Designed to work with the Apple Music subscription service, the HomePod incorporates beamforming and eight speakers and is sold in two colors: white and midnight. It is sold alongside the HomePod Mini, a smaller and less expensive variant introduced in 2020; and the HomeView, a smart display introduced in 2026.",
+		"url": "https://en.wikipedia.org/wiki/HomePod",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382773149"
+	}
 }

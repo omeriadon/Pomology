@@ -60,17 +60,35 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"notebookcheck-mbp15-11": {
-			"title": "Review Apple MacBook Pro 15 Early 2011 2 0 GHz quad core glare type screen",
-			"publisher": "Notebookcheck",
-			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Early-2011-2-0-GHz-quad-core-glare-type-screen.50340.0.html",
+		"everymac-specs": {
+			"title": "MacBook Pro (15-inch, Mid 2012) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-mid-2012-unibody-usb3-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp15-side-image": {
+			"title": "15-inch MacBook Pro ports (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20121025045958/http://images.apple.com/macbook-pro/features/images/ports_15inch.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp15-front-image": {
+			"title": "15-inch MacBook Pro display, front (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20130305235602/http://images.apple.com/macbook-pro/specs/images/display_mbp_15_2x.jpg",
 			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Third-gen Intel Core processors"
+			"text": "Third-generation Intel Core processors"
 		},
 		{
 			"symbol": "cable.connector",
@@ -98,7 +116,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2013-10-22",
+			"value": "2013-10-23",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 22 October 2013.",
 			"evidence": [
 				{
 					"source": "appledb",
@@ -182,11 +201,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the keyboard and trackpad has no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Keyboard and Trackpad"
 				}
 			]
 		},
@@ -201,11 +220,11 @@
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the trackpad has no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Keyboard and Trackpad"
 				}
 			]
 		},
@@ -249,51 +268,141 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 596,
+			"note": "Base configuration. 2.6GHz quad-core: 665.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 596"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 2049,
+			"note": "Base configuration. 2.6GHz quad-core: 2257.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 2049"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 659,
+			"note": "Base configuration. 2.6GHz quad-core: 718.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 659"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2604,
+			"note": "Base configuration. 2.6GHz quad-core: 2795.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 2604"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3217,
+			"note": "Base configuration. 2.6GHz quad-core: 3457.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 3217"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 10534,
+			"note": "Base configuration. 2.6GHz quad-core: 11311.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 10534"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2974,
+			"note": "Base configuration. 2.6GHz quad-core: 3257.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2974"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 11545,
+			"note": "Base configuration. 2.6GHz quad-core: 12675.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 11545"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 10854,
+			"note": "Base configuration. 2.6GHz quad-core: 11911.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 10854"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Audio line out"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -443,6 +552,26 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8x SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "FireWire 800 port (up to 800 Mbps)"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [
 				"Gigabit Ethernet"
@@ -456,11 +585,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.7",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.7.3"
 				}
 			]
 		},
@@ -552,14 +681,8 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": 227,
-					"note": "Apple publishes no figure. This is Notebookcheck's measured average for a model with the same display size and body.",
-					"evidence": [
-						{
-							"source": "notebookcheck-mbp15-11",
-							"quote": "Average: 227.4 cd/m²"
-						}
-					]
+					"value": null,
+					"note": "Apple publishes no figure, and no measurement of this model was found. Figures for other models were removed."
 				},
 				"antireflective": {
 					"value": true,
@@ -573,11 +696,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "15.4-inch (diagonal)"
 						}
 					]
 				},
@@ -656,6 +779,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz DDR3"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						500
@@ -680,6 +812,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "1TB 5400-rpm hard drive"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5400-rpm hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 4000",
+						"NVIDIA GeForce GT 650M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 4000"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 650M with 512MB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "512MB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 650M with 512MB of GDDR5 memory"
 						}
 					]
 				},
@@ -740,6 +908,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz DDR3"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						750
@@ -759,6 +936,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "1TB 5400-rpm hard drive"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5400-rpm hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 4000",
+						"NVIDIA GeForce GT 650M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 4000"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 650M with 1GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "1GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 650M with 1GB of GDDR5 memory"
 						}
 					]
 				},
@@ -796,6 +1009,19 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 182.0, "y": 120.95, "width": 331.7, "height": 207.31, "source": "apple-mbp15-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
+		{ "part": "front-camera", "face": "front", "x": 182.0, "y": 9.1, "width": 2.6, "height": 2.6, "source": "apple-mbp15-front-image", "estimated": true },
+		{ "part": "magsafe-port", "face": "left", "y": 19.6, "height": 12, "source": "apple-mbp15-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
+		{ "part": "ethernet-port", "face": "left", "y": 37.1, "height": 12.5, "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "port", "face": "left", "y": 52.2, "height": 9.6, "label": "FireWire 800", "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 65.0, "height": 8, "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 80.0, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 95.4, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "sd-card-slot", "face": "left", "y": 120.7, "height": 26, "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 140.2, "height": 4.5, "label": "Audio line in", "source": "apple-mbp15-side-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 152.7, "height": 4.5, "label": "Audio line out", "source": "apple-mbp15-side-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -811,8 +1037,20 @@
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E5E6E7",
+				"highlight": "#EFF0F2",
+				"shadow": "#9D9EA2",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Pro is a discontinued line of notebook computers in the Mac series sold by Apple from 2006 to 2021. It was the higher-end model of the MacBook family, sitting above the low-end plastic MacBook and the ultra-portable MacBook Air, and was sold with 13-inch (330 mm) to 17-inch (430 mm) screens.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388964381"
+	},
 	"predecessor": "macbook-pro-15-inch-late-2011"
 }

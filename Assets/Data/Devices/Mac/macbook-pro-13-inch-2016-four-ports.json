@@ -16,6 +16,18 @@
 		}
 	],
 	"sources": {
+		"macrumors-touch-bar-2016": {
+			"title": "Touch Bar MacBook Pro Orders Begin Shipping to Customers",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2016/11/12/touch-bar-macbook-pros-shipping/",
+			"checked": "2026-12-23"
+		},
+		"apple-security-enclave": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -57,26 +69,83 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.9-13-late-2016-retina-display-touch-bar-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp13-touch-bar-drawing": {
+			"title": "13-inch MacBook Pro (2016) ports drawing (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20161028141946/http://images.apple.com/v/macbook-pro/j/images/specs/ports13_large.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp13-2019-quick-start": {
+			"title": "13-inch MacBook Pro (2019) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20211019230453/https://manuals.info.apple.com/MANUALS/1000/MA1881/en_US/mbp-13-mid2019-4t3-macos-catalina-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "rectangle.and.hand.point.up.left",
-			"text": "Touch Bar and Touch ID"
-		},
-		{
-			"symbol": "display",
-			"text": "Brighter Retina display with P3 wide colour"
+			"symbol": "hand.tap",
+			"text": "The Touch Bar replaces the function keys, with Touch ID"
 		},
 		{
 			"symbol": "cable.connector",
-			"text": "Thunderbolt 3 (USB-C) ports"
+			"text": "Only Thunderbolt 3 (USB-C) ports: no MagSafe, USB-A, HDMI or SD slot"
+		},
+		{
+			"symbol": "ruler",
+			"text": "A thinner, lighter design"
+		},
+		{
+			"symbol": "display",
+			"text": "A brighter Retina display with P3 wide colour"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new space grey finish"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A much higher starting price"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t1",
+			"evidence": [
+				{
+					"source": "apple-security-enclave",
+					"quote": "MacBook Pro computers with Touch Bar (2016 and 2017) that contain the Apple T1 Chip"
+				}
+			]
+		},
 		"announced": {
-			"value": "2016-10-27",
-			"note": "Australian date.",
+			"value": "2016-10-28",
+			"note": "The source gives the US date, 27 October 2016, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -85,20 +154,31 @@
 			]
 		},
 		"released": {
-			"value": "2016-10-27",
+			"value": "2016-11-14",
+			"note": "First deliveries, in the US. Apple said they would ship in two to three weeks, and no Australian date was found.",
 			"evidence": [
 				{
-					"source": "apple-announcement",
-					"quote": "27 October 2016"
+					"source": "macrumors-touch-bar-2016",
+					"quote": "they can expect their new MacBooks on Monday, November 14"
 				}
 			]
 		},
 		"discontinued": {
-			"value": "2017-06-05",
+			"value": "2017-06-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2017.",
 			"evidence": [
 				{
 					"source": "appledb",
 					"quote": "2017-06-05"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "MacBook Pro (13-inch, 2016, 4 TBT3)"
 				}
 			]
 		},
@@ -234,51 +314,132 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 992,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 992"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 2026,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 2026"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 733,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 733"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1706,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 1706"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3727,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 3727"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 7407,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 7407"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3560,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 3560"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 7492,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 7492"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 7927,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 7927"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "headphone jack"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -439,6 +600,16 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [],
 			"note": "Apple lists the ports and no Ethernet port.",
@@ -451,11 +622,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.12",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.12.1"
 				}
 			]
 		},
@@ -567,11 +738,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal)"
 						}
 					]
 				},
@@ -668,6 +839,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2133MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2133MHz LPDDR3"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						256,
@@ -692,6 +872,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based onboard SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Graphics 550"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Graphics 550"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using Intel Iris Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -729,6 +940,15 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 152.05, "y": 103.4, "width": 286.47, "height": 179.04, "source": "apple-mbp13-2019-quick-start", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s drawing of the 2019 13-inch model, which has the same lid." },
+		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 7.1, "width": 2.6, "height": 2.6, "source": "apple-mbp13-2019-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 22.6, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
+		{ "part": "thunderbolt-port", "face": "left", "y": 37.6, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 20.3, "height": 3, "source": "apple-mbp13-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
+		{ "part": "thunderbolt-port", "face": "right", "y": 33.4, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "right", "y": 48.4, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -744,7 +964,13 @@
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E8EAEC",
+				"shadow": "#9FA2A3",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		},
 		{
 			"id": "space-grey",
@@ -760,8 +986,20 @@
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#969A9C",
+				"highlight": "#A0A4A6",
+				"shadow": "#515557",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Pro is a discontinued line of notebook computers in the Mac series sold by Apple from 2006 to 2021. It was the higher-end model of the MacBook family, sitting above the low-end plastic MacBook and the ultra-portable MacBook Air, and was sold with 13-inch (330 mm) to 17-inch (430 mm) screens.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388964381"
+	},
 	"predecessor": "macbook-pro-13-inch-early-2015"
 }

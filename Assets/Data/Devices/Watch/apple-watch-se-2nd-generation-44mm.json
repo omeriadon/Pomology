@@ -121,16 +121,26 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20231019012849/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "S8 SiP, 20 per cent faster than the previous gen"
+			"symbol": "car.side.rear.and.collision.and.car.side.front",
+			"text": "Crash Detection"
 		},
 		{
-			"symbol": "car.fill",
-			"text": "Crash Detection"
+			"symbol": "cpu",
+			"text": "S8 chip, 20 per cent faster than the previous gen"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A lower price than the first SE"
 		},
 		{
 			"symbol": "leaf",
@@ -201,7 +211,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.65, 0.03, 10.5, 0.1, 9.35, 0.22, 8.18, 0.45, 7.01, 0.81, 5.85, 1.33, 4.76, 2.07, 3.78, 2.87, 2.87, 3.76, 2.04, 4.75, 1.33, 5.85, 0.81, 7.01, 0.45, 8.18, 0.22, 9.35, 0.1, 10.5, 0.03, 11.65, 0.0],
+			"value": [
+				0.0,
+				11.65,
+				0.03,
+				10.5,
+				0.1,
+				9.35,
+				0.22,
+				8.18,
+				0.45,
+				7.01,
+				0.81,
+				5.85,
+				1.33,
+				4.76,
+				2.07,
+				3.78,
+				2.87,
+				2.87,
+				3.76,
+				2.04,
+				4.75,
+				1.33,
+				5.85,
+				0.81,
+				7.01,
+				0.45,
+				8.18,
+				0.22,
+				9.35,
+				0.1,
+				10.5,
+				0.03,
+				11.65,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2023",
@@ -344,11 +389,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -402,11 +447,10 @@
 		},
 		"temperatureSensor": {
 			"value": false,
-			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Temperature sensor"
 				}
 			]
 		},
@@ -588,6 +632,33 @@
 					"quote": "Apple Watch Magnetic Charger to USB-C Cable (1 m)"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -656,11 +727,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Retina LTPO OLED display"
 						}
 					]
 				},
@@ -681,6 +752,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 34 pt for this model, read from the Xcode Simulator. Its screen is 368 px and 184 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 34 × 2 ÷ 326 × 25.4 = 5.3 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

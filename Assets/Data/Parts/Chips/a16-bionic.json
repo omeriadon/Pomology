@@ -54,6 +54,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 15 United States A2846 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-15-united-states-a2846-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -106,6 +124,30 @@
 				{
 					"source": "apple-news-14p",
 					"quote": "The CPU, GPU, Neural Engine, and image signal processor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.46,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.46 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 3.5 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 51.2,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "51.2 GB/s"
 				}
 			]
 		}

@@ -1,0 +1,103 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2015-06-09",
+	"name": {
+		"value": "WWDC 2015",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2015: Apple Music, iOS 9 and El Capitan",
+	"format": "keynote",
+	"date": {
+		"value": "2015-06-09",
+		"note": "It was 8 June 2015 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "introducing-apple-music-all-the-ways-you-love-mu",
+				"quote": "June 8, 2015"
+			}
+		]
+	},
+	"summary": "Apple announced Apple Music and previewed iOS 9, OS X El Capitan and watchOS 2.",
+	"devices": [],
+	"systems": [
+		"ios-9",
+		"macos-10-11",
+		"watchos-2"
+	],
+	"highlights": [
+		{
+			"title": "Apple Music",
+			"description": "A streaming music service with the Beats 1 live radio station.",
+			"symbol": "music.note",
+			"evidence": [
+				{
+					"source": "introducing-apple-music-all-the-ways-you-love-mu",
+					"quote": "Apple® today unveiled Apple Music™, a single, intuitive app that combines the best ways to enjoy music — all in one place"
+				}
+			]
+		},
+		{
+			"title": "Apple News",
+			"description": "A news app for iPhone and iPad.",
+			"symbol": "newspaper",
+			"evidence": [
+				{
+					"source": "apple-announces-news-app-for-iphone-ipad",
+					"quote": "Apple® today unveiled an all-new News app delivering the best news reading experience on any mobile device"
+				}
+			]
+		},
+		{
+			"title": "Apple Pay in the UK",
+			"description": "Apple Pay’s first launch outside the US.",
+			"symbol": "creditcard",
+			"evidence": [
+				{
+					"source": "apple-pay-coming-to-the-uk",
+					"quote": "Apple® today announced that starting next month, Apple Pay™ will be available to customers in the UK, bringing them the easy"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2015-06-09"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2015-06-09"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc15-keynote/id1473854035?i=1000756360423"
+	},
+	"sources": {
+		"introducing-apple-music-all-the-ways-you-love-mu": {
+			"title": "Introducing Apple Music — All The Ways You Love Music. All in One Place.",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2015/06/08Introducing-Apple-Music-All-The-Ways-You-Love-Music-All-in-One-Place-/",
+			"checked": "2026-12-22"
+		},
+		"apple-announces-news-app-for-iphone-ipad": {
+			"title": "Apple Announces News App for iPhone & iPad",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2015/06/08Apple-Announces-News-App-for-iPhone-iPad/",
+			"checked": "2026-12-22"
+		},
+		"apple-pay-coming-to-the-uk": {
+			"title": "Apple Pay Coming to the UK",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2015/06/08Apple-Pay-Coming-to-the-UK/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "The epicenter of change · WWDC 2015: Apple Music, iOS 9",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc15/",
+			"checked": "2026-12-22"
+		}
+	}
+}

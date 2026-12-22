@@ -1,0 +1,102 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-35w-dual-usb-c-port-compact-power-adapter",
+	"type": "charger",
+	"name": "Apple 35W Dual USB-C Port Compact Power Adapter",
+	"summary": "A folding-plug adaptor with two USB-C ports. AppleDB lists only US and Chinese models, so it wasn't an Australian version; the photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "35W Dual USB-C Port Compact Power Adapter (USA) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/35W%20Dual%20USB-C%20Port%20Compact%20Power%20Adapter%20%28USA%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "35W Dual USB-C Port Compact Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20220606185656/https://www.apple.com/shop/product/MNWM3AM/A/35w-dual-usb-c-port-compact-power-adapter",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2022-06-17",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2022-06-17\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"USD": 59
+			},
+			"note": "US price on Apple's store in June 2022, from an archived copy; no Australian price found.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "35W Dual USB-C Port Compact Power Adapter $59.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2571"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2571\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 35,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "35W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C",
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Dual USB-C Port"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 35W Dual USB-C Port Compact Power Adapter/Product"
+		}
+	]
+}

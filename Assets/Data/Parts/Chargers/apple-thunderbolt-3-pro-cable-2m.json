@@ -1,0 +1,92 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-thunderbolt-3-pro-cable-2m",
+	"type": "charger",
+	"name": "Thunderbolt 3 Pro Cable (2 m)",
+	"summary": "A black braided two-metre Thunderbolt 3 cable.",
+	"sources": {
+		"appledb": {
+			"title": "Thunderbolt 3 Pro Cable (2m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Thunderbolt%203%20Pro%20Cable%20%282m%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Thunderbolt 3 Pro Cable (2m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200626132110/https://www.apple.com/au/shop/product/MWP32ZA/A/thunderbolt-3-pro-cable-2-m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 199
+			},
+			"note": "Price on Apple's Australian store in June 2020, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Chargers New Thunderbolt 3 Pro Cable (2 m) A$199.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2279"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2279\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Thunderbolt 3"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 100,
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "charging up to 100W"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(2m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "Thunderbolt 3 (40 Gbps)",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Thunderbolt 3 data transfer up to 40 Gbps"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Thunderbolt 3 Pro Cable (2 m)/Product"
+		}
+	]
+}

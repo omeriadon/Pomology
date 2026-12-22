@@ -122,6 +122,18 @@
 					"source": "wf",
 					"quote": "15 September 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes FaceTime calls appearing or being answered on a locked Mac",
+					"symbol": "video",
+					"source": "sec-125111"
+				},
+				{
+					"text": "Fixes Crash Reporter and PackageKit flaws that gave apps root access",
+					"symbol": "person.badge.key",
+					"source": "sec-125111"
+				}
 			]
 		},
 		{
@@ -153,6 +165,13 @@
 				{
 					"source": "wf",
 					"quote": "29 September 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a malicious font crashing apps or corrupting memory",
+					"symbol": "textformat",
+					"source": "sec-125329"
 				}
 			]
 		},
@@ -238,6 +257,18 @@
 					"source": "wf",
 					"quote": "3 November 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes deleted notes being viewable by someone with the Mac in hand",
+					"symbol": "note.text",
+					"source": "sec-125635"
+				},
+				{
+					"text": "Fixes contacts being reachable from the lock screen",
+					"symbol": "lock",
+					"source": "sec-125635"
+				}
 			]
 		},
 		{
@@ -322,6 +353,18 @@
 					"source": "wf",
 					"quote": "12 December 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes passwords being revealed during FaceTime remote control",
+					"symbol": "video",
+					"source": "sec-125887"
+				},
+				{
+					"text": "Fixes Kernel and StorageKit flaws that gave apps root access",
+					"symbol": "person.badge.key",
+					"source": "sec-125887"
+				}
 			]
 		},
 		{
@@ -405,6 +448,18 @@
 				{
 					"source": "wf",
 					"quote": "11 February 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes network attackers intercepting traffic",
+					"symbol": "wifi",
+					"source": "sec-126349"
+				},
+				{
+					"text": "Fixes Siri exposing sensitive data on a locked Mac",
+					"symbol": "mic",
+					"source": "sec-126349"
 				}
 			]
 		},
@@ -507,6 +562,18 @@
 					"source": "wf",
 					"quote": "24 March 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an 802.1X flaw that let network attackers intercept traffic",
+					"symbol": "wifi",
+					"source": "sec-126795"
+				},
+				{
+					"text": "Fixes remote users writing files through CFNetwork",
+					"symbol": "network",
+					"source": "sec-126795"
+				}
 			]
 		},
 		{
@@ -607,6 +674,18 @@
 				{
 					"source": "wf",
 					"quote": "11 May 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an mDNSResponder flaw that could crash the Mac remotely",
+					"symbol": "network",
+					"source": "sec-127116"
+				},
+				{
+					"text": "Fixes crafted Wi-Fi packets causing denial of service",
+					"symbol": "wifi",
+					"source": "sec-127116"
 				}
 			]
 		},
@@ -743,6 +822,13 @@
 					"source": "wf",
 					"quote": "27 July 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes network file system flaws that could crash the Mac remotely",
+					"symbol": "externaldrive",
+					"source": "sec-128071"
+				}
 			]
 		},
 		{
@@ -759,6 +845,13 @@
 					"source": "wf",
 					"quote": "6 August 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that let attackers sign in to Screen Sharing without a password",
+					"symbol": "display",
+					"source": "sec-148171"
+				}
 			]
 		}
 	],
@@ -774,6 +867,60 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/Mac/15.x",
 			"checked": "2026-12-18"
+		},
+		"sec-125111": {
+			"title": "About the security content of macOS Sequoia 15.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125111",
+			"checked": "2026-12-22"
+		},
+		"sec-125329": {
+			"title": "About the security content of macOS Sequoia 15.7.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125329",
+			"checked": "2026-12-22"
+		},
+		"sec-125635": {
+			"title": "About the security content of macOS Sequoia 15.7.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125635",
+			"checked": "2026-12-22"
+		},
+		"sec-125887": {
+			"title": "About the security content of macOS Sequoia 15.7.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125887",
+			"checked": "2026-12-22"
+		},
+		"sec-126349": {
+			"title": "About the security content of macOS Sequoia 15.7.4",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126349",
+			"checked": "2026-12-22"
+		},
+		"sec-126795": {
+			"title": "About the security content of macOS Sequoia 15.7.5",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126795",
+			"checked": "2026-12-22"
+		},
+		"sec-127116": {
+			"title": "About the security content of macOS Sequoia 15.7.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127116",
+			"checked": "2026-12-22"
+		},
+		"sec-128071": {
+			"title": "About the security content of macOS Sequoia 15.7.8",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128071",
+			"checked": "2026-12-22"
+		},
+		"sec-148171": {
+			"title": "About the security content of macOS Sequoia 15.7.9",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148171",
+			"checked": "2026-12-22"
 		}
 	}
 }

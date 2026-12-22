@@ -147,24 +147,38 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"ifixit-microphone": {
+			"title": "iPhone 16e Microphone Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iPhone+16e+Microphone+Replacement/186619",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A18 chip, with Apple Intelligence"
+			"symbol": "iphone",
+			"text": "An all-screen iPhone with Face ID replaces iPhone SE as the low-cost model"
+		},
+		{
+			"symbol": "apple.intelligence",
+			"text": "A18 chip with Apple Intelligence"
+		},
+		{
+			"symbol": "camera",
+			"text": "48MP Fusion camera with an integrated 2x Telephoto"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 26 hours of video playback"
 		},
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
 			"text": "C1, the first cellular modem designed by Apple"
 		},
 		{
-			"symbol": "camera",
-			"text": "48MP Fusion camera with an integrated 2× Telephoto"
-		},
-		{
 			"symbol": "button.programmable",
-			"text": "The Action button, with access to visual intelligence"
+			"text": "The Action button and visual intelligence"
 		},
 		{
 			"symbol": "sos.circle",
@@ -884,6 +898,107 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners. The drawing's row of distances along the top edge has no figure for the point 7.20 mm down, so its 0.89 mm is measured from the drawing's outline."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"note": "Apple's tech specs page doesn't mention speakers.",
+			"evidence": [
+				{
+					"source": "gsmarena",
+					"quote": "Yes, with stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "ifixit-microphone",
+					"quote": "The microphone in this guide is the primary of three microphones"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -972,11 +1087,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17e was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1114,6 +1229,78 @@
 							"quote": "48MP Fusion Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, optical image stabilisation, Hybrid Focus Pixels, super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, optical image stabilisation, Hybrid Focus Pixels, super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 0.7,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "48 MP, f/1.6, 26mm (wide), 1/2.55\", 0.7µm, PDAF, OIS"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, optical image stabilisation, Hybrid Focus Pixels, super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Hybrid Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, optical image stabilisation, Hybrid Focus Pixels, super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1136,6 +1323,80 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow-motion video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1203,7 +1464,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 16e is a smartphone developed and marketed by Apple as part of its iPhone series. It is part of the eighteenth-gen iPhone line-up, together with the iPhone 16, the iPhone 16 Plus, and the Pro models, the iPhone 16 Pro and iPhone 16 Pro Max. Announced on February 19, 2025, as part of the iPhone 16 line-up, the iPhone 16e was released with a starting price of US$599, marking a US$170 increase over the starting price of the iPhone SE (3rd gen), or a US$120 increase over the price of the comparable 128 GB of storage version of that iPhone.",
+		"text": "The iPhone 16e is a smartphone developed and marketed by Apple as part of its iPhone series. It is part of the eighteenth-generation iPhone line-up, together with the iPhone 16, the iPhone 16 Plus, and the Pro models, the iPhone 16 Pro and iPhone 16 Pro Max. Announced on February 19, 2025, as part of the iPhone 16 line-up, the iPhone 16e was released with a starting price of US$599, marking a US$170 increase over the starting price of the iPhone SE (3rd generation), or a US$120 increase over the price of the comparable 128 GB of storage version of that iPhone.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_16e",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389596556"
 	}

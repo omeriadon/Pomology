@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac15,11",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,11",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19885456",
 			"publisher": "Geekbench",
@@ -111,24 +105,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m3": {
+			"title": "Apple M3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M3",
+			"checked": "2026-12-22"
+		},
+		"itmedia-m4": {
+			"title": "How the memory in Apple M4 chips changed",
+			"publisher": "ITmedia",
+			"url": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M3 Max replaces M2 Max, with up to a 16-core CPU and 40-core GPU"
+			"text": "M3 Max, with up to a 16-core CPU and 40-core GPU"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new space black finish"
 		},
 		{
 			"symbol": "memorychip",
 			"text": "Up to 128GB of memory"
 		},
 		{
-			"symbol": "paintpalette",
-			"text": "New Space Black finish"
-		},
-		{
 			"symbol": "sun.max",
-			"text": "SDR brightness rises to 600 nits"
+			"text": "SDR brightness up to 600 nits"
 		}
 	],
 	"specs": {
@@ -292,11 +304,10 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "users will never hear the fans"
 				}
 			]
 		},
@@ -399,21 +410,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -505,11 +516,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -682,7 +693,7 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": "Mac15,9",
+			"value": "Mac15,9, Mac15,11",
 			"note": "Apple lists the identifiers together, and EveryMac splits them by chip. Mac15,9 is the 16-core CPU model and Mac15,11 the 14-core one. Mac15,7 is the M3 Pro model.",
 			"evidence": [
 				{
@@ -828,21 +839,21 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -972,6 +983,30 @@
 							"quote": "140W USB-C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M3シリーズは全てLPDDR5-6400を使用"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1069,6 +1104,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M3シリーズは全てLPDDR5-6400を使用"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD (M3 Pro or M3 Max)"
 						}
 					]
 				}

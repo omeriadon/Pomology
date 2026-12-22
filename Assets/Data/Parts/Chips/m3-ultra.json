@@ -35,6 +35,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Mac Studio M3 Ultra 28 Core Cpu 60 Core Gpu 2025 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m3-ultra-28-core-cpu-60-core-gpu-2025-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -153,6 +165,29 @@
 				{
 					"source": "apple-news-m3u",
 					"quote": "Each Thunderbolt 5 port is supported by its own custom-designed controller directly on the chip"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 4.05,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4.05 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 4.0 GHz"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "N3B"
 				}
 			]
 		}

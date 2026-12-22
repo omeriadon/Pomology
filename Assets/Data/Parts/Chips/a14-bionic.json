@@ -4,6 +4,7 @@
 	"id": "a14-bionic",
 	"type": "chip",
 	"name": "A14 Bionic",
+	"predecessor": "a13-bionic",
 	"summary": "Apple's chip with a 6-core CPU, 4-core GPU and 16-core Neural Engine, used in iPad (10th gen).",
 	"sources": {
 		"apple-compare": {
@@ -41,6 +42,24 @@
 			"publisher": "AnandTech",
 			"url": "https://web.archive.org/web/20231208134638/https://www.anandtech.com/show/16088/apple-announces-5nm-a14-soc-meagre-upgrades-or-less-power-hungry",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad 10 9 Inch 10Th Gen 2022 A2696 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-9-inch-10th-gen-2022-a2696-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -82,11 +101,11 @@
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -121,6 +140,30 @@
 				{
 					"source": "anandtech-a14",
 					"quote": "Apple does advertise a new image signal processor amongst new features of the SoC"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.0,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.00 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 3.0 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 34.1,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "34.1 GB/s"
 				}
 			]
 		}

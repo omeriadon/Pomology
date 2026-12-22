@@ -111,19 +111,23 @@
 	"whatChanged": [
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "Built-in satellite communications for Emergency SOS and Find My"
+			"text": "Satellite communications for Emergency SOS and Find My"
 		},
 		{
 			"symbol": "display",
-			"text": "A larger display, with 24 per cent thinner borders and the same case size"
-		},
-		{
-			"symbol": "clock",
-			"text": "The always-on display refreshes once a second, up from once a minute"
+			"text": "A larger display with thinner borders in the same size case"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 42 hours of battery life"
+			"text": "Up to 42 hours of battery life, up from 36"
+		},
+		{
+			"symbol": "clock",
+			"text": "Always-On display updates every second"
+		},
+		{
+			"symbol": "bolt.fill",
+			"text": "Faster charging"
 		}
 	],
 	"specs": {
@@ -366,7 +370,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -579,7 +583,46 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.16, 0.17, 11.53, 0.49, 9.91, 0.95, 8.42, 1.58, 7.0, 2.39, 5.67, 3.35, 4.45, 4.46, 3.37, 5.7, 2.43, 7.04, 1.65, 8.47, 1.04, 9.96, 0.6, 11.49, 0.31, 13.04, 0.15, 14.59, 0.06, 16.14, 0.02, 17.7, 0.01, 19.25, 0.0, 20.81, 0.0],
+			"value": [
+				0.0,
+				13.16,
+				0.17,
+				11.53,
+				0.49,
+				9.91,
+				0.95,
+				8.42,
+				1.58,
+				7.0,
+				2.39,
+				5.67,
+				3.35,
+				4.45,
+				4.46,
+				3.37,
+				5.7,
+				2.43,
+				7.04,
+				1.65,
+				8.47,
+				1.04,
+				9.96,
+				0.6,
+				11.49,
+				0.31,
+				13.04,
+				0.15,
+				14.59,
+				0.06,
+				16.14,
+				0.02,
+				17.7,
+				0.01,
+				19.25,
+				0.0,
+				20.81,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -596,6 +639,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB-C Cable (1 m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -682,7 +752,38 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 12.57, 0.01, 11.11, 0.05, 9.65, 0.13, 8.19, 0.32, 6.74, 0.7, 5.3, 1.34, 3.93, 2.2, 2.76, 3.26, 1.79, 4.56, 1.0, 5.98, 0.49, 7.43, 0.21, 8.89, 0.08, 10.35, 0.02, 11.81, 0.0],
+					"value": [
+						0.0,
+						12.57,
+						0.01,
+						11.11,
+						0.05,
+						9.65,
+						0.13,
+						8.19,
+						0.32,
+						6.74,
+						0.7,
+						5.3,
+						1.34,
+						3.93,
+						2.2,
+						2.76,
+						3.26,
+						1.79,
+						4.56,
+						1.0,
+						5.98,
+						0.49,
+						7.43,
+						0.21,
+						8.89,
+						0.08,
+						10.35,
+						0.02,
+						11.81,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -708,6 +809,26 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 57 pt for this model, read from the Xcode Simulator. Its screen is 422 px and 211 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 57 × 2 ÷ 326 × 25.4 = 8.88 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.53,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 40.09 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.53,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 40.09 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

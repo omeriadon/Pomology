@@ -76,44 +76,52 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_classic",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Up to 18 hours of battery"
+			"symbol": "battery.100percent",
+			"text": "Up to 18 hours of battery life, up from 8"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "New 6GB model"
+			"symbol": "dollarsign.circle",
+			"text": "A lower starting price of A$299"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Brighter colours"
+			"symbol": "internaldrive",
+			"text": "A new 6GB model"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2005-02-23",
+			"value": "2005-02-24",
+			"note": "The date on Apple's Australian release. The page's heading gives the US date, 23 February 2005.",
 			"evidence": [
 				{
 					"source": "apple-mini2",
-					"quote": "23 February 2005"
+					"quote": "24 February 2005"
 				}
 			]
 		},
 		"released": {
-			"value": "2005-02-23",
+			"value": "2005-02-24",
 			"evidence": [
 				{
 					"source": "apple-mini2",
 					"quote": "available worldwide immediately for a suggested r"
 				}
-			]
+			],
+			"note": "The date on Apple's Australian release. The page's heading gives the US date, 23 February 2005."
 		},
 		"discontinued": {
-			"value": "2005-09-07",
-			"note": "The date Apple announced its replacement.",
+			"value": "2005-09-08",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 7 September 2005.",
 			"evidence": [
 				{
 					"source": "apple-nano1",
@@ -290,6 +298,24 @@
 					"quote": "1.4.1 (2.6.1)"
 				}
 			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod mini"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -401,5 +427,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Mini (stylized and marketed as the iPod mini) is a digital audio player that was designed and marketed by Apple Computer. It was positioned as a smaller, midrange model in Apple's iPod product line to complement the iPod Classic. The device was announced on January 6, 2004, and released on February 20 of the same year. A second generation version with enhanced battery life and increased storage was released on February 23, 2005. While it was in production, it was one of the most popular electronic products on the market, with consumers often unable to find a retailer with the product in stock.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389811670"
+	}
 }

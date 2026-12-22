@@ -4,6 +4,10 @@
 	"id": "s2",
 	"type": "chip",
 	"name": "S2",
+	"predecessor": "s1",
+	"siblings": [
+		"s1p"
+	],
 	"summary": "Apple's S2 chip for Apple Watch, with a dual-core processor and a new GPU.",
 	"sources": {
 		"apple-announcement": {
@@ -17,6 +21,24 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Watch Series 2 38Mm Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-series-2-38mm.html",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -45,6 +67,31 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 0.52,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "520 MHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 520 MHz"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
 				}
 			]
 		}

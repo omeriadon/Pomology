@@ -29,9 +29,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112456",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Yonah (microprocessor)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Yonah_(microprocessor)",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "65 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node 65 nm"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "1-66ghz-core-duo",
@@ -39,6 +55,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2006",
+							"quote": "1.66GHz Intel Core Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.66,
 					"evidence": [
 						{
 							"source": "apple-mac-mini-late-2006",
@@ -60,6 +85,15 @@
 							"quote": "1.83GHz Intel Core Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.83,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2006",
+							"quote": "1.83GHz Intel Core Duo"
+						}
+					]
 				}
 			}
 		},
@@ -69,6 +103,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-early-2006",
+							"quote": "2.0GHz Intel Core Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
 					"evidence": [
 						{
 							"source": "apple-macbook-pro-15-inch-early-2006",
@@ -90,6 +133,15 @@
 							"quote": "2.16GHz Intel Core Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.16,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-17-inch-early-2006",
+							"quote": "2.16GHz Intel Core Duo"
+						}
+					]
 				}
 			}
 		},
@@ -99,6 +151,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-early-2006",
+							"quote": "1.5GHz Intel Core Solo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.5,
 					"evidence": [
 						{
 							"source": "apple-mac-mini-early-2006",

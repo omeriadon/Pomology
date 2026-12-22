@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2002-05-07",
+	"name": {
+		"value": "WWDC 2002",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2002: Jaguar preview",
+	"format": "keynote",
+	"date": {
+		"value": "2002-05-07",
+		"note": "It was 6 May 2002 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-previews-jaguar-the-next-major-release-of",
+				"quote": "May 6, 2002"
+			}
+		]
+	},
+	"summary": "Apple previewed Mac OS X Jaguar with iChat.",
+	"devices": [],
+	"systems": [
+		"macos-10-2"
+	],
+	"highlights": [
+		{
+			"title": "iChat",
+			"description": "Instant messaging built into Mac OS X.",
+			"symbol": "message",
+			"evidence": [
+				{
+					"source": "apple-previews-ichat-instant-messaging-for-mac-o",
+					"quote": "Apple® today previewed iChat, an Apple developed AIM-compatible instant messaging client that will be included with the next"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-previews-ichat-instant-messaging-for-mac-o": {
+			"title": "Apple Previews iChat Instant Messaging for Mac OS X",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2002/05/06Apple-Previews-iChat-Instant-Messaging-for-Mac-OS-X/",
+			"checked": "2026-12-22"
+		},
+		"apple-previews-jaguar-the-next-major-release-of": {
+			"title": "Apple Previews “Jaguar,” the Next Major Release of Mac OS X",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2002/05/06Apple-Previews-Jaguar-the-Next-Major-Release-of-Mac-OS-X/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2002: Mac OS X Jaguar, iChat",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc02/",
+			"checked": "2026-12-22"
+		}
+	}
+}

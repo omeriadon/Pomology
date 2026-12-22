@@ -1,0 +1,50 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2008-04-29",
+	"title": "iMac update",
+	"format": "release",
+	"date": {
+		"value": "2008-04-29",
+		"note": "The date on Apple’s Australian release. It was 28 April 2008 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-updates-imac-2",
+				"quote": "29 April 2008"
+			}
+		]
+	},
+	"summary": "A press release updated iMac with faster processors and graphics.",
+	"devices": [
+		"imac-20-inch-early-2008",
+		"imac-24-inch-early-2008"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Faster iMac",
+			"description": "Newer processors and graphics at the same prices.",
+			"symbol": "desktopcomputer",
+			"evidence": [
+				{
+					"source": "apple-updates-imac",
+					"quote": "Apple® today updated its all-in-one iMac® line with the latest Intel Core 2 Duo processors and the most powerful graphics ever"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-imac": {
+			"title": "Apple Updates iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/04/28Apple-Updates-iMac/",
+			"checked": "2026-12-22"
+		},
+		"apple-updates-imac-2": {
+			"title": "Apple Updates iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2008/04/28Apple-Updates-iMac/",
+			"checked": "2026-12-22"
+		}
+	}
+}

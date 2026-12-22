@@ -60,24 +60,34 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-airpods/airpods-4",
 			"checked": "2026-12-18"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "ear",
-			"text": "Up to 1.5x more Active Noise Cancellation than AirPods 4 with Active Noise Cancellation"
+			"text": "Up to 1.5x more noise cancellation than AirPods 4"
 		},
 		{
 			"symbol": "speaker.wave.2",
-			"text": "Volume swipe on the stem, a first for open-ear AirPods"
+			"text": "Swipe the stem to change the volume, a first for open-ear AirPods"
 		},
 		{
-			"symbol": "battery.100",
-			"text": "Up to 5 hours with ANC and 22 hours with the case, up from 4 and 20"
+			"symbol": "battery.100percent",
+			"text": "Up to 5 hours of listening with noise cancellation, up from 4"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A lower price of A$249"
 		},
 		{
 			"symbol": "drop",
-			"text": "IP57 dust, sweat and water resistance, up from IP54"
+			"text": "IP57 dust, sweat and water resistance"
 		}
 	],
 	"specs": {
@@ -417,11 +427,10 @@
 		},
 		"findMyNetwork": {
 			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},
@@ -494,11 +503,11 @@
 				},
 				"chargingCaseLanyardLoop": {
 					"value": false,
-					"note": "Only the AirPods Pro cases have a lanyard loop.",
+					"note": "Apple names a lanyard loop only on AirPods Pro cases, and not in its description of this case.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Charging Case (USB‑C) with speaker"
 						}
 					]
 				},

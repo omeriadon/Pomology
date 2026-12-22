@@ -104,12 +104,6 @@
 			"url": "https://www.tomsguide.com/news/apple-just-discontinued-these-four-iphones-following-iphone-14-launch",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"macrumors-xmm": {
 			"title": "iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max Equipped With Intel Modems",
 			"publisher": "MacRumors",
@@ -151,12 +145,30 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"apple-14-announcement": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-22"
+		},
+		"tomsguide-11": {
+			"title": "iPhone 11 price comparison",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/phones/iphones/forget-iphone-se-snatch-the-iphone-11-for-the-obnoxiously-low-price-of-dollar49",
+			"checked": "2026-12-22"
+		},
+		"apple-11-page": {
+			"title": "iPhone 11",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200101000000/https://www.apple.com/iphone-11/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "camera",
-			"text": "A dual camera adds an all-new Ultra Wide, for four times more scene"
+			"text": "A second camera: Ultra Wide, for four times more scene"
 		},
 		{
 			"symbol": "moon",
@@ -164,15 +176,15 @@
 		},
 		{
 			"symbol": "cpu",
-			"text": "A13 Bionic, the fastest chip ever in a smartphone"
-		},
-		{
-			"symbol": "battery.100percent",
-			"text": "All-day battery life from the efficient A13 Bionic"
+			"text": "A13 Bionic chip"
 		},
 		{
 			"symbol": "paintpalette",
 			"text": "Six new colours, including purple and green"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Longer battery life"
 		}
 	],
 	"notes": "Apple dropped the 256GB model on 14 September 2021 and kept selling 64GB and 128GB until September 2022.",
@@ -899,6 +911,101 @@
 					"quote": "A2221 (other countries and regions)"
 				}
 			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple lists built-in microphones but gives no number."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‑axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -947,11 +1054,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. ProMotion arrived with iPhone 13 Pro, so earlier iPhones refresh at 60Hz.",
+					"note": "Apple gives no figure.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "tomsguide-11",
+							"quote": "Refresh rate 60Hz"
 						}
 					]
 				},
@@ -975,11 +1082,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1043,6 +1150,46 @@
 						}
 					],
 					"note": "Not from Apple. ScreenCorners reports a UIScreen corner radius of 41.5 pt for this model. This screen is 828 px wide and 414 pt wide, so 2.0x, and 326 ppi, so 41.5 × 2.0 ÷ 326 × 25.4 = 6.47 mm. Approximate: iOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 5.57,
+					"note": "Apple's drawing prints 5.57 mm from the top and one side of the housing to the active area. The other two sides follow from its printed product and active area sizes.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "5.57 TO ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 5.57,
+					"note": "Apple's drawing prints 5.57 mm from the top and one side of the housing to the active area. The other two sides follow from its printed product and active area sizes.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "5.57 TO ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 5.57,
+					"note": "Apple's drawing prints 5.57 mm from the top and one side of the housing to the active area. The other two sides follow from its printed product and active area sizes.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "5.57 TO ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 5.57,
+					"note": "Apple's drawing prints 5.57 mm from the top and one side of the housing to the active area. The other two sides follow from its printed product and active area sizes.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "5.57 TO ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}
@@ -1069,6 +1216,85 @@
 							"quote": "Dual 12MP Wide and Ultra Wide cameras"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide: ƒ/1.8 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.8, 26mm (wide), 1/2.55\", 1.4µm, dual pixel PDAF, OIS"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.4,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.8, 26mm (wide), 1/2.55\", 1.4µm, dual pixel PDAF, OIS"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Six‑element lens (Wide); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Optical image stabilization (Wide)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "100% Focus Pixels (Wide)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-11-page",
+							"quote": "4K video at 60 fps across all its cameras"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1093,6 +1319,74 @@
 							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.4, 120˚, 13mm (ultrawide), 1/3.6\""
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Six‑element lens (Wide); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Optical image stabilization (Wide)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple's list doesn't say how this camera focuses."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-11-page",
+							"quote": "4K video at 60 fps across all its cameras"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1115,6 +1409,81 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"note": "Apple says iPhone 14 was the first with autofocus on the front camera.",
+					"evidence": [
+						{
+							"source": "apple-14-announcement",
+							"quote": "Using autofocus for the first time"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1257,7 +1626,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 11 is a smartphone that was developed and marketed by Apple. It is the thirteenth gen of iPhone, succeeding the iPhone XR, and was unveiled on September 10, 2019, alongside the higher-end iPhone 11 Pro and 11 Pro Max at the Steve Jobs Theater at Apple Park in Cupertino, California, by Apple CEO Tim Cook.",
+		"text": "The iPhone 11 is a smartphone that was developed and marketed by Apple. It is the thirteenth generation of iPhone, succeeding the iPhone XR, and was unveiled on September 10, 2019, alongside the higher-end iPhone 11 Pro and 11 Pro Max at the Steve Jobs Theater at Apple Park in Cupertino, California, by Apple CEO Tim Cook.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_11",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382803122"
 	},

@@ -106,30 +106,44 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-lightning": {
+			"title": "Lightning (connector)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Lightning_(connector)",
+			"checked": "2026-12-23"
+		},
+		"news-2013-128gb": {
+			"title": "Apple Increases iPad with Retina Display to 128GB",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/01/29Apple-Increases-iPad-with-Retina-Display-to-128GB/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "A6X chip with quad-core graphics replaces A5X"
+			"text": "A6X chip, much faster than the A5X, just months after the last iPad"
 		},
 		{
 			"symbol": "cable.connector",
-			"text": "Lightning connector replaces the 30-pin dock connector"
+			"text": "Lightning replaces the 30-pin dock connector"
 		},
 		{
-			"symbol": "camera",
-			"text": "FaceTime HD camera with 1.2MP photos and 720p video, up from VGA"
-		},
-		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "LTE on more bands, and faster Wi-Fi"
+			"symbol": "video",
+			"text": "FaceTime HD front camera"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2012-10-23",
-			"note": "The date on Apple's Australian press release, which is the US date.",
+			"value": "2012-10-24",
+			"note": "The source gives the US date, 23 October 2012, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "news-2012-10",
@@ -148,7 +162,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2014-10-16",
+			"value": "2014-10-17",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 16 October 2014.",
 			"evidence": [
 				{
 					"source": "wikipedia-list",
@@ -311,25 +326,17 @@
 			"value": [
 				16,
 				32,
-				64,
-				128
+				64
 			],
+			"note": "Apple added a 128GB size on 5 February 2013.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "16GB"
+					"source": "news-2012-10",
+					"quote": "a recommended retail price of A$539 for the 16GB model, A$649 for the 32GB model and A$759 for the 64GB model"
 				},
 				{
-					"source": "apple-specs",
-					"quote": "32GB"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "64GB"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "128GB"
+					"source": "news-2013-128gb",
+					"quote": "The new 128GB versions of the fourth generation iPad will be available starting Tuesday, February 5"
 				}
 			]
 		},
@@ -347,13 +354,13 @@
 		},
 		"wirelessChip": {
 			"value": "none",
-			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
-			]
+			],
+			"note": "N1 arrived in September 2025, after this iPad."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -409,33 +416,33 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer"
 				}
-			]
+			],
+			"note": "Apple's Sensors list doesn't include a LiDAR Scanner."
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p HD video"
 				}
-			]
+			],
+			"note": "Apple's list of video features doesn't include ProRes."
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "The front camera sits on the short edge. The landscape camera arrived with iPad (10th gen).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD Camera"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"speakers": {
 			"value": "Built-In Speaker",
@@ -498,6 +505,10 @@
 				{
 					"source": "apple-specs",
 					"quote": "Lightning to USB Cable"
+				},
+				{
+					"source": "wikipedia-lightning",
+					"quote": "Most Lightning devices only support USB 2.0, which has a maximum transfer speed of 480 Mb/s"
 				}
 			]
 		},
@@ -535,13 +546,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -597,13 +608,13 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "iPad (7th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Lightning connector"
 				}
-			]
+			],
+			"note": "Apple's list of connectors has no Smart Connector."
 		},
 		"keyboards": {
 			"value": [],
@@ -668,6 +679,71 @@
 					"quote": "A1460 on the iPad (4th generation) Wi-Fi + Cellular (MM)"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			],
+			"note": "Apple's Sensors list doesn't include a barometer."
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -685,7 +761,10 @@
 					]
 				},
 				"resolution": {
-					"value": [1536, 2048],
+					"value": [
+						1536,
+						2048
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -724,13 +803,13 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include an antireflective coating."
 				},
 				"displayName": {
 					"value": "Retina",
@@ -753,43 +832,43 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad (9th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include True Tone."
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad (10th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Home"
 						}
-					]
+					],
+					"note": "Apple lists a Home button among the external buttons."
 				},
 				"fullyLaminated": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include full lamination."
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include nano-texture glass."
 				}
 			}
 		}
@@ -816,6 +895,66 @@
 							"quote": "5MP photos"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Video stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Cameras, Photos, and Video Recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
 				}
 			}
 		},
@@ -838,6 +977,51 @@
 						{
 							"source": "apple-specs",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
 						}
 					]
 				}
@@ -896,5 +1080,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPad (4th generation) (marketed as iPad with Retina display, colloquially referred to as the iPad 4) is a tablet computer developed and marketed by Apple. Compared to its predecessor, the third-generation iPad, the fourth-generation iPad maintained the Retina Display but featured new and upgraded components such as the Apple A6X chip and the Lightning connector, which was introduced on September 12, 2012. It shipped with iOS 6, which provides a platform for audio-visual media, including electronic books, periodicals, films, music, computer games, presentations and web content. Like the third-generation iPad it replaced, it was supported by five major iOS releases, in this case iOS 6, 7, 8, 9, and 10.",
+		"url": "https://en.wikipedia.org/wiki/IPad_(4th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390962262"
+	}
 }

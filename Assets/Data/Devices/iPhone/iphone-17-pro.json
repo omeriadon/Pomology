@@ -143,24 +143,32 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "square.on.square.dashed",
+			"symbol": "iphone",
 			"text": "Aluminium unibody replaces the titanium frame"
 		},
 		{
-			"symbol": "thermometer.medium",
-			"text": "A vapour chamber moves heat away from the chip"
+			"symbol": "paintpalette",
+			"text": "Bold new colours, including Cosmic Orange"
 		},
 		{
 			"symbol": "camera",
-			"text": "48MP Telephoto with 4× optical zoom and 8× optical-quality zoom"
+			"text": "48MP Telephoto with 4x optical and 8x optical-quality zoom"
 		},
 		{
 			"symbol": "person.crop.square",
 			"text": "18MP Center Stage front camera"
 		},
 		{
-			"symbol": "bolt",
-			"text": "Charges to 50% in 20 minutes"
+			"symbol": "thermometer.medium",
+			"text": "A vapour chamber keeps performance up under load"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Longer battery life, and 50% charge in 20 minutes"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 256GB"
 		}
 	],
 	"specs": {
@@ -892,6 +900,106 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built‑in stereo speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four studio-quality mics"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "18MP Center Stage camera"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -1126,6 +1234,74 @@
 							"quote": "48MP Fusion Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.78",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100% Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps, 60 fps, 100 fps (Fusion Main) or 120 fps (Fusion Main)"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "4K at 120 fps",
+					"note": "Apple names the Fusion Main camera for up to 4K at 120 fps. It also lists 1080p at up to 240 fps, without naming a lens.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p up to 240 fps and 4K Dolby Vision up to 120 fps (Fusion Main)"
+						}
+					]
 				}
 			}
 		},
@@ -1150,6 +1326,74 @@
 							"quote": "48MP Fusion Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super‑high‑resolution photos (48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super‑high‑resolution photos (48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super‑high‑resolution photos (48MP)"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super‑high‑resolution photos (48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Hybrid Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, Hybrid Focus Pixels, super‑high‑resolution photos (48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps, 60 fps, 100 fps (Fusion Main) or 120 fps (Fusion Main)"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1174,6 +1418,68 @@
 							"quote": "48MP Fusion Telephoto"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 100,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "3D Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Hybrid Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture, Hybrid Focus Pixels, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps, 60 fps, 100 fps (Fusion Main) or 120 fps (Fusion Main)"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1196,6 +1502,68 @@
 						{
 							"source": "apple-specs",
 							"quote": "18MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1288,7 +1656,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 17 Pro and iPhone 17 Pro Max are smartphones developed and marketed by Apple. Alongside the iPhone 17 and iPhone Air, they form the nineteenth gen of the iPhone, succeeding the iPhone 16 Pro and iPhone 16 Pro Max.",
+		"text": "The iPhone 17 Pro and iPhone 17 Pro Max are smartphones developed and marketed by Apple. Alongside the iPhone 17 and iPhone Air, they form the nineteenth generation of the iPhone, succeeding the iPhone 16 Pro and iPhone 16 Pro Max.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_17_Pro",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1386168872"
 	}

@@ -1,0 +1,67 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2010-01-28",
+	"name": {
+		"value": "Come see our latest creation",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Come see our latest creation"
+			}
+		]
+	},
+	"title": "The first iPad",
+	"format": "keynote",
+	"date": {
+		"value": "2010-01-28",
+		"note": "It was 27 January 2010 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-launches-ipad",
+				"quote": "January 27, 2010"
+			}
+		]
+	},
+	"summary": "Apple introduced iPad and the iBooks app and iBookstore.",
+	"devices": [
+		"ipad-1st-generation"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "iBooks and the iBookstore",
+			"description": "A new app and store for reading books on iPad.",
+			"symbol": "book",
+			"evidence": [
+				{
+					"source": "apple-launches-ipad",
+					"quote": "or flip through pages of an e-book you downloaded from Apple’s new iBookstore while listening to your music collection"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2010-01-28"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2010-01-28"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-announces-ipad/id1473854035?i=1000756343299"
+	},
+	"sources": {
+		"apple-launches-ipad": {
+			"title": "Apple Launches iPad",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Apple Event January 2010: iPad, iBookstore",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2010-01-come-see-our-latest-creation/",
+			"checked": "2026-12-22"
+		}
+	}
+}

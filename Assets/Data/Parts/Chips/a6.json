@@ -4,6 +4,7 @@
 	"id": "a6",
 	"type": "chip",
 	"name": "A6",
+	"predecessor": "a5",
 	"summary": "Apple's chip used in iPhone 5 and iPhone 5c.",
 	"sources": {
 		"apple-specs": {
@@ -17,7 +18,102 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2012/09/12Apple-Introduces-iPhone-5/",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "All Iphone Benchmarks Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a6": {
+			"title": "Apple A6",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A6",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": 1.3,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.3 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "1.3 GHz* Apple A6"
+				}
+			]
+		},
+		"process": {
+			"value": "32 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "32 nm"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 8.5,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "8.5 GB/s"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-apple-a6",
+					"quote": "dual-core CPU"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance",
+			"evidence": [
+				{
+					"source": "wiki-apple-a6",
+					"quote": "dual-core CPU"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "wiki-apple-a6",
+					"quote": "triple-core PowerVR SGX543MP3"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
+				}
+			]
+		}
+	}
 }

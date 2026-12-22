@@ -4,6 +4,7 @@
 	"id": "s6",
 	"type": "chip",
 	"name": "S6",
+	"predecessor": "s5",
 	"summary": "Apple's S6 chip for Apple Watch, with a 64-bit dual-core processor.",
 	"sources": {
 		"apple-specs": {
@@ -23,6 +24,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -41,7 +48,7 @@
 			"evidence": [
 				{
 					"source": "wiki-silicon",
-					"quote": "The dual-cores in the S6 are based on the A13 Bionic's energy-efficient 'little' Thunder cores"
+					"quote": "1.8 GHz Dual-core Thunder"
 				}
 			]
 		},
@@ -70,6 +77,30 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": null,
+			"note": "Only Wikipedia gives a speed (1.8GHz); no second source was found."
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "7 nm (TSMC N7P)"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
 				}
 			]
 		}

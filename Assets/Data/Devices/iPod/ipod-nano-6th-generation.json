@@ -33,6 +33,12 @@
 	],
 	"predecessor": "ipod-nano-5th-generation",
 	"sources": {
+		"macrumors-ipods-2010": {
+			"title": "iPod Nano and Touch In Stores Tomorrow, Early Reviews",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2010/09/07/ipod-nano-and-touch-in-stores-tomorrow-early-reviews/",
+			"checked": "2026-12-23"
+		},
 		"apple-identify": {
 			"title": "Identify your iPod model",
 			"publisher": "Apple",
@@ -68,25 +74,42 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/List_of_iPod_nanos",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"ifixit-nano6": {
+			"title": "iPod Nano 6th Generation Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/iPod+Nano+6th+Generation+Teardown/3563",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Multi-Touch screen"
+			"symbol": "hand.tap",
+			"text": "A Multi-Touch screen replaces the Click Wheel"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Built-in clip"
+			"symbol": "paperclip",
+			"text": "A tiny square design with a built-in clip"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Nearly half the size"
+			"symbol": "ruler",
+			"text": "Nearly half the size and weight"
+		},
+		{
+			"symbol": "video.slash",
+			"text": "No more camera or video playback"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2010-09-01",
+			"value": "2010-09-02",
+			"note": "Australian date. Apple announced it in the US on 1 September.",
 			"evidence": [
 				{
 					"source": "apple-nano6",
@@ -95,17 +118,18 @@
 			]
 		},
 		"released": {
-			"value": "2010-09-01",
+			"value": "2010-09-08",
+			"note": "The day it reached Apple’s US stores. Apple only said “next week” for Australia, and no Australian date was found.",
 			"evidence": [
 				{
-					"source": "apple-nano6",
-					"quote": "02 September 2010"
+					"source": "macrumors-ipods-2010",
+					"quote": "the new iPod nano and iPod Touch will be arriving in Apple retail stores tomorrow"
 				}
 			]
 		},
 		"discontinued": {
-			"value": "2012-09-12",
-			"note": "The date Apple announced its replacement.",
+			"value": "2012-09-13",
+			"note": "The day Apple announced its replacement, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-set2012",
@@ -209,7 +233,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112432",
-					"quote": "16GB"
+					"quote": "8GB 16GB"
 				}
 			]
 		},
@@ -275,6 +299,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "1.2"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod nano (6th generation)"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "ifixit-nano6",
+					"quote": "The headphone jack and button contacts are connected via a long, thin ribbon cable"
 				}
 			]
 		}
@@ -422,5 +464,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Nano (stylized and marketed as iPod nano) is a discontinued portable media player designed and formerly marketed by Apple. The first-generation model was introduced on September 7, 2005, as a replacement for the iPod Mini, using flash memory for storage. The iPod Nano went through several models, or generations, after its introduction. Apple discontinued the iPod Nano on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Nano",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390061502"
+	}
 }

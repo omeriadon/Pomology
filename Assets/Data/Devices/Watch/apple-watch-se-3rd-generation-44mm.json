@@ -114,19 +114,23 @@
 		},
 		{
 			"symbol": "bolt.fill",
-			"text": "Charges up to 2x faster than the previous gen"
-		},
-		{
-			"symbol": "cpu",
-			"text": "S10 chip, replacing the S8"
+			"text": "Charges up to twice as fast"
 		},
 		{
 			"symbol": "thermometer.medium",
 			"text": "Wrist temperature sensing"
 		},
 		{
+			"symbol": "cpu",
+			"text": "S10 chip"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "64GB of storage, double the previous gen"
+		},
+		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "5G RedCap cellular in the GPS + Cellular model"
+			"text": "5G in cellular models"
 		}
 	],
 	"specs": {
@@ -354,7 +358,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -565,7 +569,58 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 14.69, 0.01, 13.62, 0.02, 12.55, 0.04, 11.48, 0.07, 10.41, 0.14, 9.34, 0.25, 8.27, 0.44, 7.22, 0.72, 6.19, 1.12, 5.19, 1.63, 4.25, 2.26, 3.39, 2.99, 2.61, 3.82, 1.93, 4.73, 1.36, 5.7, 0.9, 6.71, 0.57, 7.76, 0.34, 8.82, 0.19, 9.89, 0.1, 10.96, 0.05, 12.03, 0.02, 13.1, 0.01, 14.17, 0.0, 15.24, 0.0],
+			"value": [
+				0.0,
+				14.69,
+				0.01,
+				13.62,
+				0.02,
+				12.55,
+				0.04,
+				11.48,
+				0.07,
+				10.41,
+				0.14,
+				9.34,
+				0.25,
+				8.27,
+				0.44,
+				7.22,
+				0.72,
+				6.19,
+				1.12,
+				5.19,
+				1.63,
+				4.25,
+				2.26,
+				3.39,
+				2.99,
+				2.61,
+				3.82,
+				1.93,
+				4.73,
+				1.36,
+				5.7,
+				0.9,
+				6.71,
+				0.57,
+				7.76,
+				0.34,
+				8.82,
+				0.19,
+				9.89,
+				0.1,
+				10.96,
+				0.05,
+				12.03,
+				0.02,
+				13.1,
+				0.01,
+				14.17,
+				0.0,
+				15.24,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -582,6 +637,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1 m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -660,11 +742,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina display with OLED and LTPO"
 						}
 					]
 				},
@@ -685,6 +767,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 34 pt for this model, read from the Xcode Simulator. Its screen is 368 px and 184 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 34 × 2 ÷ 326 × 25.4 = 5.3 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 37.84 × 44.08 mm and the display active area 28.71 × 34.95 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

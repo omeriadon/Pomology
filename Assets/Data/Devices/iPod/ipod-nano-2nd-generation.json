@@ -70,25 +70,36 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_classic",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Aluminium body"
+			"symbol": "paintpalette",
+			"text": "A new aluminium body in five colours"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "24 hours of battery"
+			"symbol": "battery.100percent",
+			"text": "Up to 24 hours of battery life, up from 14"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Five colours"
+			"symbol": "internaldrive",
+			"text": "Twice the storage for the same price, with up to 8GB"
+		},
+		{
+			"symbol": "sun.max",
+			"text": "A brighter display"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2006-09-12",
+			"value": "2006-09-13",
+			"note": "The source gives the US date, 12 September 2006, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano2",
@@ -97,7 +108,8 @@
 			]
 		},
 		"released": {
-			"value": "2006-09-12",
+			"value": "2006-09-13",
+			"note": "The source gives the US date, 12 September 2006, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano2",
@@ -106,8 +118,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2007-09-05",
-			"note": "The date Apple announced its replacement.",
+			"value": "2007-09-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 September 2007.",
 			"evidence": [
 				{
 					"source": "apple-nano3",
@@ -216,6 +228,14 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112309",
+					"quote": "2GB (500 songs)"
+				},
+				{
+					"source": "apple-specs-112309",
+					"quote": "4GB (1,000 songs)"
+				},
+				{
+					"source": "apple-specs-112309",
 					"quote": "8GB (2,000 songs)"
 				}
 			]
@@ -282,6 +302,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "1.1.3"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod nano (2nd generation)"
 				}
 			]
 		}
@@ -403,7 +441,19 @@
 					"source": "apple-identify",
 					"quote": "Navigation: Multi-Touch display"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#2D3035",
+				"highlight": "#585B62",
+				"shadow": "#1F2024",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Nano (stylized and marketed as iPod nano) is a discontinued portable media player designed and formerly marketed by Apple. The first-generation model was introduced on September 7, 2005, as a replacement for the iPod Mini, using flash memory for storage. The iPod Nano went through several models, or generations, after its introduction. Apple discontinued the iPod Nano on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Nano",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390061502"
+	}
 }

@@ -1,0 +1,97 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magsafe-charger-2024-2m",
+	"type": "magsafe",
+	"name": "MagSafe Charger (2 m, 2024)",
+	"summary": "The 2-metre MagSafe charger that is certified for Qi2 25W.",
+	"sources": {
+		"apple-news-24": {
+			"title": "Apple introduces iPhone 16 and iPhone 16 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "MagSafe Charger (2m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/chg1%2C1-2m.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2024-09-10",
+			"evidence": [
+				{
+					"source": "apple-news-24",
+					"quote": "10 September 2024"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2024-09-11",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2024-09-11\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 89
+			},
+			"evidence": [
+				{
+					"source": "apple-news-24",
+					"quote": "2-metre length for A$89"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3250"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3250\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "apple-news-24",
+					"quote": "MagSafe Charger"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(2m)"
+				}
+			]
+		},
+		"wirelessOutput": {
+			"value": 25,
+			"evidence": [
+				{
+					"source": "apple-news-24",
+					"quote": "faster wireless charging up to 25W"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/MagSafe/MagSafe Charger (2 m, 2024)/Product"
+		}
+	]
+}

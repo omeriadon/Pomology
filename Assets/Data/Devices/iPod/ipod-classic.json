@@ -58,26 +58,43 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod classic specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-classic-6th-generation-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "All-metal case"
+			"symbol": "internaldrive",
+			"text": "80GB or 160GB, for up to 40,000 songs"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Up to 160GB"
+			"symbol": "iphone.rear.camera",
+			"text": "An all-metal case"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Cover Flow"
+			"symbol": "square.stack",
+			"text": "A new interface with Cover Flow"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 30 hours of music, or 40 on the 160GB model"
 		}
 	],
 	"notes": "Also sold as 120GB (2008) and 160GB (2009). Sizes are the 80GB model's.",
 	"specs": {
 		"announced": {
-			"value": "2007-09-05",
+			"value": "2007-09-06",
+			"note": "The source gives the US date, 5 September 2007, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-classic",
@@ -86,7 +103,8 @@
 			]
 		},
 		"released": {
-			"value": "2007-09-05",
+			"value": "2007-09-06",
+			"note": "The source gives the US date, 5 September 2007, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-classic",
@@ -95,8 +113,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2014-09-09",
-			"note": "The US date.",
+			"value": "2014-09-10",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 9 September 2014.",
 			"evidence": [
 				{
 					"source": "wiki-ipod",
@@ -204,7 +222,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112478",
-					"quote": "160GB"
+					"quote": "80GB or 160GB hard drive"
 				}
 			]
 		},
@@ -279,6 +297,10 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "64 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 64 MB"
 				}
 			]
 		},
@@ -288,6 +310,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "2.0.5"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod classic (160 GB)"
 				}
 			]
 		}
@@ -367,5 +407,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

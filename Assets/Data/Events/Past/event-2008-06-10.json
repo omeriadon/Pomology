@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2008-06-10",
+	"name": {
+		"value": "WWDC 2008",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2008: iPhone 3G and the App Store",
+	"format": "keynote",
+	"date": {
+		"value": "2008-06-10",
+		"note": "It was 9 June 2008 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-the-new-iphone-3g",
+				"quote": "June 9, 2008"
+			}
+		]
+	},
+	"summary": "Apple introduced iPhone 3G and MobileMe and previewed Mac OS X Snow Leopard.",
+	"devices": [
+		"iphone-3g"
+	],
+	"systems": [
+		"macos-10-6"
+	],
+	"highlights": [
+		{
+			"title": "MobileMe",
+			"description": "Push email, contacts and calendars through the internet.",
+			"symbol": "envelope",
+			"evidence": [
+				{
+					"source": "apple-introduces-mobileme-internet-service",
+					"quote": "Apple® today introduced MobileMe™, a new Internet service that delivers push email, push contacts and push calendars from the"
+				}
+			]
+		},
+		{
+			"title": "3G and GPS on iPhone",
+			"description": "Faster mobile data and location with iPhone 3G.",
+			"symbol": "location",
+			"evidence": [
+				{
+					"source": "apple-introduces-the-new-iphone-3g",
+					"quote": "Apple® today introduced the new iPhone™ 3G, combining all the revolutionary features of iPhone with 3G networking that is twice"
+				}
+			]
+		}
+	],
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc08-keynote/id1473854035?i=1000756340099"
+	},
+	"sources": {
+		"apple-introduces-mobileme-internet-service": {
+			"title": "Apple Introduces MobileMe Internet Service",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/06/09Apple-Introduces-MobileMe-Internet-Service/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-the-new-iphone-3g": {
+			"title": "Apple Introduces the New iPhone 3G",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/06/09Apple-Introduces-the-New-iPhone-3G/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2008: iPhone 3G, Mac OS X Snow Leopard (Preview), MobileMe",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc08/",
+			"checked": "2026-12-22"
+		}
+	}
+}

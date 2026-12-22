@@ -42,6 +42,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Mini A17 Pro 7Th Gen 2024 A2993 Wifi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-mini-a17-pro-7th-gen-2024-a2993-wifi-only-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -129,6 +141,30 @@
 				{
 					"source": "apple-announcement",
 					"quote": "a new USB controller enables USB 3 speeds"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.78,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.78 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 3.78 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 51.2,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "51.2 GB/s"
 				}
 			]
 		}

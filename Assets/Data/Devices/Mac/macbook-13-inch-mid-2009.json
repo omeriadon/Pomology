@@ -60,17 +60,41 @@
 			"url": "https://everymac.com/systems/apple/macbook/faq/macbook-battery-life.html",
 			"checked": "2026-12-22"
 		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
 			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
+			"url": "https://support.apple.com/en-au/121115",
 			"checked": "2026-12-22"
 		},
-		"notebookcheck-mb-07": {
-			"title": "Review Apple MacBook 13 Core 2 Duo Notebook",
-			"publisher": "Notebookcheck",
-			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-13-Core-2-Duo-Notebook.2641.0.html",
+		"appledb-device": {
+			"title": "MacBook (13-inch, Mid 2009) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBook5%2C2-Mid-2009.json",
 			"checked": "2026-12-22"
+		},
+		"everymac-intro": {
+			"title": "All Apple MacBook Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook/index-macbook.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook (13-inch, Mid 2009) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook/specs/macbook-core-2-duo-2.13-white-13-mid-2009-nvidia-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-camera": {
+			"title": "MacBook (2006–2012)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_(2006%E2%80%932012)",
+			"checked": "2026-12-23"
+		},
+		"apple-macbook-2006-side-image": {
+			"title": "Apple image of the MacBook’s ports (2006)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20060614100022/http://images.apple.com/macbook/images/designports20060516.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -85,8 +109,8 @@
 			"note": "US date; Apple’s Australian announcement isn’t online.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2009-05-27"
+					"source": "everymac-intro",
+					"quote": "Intro. May 27, 2009"
 				}
 			]
 		},
@@ -94,16 +118,17 @@
 			"value": "2009-05-27",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2009-05-27"
 				}
 			]
 		},
 		"discontinued": {
-			"value": "2009-10-20",
+			"value": "2009-10-21",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 20 October 2009.",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2009-10-20"
 				}
 			]
@@ -184,31 +209,31 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s tech specs list no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Solid-state scrolling trackpad for precise cursor control; supports two-finger scrolling, tap, double-tap, and drag capabilities"
 				}
 			]
 		},
 		"backlitKeyboard": {
 			"value": false,
-			"note": "Only the aluminium and Pro laptops had a backlit keyboard then. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the keyboard without backlighting.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in full-size keyboard with 78 (U.S.) or 79 (ISO) keys, including 12 function keys and 4 arrow keys (inverted “T” arrangement)"
 				}
 			]
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists this trackpad, with no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Solid-state scrolling trackpad for precise cursor control; supports two-finger scrolling, tap, double-tap, and drag capabilities"
 				}
 			]
 		},
@@ -252,51 +277,132 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 247,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 247"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 384,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 384"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 282,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 282"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 485,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 485"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1354,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 1354"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2226,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 2226"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1259,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 1259"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2192,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2192"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2940,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 2940"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in AirPort Extreme Wi-Fi wireless networking"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Combined optical digital input/analog line in (minijack)"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
@@ -449,6 +555,35 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8x slot-loading SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 400"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "FireWire 400 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini-DVI port"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [
 				"Gigabit Ethernet"
@@ -462,11 +597,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.5",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version Apple’s tech specs list with this Mac.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X v10.5 Leopard"
 				}
 			]
 		},
@@ -558,14 +693,8 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": 180,
-					"note": "Apple publishes no figure. This is Notebookcheck's measured average for a model with the same display size and body.",
-					"evidence": [
-						{
-							"source": "notebookcheck-mb-07",
-							"quote": "Average: 179.5 cd/m²"
-						}
-					]
+					"value": null,
+					"note": "Apple gives no figure, and the only measurement found is Notebookcheck’s review of the Late 2006 model."
 				},
 				"antireflective": {
 					"value": true,
@@ -579,11 +708,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) glossy widescreen TFT display with support for millions of colors"
 						}
 					]
 				},
@@ -615,25 +744,19 @@
 				},
 				"megapixels": {
 					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480 0.3 MP)"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "480p",
-					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480 0.3 MP)"
 						}
 					]
 				}
@@ -667,6 +790,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "800MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "800MHz DDR2 SDRAM"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						160
@@ -688,6 +820,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "160GB 5400-rpm Serial ATA hard disk drive; optional 250GB, 320GB, or 500GB 5400-rpm drive4"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR2 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of DDR2 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR2 SDRAM shared with main memory"
 						}
 					]
 				},
@@ -725,6 +888,16 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 15.7, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s view of the 2006 model, scaled by the published depth. This model has the same enclosure and row of ports." },
+		{ "part": "ethernet-port", "face": "left", "y": 33.0, "height": 12.5, "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "port", "face": "left", "y": 49.7, "height": 12, "label": "Mini-DVI", "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "port", "face": "left", "y": 66.2, "height": 12, "label": "FireWire 400", "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 83.2, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 100.6, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 115.3, "height": 4.5, "label": "Audio in", "source": "apple-macbook-2006-side-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 128.0, "height": 4.5, "source": "apple-macbook-2006-side-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "white",
@@ -733,15 +906,27 @@
 			"back": "Polycarbonate",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "White"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "recyclable polycarbonate enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E4E8EB",
+				"highlight": "#E8E9EC",
+				"shadow": "#E3E7E9",
+				"material": "plastic",
+				"treatment": "glossy"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The MacBook is a line of Mac laptops sold by Apple between May 2006 and February 2012. It replaced the iBook series of notebooks as a part of Apple's transition from PowerPC to Intel processors. Positioned as the low end of the MacBook family, below the premium ultra-portable MacBook Air and the performance-oriented MacBook Pro, the MacBook was aimed at the consumer and education markets. It became the best-selling Mac in Apple's history. For five months in 2008, it was the best-selling laptop of any brand in US retail stores.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_(2006–2012)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391485820"
+	},
 	"predecessor": "macbook-13-inch-early-2009"
 }

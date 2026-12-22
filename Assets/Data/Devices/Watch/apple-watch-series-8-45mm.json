@@ -163,20 +163,26 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/Watch6,15.json",
 			"checked": "2026-12-22"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "thermometer.medium",
-			"text": "A temperature sensor, for wrist temperature tracking and retrospective ovulation estimates"
+			"text": "Temperature sensor, with retrospective ovulation estimates"
 		},
 		{
-			"symbol": "car.fill",
+			"symbol": "car.side.rear.and.collision.and.car.side.front",
 			"text": "Crash Detection"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Low Power Mode, for up to 36 hours with an iPhone nearby"
+			"text": "Low Power Mode, for up to 36 hours of battery life"
 		}
 	],
 	"specs": {
@@ -373,11 +379,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -415,7 +421,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -624,7 +630,48 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 15.46, 0.01, 14.08, 0.03, 12.7, 0.07, 11.32, 0.15, 9.94, 0.31, 8.57, 0.59, 7.22, 1.03, 5.92, 1.65, 4.69, 2.45, 3.57, 3.42, 2.58, 4.52, 1.76, 5.73, 1.11, 7.03, 0.64, 8.38, 0.34, 9.74, 0.17, 11.12, 0.07, 12.5, 0.03, 13.88, 0.01, 15.26, 0.0],
+			"value": [
+				0.0,
+				15.46,
+				0.01,
+				14.08,
+				0.03,
+				12.7,
+				0.07,
+				11.32,
+				0.15,
+				9.94,
+				0.31,
+				8.57,
+				0.59,
+				7.22,
+				1.03,
+				5.92,
+				1.65,
+				4.69,
+				2.45,
+				3.57,
+				3.42,
+				2.58,
+				4.52,
+				1.76,
+				5.73,
+				1.11,
+				7.03,
+				0.64,
+				8.38,
+				0.34,
+				9.74,
+				0.17,
+				11.12,
+				0.07,
+				12.5,
+				0.03,
+				13.88,
+				0.01,
+				15.26,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -641,6 +688,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "USB-C magnetic fast charging cable"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High dynamic range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -711,16 +785,47 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina LTPO OLED display"
 						}
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 12.03, 0.01, 10.57, 0.03, 9.11, 0.08, 7.65, 0.19, 6.19, 0.43, 4.75, 0.93, 3.38, 1.75, 2.18, 2.85, 1.23, 4.17, 0.6, 5.59, 0.27, 7.04, 0.11, 8.5, 0.04, 9.96, 0.01, 11.42, 0.0],
+					"value": [
+						0.0,
+						12.03,
+						0.01,
+						10.57,
+						0.03,
+						9.11,
+						0.08,
+						7.65,
+						0.19,
+						6.19,
+						0.43,
+						4.75,
+						0.93,
+						3.38,
+						1.75,
+						2.18,
+						2.85,
+						1.23,
+						4.17,
+						0.6,
+						5.59,
+						0.27,
+						7.04,
+						0.11,
+						8.5,
+						0.04,
+						9.96,
+						0.01,
+						11.42,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -746,6 +851,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 42.5 pt for this model, read from the Xcode Simulator. Its screen is 396 px and 198 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 42.5 × 2 ÷ 326 × 25.4 = 6.62 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

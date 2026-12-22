@@ -121,24 +121,42 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iPad2,5.json",
 			"checked": "2026-12-19"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-lightning": {
+			"title": "Lightning (connector)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Lightning_(connector)",
+			"checked": "2026-12-23"
+		},
+		"apple-guidelines-2020": {
+			"title": "Accessory Design Guidelines for Apple Devices, 16 October 2020 (from Apple)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "ipad",
-			"text": "A smaller iPad, with a 7.9-inch Multi-Touch display"
+			"text": "Apple's first smaller iPad, with a 7.9-inch display"
 		},
 		{
-			"symbol": "arrow.down.right.and.arrow.up.left",
-			"text": "7.2 mm thin and 308 grams"
+			"symbol": "ruler",
+			"text": "Just 7.2mm thin and 308g"
+		},
+		{
+			"symbol": "camera",
+			"text": "5MP rear camera and FaceTime HD front camera"
 		},
 		{
 			"symbol": "cpu",
 			"text": "Dual-core A5 chip"
-		},
-		{
-			"symbol": "camera",
-			"text": "5MP iSight camera and FaceTime HD camera"
 		},
 		{
 			"symbol": "cable.connector",
@@ -147,8 +165,8 @@
 	],
 	"specs": {
 		"announced": {
-			"value": "2012-10-23",
-			"note": "The date on Apple's Australian press release, which is the US date.",
+			"value": "2012-10-24",
+			"note": "The source gives the US date, 23 October 2012, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "news-2012-10",
@@ -348,13 +366,13 @@
 		},
 		"wirelessChip": {
 			"value": "none",
-			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
-			]
+			],
+			"note": "N1 arrived in September 2025, after this iPad."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -410,33 +428,33 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer"
 				}
-			]
+			],
+			"note": "Apple's Sensors list doesn't include a LiDAR Scanner."
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p HD video"
 				}
-			]
+			],
+			"note": "Apple's list of video features doesn't include ProRes."
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD Camera"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"speakers": {
 			"value": "Built-In Speaker",
@@ -500,6 +518,10 @@
 				{
 					"source": "apple-specs",
 					"quote": "Lightning to USB Cable"
+				},
+				{
+					"source": "wikipedia-lightning",
+					"quote": "Most Lightning devices only support USB 2.0, which has a maximum transfer speed of 480 Mb/s"
 				}
 			]
 		},
@@ -537,13 +559,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -599,13 +621,13 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Lightning connector"
 				}
-			]
+			],
+			"note": "Apple's list of connectors has no Smart Connector."
 		},
 		"keyboards": {
 			"value": [],
@@ -692,6 +714,71 @@
 					"quote": "Volume up/down"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			],
+			"note": "Apple's Sensors list doesn't include a barometer."
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -751,13 +838,13 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPad mini 4 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include an antireflective coating."
 				},
 				"wideColour": {
 					"value": "sRGB",
@@ -771,43 +858,83 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad mini (5th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include True Tone."
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad mini (6th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Home"
 						}
-					]
+					],
+					"note": "Apple lists a Home button among the external buttons."
 				},
 				"fullyLaminated": {
 					"value": false,
-					"note": "iPad mini 4 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include full lamination."
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include nano-texture glass."
+				},
+				"bezelRight": {
+					"value": 6.7,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "6.7"
+						}
+					],
+					"note": "The drawing prints 6.7 mm for this side. Drawing 40.92, iPad mini with Wi-Fi, on page 252 of the guidelines."
+				},
+				"bezelLeft": {
+					"value": 6.7,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "6.7"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 134.70 mm, less the active area's 121.30 mm and the opposite side's 6.70 mm, all from the same drawing. Drawing 40.92, iPad mini with Wi-Fi, on page 252 of the guidelines."
+				},
+				"bezelBottom": {
+					"value": 19.4,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "19.4"
+						}
+					],
+					"note": "The drawing prints 19.4 mm for this side. Drawing 40.92, iPad mini with Wi-Fi, on page 252 of the guidelines."
+				},
+				"bezelTop": {
+					"value": 19.5,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "19.4"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 200.10 mm, less the active area's 161.20 mm and the opposite side's 19.40 mm, all from the same drawing. Drawing 40.92, iPad mini with Wi-Fi, on page 252 of the guidelines."
 				}
 			}
 		}
@@ -834,6 +961,66 @@
 							"quote": "5MP photos"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Video stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Cameras, Photos, and Video Recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
 				}
 			}
 		},
@@ -856,6 +1043,51 @@
 						{
 							"source": "apple-specs",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video"
 						}
 					]
 				}
@@ -942,5 +1174,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPad Mini (stylized as iPad mini), known retrospectively as the iPad Mini 1, is the first generation of the mini tablet computer developed and marketed by Apple Inc. It was announced on October 23, 2012, as the fourth major product in the iPad line and the first of the iPad Mini line. It features a reduced screen size of 7.9 inches (20 cm), compared to the 9.7-inch (25 cm) display on standard iPads at that time.",
+		"url": "https://en.wikipedia.org/wiki/IPad_Mini_(1st_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392099102"
+	}
 }

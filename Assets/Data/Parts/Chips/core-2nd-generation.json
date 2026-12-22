@@ -4,6 +4,7 @@
 	"id": "core-2nd-generation",
 	"type": "chip",
 	"name": "Intel Core (2nd gen)",
+	"predecessor": "core-1st-generation",
 	"summary": "Intel's second-gen Core processors.",
 	"sources": {
 		"apple-mac-mini-mid-2011": {
@@ -59,9 +60,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112569",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Sandy Bridge",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Sandy_Bridge",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "32 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "504M to 2.27B 32nm"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "2-3ghz-dual-core-i5",
@@ -75,6 +92,19 @@
 							"quote": "2.3GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.3,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2011",
+							"quote": "2.3GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -90,6 +120,19 @@
 							"quote": "2.5GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2011",
+							"quote": "2.5GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -105,6 +148,19 @@
 							"quote": "1.6GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-mid-2011",
+							"quote": "1.6GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -120,6 +176,19 @@
 							"quote": "1.7GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.7,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-mid-2011",
+							"quote": "1.7GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -135,6 +204,19 @@
 							"quote": "2.0GHz or 2.2GHz quad-core Intel Core i7 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-early-2011",
+							"quote": "2.0GHz or 2.2GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -150,6 +232,19 @@
 							"quote": "2.2GHz quad-core Intel Core i7 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-early-2011",
+							"quote": "2.2GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -165,6 +260,19 @@
 							"quote": "2.4GHz quad-core Intel Core i7 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2011",
+							"quote": "2.4GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -180,6 +288,19 @@
 							"quote": "2.7GHz dual-core Intel Core i7 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.7,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-early-2011",
+							"quote": "2.7GHz dual-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -195,6 +316,19 @@
 							"quote": "2.4GHz dual-core Intel Core i5 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2011",
+							"quote": "2.4GHz dual-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -210,6 +344,19 @@
 							"quote": "2.8GHz dual-core Intel Core i7 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2011",
+							"quote": "2.8GHz dual-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -225,6 +372,19 @@
 							"quote": "2.5GHz quad-core Intel Core i5 with 6MB"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-mid-2011",
+							"quote": "2.5GHz quad-core Intel Core i5 with 6MB"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -240,6 +400,19 @@
 							"quote": "2.7GHz quad-core Intel Core i5 with 6MB"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.7,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-mid-2011",
+							"quote": "2.7GHz quad-core Intel Core i5 with 6MB"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		},
@@ -255,6 +428,19 @@
 							"quote": "3.1GHz quad-core Intel Core i5 with 6MB"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.1,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-mid-2011",
+							"quote": "3.1GHz quad-core Intel Core i5 with 6MB"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
 				}
 			}
 		}

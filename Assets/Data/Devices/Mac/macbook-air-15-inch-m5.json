@@ -25,12 +25,6 @@
 	],
 	"predecessor": "macbook-air-15-inch-m4",
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,4",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,4",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24679174",
 			"publisher": "Geekbench",
@@ -41,12 +35,6 @@
 			"title": "Geekbench 5 result 24528166",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24528166",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,4",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,4",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -120,24 +108,66 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-15-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"techdrifting": {
+			"title": "M5 MacBook Air (2026) review",
+			"publisher": "Tech Drifting",
+			"url": "https://techdrifting.com/articles/m5-macbook-air-2026-review",
+			"checked": "2026-12-22"
+		},
+		"wiki-mba-as": {
+			"title": "MacBook Air (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air 15 (M5)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-15-M5.1256277.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-mba15-front-image": {
+			"title": "MacBook Air 15-inch front image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_hero__gkshp5bw2f6m_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mba15-left-image": {
+			"title": "MacBook Air 15-inch left side image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_charging_left__fb51g30d7n2a_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mba15-right-image": {
+			"title": "MacBook Air 15-inch right side image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_charging_right__fxkv7cqads2m_large_2x.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "M5 features a faster CPU and a next-gen GPU, with a Neural Accelerator in each core"
-		},
-		{
 			"symbol": "internaldrive",
-			"text": "512GB of storage as standard, double the previous gen, and up to 4TB"
+			"text": "512GB of storage as standard, double before"
 		},
 		{
-			"symbol": "memorychip",
-			"text": "Unified memory bandwidth rises to 153GB/s, 28 per cent more than M4"
+			"symbol": "cpu",
+			"text": "M5 chip with a Neural Accelerator in each GPU core"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Apple's N1 chip adds Wi-Fi 7 and Bluetooth 6"
+			"text": "Apple's N1 chip adds Wi-Fi 7"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A higher starting price of A$2,199"
 		}
 	],
 	"specs": {
@@ -729,11 +759,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2880 x 1864 pixel 224 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -785,21 +815,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "everymac-15",
+							"quote": "there is a \"notch\" at the top of the display that holds the webcam and related sensors"
 						}
 					]
 				}
@@ -936,9 +965,42 @@
 							"quote": "70W USB‑C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "techdrifting",
+							"quote": "using LPDDR5X-9600 unified memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 170.2, "y": 112.4, "width": 326.2, "height": 211.1, "source": "apple-mba15-front-image", "estimated": true, "note": "Measured on Apple’s current images of the 15-inch MacBook Air." },
+		{ "part": "notch", "face": "front", "x": 170.2, "y": 9.0, "width": 33.4, "height": 4.4, "source": "apple-mba15-front-image", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 170.2, "y": 6.4, "width": 2.6, "height": 2.6, "source": "apple-mba15-front-image", "estimated": true },
+		{ "part": "magsafe-port", "face": "left", "y": 33.3, "height": 17.6, "source": "apple-mba15-left-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." },
+		{ "part": "thunderbolt-port", "face": "left", "y": 52.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 67.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 25.6, "height": 3.9, "source": "apple-mba15-right-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." }
 	],
 	"finishes": [
 		{

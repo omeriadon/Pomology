@@ -147,6 +147,23 @@
 					"source": "wf",
 					"quote": "28 October 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw exposing sensitive information on the Lock Screen",
+					"symbol": "lock.open",
+					"source": "apple-security-121566"
+				},
+				{
+					"text": "Fixes a flaw where an image could disclose memory",
+					"symbol": "photo",
+					"source": "apple-security-121566"
+				},
+				{
+					"text": "Fixes Apple Music songs and videos failing to play",
+					"symbol": "music.note",
+					"source": "rn-visionos-2-1"
+				}
 			]
 		},
 		{
@@ -163,6 +180,13 @@
 					"source": "wf",
 					"quote": "19 November 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes exploited JavaScriptCore and WebKit flaws",
+					"symbol": "safari",
+					"source": "apple-security-121755"
+				}
 			]
 		}
 	],
@@ -178,6 +202,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/Apple_Vision/2.x",
 			"checked": "2026-12-18"
+		},
+		"apple-security-121566": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121566",
+			"checked": "2026-12-23"
+		},
+		"apple-security-121755": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121755",
+			"checked": "2026-12-23"
+		},
+		"rn-visionos-2-1": {
+			"title": "visionOS 2.1 Release Notes",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/documentation/visionos-release-notes/visionos-2_1-release-notes",
+			"checked": "2026-12-23"
 		}
 	}
 }

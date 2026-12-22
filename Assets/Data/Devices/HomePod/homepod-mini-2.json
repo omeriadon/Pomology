@@ -33,6 +33,12 @@
 		}
 	],
 	"sources": {
+		"apple-atmos": {
+			"title": "Play audio in Dolby Atmos or surround sound on your Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/102218",
+			"checked": "2026-12-23"
+		},
 		"apple-specs": {
 			"title": "HomePod mini 2 - Technical Specifications",
 			"publisher": "Apple",
@@ -75,12 +81,6 @@
 			"url": "https://www.macrumors.com/roundup/homepod-mini",
 			"checked": "2026-12-15"
 		},
-		"apple-overview": {
-			"title": "HomePod mini 2",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/homepod-mini-2",
-			"checked": "2026-12-15"
-		},
 		"apple-buy-homepod-mini": {
 			"title": "Buy HomePod mini 2",
 			"publisher": "Apple",
@@ -90,20 +90,24 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "S10 chip replaces the S5 for computational audio"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 6 replace Wi-Fi 4 and Bluetooth 5"
-		},
-		{
 			"symbol": "speaker.wave.3",
 			"text": "Four-speaker surround sound with Apple TV 4K"
 		},
 		{
+			"symbol": "cpu",
+			"text": "S10 chip, replacing the S5"
+		},
+		{
 			"symbol": "paintpalette",
-			"text": "Five new colours, with Sound Glow on top"
+			"text": "New colours, with Sound Glow on top"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A higher price of A$229"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E"
 		}
 	],
 	"notes": "Apple's comparison chart lists no Spatial Audio and no Room sensing for this model.",
@@ -331,12 +335,12 @@
 			]
 		},
 		"dolbyAtmos": {
-			"value": false,
-			"note": "Apple lists Spatial Audio, which Dolby Atmos plays through, as not available.",
+			"value": true,
+			"note": "Only as four HomePod mini 2 speakers, or two behind two HomePod (2nd generation), with Apple TV 4K. Apple's product page says the speaker has no Spatial Audio.",
 			"evidence": [
 				{
-					"source": "apple-overview",
-					"quote": "Spatial Audio not applicable"
+					"source": "apple-atmos",
+					"quote": "Four HomePod mini 2 speakers set up for home theater audio"
 				}
 			]
 		},

@@ -24,12 +24,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for iPad14,10",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad14,10",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19340771",
 			"publisher": "Geekbench",
@@ -151,20 +145,20 @@
 			"text": "A 13-inch iPad Air joins the 11-inch model for the first time"
 		},
 		{
-			"symbol": "cpu",
-			"text": "M2 replaces M1, with a faster CPU, GPU and Neural Engine"
-		},
-		{
-			"symbol": "camera",
-			"text": "The front camera moves to the landscape edge and gains Centre Stage"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Faster Wi-Fi, with Wi-Fi 6E, and 5G on cellular models"
+			"symbol": "video",
+			"text": "The front camera moves to the landscape edge"
 		},
 		{
 			"symbol": "pencil",
-			"text": "Support for Apple Pencil Pro"
+			"text": "Supports Apple Pencil Pro, with hover"
+		},
+		{
+			"symbol": "cpu",
+			"text": "M2 chip"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage starts at 128GB"
 		}
 	],
 	"specs": {
@@ -618,13 +612,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Air 13-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -759,7 +753,20 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0, 18.71, 0.05, 13.13, 1.53, 6.76, 6.76, 1.53, 12.88, 0.07, 18.71, 0],
+			"value": [
+				0,
+				18.71,
+				0.05,
+				13.13,
+				1.53,
+				6.76,
+				6.76,
+				1.53,
+				12.88,
+				0.07,
+				18.71,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -767,6 +774,71 @@
 				}
 			],
 			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‐axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -806,11 +878,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -974,6 +1045,65 @@
 							"quote": "12MP Wide camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -996,6 +1126,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "Landscape 12MP Ultra Wide front camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.0",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.0 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1106,7 +1286,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The sixth-gen iPad Air (commonly known as the iPad Air 6 or iPad Air (M2)) is a tablet computer developed and marketed by Apple Inc. It was announced by Apple on May 7, 2024, with pre-orders starting the same day, and was released on May 15, 2024. It succeeds the iPad Air (5th gen) and is available in four colors: Blue, Purple, Space Gray, and Starlight. The iPad Air (M2) is the first iPad Air to include a 13-inch model alongside the existing 11-inch model.",
+		"text": "The sixth-generation iPad Air (commonly known as the iPad Air 6 or iPad Air (M2)) is a tablet computer developed and marketed by Apple Inc. It was announced by Apple on May 7, 2024, with pre-orders starting the same day, and was released on May 15, 2024. It succeeds the iPad Air (5th generation) and is available in four colors: Blue, Purple, Space Gray, and Starlight. The iPad Air (M2) is the first iPad Air to include a 13-inch model alongside the existing 11-inch model.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Air_(M2)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382946345"
 	}

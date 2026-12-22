@@ -1,0 +1,81 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2003-06-24",
+	"name": {
+		"value": "WWDC 2003",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2003: Power Mac G5 and Panther",
+	"format": "keynote",
+	"date": {
+		"value": "2003-06-24",
+		"note": "It was 23 June 2003 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-unleashes-the-worlds-fastest-personal-comp",
+				"quote": "June 23, 2003"
+			}
+		]
+	},
+	"summary": "Apple unveiled the Power Mac G5, previewed Mac OS X Panther and introduced iSight.",
+	"devices": [],
+	"systems": [
+		"macos-10-3"
+	],
+	"highlights": [
+		{
+			"title": "Power Mac G5",
+			"description": "A 64-bit desktop computer.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "apple-unleashes-the-worlds-fastest-personal-comp",
+					"quote": "Apple® today unleashed the world’s fastest* personal computer—the Power Mac® G5—featuring the world’s first 64-bit desktop"
+				}
+			]
+		},
+		{
+			"title": "iSight and iChat AV",
+			"description": "A camera and video conferencing software.",
+			"symbol": "web.camera",
+			"evidence": [
+				{
+					"source": "apple-introduces-ichat-av-and-isight",
+					"quote": "Apple® today introduced a major breakthrough in video conferencing—the iChat™ AV software application and the iSight™ digital"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2003-06-24"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2003-06-24"
+	},
+	"sources": {
+		"apple-unleashes-the-worlds-fastest-personal-comp": {
+			"title": "Apple Unleashes the World’s Fastest Personal Computer—the Power Mac G5",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2003/06/23Apple-Unleashes-the-Worlds-Fastest-Personal-Computer-the-Power-Mac-G5/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-ichat-av-and-isight": {
+			"title": "Apple Introduces iChat AV and iSight",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2003/06/23Apple-Introduces-iChat-AV-and-iSight/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2003: Power Mac G5, PowerPC G5, Mac OS X Panther",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc03/",
+			"checked": "2026-12-22"
+		}
+	}
+}

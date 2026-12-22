@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-67w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 67W USB-C Power Adapter",
+	"summary": "The USB-C adaptor supplied with 14-inch MacBook Pro from 2021.",
+	"sources": {
+		"appledb": {
+			"title": "67W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/67W%20USB-C%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "67W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20211019140259/https://www.apple.com/au/shop/product/MKU63X/A/67w-usb-c-power-adapter",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 89
+			},
+			"note": "Price on Apple's Australian store in October 2021, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "67W USB-C Power Adapter A$89.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2518"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2518\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 67,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "67W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 67W USB-C Power Adapter/Product"
+		}
+	]
+}

@@ -4,6 +4,7 @@
 	"id": "core-8th-generation",
 	"type": "chip",
 	"name": "Intel Core (8th gen)",
+	"predecessor": "core-7th-generation",
 	"summary": "Intel's eighth-gen Core processors in the MacBook Air (2018), MacBook Pro (2018 to 2020), iMac (Retina 4K, 21.5-inch, 2019) and Mac mini (2018), with two, four or six cores.",
 	"sources": {
 		"apple-macbook-air-2018": {
@@ -59,9 +60,25 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2019/03/imac-gets-a-2x-performance-boost/",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Coffee Lake",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Coffee_Lake",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "14 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node Intel 14 nm++"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "1-6ghz-dual-core-i5",
@@ -73,6 +90,24 @@
 						{
 							"source": "apple-macbook-air-2018",
 							"quote": "1.6GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-2018",
+							"quote": "1.6GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-2018",
+							"quote": "Processor 1.6GHz dual-core Intel Core i5, Turbo Boost up to 3.6GHz, with 4MB L3 cache"
 						}
 					]
 				}
@@ -90,6 +125,24 @@
 							"quote": "2.3GHz quad-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2018",
+							"quote": "2.3GHz quad-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2018",
+							"quote": "Processor 2.3GHz quad-core Intel Core i5, Turbo Boost up to 3.8GHz, with 128MB of eDRAM"
+						}
+					]
 				}
 			}
 		},
@@ -103,6 +156,24 @@
 						{
 							"source": "apple-macbook-pro-13-2019-four",
 							"quote": "2.4GHz quad-core Intel Core i5"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-four",
+							"quote": "2.4GHz quad-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-four",
+							"quote": "Processor 2.4GHz quad-core Intel Core i5, Turbo Boost up to 4.1GHz, with 128MB of eDRAM"
 						}
 					]
 				}
@@ -120,6 +191,24 @@
 							"quote": "1.4GHz quad-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-two",
+							"quote": "1.4GHz quad-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.9,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2019-two",
+							"quote": "Processor 1.4GHz quad-core Intel Core i5 with Turbo Boost up to 3.9GHz and 128MB of eDRAM"
+						}
+					]
 				}
 			}
 		},
@@ -135,6 +224,24 @@
 							"quote": "2.2GHz 6-core Intel Core i7"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.2GHz 6-core Intel Core i7"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.2GHz 6-core Intel Core i7, Turbo Boost up to 4.1GHz, with 9MB shared L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -148,6 +255,24 @@
 						{
 							"source": "apple-macbook-pro-15-2018",
 							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2018",
+							"quote": "2.6GHz 6-core Intel Core i7, Turbo Boost up to 4.3GHz, with 9MB shared L3 cache"
 						}
 					]
 				}
@@ -173,6 +298,15 @@
 							"quote": "Now with quad- and 6-core 8th-generation Intel Core processors"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.6,
+					"evidence": [
+						{
+							"source": "apple-imac-21-2019",
+							"quote": "3.6GHz quad‑core Intel Core i3"
+						}
+					]
 				}
 			}
 		},
@@ -194,6 +328,24 @@
 						{
 							"source": "apple-imac-2019-announcement",
 							"quote": "The 21.5-inch iMac now features 8th-generation quad-core, and for the first time 6-core processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.0,
+					"evidence": [
+						{
+							"source": "apple-imac-21-2019",
+							"quote": "3.0GHz 6-core Intel Core i5 (Turbo Boost up to 4.1GHz)"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.1,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-2018",
+							"quote": "3.0GHz 6-core Intel Core i5 Turbo Boost up to 4.1GHz"
 						}
 					]
 				}

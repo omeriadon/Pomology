@@ -11,9 +11,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112308",
 			"checked": "2026-12-19"
+		},
+		"wikipedia-process": {
+			"title": "Xeon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Xeon",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "45 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "\"Harpertown\" (45 nm)"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "2-8ghz-quad-core-xeon",
@@ -21,6 +37,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "One 2.8GHz Quad-Core Intel Xeon processor"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
 					"evidence": [
 						{
 							"source": "apple-mac-pro-2008",
@@ -42,6 +67,15 @@
 							"quote": "Two 2.8GHz Quad-Core Intel Xeon processors"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 2.8GHz Quad-Core Intel Xeon processors"
+						}
+					]
 				}
 			}
 		},
@@ -51,6 +85,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 3.0GHz or 3.2GHz Quad-Core Intel Xeon processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.0,
 					"evidence": [
 						{
 							"source": "apple-mac-pro-2008",
@@ -72,9 +115,18 @@
 							"quote": "Two 3.0GHz or 3.2GHz Quad-Core Intel Xeon processors"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2008",
+							"quote": "Two 3.0GHz or 3.2GHz Quad-Core Intel Xeon processors"
+						}
+					]
 				}
 			}
 		}
 	],
-	"predecessor": "xeon-5100"
+	"predecessor": "xeon-5300"
 }

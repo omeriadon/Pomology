@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "iphone-air-magsafe-battery",
+	"type": "magsafe",
+	"name": "iPhone Air MagSafe Battery",
+	"summary": "A thin MagSafe battery made to fit iPhone Air.",
+	"sources": {
+		"apple-news-25": {
+			"title": "Introducing iPhone Air, a powerful new iPhone with a breakthrough design",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/",
+			"checked": "2026-12-23"
+		},
+		"apple-store": {
+			"title": "iPhone Air MagSafe Battery",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mgpg4za/a/iphone-air-magsafe-battery",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "iPhone Air MagSafe Battery (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPhone%20Air%20MagSafe%20Battery.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2025-09-10",
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2025-09-12",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2025-09-12\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 159
+			},
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "iPhone Air MagSafe Battery will be available for RRP A$159 inc. GST"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3385",
+				"A3466"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3385\",\"A3466\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "MagSafe Battery"
+				}
+			]
+		},
+		"wirelessOutput": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "up to 12W of fast wireless charging"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/MagSafe/iPhone Air MagSafe Battery/Product"
+		}
+	]
+}

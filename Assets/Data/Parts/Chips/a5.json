@@ -4,6 +4,7 @@
 	"id": "a5",
 	"type": "chip",
 	"name": "A5",
+	"predecessor": "a4",
 	"summary": "Apple's A5 chip, used in iPhone 4S, iPad 2, the first iPad mini and Apple TV (3rd gen). Apple TV has a single-core version, and the rest have two CPU cores.",
 	"sources": {
 		"apple-specs": {
@@ -23,9 +24,63 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111990",
 			"checked": "2026-12-19"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Tv 3Rd Generation Early 2013 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-3rd-generation-early-2013-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a5": {
+			"title": "Apple A5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A5",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"memoryBandwidth": {
+			"value": 6.4,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "6.4 GB/s"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-apple-a5",
+					"quote": "dual-core 32 nm PowerVR SGX543MP2 GPU"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "1-core-cpu",
@@ -34,6 +89,38 @@
 				"cpuCores": {
 					"value": 1,
 					"note": "EveryMac says the chip's die has two cores, one of them disabled.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Apple single-core A5 chip"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.0,
+					"note": "Apple doesn't publish this. Wikipedia and EveryMac agree.",
+					"evidence": [
+						{
+							"source": "wiki-silicon",
+							"quote": "1.0 GHz"
+						},
+						{
+							"source": "everymac-clock",
+							"quote": "Processor Speed: 1.0 GHz*"
+						}
+					]
+				},
+				"process": {
+					"value": "32 nm",
+					"evidence": [
+						{
+							"source": "wiki-silicon",
+							"quote": "32 nm"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "1 performance",
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -49,6 +136,39 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-ipad-2-specs",
+							"quote": "1GHz dual-core Apple A5 custom-designed, high-performance, low-power system-on-a-chip"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.0,
+					"note": "Apple's figure for iPad 2. The iPhone 4S runs it at 800MHz.",
+					"evidence": [
+						{
+							"source": "apple-ipad-2-specs",
+							"quote": "1GHz dual-core Apple A5"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm or 32 nm",
+					"note": "Apple moved the A5 from 45nm to 32nm during its life.",
+					"evidence": [
+						{
+							"source": "wiki-silicon",
+							"quote": "45 nm"
+						},
+						{
+							"source": "wiki-silicon",
+							"quote": "32 nm"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "2 performance",
 					"evidence": [
 						{
 							"source": "apple-ipad-2-specs",

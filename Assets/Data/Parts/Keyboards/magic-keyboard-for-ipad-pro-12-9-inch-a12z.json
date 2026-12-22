@@ -55,12 +55,6 @@
 			"url": "https://9to5mac.com/2020/04/24/magic-keyboard-for-ipad-pro-review-top-features-best-ipad-accessory-ever-video/",
 			"checked": "2026-12-15"
 		},
-		"appledb-keyboards": {
-			"title": "Device Selection (Keyboard)",
-			"publisher": "AppleDB",
-			"url": "https://appledb.dev/device-selection/Keyboard.html",
-			"checked": "2026-12-15"
-		},
 		"9to5mac-weight": {
 			"title": "M4 iPad Pro Magic Keyboard weight",
 			"publisher": "9to5Mac",
@@ -72,6 +66,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2024/05/14/ipad-pro-magic-keyboard-accessory-weight",
 			"checked": "2026-12-15"
+		},
+		"appledb-api": {
+			"title": "Magic Keyboard for iPad Pro 12.9-inch (4th generation)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magic%20Keyboard%20for%20iPad%20Pro%2012.9-inch%20%284th%20generation%29.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -86,11 +86,11 @@
 		},
 		"trackpadHaptics": {
 			"value": false,
-			"note": "Apple first describes a trackpad with haptic feedback on the Magic Keyboard for iPad Pro (M4), so this one has none.",
+			"note": "Apple's description of its trackpad has no haptic feedback.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs-2021",
+					"quote": "a trackpad that opens up new ways to work with iPadOS"
 				}
 			]
 		},
@@ -99,8 +99,8 @@
 			"note": "Apple's first iPad keyboard with a function row is the Magic Keyboard for iPad Pro (M4), so this one has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "macrumors-magic-keyboard",
+					"quote": "Unfortunately Apple did not include a row of function keys"
 				}
 			]
 		},
@@ -183,7 +183,7 @@
 			"evidence": [
 				{
 					"source": "macrumors-magic-keyboard",
-					"quote": "The Magic Keyboard is made from the same polyurethane material that Apple's Smart Keyboard Folio was made from"
+					"quote": "The Magic Keyboard is made from the same polyurethane material that Apple's ‌Smart Keyboard‌ Folio was made from"
 				},
 				{
 					"source": "macrumors-magic-keyboard",
@@ -246,8 +246,8 @@
 			"note": "Only AppleDB lists it; Apple's pages don't give it.",
 			"evidence": [
 				{
-					"source": "appledb-keyboards",
-					"quote": "Magic Keyboard for iPad Pro 12.9-inch (4th generation): A1998"
+					"source": "appledb-api",
+					"quote": "\"model\":[\"A1998\"]"
 				}
 			]
 		}

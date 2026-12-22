@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,8",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,8",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24641725",
 			"publisher": "Geekbench",
@@ -38,12 +32,6 @@
 			"title": "Geekbench 5 result 24685346",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24685346",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,8",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,8",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -123,24 +111,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"nc-m5pro": {
+			"title": "Apple M5 Pro and M5 Max CPU analysis",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M5-Pro-M5-Max-CPU-Analysis-M5-Max-is-not-much-faster-than-the-M4-Max.1246054.0.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M5 Pro replaces M4 Pro, with 18 CPU cores"
+			"text": "M5 Pro, with up to an 18-core CPU"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "1TB of storage as standard, with read and write speeds up to twice as fast"
-		},
-		{
-			"symbol": "memorychip",
-			"text": "Memory bandwidth rises to 307GB/s"
+			"text": "1TB of storage as standard, up to twice as fast"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Apple's N1 chip adds Wi-Fi 7, Bluetooth 6 and Thread"
+			"text": "Apple's N1 chip adds Wi-Fi 7"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Up to three external displays"
 		}
 	],
 	"specs": {
@@ -298,11 +304,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "From the fan count in Wikipedia's specification table for this generation.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-mbp-as",
+					"quote": "Number of fan(s) 2"
 				}
 			]
 		},
@@ -838,11 +844,11 @@
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -963,6 +969,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "nc-m5pro",
+							"quote": "(64 GB LPDDR5x-9600 RAM)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD"
 						}
 					]
 				}

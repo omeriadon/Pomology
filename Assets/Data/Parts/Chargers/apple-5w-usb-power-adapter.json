@@ -1,0 +1,96 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-5w-usb-power-adapter",
+	"type": "charger",
+	"name": "Apple 5W USB Power Adapter",
+	"summary": "The small cube adaptor that came with most iPhones before iPhone 11. The model number is the Australian one; the photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "5W USB Power Adapter (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/5W%20USB%20Power%20Adapter%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "Apple 5W USB Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150718081134/http://www.apple.com:80/shop/product/MD810LL/A/apple-5w-usb-power-adapter?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"USD": 19
+			},
+			"note": "US price on Apple's store in July 2015, from an archived copy; no Australian price found.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "Apple 5W USB Power Adapter $19.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1444"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1444\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "5W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-A"
+			],
+			"note": "Apple calls its USB-A port USB.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 5W USB Power Adapter/Product"
+		}
+	]
+}

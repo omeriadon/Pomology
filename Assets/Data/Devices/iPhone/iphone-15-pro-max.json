@@ -126,12 +126,6 @@
 			"url": "https://www.macrumors.com/roundup/iphone-15-pro/",
 			"checked": "2026-12-12"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"macrumors-haptic": {
 			"title": "Haptic Touch vs 3D Touch: What's the Difference?",
 			"publisher": "MacRumors",
@@ -166,23 +160,31 @@
 	"whatChanged": [
 		{
 			"symbol": "shield",
-			"text": "Titanium design makes these Apple's lightest Pro models at launch"
-		},
-		{
-			"symbol": "cpu",
-			"text": "A17 Pro, which Apple called the industry's first 3-nanometre chip"
-		},
-		{
-			"symbol": "hand.tap",
-			"text": "The Action button takes the place of the Ring/Silent switch"
-		},
-		{
-			"symbol": "cable.connector",
-			"text": "USB-C replaces Lightning, with USB 3 speeds up to 10 Gbps"
+			"text": "Titanium design, noticeably lighter than iPhone 14 Pro Max"
 		},
 		{
 			"symbol": "camera",
-			"text": "A 5x Telephoto camera at 120 mm with a tetraprism design"
+			"text": "A 5x Telephoto camera with a tetraprism design"
+		},
+		{
+			"symbol": "button.programmable",
+			"text": "The Action button replaces the Ring/Silent switch"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "USB-C replaces Lightning, with USB 3 speeds up to 10Gbps"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A17 Pro, the first 3-nanometre chip in a phone"
+		},
+		{
+			"symbol": "gamecontroller",
+			"text": "Hardware-accelerated ray tracing for games"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 256GB"
 		}
 	],
 	"specs": {
@@ -944,6 +946,102 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": null,
+			"note": "Apple's tech specs page doesn't mention speakers."
+		},
+		"microphones": {
+			"value": 3,
+			"note": "This count rests on Wikipedia alone: no Apple page or teardown that confirms it was found.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3 microphones"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -1037,11 +1135,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1178,6 +1276,74 @@
 							"quote": "48MP Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.78",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100 per cent Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 24,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100 per cent Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100 per cent Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Main: 24 mm, ƒ/1.78 aperture, second‑generation sensor‑shift optical image stabilisation, 100 per cent Focus Pixels, support for super‑high‑resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1202,6 +1368,74 @@
 							"quote": "12MP Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, 100 per cent Focus Pixels"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, 100 per cent Focus Pixels"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, 100 per cent Focus Pixels"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, 100 per cent Focus Pixels"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view, 100 per cent Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1226,6 +1460,63 @@
 							"quote": "12MP 5x Telephoto"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP 5x Telephoto: 120 mm, ƒ/2.8 aperture, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP 5x Telephoto: 120 mm, ƒ/2.8 aperture, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "3D Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP 5x Telephoto: 120 mm, ƒ/2.8 aperture, 3D sensor‑shift optical image stabilisation and autofocus, tetraprism design"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple's list doesn't say how this camera focuses."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1248,6 +1539,68 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow-motion video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1349,7 +1702,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 15 Pro and iPhone 15 Pro Max are smartphones that were developed and marketed by Apple. They are the seventeenth-gen flagship iPhones, succeeding the iPhone 14 Pro and 14 Pro Max. The devices were unveiled alongside the lower-priced iPhone 15 and 15 Plus during the Apple Event at Apple Park in Cupertino, California, on September 12, 2023. Pre-orders began on September 15, and the devices were made available to the public on September 22.",
+		"text": "The iPhone 15 Pro and iPhone 15 Pro Max are smartphones that were developed and marketed by Apple. They are the seventeenth-generation flagship iPhones, succeeding the iPhone 14 Pro and 14 Pro Max. The devices were unveiled alongside the lower-priced iPhone 15 and 15 Plus during the Apple Event at Apple Park in Cupertino, California, on September 12, 2023. Pre-orders began on September 15, and the devices were made available to the public on September 22.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_15_Pro",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1386169111"
 	}

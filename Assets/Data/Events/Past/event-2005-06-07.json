@@ -1,0 +1,56 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2005-06-07",
+	"name": {
+		"value": "WWDC 2005",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2005: the move to Intel",
+	"format": "keynote",
+	"date": {
+		"value": "2005-06-07",
+		"note": "It was 6 June 2005 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-to-use-intel-microprocessors-beginning-in",
+				"quote": "June 6, 2005"
+			}
+		]
+	},
+	"summary": "Apple announced that Macs would use Intel processors from 2006.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Intel transition",
+			"description": "Apple said it would move the Mac to Intel processors.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "apple-to-use-intel-microprocessors-beginning-in",
+					"quote": "Apple previewed a version of its critically acclaimed operating system, Mac OS® X Tiger, running on an Intel-based Mac® to the"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-to-use-intel-microprocessors-beginning-in": {
+			"title": "Apple to Use Intel Microprocessors Beginning in 2006",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2005/06/06Apple-to-Use-Intel-Microprocessors-Beginning-in-2006/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2005: Transition to Intel processors, Developer Transition Kit",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc05/",
+			"checked": "2026-12-22"
+		}
+	}
+}

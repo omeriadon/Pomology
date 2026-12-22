@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magsafe-battery-pack",
+	"type": "magsafe",
+	"name": "MagSafe Battery Pack",
+	"summary": "A battery that snaps to the back of an iPhone 12 or later and charges it wirelessly.",
+	"sources": {
+		"whistleout": {
+			"title": "Apple just announced a MagSafe battery pack for the iPhone 12",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/News/Apple-MagSafe-Battery-Pack-Australian-pricing-availability",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "MagSafe Battery Pack (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MagSafe%20Battery%20Pack.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2021-07-13",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2021-07-13\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 139
+			},
+			"evidence": [
+				{
+					"source": "whistleout",
+					"quote": "The MagSafe Battery Pack is available to order now for $139"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2384"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2384\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "whistleout",
+					"quote": "MagSafe Battery Pack"
+				}
+			]
+		},
+		"wirelessOutput": {
+			"value": 5,
+			"note": "At launch.",
+			"evidence": [
+				{
+					"source": "whistleout",
+					"quote": "the Battery Pack is limited to 5W speeds"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/MagSafe/MagSafe Battery Pack/Product"
+		}
+	]
+}

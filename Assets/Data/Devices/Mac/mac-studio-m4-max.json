@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac16,9",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,9",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 18952422",
 			"publisher": "Geekbench",
@@ -126,24 +120,32 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m4-max": {
+			"title": "Apple M4 Max (16 cores) Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M4-Max-16-cores-Processor-Benchmarks-and-Specs.920458.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Up to a 16-core CPU and up to a 40-core GPU"
+			"text": "M4 Max chip, with up to a 16-core CPU and 40-core GPU"
 		},
 		{
-			"symbol": "bolt",
-			"text": "Now with Thunderbolt 5 ports, up to 120Gb/s"
-		},
-		{
-			"symbol": "cube",
-			"text": "Dynamic Caching and a second-gen ray-tracing engine, new to Mac Studio"
+			"symbol": "bolt.horizontal",
+			"text": "Thunderbolt 5 ports, up to 120Gb/s"
 		},
 		{
 			"symbol": "memorychip",
-			"text": "Starts at 36GB of unified memory, with up to 128GB"
+			"text": "Starts at 36GB of memory, up to 128GB"
 		}
 	],
 	"specs": {
@@ -227,7 +229,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"value": [
+				0.0,
+				46.56,
+				0.02,
+				41.98,
+				0.08,
+				37.32,
+				0.22,
+				32.51,
+				0.62,
+				27.53,
+				1.5,
+				22.48,
+				3.1,
+				17.52,
+				5.55,
+				12.91,
+				8.86,
+				8.86,
+				12.91,
+				5.55,
+				17.52,
+				3.1,
+				22.48,
+				1.5,
+				27.53,
+				0.62,
+				32.51,
+				0.22,
+				37.32,
+				0.08,
+				41.98,
+				0.02,
+				46.56,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -564,11 +601,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -709,6 +746,31 @@
 							"quote": "Mac Studio starts at RRP A$3,499 inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "8533MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB (LPDDR5X, 8533 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4-max",
+							"quote": "Unified Memory LPDDR5X-8533"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -777,6 +839,31 @@
 						{
 							"source": "everymac-studio-au",
 							"quote": "A$4249"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "8533MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB (LPDDR5X, 8533 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4-max",
+							"quote": "Unified Memory LPDDR5X-8533"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
 						}
 					]
 				}

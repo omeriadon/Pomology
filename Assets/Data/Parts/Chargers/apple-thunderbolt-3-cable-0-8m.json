@@ -1,0 +1,92 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-thunderbolt-3-cable-0-8m",
+	"type": "charger",
+	"name": "Thunderbolt 3 (USB-C) Cable (0.8 m)",
+	"summary": "A short Thunderbolt 3 cable.",
+	"sources": {
+		"appledb": {
+			"title": "Thunderbolt 3 Cable (0.8m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Thunderbolt%203%20Cable%20%280.8m%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Thunderbolt 3 (USB-C) Cable (0.8 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20171221042612/https://www.apple.com/au/shop/product/MQ4H2FE/A/thunderbolt-3-usb%E2%80%91c-cable-08-m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 59
+			},
+			"note": "Price on Apple's Australian store in December 2017, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Thunderbolt 3 (USB‑C) Cable (0.8 m) A$59.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1896"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1896\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Thunderbolt 3"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 100,
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "charging at up to 100 watts"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 0.8,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(0.8m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "Thunderbolt 3 (40 Gbps)",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Thunderbolt 3 data transfer at up to 40 Gbps"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Thunderbolt 3 (USB-C) Cable (0.8 m)/Product"
+		}
+	]
+}

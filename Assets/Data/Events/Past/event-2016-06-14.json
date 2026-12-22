@@ -1,0 +1,86 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2016-06-14",
+	"name": {
+		"value": "WWDC 2016",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC16"
+			}
+		]
+	},
+	"title": "WWDC 2016: iOS 10 and macOS Sierra",
+	"format": "keynote",
+	"date": {
+		"value": "2016-06-14",
+		"note": "It was 13 June 2016 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "swift-playgrounds-app-makes-learning-to-code-eas",
+				"quote": "June 13, 2016"
+			}
+		]
+	},
+	"summary": "Apple previewed iOS 10, macOS Sierra and watchOS 3, opened Siri to developers and showed Swift Playgrounds for iPad.",
+	"devices": [],
+	"systems": [
+		"ios-10",
+		"macos-10-12",
+		"watchos-3"
+	],
+	"highlights": [
+		{
+			"title": "Swift Playgrounds",
+			"description": "An iPad app that teaches coding in Swift.",
+			"symbol": "swift",
+			"evidence": [
+				{
+					"source": "swift-playgrounds-app-makes-learning-to-code-eas",
+					"quote": "Apple today introduced Swift Playgrounds, an innovative new app for iPad that makes learning to code fun and easy for anyone"
+				}
+			]
+		},
+		{
+			"title": "Apple TV single sign-on",
+			"description": "New Siri abilities and one sign-in for pay television apps.",
+			"symbol": "appletv",
+			"evidence": [
+				{
+					"source": "apple-tv-gets-new-siri-capabilities-and-single-s",
+					"quote": "Apple today announced powerful new Siri capabilities, single sign-on for Apple TV and many more great new features for users"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2016-06-14"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2016-06-14"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc16-keynote/id1473854035?i=1000756361515"
+	},
+	"sources": {
+		"swift-playgrounds-app-makes-learning-to-code-eas": {
+			"title": "Swift Playgrounds app makes learning to code easy and fun",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2016/06/swift-playgrounds-app-makes-learning-to-code-easy-and-fun/",
+			"checked": "2026-12-22"
+		},
+		"apple-tv-gets-new-siri-capabilities-and-single-s": {
+			"title": "Apple TV gets new Siri capabilities and single sign-on",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2016/06/apple-tv-gets-new-siri-capabilities-and-single-sign-on/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Hello, WWDC16 · WWDC 2016: iOS 10, macOS Sierra, watchOS 3, tvOS 10",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc16/",
+			"checked": "2026-12-22"
+		}
+	}
+}

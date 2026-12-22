@@ -30,17 +30,17 @@
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-15"
 		},
-		"appledb-keyboards": {
-			"title": "Device Selection (Keyboard)",
-			"publisher": "AppleDB",
-			"url": "https://appledb.dev/device-selection/Keyboard.html",
-			"checked": "2026-12-15"
-		},
 		"macrumors-guide": {
 			"title": "iPad Keyboards Buyer's Guide",
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/roundup/ipad-keyboards/",
 			"checked": "2026-12-15"
+		},
+		"appledb-api": {
+			"title": "Magic Keyboard Folio for iPad (10th generation)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magic%20Keyboard%20Folio%20for%20iPad%20%2810th%20generation%29.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -55,11 +55,11 @@
 		},
 		"trackpadHaptics": {
 			"value": false,
-			"note": "Apple names haptic feedback only for the Magic Keyboard for iPad Pro (M4).",
+			"note": "Apple describes a click-anywhere trackpad, with no haptic feedback.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Large click-anywhere trackpad supports Multi‑Touch gestures and the cursor in iPadOS."
 				}
 			]
 		},
@@ -205,8 +205,8 @@
 			"note": "Only AppleDB lists it; Apple's pages don't give it.",
 			"evidence": [
 				{
-					"source": "appledb-keyboards",
-					"quote": "Magic Keyboard Folio for iPad (10th generation): A2695"
+					"source": "appledb-api",
+					"quote": "\"model\":[\"A2695\"]"
 				}
 			]
 		}

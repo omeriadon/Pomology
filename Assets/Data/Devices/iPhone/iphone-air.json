@@ -130,19 +130,24 @@
 	"whatChanged": [
 		{
 			"symbol": "ruler",
-			"text": "The thinnest iPhone yet at its launch, at 5.6mm"
+			"text": "The thinnest iPhone yet, at 5.6mm",
+			"breakthrough": true
 		},
 		{
 			"symbol": "shield",
-			"text": "Grade 5 titanium frame, with Ceramic Shield on the front and back"
+			"text": "Grade 5 titanium frame, with Ceramic Shield front and back"
 		},
 		{
-			"symbol": "cpu",
-			"text": "A19 Pro with Apple's own N1 wireless chip and C1X modem"
+			"symbol": "display",
+			"text": "A 6.5-inch ProMotion display"
 		},
 		{
 			"symbol": "person.crop.square",
-			"text": "18MP Center Stage front camera with a square sensor"
+			"text": "18MP Center Stage front camera"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A19 Pro chip, with Apple's own N1 and C1X wireless chips"
 		},
 		{
 			"symbol": "simcard",
@@ -849,6 +854,101 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built‑in speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple lists built-in microphones but gives no number."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "18MP Center Stage camera"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -1083,6 +1183,72 @@
 							"quote": "48MP Fusion Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, sensor-shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, sensor-shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, sensor-shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "48MP Fusion Main: 26 mm, ƒ/1.6 aperture, sensor-shift optical image stabilisation, 100% Focus Pixels, support for super-high-resolution photos (24MP and 48MP)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1105,6 +1271,68 @@
 						{
 							"source": "apple-specs",
 							"quote": "18MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1204,7 +1432,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone Air is a smartphone developed and marketed by Apple. Part of the nineteenth gen of the iPhone, it was announced alongside the lower-priced iPhone 17 and the higher-priced iPhone 17 Pro and 17 Pro Max during the Apple Event at Apple Park in Cupertino, California, on September 9, 2025. With a depth of 5.6 mm (0.22 in), it was the thinnest iPhone ever at the time of its release, surpassing the 6.9 mm (0.27 in) thick iPhone 6; this excludes the top of the phone with a depth of 11.3 mm (0.44 in).",
+		"text": "The iPhone Air is a smartphone developed and marketed by Apple. Part of the nineteenth generation of the iPhone, it was announced alongside the lower-priced iPhone 17 and the higher-priced iPhone 17 Pro and 17 Pro Max during the Apple Event at Apple Park in Cupertino, California, on September 9, 2025. With a depth of 5.6 mm (0.22 in), it was the thinnest iPhone ever at the time of its release, surpassing the 6.9 mm (0.27 in) thick iPhone 6; this excludes the top of the phone with a depth of 11.3 mm (0.44 in).",
 		"url": "https://en.wikipedia.org/wiki/IPhone_Air",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1384854528"
 	}

@@ -1,0 +1,83 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-thunderbolt-2-cable-2m",
+	"type": "charger",
+	"name": "Thunderbolt Cable (2 m)",
+	"summary": "The white Thunderbolt and Thunderbolt 2 cable.",
+	"sources": {
+		"appledb": {
+			"title": "Thunderbolt Cable (2m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Thunderbolt%20Cable%20%282m%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Thunderbolt Cable (2m) - White (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20151222020200/http://www.apple.com:80/au/shop/product/MD861ZM/A/apple-thunderbolt-cable-2m-white?fnode=8b",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 59
+			},
+			"note": "Price on Apple's Australian store in December 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Thunderbolt Cable (2m) - White A$59.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1410"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1410\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Thunderbolt",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Thunderbolt Cable"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(2m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "Thunderbolt 2 (20 Gbps)",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Thunderbolt 2 technology can bond the two channels for a super-fast 20 Gbps"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Thunderbolt Cable (2 m)/Product"
+		}
+	]
+}

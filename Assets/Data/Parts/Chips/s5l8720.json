@@ -11,7 +11,40 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/List_of_iPod_nanos",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": null,
+			"note": "Apple gives no speed, and no two independent sources were found."
+		},
+		"process": {
+			"value": "65 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "65 nm"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "ARM11"
+				},
+				{
+					"source": "wiki-silicon",
+					"quote": "Single-core"
+				}
+			]
+		}
+	}
 }

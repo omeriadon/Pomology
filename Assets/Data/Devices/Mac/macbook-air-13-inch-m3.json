@@ -25,12 +25,6 @@
 		}
 	],
 	"sources": {
-		"geekbench7-search": {
-			"title": "Geekbench 7 CPU search results for Mac15,12",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v7/cpu/search?q=Mac15,12",
-			"checked": "2026-12-21"
-		},
 		"geekbench7-single": {
 			"title": "Geekbench 7 result 1123567",
 			"publisher": "Geekbench",
@@ -41,12 +35,6 @@
 			"title": "Geekbench 7 result 1130967",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v7/cpu/1130967",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac15,12",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,12",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -71,12 +59,6 @@
 			"title": "Apple unveils the new 13- and 15-inch MacBook Air with the powerful M3 chip",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
-			"checked": "2026-12-13"
-		},
-		"apple-compare": {
-			"title": "Compare Mac models",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/mac/compare/",
 			"checked": "2026-12-13"
 		},
 		"apple-identify": {
@@ -139,12 +121,6 @@
 			"url": "https://www.apple.com/105/media/us/macbook-air-m2/2022/58a79d66-620c-4d70-8679-8db4c76ff675/ar/macbook_air_m2_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for Mac15,12",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=Mac15,12",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19602450",
 			"publisher": "Geekbench",
@@ -168,24 +144,44 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102397",
 			"checked": "2026-12-22"
+		},
+		"wiki-m3": {
+			"title": "Apple M3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M3",
+			"checked": "2026-12-22"
+		},
+		"itmedia-m4": {
+			"title": "How the memory in Apple M4 chips changed",
+			"publisher": "ITmedia",
+			"url": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mba-as": {
+			"title": "MacBook Air (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air 13 (M3)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-13-M3-10C-GPU.819914.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M3 chip with an 8-core CPU and up to a 10-core GPU"
+			"text": "M3 chip"
 		},
 		{
 			"symbol": "display.2",
-			"text": "Support for up to two external displays when the lid is closed"
+			"text": "Two external displays with the lid closed"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 6E, up to twice as fast as the previous gen"
-		},
-		{
-			"symbol": "mic",
-			"text": "Enhanced voice clarity in audio and video calls"
+			"text": "Faster Wi-Fi 6E"
 		}
 	],
 	"specs": {
@@ -443,21 +439,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -544,11 +540,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -800,11 +796,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2560 x 1664 pixel 225 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -856,21 +852,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "everymac",
+							"quote": "there is a \"notch\" at the top of the display that holds the webcam and related sensors"
 						}
 					]
 				}
@@ -1003,6 +998,30 @@
 							"quote": "70W USB-C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M3シリーズは全てLPDDR5-6400を使用"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1098,6 +1117,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "70W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M3シリーズは全てLPDDR5-6400を使用"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-au-specs-archive",
+							"quote": "512GB SSD"
 						}
 					]
 				}

@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for iPad16,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad16,5",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19921261",
 			"publisher": "Geekbench",
@@ -64,12 +58,6 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
-		"apple-ipados-26": {
-			"title": "iPadOS 26 introduces powerful new features that push iPad even further",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2025/06/ipados-26-introduces-powerful-new-features-that-push-ipad-even-further/",
-			"checked": "2026-12-13"
-		},
 		"apple-ipados": {
 			"title": "iPad models compatible with iPadOS 27",
 			"publisher": "Apple",
@@ -80,12 +68,6 @@
 			"title": "Models that support extended displays",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
-			"checked": "2026-12-13"
-		},
-		"apple-pencils": {
-			"title": "Apple Pencil compatibility",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/108937",
 			"checked": "2026-12-13"
 		},
 		"apple-keyboard-specs": {
@@ -123,12 +105,6 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390570220",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
@@ -175,24 +151,37 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "M4 chip, with up to 4x faster pro rendering than M2 in apps like Octane"
+			"symbol": "display",
+			"text": "Ultra Retina XDR, iPad's first tandem OLED display",
+			"breakthrough": true
 		},
 		{
 			"symbol": "ruler",
-			"text": "5.1 mm thin, and more than 100 grams lighter than the 12.9-inch model"
+			"text": "Just 5.1mm thin, and about 100g lighter"
 		},
 		{
-			"symbol": "sparkles.rectangle.stack",
-			"text": "Ultra Retina XDR display with tandem OLED technology"
+			"symbol": "cpu",
+			"text": "M4 chip"
 		},
 		{
-			"symbol": "applepencil",
-			"text": "Apple Pencil Pro, with Find My support"
+			"symbol": "pencil",
+			"text": "Apple Pencil Pro, with squeeze, barrel roll and Find My"
 		},
 		{
 			"symbol": "keyboard",
 			"text": "A thinner Magic Keyboard with a function row"
+		},
+		{
+			"symbol": "video",
+			"text": "The front camera moves to the landscape edge"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 256GB"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new space black finish"
 		}
 	],
 	"specs": {
@@ -675,13 +664,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -843,6 +832,71 @@
 				}
 			],
 			"note": "From the drawing's PROFILE ALL FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -1015,6 +1069,65 @@
 							"quote": "12MP Wide camera, ƒ/1.8 aperture"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1037,6 +1150,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "Landscape 12MP Centre Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.0",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1105,7 +1268,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The seventh-gen iPad Pro (marketed as the iPad Pro (M4)) is a line of tablet computers developed and marketed by Apple as part of their iPad brand. It was announced on May 7, 2024, during Apple's \"Let Loose\" event.",
+		"text": "The seventh-generation iPad Pro (marketed as the iPad Pro (M4)) is a line of tablet computers developed and marketed by Apple as part of their iPad brand. It was announced on May 7, 2024, during Apple's \"Let Loose\" event.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(M4)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390570220"
 	}

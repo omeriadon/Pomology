@@ -1,0 +1,85 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2013-09-11",
+	"name": {
+		"value": "This should brighten everyone’s day",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "This should brighten everyone’s day"
+			}
+		]
+	},
+	"title": "iPhone 5s and iPhone 5c",
+	"format": "keynote",
+	"date": {
+		"value": "2013-09-11",
+		"note": "It was 10 September 2013 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-announces-iphone-5s-the-most-forward-think",
+				"quote": "September 10, 2013"
+			}
+		]
+	},
+	"summary": "Apple introduced iPhone 5s with Touch ID and a 64-bit chip, and the colourful iPhone 5c.",
+	"devices": [
+		"iphone-5c",
+		"iphone-5s"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Touch ID",
+			"description": "A fingerprint sensor built into the Home button.",
+			"symbol": "touchid",
+			"evidence": [
+				{
+					"source": "apple-announces-iphone-5s-the-most-forward-think",
+					"quote": "All-New 8 Megapixel iSight Camera with True Tone Flash & Introduces Touch ID Fingerprint Sensor CUPERTINO, California—September 10, 2013—Apple®"
+				}
+			]
+		},
+		{
+			"title": "iOS 7 release date",
+			"description": "The redesigned iOS 7 was set for release on 18 September.",
+			"symbol": "calendar",
+			"evidence": [
+				{
+					"source": "ios-7-with-completely-redesigned-user-interface",
+					"quote": "Apple® today announced iOS 7, featuring a completely redesigned stunning new user interface, will be available starting"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2013-09-11"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2013-09-11"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-september-2013/id1473854035?i=1000756365682"
+	},
+	"sources": {
+		"apple-announces-iphone-5s-the-most-forward-think": {
+			"title": "Apple Announces iPhone 5s—The Most Forward-Thinking Smartphone in the World",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/09/10Apple-Announces-iPhone-5s-The-Most-Forward-Thinking-Smartphone-in-the-World/",
+			"checked": "2026-12-22"
+		},
+		"ios-7-with-completely-redesigned-user-interface": {
+			"title": "iOS 7 With Completely Redesigned User Interface & Great New Features Available September 18",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/09/10iOS-7-With-Completely-Redesigned-User-Interface-Great-New-Features-Available-September-18/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Apple Event September 2013: iPhone 5s, iPhone 5c",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2013-09-this-should-brighten-everyones-day/",
+			"checked": "2026-12-22"
+		}
+	}
+}

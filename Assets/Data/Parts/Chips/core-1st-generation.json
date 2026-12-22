@@ -4,6 +4,7 @@
 	"id": "core-1st-generation",
 	"type": "chip",
 	"name": "Intel Core (1st gen)",
+	"predecessor": "core-2-duo",
 	"summary": "Intel's first-gen Core processors.",
 	"sources": {
 		"apple-macbook-pro-15-inch-mid-2010": {
@@ -23,6 +24,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112566",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-arrandale": {
+			"title": "Arrandale",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Arrandale",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-clarkdale": {
+			"title": "Clarkdale (microprocessor)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Clarkdale_(microprocessor)",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-lynnfield": {
+			"title": "Lynnfield (microprocessor)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Lynnfield_(microprocessor)",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {},
@@ -37,6 +56,29 @@
 						{
 							"source": "apple-macbook-pro-15-inch-mid-2010",
 							"quote": "2.4GHz or 2.53GHz Intel Core i5 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2010",
+							"quote": "2.4GHz or 2.53GHz Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Arrandale mobile design.",
+					"evidence": [
+						{
+							"source": "wikipedia-arrandale",
+							"quote": "Technology node 32 nm"
 						}
 					]
 				}
@@ -54,6 +96,29 @@
 							"quote": "2.53GHz Intel Core i5 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.53,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2010",
+							"quote": "2.53GHz Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Arrandale mobile design.",
+					"evidence": [
+						{
+							"source": "wikipedia-arrandale",
+							"quote": "Technology node 32 nm"
+						}
+					]
 				}
 			}
 		},
@@ -67,6 +132,29 @@
 						{
 							"source": "apple-macbook-pro-15-inch-mid-2010",
 							"quote": "2.66GHz Intel Core i7 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.66,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2010",
+							"quote": "2.66GHz Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Arrandale mobile design.",
+					"evidence": [
+						{
+							"source": "wikipedia-arrandale",
+							"quote": "Technology node 32 nm"
 						}
 					]
 				}
@@ -84,6 +172,25 @@
 							"quote": "3.06GHz Intel Core i3 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.06,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-mid-2010",
+							"quote": "3.06GHz Intel Core i3 processo"
+						}
+					]
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Clarkdale desktop design.",
+					"evidence": [
+						{
+							"source": "wikipedia-clarkdale",
+							"quote": "Technology node 32 nm"
+						}
+					]
 				}
 			}
 		},
@@ -99,6 +206,25 @@
 							"quote": "3.2GHz Intel Core i3 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-mid-2010",
+							"quote": "3.2GHz Intel Core i3 processo"
+						}
+					]
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Clarkdale desktop design.",
+					"evidence": [
+						{
+							"source": "wikipedia-clarkdale",
+							"quote": "Technology node 32 nm"
+						}
+					]
 				}
 			}
 		},
@@ -112,6 +238,29 @@
 						{
 							"source": "apple-imac-27-inch-mid-2010",
 							"quote": "2.8GHz Quad-Core Intel Core"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-mid-2010",
+							"quote": "2.8GHz Quad-Core Intel Core"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "Intel's Lynnfield design.",
+					"evidence": [
+						{
+							"source": "wikipedia-lynnfield",
+							"quote": "Technology node 45 nm"
 						}
 					]
 				}

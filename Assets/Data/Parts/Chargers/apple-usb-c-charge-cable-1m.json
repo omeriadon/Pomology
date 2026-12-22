@@ -1,0 +1,96 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-usb-c-charge-cable-1m",
+	"type": "charger",
+	"name": "USB-C Charge Cable (1 m)",
+	"summary": "A one-metre USB-C charge cable.",
+	"sources": {
+		"appledb": {
+			"title": "USB-C Charge Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/USB-C%20Charge%20Cable%20%281m%29-2.json",
+			"checked": "2026-12-23"
+		},
+		"apple-thunderbolt-pro": {
+			"title": "About the Apple Thunderbolt Pro Cables",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118204",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "USB-C Charge Cable (1 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20191020164144/https://www.apple.com/au/shop/product/MUF72FE/A/usb-c-charge-cable-1-m?fnode=91&rdt=redirectionFromProductPage",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2018-10-30",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2018-10-30\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in October 2019, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB-C Charge Cable (1 m) A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1997"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1997\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "USB 2 (480 Mbps)",
+			"note": "Apple's figure for its USB-C Charge Cable.",
+			"evidence": [
+				{
+					"source": "apple-thunderbolt-pro",
+					"quote": "The Apple USB-C Charge Cable also supports charging, but data-transfer speed is limited to 480Mbps (USB 2.0)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/USB-C Charge Cable (1 m)/Product"
+		}
+	]
+}

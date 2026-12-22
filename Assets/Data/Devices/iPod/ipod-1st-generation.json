@@ -72,26 +72,47 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/devices/global-prices/all-msrp-ipod-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod (1st generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "1,000 songs on a 5GB hard drive"
+			"symbol": "ipod",
+			"text": "The first iPod: 1,000 songs in your pocket",
+			"breakthrough": true
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Mechanical scroll wheel"
+			"symbol": "internaldrive",
+			"text": "A 5GB hard drive in a player far smaller than its rivals"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "FireWire syncing and charging"
+			"symbol": "circle.circle",
+			"text": "A mechanical scroll wheel to move through your music"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "FireWire loads 1,000 songs in under 10 minutes"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 10 hours of playback"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2001-10-23",
-			"note": "The US date.",
+			"value": "2001-10-24",
+			"note": "The source gives the US date, 23 October 2001, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-ipod1",
@@ -110,8 +131,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2002-07-17",
-			"note": "The date Apple announced its replacement.",
+			"value": "2002-07-18",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 17 July 2002.",
 			"evidence": [
 				{
 					"source": "apple-ipod2",
@@ -285,6 +306,10 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "32 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 32 MB"
 				}
 			]
 		},
@@ -294,6 +319,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "1.5"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod (Scroll Wheel)"
 				}
 			]
 		}
@@ -356,5 +399,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

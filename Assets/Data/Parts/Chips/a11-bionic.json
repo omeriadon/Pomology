@@ -4,6 +4,7 @@
 	"id": "a11-bionic",
 	"type": "chip",
 	"name": "A11 Bionic",
+	"predecessor": "a10-fusion",
 	"summary": "Apple's first chip with a Neural Engine and its own GPU, used in iPhone 8, iPhone 8 Plus and iPhone X.",
 	"sources": {
 		"apple-announcement": {
@@ -47,6 +48,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2017/09/the-future-is-here-iphone-x",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 8 Att T Mobile Global A1905 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-8-att-t-mobile-global-a1905-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -89,11 +102,11 @@
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -128,6 +141,30 @@
 				{
 					"source": "apple-news-x",
 					"quote": "while the image signal processor does real-time lighting estimation"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.39,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.39 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.4 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 34.1,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "34.1 GB/s"
 				}
 			]
 		}

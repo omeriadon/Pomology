@@ -1,0 +1,89 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-lightning-to-usb-cable-1m",
+	"type": "charger",
+	"name": "Lightning to USB Cable (1 m)",
+	"summary": "The one-metre Lightning to USB-A cable that came with iPhone and iPad.",
+	"sources": {
+		"apple-store": {
+			"title": "Lightning to USB Cable (1m)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/muqw3za/a/lightning-to-usb-cable-1m",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Lightning to USB Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Lightning%20to%20USB%20Cable%20%281m%29-1.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Lightning to USB Cable (1 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150723003643/http://www.apple.com:80/au/shop/product/MD818/lightning-to-usb-cable",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Lightning to USB Cable (1 m) A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1480"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1480\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Lightning to USB",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Lightning to USB"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "USB 2",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB 2.0 cable"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Lightning to USB Cable (1 m)/Product"
+		}
+	]
+}

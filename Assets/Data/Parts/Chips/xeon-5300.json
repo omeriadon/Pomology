@@ -1,0 +1,52 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "xeon-5300",
+	"type": "chip",
+	"name": "Intel Xeon 5300 series",
+	"predecessor": "xeon-5100",
+	"summary": "Intel's quad-core Xeon 5300 series, used in pairs in the eight-core 2007 Mac Pro.",
+	"sources": {
+		"apple-mac-pro-2006": {
+			"title": "Mac Pro - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112520",
+			"checked": "2026-12-19"
+		},
+		"wikipedia-process": {
+			"title": "Xeon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Xeon",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {
+		"process": {
+			"value": "65 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "\"Clovertown\" (65 nm)"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-mac-pro-2006",
+					"quote": "Two 3.0GHz Quad-Core Intel Xeon 5300 series processors"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.0,
+			"evidence": [
+				{
+					"source": "apple-mac-pro-2006",
+					"quote": "Two 3.0GHz Quad-Core Intel Xeon 5300 series processors"
+				}
+			]
+		}
+	}
+}

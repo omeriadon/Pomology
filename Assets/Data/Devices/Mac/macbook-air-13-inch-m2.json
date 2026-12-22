@@ -120,24 +120,56 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102397",
 			"checked": "2026-12-22"
+		},
+		"wiki-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"nc-m2": {
+			"title": "Apple M2 processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Processor-Benchmarks-and-Specs.632312.0.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mba-as": {
+			"title": "MacBook Air (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air (M2)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-M2-Entry.643523.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "M2 chip with an 8-core CPU and up to a 10-core GPU"
+			"symbol": "laptopcomputer",
+			"text": "A new flat design in new colours, including midnight"
 		},
 		{
 			"symbol": "display",
-			"text": "New 13.6-inch Liquid Retina display with 500 nits brightness"
+			"text": "A larger 13.6-inch Liquid Retina display with a notch"
+		},
+		{
+			"symbol": "powerplug",
+			"text": "MagSafe returns"
 		},
 		{
 			"symbol": "camera",
-			"text": "1080p FaceTime HD camera"
+			"text": "1080p camera and four speakers"
 		},
 		{
-			"symbol": "battery.100percent",
-			"text": "MagSafe 3 charging and up to 18 hours of video playback"
+			"symbol": "cpu",
+			"text": "M2 chip"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A higher starting price of A$1,899"
 		}
 	],
 	"specs": {
@@ -393,21 +425,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -494,11 +526,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6 (802.11ax)"
 				}
 			]
 		},
@@ -745,11 +777,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2560 x 1664 pixel 225 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -801,21 +833,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "everymac",
+							"quote": "there is a \"notch\" at the top of the display that holds the webcam and related sensors"
 						}
 					]
 				}
@@ -935,12 +966,42 @@
 				},
 				"powerAdapterToOrder": {
 					"value": [
-						35
+						35,
+						67
 					],
+					"note": "Apple listed the 67W adapter at launch; its later tech specs list the 70W replacement for fast charging.",
 					"evidence": [
 						{
 							"source": "apple-specs",
 							"quote": "35W Dual USB-C Port Compact Power Adapter (included with M2 with 10-core GPU and 512GB storage, configurable with M2 with 8-core GPU)"
+						},
+						{
+							"source": "apple-announcement",
+							"quote": "optional 67W USB-C power adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "The M2 uses 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "nc-m2",
+							"quote": "up to 24 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}
@@ -1038,6 +1099,30 @@
 						{
 							"source": "apple-announcement",
 							"quote": "67W USB-C Power Adapter for A$89 RRP inc. GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "The M2 uses 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "nc-m2",
+							"quote": "up to 24 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "everymac-10gpu",
+							"quote": "a 10-core GPU, a 16-core Neural Engine, and a default 8 GB of onboard RAM and 512 GB onboard SSD"
 						}
 					]
 				}

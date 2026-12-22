@@ -25,12 +25,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac16,12",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,12",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19357394",
 			"publisher": "Geekbench",
@@ -53,12 +47,6 @@
 			"title": "Apple introduces the new MacBook Air with the M4 chip and a sky blue colour",
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
-			"checked": "2026-12-13"
-		},
-		"apple-compare": {
-			"title": "Compare Mac models",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/mac/compare/",
 			"checked": "2026-12-13"
 		},
 		"apple-identify": {
@@ -144,28 +132,52 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-13-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"itmedia-m4": {
+			"title": "How the memory in Apple M4 chips changed",
+			"publisher": "ITmedia",
+			"url": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mba-as": {
+			"title": "MacBook Air (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air 13 (M4)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-13-M4.984389.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M4 chip with a 10-core CPU, up to 32GB memory, up to 2x faster than M1"
-		},
-		{
-			"symbol": "display.2",
-			"text": "Up to two external displays alongside the built-in display"
+			"text": "M4 chip, up to 2x faster than M1"
 		},
 		{
 			"symbol": "camera",
-			"text": "A new 12MP Center Stage camera with support for Desk View"
+			"text": "12MP Center Stage camera with Desk View"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Two external displays with the lid open"
 		},
 		{
 			"symbol": "paintpalette",
-			"text": "A new sky blue colour, alongside midnight, starlight and silver"
+			"text": "A new sky blue colour"
 		},
 		{
 			"symbol": "dollarsign.circle",
-			"text": "Starts at A$1,699, $100 less than before"
+			"text": "A lower starting price of A$1,699"
 		}
 	],
 	"specs": {
@@ -524,11 +536,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -773,11 +785,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2560 x 1664 pixel 225 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -829,21 +841,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "everymac",
+							"quote": "there is a \"notch\" at the top of the display that holds the webcam and related sensors"
 						}
 					]
 				}
@@ -974,6 +985,30 @@
 							"quote": "70W USB‑C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-7500",
+					"evidence": [
+						{
+							"source": "wiki-m4",
+							"quote": "The M4 is packaged with LPDDR5X unified memory"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M4はLPDDR5X-7500"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1067,6 +1102,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "70W USB‑C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-7500",
+					"evidence": [
+						{
+							"source": "wiki-m4",
+							"quote": "The M4 is packaged with LPDDR5X unified memory"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M4はLPDDR5X-7500"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-au-specs-archive",
+							"quote": "512GB SSD"
 						}
 					]
 				}

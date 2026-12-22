@@ -133,28 +133,46 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-22"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
+		},
+		"apple-crash": {
+			"title": "Use Crash Detection on iPhone or Apple Watch to call for help in an accident",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/104959",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "drop.fill",
-			"text": "A Blood Oxygen sensor and app"
+			"text": "Blood Oxygen sensor and app"
 		},
 		{
-			"symbol": "cpu",
-			"text": "The S6 chip runs up to 20 per cent faster than the S5"
-		},
-		{
-			"symbol": "mountain.2.fill",
-			"text": "An always-on altimeter shows real-time elevation"
-		},
-		{
-			"symbol": "display",
-			"text": "The Always-On display is up to 2.5 times brighter outdoors"
+			"symbol": "sun.max",
+			"text": "Always-On display up to 2.5 times brighter outdoors"
 		},
 		{
 			"symbol": "paintpalette",
-			"text": "New blue and (PRODUCT)RED aluminium cases, and graphite stainless steel"
+			"text": "New blue and (PRODUCT)RED aluminium cases"
+		},
+		{
+			"symbol": "cpu",
+			"text": "S6 chip, up to 20 per cent faster"
+		},
+		{
+			"symbol": "mountain.2",
+			"text": "Always-on altimeter shows real-time elevation"
 		}
 	],
 	"specs": {
@@ -256,21 +274,19 @@
 		},
 		"dustResistant": {
 			"value": false,
-			"note": "Apple Watch Series 7 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Certified IP6X dust-resistant"
 				}
 			]
 		},
 		"diveCertified": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
 				}
 			]
 		},
@@ -342,11 +358,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -388,31 +404,28 @@
 		},
 		"temperatureSensor": {
 			"value": false,
-			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Temperature sensor"
 				}
 			]
 		},
 		"depthGauge": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Depth gauge to 6 m"
 				}
 			]
 		},
 		"waterTemperatureSensor": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Water temperature sensor"
 				}
 			]
 		},
@@ -436,11 +449,10 @@
 		},
 		"siren": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
 				}
 			]
 		},
@@ -486,31 +498,33 @@
 		},
 		"gps": {
 			"value": "L1",
-			"note": "Dual-frequency L5 is only on the Ultra line, so this watch has L1 alone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "L1 GPS, GLONASS, Galileo and QZSS"
 				}
 			]
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
 		"crashDetection": {
 			"value": false,
-			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-crash",
+					"quote": "Apple Watch Series 8 or later, Apple Watch SE (2nd generation), and Apple Watch Ultra or later with watchOS 9 or later"
 				}
 			]
 		},
@@ -563,7 +577,48 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 15.77, 0.0, 14.38, 0.01, 12.99, 0.02, 11.61, 0.04, 10.22, 0.1, 8.83, 0.23, 7.45, 0.51, 6.09, 0.98, 4.79, 1.66, 3.59, 2.56, 2.52, 3.62, 1.64, 4.83, 0.96, 6.14, 0.5, 7.5, 0.23, 8.88, 0.09, 10.27, 0.03, 11.65, 0.01, 13.04, 0.0, 14.43, 0.0],
+			"value": [
+				0.0,
+				15.77,
+				0.0,
+				14.38,
+				0.01,
+				12.99,
+				0.02,
+				11.61,
+				0.04,
+				10.22,
+				0.1,
+				8.83,
+				0.23,
+				7.45,
+				0.51,
+				6.09,
+				0.98,
+				4.79,
+				1.66,
+				3.59,
+				2.56,
+				2.52,
+				3.62,
+				1.64,
+				4.83,
+				0.96,
+				6.14,
+				0.5,
+				7.5,
+				0.23,
+				8.88,
+				0.09,
+				10.27,
+				0.03,
+				11.65,
+				0.01,
+				13.04,
+				0.0,
+				14.43,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -580,6 +635,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Magnetic charging cable"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -650,16 +732,47 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina LTPO OLED display"
 						}
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 6.25, 0.01, 5.45, 0.03, 4.65, 0.1, 3.85, 0.27, 3.07, 0.56, 2.33, 0.99, 1.65, 1.54, 1.08, 2.2, 0.62, 2.93, 0.31, 3.71, 0.12, 4.51, 0.04, 5.3, 0.01, 6.1, 0.0, 6.91, 0.0],
+					"value": [
+						0.0,
+						6.25,
+						0.01,
+						5.45,
+						0.03,
+						4.65,
+						0.1,
+						3.85,
+						0.27,
+						3.07,
+						0.56,
+						2.33,
+						0.99,
+						1.65,
+						1.54,
+						1.08,
+						2.2,
+						0.62,
+						2.93,
+						0.31,
+						3.71,
+						0.12,
+						4.51,
+						0.04,
+						5.3,
+						0.01,
+						6.1,
+						0.0,
+						6.91,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -685,6 +798,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.87 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.87 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.87 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.87 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

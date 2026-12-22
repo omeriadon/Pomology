@@ -1,0 +1,65 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2012-01-20",
+	"name": {
+		"value": "Join us for an education announcement in the Big Apple",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "education announcement in the Big Apple"
+			}
+		]
+	},
+	"title": "Education event: iBooks 2 and iBooks Author",
+	"format": "keynote",
+	"date": {
+		"value": "2012-01-20",
+		"note": "It was 19 January 2012 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-reinvents-textbooks-with-ibooks-2-for-ipad",
+				"quote": "January 19, 2012"
+			}
+		]
+	},
+	"summary": "Apple announced iBooks textbooks for iPad, the iBooks Author app and an iTunes U app.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "iBooks textbooks",
+			"description": "Interactive textbooks on iPad, made with the free iBooks Author app.",
+			"symbol": "books.vertical",
+			"evidence": [
+				{
+					"source": "apple-reinvents-textbooks-with-ibooks-2-for-ipad",
+					"quote": "Apple® today announced iBooks® 2 for iPad®, featuring iBooks textbooks, an entirely new kind of textbook that’s dynamic, engaging"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2012-01-20"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2012-01-20"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-education-event-january-2012/id1473854035?i=1000756353915"
+	},
+	"sources": {
+		"apple-reinvents-textbooks-with-ibooks-2-for-ipad": {
+			"title": "Apple Reinvents Textbooks with iBooks 2 for iPad",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/01/19Apple-Reinvents-Textbooks-with-iBooks-2-for-iPad/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Apple Event January 2012: iBooks 2, iTunes U",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2012-01-join-us-for-an-education-announcement-in-the-big-apple/",
+			"checked": "2026-12-22"
+		}
+	}
+}

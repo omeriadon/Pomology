@@ -1,0 +1,50 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2007-06-06",
+	"title": "MacBook Pro update",
+	"format": "release",
+	"date": {
+		"value": "2007-06-06",
+		"note": "The date on Apple’s Australian release. It was 5 June 2007 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-updates-macbook-pro-2",
+				"quote": "6 June 2007"
+			}
+		]
+	},
+	"summary": "A press release updated MacBook Pro with LED-backlit displays.",
+	"devices": [
+		"macbook-pro-15-inch-mid-2007",
+		"macbook-pro-17-inch-mid-2007"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "LED-backlit displays",
+			"description": "The 15-inch model moved to an LED-backlit screen.",
+			"symbol": "laptopcomputer",
+			"evidence": [
+				{
+					"source": "apple-updates-macbook-pro",
+					"quote": "available in 15-inch models with a new mercury-free, power-efficient LED-backlit display and a 17-inch model with an optional high-resolution display"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-macbook-pro": {
+			"title": "Apple Updates MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/06/05Apple-Updates-MacBook-Pro/",
+			"checked": "2026-12-22"
+		},
+		"apple-updates-macbook-pro-2": {
+			"title": "Apple Updates MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/06/05Apple-Updates-MacBook-Pro/",
+			"checked": "2026-12-22"
+		}
+	}
+}

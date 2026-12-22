@@ -28,6 +28,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Macbook Pro M3 Pro 11 Core Cpu 14 Core Gpu 14 Late 2023 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-m3-pro-11-core-cpu-14-core-gpu-14-late-2023-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -129,6 +141,20 @@
 				{
 					"source": "apple-security",
 					"quote": "All Mac computers with Apple silicon"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 4.05,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4.05 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 4.05 GHz"
 				}
 			]
 		}

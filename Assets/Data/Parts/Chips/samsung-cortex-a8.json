@@ -17,7 +17,41 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPhone_3GS",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": 0.6,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "600 MHz"
+				},
+				{
+					"source": "everymac",
+					"quote": "Processor Speed: 600 MHz"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Cortex-A8"
+				},
+				{
+					"source": "wiki-silicon",
+					"quote": "Single-core"
+				}
+			]
+		}
+	}
 }

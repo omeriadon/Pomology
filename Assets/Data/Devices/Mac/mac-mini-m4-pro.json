@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac16,11",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,11",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19735946",
 			"publisher": "Geekbench",
@@ -95,7 +89,7 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-16"
+			"checked": "2026-12-22"
 		},
 		"apple-3d-model": {
 			"title": "Mac mini 3D model",
@@ -114,24 +108,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m4-pro": {
+			"title": "Apple M4 Pro (14 cores) Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M4-Pro-14-cores-Processor-Benchmarks-and-Specs.915303.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-refurb-mac": {
+			"title": "Certified Refurbished Mac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/refurbished/mac",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "bolt",
-			"text": "Thunderbolt 5 for the first time, up to 120Gb/s"
-		},
-		{
-			"symbol": "ruler",
-			"text": "Less than half the footprint of the previous design, at 5 by 5 inches"
+			"symbol": "macmini",
+			"text": "A much smaller design, just 5 by 5 inches"
 		},
 		{
 			"symbol": "cpu",
-			"text": "Up to a 14-core CPU and up to a 20-core GPU, with hardware ray tracing"
+			"text": "M4 Pro with up to a 14-core CPU and 20-core GPU"
 		},
 		{
-			"symbol": "display.2",
-			"text": "Supports up to three 6K displays at 60Hz"
+			"symbol": "bolt.horizontal",
+			"text": "Thunderbolt 5, up to 120Gb/s"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "Ports on the front, and no more USB-A"
 		},
 		{
 			"symbol": "leaf",
@@ -198,7 +210,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 35.78, 0.02, 32.26, 0.08, 28.68, 0.24, 25.0, 0.64, 21.23, 1.46, 17.44, 2.83, 13.76, 4.8, 10.36, 7.33, 7.33, 10.36, 4.8, 13.76, 2.83, 17.44, 1.46, 21.23, 0.64, 25.0, 0.24, 28.68, 0.08, 32.26, 0.02, 35.78, 0.0],
+			"value": [
+				0.0,
+				35.78,
+				0.02,
+				32.26,
+				0.08,
+				28.68,
+				0.24,
+				25.0,
+				0.64,
+				21.23,
+				1.46,
+				17.44,
+				2.83,
+				13.76,
+				4.8,
+				10.36,
+				7.33,
+				7.33,
+				10.36,
+				4.8,
+				13.76,
+				2.83,
+				17.44,
+				1.46,
+				21.23,
+				0.64,
+				25.0,
+				0.24,
+				28.68,
+				0.08,
+				32.26,
+				0.02,
+				35.78,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -321,29 +368,29 @@
 		},
 		"geekbench7SingleCore": {
 			"value": 3326,
-			"note": "For 12-core CPU. 14-core CPU: 3306.",
+			"note": "For 12-core CPU. 14-core CPU: 3305.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 803, \"score\": 3326, \"multicore_score\": 21925"
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 785, \"score\": 3326, \"multicore_score\": 21927"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 394, \"score\": 3306, \"multicore_score\": 24765"
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 389, \"score\": 3305, \"multicore_score\": 24779"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 21925,
-			"note": "For 12-core CPU. 14-core CPU: 24765.",
+			"value": 21927,
+			"note": "For 12-core CPU. 14-core CPU: 24779.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 803, \"score\": 3326, \"multicore_score\": 21925"
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (12 CPU cores, 16 GPU cores)\", \"samples\": 785, \"score\": 3326, \"multicore_score\": 21927"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 394, \"score\": 3306, \"multicore_score\": 24765"
+					"quote": "\"name\": \"Mac mini (2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 389, \"score\": 3305, \"multicore_score\": 24779"
 				}
 			]
 		},
@@ -426,11 +473,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -636,6 +683,15 @@
 					"quote": "A3239"
 				}
 			]
+		},
+		"store": {
+			"value": "Refurbished",
+			"evidence": [
+				{
+					"source": "apple-refurb-mac",
+					"quote": "Refurbished Mac mini Apple M4 Pro Chip with 12-Core CPU and 16-Core GPU, Gigabit Ethernet"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -702,6 +758,31 @@
 						{
 							"source": "apple-announcement",
 							"quote": "Mac mini with M4 Pro starts at RRP A$2,199 inc. GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "8533MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB (LPDDR5X, 8533 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4-pro",
+							"quote": "Unified Memory LPDDR5X-8533"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
 						}
 					]
 				}
@@ -778,9 +859,46 @@
 							"quote": "A$2499"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "8533MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB (LPDDR5X, 8533 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4-pro",
+							"quote": "Unified Memory LPDDR5X-8533"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "usb-c-port", "face": "front", "x": 27.05, "y": 27.5, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 127 mm × 127 mm × 50 mm enclosure and port arrangement as the M4 Mac mini, whose Apple 3D model was measured." },
+		{ "part": "usb-c-port", "face": "front", "x": 41.66, "y": 27.5, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 87.63, "y": 27.5, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "front", "x": 99.06, "y": 27.5, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 31.75, "y": 29, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 53.34, "y": 28, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 72.39, "y": 29, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 86.36, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 95.25, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 104.14, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true }
 	],
 	"finishes": [
 		{

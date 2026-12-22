@@ -60,25 +60,49 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"apple-specs-mics": {
-			"title": "iMac (27-inch, Late 2013) - Tech Specs",
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
 			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/111970",
+			"url": "https://www.apple.com/au/apple-intelligence/",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"everymac-specs": {
+			"title": "iMac (Retina 5K, 27-inch, 2017) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-3.4-27-inch-aluminum-retina-5k-mid-2017-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-27-quick-start": {
+			"title": "iMac (Retina 5K, 27-inch, 2019) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20210128153843/https://manuals.info.apple.com/MANUALS/1000/MA1855/en_US/imac-5k-27inch-2019-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "Seventh-gen Intel Core processors"
+			"symbol": "sun.max",
+			"text": "A brighter 500-nit display"
 		},
 		{
-			"symbol": "display",
-			"text": "Brighter 500-nit display"
-		},
-		{
-			"symbol": "bolt",
+			"symbol": "bolt.horizontal",
 			"text": "Thunderbolt 3"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Seventh-generation Intel Core processors"
 		}
 	],
 	"specs": {
@@ -186,23 +210,17 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists no Touch ID, on the Mac or its keyboard.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Magic Keyboard"
 				}
 			]
 		},
 		"microphones": {
-			"value": 2,
-			"note": "This page says only Microphone. The earlier iMac of the same design lists dual microphones.",
-			"evidence": [
-				{
-					"source": "apple-specs-mics",
-					"quote": "Dual microphones"
-				}
-			]
+			"value": null,
+			"note": "Sources disagree: Apple says only Microphone, EveryMac’s page for this model says 1, and its 2019 and 2020 comparison says the earlier iMacs of this design have dual microphones."
 		},
 		"chip": {
 			"value": "core-7th-generation",
@@ -235,51 +253,51 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
@@ -415,11 +433,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.12",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The macOS release this Mac shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.12.4 (16F2073)"
 				}
 			]
 		},
@@ -449,6 +467,106 @@
 				{
 					"source": "appledb",
 					"quote": "A1419"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 10399,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 10845. 3.8 GHz Core i5: 11423.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 10399"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3957,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 4055. 3.8 GHz Core i5: 4269.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 3957"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 12930,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 13783. 3.8 GHz Core i5: 14277.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 12930"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4731,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 5051. 3.8 GHz Core i5: 5142.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 4731"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 13827,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 14662. 3.8 GHz Core i5: 15008.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 13827"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 911,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 983. 3.8 GHz Core i5: 1017.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 911"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 3204,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 3419. 3.8 GHz Core i5: 3556.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 3204"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1212,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 1311. 3.8 GHz Core i5: 1343.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 1212"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 3432,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 3.5 GHz Core i5: 3697. 3.8 GHz Core i5: 3787.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 3432"
 				}
 			]
 		}
@@ -520,11 +638,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
 						}
 					]
 				},
@@ -543,6 +661,25 @@
 						{
 							"source": "apple-specs",
 							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina 5K display"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple’s description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
 						}
 					]
 				}
@@ -565,21 +702,20 @@
 				},
 				"megapixels": {
 					"value": 0.9,
-					"note": "Apple’s name for its 720p cameras; 1280 × 720 pixels is 0.9 megapixels.",
+					"note": "720p is 1280 × 720 pixels, or 0.9 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "720p FaceTime HD camera"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "720p",
-					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "720p FaceTime HD camera"
 						}
 					]
 				}
@@ -663,6 +799,46 @@
 						{
 							"source": "apple-specs",
 							"quote": "Power cord"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Fusion Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB Fusion Drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro 570"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 570 with 4GB of VRAM"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of VRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 570 with 4GB of VRAM"
 						}
 					]
 				}
@@ -751,6 +927,46 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Fusion Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB Fusion Drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro 575"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 575 with 4GB of VRAM"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of VRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 575 with 4GB of VRAM"
+						}
+					]
 				}
 			}
 		},
@@ -837,9 +1053,63 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2400MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Fusion Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB Fusion Drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro 580"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 580 with 8GB of VRAM"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "8GB of VRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 580 with 8GB of VRAM"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 71.6, "y": 396.8, "width": 6, "height": 6, "source": "apple-imac-27-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the 2019 27-inch iMac, scaled by the published width. This model has the same body and row of ports." },
+		{ "part": "sd-card-slot", "face": "back", "x": 95.0, "y": 396.8, "width": 26, "height": 3, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 118.4, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 144.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 156.5, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 168.3, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 178.7, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 193.4, "y": 396.8, "width": 12, "height": 11, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 600.2, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 325.0, "y": 194.6, "width": 595.6, "height": 334.8, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 325.0, "y": 10.7, "width": 4, "height": 4, "source": "apple-imac-27-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -856,8 +1126,20 @@
 					"source": "apple-specs",
 					"quote": "aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#A9AAAE",
+				"highlight": "#B5B6BA",
+				"shadow": "#A6A7AB",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"predecessor": "imac-27-inch-retina-5k-late-2015"
 }

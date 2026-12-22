@@ -4,6 +4,7 @@
 	"id": "s7",
 	"type": "chip",
 	"name": "S7",
+	"predecessor": "s6",
 	"summary": "Apple's system-in-package used in HomePod (2nd gen), where it works with system sensing for computational audio.",
 	"sources": {
 		"apple-announcement": {
@@ -11,7 +12,62 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2023/01/apple-introduces-the-new-homepod-with-breakthrough-sound-and-intelligence/",
 			"checked": "2026-12-13"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": null,
+			"note": "Only Wikipedia gives a speed (1.8GHz); no second source was found."
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "7 nm (TSMC N7P)"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.8 GHz Dual-core Thunder"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.8 GHz Dual-core Thunder"
+				}
+			]
+		}
+	}
 }

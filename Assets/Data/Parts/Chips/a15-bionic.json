@@ -48,6 +48,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 13 Canada Mexico Japan Saudi Arabia A2631 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-13-canada-mexico-japan-saudi-arabia-a2631-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -124,6 +142,30 @@
 				{
 					"source": "apple-news-13p",
 					"quote": "new image signal processor (ISP) in A15 Bionic"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.23,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.23 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 3.2 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 34.1,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "34.1 GB/s"
 				}
 			]
 		}

@@ -1,0 +1,71 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charger-to-usb-cable-plastic",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charger to USB Cable (plastic back)",
+	"summary": "The later USB-A charger with a plastic back.",
+	"sources": {
+		"apple-support": {
+			"title": "Identify authentic and certified Apple Watch chargers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118474",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magnetic Charger to USB Cable (1m) [Plastic, Short] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charger%20to%20USB%20Cable%20%281m%29%20%5BPlastic%2C%20Short%5D.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": null,
+			"note": "Looked in Apple's Australian store and Newsroom; no Australian launch price found."
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2056",
+				"A2256"
+			],
+			"evidence": [
+				{
+					"source": "apple-support",
+					"quote": "A2056"
+				},
+				{
+					"source": "apple-support",
+					"quote": "A2256"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB Cable"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charger to USB Cable (plastic back)/Product"
+		}
+	]
+}

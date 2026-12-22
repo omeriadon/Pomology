@@ -35,6 +35,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Mac Studio M5 Ultra 30 Core Cpu 64 Core Gpu 2026 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m5-ultra-30-core-cpu-64-core-gpu-2026-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -138,6 +150,29 @@
 				{
 					"source": "apple-news-m6",
 					"quote": "incorporating a Neural Accelerator in each core"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 4.6,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4.6 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 4.6 GHz"
+				}
+			]
+		},
+		"process": {
+			"value": "3 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "N3P"
 				}
 			]
 		}

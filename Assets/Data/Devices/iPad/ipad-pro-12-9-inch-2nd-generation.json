@@ -104,12 +104,6 @@
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(2nd_generation)",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
 			"publisher": "The Apple Wiki",
@@ -140,12 +134,6 @@
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for iPad7,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad7,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19411279",
 			"publisher": "Geekbench",
@@ -157,28 +145,30 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "display",
-			"text": "ProMotion technology for smoother motion"
-		},
-		{
-			"symbol": "cpu",
-			"text": "A10X Fusion chip replaces the A9X"
+			"text": "120Hz ProMotion display, brighter, with True Tone"
 		},
 		{
 			"symbol": "camera",
-			"text": "A 12-megapixel rear camera, up from 8 megapixels"
+			"text": "12MP rear and 7MP front cameras"
 		},
 		{
-			"symbol": "light.max",
-			"text": "A True Tone display that adjusts white balance to the light"
+			"symbol": "cpu",
+			"text": "A10X Fusion chip"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "Storage starts at 64GB"
+			"text": "Storage now starts at 64GB"
 		}
 	],
 	"specs": {
@@ -207,7 +197,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2018-10-30",
+			"value": "2018-10-31",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 30 October 2018.",
 			"evidence": [
 				{
 					"source": "appledb",
@@ -537,11 +528,10 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "iPad Pro 11-inch (2nd gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
 				}
 			]
 		},
@@ -556,11 +546,10 @@
 		},
 		"proRes": {
 			"value": false,
-			"note": "iPad Pro 12.9-inch (6th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
@@ -678,13 +667,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -773,13 +762,13 @@
 		},
 		"launchOS": {
 			"value": "iOS 10",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "wikipedia",
+					"quote": "iOS 10.3.2"
 				}
-			]
+			],
+			"note": "It shipped with iOS 10.3.2."
 		},
 		"latestOS": {
 			"value": "iPadOS 17",
@@ -821,6 +810,90 @@
 					"quote": "A1671 on the iPad Pro Wi-Fi + Cellular"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‐axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 4118,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 4118"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 9639,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 9639"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -860,11 +933,10 @@
 				},
 				"refreshRate": {
 					"value": 120,
-					"note": "Apple lists ProMotion, which runs at up to 120Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "ProMotion technology"
 						}
 					]
 				},
@@ -872,8 +944,8 @@
 					"value": 600,
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "600 nits, no hdr"
+							"source": "apple-compare",
+							"quote": "SDR brightness: 600 nits max"
 						}
 					]
 				},
@@ -933,11 +1005,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -958,6 +1029,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a corner radius of 0 pt for this model, so its display corners are square."
+				},
+				"bezelLeft": {
+					"value": 11.99,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "11.99 ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 11.99 mm for this side. Drawing 40.64, iPad Pro (12.9-inch) 2nd Generation with Wi-Fi, on page 224 of the guidelines."
+				},
+				"bezelRight": {
+					"value": 11.98,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "11.99 ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 220.58 mm, less the active area's 196.61 mm and the opposite side's 11.99 mm, all from the same drawing. Drawing 40.64, iPad Pro (12.9-inch) 2nd Generation with Wi-Fi, on page 224 of the guidelines."
+				},
+				"bezelBottom": {
+					"value": 21.71,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "21.71 ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 21.71 mm for this side. Drawing 40.64, iPad Pro (12.9-inch) 2nd Generation with Wi-Fi, on page 224 of the guidelines."
+				},
+				"bezelTop": {
+					"value": 21.71,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "21.71 ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 305.69 mm, less the active area's 262.27 mm and the opposite side's 21.71 mm, all from the same drawing. Drawing 40.64, iPad Pro (12.9-inch) 2nd Generation with Wi-Fi, on page 224 of the guidelines."
 				}
 			}
 		}
@@ -984,6 +1095,64 @@
 							"quote": "12-megapixel camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Six‑element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Optical image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "720p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps and 720p at 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 30 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1006,6 +1175,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "7-megapixel photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
 						}
 					]
 				}
@@ -1093,5 +1312,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The second generation of iPad Pro is a line of iPad tablet computers developed and marketed by Apple Inc. The iPads, with 12.9 inch and 10.5 inch screens, were both announced on June 5, 2017. Both models are compatible with the first generation of Apple Pencil. Like the first generation, a larger size and stylus compatibility were a point of difference from the rest of Apple's available iPads.",
+		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(2nd_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1381855145"
+	}
 }

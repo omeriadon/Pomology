@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-29w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 29W USB-C Power Adapter",
+	"summary": "The USB-C adaptor made for the 12-inch MacBook.",
+	"sources": {
+		"appledb": {
+			"title": "29W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/29W%20USB-C%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 29W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150719034324/http://www.apple.com:80/au/shop/product/MJ262X/A/apple-29w-usb-c-power-adapter?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 29W USB-C Power Adapter A$69.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1540"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1540\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 29,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "29W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 29W USB-C Power Adapter/Product"
+		}
+	]
+}

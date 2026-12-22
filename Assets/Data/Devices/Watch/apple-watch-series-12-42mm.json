@@ -70,28 +70,10 @@
 			"url": "https://support.apple.com/en-au/108056",
 			"checked": "2026-12-13"
 		},
-		"apple-watchos": {
-			"title": "watchOS 27",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/os/watchos/",
-			"checked": "2026-12-13"
-		},
 		"finder": {
 			"title": "Apple Watch Series 12 and Ultra 4: New health sensor, a readiness score and a lower price",
 			"publisher": "Finder",
 			"url": "https://www.finder.com.au/news/apple-watch-series-12-ultra-4-price-features-availability-australia",
-			"checked": "2026-12-13"
-		},
-		"yourmactech": {
-			"title": "Apple Watch Series 12 and Ultra 4: What’s New, Prices and Which to Buy",
-			"publisher": "Your Mac Tech",
-			"url": "https://yourmactech.com.au/advice/buying-device-advice/apple-watch-series-12-ultra-4-whats-new/",
-			"checked": "2026-12-13"
-		},
-		"telconews": {
-			"title": "Hands-on review: Apple Watch Series 12 46mm Cellular",
-			"publisher": "TelcoNews Australia",
-			"url": "https://telconews.com.au/story/hands-on-review-apple-watch-series-12-46mm-cellular",
 			"checked": "2026-12-13"
 		},
 		"owner": {
@@ -118,12 +100,6 @@
 			"url": "https://support.apple.com/en-au/102454",
 			"checked": "2026-12-14"
 		},
-		"everymac-prices": {
-			"title": "All MSRP Apple Watch prices in Australia",
-			"publisher": "EveryMac",
-			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
-			"checked": "2026-12-15"
-		},
 		"apple-buy-watch": {
 			"title": "Buy or Trade In Apple Watch",
 			"publisher": "Apple",
@@ -145,20 +121,20 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "New S11 chip"
-		},
-		{
 			"symbol": "heart",
 			"text": "Measures heart rate variability up to 24 times more often"
 		},
 		{
 			"symbol": "shield",
-			"text": "Aluminium models gain the tougher Ceramic Shield 2 display cover"
+			"text": "Aluminium models gain the tougher Ceramic Shield 2 cover"
 		},
 		{
 			"symbol": "paintpalette",
 			"text": "A new ceramic case in Pearl White and Night Blue"
+		},
+		{
+			"symbol": "cpu",
+			"text": "New S11 chip"
 		}
 	],
 	"specs": {
@@ -387,7 +363,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -601,7 +577,26 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 21.29, 0.02, 12.94, 0.32, 8.86, 1.29, 5.74, 3.15, 3.15, 5.74, 1.29, 8.86, 0.31, 12.68, 0.02, 18.48, 0.0],
+			"value": [
+				0.0,
+				21.29,
+				0.02,
+				12.94,
+				0.32,
+				8.86,
+				1.29,
+				5.74,
+				3.15,
+				3.15,
+				5.74,
+				1.29,
+				8.86,
+				0.31,
+				12.68,
+				0.02,
+				18.48,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -618,6 +613,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1 m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High‑g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -705,7 +727,26 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 10.39, 0.04, 8.11, 0.29, 5.41, 0.9, 3.53, 1.97, 2.03, 3.47, 0.93, 5.36, 0.3, 8.17, 0.03, 10.58, 0.0],
+					"value": [
+						0.0,
+						10.39,
+						0.04,
+						8.11,
+						0.29,
+						5.41,
+						0.9,
+						3.53,
+						1.97,
+						2.03,
+						3.47,
+						0.93,
+						5.36,
+						0.3,
+						8.17,
+						0.03,
+						10.58,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -731,6 +772,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 44 pt for this model, read from the Xcode Simulator. Its screen is 374 px and 187 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 44 × 2 ÷ 326 × 25.4 = 6.86 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.89,
+					"note": "Worked out from Apple's drawing: the case outline is 36.95 × 42.57 mm and the display active area 29.17 × 34.79 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.89,
+					"note": "Worked out from Apple's drawing: the case outline is 36.95 × 42.57 mm and the display active area 29.17 × 34.79 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.89,
+					"note": "Worked out from Apple's drawing: the case outline is 36.95 × 42.57 mm and the display active area 29.17 × 34.79 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.89,
+					"note": "Worked out from Apple's drawing: the case outline is 36.95 × 42.57 mm and the display active area 29.17 × 34.79 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

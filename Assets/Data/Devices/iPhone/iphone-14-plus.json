@@ -186,28 +186,38 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"9to5mac-modem": {
+			"title": "iPhone 15 upgraded 5G performance",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/10/08/iphone-15-upgraded-5g-performance/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "ruler",
-			"text": "The iPhone 14 design with a larger 6.7-inch display"
+			"symbol": "iphone",
+			"text": "A big 6.7-inch iPhone without the Pro price"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Apple said it had the best battery life of any iPhone at launch"
+			"text": "Up to 26 hours of video playback"
 		},
 		{
 			"symbol": "sos.circle",
-			"text": "Emergency SOS via satellite works without mobile or Wi-Fi coverage"
+			"text": "Emergency SOS via satellite, without mobile or Wi-Fi coverage"
 		},
 		{
 			"symbol": "car.side.rear.and.collision.and.car.side.front",
-			"text": "Crash Detection can call emergency services after a severe car crash"
+			"text": "Crash Detection calls for help after a severe car crash"
 		},
 		{
 			"symbol": "camera",
-			"text": "12MP Main camera with a ƒ/1.5 aperture and sensor-shift stabilisation"
+			"text": "A larger Main camera sensor for better low-light photos"
+		},
+		{
+			"symbol": "figure.run",
+			"text": "Action mode smooths out shaky video"
 		}
 	],
 	"notes": "Yellow was added on 14 March 2023. The other five colours were available at launch.",
@@ -407,11 +417,11 @@
 			"value": [
 				"snapdragon-x65"
 			],
-			"note": "Apple doesn't name it. Adon confirmed the Snapdragon X65 when asked.",
+			"note": "Apple doesn't name it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "yes"
+					"source": "9to5mac-modem",
+					"quote": "the entire iPhone 14 lineup used Qualcomm’s X65 modem"
 				}
 			]
 		},
@@ -919,6 +929,108 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"note": "Apple's tech specs page doesn't mention speakers.",
+			"evidence": [
+				{
+					"source": "gsmarena",
+					"quote": "Yes, with stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"note": "This count rests on Wikipedia alone: no Apple page or teardown that confirms it was found.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3 microphones"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -1007,11 +1119,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1149,6 +1261,79 @@
 							"quote": "12MP Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Main: 26 mm, ƒ/1.5 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Main: 26 mm, ƒ/1.5 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.9,
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "a larger ƒ/1.5 aperture and 1.9 µm pixels"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Main: 26 mm, ƒ/1.5 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Main: 26 mm, ƒ/1.5 aperture, sensor‑shift optical image stabilisation, 100% Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1173,6 +1358,69 @@
 							"quote": "12MP Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple's list doesn't say how this camera focuses."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1195,6 +1443,80 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.9",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.9 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow-motion video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1336,7 +1658,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 14 and iPhone 14 Plus are smartphones that were developed and marketed by Apple. They are the sixteenth-gen iPhones, succeeding the iPhone 13 and iPhone 13 Mini, and were announced during an Apple Event at Apple Park in Cupertino, California, on September 7, 2022, alongside the higher-priced iPhone 14 Pro and iPhone 14 Pro Max. The iPhone 14 and iPhone 14 Plus feature a 6.1-inch (15 cm) and 6.7-inch (17 cm) display, improvements to the rear-facing camera, and satellite connectivity for contacting emergency services.",
+		"text": "The iPhone 14 and iPhone 14 Plus are smartphones that were developed and marketed by Apple. They are the sixteenth-generation iPhones, succeeding the iPhone 13 and iPhone 13 Mini, and were announced during an Apple Event at Apple Park in Cupertino, California, on September 7, 2022, alongside the higher-priced iPhone 14 Pro and iPhone 14 Pro Max. The iPhone 14 and iPhone 14 Plus feature a 6.1-inch (15 cm) and 6.7-inch (17 cm) display, improvements to the rear-facing camera, and satellite connectivity for contacting emergency services.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_14",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390111818"
 	}

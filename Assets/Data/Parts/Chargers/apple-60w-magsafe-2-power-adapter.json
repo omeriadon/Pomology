@@ -1,0 +1,101 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-60w-magsafe-2-power-adapter",
+	"type": "charger",
+	"name": "Apple 60W MagSafe 2 Power Adapter",
+	"summary": "The adaptor for the 13-inch MacBook Pro with Retina display.",
+	"sources": {
+		"appledb": {
+			"title": "60W MagSafe 2 Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/60W%20MagSafe%202%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 60W MagSafe 2 Power Adapter (MacBook Pro with 13-inch Retina display) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20160114232410/http://www.apple.com:80/au/shop/product/MD565X/A/apple-60w-magsafe-2-power-adapter-macbook-pro-with-13-inch-retina-display",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2012-10-23",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2012-10-23\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 129
+			},
+			"note": "Price on Apple's Australian store in January 2016, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 60W MagSafe 2 Power Adapter (MacBook Pro with 13-inch Retina display) A$129.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1435"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1435\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe 2",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe 2"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "60W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"MagSafe 2"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe 2"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 60W MagSafe 2 Power Adapter/Product"
+		}
+	]
+}

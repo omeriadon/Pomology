@@ -59,20 +59,26 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-airpods/airpods-4",
 			"checked": "2026-12-18"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "ear",
-			"text": "Active Noise Cancellation on the most affordable AirPods"
+			"text": "Active Noise Cancellation on the entry-level AirPods"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "Transparency mode, Adaptive Audio and Conversation Awareness"
 		},
 		{
 			"symbol": "translate",
-			"text": "Adds Live Translation and Siri AI"
-		},
-		{
-			"symbol": "battery.100",
-			"text": "Up to 6 hours with noise control off, up from 5 hours on AirPods 4"
+			"text": "Live Translation"
 		},
 		{
 			"symbol": "drop",
@@ -415,12 +421,12 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"value": false,
+			"note": "Apple's list of AirPods that work with the Find My network leaves this model out. The Find My app only shows where it was last connected.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},
@@ -496,11 +502,11 @@
 				},
 				"chargingCaseLanyardLoop": {
 					"value": false,
-					"note": "Only the AirPods Pro cases have a lanyard loop.",
+					"note": "Apple names a lanyard loop only on AirPods Pro cases, and not in its description of this case.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Charging Case (USB‑C)"
 						}
 					]
 				},

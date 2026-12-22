@@ -1,0 +1,74 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charger-to-usb-c-cable-0-3m",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charger to USB-C Cable (0.3 m)",
+	"summary": "A short Apple Watch charger with a USB-C plug.",
+	"sources": {
+		"appledb": {
+			"title": "Magnetic Charger to USB-C Cable (0.3m) [Stainless] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charger%20to%20USB-C%20Cable%20%280.3m%29%20%5BStainless%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Watch Magnetic Charger to USB-C Cable (0.3 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20181025201042/https://www.apple.com/au/shop/product/MU9K2AM/A/apple-watch-magnetic-charger-to-usb-c-cable-03-m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 45
+			},
+			"note": "Price on Apple's Australian store in October 2018, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Watch Magnetic Charger to USB-C Cable (0.3 m) A$45.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2055"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2055\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C Cable"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 0.3,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(0.3m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charger to USB-C Cable (0.3 m)/Product"
+		}
+	]
+}

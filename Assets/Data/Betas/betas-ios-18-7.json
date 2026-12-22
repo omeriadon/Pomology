@@ -39,6 +39,18 @@
 					"source": "security-releases",
 					"quote": "15 Sep 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes websites reading sensor data without consent",
+					"symbol": "sensor",
+					"source": "sec-125109"
+				},
+				{
+					"text": "Fixes a flaw exposing an image in a locked note",
+					"symbol": "note.text",
+					"source": "sec-125109"
+				}
 			]
 		},
 		{
@@ -58,6 +70,13 @@
 				{
 					"source": "security-releases",
 					"quote": "29 Sep 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a font flaw that could corrupt memory",
+					"symbol": "textformat",
+					"source": "sec-125327"
 				}
 			]
 		},
@@ -91,6 +110,18 @@
 					"source": "wf",
 					"quote": "5 November 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could stop the iPhone locking",
+					"symbol": "lock.open",
+					"source": "sec-125633"
+				},
+				{
+					"text": "Fixes address bar spoofing in Safari",
+					"symbol": "safari",
+					"source": "sec-125633"
+				}
 			]
 		},
 		{
@@ -122,6 +153,13 @@
 				{
 					"source": "wf",
 					"quote": "12 December 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes two exploited WebKit flaws",
+					"symbol": "safari",
+					"source": "sec-125885"
 				}
 			]
 		},
@@ -183,6 +221,18 @@
 					"source": "wf",
 					"quote": "11 February 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Mail setting not blocking all remote content in previews",
+					"symbol": "envelope",
+					"source": "sec-126347"
+				},
+				{
+					"text": "Fixes a flaw exposing Safari history to apps",
+					"symbol": "clock.arrow.circlepath",
+					"source": "sec-126347"
+				}
 			]
 		},
 		{
@@ -243,6 +293,18 @@
 					"source": "wf",
 					"quote": "24 March 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes local access to Keychain items",
+					"symbol": "key",
+					"source": "sec-126793"
+				},
+				{
+					"text": "Fixes Private Relay leaking DNS queries",
+					"symbol": "network",
+					"source": "sec-126793"
+				}
 			]
 		},
 		{
@@ -274,6 +336,13 @@
 				{
 					"source": "wf",
 					"quote": "22 April 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes deleted notifications being kept on the device",
+					"symbol": "bell",
+					"source": "sec-127003"
 				}
 			]
 		},
@@ -307,6 +376,18 @@
 					"source": "wf",
 					"quote": "11 May 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes disk images bypassing Gatekeeper checks",
+					"symbol": "externaldrive",
+					"source": "sec-127111"
+				},
+				{
+					"text": "Fixes apps being able to gain root privileges",
+					"symbol": "lock.shield",
+					"source": "sec-127111"
+				}
 			]
 		},
 		{
@@ -339,6 +420,18 @@
 					"source": "wf",
 					"quote": "17 August 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw exposing data through iPhone Mirroring",
+					"symbol": "iphone",
+					"source": "sec-148287"
+				},
+				{
+					"text": "Fixes an ImageIO flaw where an image could run code",
+					"symbol": "photo",
+					"source": "sec-148287"
+				}
 			]
 		},
 		{
@@ -355,6 +448,18 @@
 					"source": "wf",
 					"quote": "26 October 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an exploited CoreGraphics flaw where a file could run code",
+					"symbol": "doc",
+					"source": "sec-149225"
+				},
+				{
+					"text": "Fixes apps using the camera without permission",
+					"symbol": "camera",
+					"source": "sec-149225"
+				}
 			]
 		},
 		{
@@ -370,6 +475,13 @@
 				{
 					"source": "wf",
 					"quote": "9 November 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes unlimited AirPlay pairing code attempts over Bluetooth",
+					"symbol": "airplay.video",
+					"source": "sec-149717"
 				}
 			]
 		},
@@ -444,6 +556,72 @@
 			"title": "About iOS 18 Updates",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/121161",
+			"checked": "2026-12-22"
+		},
+		"sec-125109": {
+			"title": "About the security content of iOS 18.7 and iPadOS 18.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125109",
+			"checked": "2026-12-22"
+		},
+		"sec-125327": {
+			"title": "About the security content of iOS 18.7.1 and iPadOS 18.7.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125327",
+			"checked": "2026-12-22"
+		},
+		"sec-125633": {
+			"title": "About the security content of iOS 18.7.2 and iPadOS 18.7.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125633",
+			"checked": "2026-12-22"
+		},
+		"sec-125885": {
+			"title": "About the security content of iOS 18.7.3 and iPadOS 18.7.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125885",
+			"checked": "2026-12-22"
+		},
+		"sec-126347": {
+			"title": "About the security content of iOS 18.7.5 and iPadOS 18.7.5",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126347",
+			"checked": "2026-12-22"
+		},
+		"sec-126793": {
+			"title": "About the security content of iOS 18.7.7 and iPadOS 18.7.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126793",
+			"checked": "2026-12-22"
+		},
+		"sec-127003": {
+			"title": "About the security content of iOS 18.7.8 and iPadOS 18.7.8",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127003",
+			"checked": "2026-12-22"
+		},
+		"sec-127111": {
+			"title": "About the security content of iOS 18.7.9 and iPadOS 18.7.9",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127111",
+			"checked": "2026-12-22"
+		},
+		"sec-148287": {
+			"title": "About the security content of iOS 18.7.10 and iPadOS 18.7.10",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148287",
+			"checked": "2026-12-22"
+		},
+		"sec-149225": {
+			"title": "About the security content of iOS 18.7.11 and iPadOS 18.7.11",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149225",
+			"checked": "2026-12-22"
+		},
+		"sec-149717": {
+			"title": "About the security content of iOS 18.7.12 and iPadOS 18.7.12",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149717",
 			"checked": "2026-12-22"
 		}
 	}

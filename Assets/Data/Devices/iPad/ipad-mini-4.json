@@ -81,12 +81,6 @@
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1384601891",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"9to5mac-ram": {
 			"title": "How much RAM does my iPad have?",
 			"publisher": "9to5Mac",
@@ -135,12 +129,6 @@
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for iPad5,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad5,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 18422751",
 			"publisher": "Geekbench",
@@ -158,30 +146,46 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-23"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "arrow.down.right.and.arrow.up.left",
-			"text": "Thinner and lighter than iPad mini 3, at 6.1 mm and 298.8 grams"
+			"symbol": "ruler",
+			"text": "Thinner and lighter, at 6.1mm"
 		},
 		{
-			"symbol": "cpu",
-			"text": "A8 chip with 64-bit architecture, with an M8 motion coprocessor"
+			"symbol": "sparkles",
+			"text": "Laminated display with an antireflective coating"
 		},
 		{
 			"symbol": "camera",
 			"text": "8MP rear camera, up from 5MP"
 		},
 		{
-			"symbol": "rectangle.on.rectangle",
-			"text": "Split View and Slide Over with the multitasking in iOS 9"
+			"symbol": "cpu",
+			"text": "A8 chip with 2GB of memory"
+		},
+		{
+			"symbol": "rectangle.split.2x1",
+			"text": "Runs two apps side by side with Split View"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2015-09-09",
-			"note": "Apple's Australian announcement for this model is no longer online. Wikipedia and EveryMac give this date.",
+			"value": "2015-09-10",
+			"note": "It was 9 September 2015 in the US, which is 10 September in Australia.",
 			"evidence": [
 				{
 					"source": "wikipedia",
@@ -194,8 +198,8 @@
 			]
 		},
 		"released": {
-			"value": "2015-09-09",
-			"note": "US date, from Wikipedia. Apple's Australian page for this model is no longer online.",
+			"value": "2015-09-10",
+			"note": "It was 9 September 2015 in the US, which is 10 September in Australia. It went on sale the day it was announced.",
 			"evidence": [
 				{
 					"source": "wikipedia",
@@ -415,26 +419,18 @@
 		"storage": {
 			"value": [
 				16,
-				32,
 				64,
 				128
 			],
+			"note": "A 32GB size replaced 16GB and 64GB in September 2016.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "16GB"
+					"source": "everymac-models",
+					"quote": "Apple introduced a 32 GB option, cut the price of the 128 GB option and discontinued the 16 GB and 64 GB options"
 				},
 				{
-					"source": "apple-specs",
-					"quote": "32GB"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "64GB"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "128GB"
+					"source": "everymac-models",
+					"quote": "All models are available with either 16 GB, 64 GB, or 128 GB of storage"
 				}
 			]
 		},
@@ -452,13 +448,13 @@
 		},
 		"wirelessChip": {
 			"value": "none",
-			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
-			]
+			],
+			"note": "N1 arrived in September 2025, after this iPad."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -574,33 +570,31 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "1.2MP FaceTime HD camera"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"centreStage": {
 			"value": false,
@@ -706,13 +700,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad mini (A20 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -768,33 +762,32 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Smart Connector"
 				}
 			]
 		},
 		"keyboards": {
 			"value": [],
-			"note": "No iPad mini has a Smart Connector, so no Apple keyboard fits.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "Supports Bluetooth® keyboards"
 				}
-			]
+			],
+			"note": "Apple's compare page lists no Apple keyboard for this iPad."
 		},
 		"launchOS": {
 			"value": "iOS 9",
-			"note": "Adon's rule would give iOS 8, because iOS 9 came out a week after it, but it went on sale with iOS 9 installed.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "wikipedia",
+					"quote": "iOS 9.0"
 				}
-			]
+			],
+			"note": "It shipped with iOS 9.0."
 		},
 		"latestOS": {
 			"value": "iPadOS 15",
@@ -833,6 +826,70 @@
 				{
 					"source": "apple-identify",
 					"quote": "A1550 on the iPad mini 4 Wi-Fi + Cellular"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		}
@@ -874,21 +931,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
 				"brightnessTypical": {
 					"value": 400,
-					"note": "Apple's page gives no figure. Wikipedia's list of iPad models is the only source found.",
 					"evidence": [
 						{
-							"source": "wikipedia-list",
-							"quote": "400"
+							"source": "apple-compare",
+							"quote": "SDR brightness: 400 nits max"
 						}
 					]
 				},
@@ -912,31 +967,28 @@
 				},
 				"wideColour": {
 					"value": "sRGB",
-					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "Full sRGB standard"
 						}
 					]
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad mini (5th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad mini (6th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "Second-generation fingerprint identity sensor built into the Home button"
 						}
 					]
 				},
@@ -951,11 +1003,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -1002,6 +1053,65 @@
 							"quote": "8MP camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo (120 fps)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording (30 fps)"
+						}
+					]
 				}
 			}
 		},
@@ -1024,6 +1134,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
 						}
 					]
 				}
@@ -1112,7 +1272,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPad Mini 4 (stylized and marketed as iPad mini 4) is the fourth-gen iPad Mini tablet computer developed and marketed by Apple Inc. It was announced along with the iPad Pro on September 9, 2015, and released the same day. The iPad Mini 4, which replaced the iPad Mini 3, was discontinued on March 18, 2019, when it was replaced by the fifth-gen iPad Mini.",
+		"text": "The iPad Mini 4 (stylized and marketed as iPad mini 4) is the fourth-generation iPad Mini tablet computer developed and marketed by Apple Inc. It was announced along with the iPad Pro on September 9, 2015, and released the same day. The iPad Mini 4, which replaced the iPad Mini 3, was discontinued on March 18, 2019, when it was replaced by the fifth-generation iPad Mini.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Mini_4",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1384601891"
 	}

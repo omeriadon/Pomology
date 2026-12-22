@@ -4,6 +4,7 @@
 	"id": "a12-bionic",
 	"type": "chip",
 	"name": "A12 Bionic",
+	"predecessor": "a11-bionic",
 	"summary": "Apple's first 7-nanometre chip, used in iPhone XS, iPhone XS Max, iPhone XR, iPad Air (3rd gen), iPad mini (5th gen) and iPad (8th gen).",
 	"sources": {
 		"apple-specs": {
@@ -41,6 +42,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad 10 2 Inch 8Th Gen 2020 A2270 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-2-inch-8th-gen-2020-a2270-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a12": {
+			"title": "Apple A12",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A12",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -64,31 +83,29 @@
 		},
 		"gpuCores": {
 			"value": 4,
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "4"
+					"source": "wiki-apple-a12",
+					"quote": "an Apple-designed four-core graphics processing unit (GPU)"
 				}
 			]
 		},
 		"neuralEngine": {
 			"value": "8-core",
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "8-core"
+					"source": "wiki-apple-a12",
+					"quote": "This neural network hardware has eight cores"
 				}
 			]
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -133,6 +150,30 @@
 				{
 					"source": "apple-specs",
 					"quote": "Embedded M12 coprocessor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.49,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.49 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.49 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 34.1,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "34.1 GB/s"
 				}
 			]
 		}

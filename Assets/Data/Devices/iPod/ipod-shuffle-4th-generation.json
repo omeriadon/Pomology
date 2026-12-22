@@ -69,26 +69,47 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"wiki-shuffle": {
+			"title": "iPod Shuffle",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Shuffle",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Clickable buttons return"
+			"symbol": "circle.circle",
+			"text": "Clickable buttons return to the player"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "VoiceOver button"
+			"symbol": "paperclip",
+			"text": "A square aluminium body with a built-in clip"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Built-in clip"
+			"symbol": "battery.100percent",
+			"text": "Up to 15 hours of battery life, up from 10"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A much lower price of A$69, with 2GB"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "Five colours"
 		}
 	],
 	"notes": "Apple refreshed the colours in 2012 and 2015.",
 	"specs": {
 		"announced": {
-			"value": "2010-09-01",
+			"value": "2010-09-02",
+			"note": "Australian date. Apple announced it in the US on 1 September.",
 			"evidence": [
 				{
 					"source": "apple-shuffle4",
@@ -97,7 +118,8 @@
 			]
 		},
 		"released": {
-			"value": "2010-09-01",
+			"value": "2010-09-02",
+			"note": "Apple only said “next week” for Australia, and no exact date was found. This is the day it was announced, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-shuffle4",
@@ -283,6 +305,24 @@
 					"quote": "1.0.3"
 				}
 			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod shuffle (4th generation)"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "wiki-shuffle",
+					"quote": "Shuffle, Play In Order, Turn Off, 3.5-mm stereo headphone jack"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -373,5 +413,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Shuffle (stylized and marketed as iPod shuffle) is a discontinued digital audio player designed and formerly marketed by Apple. It was the smallest model in Apple's iPod family, and was the first to use flash memory. The first model was announced at the Macworld Conference & Expo on January 11, 2005; the fourth- and final-generation models were introduced on September 1, 2010. The iPod Shuffle was discontinued by Apple on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Shuffle",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387454793"
+	}
 }

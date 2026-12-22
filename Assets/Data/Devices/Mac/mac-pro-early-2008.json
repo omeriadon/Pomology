@@ -5,7 +5,7 @@
 	"category": "mac",
 	"name": "Mac Pro (Early 2008)",
 	"line": "mac-pro",
-	"predecessor": "mac-pro-2006",
+	"predecessor": "mac-pro-early-2007",
 	"images": [
 		{
 			"finish": "Aluminium",
@@ -14,12 +14,6 @@
 		}
 	],
 	"sources": {
-		"geekbench7-search": {
-			"title": "Geekbench 7 CPU search results for MacPro3,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro3,1",
-			"checked": "2026-12-21"
-		},
 		"geekbench7-single": {
 			"title": "Geekbench 7 result 323784",
 			"publisher": "Geekbench",
@@ -74,12 +68,6 @@
 			"url": "https://support.apple.com/en-au/112590",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for MacPro3,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro3,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 17608736",
 			"publisher": "Geekbench",
@@ -97,6 +85,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-mac-pro-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"apple-mac-pro-2008-image": {
+			"title": "Apple image of the Mac Pro’s front and back (2008)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20080319092102/http://images.apple.com/macpro/images/design_io_hero20080108.png",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -106,15 +106,11 @@
 		},
 		{
 			"symbol": "memorychip",
-			"text": "Faster 800MHz memory, up to 32GB"
+			"text": "Faster memory, up to 32GB"
 		},
 		{
 			"symbol": "display",
 			"text": "PCI Express 2.0 graphics"
-		},
-		{
-			"symbol": "dot.radiowaves.left.and.right",
-			"text": "Bluetooth built in"
 		}
 	],
 	"specs": {
@@ -233,11 +229,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Apple has never put Touch ID in a Mac Pro or its keyboard in the box before the Mac Pro (2023), which comes with the Magic Keyboard with Touch ID. Adon's rule: a feature carries to every later device in its line.",
+			"note": "The keyboard Apple includes has no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Keyboard and Mighty Mouse"
 				}
 			]
 		},
@@ -263,31 +259,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.0 + EDR"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Front-panel headphone minijack and speaker"
 				}
 			]
 		},
@@ -640,6 +636,40 @@
 					"quote": "A1186"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "16x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "16x SuperDrive with double-layer support"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800",
+				"FireWire 400"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports (one on front panel, one on back panel)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 400 ports (one on front panel, one on back panel)"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Dual-link DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "two dual-link DVI ports"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -730,9 +760,71 @@
 							"quote": "The standard 8-core configuration starts at just A$3,999 RRP inc GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "800MHz DDR2 ECC FB-DIMM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "800MHz DDR2 ECC fully buffered DIMM (FB-DIMM) memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "320GB Serial ATA 3Gb/s; 7200 rpm; 8MB cache"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon HD 2600 XT"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2600 XT with 256MB of GDDR3 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of GDDR3 memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2600 XT with 256MB of GDDR3 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "status-light", "face": "front", "x": 30.3, "y": 293.7, "width": 2, "height": 2, "source": "apple-mac-pro-2008-image", "estimated": true, "note": "Measured on Apple’s straight-on view of the early 2008 model’s front and back, scaled by the published width, with heights taken up from the bottom of the case." },
+		{ "part": "power-button", "face": "front", "x": 30.3, "y": 305.8, "width": 12.9, "height": 12.9, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "front", "x": 30.3, "y": 324.8, "width": 5, "height": 5, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "front", "x": 30.3, "y": 340.7, "width": 12, "height": 6, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "front", "x": 30.3, "y": 352.4, "width": 12, "height": 6, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "front", "x": 30.3, "y": 368.1, "width": 11.4, "height": 6.8, "label": "FireWire 400", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "front", "x": 30.3, "y": 381.4, "width": 11.4, "height": 8.6, "label": "FireWire 800", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 107.9, "y": 286.4, "width": 23.6, "height": 7.6, "label": "DVI", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 153.5, "y": 286.4, "width": 23.6, "height": 7.6, "label": "DVI", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 156.9, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 169.0, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 181.1, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 158.9, "y": 352.1, "width": 7.5, "height": 12.8, "label": "FireWire 400", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 179.0, "y": 352.1, "width": 8.8, "height": 11.8, "label": "FireWire 800", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 158.9, "y": 374.3, "width": 10.9, "height": 10.9, "label": "Optical digital audio in", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 179.0, "y": 374.3, "width": 10.9, "height": 10.9, "label": "Optical digital audio out", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 158.9, "y": 395.6, "width": 5, "height": 5, "label": "Audio in", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 179.0, "y": 395.6, "width": 5, "height": 5, "label": "Audio out", "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 160.4, "y": 417.8, "width": 12, "height": 9.8, "source": "apple-mac-pro-2008-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 176.3, "y": 417.8, "width": 12, "height": 9.8, "source": "apple-mac-pro-2008-image", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -755,5 +847,10 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The Mac Pro is a discontinued series of workstation computer and servers made by Apple from 2006 to 2026. The Mac Pro served as the high-end personal computer in Apple's lineup. Introduced in August 2006, the Mac Pro is the successor of the Power Mac line, using Intel Xeon rather than PowerPC processors. It shipped in a tower case carried over from the Power Mac G5. Updates added faster processors, memory, and graphics, alongside changed I/O and built-to-order options. In 2013, Apple released a significant revision to the Mac Pro, housing the computer components in a smaller, cylindrical design that eschewed internal expansion. Limitations of the cylindrical design prevented Apple from upgrading the cylindrical Mac Pro with more powerful hardware. The 2019 Mac Pro returned to a tower form factor reminiscent of the first-generation model.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390671352"
+	},
 	"notes": "Configure-to-order processors: two 3.0GHz or 3.2GHz Quad-Core Intel Xeon 5400 series, or one 2.8GHz Quad-Core Intel Xeon 5400 series for 4 cores."
 }

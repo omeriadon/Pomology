@@ -1,0 +1,78 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2014-09-10",
+	"name": {
+		"value": "Wish we could say more",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Wish we could say more"
+			}
+		]
+	},
+	"title": "iPhone 6, Apple Pay and Apple Watch",
+	"format": "keynote",
+	"date": {
+		"value": "2014-09-10",
+		"note": "It was 9 September 2014 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-announces-iphone-6-iphone-6-plus-the-bigge",
+				"quote": "September 9, 2014"
+			}
+		]
+	},
+	"summary": "Apple introduced the larger iPhone 6 and 6 Plus, announced Apple Pay and unveiled Apple Watch.",
+	"devices": [
+		"apple-watch-1st-generation-38mm",
+		"apple-watch-1st-generation-42mm",
+		"iphone-6",
+		"iphone-6-plus"
+	],
+	"systems": [
+		"watchos-1"
+	],
+	"highlights": [
+		{
+			"title": "Apple Pay",
+			"description": "Contactless payment from iPhone and Apple Watch using Touch ID and a secure chip.",
+			"symbol": "creditcard",
+			"evidence": [
+				{
+					"source": "apple-announces-apple-pay",
+					"quote": "Apple® today announced Apple Pay™, a new category of service that will transform mobile payments with an easy, secure and private"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2014-09-10"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2014-09-10"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-september-2014/id1473854035?i=1000756359418"
+	},
+	"sources": {
+		"apple-announces-apple-pay": {
+			"title": "Apple Announces Apple Pay",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2014/09/09Apple-Announces-Apple-Pay/",
+			"checked": "2026-12-22"
+		},
+		"apple-announces-iphone-6-iphone-6-plus-the-bigge": {
+			"title": "Apple Announces iPhone 6 & iPhone 6 Plus—The Biggest Advancements in iPhone History",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2014/09/09Apple-Announces-iPhone-6-iPhone-6-Plus-The-Biggest-Advancements-in-iPhone-History/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Wish we could say more · Apple Event September 2014: Apple Watch",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2014-09-wish-we-could-say-more/",
+			"checked": "2026-12-22"
+		}
+	}
+}

@@ -134,6 +134,18 @@
 					"source": "wf",
 					"quote": "11 December 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an ImageIO flaw where a malicious image could run code",
+					"symbol": "photo",
+					"source": "apple-security-tvos-18-2"
+				},
+				{
+					"text": "Fixes a kernel flaw that let an app escape its sandbox",
+					"symbol": "cpu",
+					"source": "apple-security-tvos-18-2"
+				}
 			]
 		},
 		{
@@ -202,6 +214,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/106336",
 			"checked": "2026-12-22"
+		},
+		"apple-security-tvos-18-2": {
+			"title": "About the security content of tvOS 18.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/121844",
+			"checked": "2026-12-23"
 		}
 	}
 }

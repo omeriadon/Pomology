@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-87w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 87W USB-C Power Adapter",
+	"summary": "The USB-C adaptor for the 15-inch MacBook Pro from 2016.",
+	"sources": {
+		"appledb": {
+			"title": "87W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/87W%20USB-C%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "87W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20161101192901/http://www.apple.com:80/au/shop/product/MNF82X/A/87w-usb-c-power-adapter?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 129
+			},
+			"note": "Price on Apple's Australian store in November 2016, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "87W USB-C Power Adapter A$129.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1719"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1719\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 87,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "87W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 87W USB-C Power Adapter/Product"
+		}
+	]
+}

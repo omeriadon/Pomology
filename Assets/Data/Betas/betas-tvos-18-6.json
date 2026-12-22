@@ -88,6 +88,18 @@
 					"source": "security-releases",
 					"quote": "29 Jul 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a CoreAudio flaw where a malicious audio file could corrupt memory",
+					"symbol": "waveform",
+					"source": "apple-security-tvos-18-6"
+				},
+				{
+					"text": "Fixes a flaw that let users change restricted network settings",
+					"symbol": "network",
+					"source": "apple-security-tvos-18-6"
+				}
 			]
 		}
 	],
@@ -115,6 +127,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
 			"checked": "2026-12-22"
+		},
+		"apple-security-tvos-18-6": {
+			"title": "About the security content of tvOS 18.6",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/124153",
+			"checked": "2026-12-23"
 		}
 	}
 }

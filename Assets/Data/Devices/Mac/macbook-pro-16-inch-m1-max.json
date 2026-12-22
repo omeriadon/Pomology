@@ -99,6 +99,30 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-22"
+		},
+		"lowendmac-m1max": {
+			"title": "Apple Silicon – M1 Max chip specs",
+			"publisher": "Low End Mac",
+			"url": "https://lowendmac.com/?p=60783",
+			"checked": "2026-12-22"
+		},
+		"apple-m1pro-mbp": {
+			"title": "Apple unveils game-changing MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -107,20 +131,28 @@
 			"text": "M1 Max, with a 10-core CPU and up to a 32-core GPU"
 		},
 		{
-			"symbol": "memorychip",
-			"text": "Up to 64GB of memory and 400GB/s memory bandwidth"
-		},
-		{
 			"symbol": "display",
-			"text": "Liquid Retina XDR display with ProMotion up to 120Hz"
+			"text": "Liquid Retina XDR display with 120Hz ProMotion"
 		},
 		{
-			"symbol": "rectangle.connected.to.line.below",
-			"text": "HDMI port, SDXC card slot and MagSafe 3 return"
+			"symbol": "cable.connector",
+			"text": "MagSafe, HDMI and an SD card slot return"
 		},
 		{
-			"symbol": "display.2",
-			"text": "Up to four external displays"
+			"symbol": "keyboard",
+			"text": "Full-height function keys replace the Touch Bar"
+		},
+		{
+			"symbol": "battery.100percent",
+			"text": "Up to 21 hours of video, 10 more than before"
+		},
+		{
+			"symbol": "camera",
+			"text": "1080p camera in a notch"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Up to 64GB of memory and 400GB/s of bandwidth"
 		}
 	],
 	"specs": {
@@ -284,11 +316,10 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-m1pro-mbp",
+					"quote": "an advanced thermal system that can move 50 per cent more air than the previous generation, even at lower fan speeds"
 				}
 			]
 		},
@@ -381,21 +412,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -487,11 +518,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ax Wi-Fi 6 wireless networking"
 				}
 			]
 		},
@@ -805,21 +836,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "webcam housed in an iPhone-like notch"
 						}
 					]
 				}
@@ -953,6 +983,30 @@
 							"quote": "140W USB-C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m1",
+							"quote": "the M1 Max has 512-bit LPDDR5 SDRAM memory"
+						},
+						{
+							"source": "lowendmac-m1max",
+							"quote": "LPDDR5-6400 (3200 MHz)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1040,6 +1094,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m1",
+							"quote": "the M1 Max has 512-bit LPDDR5 SDRAM memory"
+						},
+						{
+							"source": "lowendmac-m1max",
+							"quote": "LPDDR5-6400 (3200 MHz)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
 						}
 					]
 				}

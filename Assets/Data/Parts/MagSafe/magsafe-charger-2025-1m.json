@@ -1,0 +1,103 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magsafe-charger-2025-1m",
+	"type": "magsafe",
+	"name": "MagSafe Charger (1 m, 2025)",
+	"summary": "The 1-metre MagSafe charger that is certified for Qi2 25W.",
+	"sources": {
+		"apple-news-25": {
+			"title": "Introducing iPhone Air, a powerful new iPhone with a breakthrough design",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/",
+			"checked": "2026-12-23"
+		},
+		"apple-store": {
+			"title": "MagSafe Charger (1 m)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mgd74am/a/magsafe-charger-1-m",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "MagSafe Charger (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MagSafe%20Charger%20%281m%29-2.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2025-09-10",
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "10 September 2025"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2025-09-11",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2025-09-11\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "1-metre length for RRP A$69 inc. GST"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3502"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3502\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "MagSafe Charger"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		},
+		"wirelessOutput": {
+			"value": 25,
+			"evidence": [
+				{
+					"source": "apple-news-25",
+					"quote": "Qi2 25W-certified MagSafe Charger"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/MagSafe/MagSafe Charger (1 m, 2025)/Product"
+		}
+	]
+}

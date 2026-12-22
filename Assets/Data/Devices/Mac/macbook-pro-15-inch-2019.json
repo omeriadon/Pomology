@@ -18,6 +18,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (15-inch, 2019) - Technical Specifications",
 			"publisher": "Apple",
@@ -90,30 +96,47 @@
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
 		},
-		"apple-3d-model": {
-			"title": "MacBook Pro 16-inch (2019) 3D model",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/105/media/us/macbook-pro-16/2019/fa0563a0-8534-4e01-a62a-081b87805fea/ar/modern/macbook-pro-16.usdz",
-			"checked": "2026-12-19"
-		},
 		"everymac-benchmarks": {
 			"title": "MacBook Pro \"Core i7\" 2.6 15\" Bar/2019 Specs",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.6-six-core-15-mid-2019-touch-bar-specs.html",
 			"checked": "2026-12-21"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp-thunderbolt3-essentials": {
+			"title": "MacBook Pro Essentials for models with Thunderbolt 3 (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20170415045918/https://manuals.info.apple.com/MANUALS/1000/MA1762/en_US/macbook_pro_late2016_essentials.pdf",
+			"checked": "2026-12-23"
+		},
+		"apple-mbp15-touch-bar-drawing": {
+			"title": "15-inch MacBook Pro (2016) ports drawing (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20161028141945/http://images.apple.com/v/macbook-pro/j/images/specs/ports15_large.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Eight-core Intel Core i9 for the first time"
-		},
-		{
-			"symbol": "speedometer",
-			"text": "Faster 8th- and 9th-gen Intel Core processors, with Turbo Boost up to 5.0GHz"
+			"text": "Eight-core Intel Core i9, a first for MacBook Pro"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "introduced in 2018 to 2020, excluding MacBook Pro (13-inch, M1, 2020)"
+				}
+			]
+		},
 		"announced": {
 			"value": "2019-05-22",
 			"evidence": [
@@ -133,7 +156,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2019-11-13",
+			"value": "2019-11-14",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 13 November 2019.",
 			"evidence": [
 				{
 					"source": "wiki-mac-list",
@@ -179,16 +203,6 @@
 					"quote": "Height: 0.61 inch (1.55 cm)"
 				}
 			]
-		},
-		"bodyCornerProfile": {
-			"value": [0.0, 14.0, 0.05, 12.63, 0.07, 11.23, 0.18, 9.81, 0.39, 8.36, 0.76, 6.92, 1.32, 5.53, 2.09, 4.22, 3.06, 3.06, 4.22, 2.09, 5.53, 1.32, 6.92, 0.76, 8.36, 0.39, 9.81, 0.18, 11.23, 0.07, 12.63, 0.05, 14.0, 0.0],
-			"evidence": [
-				{
-					"source": "apple-3d-model",
-					"quote": "macbook-pro-16.usdz"
-				}
-			],
-			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. Apple has no model of the 15-inch. Its models of the 13-inch and 16-inch MacBook Pro in the same design have the same corners as each other, so these are used for the 15-inch too."
 		},
 		"width": {
 			"value": 349.3,
@@ -284,31 +298,31 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "MacBook Pro (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
@@ -482,11 +496,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
@@ -587,13 +601,23 @@
 				}
 			]
 		},
-		"highImpedanceHeadphones": {
-			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -609,11 +633,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.14",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-benchmarks",
+					"quote": "Pre-Installed MacOS: X 10.14.5"
 				}
 			]
 		},
@@ -729,11 +753,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "15.4-inch (diagonal) LED-backlit display with IPS technology; 2880-by-1800 native resolution at 220 pixels per inch"
 						}
 					]
 				},
@@ -839,6 +863,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2400MHz DDR4"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						256
@@ -861,6 +894,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 512GB, 1TB, 2TB, or 4TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel UHD Graphics 630",
+						"Radeon Pro 555X"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel UHD Graphics 630"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 555X with 4GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 555X with 4GB of GDDR5 memory"
 						}
 					]
 				},
@@ -924,6 +993,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2400MHz DDR4"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						512
@@ -945,6 +1023,42 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB, 2TB, or 4TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel UHD Graphics 630",
+						"Radeon Pro 560X"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel UHD Graphics 630"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 560X with 4GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 560X with 4GB of GDDR5 memory"
 						}
 					]
 				},
@@ -988,13 +1102,13 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 174.65, "y": 116.06, "width": 331.7, "height": 207.31, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 174.65, "y": 6.2, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 24.07, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 39.72, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 21.66, "height": 4.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 33.7, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 49.34, "height": 9, "source": "apple-3d-model", "estimated": true }
+		{ "part": "display", "face": "front", "x": 174.65, "y": 118.1, "width": 331.7, "height": 207.31, "source": "apple-mbp-thunderbolt3-essentials", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s front view of the 15-inch 2016 model, which has the same lid." },
+		{ "part": "front-camera", "face": "front", "x": 174.65, "y": 7.5, "width": 2.6, "height": 2.6, "source": "apple-mbp-thunderbolt3-essentials", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 32.8, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing of the 2016 model, which has the same body, at the scale of the drawing's full length." },
+		{ "part": "thunderbolt-port", "face": "left", "y": 48.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 20.7, "height": 3.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
+		{ "part": "thunderbolt-port", "face": "right", "y": 33.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "right", "y": 48.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true }
 	],
 	"finishes": [
 		{

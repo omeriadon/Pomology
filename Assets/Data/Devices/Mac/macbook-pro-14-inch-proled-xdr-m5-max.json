@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,11",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,11",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24823008",
 			"publisher": "Geekbench",
@@ -38,12 +32,6 @@
 			"title": "Geekbench 5 result 24801998",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24801998",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,11",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,11",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -64,12 +52,6 @@
 			"url": "https://www.apple.com/au/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
 			"checked": "2026-12-16"
 		},
-		"apple-compare": {
-			"title": "Compare Mac models",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/mac/compare/",
-			"checked": "2026-12-16"
-		},
 		"apple-store": {
 			"title": "Buy MacBook Pro with PROLED XDR Display",
 			"publisher": "Apple",
@@ -81,12 +63,6 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"everymac-proled": {
 			"title": "Differences Between MacBook Pro 14-Inch, 16-Inch M5 Pro, M5 Max PROLED XDR Display (2026)",
@@ -123,16 +99,35 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"nc-m5pro": {
+			"title": "Apple M5 Pro and M5 Max CPU analysis",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M5-Pro-M5-Max-CPU-Analysis-M5-Max-is-not-much-faster-than-the-M4-Max.1246054.0.html",
+			"checked": "2026-12-22"
+		},
+		"ifixit-proled": {
+			"title": "MacBook PROLED XDR teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/120152/we-tore-down-the-macbook-proled-xdr-and-found-the-secret-of-the-glowing-apple",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "display",
-			"text": "Tandem OLED PROLED XDR display, up to 2,000 nits for both SDR and HDR"
+			"symbol": "hand.tap",
+			"text": "The first Mac with a touchscreen",
+			"breakthrough": true
 		},
 		{
-			"symbol": "hand.tap",
-			"text": "First Mac with a touchscreen"
+			"symbol": "display",
+			"text": "Tandem OLED PROLED XDR display, up to 2000 nits"
 		},
 		{
 			"symbol": "capsule",
@@ -140,7 +135,11 @@
 		},
 		{
 			"symbol": "ruler",
-			"text": "Thinner and lighter, with a slightly larger display"
+			"text": "Thinner and much lighter, at 1.4kg"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A much higher price"
 		}
 	],
 	"specs": {
@@ -298,11 +297,10 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-proled",
+					"quote": "Two fans, with board, speakers, and trackpad all in the same spot."
 				}
 			]
 		},
@@ -973,6 +971,30 @@
 							"quote": "M5 Pro with 18-core CPU or M5 Max"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "nc-m5pro",
+							"quote": "(128 GB LPDDR5x-9600 RAM)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB, 8TB or 16TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1059,6 +1081,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "M5 Pro with 18-core CPU or M5 Max"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "nc-m5pro",
+							"quote": "(128 GB LPDDR5x-9600 RAM)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB, 8TB or 16TB SSD"
 						}
 					]
 				}

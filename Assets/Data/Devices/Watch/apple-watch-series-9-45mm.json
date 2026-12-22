@@ -158,16 +158,16 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "The new S9 SiP"
-		},
-		{
 			"symbol": "hand.tap",
-			"text": "A new double tap gesture"
+			"text": "Double tap gesture to control the watch with one hand"
 		},
 		{
 			"symbol": "sun.max",
-			"text": "A brighter display"
+			"text": "Display twice as bright, at up to 2000 nits"
+		},
+		{
+			"symbol": "cpu",
+			"text": "New S9 chip"
 		},
 		{
 			"symbol": "location",
@@ -175,7 +175,7 @@
 		},
 		{
 			"symbol": "leaf",
-			"text": "A carbon neutral option, a first for Apple Watch"
+			"text": "Apple's first carbon neutral options"
 		}
 	],
 	"specs": {
@@ -412,7 +412,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -626,7 +626,48 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 15.46, 0.01, 14.08, 0.03, 12.7, 0.07, 11.32, 0.15, 9.94, 0.31, 8.57, 0.59, 7.22, 1.03, 5.92, 1.65, 4.69, 2.45, 3.57, 3.42, 2.58, 4.52, 1.76, 5.73, 1.11, 7.03, 0.64, 8.38, 0.34, 9.74, 0.17, 11.12, 0.07, 12.5, 0.03, 13.88, 0.01, 15.26, 0.0],
+			"value": [
+				0.0,
+				15.46,
+				0.01,
+				14.08,
+				0.03,
+				12.7,
+				0.07,
+				11.32,
+				0.15,
+				9.94,
+				0.31,
+				8.57,
+				0.59,
+				7.22,
+				1.03,
+				5.92,
+				1.65,
+				4.69,
+				2.45,
+				3.57,
+				3.42,
+				2.58,
+				4.52,
+				1.76,
+				5.73,
+				1.11,
+				7.03,
+				0.64,
+				8.38,
+				0.34,
+				9.74,
+				0.17,
+				11.12,
+				0.07,
+				12.5,
+				0.03,
+				13.88,
+				0.01,
+				15.26,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -643,6 +684,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High‑g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -724,16 +792,47 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always‑On Retina LTPO OLED display"
 						}
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 12.03, 0.01, 10.57, 0.03, 9.11, 0.08, 7.65, 0.19, 6.19, 0.43, 4.75, 0.93, 3.38, 1.75, 2.18, 2.85, 1.23, 4.17, 0.6, 5.59, 0.27, 7.04, 0.11, 8.5, 0.04, 9.96, 0.01, 11.42, 0.0],
+					"value": [
+						0.0,
+						12.03,
+						0.01,
+						10.57,
+						0.03,
+						9.11,
+						0.08,
+						7.65,
+						0.19,
+						6.19,
+						0.43,
+						4.75,
+						0.93,
+						3.38,
+						1.75,
+						2.18,
+						2.85,
+						1.23,
+						4.17,
+						0.6,
+						5.59,
+						0.27,
+						7.04,
+						0.11,
+						8.5,
+						0.04,
+						9.96,
+						0.01,
+						11.42,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -759,6 +858,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 42.5 pt for this model, read from the Xcode Simulator. Its screen is 396 px and 198 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 42.5 × 2 ÷ 326 × 25.4 = 6.62 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.51,
+					"note": "Worked out from Apple's drawing: the case outline is 38.22 × 45.08 mm and the display active area 31.20 × 38.06 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

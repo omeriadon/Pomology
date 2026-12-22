@@ -4,6 +4,7 @@
 	"id": "a7",
 	"type": "chip",
 	"name": "A7",
+	"predecessor": "a6",
 	"summary": "Apple's 64-bit chip with the M7 motion coprocessor, used in iPhone 5s.",
 	"sources": {
 		"apple-specs": {
@@ -23,6 +24,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "All Ipad Air Benchmarks Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-air-benchmarks.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a7": {
+			"title": "Apple A7",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A7",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -53,6 +78,67 @@
 				{
 					"source": "apple-security",
 					"quote": "All iPhone models starting with iPhone 5s or later"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 1.4,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.4 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "1.4 GHz* Apple A7"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 12.8,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "12.8 GB/s"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-apple-a7",
+					"quote": "dual-core CPU"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance",
+			"evidence": [
+				{
+					"source": "wiki-apple-a7",
+					"quote": "dual-core CPU"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "wiki-apple-a7",
+					"quote": "in a four cluster configuration"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		}

@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-wireless-keyboard",
+	"type": "accessory",
+	"name": "Apple Wireless Keyboard",
+	"summary": "The compact aluminium Bluetooth keyboard with two AA batteries, sold until the Magic Keyboard arrived.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple Wireless Keyboard",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Wireless_Keyboard",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Apple Wireless Keyboard (4th generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Apple%20Wireless%20Keyboard%20%284th%20generation%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Wireless Keyboard - English (USA) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150730012641/http://www.apple.com:80/au/shop/product/MC184LL/B/apple-wireless-keyboard-english-usa",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2011-07-20",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2011-07-20\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2015-10-13",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "It was discontinued on October 13, 2015"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 99
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Wireless Keyboard - English (USA) A$99.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1314"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1314\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Interface Bluetooth"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "AA Batteries",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "The new model now uses only two AA batteries"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Apple Wireless Keyboard/Product"
+		}
+	]
+}

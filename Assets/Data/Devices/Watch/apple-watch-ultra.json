@@ -101,28 +101,44 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/Watch6,18.json",
 			"checked": "2026-12-22"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "shield",
-			"text": "A 49mm aerospace-grade titanium case with a flat sapphire front crystal"
+			"symbol": "applewatch",
+			"text": "A new rugged 49mm titanium Apple Watch with a sapphire crystal"
 		},
 		{
 			"symbol": "button.programmable",
-			"text": "A customisable Action button in international orange"
-		},
-		{
-			"symbol": "location",
-			"text": "Precision dual-frequency GPS that uses L1 and L5"
+			"text": "A customisable Action button"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 36 hours of battery life, or 60 hours in Low Power Mode"
+			"text": "Up to 36 hours of battery life, or 60 in Low Power Mode"
+		},
+		{
+			"symbol": "location",
+			"text": "Precision dual-frequency GPS"
 		},
 		{
 			"symbol": "water.waves",
-			"text": "A depth gauge and EN13319 certification for recreational diving to 40 m"
+			"text": "Depth gauge, certified for recreational diving to 40m"
+		},
+		{
+			"symbol": "speaker.wave.3",
+			"text": "An emergency siren"
 		}
 	],
 	"specs": {
@@ -317,11 +333,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch Ultra 2 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -345,11 +361,15 @@
 		},
 		"fastChargeTo80": {
 			"value": 60,
-			"note": "Apple gives no figure for this watch. Adon confirmed about 1 hour, the same as Ultra 2.",
+			"note": "Apple says about an hour.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "record about 1 hour for hte first ultra as well"
+					"source": "apple-fastcharge",
+					"quote": "Apple Watch Ultra and Apple Watch Ultra 2"
+				},
+				{
+					"source": "apple-fastcharge",
+					"quote": "charge from 0% to 80% in about an hour."
 				}
 			]
 		},
@@ -359,7 +379,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -505,11 +525,14 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
@@ -568,7 +591,46 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.16, 0.17, 11.53, 0.49, 9.91, 0.95, 8.42, 1.58, 7.0, 2.39, 5.67, 3.35, 4.45, 4.46, 3.37, 5.7, 2.43, 7.04, 1.65, 8.47, 1.04, 9.96, 0.6, 11.49, 0.31, 13.04, 0.15, 14.59, 0.06, 16.14, 0.02, 17.7, 0.01, 19.25, 0.0, 20.81, 0.0],
+			"value": [
+				0.0,
+				13.16,
+				0.17,
+				11.53,
+				0.49,
+				9.91,
+				0.95,
+				8.42,
+				1.58,
+				7.0,
+				2.39,
+				5.67,
+				3.35,
+				4.45,
+				4.46,
+				3.37,
+				5.7,
+				2.43,
+				7.04,
+				1.65,
+				8.47,
+				1.04,
+				9.96,
+				0.6,
+				11.49,
+				0.31,
+				13.04,
+				0.15,
+				14.59,
+				0.06,
+				16.14,
+				0.02,
+				17.7,
+				0.01,
+				19.25,
+				0.0,
+				20.81,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -585,6 +647,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "USB-C magnetic fast charging cable"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High dynamic range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -655,16 +744,47 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Ultra 3 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "LTPO2 OLED Always-on Retina display"
 						}
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 12.57, 0.01, 11.11, 0.05, 9.65, 0.13, 8.19, 0.32, 6.74, 0.7, 5.3, 1.34, 3.93, 2.2, 2.76, 3.26, 1.79, 4.56, 1.0, 5.98, 0.49, 7.43, 0.21, 8.89, 0.08, 10.35, 0.02, 11.81, 0.0],
+					"value": [
+						0.0,
+						12.57,
+						0.01,
+						11.11,
+						0.05,
+						9.65,
+						0.13,
+						8.19,
+						0.32,
+						6.74,
+						0.7,
+						5.3,
+						1.34,
+						3.93,
+						2.2,
+						2.76,
+						3.26,
+						1.79,
+						4.56,
+						1.0,
+						5.98,
+						0.49,
+						7.43,
+						0.21,
+						8.89,
+						0.08,
+						10.35,
+						0.02,
+						11.81,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -690,6 +810,26 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 54 pt for this model, read from the Xcode Simulator. Its screen is 410 px and 205 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 54 × 2 ÷ 326 × 25.4 = 8.41 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.99,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 39.16 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.99,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 39.16 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

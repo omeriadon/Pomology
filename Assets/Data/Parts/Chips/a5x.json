@@ -12,6 +12,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111992",
 			"checked": "2026-12-19"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "All Regular Full Size Ipad Benchmarks Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a5x": {
+			"title": "Apple A5X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A5X",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -30,6 +54,58 @@
 				{
 					"source": "apple-specs",
 					"quote": "Dual-core Apple A5X custom-designed, high-performance, low-power system-on-a-chip with quad-core graphics"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 1.0,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.0 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "1.0 GHz* Apple A5X"
+				}
+			]
+		},
+		"process": {
+			"value": "45 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "45 nm"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 12.8,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "12.8 GB/s"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance",
+			"evidence": [
+				{
+					"source": "wiki-apple-a5x",
+					"quote": "dual-core 45 nm ARM Cortex-A9 CPU"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		}

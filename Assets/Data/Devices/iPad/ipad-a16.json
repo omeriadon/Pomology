@@ -97,24 +97,6 @@
 			"url": "https://api.ipsw.me/v4/device/iPad15,8",
 			"checked": "2026-12-13"
 		},
-		"apple-10th-specs": {
-			"title": "iPad (10th generation) - Tech Specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/111840",
-			"checked": "2026-12-13"
-		},
-		"apple-10th-announcement": {
-			"title": "Apple unveils completely redesigned iPad in four vibrant colours",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2022/10/apple-unveils-completely-redesigned-ipad-in-four-vibrant-colors/",
-			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-15"
-		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
 			"publisher": "The Apple Wiki",
@@ -160,20 +142,16 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A16 chip, nearly 30 per cent faster than the previous gen"
+			"symbol": "dollarsign.circle",
+			"text": "A lower starting price of A$599, down from A$749"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "Double the starting storage, now 128GB"
+			"text": "Starting storage doubled to 128GB"
 		},
 		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "Bluetooth 5.3, up from 5.2"
-		},
-		{
-			"symbol": "dollarsign.circle",
-			"text": "Launches at A$599 for the Wi-Fi model, down from A$749"
+			"symbol": "cpu",
+			"text": "A16 chip, nearly 30 per cent faster than the previous gen"
 		}
 	],
 	"specs": {
@@ -632,13 +610,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -831,6 +809,71 @@
 				}
 			],
 			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‐axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 5.3"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -870,11 +913,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -1010,6 +1052,65 @@
 							"quote": "12MP Wide camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1032,6 +1133,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "Landscape 12MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1142,7 +1293,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The eleventh-gen iPad, marketed as the iPad (A16), is a tablet computer developed and marketed by Apple as the successor of the tenth-gen iPad. It was announced on March 4, 2025, and was released on March 12, 2025.",
+		"text": "The eleventh-generation iPad, marketed as the iPad (A16), is a tablet computer developed and marketed by Apple as the successor of the tenth-generation iPad. It was announced on March 4, 2025, and was released on March 12, 2025.",
 		"url": "https://en.wikipedia.org/wiki/IPad_(11th_generation)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1381843544"
 	}

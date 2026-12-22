@@ -39,10 +39,10 @@
 	"predecessor": "iphone-6s",
 	"sources": {
 		"everymac-benchmarks": {
-			"title": "iPhone 7 (AT&T/T-Mobile/Global/A1778) Specs",
+			"title": "iPhone Benchmarks",
 			"publisher": "EveryMac",
-			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-7-att-t-mobile-global-a1778-specs.html",
-			"checked": "2026-12-21"
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-benchmarks.html",
+			"checked": "2026-12-23"
 		},
 		"apple-compare": {
 			"title": "iPhone - Compare Models",
@@ -98,22 +98,10 @@
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-17"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
 		"macrumors-modems": {
 			"title": "iPhone 7 Plus Qualcomm LTE Modem Outperforms Intel LTE Modem by Significant Margin",
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2016/10/20/iphone-7-plus-qualcomm-modem-bests-intel-modem/",
-			"checked": "2026-12-17"
-		},
-		"phonescoop-iphone-7": {
-			"title": "Phone Scoop article 18323",
-			"publisher": "Phone Scoop",
-			"url": "https://phonescoop.com/articles/article.php?a=18323",
 			"checked": "2026-12-17"
 		},
 		"apple-iphone-8": {
@@ -134,12 +122,6 @@
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for iPhone9,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone9,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19524302",
 			"publisher": "Geekbench",
@@ -157,30 +139,58 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108044",
 			"checked": "2026-12-22"
+		},
+		"ann-u1": {
+			"title": "iPhone 11 Pro and iPhone 11 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/",
+			"checked": "2026-12-22"
+		},
+		"apple-displays": {
+			"title": "Displays",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/content/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Displays/Displays.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
+		{
+			"symbol": "headphones",
+			"text": "No headphone jack: Lightning EarPods and a 3.5mm adapter in the box"
+		},
+		{
+			"symbol": "drop",
+			"text": "The first water-resistant iPhone, rated IP67"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "Stereo speakers, twice as loud as iPhone 6s"
+		},
+		{
+			"symbol": "camera",
+			"text": "12MP camera with optical image stabilisation"
+		},
 		{
 			"symbol": "cpu",
 			"text": "A10 Fusion chip"
 		},
 		{
-			"symbol": "drop",
-			"text": "Water-resistant to IP67, 1 metre for 30 minutes"
+			"symbol": "battery.100percent",
+			"text": "Longer battery life"
 		},
 		{
-			"symbol": "camera",
-			"text": "Single 12MP camera with optical image stabilisation"
+			"symbol": "paintpalette",
+			"text": "New black and jet black finishes"
 		},
 		{
-			"symbol": "battery.75percent",
-			"text": "Up to 13 hours video playback"
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 32GB"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2016-09-07",
-			"note": "Apple's Australian article keeps the San Francisco dateline of 7 September, 2016, so the US date is used.",
+			"value": "2016-09-08",
+			"note": "The source gives the US date, 7 September 2016, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -198,8 +208,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2019-09-10",
-			"note": "EveryMac gives the US date. The Australian date isn't confirmed.",
+			"value": "2019-09-11",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 10 September 2019.",
 			"evidence": [
 				{
 					"source": "everymac-specs",
@@ -451,8 +461,8 @@
 			"note": "The U1 chip arrived with iPhone 11 in 2019, after this phone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-u1",
+					"quote": "The new Apple-designed U1 chip uses Ultra Wideband technology, the first ever in a smartphone"
 				}
 			]
 		},
@@ -878,6 +888,121 @@
 					"quote": "A1660, A1778, A1779 (Japan4)"
 				}
 			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in stereo speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple's specs name microphones without counting them, and no other count was found."
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has Lightning and no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3427,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3427"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5524,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5524"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -936,11 +1061,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "ProMotion's 120 Hz arrived with iPhone 13 Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-displays",
+							"quote": "iPhone 7 60 hz 60, 30, 20"
 						}
 					]
 				},
@@ -965,11 +1089,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 Pro was the first iPhone with it.",
+					"note": "Apple's display features for this phone don't include an anti-reflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "4.7-inch (diagonal) widescreen LCD"
 						}
 					]
 				},
@@ -1023,6 +1147,46 @@
 							"quote": "(blank) True Tone display"
 						}
 					]
+				},
+				"bezelTop": {
+					"value": 17.12,
+					"note": "Apple's drawing prints 17.12 mm from the top and bottom of the body to the active area.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "iPhone 7"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 17.12,
+					"note": "Apple's drawing prints 17.12 mm from the top and bottom of the body to the active area.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "iPhone 7"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.31,
+					"note": "Apple's drawing prints 4.31 mm from the side of the body to the active area.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "iPhone 7"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.31,
+					"note": "Apple's drawing prints 4.31 mm from the side of the body to the active area.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "iPhone 7"
+						}
+					]
 				}
 			}
 		}
@@ -1049,6 +1213,72 @@
 							"quote": "12MP Main"
 						}
 					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view, and none was found."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 30 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "720p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps and 720p at 240 fps"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Optical image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/1.8 aperture"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size for this camera, and none was found."
+				},
+				"lensElements": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Six‑element lens"
+						}
+					]
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length, and none was found."
 				}
 			}
 		},
@@ -1073,6 +1303,64 @@
 							"quote": "7MP photos"
 						}
 					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view, and none was found."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"note": "Apple lists no slo-mo for the front camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the front camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say how this camera focuses."
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size for this camera, and none was found."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this camera's lens has."
+				},
+				"focalLength": {
+					"value": null,
+					"note": "Apple gives no focal length, and none was found."
 				}
 			}
 		}
@@ -1205,5 +1493,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPhone 7 and iPhone 7 Plus are smartphones that were developed and marketed by Apple. They are the tenth generation of the iPhone. They were announced on September 7, 2016, at the Bill Graham Civic Auditorium in San Francisco by Apple CEO Tim Cook, and were released on September 16, 2016, succeeding the iPhone 6, iPhone 6 Plus, iPhone 6S and iPhone 6S Plus as the flagship devices in the iPhone series. Apple also released the iPhone 7 and iPhone 7 Plus in numerous countries worldwide throughout September and October 2016. They were succeeded as flagship devices by the iPhone 8 and iPhone 8 Plus on September 12, 2017, and were discontinued with the announcement of the iPhone 11 and iPhone 11 Pro on September 10, 2019.",
+		"url": "https://en.wikipedia.org/wiki/IPhone_7",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390455591"
+	}
 }

@@ -60,26 +60,42 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod (4th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod_4thgen.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Click Wheel from iPod mini"
+			"symbol": "circle.circle",
+			"text": "The Click Wheel from iPod mini"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Up to 12 hours of battery"
+			"symbol": "battery.100percent",
+			"text": "Up to 12 hours of battery life, up from 8"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "USB 2.0 charging"
+			"symbol": "shuffle",
+			"text": "Shuffle Songs in the main menu"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "20GB for US$299 and 40GB for US$399"
 		}
 	],
 	"specs": {
 		"announced": {
 			"value": "2004-07-19",
-			"note": "The US date.",
+			"note": "The US date. Apple’s Australian release carries no date of its own.",
 			"evidence": [
 				{
 					"source": "apple-ipod4",
@@ -272,6 +288,10 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "32 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 32 MB"
 				}
 			]
 		},
@@ -281,6 +301,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "3.1.1"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod (Click Wheel)"
 				}
 			]
 		}
@@ -343,5 +381,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

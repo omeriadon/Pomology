@@ -4,6 +4,7 @@
 	"id": "a9x",
 	"type": "chip",
 	"name": "A9X",
+	"predecessor": "a8x",
 	"summary": "Apple's 64-bit chip with the M9 motion coprocessor, used in the first iPad Pro models.",
 	"sources": {
 		"apple-specs": {
@@ -41,6 +42,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Pro 1St Gen Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-pro-1st-gen-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -65,21 +78,20 @@
 		},
 		"gpuCores": {
 			"value": 12,
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "12"
+					"source": "wiki-a9x",
+					"quote": "custom 12-core PowerVR Series7XT GPU"
 				}
 			]
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -106,6 +118,30 @@
 				{
 					"source": "apple-specs",
 					"quote": "Embedded M9 coprocessor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.26,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.26 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.2 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 51.2,
+			"note": "Wikipedia gives 51.2GB/s for the 12.9-inch iPad Pro and 25.6GB/s for the 9.7-inch. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "51.2 GB/s"
 				}
 			]
 		}

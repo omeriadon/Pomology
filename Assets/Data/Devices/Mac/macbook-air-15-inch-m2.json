@@ -83,24 +83,66 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102397",
 			"checked": "2026-12-22"
+		},
+		"wiki-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"nc-m2": {
+			"title": "Apple M2 processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Processor-Benchmarks-and-Specs.632312.0.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mba-as": {
+			"title": "MacBook Air (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air 15 (M2)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-15-2023-M2-16-GB.730068.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-mba15-front-image": {
+			"title": "MacBook Air 15-inch front image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_hero__gkshp5bw2f6m_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mba15-left-image": {
+			"title": "MacBook Air 15-inch left side image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_charging_left__fb51g30d7n2a_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mba15-right-image": {
+			"title": "MacBook Air 15-inch right side image",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/v/macbook-air/specs/c/images/specs/15-inch/mba_15_charging_right__fxkv7cqads2m_large_2x.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "display",
-			"text": "A 15.3-inch Liquid Retina display, the first 15-inch MacBook Air"
+			"symbol": "laptopcomputer",
+			"text": "The first 15-inch MacBook Air"
 		},
 		{
 			"symbol": "speaker.wave.3",
-			"text": "A new six-speaker sound system with force-cancelling woofers"
+			"text": "A six-speaker sound system"
 		},
 		{
 			"symbol": "ruler",
-			"text": "11.5mm thin and 1.51 kilograms"
+			"text": "Just 11.5mm thin and 1.51kg"
 		},
 		{
 			"symbol": "cpu",
-			"text": "M2 chip with an 8-core CPU and a 10-core GPU"
+			"text": "M2 chip"
 		},
 		{
 			"symbol": "battery.100percent",
@@ -346,21 +388,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -447,11 +489,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6 (802.11ax)"
 				}
 			]
 		},
@@ -699,11 +741,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2880 x 1864 pixel 224 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -755,21 +797,20 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "everymac-15",
+							"quote": "there is a \"notch\" at the top of the display that holds the webcam and related sensors"
 						}
 					]
 				}
@@ -1002,8 +1043,41 @@
 							"quote": "70W USB-C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "The M2 uses 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "nc-m2",
+							"quote": "up to 24 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 170.2, "y": 112.4, "width": 326.2, "height": 211.1, "source": "apple-mba15-front-image", "estimated": true, "note": "Measured on Apple’s current images of the 15-inch MacBook Air, which has the same enclosure and ports." },
+		{ "part": "notch", "face": "front", "x": 170.2, "y": 9.0, "width": 33.4, "height": 4.4, "source": "apple-mba15-front-image", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 170.2, "y": 6.4, "width": 2.6, "height": 2.6, "source": "apple-mba15-front-image", "estimated": true },
+		{ "part": "magsafe-port", "face": "left", "y": 33.3, "height": 17.6, "source": "apple-mba15-left-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." },
+		{ "part": "thunderbolt-port", "face": "left", "y": 52.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 67.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 25.6, "height": 3.9, "source": "apple-mba15-right-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." }
 	]
 }

@@ -88,13 +88,43 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-19"
+			"checked": "2026-12-22"
 		},
 		"everymac-benchmarks": {
 			"title": "iMac Benchmarks (Apple Silicon)",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-22"
+		},
+		"cputronic-m1": {
+			"title": "Apple M1 specifications",
+			"publisher": "CpuTronic",
+			"url": "https://cputronic.com/cpu/apple-m1",
+			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-24-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-24-two-port-guide": {
+			"title": "iMac (24-inch, M1, two ports) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20230313192118/https://manuals.info.apple.com/MANUALS/2000/MA2003/en_US/imac-24inch-M1-2ports-2021-03404541-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -107,16 +137,16 @@
 			"text": "An all-new design just 11.5mm thin"
 		},
 		{
-			"symbol": "display",
-			"text": "24-inch 4.5K Retina display with 500 nits brightness"
-		},
-		{
 			"symbol": "paintpalette",
 			"text": "Four vibrant colours"
 		},
 		{
-			"symbol": "touchid",
-			"text": "Touch ID comes to iMac for the first time"
+			"symbol": "display",
+			"text": "A larger 24-inch 4.5K Retina display"
+		},
+		{
+			"symbol": "camera",
+			"text": "1080p camera with better microphones and six speakers"
 		}
 	],
 	"specs": {
@@ -180,7 +210,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"value": [
+				0.0,
+				11.15,
+				0.01,
+				10.06,
+				0.05,
+				8.95,
+				0.16,
+				7.82,
+				0.38,
+				6.69,
+				0.72,
+				5.58,
+				1.21,
+				4.51,
+				1.85,
+				3.52,
+				2.62,
+				2.62,
+				3.52,
+				1.85,
+				4.51,
+				1.21,
+				5.58,
+				0.72,
+				6.69,
+				0.38,
+				7.82,
+				0.16,
+				8.95,
+				0.05,
+				10.06,
+				0.01,
+				11.15,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -258,11 +323,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's environment notes mention a fan motor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "The magnets in the speakers, fan motor, and power connector"
 				}
 			]
 		},
@@ -301,17 +366,17 @@
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 312, \"score\": 2170, \"multicore_score\": 8374"
+					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 308, \"score\": 2170, \"multicore_score\": 8368"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 8374,
+			"value": 8368,
 			"note": "Geekbench lists the two M1 iMacs together.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 312, \"score\": 2170, \"multicore_score\": 8374"
+					"quote": "\"name\": \"iMac (24-inch Mid 2021)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 308, \"score\": 2170, \"multicore_score\": 8368"
 				}
 			]
 		},
@@ -357,21 +422,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -422,11 +487,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
@@ -529,11 +594,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists a headphone jack without high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -657,11 +722,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple's compare page lists no ProMotion for this iMac.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology with adaptive refresh rates up to 120Hz"
 						}
 					]
 				},
@@ -676,11 +741,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "yes, some also have nantexture"
+							"source": "apple-announcement",
+							"quote": "the 4.5K Retina display on the new iMac has an industry-leading anti-reflective coating"
 						}
 					]
 				},
@@ -713,11 +777,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's display list has no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "True Tone technology"
 						}
 					]
 				},
@@ -816,14 +880,12 @@
 				"storageToOrder": {
 					"value": [
 						512,
-						1024,
-						2048
+						1024
 					],
-					"note": "Apple's tech specs page covers both M1 iMacs, so it doesn't say whether every size was offered on each.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "512GB, 1TB, or 2TB"
+							"source": "everymac",
+							"quote": "It could be custom configured at the time of purchase with a 512 GB or 1 TB SSD"
 						}
 					]
 				},
@@ -858,9 +920,41 @@
 							"quote": "143W power adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "4266MHz LPDDR4X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m1",
+							"quote": "M1: 8 or 16 GB (LPDDR4X, 4266 MT/s)"
+						},
+						{
+							"source": "cputronic-m1",
+							"quote": "Unified LPDDR4X-4266"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD or 512GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 273.5, "y": 159.7, "width": 520.2, "height": 292.6, "source": "apple-imac-24-3d-model", "estimated": true, "note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body." },
+		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 352.7, "height": 4.5, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 96.8, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true, "note": "Checked against Apple’s drawing of the back of the two-port M1 iMac, which has the same body." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 111.6, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true }
 	],
 	"finishes": [
 		{

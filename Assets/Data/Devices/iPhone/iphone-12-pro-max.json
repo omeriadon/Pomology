@@ -102,12 +102,6 @@
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390600186",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"gsmarena-x55": {
 			"title": "iPhone 12 teardown reveals Qualcomm X55 5G modem and 2,815 mAh battery",
 			"publisher": "GSMArena",
@@ -149,28 +143,48 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-12-pro-page": {
+			"title": "iPhone 12 Pro",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201201000000/https://www.apple.com/iphone-12-pro/",
+			"checked": "2026-12-22"
+		},
+		"apple-14-announcement": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "5G and Gigabit LTE, both new to iPhone"
+			"text": "5G arrives on iPhone"
 		},
 		{
-			"symbol": "shield.fill",
-			"text": "Ceramic Shield front, tougher than any smartphone glass"
+			"symbol": "iphone",
+			"text": "A new flat-edged design with a bigger 6.7-inch display"
+		},
+		{
+			"symbol": "camera",
+			"text": "Sensor-shift stabilisation and a 2.5x Telephoto"
+		},
+		{
+			"symbol": "shield.lefthalf.filled",
+			"text": "Ceramic Shield front with four times better drop performance"
+		},
+		{
+			"symbol": "bolt.circle",
+			"text": "MagSafe charging and magnetic accessories"
 		},
 		{
 			"symbol": "cube.transparent",
 			"text": "LiDAR Scanner for Night mode portraits and AR"
 		},
 		{
-			"symbol": "bolt.fill",
-			"text": "MagSafe magnets for wireless charging up to 15W"
-		},
-		{
-			"symbol": "camera",
-			"text": "Sensor-shift stabilisation and a 2.5× Telephoto"
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 128GB"
 		}
 	],
 	"notes": "Apple sold it in four colours from launch.",
@@ -876,6 +890,107 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"note": "This count rests on Wikipedia alone: no Apple page or teardown that confirms it was found.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3 microphones"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‑axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -961,11 +1076,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 Pro was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1094,6 +1209,84 @@
 							"quote": "12MP Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide: ƒ/1.6 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "26 mm focal length"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.7,
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "1.7 µm pixels"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "7-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Sensor-shift optical image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "100% Focus Pixels (Wide)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1118,6 +1311,80 @@
 							"quote": "12MP Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "13 mm focal length"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.4, 13mm, 120˚ (ultrawide), 1/3.4\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens (Ultra Wide); six‑element lens (Telephoto); seven-element lens (Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual optical image stabilization (Wide and Telephoto)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple's list doesn't say how this camera focuses."
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1142,6 +1409,79 @@
 							"quote": "12MP Telephoto"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Telephoto: ƒ/2.2 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 65,
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "65 mm focal length"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 65mm (telephoto), 1/3.4\", 1.0µm, PDAF, OIS, 2.5x optical zoom"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens (Ultra Wide); six‑element lens (Telephoto); seven-element lens (Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual optical image stabilization (Wide and Telephoto)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-12-pro-page",
+							"quote": "Focus Pixels"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1164,6 +1504,81 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"note": "Apple says iPhone 14 was the first with autofocus on the front camera.",
+					"evidence": [
+						{
+							"source": "apple-14-announcement",
+							"quote": "Using autofocus for the first time"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1266,7 +1681,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 12 Pro and iPhone 12 Pro Max are smartphones developed and marketed by Apple. They are the flagship smartphones in the fourteenth gen of the iPhone, succeeding the iPhone 11 Pro and Pro Max, respectively. They were unveiled alongside the iPhone 12 and iPhone 12 Mini at an Apple Special Event at Apple Park in Cupertino, California, on October 13, 2020, with the iPhone 12 Pro being released on October 23, 2020, and the iPhone 12 Pro Max on November 13, 2020. Both models are the fifth gen of iPhone to not be released in September. They were discontinued on September 14, 2021, along with the iPhone XR, following the announcement of the iPhone 13 and iPhone 13 Pro.",
+		"text": "The iPhone 12 Pro and iPhone 12 Pro Max are smartphones developed and marketed by Apple. They are the flagship smartphones in the fourteenth generation of the iPhone, succeeding the iPhone 11 Pro and Pro Max, respectively. They were unveiled alongside the iPhone 12 and iPhone 12 Mini at an Apple Special Event at Apple Park in Cupertino, California, on October 13, 2020, with the iPhone 12 Pro being released on October 23, 2020, and the iPhone 12 Pro Max on November 13, 2020. Both models are the fifth generation of iPhone to not be released in September. They were discontinued on September 14, 2021, along with the iPhone XR, following the announcement of the iPhone 13 and iPhone 13 Pro.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_12_Pro",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390600186"
 	}

@@ -60,26 +60,42 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod (2nd generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod_2ndgen.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Touch-sensitive wheel"
+			"symbol": "pc",
+			"text": "Works with Windows PCs as well as Macs"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Up to 20GB"
+			"symbol": "internaldrive",
+			"text": "A new 20GB model holds up to 4,000 songs"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Works with Windows"
+			"symbol": "hand.draw",
+			"text": "Solid-state touch wheel on the 10GB and 20GB models"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "The 5GB model drops to US$299"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2002-07-17",
-			"note": "The US date.",
+			"value": "2002-07-18",
+			"note": "The source gives the US date, 17 July 2002, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-ipod2",
@@ -88,7 +104,8 @@
 			]
 		},
 		"released": {
-			"value": "2002-07-17",
+			"value": "2002-07-18",
+			"note": "Apple said the new models would arrive in early and late August, but no exact date was found. This is the day they were announced, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-ipod2",
@@ -97,8 +114,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2003-04-28",
-			"note": "The date Apple announced its replacement.",
+			"value": "2003-04-29",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 28 April 2003.",
 			"evidence": [
 				{
 					"source": "apple-ipod3",
@@ -273,6 +290,10 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "32 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 32 MB"
 				}
 			]
 		},
@@ -282,6 +303,24 @@
 				{
 					"source": "applewiki-firmware",
 					"quote": "1.5"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112462",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod (Touch Wheel)"
 				}
 			]
 		}
@@ -344,5 +383,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

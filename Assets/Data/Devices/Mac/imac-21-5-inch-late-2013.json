@@ -60,17 +60,41 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"tomsguide-imac-2014": {
-			"title": "Apple iMac 21.5-inch Review (2014)",
-			"publisher": "Tom's Guide",
-			"url": "https://www.tomsguide.com/us/apple-imac-21-5-inch-2014,review-2239.html",
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"everymac-specs": {
+			"title": "iMac (21.5-inch, Late 2013) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-2.7-21-inch-aluminum-late-2013-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-21-5-quick-start": {
+			"title": "iMac (21.5-inch, late 2015) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201121091104/https://manuals.info.apple.com/MANUALS/1000/MA1728/en_US/imac-21-late2015-quickstart.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Fourth-gen Intel Core processors"
+			"text": "Fourth-generation Intel Core processors"
 		},
 		{
 			"symbol": "wifi",
@@ -182,11 +206,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists no Touch ID, on the Mac or its keyboard.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Wireless Keyboard"
 				}
 			]
 		},
@@ -230,51 +254,51 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking;"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Headphone port"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
@@ -413,8 +437,8 @@
 			"note": "The macOS release current when this Mac went on sale.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "OS X Mountain Lion"
 				}
 			]
 		},
@@ -444,6 +468,106 @@
 				{
 					"source": "appledb",
 					"quote": "A1418"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 8863,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 9408.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 8863"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3146,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 3577.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 3146"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 10310,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 10875.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 10310"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3609,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 3845.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 3609"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 10488,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 10697.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 10488"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 756,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 843.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 756"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2553,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 2617.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 2553"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 984,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 1074.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 984"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 2867,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.9 GHz Core i5: 2965.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 2867"
 				}
 			]
 		}
@@ -495,32 +619,25 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": 424,
-					"note": "Apple publishes no figure. This is Tom's Guide's measured average for the 2014 model, which has the same body.",
-					"evidence": [
-						{
-							"source": "tomsguide-imac-2014",
-							"quote": "with an average brightness of 424 nits"
-						}
-					]
+					"value": null,
+					"note": "Apple publishes no figure for this model, and no measurement of this model was found."
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-specs",
+							"quote": "\"cover glass fully laminated to the LCD and anti-reflective coating.\""
 						}
 					]
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "21.5-inch (diagonal) LED-backlit display with IPS technology; 1920-by-1080 resolution with support for millions of colors"
 						}
 					]
 				},
@@ -530,6 +647,16 @@
 						{
 							"source": "apple-specs",
 							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple’s description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "21.5-inch (diagonal) LED-backlit display with IPS technology; 1920-by-1080 resolution with support for millions of colors"
 						}
 					]
 				}
@@ -552,21 +679,19 @@
 				},
 				"megapixels": {
 					"value": 0.9,
-					"note": "Apple’s name for its 720p cameras; 1280 × 720 pixels is 0.9 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "720p",
-					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
 						}
 					]
 				}
@@ -649,6 +774,41 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Pro Graphics"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Pro graphics"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": null,
+					"note": "Apple's page gives no graphics memory for the integrated Iris Pro graphics."
 				}
 			}
 		},
@@ -727,9 +887,63 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 1600MHz DDR3 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce GT 750M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 750M graphics processor with 1GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "1GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce GT 750M graphics processor with 1GB of GDDR5 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the late 2015 21.5-inch iMac, which has the same body and row of ports, scaled by the published width." },
+		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 168.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 181.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 197.3, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -746,8 +960,20 @@
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum and glass enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#AFB0B4",
+				"highlight": "#BBBCC0",
+				"shadow": "#A7A8AC",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"predecessor": "imac-21-5-inch-late-2012"
 }

@@ -4,6 +4,7 @@
 	"id": "core-7th-generation",
 	"type": "chip",
 	"name": "Intel Core (7th gen)",
+	"predecessor": "core-6th-generation",
 	"summary": "Intel's seventh-gen Core processors.",
 	"sources": {
 		"apple-macbook-pro-15-inch-2017": {
@@ -41,9 +42,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/kb/SP757?locale=en_AU",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Kaby Lake",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Kaby_Lake",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "14 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node Intel 14FF+"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "2-8ghz-quad-core-i7",
@@ -55,6 +72,24 @@
 						{
 							"source": "apple-macbook-pro-15-inch-2017",
 							"quote": "2.8GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.8GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.8GHz quad-core Intel Core i7, Turbo Boost up to 3.8GHz, with 6MB shared L3 cache"
 						}
 					]
 				}
@@ -72,6 +107,24 @@
 							"quote": "2.9GHz quad-core Intel Core i7, Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.9,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.9GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.9,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.9GHz quad-core Intel Core i7, Turbo Boost up to 3.9GHz, with 8MB shared L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -85,6 +138,24 @@
 						{
 							"source": "apple-macbook-pro-13-inch-2017-four-ports",
 							"quote": "3.1GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-four-ports",
+							"quote": "3.1GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-four-ports",
+							"quote": "Processor 3.1GHz dual-core Intel Core i5, Turbo Boost up to 3.5GHz, with 64MB of eDRAM"
 						}
 					]
 				}
@@ -102,6 +173,24 @@
 							"quote": "2.3GHz dual-core Intel Core i5, Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-two-ports",
+							"quote": "2.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-two-ports",
+							"quote": "Processor 2.3GHz dual-core Intel Core i5, Turbo Boost up to 3.6GHz, with 64MB of eDRAM"
+						}
+					]
 				}
 			}
 		},
@@ -115,6 +204,24 @@
 						{
 							"source": "apple-imac-21-5-inch-retina-4k-2017",
 							"quote": "3.0GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.0,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-2017",
+							"quote": "3.0GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-2017",
+							"quote": "3.0GHz quad‑core Intel Core i5 (Turbo Boost up to 3.5GHz)"
 						}
 					]
 				}
@@ -132,6 +239,24 @@
 							"quote": "3.4GHz quad-core Intel Core i5 (Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-2017",
+							"quote": "3.4GHz quad-core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.4GHz quad‑core Intel Core i5 (Turbo Boost up to 3.8GHz)"
+						}
+					]
 				}
 			}
 		},
@@ -145,6 +270,24 @@
 						{
 							"source": "apple-imac-27-inch-retina-5k-2017",
 							"quote": "3.5GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.5GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.1,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.5GHz quad‑core Intel Core i5 (Turbo Boost up to 4.1GHz)"
 						}
 					]
 				}
@@ -162,6 +305,24 @@
 							"quote": "3.8GHz quad‑core Intel Core i5 (Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.8GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.2,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-2017",
+							"quote": "3.8GHz quad‑core Intel Core i5 (Turbo Boost up to 4.2GHz)"
+						}
+					]
 				}
 			}
 		},
@@ -177,6 +338,24 @@
 							"quote": "1.2GHz dual-core Intel Core m3, Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "1.2GHz dual-core Intel Core m3, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.0,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "1.2GHz dual-core Intel Core m3, Turbo Boost up to 3.0GHz, with 4MB L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -190,6 +369,24 @@
 						{
 							"source": "apple-macbook-12-inch-2017",
 							"quote": "1.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "1.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-2017",
+							"quote": "Configurable to 1.3GHz dual-core Intel Core i5, Turbo Boost up to 3.2GHz, with 4MB L3 cache; or 1.4GHz dual-core Intel Core i7, Turbo Boost up to 3.6GHz, with 4MB shared L3 cache"
 						}
 					]
 				}

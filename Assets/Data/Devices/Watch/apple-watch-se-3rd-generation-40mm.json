@@ -52,12 +52,6 @@
 			"url": "https://www.apple.com/au/os/watchos/",
 			"checked": "2026-12-13"
 		},
-		"techradar-se3": {
-			"title": "Apple Watch SE 3 review: The best Apple Watch for most people",
-			"publisher": "TechRadar",
-			"url": "https://www.techradar.com/health-fitness/smartwatches/apple-watch-se-3-review",
-			"checked": "2026-12-13"
-		},
 		"everymac": {
 			"title": "All Apple Watch released in 2025",
 			"publisher": "EveryMac",
@@ -120,19 +114,23 @@
 		},
 		{
 			"symbol": "bolt.fill",
-			"text": "Charges up to 2x faster than the previous gen"
-		},
-		{
-			"symbol": "cpu",
-			"text": "S10 chip, replacing the S8"
+			"text": "Charges up to twice as fast"
 		},
 		{
 			"symbol": "thermometer.medium",
 			"text": "Wrist temperature sensing"
 		},
 		{
+			"symbol": "cpu",
+			"text": "S10 chip"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "64GB of storage, double the previous gen"
+		},
+		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "5G RedCap cellular in the GPS + Cellular model"
+			"text": "5G in cellular models"
 		}
 	],
 	"specs": {
@@ -360,7 +358,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -571,7 +569,58 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.27, 0.0, 12.36, 0.01, 11.46, 0.03, 10.56, 0.05, 9.66, 0.1, 8.76, 0.18, 7.86, 0.3, 6.97, 0.5, 6.09, 0.78, 5.23, 1.15, 4.41, 1.62, 3.64, 2.17, 2.92, 2.8, 2.28, 3.5, 1.71, 4.27, 1.23, 5.08, 0.84, 5.93, 0.55, 6.81, 0.34, 7.7, 0.19, 8.6, 0.11, 9.5, 0.05, 10.4, 0.02, 11.3, 0.01, 12.2, 0.0],
+			"value": [
+				0.0,
+				13.27,
+				0.0,
+				12.36,
+				0.01,
+				11.46,
+				0.03,
+				10.56,
+				0.05,
+				9.66,
+				0.1,
+				8.76,
+				0.18,
+				7.86,
+				0.3,
+				6.97,
+				0.5,
+				6.09,
+				0.78,
+				5.23,
+				1.15,
+				4.41,
+				1.62,
+				3.64,
+				2.17,
+				2.92,
+				2.8,
+				2.28,
+				3.5,
+				1.71,
+				4.27,
+				1.23,
+				5.08,
+				0.84,
+				5.93,
+				0.55,
+				6.81,
+				0.34,
+				7.7,
+				0.19,
+				8.6,
+				0.11,
+				9.5,
+				0.05,
+				10.4,
+				0.02,
+				11.3,
+				0.01,
+				12.2,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -588,6 +637,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1 m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -666,16 +742,47 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina display with OLED and LTPO"
 						}
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 6.25, 0.01, 5.45, 0.03, 4.65, 0.1, 3.85, 0.27, 3.07, 0.56, 2.33, 0.99, 1.65, 1.54, 1.08, 2.2, 0.62, 2.93, 0.31, 3.71, 0.12, 4.51, 0.04, 5.3, 0.01, 6.1, 0.0, 6.91, 0.0],
+					"value": [
+						0.0,
+						6.25,
+						0.01,
+						5.45,
+						0.03,
+						4.65,
+						0.1,
+						3.85,
+						0.27,
+						3.07,
+						0.56,
+						2.33,
+						0.99,
+						1.65,
+						1.54,
+						1.08,
+						2.2,
+						0.62,
+						2.93,
+						0.31,
+						3.71,
+						0.12,
+						4.51,
+						0.04,
+						5.3,
+						0.01,
+						6.1,
+						0.0,
+						6.91,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -701,6 +808,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.55,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.55,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

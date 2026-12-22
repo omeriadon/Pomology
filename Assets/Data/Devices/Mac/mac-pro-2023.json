@@ -73,6 +73,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-pro-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"cputronic-m2-ultra": {
+			"title": "Apple M2 Ultra specifications",
+			"publisher": "CpuTronic",
+			"url": "https://cputronic.com/cpu/apple-m2-ultra",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -82,19 +94,15 @@
 		},
 		{
 			"symbol": "rectangle.connected.to.line.below",
-			"text": "Six PCI Express Gen 4 slots"
-		},
-		{
-			"symbol": "bolt",
-			"text": "Eight Thunderbolt 4 ports"
+			"text": "Six open PCI Express Gen 4 slots"
 		},
 		{
 			"symbol": "memorychip",
 			"text": "Up to 192GB of unified memory"
 		},
 		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
+			"symbol": "bolt.horizontal",
+			"text": "Eight Thunderbolt 4 ports"
 		}
 	],
 	"specs": {
@@ -358,11 +366,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -613,6 +621,31 @@
 							"quote": "Mac Pro (Tower Enclosure) starts at  RRP A$11,999 inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "cputronic-m2-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -687,7 +720,32 @@
 						},
 						{
 							"source": "everymac-mp-au",
-							"quote": "A$13499"
+							"quote": "A$13,499"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "cputronic-m2-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
 						}
 					]
 				}
@@ -717,5 +775,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The Mac Pro is a discontinued series of workstation computer and servers made by Apple from 2006 to 2026. The Mac Pro served as the high-end personal computer in Apple's lineup. Introduced in August 2006, the Mac Pro is the successor of the Power Mac line, using Intel Xeon rather than PowerPC processors. It shipped in a tower case carried over from the Power Mac G5. Updates added faster processors, memory, and graphics, alongside changed I/O and built-to-order options. In 2013, Apple released a significant revision to the Mac Pro, housing the computer components in a smaller, cylindrical design that eschewed internal expansion. Limitations of the cylindrical design prevented Apple from upgrading the cylindrical Mac Pro with more powerful hardware. The 2019 Mac Pro returned to a tower form factor reminiscent of the first-generation model.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390671352"
+	}
 }

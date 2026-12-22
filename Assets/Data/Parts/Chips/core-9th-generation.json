@@ -4,6 +4,7 @@
 	"id": "core-9th-generation",
 	"type": "chip",
 	"name": "Intel Core (9th gen)",
+	"predecessor": "core-8th-generation",
 	"summary": "Intel's ninth-gen Core processors in the MacBook Pro (15-inch, 2019) and MacBook Pro (16-inch, 2019), with six or eight cores.",
 	"sources": {
 		"apple-macbook-pro-15-2019": {
@@ -17,9 +18,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111932",
 			"checked": "2026-12-13"
+		},
+		"wikipedia-process": {
+			"title": "Coffee Lake",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Coffee_Lake",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "14 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node Intel 14 nm++"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "2-6ghz-six-core-i7",
@@ -31,6 +48,24 @@
 						{
 							"source": "apple-macbook-pro-15-2019",
 							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-2019",
+							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.5,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-16-2019",
+							"quote": "2.6GHz 6‑core Intel Core i7, Turbo Boost up to 4.5GHz, with 12MB shared L3 cache"
 						}
 					]
 				}
@@ -48,6 +83,24 @@
 							"quote": "2.3GHz 8-core Intel Core i9"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-16-2019",
+							"quote": "2.3GHz 8-core Intel Core i9"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-16-2019",
+							"quote": "2.3GHz 8‑core Intel Core i9, Turbo Boost up to 4.8GHz, with 16MB shared L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -61,6 +114,24 @@
 						{
 							"source": "apple-macbook-pro-16-2019",
 							"quote": "2.4GHz 8-core Intel Core i9"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-16-2019",
+							"quote": "2.4GHz 8-core Intel Core i9"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 5.0,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-16-2019",
+							"quote": "Configurable to 2.4GHz 8‑core Intel Core i9, Turbo Boost up to 5.0GHz, with 16MB shared L3 cache"
 						}
 					]
 				}

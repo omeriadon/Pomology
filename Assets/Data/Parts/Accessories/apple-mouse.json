@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-mouse",
+	"type": "accessory",
+	"name": "Apple Mouse",
+	"summary": "The wired optical mouse with a scroll ball, first sold as Mighty Mouse.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple Mighty Mouse",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Mighty_Mouse",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Mighty Mouse (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Mighty%20Mouse.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Mouse (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150716015000/http://www.apple.com:80/au/shop/product/MB112ZM/C/apple-mouse",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2005-08-02",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2005-08-02\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2017-06-05",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "June 5, 2017"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Mouse A$69.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1152"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1152\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "is a multi-control USB mouse"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "USB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "USB (wired)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Apple Mouse/Product"
+		}
+	]
+}

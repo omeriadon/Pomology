@@ -1,0 +1,84 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2011-06-07",
+	"name": {
+		"value": "WWDC 2011",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2011: iCloud, iOS 5 and Lion",
+	"format": "keynote",
+	"date": {
+		"value": "2011-06-07",
+		"note": "It was 6 June 2011 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-icloud",
+				"quote": "June 6, 2011"
+			}
+		]
+	},
+	"summary": "Apple introduced iCloud, previewed iOS 5 and set a July release for Mac OS X Lion.",
+	"devices": [],
+	"systems": [
+		"ios-5"
+	],
+	"highlights": [
+		{
+			"title": "iCloud",
+			"description": "Free services that sync content and settings across devices.",
+			"symbol": "icloud",
+			"evidence": [
+				{
+					"source": "apple-introduces-icloud",
+					"quote": "Apple® today introduced iCloud®, a breakthrough set of free new cloud services that work seamlessly with applications on your"
+				}
+			]
+		},
+		{
+			"title": "iMessage and Notification Centre",
+			"description": "Messaging between iOS devices and a single place for notifications.",
+			"symbol": "message",
+			"evidence": [
+				{
+					"source": "new-version-of-ios-includes-notification-center",
+					"quote": "June 6, 2011 New Version of iOS Includes Notification Center, iMessage, Newsstand, Twitter Integration Among 200 New Features"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2011-06-07"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2011-06-07"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc11-keynote/id1473854035?i=1000756344239"
+	},
+	"sources": {
+		"apple-introduces-icloud": {
+			"title": "Apple Introduces iCloud",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2011/06/06Apple-Introduces-iCloud/",
+			"checked": "2026-12-22"
+		},
+		"new-version-of-ios-includes-notification-center": {
+			"title": "New Version of iOS Includes Notification Center, iMessage, Newsstand, Twitter Integration Among 200 New Features",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2011/06/06New-Version-of-iOS-Includes-Notification-Center-iMessage-Newsstand-Twitter-Integration-Among-200-New-Features/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2011: iOS 5, Mac OS X Lion, iCloud, iTunes Match",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc11/",
+			"checked": "2026-12-22"
+		}
+	}
+}

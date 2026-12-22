@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench7-search": {
-			"title": "Geekbench 7 CPU search results for MacPro6,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacPro6,1",
-			"checked": "2026-12-21"
-		},
 		"geekbench7-single": {
 			"title": "Geekbench 7 result 789252",
 			"publisher": "Geekbench",
@@ -85,12 +79,6 @@
 			"url": "https://support.apple.com/en-au/102887",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for MacPro6,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacPro6,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19544450",
 			"publisher": "Geekbench",
@@ -102,28 +90,34 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-quad-core-3.7-xeon-e5-gray-black-cylinder-late-2013-specs.html",
 			"checked": "2026-12-21"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cube",
-			"text": "An all-new cylindrical design around a unified thermal core"
-		},
-		{
-			"symbol": "ruler",
-			"text": "Just 25.1 centimetres tall"
+			"symbol": "macpro.gen2",
+			"text": "A radical new cylinder, just 25cm tall"
 		},
 		{
 			"symbol": "display",
-			"text": "Dual workstation-class AMD FirePro GPUs"
+			"text": "Two workstation-class AMD FirePro GPUs"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "PCIe-based flash storage"
+			"text": "PCIe flash storage"
 		},
 		{
-			"symbol": "bolt",
+			"symbol": "bolt.horizontal",
 			"text": "Six Thunderbolt 2 ports"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Intel Xeon E5 processors"
 		}
 	],
 	"specs": {
@@ -245,11 +239,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Apple has never put Touch ID in a Mac Pro or its keyboard in the box before the Mac Pro (2023), which comes with the Magic Keyboard with Touch ID. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple includes no keyboard with Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "In the Box"
 				}
 			]
 		},
@@ -275,31 +269,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack with headset support"
 				}
 			]
 		},
@@ -644,6 +638,16 @@
 					"quote": "A1481"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and features has no optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Combined optical digital audio output/analog line out minijack"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -711,6 +715,46 @@
 							"quote": "starting at a recommended retail price of A$3,999"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1866MHz DDR3 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "of 1866MHz DDR3 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Dual AMD FirePro D300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D300 graphics processors with 2GB of GDDR5 VRAM each"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "2GB of GDDR5 VRAM each",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D300 graphics processors with 2GB of GDDR5 VRAM each"
+						}
+					]
 				}
 			}
 		},
@@ -773,6 +817,46 @@
 						{
 							"source": "apple-announcement",
 							"quote": "starting at a recommended retail price of A$5,299"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "1866MHz DDR3 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "of 1866MHz DDR3 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Dual AMD FirePro D500"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D500 graphics processors with 3GB of GDDR5 VRAM each"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "3GB of GDDR5 VRAM each",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D500 graphics processors with 3GB of GDDR5 VRAM each"
 						}
 					]
 				}
@@ -844,6 +928,46 @@
 							"quote": "A$6449"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1866MHz DDR3 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "of 1866MHz DDR3 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Dual AMD FirePro D700"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D700 graphics processors with 6GB of GDDR5 VRAM each"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "6GB of GDDR5 VRAM each",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Dual AMD FirePro D700 graphics processors with 6GB of GDDR5 VRAM each"
+						}
+					]
 				}
 			}
 		}
@@ -873,5 +997,10 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The Mac Pro is a discontinued series of workstation computer and servers made by Apple from 2006 to 2026. The Mac Pro served as the high-end personal computer in Apple's lineup. Introduced in August 2006, the Mac Pro is the successor of the Power Mac line, using Intel Xeon rather than PowerPC processors. It shipped in a tower case carried over from the Power Mac G5. Updates added faster processors, memory, and graphics, alongside changed I/O and built-to-order options. In 2013, Apple released a significant revision to the Mac Pro, housing the computer components in a smaller, cylindrical design that eschewed internal expansion. Limitations of the cylindrical design prevented Apple from upgrading the cylindrical Mac Pro with more powerful hardware. The 2019 Mac Pro returned to a tower form factor reminiscent of the first-generation model.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390671352"
+	},
 	"notes": "Configure-to-order processor: 2.7GHz 12-core Intel Xeon E5 with 30MB L3 cache. Apple dropped the quad-core standard configuration on 4 April 2017. Graphics: dual AMD FirePro D300, D500 or D700."
 }

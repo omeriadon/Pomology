@@ -23,6 +23,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) - Technical Specifications",
 			"publisher": "Apple",
@@ -94,27 +100,44 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.0-quad-core-13-2020-4-thunderbolt-3-ports-scissor-specs.html",
 			"checked": "2026-12-21"
+		},
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "Tenth-gen quad-core Intel Core i5 and i7 processors"
-		},
-		{
-			"symbol": "display",
-			"text": "Support for a 6K external display"
-		},
-		{
 			"symbol": "keyboard",
-			"text": "Magic Keyboard with a physical Escape key"
+			"text": "A new Magic Keyboard with a physical Escape key"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "Double the standard storage, starting at 512GB"
+			"text": "Storage starts at 512GB, double before"
+		},
+		{
+			"symbol": "cpu",
+			"text": "10th-generation Intel processors"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "introduced in 2018 to 2020, excluding MacBook Pro (13-inch, M1, 2020)"
+				}
+			]
+		},
 		"announced": {
 			"value": "2020-05-04",
 			"evidence": [
@@ -135,7 +158,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2021-10-18",
+			"value": "2021-10-19",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 18 October 2021.",
 			"evidence": [
 				{
 					"source": "wiki-mac-list",
@@ -176,16 +200,6 @@
 					"quote": "Height: 0.61 inch (1.56 cm)"
 				}
 			]
-		},
-		"bodyCornerProfile": {
-			"value": [0.0, 14.0, 0.05, 12.63, 0.07, 11.23, 0.17, 9.81, 0.39, 8.36, 0.76, 6.92, 1.32, 5.53, 2.08, 4.22, 3.06, 3.06, 4.22, 2.08, 5.53, 1.32, 6.92, 0.76, 8.36, 0.39, 9.81, 0.17, 11.23, 0.07, 12.63, 0.05, 14.0, 0.0],
-			"evidence": [
-				{
-					"source": "apple-3d-model",
-					"quote": "macbook_pro_13in_2port_m1_chip_silver_ios15.usdz"
-				}
-			],
-			"note": "Measured from Apple's own 3D model, the one its website shows in AR, for one outer corner seen from above. Each pair is the distance from the left edge, then from the top edge, in mm, running from the left edge to the top edge. The model is of the M1 version, which has the same published width and depth."
 		},
 		"width": {
 			"value": 304.1,
@@ -281,31 +295,31 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "MacBook Pro (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
@@ -471,11 +485,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
@@ -576,13 +590,23 @@
 				}
 			]
 		},
-		"highImpedanceHeadphones": {
-			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -598,11 +622,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.15",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-benchmarks",
+					"quote": "Pre-Installed MacOS: X 10.15.4"
 				}
 			]
 		},
@@ -718,11 +742,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch"
 						}
 					]
 				},
@@ -828,6 +852,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "3733MHz LPDDR4X",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "3733MHz LPDDR4X"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						512,
@@ -837,6 +870,10 @@
 						{
 							"source": "apple-specs",
 							"quote": "512GB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
 						}
 					]
 				},
@@ -849,6 +886,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB, 2TB or 4TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Plus Graphics"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Plus Graphics"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using Intel Iris Plus Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},

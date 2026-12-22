@@ -24,6 +24,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Air 2 A1566 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-air-2-a1566-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a8x": {
+			"title": "Apple A8X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A8X",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -53,6 +77,67 @@
 				{
 					"source": "apple-security",
 					"quote": "All iPad models starting with iPad Air or later"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 1.5,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.5 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 1.5 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 25.6,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "25.6 GB/s"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 3,
+			"evidence": [
+				{
+					"source": "wiki-apple-a8x",
+					"quote": "The A8X has three cores"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "3 performance",
+			"evidence": [
+				{
+					"source": "wiki-apple-a8x",
+					"quote": "The A8X has three cores"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "wiki-apple-a8x",
+					"quote": "The A8X uses an 8-cluster GPU"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		}

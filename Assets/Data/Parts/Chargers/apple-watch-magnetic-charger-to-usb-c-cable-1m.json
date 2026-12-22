@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charger-to-usb-c-cable-1m",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charger to USB-C Cable (1 m, stainless steel back)",
+	"summary": "A one-metre Apple Watch charger with a USB-C plug.",
+	"sources": {
+		"apple-support": {
+			"title": "Identify authentic and certified Apple Watch chargers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118474",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magnetic Charger to USB-C Cable (1m) [Stainless] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charger%20to%20USB-C%20Cable%20%281m%29%20%5BStainless%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Watch Magnetic Charger to USB-C Cable (1 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20191018083641/https://www.apple.com/au/shop/product/MX2H2AM/A/apple-watch-magnetic-charger-to-usb-c-cable-1-m?fnode=62fce2c1a3b340ba936c614787016bb155c7cde48867c1c4df8c0a6565cc2941ed7d5d248ad54dd8efaccf25c72824d2bb62274da89a87e320c046b6ac87653d6f71547616f6222d8c2ce944a14c27dea155b9bac25d3ae4ae858a7f1fc42e36",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 45
+			},
+			"note": "Price on Apple's Australian store in October 2019, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Watch Magnetic Charger to USB-C Cable (1 m) A$45.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2257"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2257\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C Cable"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charger to USB-C Cable (1 m, stainless steel back)/Product"
+		}
+	]
+}

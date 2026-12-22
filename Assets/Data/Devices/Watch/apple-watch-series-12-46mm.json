@@ -133,20 +133,20 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "New S11 chip"
-		},
-		{
 			"symbol": "heart",
 			"text": "Measures heart rate variability up to 24 times more often"
 		},
 		{
 			"symbol": "shield",
-			"text": "Aluminium models gain the tougher Ceramic Shield 2 display cover"
+			"text": "Aluminium models gain the tougher Ceramic Shield 2 cover"
 		},
 		{
 			"symbol": "paintpalette",
 			"text": "A new ceramic case in Pearl White and Night Blue"
+		},
+		{
+			"symbol": "cpu",
+			"text": "New S11 chip"
 		}
 	],
 	"specs": {
@@ -380,7 +380,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -594,7 +594,26 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 23.26, 0.03, 14.24, 0.35, 9.74, 1.42, 6.3, 3.46, 3.46, 6.31, 1.45, 9.74, 0.35, 13.94, 0.03, 20.14, 0.0],
+			"value": [
+				0.0,
+				23.26,
+				0.03,
+				14.24,
+				0.35,
+				9.74,
+				1.42,
+				6.3,
+				3.46,
+				3.46,
+				6.31,
+				1.45,
+				9.74,
+				0.35,
+				13.94,
+				0.03,
+				20.14,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -611,6 +630,33 @@
 				{
 					"source": "apple-specs",
 					"quote": "Apple Watch Magnetic Fast Charger to USB‑C Cable (1 m)"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High‑g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
 				}
 			]
 		}
@@ -697,7 +743,26 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 14.31, 0.05, 9.29, 0.32, 6.29, 0.99, 4.17, 2.16, 2.46, 3.79, 1.18, 5.83, 0.41, 8.65, 0.07, 12.44, 0.0],
+					"value": [
+						0.0,
+						14.31,
+						0.05,
+						9.29,
+						0.32,
+						6.29,
+						0.99,
+						4.17,
+						2.16,
+						2.46,
+						3.79,
+						1.18,
+						5.83,
+						0.41,
+						8.65,
+						0.07,
+						12.44,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -723,6 +788,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 50 pt for this model, read from the Xcode Simulator. Its screen is 416 px and 208 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 50 × 2 ÷ 326 × 25.4 = 7.79 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.85,
+					"note": "Worked out from Apple's drawing: the case outline is 40.28 × 46.38 mm and the display active area 32.45 × 38.69 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.85,
+					"note": "Worked out from Apple's drawing: the case outline is 40.28 × 46.38 mm and the display active area 32.45 × 38.69 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.92,
+					"note": "Worked out from Apple's drawing: the case outline is 40.28 × 46.38 mm and the display active area 32.45 × 38.69 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.92,
+					"note": "Worked out from Apple's drawing: the case outline is 40.28 × 46.38 mm and the display active area 32.45 × 38.69 mm, centred. This is the aluminium case's page. Its table of display points implies a slightly smaller inset.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

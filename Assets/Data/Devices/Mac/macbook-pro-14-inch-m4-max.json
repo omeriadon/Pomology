@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac16,6",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,6",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 18979093",
 			"publisher": "Geekbench",
@@ -123,28 +117,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"itmedia-m4": {
+			"title": "How the memory in Apple M4 chips changed",
+			"publisher": "ITmedia",
+			"url": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M4 Max replaces M3 Max, with up to a 16-core CPU and 40-core GPU"
+			"text": "M4 Max, with up to a 16-core CPU and 40-core GPU"
 		},
 		{
-			"symbol": "bolt.fill",
-			"text": "Thunderbolt 5 ports, up to 120 Gb/s"
+			"symbol": "bolt.horizontal",
+			"text": "Thunderbolt 5 ports, up to 120Gb/s"
 		},
 		{
 			"symbol": "camera",
-			"text": "12MP Center Stage camera with support for Desk View"
-		},
-		{
-			"symbol": "display",
-			"text": "Nano-texture display option"
+			"text": "12MP Center Stage camera with Desk View"
 		},
 		{
 			"symbol": "sun.max",
-			"text": "SDR brightness up to 1,000 nits outdoors"
+			"text": "1000 nits outdoors, and a nano-texture glass option"
 		}
 	],
 	"specs": {
@@ -319,11 +327,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "From the fan count in Wikipedia's specification table for this generation.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-mbp-as",
+					"quote": "Number of fan(s) 2"
 				}
 			]
 		},
@@ -525,11 +533,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -874,11 +882,11 @@
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -1006,6 +1014,30 @@
 							"quote": "96W USB-C Power Adapter (included with M4 Pro with 14-core CPU and M4 Max)"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-8533",
+					"evidence": [
+						{
+							"source": "wiki-m4",
+							"quote": "LPDDR5X-8533"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M4 ProとM4 Maxでは、Appleシリコンでは初となるLPDDR5X-8533 SDRAMが採用されている"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1103,6 +1135,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "96W USB-C Power Adapter (included with M4 Pro with 14-core CPU and M4 Max)"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-8533",
+					"evidence": [
+						{
+							"source": "wiki-m4",
+							"quote": "LPDDR5X-8533"
+						},
+						{
+							"source": "itmedia-m4",
+							"quote": "M4 ProとM4 Maxでは、Appleシリコンでは初となるLPDDR5X-8533 SDRAMが採用されている"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD (M4 Pro and M4 Max)"
 						}
 					]
 				}

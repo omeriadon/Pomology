@@ -37,12 +37,6 @@
 			"url": "https://www.apple.com/au/airpods/compare/",
 			"checked": "2026-12-17"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
 		"macrumors-case": {
 			"title": "AirPods 3 Feature Water Resistant AirPods Case",
 			"publisher": "MacRumors",
@@ -60,24 +54,30 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/AirPods1,2-left.json",
 			"checked": "2026-12-22"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
-		{
-			"symbol": "cpu",
-			"text": "New H1 headphone chip"
-		},
 		{
 			"symbol": "mic",
 			"text": "Hands-free \"Hey Siri\""
 		},
 		{
-			"symbol": "battery.100",
+			"symbol": "battery.100percent",
 			"text": "50 per cent more talk time"
 		},
 		{
-			"symbol": "battery.100.bolt",
-			"text": "Optional Wireless Charging Case"
+			"symbol": "bolt.circle",
+			"text": "An optional Wireless Charging Case"
+		},
+		{
+			"symbol": "cpu",
+			"text": "H1 chip"
 		}
 	],
 	"specs": {
@@ -386,12 +386,12 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"value": false,
+			"note": "Apple's list of AirPods that work with the Find My network leaves this model out. The Find My app only shows where it was last connected.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},
@@ -731,5 +731,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "AirPods are a series of wireless Bluetooth earbuds designed by Apple. They were first announced on September 7, 2016, alongside the iPhone 7, and the 2016 MacBook Pro. Within two years, they became Apple's most popular accessory. AirPods are Apple's entry-level wireless headphones, sold alongside the AirPods Pro and AirPods Max.",
+		"url": "https://en.wikipedia.org/wiki/AirPods",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392737813"
+	}
 }

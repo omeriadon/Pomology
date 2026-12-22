@@ -1,0 +1,53 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "t1",
+	"type": "chip",
+	"name": "T1",
+	"summary": "Apple's first security chip for Intel Macs. It runs Touch ID on the 2016 and 2017 MacBook Pro models with a Touch Bar.",
+	"sources": {
+		"wiki-t1": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 2,
+			"note": "Derived from the S2's dual-core processor.",
+			"evidence": [
+				{
+					"source": "wiki-t1",
+					"quote": "derived from the processor in the Apple Watch's S2"
+				},
+				{
+					"source": "wiki-t1",
+					"quote": "520 MHz dual-core Cortex-A7"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": null,
+			"note": "Apple gives no speed, and no source was found."
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "that contain the Apple T1 Chip"
+				}
+			]
+		}
+	}
+}

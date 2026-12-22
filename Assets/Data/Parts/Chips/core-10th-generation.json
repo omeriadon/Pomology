@@ -4,6 +4,7 @@
 	"id": "core-10th-generation",
 	"type": "chip",
 	"name": "Intel Core (10th gen)",
+	"predecessor": "core-9th-generation",
 	"summary": "Intel's tenth-gen Core processors in the MacBook Air (2020), MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) and iMac (Retina 5K, 27-inch, 2020), with two to eight cores.",
 	"sources": {
 		"apple-macbook-air-2020": {
@@ -23,6 +24,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111913",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-ice-lake": {
+			"title": "Ice Lake (microprocessor)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-comet-lake": {
+			"title": "Comet Lake",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Comet_Lake",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {},
@@ -37,6 +50,34 @@
 						{
 							"source": "apple-macbook-air-2020",
 							"quote": "1.1GHz dual-core Intel Core i3"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-2020",
+							"quote": "1.1GHz dual-core Intel Core i3"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-2020",
+							"quote": "Processor 1.1GHz dual-core Intel Core i3, Turbo Boost up to 3.2GHz, with 4MB L3 cache"
+						}
+					]
+				},
+				"process": {
+					"value": "10 nm",
+					"note": "Intel's Ice Lake design, used in the 2020 MacBook Air and 13-inch MacBook Pro.",
+					"evidence": [
+						{
+							"source": "wikipedia-ice-lake",
+							"quote": "Technology node Intel 10 nm+"
 						}
 					]
 				}
@@ -54,6 +95,34 @@
 							"quote": "2.0GHz quad-core 10th-generation Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2020-four",
+							"quote": "2.0GHz quad-core 10th-generation Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-2020-four",
+							"quote": "Processor 2.0GHz quad‑core 10th‑generation Intel Core i5, Turbo Boost up to 3.8GHz, with 6MB shared L3 cache"
+						}
+					]
+				},
+				"process": {
+					"value": "10 nm",
+					"note": "Intel's Ice Lake design, used in the 2020 MacBook Air and 13-inch MacBook Pro.",
+					"evidence": [
+						{
+							"source": "wikipedia-ice-lake",
+							"quote": "Technology node Intel 10 nm+"
+						}
+					]
 				}
 			}
 		},
@@ -67,6 +136,34 @@
 						{
 							"source": "apple-imac-27-2020",
 							"quote": "3.1GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.5GHz"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.1,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.1GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.5GHz"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.5,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.1GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.5GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "14 nm",
+					"note": "Intel's Comet Lake design, used in the 2020 iMac.",
+					"evidence": [
+						{
+							"source": "wikipedia-comet-lake",
+							"quote": "Technology node Intel 14 nm++"
 						}
 					]
 				}
@@ -84,6 +181,34 @@
 							"quote": "3.3GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.8GHz"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.3,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.3GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.8GHz"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.3GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.8GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "14 nm",
+					"note": "Intel's Comet Lake design, used in the 2020 iMac.",
+					"evidence": [
+						{
+							"source": "wikipedia-comet-lake",
+							"quote": "Technology node Intel 14 nm++"
+						}
+					]
 				}
 			}
 		},
@@ -97,6 +222,34 @@
 						{
 							"source": "apple-imac-27-2020",
 							"quote": "3.8GHz 8‑core 10th-generation Intel Core i7, Turbo Boost up to 5.0GHz"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.8GHz 8‑core 10th-generation Intel Core i7, Turbo Boost up to 5.0GHz"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 5.0,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.8GHz 8‑core 10th-generation Intel Core i7, Turbo Boost up to 5.0GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "14 nm",
+					"note": "Intel's Comet Lake design, used in the 2020 iMac.",
+					"evidence": [
+						{
+							"source": "wikipedia-comet-lake",
+							"quote": "Technology node Intel 14 nm++"
 						}
 					]
 				}

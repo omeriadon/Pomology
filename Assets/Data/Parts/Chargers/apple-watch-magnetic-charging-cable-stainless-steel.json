@@ -1,0 +1,71 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charging-cable-stainless-steel",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charging Cable (stainless steel)",
+	"summary": "The original Apple Watch cable with a stainless steel puck, sold in several lengths under one model number.",
+	"sources": {
+		"apple-support": {
+			"title": "Identify authentic and certified Apple Watch chargers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118474",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magnetic Charging Cable (1m) [Stainless] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charging%20Cable%20%281m%29%20%5BStainless%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "Apple Watch Magnetic Charging Cable (2 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150718054831/http://www.apple.com:80/shop/product/MJVX2AM/A/apple-watch-magnetic-charging-cable-2m?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "No source gives the day it was released."
+		},
+		"productPrice": {
+			"value": {
+				"USD": 39
+			},
+			"note": "US price on Apple's store in July 2015, from an archived copy; no Australian price found. It is for the 2 m length.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "Apple Watch Magnetic Charging Cable (2 m) $39.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1570"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1570\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Magnetic Charging Cable"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charging Cable (stainless steel)/Product"
+		}
+	]
+}
