@@ -97,7 +97,9 @@ nonisolated enum CatalogueIndexer {
 				+ catalogue.parts(in: PartEntity.indexedKinds).compactMap(\.imageAsset)
 				+ catalogue.systems.compactMap(\.icon.asset)
 				+ catalogue.events.compactMap(\.invite?.asset)
+				+ catalogue.events.compactMap(\.icon?.asset)
 				+ catalogue.confirmedEvents.compactMap(\.invite?.asset)
+				+ catalogue.confirmedEvents.compactMap(\.icon?.asset)
 		)
 
 		await batch("devices", catalogue.devices.map(DeviceEntity.init))

@@ -118,6 +118,21 @@
 			],
 			"additionalProperties": false
 		},
+		"icon": {
+			"description": "A square crop of the event's Apple logo or emblem from its invitation artwork, shown in a circle.",
+			"type": "object",
+			"properties": {
+				"asset": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The asset name, such as Events/Icons/event-2017-09-13."
+				}
+			},
+			"required": [
+				"asset"
+			],
+			"additionalProperties": false
+		},
 		"watch": {
 			"description": "Apple's own upload of the presentation. Each link is on Apple's channel or in Apple's Apple Events listing, so the page is its own evidence. Leave out a service Apple has no upload on.",
 			"type": "object",

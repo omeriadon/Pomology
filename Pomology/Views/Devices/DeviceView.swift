@@ -9,6 +9,7 @@ struct DeviceView: View {
 		let id: String
 		let title: String
 		let symbol: String
+		var isCustomSymbol = false
 	}
 
 	@Environment(\.catalogue) private var catalogue
@@ -151,8 +152,14 @@ struct DeviceView: View {
 		if !catalogue.wallpapers(for: shown).isEmpty {
 			result.append(Section(id: "wallpapers", title: "Wallpapers", symbol: "photo.on.rectangle.angled"))
 		}
-		if shown.notes != nil || shown.wikipedia != nil {
-			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
+		if let event = catalogue.event(for: shown) {
+			let isKeynote = event.format == .keynote
+			result.append(Section(
+				id: "event",
+				title: isKeynote ? "Apple Event" : "Press Release",
+				symbol: isKeynote ? AppTab.eventsSymbol : "newspaper",
+				isCustomSymbol: isKeynote
+			))
 		}
 		if let more = catalogue.sections.first(where: { $0.id == "more" }),
 		   visibleRows.contains(where: { $0.property.section == "more" })
@@ -257,14 +264,15 @@ private struct DevicePageSection: View {
 			case "wallpapers":
 				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
 					.devicePageColumn(alignment: .leading)
+			case "event":
+				if let event = catalogue.event(for: shown) {
+					LaunchEventCard(event: event)
+						.devicePageColumn(alignment: .leading)
+				}
 			case "model":
 				ModelViewerCard(device: shown, variants: catalogue.variants(of: shown))
 					.id(shown.id)
 					.devicePageColumn(alignment: .leading)
-			case "about":
-				titled {
-					DevicePageAbout(shown: shown)
-				}
 			case "design":
 				titled {
 					let allRows = catalogue.rows(for: shown)
@@ -398,28 +406,6 @@ private struct DevicePageHeader: View {
 			// The status tag opens their history, so these dates and the service status don't repeat here.
 			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) }, filtersByVisibility: false)
 				.devicePageColumn(alignment: .center)
-		}
-	}
-}
-
-private struct DevicePageAbout: View {
-	let shown: Device
-
-	var body: some View {
-		VStack(alignment: .leading, spacing: 16) {
-			if let notes = shown.notes {
-				Text(notes).fontDesign(.serif)
-			}
-			if let wikipedia = shown.wikipedia {
-				Text(wikipedia.text)
-					.fontDesign(.serif)
-					.lineSpacing(4)
-					.textSelection(.enabled)
-				// Wikipedia's licence asks for credit and a link to the licence.
-				Text("From [Wikipedia](\(wikipedia.revision.absoluteString)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)")
-					.font(.caption)
-					.foregroundStyle(.secondary)
-			}
 		}
 	}
 }

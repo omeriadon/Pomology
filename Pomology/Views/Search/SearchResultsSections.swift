@@ -118,8 +118,10 @@ struct SearchResultsSections: View {
 	}
 
 	private func eventRow(_ event: SearchEvent) -> some View {
-		row(.event(event.id), title: event.title, detail: event.dateText) {
-			Image(AppTab.eventsSymbol)
+		RouteLink(route: .event(event.id)) {
+			HubRow(title: event.title, detail: event.dateText) { side in
+				EventIcon(asset: event.iconAsset, size: side)
+			}
 		}
 	}
 

@@ -5,12 +5,14 @@ nonisolated struct SearchEvent: Identifiable, Hashable, Sendable {
 	let id: String
 	let title: String
 	let dateText: String
+	let iconAsset: String?
 
 	init(_ event: PastEvent) {
 		id = event.id
 		title = event.title
 		let day = CatalogueDates.title(event.day)
 		dateText = [event.name?.value.string, day].compactMap(\.self).joined(separator: " · ")
+		iconAsset = event.icon?.asset
 	}
 
 	init(_ event: ConfirmedEvent) {
@@ -18,12 +20,14 @@ nonisolated struct SearchEvent: Identifiable, Hashable, Sendable {
 		title = event.title
 		let day = CatalogueDates.title(event.day)
 		dateText = [event.name?.value.string, day].compactMap(\.self).joined(separator: " · ")
+		iconAsset = event.icon?.asset
 	}
 
 	init(_ event: UpcomingEvent) {
 		id = event.id
 		title = event.title
 		dateText = CatalogueDates.title(event.date)
+		iconAsset = nil
 	}
 }
 

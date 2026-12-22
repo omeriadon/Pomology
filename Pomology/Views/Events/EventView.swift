@@ -113,6 +113,8 @@ private struct EventHeader: View {
 						SystemIcon(system: system, size: systems.count == 1 ? 200 : 96)
 					}
 				}
+			} else if event.icon != nil {
+				EventIcon(event: event, size: 150, quality: .large)
 			} else {
 				Image(AppTab.eventsSymbol)
 					.font(.system(size: 130))

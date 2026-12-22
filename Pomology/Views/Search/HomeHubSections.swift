@@ -56,8 +56,8 @@ struct HomeHubSections: View {
 		if let event = content.latestEvent {
 			Section("Latest Event") {
 				RouteLink(route: .event(event.id)) {
-					HubRow(title: event.title, detail: eventDayTitle(event.day)) { _ in
-						Image(AppTab.eventsSymbol)
+					HubRow(title: event.title, detail: eventDayTitle(event.day)) { side in
+						EventIcon(event: event, size: side)
 					}
 				}
 			}
@@ -146,7 +146,7 @@ private struct HomeThrowbackArt: View {
 		switch item.art {
 			case let .device(device): DeviceArt(device: device)
 			case let .system(system): SystemIcon(system: system, size: size)
-			case .event: Image(AppTab.eventsSymbol)
+			case let .event(event): EventIcon(event: event, size: size)
 			case let .beta(timeline):
 				if let system = catalogue.system(timeline.systemID) {
 					SystemIcon(system: system, size: size)

@@ -43,6 +43,7 @@ nonisolated struct SpecVisibility: Equatable, Sendable {
 		"wirelessChip",
 		"ultraWidebandChip",
 		"macro",
+		"lidar",
 	]
 
 	static func isAlwaysHidden(_ property: Property) -> Bool {
