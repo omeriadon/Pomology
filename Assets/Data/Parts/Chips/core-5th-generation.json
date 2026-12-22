@@ -1,0 +1,169 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-5th-generation",
+	"type": "chip",
+	"name": "Intel Core (5th gen)",
+	"summary": "Intel's fifth-gen Core processors.",
+	"sources": {
+		"apple-macbook-air-11-inch-early-2015": {
+			"title": "MacBook Air (11-inch, Early 2015) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112441",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-air-13-inch-2017": {
+			"title": "MacBook Air (13-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111924",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-early-2015": {
+			"title": "MacBook Pro (Retina, 13-inch, Early 2015) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111959",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-21-5-inch-late-2015": {
+			"title": "iMac (21.5-inch, Late 2015) - Technical Specification",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112036",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-21-5-inch-retina-4k-late-2015": {
+			"title": "iMac (Retina 4K, 21.5-inch, Late 2015) - Technical Specification",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112034",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-12-inch-early-2015": {
+			"title": "MacBook (Retina, 12-inch, Early 2015) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP712?locale=en_AU",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-6ghz-dual-core-i5",
+			"name": "1.6GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-early-2015",
+							"quote": "1.6GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-8ghz-dual-core-i5",
+			"name": "1.8GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-2017",
+							"quote": "1.8GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-7ghz-dual-core-i5",
+			"name": "2.7GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-early-2015",
+							"quote": "2.7GHz dual-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-9ghz-dual-core-i5",
+			"name": "2.9GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-early-2015",
+							"quote": "2.9GHz dual-core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-quad-core-i5",
+			"name": "2.8GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2015",
+							"quote": "2.8GHz quad‑core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-1ghz-quad-core-i5",
+			"name": "3.1GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-retina-4k-late-2015",
+							"quote": "3.1GHz quad-core Intel Core i5 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-1ghz-dual-core-m",
+			"name": "1.1GHz dual-core Intel Core M",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-early-2015",
+							"quote": "1.1GHz dual-core Intel Core M processor"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-2ghz-dual-core-m",
+			"name": "1.2GHz dual-core Intel Core M",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-12-inch-early-2015",
+							"quote": "1.2GHz dual-core Intel Core M processor"
+						}
+					]
+				}
+			}
+		}
+	]
+}

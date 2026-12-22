@@ -1,0 +1,292 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-4th-generation",
+	"type": "chip",
+	"name": "Intel Core (4th gen)",
+	"summary": "Intel's fourth-gen Core processors.",
+	"sources": {
+		"apple-mac-mini-late-2014": {
+			"title": "Mac mini (Late 2014) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111931",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-air-11-inch-mid-2013": {
+			"title": "MacBook Air (11-inch, Mid 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112437",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-mid-2015": {
+			"title": "MacBook Pro (Retina, 15-inch, Mid 2015) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111955",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-late-2013": {
+			"title": "MacBook Pro (Retina, 15-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111971",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-late-2013": {
+			"title": "MacBook Pro (Retina, 13-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111946",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-21-5-inch-late-2013": {
+			"title": "iMac (21.5-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111967",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-27-inch-late-2013": {
+			"title": "iMac (27-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111970",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-27-inch-retina-5k-late-2014": {
+			"title": "iMac (Retina 5K, 27-inch, Late 2014) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112436",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-27-inch-retina-5k-mid-2015": {
+			"title": "iMac (Retina 5K, 27-inch, Mid 2015) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112434",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-4ghz-dual-core-i5",
+			"name": "1.4GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "1.4GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-6ghz-dual-core-i5",
+			"name": "2.6GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.6GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-8ghz-dual-core-i5",
+			"name": "2.8GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.8GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-3ghz-dual-core-i5",
+			"name": "1.3GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-mid-2013",
+							"quote": "1.3GHz dual-core Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-2ghz-quad-core-i7",
+			"name": "2.2GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "2.2GHz quad-core Intel Core i7 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-5ghz-quad-core-i7",
+			"name": "2.5GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "2.5GHz quad-core Intel Core i7 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-0ghz-quad-core-i7",
+			"name": "2.0GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "2.0GHz quad-core Intel Core i7 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-quad-core-i7",
+			"name": "2.3GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "2.3GHz quad-core Intel Core i7 (Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-4ghz-dual-core-i5",
+			"name": "2.4GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2013",
+							"quote": "2.4GHz dual-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-7ghz-quad-core-i5",
+			"name": "2.7GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.7GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-9ghz-quad-core-i5",
+			"name": "2.9GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.9GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-2ghz-quad-core-i5",
+			"name": "3.2GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.2GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-4ghz-quad-core-i5",
+			"name": "3.4GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.4GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-5ghz-quad-core-i5",
+			"name": "3.5GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-late-2014",
+							"quote": "3.5GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-3ghz-quad-core-i5",
+			"name": "3.3GHz quad-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-mid-2015",
+							"quote": "3.3GHz quad-core Intel Core i5 processo"
+						}
+					]
+				}
+			}
+		}
+	]
+}

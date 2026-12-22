@@ -1,0 +1,831 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-pro-13-inch-late-2013",
+	"category": "mac",
+	"name": "MacBook Pro (Retina, 13-inch, Late 2013)",
+	"line": "macbook-pro",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/MacBook Pro (Retina, 13-inch, Late 2013)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "MacBook Pro (Retina, 13-inch, Late 2013) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111946",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "MacBook Pro with Retina Display Updated",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2013/10/23MacBook-Pro-with-Retina-Display-Updated-with-Latest-Processors-Faster-Graphics-Longer-Battery-Life/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your MacBook Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108052",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (MacBook Pro)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-price": {
+			"title": "All MSRP MacBook Pro Prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Fourth-gen Intel Core processors"
+		},
+		{
+			"symbol": "bolt",
+			"text": "Thunderbolt 2"
+		},
+		{
+			"symbol": "scalemass",
+			"text": "Thinner and lighter"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2013-10-23",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "23 October 2013"
+				}
+			]
+		},
+		"released": {
+			"value": "2013-10-23",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "23 October 2013"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2014-07-29",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2014-07-29"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "MacBook Pro (Retina, 13-inch, Late 2013)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1599
+			},
+			"evidence": [
+				{
+					"source": "everymac-price",
+					"quote": "A$1599"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook Pro (Retina, 13-inch, Late 2013)"
+				}
+			]
+		},
+		"height": {
+			"value": 18.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 0.71 inch (1.8 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 314.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 12.35 inches (31.4 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 219.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 8.62 inches (21.9 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1570,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 3.46 pounds (1.57 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Full-size backlit keyboard"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": false,
+			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dual microphones"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-4th-generation",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2.4GHz dual-core Intel Core i5 processo"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours iTunes movie playback"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 9,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Up to 9 hours wireless web"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 71.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "71.8-watt-hour"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 2 ports (up to 20 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Retina display: 13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 resolution at 227 pixels per inch with support for millions of colors"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "4K at 30 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for 3840-by-2160 resolution at 30Hz"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 2 ports (up to 20 Gbps)"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 2 ports (up to 20 Gbps)"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple’s list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 3 ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "4K at 30 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for 3840-by-2160 resolution at 30Hz"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe 2 power port"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Headphone port"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [],
+			"note": "Apple lists the ports and no Ethernet port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 2 ports (up to 20 Gbps)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.9",
+			"note": "The macOS release current when this Mac went on sale.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 11",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "macOS Big Sur"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBookPro11,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "MacBookPro11,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1502"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1502"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal)"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						2560,
+						1600
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 227,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2560-by-1600"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple published no brightness figure for this Mac."
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Retina display"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.9,
+					"note": "Apple gives only the 720p resolution; 1280 × 720 pixels is 0.9 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "2-4ghz-dual-core-i5",
+			"name": "2.4GHz dual-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						4,
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4GB of 1600MHz DDR3L onboard memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 1600MHz DDR3L onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Up to 16GB memory upgrade"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						128,
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128GB"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "256GB"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 1TB flash storage."
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1599
+					},
+					"evidence": [
+						{
+							"source": "everymac-price",
+							"quote": "A$1599"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe 2 Power Adapter with"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe 2 Power Adapter with"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-6ghz-dual-core-i5",
+			"name": "2.6GHz dual-core Intel Core i5",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 1600MHz DDR3L onboard memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Up to 16GB memory upgrade"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						512
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to 1TB flash storage."
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2199
+					},
+					"evidence": [
+						{
+							"source": "everymac-price",
+							"quote": "A$2199"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe 2 Power Adapter with"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe 2 Power Adapter with"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Highly recyclable aluminum enclosure"
+				}
+			]
+		}
+	],
+	"predecessor": "macbook-pro-13-inch-early-2013"
+}

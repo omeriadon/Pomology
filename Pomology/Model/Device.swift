@@ -156,6 +156,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case (.ipad, "air"): "iPad Air"
 			case (.ipad, "pro"): "iPad Pro"
 			case (.ipad, "mini"): "iPad mini"
+			case (.mac, "macbook"): "MacBook"
 			case (.mac, "macbook-air"): "MacBook Air"
 			case (.mac, "macbook-pro"): "MacBook Pro"
 			case (.mac, "macbook-neo"): "MacBook Neo"
@@ -193,7 +194,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 		switch self {
 			case .iphone: ["standard", "mini", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
 			case .ipad: ["pro", "air", "standard", "mini"]
-			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "imac", "mac-mini", "mac-studio", "mac-pro"]
+			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "macbook", "imac", "mac-mini", "mac-studio", "mac-pro"]
 			case .watch: ["series", "ultra", "se"]
 			case .vision: ["standard"]
 			case .airpods: ["standard", "pro", "max"]

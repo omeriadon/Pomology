@@ -1,0 +1,112 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-duo",
+	"type": "chip",
+	"name": "Intel Core Duo",
+	"summary": "Intel's Core Solo and Core Duo processors.",
+	"sources": {
+		"apple-mac-mini-late-2006": {
+			"title": "Mac mini (Late 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112468",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-15-inch-early-2006": {
+			"title": "MacBook Pro (original) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112481",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-17-inch-early-2006": {
+			"title": "MacBook Pro (17-inch) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112536",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-early-2006": {
+			"title": "Mac mini (Early 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112456",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "1-66ghz-core-duo",
+			"name": "1.66GHz Intel Core Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2006",
+							"quote": "1.66GHz Intel Core Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-83ghz-core-duo",
+			"name": "1.83GHz Intel Core Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2006",
+							"quote": "1.83GHz Intel Core Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-0ghz-core-duo",
+			"name": "2.0GHz Intel Core Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-early-2006",
+							"quote": "2.0GHz Intel Core Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-16ghz-core-duo",
+			"name": "2.16GHz Intel Core Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-17-inch-early-2006",
+							"quote": "2.16GHz Intel Core Duo"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1-5ghz-core-solo",
+			"name": "1.5GHz Intel Core Solo",
+			"specs": {
+				"cpuCores": {
+					"value": 1,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-early-2006",
+							"quote": "1.5GHz Intel Core Solo"
+						}
+					]
+				}
+			}
+		}
+	]
+}
