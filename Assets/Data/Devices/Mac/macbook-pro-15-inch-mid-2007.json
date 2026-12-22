@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080215083929/http://images.apple.com/macbookpro/images/design_topright20061024.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Mid 2007)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro3,1-15-inch-Mid-2007.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -123,8 +129,8 @@
 			"value": "2007-11-01",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-11-01"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-11-01\""
 				}
 			]
 		},
@@ -998,8 +1004,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-announcement",

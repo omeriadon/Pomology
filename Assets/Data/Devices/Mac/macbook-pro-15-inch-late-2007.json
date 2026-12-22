@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080215083929/http://images.apple.com/macbookpro/images/design_topright20061024.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Late 2007)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro3,1-15-inch-Late-2007.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -98,11 +104,11 @@
 	"specs": {
 		"announced": {
 			"value": "2007-11-01",
-			"note": "US date; Apple’s Australian announcement isn’t online.",
+			"note": "The US date it went on sale, from AppleDB. No announcement from Apple was found.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-11-01"
+					"source": "appledb-data",
+					"quote": "\"released\":\"2007-11-01\""
 				}
 			]
 		},
@@ -110,8 +116,8 @@
 			"value": "2007-11-01",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-11-01"
+					"source": "appledb-data",
+					"quote": "\"released\":\"2007-11-01\""
 				}
 			]
 		},
@@ -120,8 +126,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 26 February 2008.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2008-02-26"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2008-02-26\""
 				}
 			]
 		},
@@ -986,8 +992,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-announcement-mid-2007",

@@ -77,6 +77,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20131102000849/https://manuals.info.apple.com/MANUALS/0/MA913/en_US/iMac_Early2009_UG.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (20-inch, Early 2009)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac9,1-20-inch-Early-2009.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -114,8 +120,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 20 October 2009.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2009-10-20"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2009-10-20\""
 				}
 			]
 		},
@@ -848,8 +854,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

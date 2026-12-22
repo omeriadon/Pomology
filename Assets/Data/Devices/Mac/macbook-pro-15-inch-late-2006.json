@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080215083929/http://images.apple.com/macbookpro/images/design_topright20061024.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Late 2006)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro2,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -120,8 +126,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2007.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-06-05"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-06-05\""
 				}
 			]
 		},
@@ -974,8 +980,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-announcement",

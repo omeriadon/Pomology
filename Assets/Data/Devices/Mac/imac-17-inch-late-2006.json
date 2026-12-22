@@ -51,7 +51,7 @@
 		"appledb-os": {
 			"title": "macOS 10.7.5",
 			"publisher": "AppleDB",
-			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/11x%20-%2010.7.x/11G1120.json",
+			"url": "https://raw.githubusercontent.com/littlebyteorg/appledb/main/osFiles/macOS/11x%20-%2010.7.x/11G1120.json",
 			"checked": "2026-12-22"
 		},
 		"apple-intelligence": {
@@ -82,6 +82,18 @@
 			"title": "iMac User’s Guide (early 2006) (archived Apple PDF)",
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20131101122034/https://manuals.info.apple.com/MANUALS/0/MA137/en_US/iMac_Early2006_UG.pdf",
+			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (17-inch, Late 2006, Dedicated Graphics)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac5,1-17-inch.json",
+			"checked": "2026-12-23"
+		},
+		"appledb-data-2": {
+			"title": "iMac (17-inch, Late 2006, Integrated Graphics)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac5,2.json",
 			"checked": "2026-12-23"
 		}
 	},
@@ -120,8 +132,8 @@
 			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 7 August 2007.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-08-07"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-08-07\""
 				}
 			]
 		},
@@ -446,7 +458,7 @@
 			"evidence": [
 				{
 					"source": "appledb-os",
-					"quote": "iMac5,2,iMac5,1"
+					"quote": "\"iMac5,1-17-inch\""
 				}
 			]
 		},
@@ -454,8 +466,12 @@
 			"value": "iMac5,2,iMac5,1",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "iMac5,2,iMac5,1"
+					"source": "appledb-data",
+					"quote": "\"identifier\":[\"iMac5,1\"]"
+				},
+				{
+					"source": "appledb-data-2",
+					"quote": "\"identifier\":[\"iMac5,2\"]"
 				}
 			]
 		},
@@ -916,8 +932,8 @@
 			"back": "Polycarbonate",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "White"
+					"source": "appledb-data",
+					"quote": "\"name\":\"White\""
 				},
 				{
 					"source": "everymac-specs",

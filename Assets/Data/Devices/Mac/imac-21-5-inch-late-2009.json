@@ -77,6 +77,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (21.5-inch, Late 2009)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac10,1-21.5-inch.json",
+			"checked": "2026-12-23"
+		},
+		"everymac-dates": {
+			"title": "iMac (21.5-inch, Late 2009) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-2-duo-3.06-21-inch-aluminum-late-2009-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -122,8 +134,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 27 July 2010.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2010-07-27"
+					"source": "everymac-dates",
+					"quote": "Discontinued Date: July 27, 2010"
 				}
 			]
 		},
@@ -869,8 +881,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

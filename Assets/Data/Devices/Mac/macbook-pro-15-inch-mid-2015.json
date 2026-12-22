@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130213155914/http://images.apple.com/macbook-pro/specs-retina/images/ports_hero_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 15-inch, Mid 2015, Integrated graphics)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro11,4.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -126,12 +132,16 @@
 			]
 		},
 		"discontinued": {
-			"value": "2016-10-28",
-			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 27 October 2016.",
+			"value": "2018-07-12",
+			"note": "Apple kept selling it after a newer model arrived.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2016-10-27"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2018-07-12\""
+				},
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: July 12, 2018"
 				}
 			]
 		},
@@ -1058,8 +1068,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

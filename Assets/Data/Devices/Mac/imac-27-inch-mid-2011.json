@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20131008034214/https://manuals.info.apple.com/MANUALS/1000/MA1574/en_US/imac_mid2011_ug.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (27-inch, Mid 2011)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac12,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -136,8 +142,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 23 October 2012.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2012-10-23"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2012-10-23\""
 				}
 			]
 		},
@@ -999,8 +1005,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

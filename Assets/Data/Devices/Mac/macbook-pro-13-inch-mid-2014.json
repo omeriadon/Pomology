@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20190320164131/https://manuals.info.apple.com/MANUALS/1000/MA1663/en_US/macbook_pro_retina-13-inch-late-2013_qs.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 13-inch, Mid 2014)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro11,1-Mid-2014.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -126,8 +132,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 9 March 2015.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2015-03-09"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2015-03-09\""
 				}
 			]
 		},
@@ -1042,8 +1048,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

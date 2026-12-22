@@ -77,6 +77,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20140308141416/https://manuals.info.apple.com/MANUALS/0/MA273/en_US/iMac_Intel-based_Mid2007_UserGuide.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (20-inch, Mid 2007)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac7,1-20-inch.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -122,8 +128,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 28 April 2008.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2008-04-28"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2008-04-28\""
 				}
 			]
 		},
@@ -957,8 +963,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "everymac-specs",

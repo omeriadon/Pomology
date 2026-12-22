@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20091002184837/http://images.apple.com/macbookpro/images/features_io17_20090608.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (17-inch, Mid 2009)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro5,2-Mid-2009.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -119,8 +125,8 @@
 			"value": "2010-04-13",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2010-04-13"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2010-04-13\""
 				}
 			]
 		},
@@ -895,8 +901,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

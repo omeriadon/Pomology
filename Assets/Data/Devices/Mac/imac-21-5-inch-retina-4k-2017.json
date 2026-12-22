@@ -83,6 +83,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-3.0-21-inch-aluminum-retina-4k-mid-2017-specs.html",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (Retina 4K, 21.5-inch, 2017)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac18,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -123,8 +129,8 @@
 			"value": "2019-03-19",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2019-03-19"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2019-03-19\""
 				}
 			]
 		},
@@ -967,8 +973,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

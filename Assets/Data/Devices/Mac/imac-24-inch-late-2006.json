@@ -71,6 +71,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-2-duo-2.16-24-inch-specs.html",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (24-inch, Late 2006)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac6,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -112,8 +118,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 7 August 2007.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-08-07"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-08-07\""
 				}
 			]
 		},
@@ -762,8 +768,8 @@
 			"back": "Polycarbonate",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "White"
+					"source": "appledb-data",
+					"quote": "\"name\":\"White\""
 				},
 				{
 					"source": "everymac-specs",

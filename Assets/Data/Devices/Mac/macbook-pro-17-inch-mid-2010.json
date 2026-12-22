@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20100520000357/http://images.apple.com/macbookpro/images/features_io17_20100509.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (17-inch, Mid 2010)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro6,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -120,8 +126,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 24 February 2011.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-02-24"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2011-02-24\""
 				}
 			]
 		},
@@ -902,8 +908,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

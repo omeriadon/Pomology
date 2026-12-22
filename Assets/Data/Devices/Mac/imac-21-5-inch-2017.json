@@ -77,6 +77,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-2.3-21-inch-aluminum-mid-2017-specs.html",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (21.5-inch, 2017)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac18,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -113,8 +119,8 @@
 			"value": "2021-10-30",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2021-10-30"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2021-10-30\""
 				}
 			]
 		},
@@ -795,8 +801,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "everymac-specs",

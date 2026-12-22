@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130213155914/http://images.apple.com/macbook-pro/specs-retina/images/ports_hero_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 15-inch, Mid 2014, Integrated graphics)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro11,2-Mid-2014.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -125,8 +131,8 @@
 			"value": "2015-05-19",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2015-05-19"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2015-05-19\""
 				}
 			]
 		},
@@ -1040,8 +1046,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

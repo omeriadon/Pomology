@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20170705054006/https://manuals.info.apple.com/MANUALS/1000/MA1689/en_US/imac_5k_27_inch_late2014_qs.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (27-inch, Late 2013)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac14,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -128,12 +134,16 @@
 			]
 		},
 		"discontinued": {
-			"value": "2014-10-17",
-			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 16 October 2014.",
+			"value": "2015-10-13",
+			"note": "Apple kept selling it after a newer model arrived.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2014-10-16"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2015-10-13\""
+				},
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: October 13, 2015"
 				}
 			]
 		},
@@ -979,8 +989,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

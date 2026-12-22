@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130305235602/http://images.apple.com/macbook-pro/specs/images/display_mbp_15_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Early 2011)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro8,2-Early-2011.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -129,8 +135,8 @@
 			"value": "2011-10-24",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-10-24"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2011-10-24\""
 				}
 			]
 		},
@@ -1039,8 +1045,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

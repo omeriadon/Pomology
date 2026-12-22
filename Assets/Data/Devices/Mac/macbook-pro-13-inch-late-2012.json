@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20190320164131/https://manuals.info.apple.com/MANUALS/1000/MA1663/en_US/macbook_pro_retina-13-inch-late-2013_qs.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 13-inch, Late 2012)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro10,2-Late-2012.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -137,12 +143,16 @@
 			]
 		},
 		"discontinued": {
-			"value": "2013-02-14",
-			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 13 February 2013.",
+			"value": "2013-10-23",
+			"note": "Apple kept selling it after a newer model arrived. Australian date. It was 22 October in the US.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2013-02-13"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2013-10-22\""
+				},
+				{
+					"source": "everymac-specs",
+					"quote": "Discontinued Date: October 22, 2013"
 				}
 			]
 		},
@@ -924,8 +934,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

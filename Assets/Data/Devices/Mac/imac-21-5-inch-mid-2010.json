@@ -77,6 +77,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (21.5-inch, Mid 2010)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac11,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -114,8 +120,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 3 May 2011.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-05-03"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2011-05-03\""
 				}
 			]
 		},
@@ -968,8 +974,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

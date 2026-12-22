@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130305235602/http://images.apple.com/macbook-pro/specs/images/display_mbp_15_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Mid 2012)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro9,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -120,8 +126,8 @@
 			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 22 October 2013.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2013-10-22"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2013-10-22\""
 				}
 			]
 		},
@@ -1030,8 +1036,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

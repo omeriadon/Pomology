@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130305235602/http://images.apple.com/macbook-pro/specs/images/display_mbp_15_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Mid 2010)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro6,2.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -130,8 +136,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 24 February 2011.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-02-24"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2011-02-24\""
 				}
 			]
 		},
@@ -1171,8 +1177,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

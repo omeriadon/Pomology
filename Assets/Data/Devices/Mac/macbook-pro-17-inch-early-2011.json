@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20120524235407/http://images.apple.com/macbookpro/images/features_ports_17inch20110224.jpg",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (17-inch, Early 2011)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro8,3-Early-2011.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -123,8 +129,8 @@
 			"value": "2011-10-24",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-10-24"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2011-10-24\""
 				}
 			]
 		},
@@ -900,8 +906,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

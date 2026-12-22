@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201121091104/https://manuals.info.apple.com/MANUALS/1000/MA1728/en_US/imac-21-late2015-quickstart.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (21.5-inch, Mid 2014)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac14,4.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -127,8 +133,8 @@
 			"value": "2015-10-13",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2015-10-13"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2015-10-13\""
 				}
 			]
 		},
@@ -843,8 +849,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

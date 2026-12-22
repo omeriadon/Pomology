@@ -77,6 +77,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130305235601/http://images.apple.com/macbook-pro/specs/images/display_mbp_13_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (13-inch, Late 2011)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro8,1-Late-2011.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -88,11 +94,11 @@
 	"specs": {
 		"announced": {
 			"value": "2011-10-24",
-			"note": "US date; Apple’s Australian announcement isn’t online.",
+			"note": "The US date it went on sale, from AppleDB. No announcement from Apple was found.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-10-24"
+					"source": "appledb-data",
+					"quote": "\"released\":\"2011-10-24\""
 				}
 			]
 		},
@@ -100,8 +106,8 @@
 			"value": "2011-10-24",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2011-10-24"
+					"source": "appledb-data",
+					"quote": "\"released\":\"2011-10-24\""
 				}
 			]
 		},
@@ -110,8 +116,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 11 June 2012.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2012-06-11"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2012-06-11\""
 				}
 			]
 		},
@@ -1003,8 +1009,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

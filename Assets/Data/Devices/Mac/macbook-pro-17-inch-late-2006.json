@@ -71,6 +71,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-22"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (17-inch, Late 2006)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro2,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -108,8 +114,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2007.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-06-05"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-06-05\""
 				}
 			]
 		},
@@ -798,8 +804,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-announcement",

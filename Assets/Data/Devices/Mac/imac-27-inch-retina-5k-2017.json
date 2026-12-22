@@ -89,6 +89,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20210128153843/https://manuals.info.apple.com/MANUALS/1000/MA1855/en_US/imac-5k-27inch-2019-qsg.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (Retina 5K, 27-inch, 2017)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac18,3.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -129,8 +135,8 @@
 			"value": "2019-03-19",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2019-03-19"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2019-03-19\""
 				}
 			]
 		},
@@ -1119,8 +1125,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

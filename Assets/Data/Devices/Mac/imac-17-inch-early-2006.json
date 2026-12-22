@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20131101122034/https://manuals.info.apple.com/MANUALS/0/MA137/en_US/iMac_Early2006_UG.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (17-inch, Early 2006)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac4,1-17-inch.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -130,8 +136,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 6 September 2006.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2006-09-06"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2006-09-06\""
 				}
 			]
 		},
@@ -799,8 +805,8 @@
 			"back": "Polycarbonate",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "White"
+					"source": "appledb-data",
+					"quote": "\"name\":\"White\""
 				},
 				{
 					"source": "everymac-enclosure",

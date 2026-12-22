@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20190320164131/https://manuals.info.apple.com/MANUALS/1000/MA1663/en_US/macbook_pro_retina-13-inch-late-2013_qs.pdf",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 13-inch, Late 2013)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro11,1-Late-2013.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -139,8 +145,8 @@
 			"value": "2014-07-29",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2014-07-29"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2014-07-29\""
 				}
 			]
 		},
@@ -1066,8 +1072,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",

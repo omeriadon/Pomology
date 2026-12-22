@@ -71,6 +71,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-2-duo-2.8-24-inch-aluminum-early-2008-penryn-specs.html",
 			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (24-inch, Early 2008)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac8,1-24-inch.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -112,8 +118,8 @@
 			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 3 March 2009.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2009-03-03"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2009-03-03\""
 				}
 			]
 		},
@@ -846,8 +852,8 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "everymac-specs",
