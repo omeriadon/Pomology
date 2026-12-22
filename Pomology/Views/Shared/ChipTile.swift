@@ -4,6 +4,8 @@ import SwiftUI
 struct ChipTile: View {
 	let chip: ChipName
 	let height: CGFloat
+	/// For `ChipBadge`: no logo, so the name fills the tile.
+	var isBadge = false
 
 	private var width: CGFloat { height * chip.aspectRatio }
 
@@ -78,15 +80,15 @@ struct ChipTile: View {
 
 	private func label(_ context: GraphicsContext, _ rect: CGRect, _ palette: ChipPalette) {
 		let small = height < 64
-		let hasTier = chip.tier != nil && height >= 36
+		let hasTier = chip.tier != nil && (isBadge || height >= 36)
 		let caption = hasTier || (!small && chip.caption != nil) ? chip.caption?.uppercased() : nil
 		let isLong = chip.title.count > 5
 		// Cap heights as a share of the tile, made bigger where the tile is small.
-		let nameCap: CGFloat = isLong ? 0.12 : small ? (hasTier ? 0.235 : 0.25) : 0.19
-		let tierCap: CGFloat = small ? 0.15 : 0.10
+		let nameCap: CGFloat = isBadge ? (hasTier ? 0.31 : 0.34) : isLong ? 0.12 : small ? (hasTier ? 0.235 : 0.25) : 0.19
+		let tierCap: CGFloat = isBadge ? 0.17 : small ? 0.15 : 0.10
 		let capRatio: CGFloat = 0.705
 		var nameSize = height * nameCap / capRatio
-		let showsLogo = chip.style == .apple && !isLong
+		let showsLogo = chip.style == .apple && !isLong && !isBadge
 
 		func measured(_ size: CGFloat) -> (name: GraphicsContext.ResolvedText, logo: GraphicsContext.ResolvedText?, nameWidth: CGFloat, logoWidth: CGFloat, gap: CGFloat) {
 			let unlimited = CGSize(width: 10000, height: 10000)
@@ -139,7 +141,7 @@ struct ChipTile: View {
 			startPoint: CGPoint(x: rect.midX - tierWidth / 2, y: 0),
 			endPoint: CGPoint(x: rect.midX + tierWidth / 2, y: 0)
 		)
-		let tierBaseline = baseline + rect.height * (small ? 0.23 : 0.16)
+		let tierBaseline = baseline + rect.height * (isBadge ? 0.26 : small ? 0.23 : 0.16)
 		context.draw(text, at: CGPoint(x: rect.midX - tierWidth / 2, y: tierBaseline - text.firstBaseline(in: unlimited)), anchor: .topLeading)
 	}
 }

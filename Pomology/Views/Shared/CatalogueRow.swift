@@ -9,6 +9,8 @@ struct CatalogueRow<Art: View>: View {
 	var isOwned = false
 	var isBookmarked = false
 	var showsChevron = false
+	/// Off for chips, whose tiles have square corners of their own.
+	var roundsArt = true
 	@ViewBuilder let art: (CGFloat) -> Art
 
 	var body: some View {
@@ -19,7 +21,7 @@ struct CatalogueRow<Art: View>: View {
 			// Rounded at the artwork's own edge. Clipping outside the padding only shaves its corners off.
 			art(artSide)
 				.frame(width: artSide, height: artSide)
-				.clipShape(.rect(cornerRadius: artSide * 0.22, style: .continuous))
+				.clipShape(.rect(cornerRadius: roundsArt ? artSide * 0.22 : 0, style: .continuous))
 				.padding(inset)
 			HStack(spacing: 6) {
 				titleText

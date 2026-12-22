@@ -7,6 +7,7 @@ The push notification and Live Activity server for Pomology. It stores device to
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
 | `GET` | `/health` | public | Server status, APNs readiness, and registered token counts. |
+| `GET` | `/privacy` | public | The privacy policy, linked from the app and App Store Connect. Its text is in `Sources/App/PrivacyPolicy.swift`. |
 | `POST` | `/v1/devices/register` | public | Called by the Pomology app to register/update its APNs device token, Live Activity push-to-start token, and subscribed topics. |
 | `DELETE` | `/v1/devices/:deviceId` | public | Removes a device registration. |
 | `POST` | `/v1/activities/register` | public | Called by Pomology on iOS when a Live Activity starts or rotates its update token. |
