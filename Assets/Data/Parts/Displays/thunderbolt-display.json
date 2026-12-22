@@ -1,0 +1,213 @@
+{
+	"$schema": "../../../../Schemas/display.schema.json",
+	"kind": "part",
+	"id": "thunderbolt-display",
+	"type": "display",
+	"name": "Thunderbolt Display",
+	"summary": "A 27-inch 2560 by 1440 display that docks a Mac over one Thunderbolt cable.",
+	"predecessor": "led-cinema-display-27-inch",
+	"sources": {
+		"apple-specs": {
+			"title": "Apple Thunderbolt Display - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112597",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "Apple Thunderbolt Display 27-Inch Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/monitors/apple/thunderbolt/specs/apple-thunderbolt-display-27-inch-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-newsroom": {
+			"title": "Apple Introduces World's First Thunderbolt Display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2011/07/20Apple-Introduces-Worlds-First-Thunderbolt-Display/",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2011-07-21",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "21 July 2011"
+				}
+			]
+		},
+		"productReleased": {
+			"value": null,
+			"note": "Apple said within 60 days, with no day."
+		},
+		"productDiscontinued": {
+			"value": "2016-06-23",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "June 23, 2016"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 1199
+			},
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "recommended retail price (RRP) of AUD$1,199 inc GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 10800,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "23.5 pounds (10.8 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 491,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "19.35 inches (49.1 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 650,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "25.7 inches (65 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 207,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8.15 inches (20.7 cm)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1407"
+			],
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "A1407"
+				}
+			]
+		},
+		"productPartNumbers": {
+			"value": [
+				"MC914LL/A"
+			],
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "MC914LL/A"
+				}
+			]
+		},
+		"displaySize": {
+			"value": 27,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "27-inch (diagonal viewable image size)"
+				}
+			]
+		},
+		"displayResolution": {
+			"value": [
+				2560,
+				1440
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2560 by 1440 pixels"
+				}
+			]
+		},
+		"displayPixelDensity": {
+			"value": 109,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "109"
+				}
+			]
+		},
+		"displayBrightness": {
+			"value": 375,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "375 cd/m2"
+				}
+			]
+		},
+		"displayColourGamut": {
+			"value": null,
+			"note": "Apple published no colour gamut."
+		},
+		"displayRefreshRate": {
+			"value": 60,
+			"note": "Apple lists no refresh rate. These LCD panels run at 60 Hz.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "active-matrix liquid crystal display"
+				}
+			]
+		},
+		"displayNanoTexture": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "edge-to-edge glass design"
+				}
+			]
+		},
+		"displayPorts": {
+			"value": [
+				"Thunderbolt",
+				"USB 2.0 ×3",
+				"FireWire 800",
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three powered USB 2.0 ports"
+				}
+			]
+		},
+		"displayHostCharging": {
+			"value": 85,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "up to 85W"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Displays/Thunderbolt Display/Product"
+		}
+	]
+}
