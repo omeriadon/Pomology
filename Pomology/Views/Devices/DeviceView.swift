@@ -390,8 +390,8 @@ private struct DevicePageSection: View {
 			default:
 				titled {
 					SpecRows(rows: catalogue.rows(for: shown).filter {
-						// The header already says so when it's supported.
-						$0.property.section == section.id && !($0.property.key == "appleIntelligence" && shown.supportsAppleIntelligence)
+						// The header says so when it's supported.
+						$0.property.section == section.id && $0.property.key != "appleIntelligence"
 					})
 				}
 		}
