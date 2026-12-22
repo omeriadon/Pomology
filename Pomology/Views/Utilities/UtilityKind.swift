@@ -2,7 +2,7 @@ import Foundation
 
 /// The small tools in Utilities. Each is backed by the catalogue and nothing else.
 nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
-	case identify, specFinder, specHistory, benchmarks, worksWith, bandFit, watchStudio, chargerCheck, actualSize, sizeCompare, externalDisplays, colourBrowser
+	case identify, specFinder, specHistory, benchmarks, worksWith, bandFit, chargerCheck, actualSize, sizeCompare, externalDisplays, colourBrowser
 
 	var id: Self { self }
 
@@ -14,7 +14,6 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .benchmarks: "Benchmarks"
 			case .worksWith: "Works With"
 			case .bandFit: "Band Fit"
-			case .watchStudio: "Watch Studio"
 			case .chargerCheck: "Charger Check"
 			case .actualSize: "Actual Size"
 			case .sizeCompare: "Size Compare"
@@ -31,7 +30,6 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .benchmarks: "speedometer"
 			case .worksWith: "puzzlepiece.extension"
 			case .bandFit: "applewatch"
-			case .watchStudio: "applewatch.watchface"
 			case .chargerCheck: "bolt.fill"
 			case .actualSize: "ruler"
 			case .sizeCompare: "square.on.square"
@@ -49,7 +47,6 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .benchmarks: "Rank every iPhone, iPad and Mac by its Geekbench score, one version at a time."
 			case .worksWith: "See which Pencils and keyboards fit, or which devices an accessory works with."
 			case .bandFit: "See which bands fit a case size or an Apple Watch."
-			case .watchStudio: "Pair an Apple Watch case and finish with a band."
 			case .chargerCheck: "Find the adapter for the fastest charge, and the wireless options."
 			case .actualSize: "Hold a device's outline up to your screen at true size."
 			case .sizeCompare: "Lay two devices over each other at the same scale."

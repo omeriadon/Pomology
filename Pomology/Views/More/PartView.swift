@@ -142,8 +142,13 @@ private struct PartDetailsSection: View {
 
 	var body: some View {
 		let usedEntries = catalogue.devices(using: part)
+		let connectivity = DeviceConnectivityFeatures(part: part)
+		if connectivity.hasItems {
+			connectivity
+		}
 		if !part.specs.isEmpty {
-			SpecRows(rows: rows(part.specs, prefix: part.id), fallsBackWhenAllHidden: true)
+			let remaining = rows(part.specs, prefix: part.id).filter { !connectivity.shownKeys.contains($0.property.key) }
+			SpecRows(rows: remaining, fallsBackWhenAllHidden: true)
 		}
 		ForEach(part.variants ?? []) { variant in
 			VStack(alignment: .leading, spacing: 6) {

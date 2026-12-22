@@ -129,12 +129,16 @@ struct DeviceView: View {
 			|| (hasDrawing && !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty))
 		let hasCameraVisual = !shown.cameras.isEmpty || DeviceCameraFeatures(device: shown).hasItems
 		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
+		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
+		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
 		let hasPortsVisual = !shown.portItems.isEmpty
 		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
 			let hasVisual = switch section.id {
 				case "design": hasDesignVisual
 				case "cameras": hasCameraVisual
 				case "display": hasDisplayVisual
+				case "connectivity": hasConnectivityVisual
+				case "safety": hasSafetyVisual
 				case "ports": hasPortsVisual
 				default: false
 			}
@@ -321,23 +325,50 @@ private struct DevicePageSection: View {
 						SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "display" && !excluded.contains($0.property.key) })
 					}
 				}
-			case "connectivity", "ports":
+			case "connectivity":
 				titled {
 					let allRows = catalogue.rows(for: shown)
 					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
-					let showsPortsHere = section.id == "ports" || (!hasDedicatedPortsSection && section.id == "connectivity")
 					let hasThunderbolt = (shown.specs["thunderboltPorts"]?.value.number ?? 0) > 0
 					let hasNonThunderboltUSB = (shown.specs["usbCPorts"]?.value.number ?? 0) > 0 || (shown.specs["usbAPorts"]?.value.number ?? 0) > 0
-					let excludedKeys = Set(showsPortsHere
-						? [
+					let features = DeviceConnectivityFeatures(device: shown)
+					let excludedKeys = features.shownKeys
+						.union(!hasDedicatedPortsSection ? [
 							"port", "chargingPort", "thunderboltPorts", "thunderboltVersion",
 							"usbCPorts", "usbAPorts", "hdmi", "hdmiVersion", "hdmiMax",
 							"sdCard", "magSafePort", "headphoneJack", "ethernet",
-						]
-						: []).union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
-					let sectionRows = allRows.filter { $0.property.section == section.id }
+						] : [])
+						.union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
+					let sectionRows = allRows.filter { $0.property.section == "connectivity" && !excludedKeys.contains($0.property.key) }
 					VStack(alignment: .leading, spacing: 18) {
-						if section.id == "ports", !shown.portItems.isEmpty {
+						features
+						SpecRows(rows: sectionRows)
+					}
+				}
+			case "safety":
+				titled {
+					let features = DeviceSafetyFeatures(device: shown)
+					let sectionRows = catalogue.rows(for: shown).filter {
+						$0.property.section == "safety" && !features.shownKeys.contains($0.property.key)
+					}
+					VStack(alignment: .leading, spacing: 18) {
+						features
+						SpecRows(rows: sectionRows)
+					}
+				}
+			case "ports":
+				titled {
+					let allRows = catalogue.rows(for: shown)
+					let hasThunderbolt = (shown.specs["thunderboltPorts"]?.value.number ?? 0) > 0
+					let hasNonThunderboltUSB = (shown.specs["usbCPorts"]?.value.number ?? 0) > 0 || (shown.specs["usbAPorts"]?.value.number ?? 0) > 0
+					let excludedKeys = Set([
+						"port", "chargingPort", "thunderboltPorts", "thunderboltVersion",
+						"usbCPorts", "usbAPorts", "hdmi", "hdmiVersion", "hdmiMax",
+						"sdCard", "magSafePort", "headphoneJack", "ethernet",
+					]).union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
+					let sectionRows = allRows.filter { $0.property.section == "ports" }
+					VStack(alignment: .leading, spacing: 18) {
+						if !shown.portItems.isEmpty {
 							DeviceHardwareDiagram(device: shown)
 						}
 						SpecRows(rows: sectionRows.filter { !excludedKeys.contains($0.property.key) })
