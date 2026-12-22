@@ -66,8 +66,8 @@
 			"value": 6600,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "14.5 lbs (6.6 kg)"
+					"source": "apple-specs",
+					"quote": "Weight: 14.5 pounds (6.6 kg)"
 				}
 			]
 		},
@@ -75,8 +75,8 @@
 			"value": 410,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "16.1 x 18.5 x 6.8"
+					"source": "apple-specs",
+					"quote": "Height: 16.1 inches (41 cm)"
 				}
 			]
 		},
@@ -84,8 +84,8 @@
 			"value": 471,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "16.1 x 18.5 x 6.8"
+					"source": "apple-specs",
+					"quote": "Width: 18.5 inches (47.1 cm)"
 				}
 			]
 		},
@@ -93,8 +93,8 @@
 			"value": 174,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "16.1 x 18.5 x 6.8"
+					"source": "apple-specs",
+					"quote": "Depth: 6.8 inches (17.4 cm)"
 				}
 			]
 		},
@@ -164,14 +164,8 @@
 			"note": "Apple published no colour gamut."
 		},
 		"displayRefreshRate": {
-			"value": 60,
-			"note": "Apple lists no refresh rate. These LCD panels run at 60 Hz.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "active-matrix liquid crystal display"
-				}
-			]
+			"value": null,
+			"note": "Apple's page gives no refresh rate."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -196,8 +190,32 @@
 			]
 		},
 		"displayHostCharging": {
-			"value": null,
-			"note": "It doesn't charge a computer: it connects over DVI, FireWire and USB."
+			"value": 0,
+			"note": "It doesn't charge a computer: it connects over DVI, FireWire and USB.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two-port, self-powered USB 2.0 hub, two FireWire 400 ports"
+				}
+			]
+		},
+		"displayType": {
+			"value": "LCD",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thin film transistor (TFT) active-matrix liquid crystal display (AMLCD)"
+				}
+			]
+		},
+		"displayContrast": {
+			"value": "400:1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "400:1"
+				}
+			]
 		}
 	},
 	"images": [

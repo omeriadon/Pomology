@@ -3926,6 +3926,7 @@
 		},
 		{
 			"key": "displayRefreshRate",
+			"nullable": true,
 			"label": "Max Refresh Rate",
 			"type": "number",
 			"scope": "display",
@@ -3996,7 +3997,9 @@
 			"section": "battery",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "W"
+			"unit": "W",
+			"allowNone": true,
+			"help": "The watts it gives the Mac. 0 on a display that doesn't charge one."
 		},
 		{
 			"key": "displayStands",

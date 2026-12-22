@@ -164,14 +164,8 @@
 			"note": "Apple published no colour gamut."
 		},
 		"displayRefreshRate": {
-			"value": 60,
-			"note": "Apple lists no refresh rate. These LCD panels run at 60 Hz.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "active-matrix liquid crystal display"
-				}
-			]
+			"value": null,
+			"note": "Apple's page gives no refresh rate."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -192,12 +186,61 @@
 				{
 					"source": "apple-specs",
 					"quote": "Three self-powered USB 2.0 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One cable with three connectors: Mini DisplayPort"
 				}
 			]
 		},
 		"displayHostCharging": {
 			"value": null,
 			"note": "Apple gives the built-in MagSafe charger no wattage."
+		},
+		"displayType": {
+			"value": "LED-backlit LCD",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "24-inch (viewable) LED-backlit"
+				}
+			]
+		},
+		"displayContrast": {
+			"value": "1000:1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Contrast ratio (typical) : 1000:1"
+				}
+			]
+		},
+		"displayCamera": {
+			"value": "Built-in iSight camera",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera with microphone"
+				}
+			]
+		},
+		"displayAudio": {
+			"value": "Built-in 2.1 speaker system",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 2.1 speaker system"
+				}
+			]
+		},
+		"displayMicrophones": {
+			"value": "Built-in microphone",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera with microphone"
+				}
+			]
 		}
 	},
 	"images": [

@@ -187,7 +187,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			checkImages(path, f, errors);
 			checkAssets(path, (f.images ?? []).map((i: Json) => i.asset).filter(Boolean), errors);
 			// Apple Pencils, keyboards and every other stand-alone accessory are products, so each one has a photo.
-			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote"].includes(f.type) && !f.images?.length && !(f.type === "display" && f.specs.productAnnounced?.value < "2011")) {
+			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote"].includes(f.type) && !f.images?.length) {
 				errors.push(`${path}: no photo. An Apple Pencil, keyboard or other accessory needs one`);
 			}
 			if (f.type === "band") checkChart(path, f, errors, warnings);

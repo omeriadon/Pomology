@@ -58,7 +58,7 @@
 			"evidence": [
 				{
 					"source": "apple-prices-2005",
-					"quote": "RRP $4,899 inc GST"
+					"quote": "$4,899 inc GST"
 				}
 			]
 		},
@@ -66,8 +66,8 @@
 			"value": 12470,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "27.5 lbs (12.47 kg)"
+					"source": "apple-specs",
+					"quote": "Weight: 27.5 pounds (12.47 kg)"
 				}
 			]
 		},
@@ -75,8 +75,8 @@
 			"value": 543,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "21.3 x 27.2 x 8.46"
+					"source": "apple-specs",
+					"quote": "Height: 21.3 inches (54.3 cm)"
 				}
 			]
 		},
@@ -84,8 +84,8 @@
 			"value": 688,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "21.3 x 27.2 x 8.46"
+					"source": "apple-specs",
+					"quote": "Width: 27.2 inches (68.8 cm)"
 				}
 			]
 		},
@@ -93,8 +93,8 @@
 			"value": 215,
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "21.3 x 27.2 x 8.46"
+					"source": "apple-specs",
+					"quote": "Depth: 8.46 inches (21.5 cm)"
 				}
 			]
 		},
@@ -164,14 +164,8 @@
 			"note": "Apple published no colour gamut."
 		},
 		"displayRefreshRate": {
-			"value": 60,
-			"note": "Apple lists no refresh rate. These LCD panels run at 60 Hz.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "active-matrix liquid crystal display"
-				}
-			]
+			"value": null,
+			"note": "Apple's page gives no refresh rate."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -196,8 +190,32 @@
 			]
 		},
 		"displayHostCharging": {
-			"value": null,
-			"note": "It doesn't charge a computer: it connects over DVI, FireWire and USB."
+			"value": 0,
+			"note": "It doesn't charge a computer: it connects over DVI, FireWire and USB.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two-port, self-powered USB 2.0 hub, two FireWire 400 ports"
+				}
+			]
+		},
+		"displayType": {
+			"value": "LCD",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thin film transistor (TFT) active-matrix liquid crystal display (AMLCD)"
+				}
+			]
+		},
+		"displayContrast": {
+			"value": "400:1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "400:1"
+				}
+			]
 		}
 	},
 	"images": [

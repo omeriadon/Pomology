@@ -43,8 +43,14 @@
 			]
 		},
 		"productReleased": {
-			"value": null,
-			"note": "Apple named only a month, with no day."
+			"value": "2010-09-17",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "shipped on September 17, 2010"
+				}
+			]
 		},
 		"productDiscontinued": {
 			"value": "2011-07-20",
@@ -163,14 +169,8 @@
 			"note": "Apple published no colour gamut."
 		},
 		"displayRefreshRate": {
-			"value": 60,
-			"note": "Apple lists no refresh rate. These LCD panels run at 60 Hz.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "active-matrix liquid crystal display"
-				}
-			]
+			"value": null,
+			"note": "Apple's page gives no refresh rate."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -191,6 +191,10 @@
 				{
 					"source": "apple-specs",
 					"quote": "Three self-powered USB 2.0 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One cable with three connectors: Mini DisplayPort"
 				}
 			]
 		},
@@ -200,6 +204,51 @@
 				{
 					"source": "apple-specs",
 					"quote": "universal MagSafe (up to 85W)"
+				}
+			]
+		},
+		"displayType": {
+			"value": "LCD with in-plane switching (IPS)",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "active-matrix liquid crystal display with in-plane switching (IPS)"
+				}
+			]
+		},
+		"displayContrast": {
+			"value": "1000:1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Contrast ratio (typical) : 1000:1"
+				}
+			]
+		},
+		"displayCamera": {
+			"value": "Built-in iSight camera",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight with microphone"
+				}
+			]
+		},
+		"displayAudio": {
+			"value": "Built-in 2.1 speaker system (49 watts maximum)",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 2.1 speaker system (49 watts maximum)"
+				}
+			]
+		},
+		"displayMicrophones": {
+			"value": "Built-in microphone",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight with microphone"
 				}
 			]
 		}
