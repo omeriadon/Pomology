@@ -1,0 +1,91 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-7th-generation",
+	"type": "chip",
+	"name": "Intel Core (7th gen)",
+	"summary": "Intel's seventh-gen Core processors.",
+	"sources": {
+		"apple-macbook-pro-15-inch-2017": {
+			"title": "MacBook Pro (15-inch, 2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111947",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2017-four-ports": {
+			"title": "MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111972",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-13-inch-2017-two-ports": {
+			"title": "MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111951",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "2-8ghz-quad-core-i7",
+			"name": "2.8GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.8GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-9ghz-quad-core-i7",
+			"name": "2.9GHz quad-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-2017",
+							"quote": "2.9GHz quad-core Intel Core i7, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-1ghz-dual-core-i5",
+			"name": "3.1GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-four-ports",
+							"quote": "3.1GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-3ghz-dual-core-i5",
+			"name": "2.3GHz dual-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-2017-two-ports",
+							"quote": "2.3GHz dual-core Intel Core i5, Turbo B"
+						}
+					]
+				}
+			}
+		}
+	]
+}
