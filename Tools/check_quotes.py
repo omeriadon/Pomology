@@ -3,7 +3,7 @@
 Usage: python3 Tools/check_quotes.py [id ...]     (no ids checks everything)
        python3 Tools/check_quotes.py --read <url>  (prints a page's text, for finding quotes)
 Pages are downloaded once, slowly, and kept in .cache/pages, which isn't committed.
-Several copies can run at once: they share the pages and take turns at each site.
+Different sites are read at the same time, but each site only gets one request at a time, even from several copies of this script.
 """
 import fcntl
 import hashlib
@@ -14,6 +14,8 @@ import re
 import subprocess
 import sys
 import time
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -76,6 +78,35 @@ def evidence_in(value, path=""):
 			yield from evidence_in(child, f"{path}.{label}")
 
 
+def download_all(urls):
+	"""Reads every page once. A site that fails five times in a row is left alone, and its other pages are reported as unread."""
+	sites = defaultdict(list)
+	for url in sorted(urls):
+		if not (CACHE / hashlib.sha256(url.encode()).hexdigest()).exists():
+			sites[urlparse(url).hostname].append(url)
+
+	def read_site(pages):
+		failures = 0
+		for url in pages:
+			failures = 0 if download(url) is not None else failures + 1
+			if failures == 5:
+				return
+
+	with ThreadPoolExecutor(24) as pool:
+		list(pool.map(read_site, sites.values()))
+
+
+def check_page(job):
+	"""The quotes that aren't on one page, or None if the page couldn't be read."""
+	url, quotes = job
+	if not (CACHE / hashlib.sha256(url.encode()).hexdigest()).exists():
+		return None
+	text = page_text(url)
+	if text is None:
+		return None
+	return [q for q in quotes if simplify(re.sub(r"^\(blank\)\s*", "", q[2])) not in text]
+
+
 def main():
 	if sys.argv[1:2] == ["--read"]:
 		data = download(sys.argv[2])
@@ -83,7 +114,8 @@ def main():
 			sys.exit("couldn't read that page")
 		print(readable(data))
 		return
-	wanted, missing, unread, checked = set(sys.argv[1:]), 0, set(), 0
+	wanted, missing, unread, checked = set(sys.argv[1:]), [], set(), 0
+	pages = defaultdict(list)
 	for file in sorted((ROOT / "Assets" / "Data").rglob("*.json")):
 		record = json.loads(file.read_text(encoding="utf-8"))
 		if record.get("kind") == "properties":
@@ -91,19 +123,20 @@ def main():
 		if wanted and record.get("id") not in wanted:
 			continue
 		for where, e in evidence_in(record):
-			url = record["sources"][e["source"]]["url"]
-			text = page_text(url)
-			if text is None:
-				unread.add((record["id"], url))
+			pages[record["sources"][e["source"]]["url"]].append((record["id"], where, e["quote"], e["source"]))
+	download_all(pages)
+	with ProcessPoolExecutor(4) as pool:
+		for (url, quotes), result in zip(pages.items(), pool.map(check_page, pages.items(), chunksize=8)):
+			if result is None:
+				unread.update((quote[0], url) for quote in quotes)
 				continue
-			checked += 1
-			quote = re.sub(r"^\(blank\)\s*", "", e["quote"])
-			if simplify(quote) not in text:
-				print(f"NOT FOUND  {record['id']} {where}: \"{e['quote']}\" ({e['source']})")
-				missing += 1
+			checked += len(quotes)
+			missing += result
+	for name, where, quote, source in sorted(missing):
+		print(f"NOT FOUND  {name} {where}: \"{quote}\" ({source})")
 	for name, url in sorted(unread):
 		print(f"couldn't read, check by hand: {name} {url}")
-	print(f"{checked} quotes checked, {missing} not found")
+	print(f"{checked} quotes checked, {len(missing)} not found")
 	sys.exit(1 if missing else 0)
 
 
