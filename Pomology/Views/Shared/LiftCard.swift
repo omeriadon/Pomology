@@ -30,7 +30,7 @@ private extension EnvironmentValues {
 	import Haze
 	import Portal
 
-	/// A small tag that lifts into a clear glass card with Portal, blurring the page around it, and drops back onto the tag.
+	/// A small tag that lifts into a glass card with Portal, blurring the page around it, and drops back onto the tag.
 	/// The card opens centred on the tag, moved only as far as it needs to stay inside the window.
 	///
 	/// Portal resizes its viewport at once, and anything animating its size along with that slides in from a corner. So the
@@ -131,7 +131,7 @@ private extension EnvironmentValues {
 					.accessibilityHidden(!isOpen)
 					.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
 					.clipShape(shape)
-					.glassEffect(.clear.interactive(), in: shape)
+					.glassEffect(.regular.interactive(), in: shape)
 				// The one tag, which travels between the page and its row in the card.
 				Button { open(shiftToCentre()) } label: { tag.fixedSize() }
 					.buttonStyle(.plain)
