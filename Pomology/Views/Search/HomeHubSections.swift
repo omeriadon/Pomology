@@ -81,20 +81,29 @@ struct HomeHubSections: View {
 }
 
 private struct HomeGlossarySection: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let term: GlossaryTerm
 
 	var body: some View {
 		Section("Glossary Word of the Day") {
 			RouteLink(route: .glossaryTerm(term.id)) {
-				VStack(alignment: .leading, spacing: 4) {
-					Text(term.term)
-						.font(.headline)
-					Text(term.definition)
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-						.lineLimit(5)
+				HStack(spacing: 12) {
+					VStack(alignment: .leading, spacing: 4) {
+						Text(term.term)
+							.font(.headline)
+						Text(term.definition)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.lineLimit(5)
+					}
+					.frame(maxWidth: .infinity, alignment: .leading)
+					if replacesDetail {
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
+					}
 				}
-				.frame(maxWidth: .infinity, alignment: .leading)
 				.contentShape(.rect)
 				.padding(.vertical, 13)
 			}
@@ -104,6 +113,7 @@ private struct HomeGlossarySection: View {
 
 /// A platform's newest beta above its next one.
 private struct HomeBetaRow: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let platform: HomeContent.PlatformBetas
 
 	var body: some View {
@@ -128,6 +138,13 @@ private struct HomeBetaRow: View {
 							}
 						}
 						.font(.caption)
+					}
+					Spacer(minLength: 0)
+					if replacesDetail {
+						Image(systemName: "chevron.right")
+							.font(.footnote.weight(.semibold))
+							.foregroundStyle(.tertiary)
+							.accessibilityHidden(true)
 					}
 				}
 				.padding(.vertical, 8)

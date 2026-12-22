@@ -55,6 +55,7 @@ struct DeviceListRow: View {
 	let entry: DeviceEntry
 	/// Set where the row picks a device in a sidebar. Otherwise the row links to the device's page.
 	var selectable = false
+	var showsChevron = false
 
 	var body: some View {
 		let device = entry.primary
@@ -67,7 +68,8 @@ struct DeviceListRow: View {
 			title: entry.title,
 			detail: isCurrent ? "This Device" : (entry.isCombined ? "\(entry.variants.count) variants" : nil),
 			isOwned: isOwned,
-			isBookmarked: isBookmarked
+			isBookmarked: isBookmarked,
+			showsChevron: showsChevron
 		) { _ in
 			DeviceArt(device: device)
 		}

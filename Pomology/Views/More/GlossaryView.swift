@@ -65,23 +65,32 @@ struct GlossaryView: View {
 }
 
 private struct GlossaryRow: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let term: GlossaryTerm
 	/// Searches show the start of each definition, so a match reads as an answer.
 	let showsDefinition: Bool
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 6) {
-			Text(term.term)
-				.font(.system(.headline, design: .serif))
-				.foregroundStyle(.primary)
-			if showsDefinition {
-				Text(term.definition)
-					.font(.subheadline)
-					.foregroundStyle(.secondary)
-					.lineLimit(2)
+		HStack(spacing: 12) {
+			VStack(alignment: .leading, spacing: 6) {
+				Text(term.term)
+					.font(.system(.headline, design: .serif))
+					.foregroundStyle(.primary)
+				if showsDefinition {
+					Text(term.definition)
+						.font(.subheadline)
+						.foregroundStyle(.secondary)
+						.lineLimit(2)
+				}
+			}
+			.frame(maxWidth: .infinity, alignment: .leading)
+			if replacesDetail {
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
 			}
 		}
-		.frame(maxWidth: .infinity, alignment: .leading)
 		.contentShape(Rectangle())
 	}
 }

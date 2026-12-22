@@ -399,7 +399,13 @@ private struct DevicePageHeader: View {
 					.padding(.vertical, 2)
 				if let previous = shown.predecessor.flatMap(catalogue.device) {
 					RouteLink(route: .device(previous.id)) {
-						Text("Replaced \(previous.name)")
+						HStack(spacing: 4) {
+							Text("Replaced \(previous.name)")
+							Image(systemName: "chevron.right")
+								.imageScale(.small)
+								.foregroundStyle(.tertiary)
+								.accessibilityHidden(true)
+						}
 					}
 				}
 			}

@@ -3,10 +3,11 @@ import SwiftUI
 /// A timeline's row: the system's icon, the update, and its newest build.
 struct BetaTimelineRow: View {
 	let timeline: BetaTimeline
+	var showsChevron = false
 
 	var body: some View {
 		RouteLink(route: .betaTimeline(timeline.id)) {
-			CatalogueRow(title: timeline.title, detail: detail) { side in
+			CatalogueRow(title: timeline.title, detail: detail, showsChevron: showsChevron) { side in
 				BetaTimelineIcon(timeline: timeline, size: side)
 			}
 		}

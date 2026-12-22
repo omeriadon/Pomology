@@ -8,6 +8,7 @@
 		case cameraVisualisers
 		case hardwareDiagrams
 		case displayDiagrams
+		case finishes
 
 		var id: Self { self }
 
@@ -17,6 +18,7 @@
 				case .cameraVisualisers: "Camera Visualisers"
 				case .hardwareDiagrams: "Ports & Buttons Diagrams"
 				case .displayDiagrams: "Display Diagrams"
+				case .finishes: "Finishes"
 			}
 		}
 
@@ -26,6 +28,7 @@
 				case .cameraVisualisers: "camera"
 				case .hardwareDiagrams: "cable.connector.horizontal"
 				case .displayDiagrams: "sun.max"
+				case .finishes: "paintpalette"
 			}
 		}
 	}
@@ -43,6 +46,8 @@
 					HardwareDiagramsDebugView()
 				case .displayDiagrams:
 					DisplayDiagramsDebugView()
+				case .finishes:
+					FinishesDebugView()
 			}
 		}
 	}

@@ -9,6 +9,7 @@ struct WorksWithView: View {
 	}
 
 	@Environment(\.catalogue) private var catalogue
+	@Environment(\.replacesDetail) private var replacesDetail
 	@State private var mode = Mode.device
 	@State private var device: Device?
 	@State private var partID = ""
@@ -101,7 +102,7 @@ struct WorksWithView: View {
 		return Section(category.title) {
 			ForEach(matching) { user in
 				RouteLink(route: .device(user.id)) {
-					CatalogueRow(title: user.name, detail: user.year.map(String.init)) { _ in
+					CatalogueRow(title: user.name, detail: user.year.map(String.init), showsChevron: replacesDetail) { _ in
 						DeviceArt(device: user)
 					}
 				}
@@ -111,7 +112,7 @@ struct WorksWithView: View {
 
 	private func partRow(_ part: Part) -> some View {
 		RouteLink(route: .part(part.id)) {
-			CatalogueRow(title: part.name) { _ in
+			CatalogueRow(title: part.name, showsChevron: replacesDetail) { _ in
 				PartArt(part: part)
 			}
 		}

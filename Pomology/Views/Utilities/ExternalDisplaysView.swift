@@ -3,6 +3,7 @@ import SwiftUI
 /// How many external displays a Mac or iPad supports, and the best picture it can send them.
 struct ExternalDisplaysView: View {
 	@Environment(\.catalogue) private var catalogue
+	@Environment(\.replacesDetail) private var replacesDetail
 	@State private var device: Device?
 
 	private var devices: [Device] {
@@ -25,7 +26,17 @@ struct ExternalDisplaysView: View {
 				}
 				Section {
 					RouteLink(route: .device(device.id)) {
-						Label("Open \(device.name)", systemImage: "arrow.up.right.square")
+						HStack {
+							Label("Open \(device.name)", systemImage: "arrow.up.right.square")
+							Spacer(minLength: 0)
+							if replacesDetail {
+								Image(systemName: "chevron.right")
+									.font(.footnote.weight(.semibold))
+									.foregroundStyle(.tertiary)
+									.accessibilityHidden(true)
+							}
+						}
+						.contentShape(.rect)
 					}
 				}
 			} else {

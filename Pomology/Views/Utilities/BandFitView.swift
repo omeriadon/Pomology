@@ -3,6 +3,7 @@ import SwiftUI
 /// Pick a case size, or an Apple Watch, and see the band families Apple sells for it.
 struct BandFitView: View {
 	@Environment(\.catalogue) private var catalogue
+	@Environment(\.replacesDetail) private var replacesDetail
 	@State private var watch: Device?
 	@State private var size: Int?
 
@@ -50,7 +51,7 @@ struct BandFitView: View {
 					Section(group.maker.title) {
 						ForEach(group.bands) { band in
 							RouteLink(route: .part(band.id)) {
-								CatalogueRow(title: band.name, detail: band.specs["bandCaseSizes"].map { sizeText($0.value.numbers.map { Int($0) }) }) { _ in
+								CatalogueRow(title: band.name, detail: band.specs["bandCaseSizes"].map { sizeText($0.value.numbers.map { Int($0) }) }, showsChevron: replacesDetail) { _ in
 									PartArt(part: band)
 								}
 							}

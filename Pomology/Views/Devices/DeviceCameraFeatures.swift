@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Symbols for an iPhone's camera capabilities, dimmed when the model doesn't support them.
+/// Symbols for an iPhone's camera capabilities, grouped and dimmed when the model doesn't support them.
 struct DeviceCameraFeatures: View {
 	private struct Feature: Identifiable {
 		let key: String
@@ -20,8 +20,9 @@ struct DeviceCameraFeatures: View {
 
 	private var specs: [String: Spec] { device.specs }
 
-	private var features: [Feature] {
+	private var groups: [[Feature]] {
 		guard device.category == "iphone" else { return [] }
+
 		let style = specs["photographicStyles"]?.value.string
 		let styleTitle = switch style {
 			case "3rd Generation": "Photographic\nStyles 3"
@@ -29,12 +30,23 @@ struct DeviceCameraFeatures: View {
 			default: "Photographic\nStyles"
 		}
 		let hasStyles = style != nil && style != "None"
-		return [
+
+		let log = specs["appleLog"]?.value.string
+		let isLog2 = log == "Apple Log 2"
+		let hasLog = log != nil && log != "None"
+
+		let photo: [Feature] = [
 			Feature(
 				key: "variableAperture",
 				title: "Variable\nAperture",
 				symbol: .system("camera.aperture"),
 				isAvailable: specs["variableAperture"]?.value.bool == true
+			),
+			Feature(
+				key: "nightMode",
+				title: "Night\nMode",
+				symbol: .system("moon.fill"),
+				isAvailable: specs["nightMode"]?.value.bool == true
 			),
 			Feature(
 				key: "photographicStyles",
@@ -43,22 +55,10 @@ struct DeviceCameraFeatures: View {
 				isAvailable: hasStyles
 			),
 			Feature(
-				key: "spatialVideo",
-				title: "Spatial\nVideo",
+				key: "spatialPhotos",
+				title: "Spatial\nPhotos",
 				symbol: .system("spatial.capture"),
-				isAvailable: specs["spatialVideo"]?.value.bool == true
-			),
-			Feature(
-				key: "cinematicVideo",
-				title: "Cinematic\nVideo",
-				symbol: .custom("cinematic.video"),
-				isAvailable: specs["cinematicVideo"]?.value.bool == true
-			),
-			Feature(
-				key: "proRes",
-				title: "ProRes\nVideo",
-				letters: "ProRes",
-				isAvailable: specs["proRes"]?.value.bool == true
+				isAvailable: specs["spatialPhotos"]?.value.bool == true
 			),
 			Feature(
 				key: "proRAW",
@@ -67,29 +67,96 @@ struct DeviceCameraFeatures: View {
 				isAvailable: specs["proRAW"]?.value.bool == true
 			),
 		]
+
+		let video: [Feature] = [
+			Feature(
+				key: "cinematicVideo",
+				title: "Cinematic\nVideo",
+				symbol: .custom("cinematic.video"),
+				isAvailable: specs["cinematicVideo"]?.value.bool == true
+			),
+			Feature(
+				key: "actionMode",
+				title: "Action\nMode",
+				symbol: .custom("figure.run.motion"),
+				isAvailable: specs["actionMode"]?.value.bool == true
+			),
+			Feature(
+				key: "spatialVideo",
+				title: "Spatial\nVideo",
+				symbol: .system("spatial.capture"),
+				isAvailable: specs["spatialVideo"]?.value.bool == true
+			),
+			Feature(
+				key: "dualCapture",
+				title: "Dual\nCapture",
+				symbol: .custom("person.crop.pip"),
+				isAvailable: specs["dualCapture"]?.value.bool == true
+			),
+			Feature(
+				key: "audioMix",
+				title: "Audio\nMix",
+				symbol: .system("waveform.and.person"),
+				isAvailable: specs["audioMix"]?.value.bool == true
+			),
+		]
+
+		let proVideo: [Feature] = [
+			Feature(
+				key: "proRes",
+				title: "ProRes\nVideo",
+				letters: "ProRes",
+				isAvailable: specs["proRes"]?.value.bool == true
+			),
+			Feature(
+				key: "proResRAW",
+				title: "ProRes\nRAW",
+				letters: "ProRes\nRAW",
+				isAvailable: specs["proResRAW"]?.value.bool == true
+			),
+			Feature(
+				key: "appleLog",
+				title: isLog2 ? "Apple\nLog 2" : "Apple\nLog",
+				letters: isLog2 ? "Log 2" : "Log",
+				isAvailable: hasLog
+			),
+			Feature(
+				key: "genlock",
+				title: "Genlock",
+				symbol: .custom("lock.video"),
+				isAvailable: specs["genlock"]?.value.bool == true
+			),
+		]
+
+		return [photo, video, proVideo]
 	}
 
 	var hasItems: Bool {
-		!features.isEmpty
+		!groups.isEmpty
 	}
 
 	/// The specs this shows, so the rows below don't repeat them.
 	var shownKeys: Set<String> {
-		Set(features.map(\.key))
+		Set(groups.joined().map(\.key))
 	}
 
 	var body: some View {
 		if hasItems {
+			let groups = groups
 			DiagramPanel { zoom in
-				symbols(zoom)
-					.frame(maxWidth: 320 * zoom)
+				VStack(spacing: 18) {
+					ForEach(Array(groups.enumerated()), id: \.offset) { index, features in
+						if index > 0 { Divider() }
+						symbols(features, zoom: zoom)
+					}
+				}
+				.frame(maxWidth: 320 * zoom)
 			}
 		}
 	}
 
-	/// Centred rows of three, or pairs when the text is very large.
-	private func symbols(_ zoom: CGFloat) -> some View {
-		let features = features
+	/// One row of up to four, or centred rows of three.
+	private func symbols(_ features: [Feature], zoom: CGFloat) -> some View {
 		let perRow = typeSize.isAccessibilitySize ? 2 : features.count > 4 ? 3 : max(features.count, 1)
 		return VStack(spacing: 16) {
 			ForEach(Array(stride(from: 0, to: features.count, by: perRow)), id: \.self) { start in
@@ -107,11 +174,13 @@ struct DeviceCameraFeatures: View {
 		VStack(spacing: 6) {
 			Group {
 				if let letters = feature.letters {
+					let isMultiline = letters.contains("\n")
 					Text(letters)
-						.font(.callout.weight(.semibold))
+						.font((isMultiline ? Font.caption : .callout).weight(.semibold))
 						.fontDesign(.monospaced)
-						.lineLimit(1)
-						.minimumScaleFactor(0.8)
+						.multilineTextAlignment(.center)
+						.lineLimit(isMultiline ? 2 : 1)
+						.minimumScaleFactor(0.75)
 				} else if let symbol = feature.symbol {
 					image(symbol)
 						.font(.title2)

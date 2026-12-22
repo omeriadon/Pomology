@@ -42,7 +42,7 @@ struct FinishPicker: View {
 	}
 
 	private var capsules: some View {
-		CentredFlow(spacing: 10) {
+		CentredFlow(spacing: 14) {
 			ForEach(Array((isOpen ? finishes : []).enumerated()), id: \.element.id) { index, finish in
 				FinishCapsule(finish: finish, isSelected: finish.id == selectedID) { choose(finish) }
 					.transition(transition(at: index))

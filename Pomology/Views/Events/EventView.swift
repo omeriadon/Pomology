@@ -20,8 +20,6 @@ struct EventView: View {
 			LazyVStack(alignment: .leading, spacing: 30) {
 				EventHeader(event: event, title: displayTitle)
 
-				EventFactsSection(event: event)
-
 				if !event.highlights.isEmpty || !entries.isEmpty {
 					EventAnnouncedSection(event: event, entries: entries)
 				}
@@ -99,41 +97,6 @@ private struct EventHeader: View {
 	}
 }
 
-private struct EventFactsSection: View {
-	let event: PastEvent
-
-	var body: some View {
-		EventSection {
-			VStack(spacing: 0) {
-				if let name = event.name, let value = name.value.string {
-					fact("Apple's Name", value, source: source(name.evidence))
-					Divider()
-				}
-				fact("Date", eventDayTitle(event.day), source: source(event.date.evidence))
-				Divider()
-				fact("Format", event.format.title, source: nil)
-			}
-			.eventCard()
-		}
-	}
-
-	private func source(_ evidence: [Evidence]?) -> Source? {
-		evidence?.first.flatMap { event.sources[$0.source] }
-	}
-
-	private func fact(_ label: String, _ value: String, source: Source?) -> some View {
-		HStack(alignment: .firstTextBaseline, spacing: 16) {
-			Text(label).foregroundStyle(.secondary)
-			Spacer(minLength: 0)
-			Text(value).multilineTextAlignment(.trailing)
-		}
-		.padding(.vertical, 9)
-		.contentShape(.rect)
-		.accessibilityElement(children: .combine)
-		.contextMenu { SourceLink(source: source) }
-	}
-}
-
 private struct EventAnnouncedSection: View {
 	let event: PastEvent
 	let entries: [DeviceEntry]
@@ -151,7 +114,7 @@ private struct EventAnnouncedSection: View {
 					Divider()
 				}
 				ForEach(entries) { entry in
-					DeviceListRow(entry: entry)
+					DeviceListRow(entry: entry, showsChevron: true)
 					if entry.id != entries.last?.id { Divider() }
 				}
 			}
@@ -172,7 +135,7 @@ private struct EventSystemsSection: View {
 			VStack(alignment: .leading, spacing: 0) {
 				ForEach(systems) { system in
 					RouteLink(route: .system(system.id)) {
-						CatalogueRow(title: system.title) { side in
+						CatalogueRow(title: system.title, showsChevron: true) { side in
 							SystemIcon(system: system, size: side)
 						}
 					}

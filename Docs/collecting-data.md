@@ -317,6 +317,25 @@ Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of
 - Apple's compare pages have the best matching set of iPhones and iPads, with one photo for each finish. Old versions still download from Apple, so use the Wayback Machine only to find their names: list `apple.com/v/iphone/compare/*` or `apple.com/v/ipad/compare/*` in its CDX index and take the `_large_2x` files. The store address above also still serves many old names, such as `iphone-xs-space-select-2018`, with real transparency.
 - Every image is a copy inside the repo, under `Assets/Photos`. Never link one to an outside site, even when the copy hasn't been made yet.
 
+## Finish appearance
+
+A finish's `appearance` says what it looks like, and the app draws its capsule from it. It's one surface, the one people know the colour by: the back of an iPhone or iPad, the lid of a Mac, the case of an Apple Watch, the shell of AirPods, the mesh of a HomePod. A finish named after the front of a device with a plain metal back, such as a black iPad 2, is its front glass. iPhone 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max also have an `edge`: the face is the glass panel on the back, and the edge is the aluminium body around it, measured from the camera plateau or frame. No other device has one, so leave an iPhone's frame out, except on iPhones with brushed titanium (15 Pro and 16 Pro), where the titanium frame is the surface to measure instead of the back.
+
+1. Look at the photo: `swift Tools/sample_colour.swift <photo> view <out.png>` makes a copy with a grid in tenths. Never go by the colour's name, because the same name changes from year to year.
+2. Measure it: `swift Tools/sample_colour.swift <photo> 0.4,0.3,0.1,0.05` reads that area. Pick a flat, evenly lit part of the surface, away from logos, lenses, bands, screens and reflections, and try a few. Use the full-size photo.
+3. `colour` is the middle of an evenly lit area. `highlight` is where light catches that same surface and `shadow` is where it falls away; measure them where the photo shows them, and leave them out where it doesn't.
+4. `material` is the real material, from `frame` or `back`. Ceramic Shield is `glass`. `treatment` is how it's worked:
+   - `anodised`: the satin aluminium of most Macs, iPads, iPhones and Apple Watches
+   - `blasted`: dull, even titanium, such as Apple Watch Ultra
+   - `brushed`: visible straight lines, such as the frame of iPhone 15 Pro
+   - `polished`: a mirror, such as stainless steel, polished titanium and jet black aluminium, which also takes `roughness` 0.03 and `gloss` 1 because it's the shiniest of them
+   - `glossy`: shiny glass, ceramic and plastic
+   - `frosted`: textured matte glass
+   - `matte`: plastic or ceramic with no shine
+   - `woven`: mesh and fabric
+5. Add a number only when the treatment's own look is wrong for this finish. Their defaults are in `FinishTreatment.light` in `Pomology/Model/FinishAppearance.swift`.
+6. Check it: `Tools/preview_finishes.sh <out.png> <device file>` draws the capsule beside the photo with the app's own shader. Look at it and adjust until they match.
+
 ## Sources
 
 Use Apple first:
@@ -425,7 +444,7 @@ The app works out each device's status (Coming Soon, On Sale, Refurbished by App
 ## Writing
 
 - `whatChanged`: up to 5 bullets comparing the device with its predecessor, each with a fitting SF Symbol. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.
-- `finishes`: Apple's exact colour names plus the frame and back materials. Don't estimate hex values or textures, because those are tuned by hand.
+- `finishes`: Apple's exact colour names plus the frame and back materials. `appearance` is measured from the photo (see Finish appearance).
 - `wikipedia`: one short paragraph copied exactly from the article's introduction, with the article link and a permanent `oldid` link. If the model has no article of its own, use its product line's.
 - Use Australian spelling, except inside quotes.
 

@@ -131,9 +131,15 @@ private struct SystemEquivalentsGrid: View {
 				RouteLink(route: .system(equivalent.id)) {
 					VStack(spacing: 8) {
 						SystemIcon(system: equivalent, size: 72)
-						Text(equivalent.title)
-							.font(.subheadline)
-							.multilineTextAlignment(.center)
+						HStack(spacing: 3) {
+							Text(equivalent.title)
+								.font(.subheadline)
+								.multilineTextAlignment(.center)
+							Image(systemName: "chevron.right")
+								.font(.caption2.weight(.semibold))
+								.foregroundStyle(.tertiary)
+								.accessibilityHidden(true)
+						}
 					}
 					.frame(maxWidth: .infinity)
 					.contentShape(.rect)
@@ -150,7 +156,7 @@ private struct SystemDeviceList: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 0) {
 			ForEach(entries) { entry in
-				DeviceListRow(entry: entry)
+				DeviceListRow(entry: entry, showsChevron: true)
 				if entry.id != entries.last?.id { Divider() }
 			}
 		}
@@ -164,7 +170,7 @@ private struct SystemSupportedFamilies: View {
 		VStack(alignment: .leading, spacing: 0) {
 			ForEach(families) { family in
 				RouteLink(route: .device(family.earliest.id)) {
-					CatalogueRow(title: family.label) { _ in
+					CatalogueRow(title: family.label, showsChevron: true) { _ in
 						DeviceArt(device: family.earliest)
 					}
 				}
@@ -185,7 +191,7 @@ private struct SystemBetasList: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 0) {
 			ForEach(betas) { timeline in
-				BetaTimelineRow(timeline: timeline)
+				BetaTimelineRow(timeline: timeline, showsChevron: true)
 				if timeline != betas.last { Divider() }
 			}
 		}

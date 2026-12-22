@@ -211,6 +211,11 @@ private struct BetaTimelineCard: View {
 					BetaBuildStrip(timeline: timeline)
 						.padding(.top, 2)
 				}
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.frame(maxHeight: .infinity)
+					.accessibilityHidden(true)
 			}
 			.padding(14)
 			.frame(maxWidth: .infinity, alignment: .leading)

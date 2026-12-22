@@ -269,7 +269,9 @@ private struct FinishSwatchRow: View {
 
 	private var rowContent: some View {
 		HStack(spacing: 14) {
-			SwatchDot(hex: finish.swatch.hex, size: 36)
+			FinishFill(appearance: finish.appearance)
+				.frame(width: 36, height: 36)
+				.accessibilityHidden(true)
 			details
 			Spacer(minLength: 8)
 			chevron

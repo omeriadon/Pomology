@@ -219,6 +219,7 @@ struct BenchmarksView: View {
 }
 
 private struct BenchmarkRow: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let device: Device
 	let chip: String?
 	let rank: Int
@@ -282,6 +283,12 @@ private struct BenchmarkRow: View {
 							.fill((medal ?? kind.tint).gradient)
 					}
 					.frame(height: 6)
+			}
+			if replacesDetail {
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
 			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)

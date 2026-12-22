@@ -8,6 +8,7 @@ struct CatalogueRow<Art: View>: View {
 	var detail: String?
 	var isOwned = false
 	var isBookmarked = false
+	var showsChevron = false
 	@ViewBuilder let art: (CGFloat) -> Art
 
 	var body: some View {
@@ -26,6 +27,12 @@ struct CatalogueRow<Art: View>: View {
 				SavedMarks(isOwned: isOwned, isBookmarked: isBookmarked)
 			}
 			Spacer(minLength: 0)
+			if showsChevron {
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
+			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.contentShape(.rect)

@@ -60,7 +60,7 @@ struct OwnDeviceView: View {
 	// MARK: Finishes
 
 	private var finishes: some View {
-		LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
+		LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
 			ForEach(device.finishes) { finish in
 				FinishCapsule(finish: finish, isSelected: finish.id == selected?.id, fillsWidth: true) {
 					finishID = finish.id

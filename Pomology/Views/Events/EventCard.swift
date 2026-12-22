@@ -323,10 +323,17 @@ private struct PredictedCard: View {
 				.font(.title3.bold())
 				.fontDesign(.serif)
 				.fixedSize(horizontal: false, vertical: true)
-			if let expected = event.expected {
-				Text(expected.title)
-					.font(.subheadline)
-					.foregroundStyle(.secondary)
+			HStack(spacing: 6) {
+				if let expected = event.expected {
+					Text(expected.title)
+						.font(.subheadline)
+						.foregroundStyle(.secondary)
+				}
+				Spacer(minLength: 0)
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
 			}
 			let categories = DeviceCategory.allCases.filter { category in
 				event.products?.contains { $0.category == category.rawValue } == true

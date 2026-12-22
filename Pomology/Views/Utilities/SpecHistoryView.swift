@@ -147,6 +147,7 @@ struct SpecHistoryView: View {
 }
 
 private struct HistoryRow: View {
+	@Environment(\.replacesDetail) private var replacesDetail
 	let point: HistoryPoint
 	let value: String
 
@@ -163,6 +164,12 @@ private struct HistoryRow: View {
 			Spacer(minLength: 8)
 			Text(value)
 				.font(.headline.monospacedDigit())
+			if replacesDetail {
+				Image(systemName: "chevron.right")
+					.font(.footnote.weight(.semibold))
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
+			}
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.contentShape(.rect)

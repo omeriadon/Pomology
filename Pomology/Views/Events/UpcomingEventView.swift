@@ -108,7 +108,7 @@ private struct UpcomingProductCard: View {
 					.font(.caption)
 					.foregroundStyle(.secondary)
 				RouteLink(route: .device(device.id)) {
-					CatalogueRow(title: device.name) { _ in
+					CatalogueRow(title: device.name, showsChevron: true) { _ in
 						DeviceArt(device: device)
 					}
 				}
