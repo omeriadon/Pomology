@@ -1,0 +1,341 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-3rd-generation",
+	"category": "ipod",
+	"name": "iPod (3rd generation)",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod (3rd generation)/White"
+		}
+	],
+	"predecessor": "ipod-2nd-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod3": {
+			"title": "Apple Introduces New iPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2003/04/28Apple-Introduces-New-iPods/",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod4": {
+			"title": "Apple Introduces the New iPod",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/07/19Apple-Introduces-the-New-iPod/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112515": {
+			"title": "iPod with dock connector (10 GB, 15 GB, 20 GB, 30 GB, 40 GB) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112515",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Dock connector"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "All-touch wheel and buttons"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Up to 30GB at launch"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2003-04-28",
+			"evidence": [
+				{
+					"source": "apple-ipod3",
+					"quote": "28 April 2003"
+				}
+			]
+		},
+		"released": {
+			"value": "2003-05-02",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-ipod3",
+					"quote": "available in three models: a 10GB model fo"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2004-07-19",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-ipod4",
+					"quote": "today introduced the new iPod®, the fourth ge"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 299
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-ipod3",
+					"quote": "$299 (US), a 15GB model for $399 ("
+				}
+			]
+		},
+		"height": {
+			"value": 104.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "4.1 by 2.4 by 0.62 inches"
+				}
+			]
+		},
+		"width": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "4.1 by 2.4 by 0.62 inches"
+				}
+			]
+		},
+		"depth": {
+			"value": 15.7,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "4.1 by 2.4 by 0.62 inches"
+				}
+			]
+		},
+		"weight": {
+			"value": 158,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "5.6 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5002",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "PortalPlayer PP5002"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "iPod with dock connector"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				10,
+				15,
+				30
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "nnector (10 GB, 15 GB, 20 GB, 30 GB, 40 GB) - Technical Specifica"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "GB, 15GB, 20GB, 30GB, or 40GB hard disk drive2"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "Over 8 hours5"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1040"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1040: September 2003"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.032,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "32 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "2.3",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "2.3"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-specs-112515",
+							"quote": "2-inch (diagonal) grayscale LCD with"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						160,
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112515",
+							"quote": "160-by-128-pixel resolution, 0.24-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 102,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112515",
+							"quote": "160-by-128-pixel resolution, 0.24-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

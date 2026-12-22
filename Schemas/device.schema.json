@@ -43,7 +43,11 @@
 				"series",
 				"ultra",
 				"max",
-				"wall-mount"
+				"wall-mount",
+				"classic",
+				"nano",
+				"shuffle",
+				"touch"
 			],
 			"description": "Product family within the device category, used to group supported devices on OS pages."
 		},
@@ -831,6 +835,50 @@
 					},
 					"cameras": {
 						"minItems": 1
+					}
+				},
+				"not": {
+					"anyOf": [
+						{
+							"required": [
+								"configurations"
+							]
+						},
+						{
+							"required": [
+								"cases"
+							]
+						},
+						{
+							"required": [
+								"chargingCases"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"category": {
+						"const": "ipod"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"line": {
+						"enum": [
+							"classic",
+							"mini",
+							"nano",
+							"shuffle",
+							"touch"
+						]
+					},
+					"screens": {
+						"maxItems": 1
 					}
 				},
 				"not": {

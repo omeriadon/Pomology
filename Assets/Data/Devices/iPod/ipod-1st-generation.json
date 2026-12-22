@@ -1,0 +1,347 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-1st-generation",
+	"category": "ipod",
+	"name": "iPod (1st generation)",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod (1st generation)/White",
+			"note": "Apple shows the same photo for the 1st and 2nd generation."
+		}
+	],
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod1": {
+			"title": "Apple Presents iPod",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod2": {
+			"title": "Apple Unveils New iPods",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2002/07/17Apple-Unveils-New-iPods/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112530": {
+			"title": "iPod with scroll wheel (5 and 10 GB) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112530",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		},
+		"wiki-list": {
+			"title": "List of iPod models",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/List_of_iPod_models",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "1,000 songs on a 5GB hard drive"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Mechanical scroll wheel"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "FireWire syncing and charging"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2001-10-23",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "apple-ipod1",
+					"quote": "October 23, 2001"
+				}
+			]
+		},
+		"released": {
+			"value": "2001-11-10",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "wiki-list",
+					"quote": "November"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2002-07-17",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-ipod2",
+					"quote": "today extended its lead in the portable digit"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 399
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-ipod1",
+					"quote": "$399 (US) from The Apple Store® (w"
+				}
+			]
+		},
+		"height": {
+			"value": 102,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "Height: 4.02 inches (102 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 61.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "Width: 2.43 inches (61.8 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 19.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "Depth: 0.78 inch (19.9 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 185,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "Weight: 6.5 ounces (185 g)"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5002",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "PortalPlayer PP5002"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"note": "A scroll wheel that physically turns.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "iPod with scroll wheel ("
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				5
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "5GB or 10GB hard disk drive1"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "5GB or 10GB hard disk drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "FireWire",
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "FireWire (IEEE 1394a) port"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs-112530",
+					"quote": "Playtime: 10 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"M8541"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "M8541: March 2002"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.032,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "32 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.5",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.5"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-specs-112530",
+							"quote": "2-inch (diagonal) liquid crystal dis"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						160,
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112530",
+							"quote": "160-by-128-pixel resolution"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 102,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112530",
+							"quote": "160-by-128-pixel resolution"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

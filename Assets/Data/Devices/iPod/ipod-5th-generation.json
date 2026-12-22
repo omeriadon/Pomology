@@ -1,0 +1,364 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-5th-generation",
+	"category": "ipod",
+	"name": "iPod (5th generation)",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod (5th generation)/White"
+		},
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod (5th generation)/Black"
+		}
+	],
+	"predecessor": "ipod-photo",
+	"sources": {
+		"apple-classic": {
+			"title": "Apple Introduces New iPod classic",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/09/05Apple-Introduces-New-iPod-classic/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod5": {
+			"title": "Apple Unveils the New iPod",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/10/12Apple-Unveils-the-New-iPod/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112454": {
+			"title": "Fifth Generation iPod (Late 2006) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112454",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Plays video"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "2.5-inch colour screen"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Much thinner case"
+		}
+	],
+	"notes": "Weight, depth and battery times are the 30GB model's, from the late 2006 update. The 80GB model is thicker.",
+	"specs": {
+		"announced": {
+			"value": "2005-10-12",
+			"evidence": [
+				{
+					"source": "apple-ipod5",
+					"quote": "12 October 2005"
+				}
+			]
+		},
+		"released": {
+			"value": "2005-10-20",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-ipod5",
+					"quote": "available in a 30GB model for $449 (includ"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2007-09-05",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "today introduced the new iPod classic, featur"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 449
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-ipod5",
+					"quote": "$449 (including GST) and a 60GB mo"
+				}
+			]
+		},
+		"height": {
+			"value": 104.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "4.1 x 2.4 x 0.43 inches"
+				}
+			]
+		},
+		"width": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "4.1 x 2.4 x 0.43 inches"
+				}
+			]
+		},
+		"depth": {
+			"value": 10.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "4.1 x 2.4 x 0.43 inches"
+				}
+			]
+		},
+		"weight": {
+			"value": 136,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "4.8 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5021c",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "PortalPlayer PP5021C"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "iPod (Late 2006) - Techn"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				30,
+				60
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-ipod5",
+					"quote": "or $449 (including GST) and a 60GB model for $598 (including GST"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "30GB or 80GB hard drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 14,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "Up to 14 hours of music playback; up to 4 ho"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 3.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "p to 4 hours of slideshows with music; up to 3.5 hours of video playback"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1136"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1136: September 2006"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.032,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "32 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.3",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.3 (6.3)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112454",
+							"quote": "2.5-inch (diagonal) color LCD with LED"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						320,
+						240
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112454",
+							"quote": "320 by 240 pixels, 30 frames per sec., Ba"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 163,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112454",
+							"quote": "320 by 240 pixels, 30 frames per sec., Ba"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

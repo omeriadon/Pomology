@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 /// The kinds of Apple device in the catalogue.
 nonisolated enum DeviceKind: String, AppEnum, CaseIterable {
-	case iphone, ipad, mac, watch, vision, airpods, homepod, appletv, homeview
+	case iphone, ipad, mac, watch, vision, airpods, ipod, homepod, appletv, homeview
 
 	static let typeDisplayRepresentation: TypeDisplayRepresentation = "Kind of Device"
 	static let caseDisplayRepresentations: [DeviceKind: DisplayRepresentation] = [
@@ -15,6 +15,7 @@ nonisolated enum DeviceKind: String, AppEnum, CaseIterable {
 		.watch: "Apple Watch",
 		.vision: "Apple Vision Pro",
 		.airpods: "AirPods",
+		.ipod: "iPod",
 		.homepod: "HomePod",
 		.appletv: "Apple TV",
 		.homeview: "HomeView",
@@ -33,7 +34,7 @@ struct DeviceEntity: IndexedEntity {
 	@EntityProperty(title: "Name", description: "The device's full name as Apple sells it, such as iPhone 16 Pro or MacBook Air 13-inch (M5).")
 	var name: String
 
-	@EntityProperty(title: "Kind", description: "The kind of device: iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, AirPods, HomePod, Apple TV or HomeView.")
+	@EntityProperty(title: "Kind", description: "The kind of device: iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, AirPods, iPod, HomePod, Apple TV or HomeView.")
 	var kind: DeviceKind?
 
 	@EntityProperty(title: "Product Line", description: "The product family it belongs to, such as iPhone Pro, iPad Air or MacBook Pro.")

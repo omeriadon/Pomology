@@ -1,0 +1,340 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-nano-1st-generation",
+	"category": "ipod",
+	"name": "iPod nano (1st generation)",
+	"line": "nano",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod nano (1st generation)/White"
+		}
+	],
+	"predecessor": "ipod-mini-2nd-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-nano1": {
+			"title": "Apple Introduces iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/09/07Apple-Introduces-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-nano2": {
+			"title": "Apple Introduces the New iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/09/12Apple-Introduces-the-New-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112507": {
+			"title": "iPod nano - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112507",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-nanos": {
+			"title": "List of iPod nanos",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPod_nanos",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Flash storage"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Colour screen"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Replaced iPod mini"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2005-09-07",
+			"evidence": [
+				{
+					"source": "apple-nano1",
+					"quote": "07 September 2005"
+				}
+			]
+		},
+		"released": {
+			"value": "2005-09-07",
+			"evidence": [
+				{
+					"source": "apple-nano1",
+					"quote": "available immediately in a 4GB model priced at just"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2006-09-12",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "today introduced the all-new iPod® nano with"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 199
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-nano1",
+					"quote": "$199, with both models available i"
+				}
+			]
+		},
+		"height": {
+			"value": 88.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "3.5 x 1.6 x 0.27"
+				}
+			]
+		},
+		"width": {
+			"value": 40.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "3.5 x 1.6 x 0.27"
+				}
+			]
+		},
+		"depth": {
+			"value": 6.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "3.5 x 1.6 x 0.27"
+				}
+			]
+		},
+		"weight": {
+			"value": 42.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "1.5 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5021c",
+			"evidence": [
+				{
+					"source": "applewiki-nanos",
+					"quote": "PortalPlayer PP5021C"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "iPod nano - Tech Specs –"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				2,
+				4
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "MA005LL/A (4GB white)"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "1GB, 2GB or 4GB flash drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 14,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "Up to 14 hours of music playback; up to 4 ho"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1137"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1137: February 2006"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.3.1",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.3.1 (5.3.1)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 1.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112507",
+							"quote": "1.5-inch (diagonal) color LCD with LED"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						176,
+						132
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112507",
+							"quote": "176 x 132 pixel resolution, .168-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 147,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112507",
+							"quote": "176 x 132 pixel resolution, .168-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,483 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-touch-5th-generation",
+	"category": "ipod",
+	"name": "iPod touch (5th generation)",
+	"line": "touch",
+	"images": [
+		{
+			"finish": "Black & Slate",
+			"asset": "Devices/iPod/iPod touch (5th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "White & Silver",
+			"asset": "Devices/iPod/iPod touch (5th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod touch (5th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Yellow",
+			"asset": "Devices/iPod/iPod touch (5th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod touch (5th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		}
+	],
+	"predecessor": "ipod-touch-4th-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-set2012": {
+			"title": "Apple Introduces New iPod touch and iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2012/09/12Apple-Introduces-New-iPod-touch-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-set2015": {
+			"title": "Apple Introduces The Best iPod touch Yet",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/07/15Apple-Introduces-The-Best-iPod-touch-Yet/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112021": {
+			"title": "iPod touch (5th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112021",
+			"checked": "2026-12-22"
+		},
+		"wiki-touch": {
+			"title": "iPod Touch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "4-inch Retina display"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "A5 chip"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "5 MP camera and Siri"
+		}
+	],
+	"notes": "A 16GB model without a rear camera came out in 2013, and Apple added it to the colour line-up in 2014.",
+	"specs": {
+		"announced": {
+			"value": "2012-09-12",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "13 September 2012"
+				}
+			]
+		},
+		"released": {
+			"value": "2012-10-11",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "available in five vibrant colours"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2015-07-15",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-set2015",
+					"quote": "today introduced the best iPod touch® yet and"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 329
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "AUD$329 inc"
+				}
+			]
+		},
+		"height": {
+			"value": 123.4,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Height: 4.86 inches (123.4 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 58.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Width: 2.31 inches (58.6 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 6.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Depth: 0.24 inch (6.1 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 88,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Weight: 3.10 ounces (88 grams)1"
+				}
+			]
+		},
+		"chip": {
+			"value": "a5",
+			"note": "Apple gives no core counts for the version in this iPod.",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "Apple A5"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Multi-Touch",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Multi-Touch IPS technology"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "iOS",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "9"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Buttons and Connectors"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				32,
+				64
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "64GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"note": "Every iPod touch uses flash storage.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "32 GB or 64 GB flash drive"
+				}
+			]
+		},
+		"port": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Music playback time: Up to 40 hours when fully charged"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Video playback time: Up to 8 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1421",
+				"A1509"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1421: May 2013"
+				},
+				{
+					"source": "apple-identify",
+					"quote": "A1509: June 2014"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.5,
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "512 MB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "802.11a/b/g/n Wi-Fi (802.11n 2.4GHz"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "Bluetooth 4"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iOS 6",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "iOS 6, the world’s most a"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 9",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "9.3.5"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "4-inch (diagonal) widescreen display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						640,
+						1136
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "1136-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 326,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "1136-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no rate. 60 Hz is the standard rate for these screens.",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "1136-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "rear",
+			"name": "Camera",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "5-megapixel iSight camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "5-megapixel iSight camera"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front Camera",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 1.2,
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "1.2MP photos"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "black-and-slate",
+			"name": "Black & Slate",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "white-and-silver",
+			"name": "White & Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "yellow",
+			"name": "Yellow",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

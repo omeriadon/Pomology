@@ -1,0 +1,356 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-touch-2nd-generation",
+	"category": "ipod",
+	"name": "iPod touch (2nd generation)",
+	"line": "touch",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod touch (2nd generation)/Black"
+		}
+	],
+	"predecessor": "ipod-touch-1st-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-set2008": {
+			"title": "Apple Introduces New iPod touch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2008/09/09Apple-Introduces-New-iPod-touch/",
+			"checked": "2026-12-22"
+		},
+		"apple-set2009": {
+			"title": "Apple Introduces New iPod touch Line-up",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2009/09/09Apple-Introduces-New-iPod-touch-Lineup/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112319": {
+			"title": "iPod touch (2nd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112319",
+			"checked": "2026-12-22"
+		},
+		"wiki-touch": {
+			"title": "iPod Touch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Volume buttons"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Built-in speaker"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Contoured metal design"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2008-09-09",
+			"evidence": [
+				{
+					"source": "apple-set2008",
+					"quote": "09 September 2008"
+				}
+			]
+		},
+		"released": {
+			"value": "2008-09-09",
+			"evidence": [
+				{
+					"source": "apple-set2008",
+					"quote": "available for just A$329 RRP inc GST for the 8GB"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2009-09-09",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-set2009",
+					"quote": "today announced the new iPod touch lineup sta"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 329
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-set2008",
+					"quote": "A$329 RRP inc GST for the 8GB model"
+				}
+			]
+		},
+		"height": {
+			"value": 110,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Height: 4.3 inches (110 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 61.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Width: 2.4 inches (61.8 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 8.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Depth: 0.33 inch (8.5 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 115,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Weight: 4.05 ounces (115 grams)1"
+				}
+			]
+		},
+		"chip": {
+			"value": "samsung-arm11",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "Samsung S5L8720"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Multi-Touch",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Multi-Touch display"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "iOS",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "4"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "buttons and controls"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8,
+				16,
+				32
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "8GB, 16GB, or 32GB flash drive2"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "8GB, 16GB, or 32GB flash drive2"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 36,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Music playback time: Up to 36 hours when fully charged"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "Video playback time: Up to 6 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1288"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1288: September 2008"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Stainless Steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.128,
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "128 MB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "802.11b/g)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iPhone OS 2",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "iagonal) widescreen Multi-Touch display"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 4",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "4.2.1"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112319",
+							"quote": "3.5-inch (diagonal) widescreen Multi-T"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						320,
+						480
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112319",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 163,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112319",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no rate. 60 Hz is the standard rate for these screens.",
+					"evidence": [
+						{
+							"source": "apple-specs-112319",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,342 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-shuffle-4th-generation",
+	"category": "ipod",
+	"name": "iPod shuffle (4th generation)",
+	"line": "shuffle",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod shuffle (4th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod shuffle (4th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/iPod/iPod shuffle (4th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Orange",
+			"asset": "Devices/iPod/iPod shuffle (4th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod shuffle (4th generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		}
+	],
+	"predecessor": "ipod-shuffle-3rd-generation",
+	"sources": {
+		"aac-shuffle": {
+			"title": "Teardown Tuesday: 4th Generation iPod Shuffle",
+			"publisher": "All About Circuits",
+			"url": "https://www.allaboutcircuits.com/news/teardown-tuesday-4th-generation-ipod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle4": {
+			"title": "Apple Unveils New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/09/01Apple-Unveils-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112422": {
+			"title": "iPod shuffle (4th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112422",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Clickable buttons return"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "VoiceOver button"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Built-in clip"
+		}
+	],
+	"notes": "Apple refreshed the colours in 2012 and 2015.",
+	"specs": {
+		"announced": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-shuffle4",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"released": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-shuffle4",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2017-07-27",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "On July 27, 2017, Apple removed the iPod Nano and Shuffle from its stores"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-shuffle4",
+					"quote": "AUD$69 inc GST"
+				}
+			]
+		},
+		"height": {
+			"value": 29,
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Height: 1.14 inches (29.0 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 31.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Width: 1.24 inches (31.6 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 8.7,
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Depth: 0.34 inch (8.7 mm) including clip"
+				}
+			]
+		},
+		"weight": {
+			"value": 12.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Weight: 0.44 ounce (12.5 grams)2"
+				}
+			]
+		},
+		"chip": {
+			"value": "apple-333s0350",
+			"evidence": [
+				{
+					"source": "aac-shuffle",
+					"quote": "this is probably the SoC that controls the iPod"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Control Pad"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "iPod shuffle (4th genera"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Volume Buttons",
+				"VoiceOver Button",
+				"Power Switch"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Buttons and Connectors"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				2
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "2GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"note": "Every iPod shuffle uses flash storage.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "has flash memory instead of a hard drive"
+				}
+			]
+		},
+		"port": {
+			"value": "3.5 mm Headphone Jack",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "headphone port are both located on the botto"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 15,
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Up to 15 hours of audio playback"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1373"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1373: July 2015"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112422",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.0.3",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.0.3"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "orange",
+			"name": "Orange",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

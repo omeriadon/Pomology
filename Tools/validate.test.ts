@@ -289,7 +289,7 @@ test("a Mac can have no USB-A ports and no Ethernet", () => {
 
 const macMistakes: [string, string, (mac: any, files: any) => void, string][] = [
 	["an iPhone-only property on a Mac", "macbook-air", (m) => (m.specs.magSafe = fixtureQuote(true)), "only for iphone, not mac"],
-	["iPhone, iPad, Apple Watch and Vision memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, watch, vision, not mac"],
+	["iPhone, iPad, Apple Watch and Vision memory on a Mac", "macbook-air", (m) => (m.specs.ram = fixtureQuote(16)), "only for iphone, ipad, watch, vision, ipod, not mac"],
 	["a laptop-only property on a desktop", "mac-mini", (m) => (m.specs.batteryEnergy = fixtureQuote(50)), "only for Laptop Macs, not Desktop"],
 	["a missing laptop property", "macbook-air", (m) => delete m.specs.batteryEnergy, '"batteryEnergy" is missing'],
 	["a missing Mac property", "mac-studio", (m) => delete m.specs.thunderboltPorts, '"thunderboltPorts" is missing'],
@@ -458,7 +458,7 @@ test("Wi-Fi 4 is a valid choice for an iPhone too", () => {
 
 const watchMistakes: [string, (watch: any, files: any) => void, string][] = [
 	["an iPhone-only property on an Apple Watch", (w) => (w.specs.magSafe = fixtureQuote(true)), "only for iphone, not watch"],
-	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, homeview, not watch"],
+	["an iPhone and iPad property on an Apple Watch", (w) => (w.specs.port = fixtureQuote("USB-C")), "only for iphone, ipad, homeview, ipod, not watch"],
 	["a missing Apple Watch property", (w) => delete w.specs.waterResistance, '"waterResistance" is missing'],
 	["a missing Apple Watch screen property", (w) => delete w.screens[0].specs.displayArea, '"displayArea" is missing'],
 	["a missing case property", (w) => delete w.cases[0].specs.caseWeight, '"caseWeight" is missing'],
@@ -635,7 +635,7 @@ const airpodsMistakes: [string, string, (a: any, files: any) => void, string][] 
 	["AirPods Max with a charging case", "max", (a) => (a.chargingCases = [{ id: "case", name: "Case", specs: {} }]), "AirPods Max have no charging case"],
 	["a screen on AirPods", "pro", (a, files) => (a.screens = structuredClone(files[phone].screens)), "/screens"],
 	["an iPhone line on AirPods", "pro", (a) => (a.line = "pro-max"), "/line"],
-	["an iPhone property on AirPods", "pro", (a) => (a.specs.ram = fixtureQuote(8)), "only for iphone, ipad, watch, vision, not airpods"],
+	["an iPhone property on AirPods", "pro", (a) => (a.specs.ram = fixtureQuote(8)), "only for iphone, ipad, watch, vision, ipod, not airpods"],
 	["ear tips on open AirPods", "standard", (a) => (a.specs.earTipSizes = fixtureQuote(["M"])), "only for airpods pro, not airpods standard"],
 	["a charging port on AirPods with a case", "pro", (a) => (a.specs.chargingPort = fixtureQuote("USB-C")), "only for airpods max"],
 	["a missing charging case property", "pro", (a) => delete a.chargingCases[0].specs.chargingCaseMagSafe, '"chargingCaseMagSafe" is missing'],

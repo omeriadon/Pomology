@@ -1,0 +1,429 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-touch-4th-generation",
+	"category": "ipod",
+	"name": "iPod touch (4th generation)",
+	"line": "touch",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod touch (4th generation)/Black"
+		},
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod touch (4th generation)/White"
+		}
+	],
+	"predecessor": "ipod-touch-3rd-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-set2012": {
+			"title": "Apple Introduces New iPod touch and iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2012/09/12Apple-Introduces-New-iPod-touch-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112431": {
+			"title": "iPod touch (4th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112431",
+			"checked": "2026-12-22"
+		},
+		"apple-touch4": {
+			"title": "Apple Introduces New iPod touch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/09/01Apple-Introduces-New-iPod-touch/",
+			"checked": "2026-12-22"
+		},
+		"wiki-touch": {
+			"title": "iPod Touch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Retina display"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "A4 chip"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "FaceTime and HD video"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-touch4",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"released": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-touch4",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2013-05-30",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "today introduced the new lineup of the world’"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 289
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-touch4",
+					"quote": "AUD$289 inc GST; and the iPod classic"
+				}
+			]
+		},
+		"height": {
+			"value": 111,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Height: 4.4 inches (111.0 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 58.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Width: 2.32 inches (58.9 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 7.2,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Depth: 0.28 inch (7.2 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 101,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Weight: 3.56 ounces (101 grams)"
+				}
+			]
+		},
+		"chip": {
+			"value": "a4",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "Apple A4"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Multi-Touch",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Multi-Touch display"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "iOS",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "6"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "buttons that let you adjust volume an"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8,
+				32,
+				64
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "64GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"note": "Every iPod touch uses flash storage.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "32 GB or 64 GB flash drive"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "30-pin dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Music playback time: Up to 40 hours when fully charged"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 7,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Video playback time: Up to 7 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1367"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1367: October 2012"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Stainless Steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.256,
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "256 MB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "802.11b/g/n Wi-Fi (802.11n 2.4GHz on"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "Bluetooth 2"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iOS 4",
+			"evidence": [
+				{
+					"source": "apple-touch4",
+					"quote": "iOS 4.1 and Game Center—all"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iOS 6",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "6.1.6"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "3.5-inch (diagonal) widescreen Multi-T"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						640,
+						960
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "960-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 326,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "960-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no rate. 60 Hz is the standard rate for these screens.",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "960-by-640-pixel resolution at 326 pixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "rear",
+			"name": "Camera",
+			"specs": {
+				"cameraPosition": {
+					"value": "Rear",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "960 by 720"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.7,
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "960 by 720"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "front",
+			"name": "Front Camera",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "VGA-quality photos"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 0.3,
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "VGA-quality photos"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

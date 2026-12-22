@@ -1,0 +1,278 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-shuffle-1st-generation",
+	"category": "ipod",
+	"name": "iPod shuffle (1st generation)",
+	"line": "shuffle",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod shuffle (1st generation)/White"
+		}
+	],
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle1": {
+			"title": "Apple Introduces iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/01/11Apple-Introduces-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle2": {
+			"title": "Apple Unveils the New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/09/12Apple-Unveils-the-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112493": {
+			"title": "iPod shuffle - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112493",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"wiki-shuffle": {
+			"title": "iPod Shuffle",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Shuffle",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "First flash-based iPod"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "No screen"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Plugs straight into USB"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2005-01-11",
+			"evidence": [
+				{
+					"source": "apple-shuffle1",
+					"quote": "11 January 2005"
+				}
+			]
+		},
+		"released": {
+			"value": "2005-01-11",
+			"evidence": [
+				{
+					"source": "apple-shuffle1",
+					"quote": "11 January 2005"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2006-09-12",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "today introduced the new iPod shuffle, now th"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 149
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-shuffle1",
+					"quote": "$149 RRP inc GST and 1GB holding u"
+				}
+			]
+		},
+		"height": {
+			"value": 83.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "3.3 x 0.98 x 0.33"
+				}
+			]
+		},
+		"width": {
+			"value": 24.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "3.3 x 0.98 x 0.33"
+				}
+			]
+		},
+		"depth": {
+			"value": 8.4,
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "3.3 x 0.98 x 0.33"
+				}
+			]
+		},
+		"weight": {
+			"value": 22,
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": ".78 ounce"
+				}
+			]
+		},
+		"chip": {
+			"value": "stmp35xx",
+			"evidence": [
+				{
+					"source": "wiki-shuffle",
+					"quote": "based on the SigmaTel STMP35xx system on a chip (SOC)"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Control Pad"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "iPod shuffle - Tech Spec"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Volume Buttons",
+				"Power Switch"
+			],
+			"evidence": [
+				{
+					"source": "apple-shuffle1",
+					"quote": "controls to find their music; with iPo"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				0.5,
+				1
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "M9725LL/A (1GB)"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "512MB or 1GB USB flash drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "USB-A",
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "USB connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-specs-112493",
+					"quote": "Up to 12 hours"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1112"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1112: January 2005"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "USB connector"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Plastic",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "USB connector"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.1.5",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.1.5"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

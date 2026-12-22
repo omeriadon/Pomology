@@ -1,0 +1,384 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-nano-6th-generation",
+	"category": "ipod",
+	"name": "iPod nano (6th generation)",
+	"line": "nano",
+	"images": [
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Blue"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Green"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Pink"
+		},
+		{
+			"finish": "Orange",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Orange"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Silver"
+		},
+		{
+			"finish": "Graphite",
+			"asset": "Devices/iPod/iPod nano (6th generation)/Graphite"
+		}
+	],
+	"predecessor": "ipod-nano-5th-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-nano6": {
+			"title": "Apple Reinvents iPod nano With Multi-Touch Interface",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/09/01Apple-Reinvents-iPod-nano-With-Multi-Touch-Interface/",
+			"checked": "2026-12-22"
+		},
+		"apple-set2012": {
+			"title": "Apple Introduces New iPod touch and iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2012/09/12Apple-Introduces-New-iPod-touch-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112432": {
+			"title": "iPod nano (6th generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112432",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-nanos": {
+			"title": "List of iPod nanos",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPod_nanos",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Multi-Touch screen"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Built-in clip"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Nearly half the size"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-nano6",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"released": {
+			"value": "2010-09-01",
+			"evidence": [
+				{
+					"source": "apple-nano6",
+					"quote": "02 September 2010"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2012-09-12",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-set2012",
+					"quote": "today introduced the new lineup of the world’"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 199
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-nano6",
+					"quote": "AUD$199 inc GST; the incredible new i"
+				}
+			]
+		},
+		"height": {
+			"value": 37.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Height: 1.48 inches (37.5 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 40.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Width: 1.61 inches (40.9 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 8.78,
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Depth: 0.35 inch (8.78 mm) including clip"
+				}
+			]
+		},
+		"weight": {
+			"value": 21.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Weight: 0.74 ounce (21.1 grams)1"
+				}
+			]
+		},
+		"chip": {
+			"value": "s5l8723",
+			"evidence": [
+				{
+					"source": "applewiki-nanos",
+					"quote": "Samsung S5L8723"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Multi-Touch",
+			"evidence": [
+				{
+					"source": "apple-nano6",
+					"quote": "Multi-Touch Interface - Apple (AU)"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "iPod nano (6th generatio"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "buttons that let you adjust volume an"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8,
+				16
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "16GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "has flash memory instead of a hard drive"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Dock Connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Up to 24 hours of music playback when fully"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1366"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1366: September 2010"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112432",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.2",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.2"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 1.54,
+					"evidence": [
+						{
+							"source": "apple-specs-112432",
+							"quote": "1.54-inch (diagonal) color TFT display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						240,
+						240
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112432",
+							"quote": "240-by-240-pixel resolution"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 220,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112432",
+							"quote": "240-by-240-pixel resolution"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "orange",
+			"name": "Orange",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "graphite",
+			"name": "Graphite",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,288 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-shuffle-3rd-generation",
+	"category": "ipod",
+	"name": "iPod shuffle (3rd generation)",
+	"line": "shuffle",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod shuffle (3rd generation)/Silver"
+		},
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod shuffle (3rd generation)/Black"
+		}
+	],
+	"predecessor": "ipod-shuffle-2nd-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle3": {
+			"title": "Apple Announces Incredible New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2009/03/11Apple-Announces-Incredible-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle4": {
+			"title": "Apple Unveils New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/09/01Apple-Unveils-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112497": {
+			"title": "iPod shuffle (3rd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112497",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"globalspec-shuffle": {
+			"title": "Apple iPod Shuffle 3rd Generation 4GB Teardown",
+			"publisher": "Electronics360",
+			"url": "https://electronics360.globalspec.com/article/2188/apple-ipod-shuffle-3rd-generation-4gb-teardown",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "VoiceOver speaks song names"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Controls on the earphone cord"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Smaller than an AA battery"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2009-03-11",
+			"evidence": [
+				{
+					"source": "apple-shuffle3",
+					"quote": "11 March 2009"
+				}
+			]
+		},
+		"released": {
+			"value": "2009-03-11",
+			"evidence": [
+				{
+					"source": "apple-shuffle3",
+					"quote": "now shipping and comes in silver or black"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2010-09-01",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-shuffle4",
+					"quote": "today announced the new redesigned iPod shuff"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 129
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-shuffle3",
+					"quote": "A$129 inc GST through the Apple Sto"
+				}
+			]
+		},
+		"height": {
+			"value": 45.2,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "1.8 inches (45.2 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 17.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "0.7 inch (17.5 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 7.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "0.3 inch (7.8 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 10.7,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "0.38 ounce (10.7 grams)1"
+				}
+			]
+		},
+		"chip": {
+			"value": "s5l8442",
+			"evidence": [
+				{
+					"source": "globalspec-shuffle",
+					"quote": "Application Processor - ARM Core, PoP S5L8442A01 - Samsung Semiconductor"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Control Pad"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "iPod shuffle (3rd genera"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Power Switch"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "controls"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				4
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "2GB or 4GB flash drive2"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "2GB or 4GB flash drive2"
+				}
+			]
+		},
+		"port": {
+			"value": "3.5 mm Headphone Jack",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 10,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "Playback time: Up to 10 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1271"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1271: September 2009"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "for iPod shuffle in anodized aluminum"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "for iPod shuffle in anodized aluminum"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.1",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.1"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

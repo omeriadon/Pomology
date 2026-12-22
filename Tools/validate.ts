@@ -140,7 +140,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (scopes.includes(p.scope) && !p.optional && !doesNotApply(p) && !(p.key in specs)) {
+				if (scopes.includes(p.scope) && !p.optional && !(f.category === "ipod" && p.ipodOptional) && !doesNotApply(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing.${p.nullable ? " Use null with a note if it's unknown" : ""}`);
 				}
 			}
@@ -514,7 +514,8 @@ function checkImages(path: string, f: Json, errors: string[]) {
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 	const finishes = (f.finishes ?? []).map((x: Json) => x.name);
 	const images = f.images.map((x: Json) => x.finish ?? null);
-	for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
+	// Apple no longer has a photo of every iPod colour.
+	if (f.category !== "ipod") for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
 	for (const finish of images) {
 		if (finish && !finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
 		else if (!finish && finishes.length) fail("an image with no finish, but this has finishes");
@@ -583,6 +584,7 @@ function checkSense(path: string, f: Json, errors: string[]) {
 		appletv: [100, 1200],
 		homeview: [200, 1500],
 		vision: [500, 1200],
+		ipod: [10, 250],
 	};
 	const [lightest, heaviest] = weights[f.category];
 	for (const key of ["weight", "weightCellular"]) {
