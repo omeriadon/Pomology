@@ -17,6 +17,15 @@ struct AboutView: View {
 					Text("\(Text(version).foregroundStyle(.secondary)) \(Text("(\(build))").foregroundStyle(.tertiary))")
 						.monospaced()
 				}
+				Link(destination: PushConfig.privacyPolicyURL) {
+					HStack {
+						Text("Privacy Policy")
+						Spacer()
+						Image(systemName: "arrow.up.right")
+							.font(.footnote)
+							.foregroundStyle(.tertiary)
+					}
+				}
 			}
 
 			Section {

@@ -247,6 +247,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var released: String? { specs["released"]?.value.string }
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }
 	var chipID: String? { specs["chip"]?.value.string }
+	var supportsAppleIntelligence: Bool { specs["appleIntelligence"]?.value.bool == true }
 	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
 	var family: String { line }
 	var imageURL: URL? { images?.first?.value }

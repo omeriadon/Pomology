@@ -1,7 +1,7 @@
 #if DEBUG
 	import SwiftUI
 
-	/// Every chip icon, then the boxes for one chip of each distinct die layout, so they can be iterated on together.
+	/// Every chip badge and icon, then the boxes for one chip of each distinct die layout, so they can be iterated on together.
 	struct ChipDiagramsDebugView: View {
 		@Environment(\.catalogue) private var catalogue
 
@@ -58,6 +58,11 @@
 			VStack(alignment: .leading, spacing: 8) {
 				Text(kind.title)
 					.font(.headline)
+				LazyVGrid(columns: [GridItem(.adaptive(minimum: 32), spacing: 10)], spacing: 10) {
+					ForEach(catalogue.parts(kind)) { part in
+						ChipBadge(name: part.name)
+					}
+				}
 				LazyVGrid(columns: [GridItem(.adaptive(minimum: 84), spacing: 14)], spacing: 14) {
 					ForEach(catalogue.parts(kind)) { part in
 						RouteLink(route: .part(part.id)) {

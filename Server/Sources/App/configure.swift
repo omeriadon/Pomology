@@ -12,13 +12,17 @@ func configure(_ app: Application, config: ServerConfig, pushSender: (any PushSe
 		app.logger.warning("POMOLOGY_ADMIN_TOKEN is not set: /v1/admin/* routes are unauthenticated.")
 	}
 
+	if config.contactEmail == nil {
+		app.logger.warning("POMOLOGY_CONTACT_EMAIL is not set: the privacy policy has no email address on it.")
+	}
+
 	let sender: any PushSender
 	if let pushSender {
 		sender = pushSender
 	} else {
 		sender = try LiveAPNSSender(config: config.apns, logger: app.logger)
 		if !sender.isConfigured {
-			app.logger.warning("APNs keys are not configured (APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY*). Device registration works, but sending pushes will return 503.")
+			app.logger.warning("APNs is not configured: \(config.apnsProblems.joined(separator: "; ")). Device registration works, but sending pushes will return 503.")
 		}
 	}
 

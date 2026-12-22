@@ -14,6 +14,13 @@ func routes(_ app: Application, config: ServerConfig, store: DeviceStore, pushSe
 		)
 	}
 
+	app.get("privacy") { _ -> Response in
+		Response(
+			headers: ["Content-Type": "text/html; charset=utf-8"],
+			body: .init(string: PrivacyPolicy.html(contactEmail: config.contactEmail))
+		)
+	}
+
 	let v1 = app.grouped("v1")
 
 	v1.post("devices", "register") { req async throws -> HTTPStatus in

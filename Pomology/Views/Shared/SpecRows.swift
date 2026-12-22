@@ -101,18 +101,19 @@ struct SpecRowView: View {
 	}
 
 	/// The pages this value leads to: parts, or an operating system.
-	private var links: [(name: String, route: Route)] {
+	private var links: [(name: String, route: Route, chip: String?)] {
 		if ["launchOS", "latestOS"].contains(row.property.key), let text = row.value.string, let system = catalogue.system(named: text) {
-			return [(text, .system(system.id))]
+			return [(text, .system(system.id), nil)]
 		}
 		guard row.property.type == .link || row.property.type == .links else { return [] }
 		let variantID = row.spec?.variant
 		return row.value.strings.enumerated().compactMap { index, id in
 			guard let part = catalogue.parts[id] else { return nil }
+			let chip = Part.Kind.chipKinds.contains(part.type) ? part.name : nil
 			if index == 0, let variantID, let variant = part.variants?.first(where: { $0.id == variantID }) {
-				return ("\(part.name) (\(variant.name))", .part(part.id))
+				return ("\(part.name) (\(variant.name))", .part(part.id), chip)
 			}
-			return (part.name, .part(part.id))
+			return (part.name, .part(part.id), chip)
 		}
 	}
 
@@ -131,8 +132,11 @@ struct SpecRowView: View {
 			VStack(alignment: .trailing, spacing: 6) {
 				ForEach(links, id: \.route) { link in
 					RouteLink(route: link.route) {
-						HStack(spacing: 4) {
+						HStack(spacing: link.chip == nil ? 4 : 8) {
 							Text(link.name)
+							if let chip = link.chip {
+								ChipBadge(name: chip)
+							}
 							Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 						}
 					}

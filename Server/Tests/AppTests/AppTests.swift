@@ -100,6 +100,34 @@ struct AppTests {
 		}
 	}
 
+	@Test("Privacy policy is served as a web page")
+	func privacyPolicy() async throws {
+		try await withTestApp { app, _ in
+			try await app.test(.GET, "privacy") { res async in
+				#expect(res.status == .ok)
+				#expect(res.headers.contentType == .html)
+				#expect(res.body.string.contains("Pomology Privacy Policy"))
+			}
+		}
+		#expect(PrivacyPolicy.html(contactEmail: "a@example.com").contains("mailto:a@example.com"))
+	}
+
+	@Test("APNs settings accept a wrapped key and say what's missing")
+	func apnsSettings() {
+		let pem = "-----BEGIN PRIVATE KEY-----\n\(String(repeating: "A", count: 120))\n-----END PRIVATE KEY-----"
+		let wrapped = Data(pem.utf8).base64EncodedString(options: [.lineLength64Characters, .endLineWithLineFeed])
+		var values = ["APNS_TEAM_ID": "TEAM", "APNS_KEY_ID": "KEY", "APNS_PRIVATE_KEY_BASE64": wrapped]
+
+		let complete = ServerConfig.fromEnvironment { values[$0] }
+		#expect(complete.apns?.production?.privateKeyPEM == pem)
+		#expect(complete.apnsProblems.isEmpty)
+
+		values["APNS_TEAM_ID"] = nil
+		let incomplete = ServerConfig.fromEnvironment { values[$0] }
+		#expect(incomplete.apns == nil)
+		#expect(incomplete.apnsProblems == ["APNS_TEAM_ID is missing"])
+	}
+
 	@Test("Admin routes require bearer token")
 	func adminAuth() async throws {
 		try await withTestApp(adminToken: "secret-123") { app, _ in
