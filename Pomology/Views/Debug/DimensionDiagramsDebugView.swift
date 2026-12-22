@@ -7,6 +7,7 @@
 		case dimensionDiagrams
 		case cameraVisualisers
 		case hardwareDiagrams
+		case displayDiagrams
 
 		var id: Self { self }
 
@@ -15,6 +16,7 @@
 				case .dimensionDiagrams: "Dimension Diagrams"
 				case .cameraVisualisers: "Camera Visualisers"
 				case .hardwareDiagrams: "Ports & Buttons Diagrams"
+				case .displayDiagrams: "Display Diagrams"
 			}
 		}
 
@@ -23,6 +25,7 @@
 				case .dimensionDiagrams: "ruler"
 				case .cameraVisualisers: "camera"
 				case .hardwareDiagrams: "cable.connector.horizontal"
+				case .displayDiagrams: "sun.max"
 			}
 		}
 	}
@@ -38,6 +41,8 @@
 					CameraVisualisersDebugView()
 				case .hardwareDiagrams:
 					HardwareDiagramsDebugView()
+				case .displayDiagrams:
+					DisplayDiagramsDebugView()
 			}
 		}
 	}
@@ -275,6 +280,79 @@
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.navigationTitle("Ports & Buttons")
 			.toolbarTitleView("Ports & Buttons")
+		}
+	}
+
+	/// Shows every distinct display diagram in the catalogue, once each, with how many devices share it.
+	struct DisplayDiagramsDebugView: View {
+		@Environment(\.catalogue) private var catalogue
+
+		private struct Sample: Identifiable {
+			let device: Device
+			var count = 1
+			var id: String { device.id }
+		}
+
+		private struct SampleGroup: Identifiable {
+			let title: String
+			let samples: [Sample]
+			var id: String { title }
+		}
+
+		private var groups: [SampleGroup] {
+			let categories: [(String, DeviceCategory)] = [("iPhone", .iphone), ("iPad", .ipad), ("Mac", .mac), ("Apple Watch", .watch), ("HomeView", .homeview)]
+			return categories.map { title, category in
+				var samples: [Sample] = []
+				var positions: [String: Int] = [:]
+				for device in catalogue.devices(in: category) {
+					let diagram = DeviceDisplayDiagram(device: device)
+					guard diagram.hasItems else { continue }
+					if let position = positions[diagram.signature] {
+						samples[position].count += 1
+					} else {
+						positions[diagram.signature] = samples.count
+						samples.append(Sample(device: device))
+					}
+				}
+				return SampleGroup(title: title, samples: samples)
+			}
+		}
+
+		var body: some View {
+			ScrollView {
+				LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 20, alignment: .top)], alignment: .leading, spacing: 24) {
+					ForEach(groups) { group in
+						Section {
+							ForEach(group.samples) { sample in
+								VStack(alignment: .leading, spacing: 8) {
+									HStack(alignment: .firstTextBaseline) {
+										RouteLink(route: .device(sample.device.id)) {
+											Text(sample.device.name)
+												.font(.subheadline.weight(.medium))
+										}
+										.buttonStyle(.plain)
+										Spacer()
+										if sample.count > 1 {
+											Text("\(sample.count) devices")
+												.font(.caption)
+												.foregroundStyle(.secondary)
+										}
+									}
+									DeviceDisplayDiagram(device: sample.device)
+								}
+							}
+						} header: {
+							Text(group.title)
+								.font(.title2.bold())
+								.frame(maxWidth: .infinity, alignment: .leading)
+						}
+					}
+				}
+				.padding(20)
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Display Diagrams")
+			.toolbarTitleView("Display Diagrams")
 		}
 	}
 #endif

@@ -31,7 +31,7 @@ private extension EnvironmentValues {
 	import Portal
 
 	/// A small tag that lifts into a clear glass card with Portal, blurring the page around it, and drops back onto the tag.
-	/// The card opens in the middle of the window's height, so a tall one has room wherever its tag is.
+	/// The card opens centred on the tag, moved only as far as it needs to stay inside the window.
 	///
 	/// Portal resizes its viewport at once, and anything animating its size along with that slides in from a corner. So the
 	/// viewport is only resized while the glass is still the size of the tag, and all the movement happens inside it.
@@ -133,7 +133,7 @@ private extension EnvironmentValues {
 					.clipShape(shape)
 					.glassEffect(.clear.interactive(), in: shape)
 				// The one tag, which travels between the page and its row in the card.
-				Button { open(shiftToMiddle()) } label: { tag.fixedSize() }
+				Button { open(shiftToCentre()) } label: { tag.fixedSize() }
 					.buttonStyle(.plain)
 					.allowsHitTesting(!isOpen)
 					// A card with no row for it has nowhere to put it.
@@ -147,9 +147,10 @@ private extension EnvironmentValues {
 			.onChange(of: isOpen) { _, isOpen in move(to: isOpen ? 1 : 0) }
 		}
 
-		/// How far to move the card from hanging under the tag to the middle of the window's height, staying clear of its sides.
-		private func shiftToMiddle() -> CGSize {
-			guard let geometry, let window = geometry.sourceView?.window, let source = geometry.sourceFrame(in: window) else { return .zero }
+		/// How far to move the card from hanging under the tag to being centred on it, kept inside the window.
+		private func shiftToCentre() -> CGSize {
+			guard let view = geometry?.sourceView, let window = view.window else { return .zero }
+			let source = view.convert(view.bounds, to: window)
 			// Centred when it doesn't fit, which is what Portal does too.
 			func fit(_ start: CGFloat, _ length: CGFloat, from lower: CGFloat, to upper: CGFloat) -> CGFloat {
 				length > upper - lower ? (lower + upper - length) / 2 : min(max(start, lower), upper - length)
@@ -157,7 +158,8 @@ private extension EnvironmentValues {
 			let safe = window.bounds.inset(by: window.safeAreaInsets)
 			let hanging = CGPoint(x: source.midX - cardSize.width / 2, y: source.minY)
 			let x = fit(hanging.x, cardSize.width, from: safe.minX + 16, to: safe.maxX - 16)
-			let y = fit(safe.midY - cardSize.height / 2, cardSize.height, from: window.bounds.minY, to: window.bounds.maxY)
+			let inSafeArea = fit(source.midY - cardSize.height / 2, cardSize.height, from: safe.minY + 8, to: safe.maxY - 8)
+			let y = fit(inSafeArea, cardSize.height, from: window.bounds.minY, to: window.bounds.maxY)
 			return CGSize(width: x - hanging.x, height: y - hanging.y)
 		}
 
