@@ -382,6 +382,7 @@ function checkIPadAccessories(path: string, f: Json, byID: Map<string, Json>, er
 const macFormFactors: Record<string, string> = {
 	"macbook-air": "Laptop",
 	"macbook-pro": "Laptop",
+	"macbook": "Laptop",
 	"macbook-neo": "Laptop",
 	imac: "All-in-One",
 	"mac-mini": "Desktop",
