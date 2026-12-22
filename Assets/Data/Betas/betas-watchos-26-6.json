@@ -122,6 +122,49 @@
 					"quote": "July 27, 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "23U95",
+			"date": "2026-11-10",
+			"note": "26.6.1. Apple released it on 9 November in the US, which was 10 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23u95",
+					"quote": "23U95"
+				},
+				{
+					"source": "security-releases",
+					"quote": "watchOS 26.6.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "09 Nov 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23U101",
+			"date": "2026-12-22",
+			"note": "26.6.2. Apple released it on 21 December in the US, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r26-6-2",
+					"quote": "23U101"
+				},
+				{
+					"source": "r26-6-2-security",
+					"quote": "Released December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r26-6-2-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -166,6 +209,30 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/news/releases/release-20260727f/",
 			"checked": "2026-12-17"
+		},
+		"r26-6-2": {
+			"title": "watchOS 26.6.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;23U101.json",
+			"checked": "2026-12-22"
+		},
+		"r26-6-2-security": {
+			"title": "About the security content of watchOS 26.6.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150291",
+			"checked": "2026-12-22"
+		},
+		"adb-23u95": {
+			"title": "watchOS 26.6.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;23U95.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

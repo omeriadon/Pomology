@@ -8,6 +8,93 @@
 	"builds": [
 		{
 			"stage": "releaseCandidate",
+			"build": "24H16",
+			"date": "2026-08-18",
+			"note": "Apple released it on 17 August in the US, which was 18 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h16",
+					"quote": "24H16"
+				},
+				{
+					"source": "adb-24h16",
+					"quote": "2026-08-17"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 2,
+			"build": "24H20",
+			"date": "2026-08-25",
+			"note": "Apple released it on 24 August in the US, which was 25 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h20",
+					"quote": "24H20"
+				},
+				{
+					"source": "adb-24h20",
+					"quote": "2026-08-24"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 3,
+			"build": "24H22",
+			"date": "2026-09-01",
+			"note": "Apple released it on 31 August in the US, which was 1 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h22",
+					"quote": "24H22"
+				},
+				{
+					"source": "adb-24h22",
+					"quote": "2026-08-31"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 4,
+			"build": "24H23",
+			"date": "2026-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h23-rc",
+					"quote": "24H23"
+				},
+				{
+					"source": "adb-24h23-rc",
+					"quote": "2026-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24H23",
+			"date": "2026-09-15",
+			"note": "Apple released it on 14 September in the US, which was 15 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h23",
+					"quote": "24H23"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.8"
+				},
+				{
+					"source": "security-releases",
+					"quote": "14 Sep 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
 			"number": 1,
 			"date": "2026-09-16",
 			"build": "24H208",
@@ -37,6 +124,26 @@
 				{
 					"source": "wb",
 					"quote": "21 September 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24H32",
+			"date": "2026-09-29",
+			"note": "15.8.1. Apple released it on 28 September in the US, which was 29 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24h32",
+					"quote": "24H32"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.8.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "28 Sep 2026"
 				}
 			]
 		},
@@ -222,6 +329,29 @@
 					"quote": "15 December 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "24H350",
+			"date": "2026-12-22",
+			"note": "15.8.5. Apple released it on 21 December in the US, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r15-8-5",
+					"quote": "24H350"
+				},
+				{
+					"source": "r15-8-5-security",
+					"quote": "Released December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r15-8-5-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -236,6 +366,60 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/Mac/15.x",
 			"checked": "2026-12-18"
+		},
+		"r15-8-5": {
+			"title": "macOS 15.8.5",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H350.json",
+			"checked": "2026-12-22"
+		},
+		"r15-8-5-security": {
+			"title": "About the security content of macOS Sequoia 15.8.5",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150287",
+			"checked": "2026-12-22"
+		},
+		"adb-24h16": {
+			"title": "macOS 15.8 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H16.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24h20": {
+			"title": "macOS 15.8 RC 2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H20.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24h22": {
+			"title": "macOS 15.8 RC 3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H22.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24h23-rc": {
+			"title": "macOS 15.8 RC 4",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H23-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24h23": {
+			"title": "macOS 15.8",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H23.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-24h32": {
+			"title": "macOS 15.8.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24H32.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

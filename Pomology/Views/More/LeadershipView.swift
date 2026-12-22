@@ -31,6 +31,8 @@ struct LeadershipView: View {
 	}
 
 	var body: some View {
+		// Searched once here, for both the results and the empty state.
+		let matches = filteredLeaders
 		Group {
 			if !trimmedQuery.isEmpty || mode == .people {
 				ScrollView {
@@ -40,7 +42,7 @@ struct LeadershipView: View {
 						}
 
 						if !trimmedQuery.isEmpty {
-							searchResults
+							searchResults(matches)
 						} else {
 							peopleContent
 						}
@@ -62,7 +64,7 @@ struct LeadershipView: View {
 		.overlay {
 			if catalogue.leaders.isEmpty {
 				ContentUnavailableView("No Leadership Data Yet", systemImage: "person.3")
-			} else if !trimmedQuery.isEmpty, filteredLeaders.isEmpty {
+			} else if !trimmedQuery.isEmpty, matches.isEmpty {
 				ContentUnavailableView.search(text: query)
 			}
 		}
@@ -84,8 +86,7 @@ struct LeadershipView: View {
 		.padding(.horizontal)
 	}
 
-	@ViewBuilder private var searchResults: some View {
-		let matches = filteredLeaders
+	@ViewBuilder private func searchResults(_ matches: [Leader]) -> some View {
 		if !matches.isEmpty {
 			VStack(alignment: .leading, spacing: 14) {
 				Text("\(matches.count) \(matches.count == 1 ? "person" : "people")")

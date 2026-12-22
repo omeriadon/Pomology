@@ -161,6 +161,29 @@
 					"source": "owner"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "24S320",
+			"date": "2026-12-22",
+			"note": "27.3.1. Apple lists it on 21 December in the US, at 10 am Pacific, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r27-3-1",
+					"quote": "watchOS 27.3.1 (24S320)"
+				},
+				{
+					"source": "r27-3-1",
+					"quote": "December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r27-3-1-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -199,6 +222,18 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-17"
+		},
+		"r27-3-1": {
+			"title": "watchOS 27.3.1 (24S320)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261221f/",
+			"checked": "2026-12-22"
+		},
+		"r27-3-1-security": {
+			"title": "About the security content of watchOS 27.3.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150290",
+			"checked": "2026-12-22"
 		}
 	}
 }

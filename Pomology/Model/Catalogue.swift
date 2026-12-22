@@ -19,7 +19,8 @@ nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
 }
 
 /// Everything in the catalogue. A value never changes; an update from GitHub swaps in a new one.
-nonisolated struct Catalogue: Sendable {
+/// It's a class so that handing it to a view copies one reference, not every list in it, and SwiftUI can tell at once that it's the same.
+final nonisolated class Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
 	let devices: [Device]
@@ -76,7 +77,7 @@ nonisolated struct Catalogue: Sendable {
 	/// The catalogue the app shows now. It changes when an update from GitHub is applied.
 	static var current: Catalogue { LiveCatalogue.shared.catalogue }
 
-	init(files: [URL]) {
+	convenience init(files: [URL]) {
 		self.init(contents: CatalogueContents(files: files))
 	}
 

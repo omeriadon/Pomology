@@ -345,7 +345,8 @@ private struct SpecPickerSheet: View {
 	}
 
 	private var listContent: some View {
-		List {
+		let groups = groups
+		return List {
 			ForEach(groups, id: \.section.id) { group in
 				Section {
 					ForEach(group.properties) { property in

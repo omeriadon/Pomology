@@ -913,6 +913,16 @@ test("a predicted build needs no build number or evidence", () => {
 	})).toBe("");
 });
 
+test("HomePod and HomeView ids leave out Software, and need no system", () => {
+	for (const [platform, slug] of [["HomePod Software", "homepod"], ["HomeView Software", "homeview"]]) {
+		expect(errorsAfterBetas((t) => {
+			t.id = `betas-${slug}-99-4`;
+			t.platform = platform;
+			t.major = 99;
+		})).not.toContain("betas-");
+	}
+});
+
 test("a whole predicted update needs no sources or system", () => {
 	expect(errorsAfterBetas((t) => {
 		t.id = "betas-ios-28-0";

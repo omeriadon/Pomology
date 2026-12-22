@@ -33,6 +33,9 @@ nonisolated enum Route: Hashable, Codable {
 	case utility(UtilityKind)
 	/// A list of every part of one kind: chips, accessories or watch bands.
 	case kind(Part.Kind)
+	#if DEBUG
+		case debug(DebugScreen)
+	#endif
 }
 
 extension Route {
@@ -57,6 +60,9 @@ extension Route {
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
+			#if DEBUG
+				case let .debug(screen): "debug.\(screen.rawValue)"
+			#endif
 		}
 	}
 }
@@ -622,6 +628,10 @@ final class Browser {
 				return current == .search ? nil : .search
 			case .settings, .about, .utilities, .utility:
 				return current == .more ? nil : .more
+			#if DEBUG
+				case .debug:
+					return current == .more ? nil : .more
+			#endif
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)
 				return current == column ? nil : column
@@ -636,7 +646,6 @@ final class Browser {
 
 	/// What a list of devices depends on, besides the catalogue.
 	private struct ResultsKey: Hashable {
-		let deviceIDs: [String]
 		let category: DeviceCategory
 		let families: Set<String>
 		let search: String
@@ -644,20 +653,19 @@ final class Browser {
 	}
 
 	/// The last list, since the list column, the page beside it and the sidebar all ask for the same one.
-	@ObservationIgnored private var lastResults: (key: ResultsKey, devices: [Device])?
+	@ObservationIgnored private var lastResults: (catalogue: Catalogue, key: ResultsKey, devices: [Device])?
 
 	func results(in catalogue: Catalogue, category: DeviceCategory) -> [Device] {
 		let query = search(for: category)
 		let key = ResultsKey(
-			deviceIDs: catalogue.devices(in: category).map(\.id),
 			category: category,
 			families: families,
 			search: query,
 			sortOrder: sortOrder
 		)
-		if let lastResults, lastResults.key == key { return lastResults.devices }
+		if let lastResults, lastResults.catalogue === catalogue, lastResults.key == key { return lastResults.devices }
 		let devices = sortedResults(in: catalogue, category: category, query: query)
-		lastResults = (key, devices)
+		lastResults = (catalogue, key, devices)
 		return devices
 	}
 

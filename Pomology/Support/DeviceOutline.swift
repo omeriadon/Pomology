@@ -83,7 +83,7 @@ struct DeviceOutline: Hashable {
 		self.notes = notes
 	}
 
-	/// The screen's size and place. Where the catalogue has both bezels across an axis, they fix the screen's size and place on it. Otherwise its size comes from its diagonal (or area, on a watch) and the shape of its pixels, drawn centred.
+	/// The screen's size and place. Where the catalogue has both bezels across an axis, they fix the screen's size and place on it. Otherwise its size comes from its diagonal (or pixel density or area, on a watch) and the shape of its pixels, drawn centred.
 	private static func screen(of device: Device, width: Double, height: Double, bezels: Bezels, radius: Double, profile: [Double]?) -> (screen: Screen?, notes: [String]) {
 		let calculated = calculatedSize(of: device, width: width, height: height)
 		func axis(_ near: Double?, _ far: Double?, of length: Double, calculated: Double?) -> (offset: Double, length: Double, known: Bool)? {
@@ -116,7 +116,7 @@ struct DeviceOutline: Hashable {
 		return kept.count >= 2 ? kept : nil
 	}
 
-	/// The screen's size from its diagonal (or area, on a watch) and the shape of its pixels, when it fits inside the body.
+	/// The screen's size from its diagonal (or pixel density or area, on a watch) and the shape of its pixels, when it fits inside the body.
 	private static func calculatedSize(of device: Device, width: Double, height: Double) -> (width: Double, height: Double)? {
 		let pixels = device.screens.first?.specs["resolution"]?.value.numbers ?? []
 		guard pixels.count == 2, let long = pixels.max(), let short = pixels.min(), long > 0, short > 0 else { return nil }
@@ -124,6 +124,9 @@ struct DeviceOutline: Hashable {
 		let longSide: Double
 		if let diagonal = device.screenNumber("screenSize") {
 			longSide = diagonal * 25.4 / (1 + ratio * ratio).squareRoot()
+		} else if device.category == "watch", let density = device.screenNumber("pixelDensity"), density > 0 {
+			// A watch's area leaves out its rounded corners, so its pixels give a truer size.
+			longSide = long / density * 25.4
 		} else if let area = device.screenNumber("displayArea") {
 			longSide = (area / ratio).squareRoot()
 		} else {

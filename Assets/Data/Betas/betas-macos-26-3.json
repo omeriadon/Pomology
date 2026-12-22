@@ -92,6 +92,46 @@
 					"quote": "11 Feb 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "25D2128",
+			"date": "2026-03-05",
+			"note": "26.3.1. Apple released it on 4 March in the US, which was 5 March in Australia.",
+			"evidence": [
+				{
+					"source": "adb-25d2128",
+					"quote": "25D2128"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Tahoe 26.3.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "04 Mar 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "25D2140",
+			"date": "2026-03-11",
+			"note": "26.3.2. Apple released it on 10 March in the US, which was 11 March in Australia.",
+			"evidence": [
+				{
+					"source": "adb-25d2140",
+					"quote": "25D2140"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Tahoe 26.3.2"
+				},
+				{
+					"source": "security-releases",
+					"quote": "10 Mar 2026"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -112,6 +152,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"adb-25d2128": {
+			"title": "macOS 26.3.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;25D2128.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-25d2140": {
+			"title": "macOS 26.3.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;25D2140.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

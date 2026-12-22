@@ -387,7 +387,7 @@ These are your own predictions, written by hand, so they have no sources or evid
 
 ## Beta timelines
 
-Each update of each platform is one file in `Assets/Data/Betas/`, checked against `Schemas/betaTimeline.schema.json`, even when Apple ships the same build to several platforms. iOS 27.4 is `betas-ios-27-4.json`, and its `id` is the same without `.json`. The platforms are iOS, iPadOS, macOS, watchOS, tvOS and visionOS.
+Each update of each platform is one file in `Assets/Data/Betas/`, checked against `Schemas/betaTimeline.schema.json`, even when Apple ships the same build to several platforms. iOS 27.4 is `betas-ios-27-4.json`, and its `id` is the same without `.json`. The platforms are iOS, iPadOS, macOS, watchOS, tvOS, visionOS, HomePod Software and HomeView Software. The last two use `homepod` and `homeview` in ids, such as `betas-homepod-27-3`, and get timelines from 26.0 even for updates with no betas.
 
 - `builds` lists every developer beta, public beta, release candidate and release, oldest first, with predictions after the real ones. A beta needs its `number`. A second build of the same beta, which Apple calls v2, adds `revision` 2.
 - A real build needs `build`, Apple's build number, and `date`, the date in Australia. Apple posts betas at 10 am Pacific, which is the next day in Australia, so say so in `note`.
@@ -395,7 +395,9 @@ Each update of each platform is one file in `Assets/Data/Betas/`, checked agains
 - `changes` lists what changed since the build before, a few words each with an SF Symbol and a `source`. Something Adon tells you uses the `owner` source. `devices` limits a change to the catalogue devices that get it. Leave `changes` out when nothing was reported.
 - A prediction has `"predicted": true` and no build number, evidence or changes. Its `date` can be a day, a month (`2027-01`), a quarter (`2027-Q1`), a half (`2027-H1`) or a year. `expected` says in a sentence what it should bring.
 - `expected` on the timeline itself says what the whole update should bring. A timeline made only of predictions needs no sources.
-- Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. An update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
+- Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. Apart from HomePod and HomeView, an update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
+- AppleDB (`https://api.appledb.dev/ios/<osStr>;<build>.json`, publisher `AppleDB`) is trusted for a build Apple has no page for, with the date from Apple's security releases page where it lists one. Where the same version has another build only for particular hardware, the timelines list the main one, except HomePod Software.
+- A point release's `note` starts with its version, such as `27.2.1.`.
 - iOS, iPadOS, macOS, watchOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Lifecycle status

@@ -37,7 +37,7 @@ struct ModelViewerCard: View {
 					isPicking = true
 				}
 			} pictures: {
-				ForEach(photos, id: \.self) { CatalogueImage($0) }
+				ForEach(photos.prefix(ShowcasePicture.limit), id: \.self) { ShowcasePicture(asset: $0) }
 			}
 			.modifier(ModelPreview(opener: opener, isActive: !isPicking))
 			.sheet(isPresented: $isPicking) {

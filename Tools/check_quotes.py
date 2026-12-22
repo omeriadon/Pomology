@@ -61,7 +61,7 @@ def main():
 		record = json.loads(file.read_text(encoding="utf-8"))
 		if record.get("kind") == "properties":
 			continue
-		if wanted and record["id"] not in wanted:
+		if wanted and record.get("id") not in wanted:
 			continue
 		for where, e in evidence_in(record):
 			url = record["sources"][e["source"]]["url"]

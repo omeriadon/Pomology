@@ -1,0 +1,166 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-ios-26-7",
+	"platform": "iOS",
+	"major": 26,
+	"minor": 7,
+	"builds": [
+		{
+			"stage": "releaseCandidate",
+			"build": "23H24",
+			"date": "2026-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h24-rc",
+					"quote": "23H24"
+				},
+				{
+					"source": "adb-23h24-rc",
+					"quote": "2026-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H24",
+			"date": "2026-09-15",
+			"note": "Apple released it on 14 September in the US, which was 15 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h24",
+					"quote": "23H24"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.7"
+				},
+				{
+					"source": "security-releases",
+					"quote": "14 Sep 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H30",
+			"date": "2026-09-29",
+			"note": "26.7.1. Apple released it on 28 September in the US, which was 29 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h30",
+					"quote": "23H30"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.7.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "28 Sep 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23H127",
+			"date": "2026-10-20",
+			"note": "26.7.2, RC. Apple released it on 19 October in the US, which was 20 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h127",
+					"quote": "23H127"
+				},
+				{
+					"source": "adb-23h127",
+					"quote": "2026-10-19"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H128",
+			"date": "2026-10-27",
+			"note": "26.7.2. Apple released it on 26 October in the US, which was 27 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h128",
+					"quote": "23H128"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.7.2"
+				},
+				{
+					"source": "security-releases",
+					"quote": "26 Oct 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H131",
+			"date": "2026-11-10",
+			"note": "26.7.3. Apple released it on 9 November in the US, which was 10 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h131",
+					"quote": "23H131"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.7.3"
+				},
+				{
+					"source": "security-releases",
+					"quote": "09 Nov 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"adb-23h24-rc": {
+			"title": "iOS 26.7 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H24-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23h24": {
+			"title": "iOS 26.7",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H24.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-23h30": {
+			"title": "iOS 26.7.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H30.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23h127": {
+			"title": "iOS 26.7.2 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H127.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23h128": {
+			"title": "iOS 26.7.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H128.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23h131": {
+			"title": "iOS 26.7.3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23H131.json",
+			"checked": "2026-12-22"
+		}
+	}
+}

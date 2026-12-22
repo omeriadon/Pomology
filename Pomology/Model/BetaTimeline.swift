@@ -3,11 +3,22 @@ import Foundation
 /// Every beta, release candidate and release of one update of one platform, such as iOS 27.4, from `Data/Betas`.
 /// Each platform has its own timeline, even when Apple ships the same build to several.
 nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
-	/// In the order they're listed. tvOS has betas, but no systems in the catalogue yet.
+	/// In the order they're listed. tvOS, HomePod and HomeView have betas, but no systems in the catalogue yet.
 	enum Platform: String, Decodable, CaseIterable, Identifiable, Sendable {
 		case iOS, iPadOS, macOS, watchOS, tvOS, visionOS
+		case homePod = "HomePod Software"
+		case homeView = "HomeView Software"
 
 		var id: Self { self }
+
+		/// The platform in ids, such as `ios` or `homepod`.
+		var slug: String {
+			switch self {
+				case .homePod: "homepod"
+				case .homeView: "homeview"
+				case .iOS, .iPadOS, .macOS, .watchOS, .tvOS, .visionOS: rawValue.lowercased()
+			}
+		}
 
 		/// Stands in for a system's icon where the catalogue has no system for the platform.
 		var symbol: String {
@@ -18,6 +29,8 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 				case .watchOS: "applewatch"
 				case .tvOS: "appletv"
 				case .visionOS: "visionpro"
+				case .homePod: "homepod"
+				case .homeView: "display"
 			}
 		}
 	}
@@ -104,7 +117,7 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 
 	/// The id of the system it belongs to, such as `ios-27`, whether or not the catalogue has it.
 	var systemID: String {
-		"\(platform.rawValue.lowercased())-\(major)"
+		"\(platform.slug)-\(major)"
 	}
 
 	/// The newest build that has come out, or the first prediction when none has.

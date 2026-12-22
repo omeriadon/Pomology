@@ -42,6 +42,10 @@ struct DestinationView: View {
 				UtilityView(kind: kind)
 			case let .kind(kind):
 				AccessoryCategoryView(kind: kind)
+			#if DEBUG
+				case let .debug(screen):
+					DebugDestinationView(screen: screen)
+			#endif
 		}
 	}
 

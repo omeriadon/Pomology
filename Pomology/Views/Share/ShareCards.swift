@@ -37,35 +37,38 @@ enum ShareCardLayout {
 
 /// A drawn card, ready for the share sheet as a PNG.
 nonisolated struct ShareCardImage: Transferable, Sendable {
-	let png: Data
+	let picture: CGImage
 	let fileName: String
 
 	static var transferRepresentation: some TransferRepresentation {
 		DataRepresentation(exportedContentType: .png) { card in
-			card.png
+			try card.png()
 		}
 		.suggestedFileName { card in
 			card.fileName
 		}
 	}
+
+	/// Encoded only when it's shared, as it takes long enough to stall the sheet.
+	private func png() throws -> Data {
+		let data = NSMutableData()
+		guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+			throw CocoaError(.fileWriteUnknown)
+		}
+		CGImageDestinationAddImage(destination, picture, nil)
+		guard CGImageDestinationFinalize(destination) else { throw CocoaError(.fileWriteUnknown) }
+		return data as Data
+	}
 }
 
 enum ShareCardRenderer {
-	/// Draws a card, and returns it as a picture for the preview and as PNG data for sharing.
+	/// Draws a card, and returns it as a picture for the preview and ready to share as a PNG.
 	static func render(_ card: some View, named name: String) -> (preview: CGImage, image: ShareCardImage)? {
 		let renderer = ImageRenderer(content: card)
 		renderer.scale = ShareCardLayout.scale
 		// Transparent outside rounded corners, so a card's picture keeps them.
 		renderer.isOpaque = false
-		guard let cgImage = renderer.cgImage, let png = pngData(from: cgImage) else { return nil }
-		return (cgImage, ShareCardImage(png: png, fileName: name))
-	}
-
-	private static func pngData(from image: CGImage) -> Data? {
-		let data = NSMutableData()
-		guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else { return nil }
-		CGImageDestinationAddImage(destination, image, nil)
-		guard CGImageDestinationFinalize(destination) else { return nil }
-		return data as Data
+		guard let cgImage = renderer.cgImage else { return nil }
+		return (cgImage, ShareCardImage(picture: cgImage, fileName: name))
 	}
 }

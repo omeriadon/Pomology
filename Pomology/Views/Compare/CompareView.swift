@@ -8,9 +8,19 @@ private struct CompareLine: Identifiable {
 	let label: String
 	let property: Property
 	let rows: [SpecRow?]
+	/// Worked out once, as typing in the search would otherwise redo it for every line.
+	let isDifferent: Bool
+
+	init(id: String, label: String, property: Property, rows: [SpecRow?]) {
+		self.id = id
+		self.label = label
+		self.property = property
+		self.rows = rows
+		isDifferent = Self.differ(rows)
+	}
 
 	/// Unknown isn't a difference. Two known values, or only some devices having a spec, can be.
-	var isDifferent: Bool {
+	private static func differ(_ rows: [SpecRow?]) -> Bool {
 		guard rows.contains(where: { $0?.isKnown == true }) else { return false }
 		if rows.contains(where: { $0 == nil }) { return true }
 		return Set(rows.compactMap(\.self).filter(\.isKnown).map { [$0.value.description, $0.spec?.variant ?? ""] }).count > 1
@@ -40,9 +50,11 @@ struct CompareView: View {
 			if devices.count < 2 {
 				CompareEmptyView(category: category, devices: devices, namespace: sheets) { sheet = $0 }
 			} else {
+				// Lined up here, so typing in the search doesn't line them up again.
 				CompareContentView(
 					category: category,
 					devices: devices,
+					everything: lines(for: devices),
 					comparisons: comparisons,
 					namespace: sheets,
 					sheet: $sheet
@@ -58,6 +70,26 @@ struct CompareView: View {
 			isSaved: comparisons.contains { $0.matches(devices.map(\.id), in: category) },
 			perform: { sheet = .save }
 		) : nil)
+	}
+
+	private func lines(for devices: [Device]) -> [CompareLine] {
+		var order: [String] = []
+		var samples: [String: SpecRow] = [:]
+		for device in devices {
+			for row in catalogue.rows(for: device) where samples[row.id] == nil {
+				order.append(row.id)
+				samples[row.id] = row
+			}
+		}
+		let hasSecondScreen = samples.keys.contains { $0.hasPrefix("screen.1.") }
+		return order.compactMap { id in
+			guard let sample = samples[id] else { return nil }
+			var label = sample.label
+			if hasSecondScreen, id.hasPrefix("screen.") {
+				label += id.hasPrefix("screen.0.") ? " (Main Screen)" : " (Second Screen)"
+			}
+			return CompareLine(id: id, label: label, property: sample.property, rows: devices.map { catalogue.row(id, for: $0) })
+		}
 	}
 
 	@ViewBuilder private func sheetContent(_ shown: CompareSheet, devices: [Device]) -> some View {
@@ -131,6 +163,8 @@ private struct CompareContentView: View {
 	@State private var isSharing = false
 	let category: DeviceCategory
 	let devices: [Device]
+	/// Every spec the devices have, lined up.
+	let everything: [CompareLine]
 	let comparisons: [SavedComparison]
 	let namespace: Namespace.ID
 	@Binding var sheet: CompareSheet?
@@ -202,7 +236,6 @@ private struct CompareContentView: View {
 	}
 
 	private func preparedData() -> PreparedData {
-		let everything = lines(for: devices)
 		// Only a saved comparison hides specs, and changing the devices makes it a different comparison, so everything shows again.
 		let saved = comparisons.filter { $0.matches(devices.map(\.id), in: category) }
 		let hiddenKeys = Set(saved.flatMap(\.hiddenSpecs))
@@ -258,26 +291,6 @@ private struct CompareContentView: View {
 			comparison.hiddenSpecs = keys.map { keys in comparison.hiddenSpecs.filter { !keys.contains($0) } } ?? []
 		}
 		try? context.save()
-	}
-
-	private func lines(for devices: [Device]) -> [CompareLine] {
-		var order: [String] = []
-		var samples: [String: SpecRow] = [:]
-		for device in devices {
-			for row in catalogue.rows(for: device) where samples[row.id] == nil {
-				order.append(row.id)
-				samples[row.id] = row
-			}
-		}
-		let hasSecondScreen = samples.keys.contains { $0.hasPrefix("screen.1.") }
-		return order.compactMap { id in
-			guard let sample = samples[id] else { return nil }
-			var label = sample.label
-			if hasSecondScreen, id.hasPrefix("screen.") {
-				label += id.hasPrefix("screen.0.") ? " (Main Screen)" : " (Second Screen)"
-			}
-			return CompareLine(id: id, label: label, property: sample.property, rows: devices.map { catalogue.row(id, for: $0) })
-		}
 	}
 }
 

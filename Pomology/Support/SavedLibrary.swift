@@ -85,7 +85,16 @@ final class SavedLibrary {
 	}
 
 	func bands(in section: CollectionSection, of catalogue: Catalogue) -> [Band] {
-		catalogue.parts(.band).flatMap(\.bands).filter { contains($0, in: section) }
+		// Only families with something saved are opened out, rather than making every band there is.
+		catalogue.parts(.band)
+			.filter { part in
+				switch section {
+					case .owned: ownedColours[part.id] != nil
+					case .bookmarks: bookmarked.contains { $0.hasPrefix("\(part.id)/") }
+				}
+			}
+			.flatMap(\.bands)
+			.filter { contains($0, in: section) }
 	}
 
 	func devices(in section: CollectionSection, of catalogue: Catalogue) -> [Device] {

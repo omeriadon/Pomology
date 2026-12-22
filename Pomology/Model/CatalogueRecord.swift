@@ -20,21 +20,32 @@ nonisolated enum CatalogueRecord: Sendable {
 	case other
 
 	static func decode(_ data: Data, using decoder: JSONDecoder = JSONDecoder()) throws -> CatalogueRecord {
-		struct Header: Decodable { let kind: String? }
-		switch try decoder.decode(Header.self, from: data).kind {
-			case "properties": return try .properties(decoder.decode(PropertyList.self, from: data))
-			case "device": return try .device(decoder.decode(Device.self, from: data))
-			case "part": return try .part(decoder.decode(Part.self, from: data))
-			case "system": return try .system(decoder.decode(OperatingSystem.self, from: data))
-			case "event": return try .event(decoder.decode(PastEvent.self, from: data))
-			case "confirmedEvent": return try .confirmedEvent(decoder.decode(ConfirmedEvent.self, from: data))
-			case "upcomingEvent": return try .upcomingEvent(decoder.decode(UpcomingEvent.self, from: data))
-			case "betaTimeline": return try .betaTimeline(decoder.decode(BetaTimeline.self, from: data))
-			case "glossary": return try .glossary(decoder.decode(GlossaryPage.self, from: data))
-			case "wordOfTheDay": return try .wordOfTheDay(decoder.decode(WordOfTheDay.self, from: data))
-			case "wallpaperCollection": return try .wallpaperCollection(decoder.decode(WallpaperCollection.self, from: data))
-			case "leadership": return try .leadership(decoder.decode(LeadershipRoster.self, from: data))
-			default: return .other
+		try decoder.decode(Reader.self, from: data).record
+	}
+
+	/// Reads the kind and then the rest from the same parsed file, so it's only parsed once.
+	private struct Reader: Decodable {
+		let record: CatalogueRecord
+
+		private enum CodingKeys: String, CodingKey { case kind }
+
+		init(from decoder: any Decoder) throws {
+			let kind = try decoder.container(keyedBy: CodingKeys.self).decodeIfPresent(String.self, forKey: .kind)
+			record = switch kind {
+				case "properties": try .properties(PropertyList(from: decoder))
+				case "device": try .device(Device(from: decoder))
+				case "part": try .part(Part(from: decoder))
+				case "system": try .system(OperatingSystem(from: decoder))
+				case "event": try .event(PastEvent(from: decoder))
+				case "confirmedEvent": try .confirmedEvent(ConfirmedEvent(from: decoder))
+				case "upcomingEvent": try .upcomingEvent(UpcomingEvent(from: decoder))
+				case "betaTimeline": try .betaTimeline(BetaTimeline(from: decoder))
+				case "glossary": try .glossary(GlossaryPage(from: decoder))
+				case "wordOfTheDay": try .wordOfTheDay(WordOfTheDay(from: decoder))
+				case "wallpaperCollection": try .wallpaperCollection(WallpaperCollection(from: decoder))
+				case "leadership": try .leadership(LeadershipRoster(from: decoder))
+				default: .other
+			}
 		}
 	}
 }

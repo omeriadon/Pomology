@@ -146,6 +146,54 @@
 					"source": "owner"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23G82",
+			"date": "2026-08-11",
+			"note": "26.6.1, RC. Apple released it on 10 August in the US, which was 11 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23g82",
+					"quote": "23G82"
+				},
+				{
+					"source": "adb-23g82",
+					"quote": "2026-08-10"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23G83",
+			"date": "2026-08-18",
+			"note": "26.6.1. Apple lists it on 17 August in the US, at 10 am Pacific, which was 18 August in Australia.",
+			"evidence": [
+				{
+					"source": "r-23g83",
+					"quote": "iPadOS 26.6.1 (23G83)"
+				},
+				{
+					"source": "r-23g83",
+					"quote": "August 17, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23G90",
+			"date": "2026-09-09",
+			"note": "26.6.2. Apple lists it on 8 September in the US, at 10 am Pacific, which was 9 September in Australia.",
+			"evidence": [
+				{
+					"source": "r-23g90",
+					"quote": "iPadOS 26.6.2 (23G90)"
+				},
+				{
+					"source": "r-23g90",
+					"quote": "September 8, 2026"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -196,6 +244,24 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/news/releases/release-20260727b/",
 			"checked": "2026-12-17"
+		},
+		"adb-23g82": {
+			"title": "iPadOS 26.6.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;23G82.json",
+			"checked": "2026-12-22"
+		},
+		"r-23g83": {
+			"title": "iPadOS 26.6.1 (23G83)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260817h/",
+			"checked": "2026-12-22"
+		},
+		"r-23g90": {
+			"title": "iPadOS 26.6.2 (23G90)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260908b/",
+			"checked": "2026-12-22"
 		}
 	}
 }

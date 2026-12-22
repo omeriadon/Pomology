@@ -53,6 +53,54 @@
 					"quote": "10 October 2023"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "21S67",
+			"date": "2023-10-18",
+			"note": "Apple released it on 17 October in the US, which was 18 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21s67-rc",
+					"quote": "21S67"
+				},
+				{
+					"source": "adb-21s67-rc",
+					"quote": "2023-10-17"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21S67",
+			"date": "2023-10-26",
+			"note": "Apple released it on 25 October in the US, which was 26 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21s67",
+					"quote": "21S67"
+				},
+				{
+					"source": "adb-21s67",
+					"quote": "2023-10-25"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21S71",
+			"date": "2023-11-08",
+			"note": "10.1.1. Apple released it on 7 November in the US, which was 8 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21s71",
+					"quote": "21S71"
+				},
+				{
+					"source": "adb-21s71",
+					"quote": "2023-11-07"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -61,6 +109,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Apple_Watch/10.x",
 			"checked": "2026-12-18"
+		},
+		"adb-21s67-rc": {
+			"title": "watchOS 10.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;21S67-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21s67": {
+			"title": "watchOS 10.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;21S67.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21s71": {
+			"title": "watchOS 10.1.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;21S71.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

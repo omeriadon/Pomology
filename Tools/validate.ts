@@ -670,7 +670,8 @@ function checkBetas(entries: [string, Json][], byID: Map<string, Json>, errors: 
 	for (const [path, f] of entries) {
 		if (f.kind !== "betaTimeline") continue;
 		const fail = (message: string) => errors.push(`${path}: ${message}`);
-		const expected = `betas-${f.platform.toLowerCase()}-${f.major}-${f.minor}`;
+		// "HomePod Software" is `homepod` in ids.
+		const expected = `betas-${f.platform.split(" ")[0].toLowerCase()}-${f.major}-${f.minor}`;
 		if (f.id !== expected) fail(`id must be "${expected}"`);
 		const sources = f.sources ?? {};
 		for (const [id, s] of Object.entries<Json>(sources)) {

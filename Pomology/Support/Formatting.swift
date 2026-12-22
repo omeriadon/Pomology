@@ -34,7 +34,17 @@ struct SpecFormatter {
 	}
 
 	func text(_ row: SpecRow?) -> Text {
-		pieces(row).reduce(Text(verbatim: "")) { result, piece in
+		Self.text(of: pieces(row))
+	}
+
+	/// Both at once, so the value is only formatted once.
+	func textAndPlain(_ row: SpecRow?) -> (text: Text, plain: String) {
+		let pieces = pieces(row)
+		return (Self.text(of: pieces), pieces.map(\.text).joined())
+	}
+
+	private static func text(of pieces: [Piece]) -> Text {
+		pieces.reduce(Text(verbatim: "")) { result, piece in
 			Text("\(result)\(Text(verbatim: piece.text).fontDesign(piece.isNumber ? .monospaced : .default))")
 		}
 	}

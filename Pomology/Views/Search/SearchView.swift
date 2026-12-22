@@ -21,6 +21,8 @@ struct SearchView: View {
 	@State private var results = SearchResults()
 	@State private var isSearching = false
 	@State private var searchTask: Task<Void, Never>?
+	/// What the results on screen are complete for, so coming back to the page doesn't search again.
+	@State private var finishedSearch: (query: String, catalogue: Catalogue)?
 
 	private var hubKey: HomeKey {
 		HomeKey(
@@ -103,7 +105,8 @@ struct SearchView: View {
 			}
 			.task(id: hubKey) {
 				hub = HomeContent(in: catalogue)
-				if !browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+				let current = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+				if !current.isEmpty, finishedSearch?.query != current || finishedSearch?.catalogue !== catalogue {
 					scheduleSearch(immediate: true)
 				}
 			}
@@ -129,6 +132,7 @@ struct SearchView: View {
 
 	private func scheduleSearch(immediate: Bool) {
 		searchTask?.cancel()
+		finishedSearch = nil
 		let query = browser.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
 		guard !query.isEmpty else {
 			isSearching = false
@@ -153,6 +157,7 @@ struct SearchView: View {
 			}
 			guard !Task.isCancelled else { return }
 			isSearching = false
+			finishedSearch = (query, currentCatalogue)
 		}
 	}
 }

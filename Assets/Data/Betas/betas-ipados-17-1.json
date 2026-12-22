@@ -55,6 +55,54 @@
 			]
 		},
 		{
+			"stage": "releaseCandidate",
+			"build": "21B74",
+			"date": "2023-10-18",
+			"note": "Apple released it on 17 October in the US, which was 18 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21b74-rc",
+					"quote": "21B74"
+				},
+				{
+					"source": "adb-21b74-rc",
+					"quote": "2023-10-17"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21B74",
+			"date": "2023-10-26",
+			"note": "Apple released it on 25 October in the US, which was 26 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21b74",
+					"quote": "21B74"
+				},
+				{
+					"source": "adb-21b74",
+					"quote": "2023-10-25"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21B91",
+			"date": "2023-11-08",
+			"note": "17.1.1. Apple released it on 7 November in the US, which was 8 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21b91",
+					"quote": "21B91"
+				},
+				{
+					"source": "adb-21b91",
+					"quote": "2023-11-07"
+				}
+			]
+		},
+		{
 			"stage": "release",
 			"date": "2023-11-30",
 			"build": "21B101",
@@ -83,6 +131,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPad/17.x",
 			"checked": "2026-12-18"
+		},
+		"adb-21b74-rc": {
+			"title": "iPadOS 17.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;21B74-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21b74": {
+			"title": "iPadOS 17.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;21B74.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21b91": {
+			"title": "iPadOS 17.1.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;21B91.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

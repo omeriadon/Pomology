@@ -205,11 +205,18 @@ nonisolated enum CatalogueFiles {
 		return imageCache.appending(path: "\(file.hash).\(file.pathExtension)")
 	}
 
-	/// A photo already on this device: kept offline first, then the size asked for, then the other size rather than nothing.
+	/// A photo already on this device: the small copy first when that's what's asked for, as it's far quicker to decode,
+	/// then one kept offline, then either size rather than nothing.
 	/// Widgets use this, as they can't wait for a download.
 	static func cachedImageURL(asset: String, dark: Bool, small: Bool) -> URL? {
 		guard let entry = imageIndex().images[asset] else { return nil }
 		let file = dark ? (entry.dark ?? entry.light) : entry.light
+		if small, file.thumb != nil {
+			let url = cachedImageURL(for: file, small: true)
+			if FileManager.default.fileExists(atPath: url.path) {
+				return url
+			}
+		}
 		let offline = offlineImageURL(for: file)
 		if FileManager.default.fileExists(atPath: offline.path) {
 			return offline

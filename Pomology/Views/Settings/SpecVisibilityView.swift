@@ -63,7 +63,7 @@ struct SpecVisibilityView: View {
 
 	var body: some View {
 		ScrollView {
-			VStack(alignment: .leading, spacing: 40) {
+			LazyVStack(alignment: .leading, spacing: 40) {
 				SpecVisibilityControlsCard(
 					mode: modeBinding,
 					activeTarget: activeTarget,

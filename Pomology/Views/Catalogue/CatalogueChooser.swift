@@ -23,7 +23,7 @@ struct CatalogueChooser: View {
 			.allowsHitTesting(!store.isBusy)
 
 			if store.isBusy {
-				CatalogueDownloadingOverlay(phase: store.phase)
+				CatalogueDownloadingOverlay()
 					.transition(.opacity)
 			}
 		}
@@ -192,7 +192,8 @@ private struct CatalogueManifestPlaceholder: View {
 
 /// Full-screen centred progress UI shown over an animated `ColorfulView` while the catalogue downloads.
 private struct CatalogueDownloadingOverlay: View {
-	let phase: CatalogueStore.Phase
+	/// The last busy phase, so the wording holds while the overlay fades out.
+	@State private var phase = CatalogueStore.shared.phase
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 
 	var body: some View {
@@ -243,6 +244,9 @@ private struct CatalogueDownloadingOverlay: View {
 			}
 			.padding(32)
 			.accessibilityElement(children: .combine)
+		}
+		.onChange(of: CatalogueStore.shared.phase, initial: true) { _, new in
+			if new.isBusy { phase = new }
 		}
 	}
 

@@ -451,6 +451,26 @@
 					"source": "owner"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "23A355",
+			"date": "2025-09-30",
+			"note": "26.0.1. Apple released it on 29 September in the US, which was 30 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23a355",
+					"quote": "23A355"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.0.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Sep 2025"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -477,6 +497,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"adb-23a355": {
+			"title": "iOS 26.0.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23A355.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

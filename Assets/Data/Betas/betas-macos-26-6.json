@@ -139,6 +139,58 @@
 					"quote": "July 27, 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "25G76",
+			"date": "2026-08-07",
+			"note": "26.6.1. Apple released it on 6 August in the US, which was 7 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-25g76",
+					"quote": "25G76"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Tahoe 26.6.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "06 Aug 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "25G82",
+			"date": "2026-08-11",
+			"note": "26.6.2, RC. Apple released it on 10 August in the US, which was 11 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-25g82",
+					"quote": "25G82"
+				},
+				{
+					"source": "adb-25g82",
+					"quote": "2026-08-10"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "25G83",
+			"date": "2026-08-18",
+			"note": "26.6.2. Apple lists it on 17 August in the US, at 10 am Pacific, which was 18 August in Australia.",
+			"evidence": [
+				{
+					"source": "r-25g83",
+					"quote": "macOS 26.6.2 (25G83)"
+				},
+				{
+					"source": "r-25g83",
+					"quote": "August 17, 2026"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -189,6 +241,30 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/news/releases/release-20260727c/",
 			"checked": "2026-12-17"
+		},
+		"adb-25g76": {
+			"title": "macOS 26.6.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;25G76.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-25g82": {
+			"title": "macOS 26.6.2 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;25G82.json",
+			"checked": "2026-12-22"
+		},
+		"r-25g83": {
+			"title": "macOS 26.6.2 (25G83)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260817j/",
+			"checked": "2026-12-22"
 		}
 	}
 }

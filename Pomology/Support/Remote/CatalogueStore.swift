@@ -27,7 +27,14 @@ import WidgetKit
 
 	/// The catalogue every screen reads.
 	private(set) var catalogue: Catalogue
-	private(set) var phase = Phase.idle
+	private(set) var phase = Phase.idle {
+		didSet {
+			if isBusy != phase.isBusy { isBusy = phase.isBusy }
+		}
+	}
+
+	/// Stored rather than worked out from `phase`, so a view that only needs this isn't redrawn at every step of a download.
+	private(set) var isBusy = false
 	/// What the last check found, kept between launches.
 	private(set) var state: CatalogueFiles.State?
 	/// What someone chose to download.
@@ -72,13 +79,6 @@ import WidgetKit
 		state = CatalogueFiles.readState()
 		selection = CatalogueFiles.readSelection()
 		manifest = state?.manifest
-	}
-
-	var isBusy: Bool {
-		switch phase {
-			case .checking, .working: true
-			default: false
-		}
 	}
 
 	/// Nothing is chosen, so there's nothing to show yet.

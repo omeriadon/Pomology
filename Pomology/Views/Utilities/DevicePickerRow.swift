@@ -43,7 +43,8 @@ private struct DevicePickerSheet: View {
 	}
 
 	var body: some View {
-		NavigationStack {
+		let results = results
+		return NavigationStack {
 			List {
 				ForEach(results) { device in
 					Button {

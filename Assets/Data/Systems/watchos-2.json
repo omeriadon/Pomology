@@ -19,12 +19,16 @@
 		]
 	},
 	"released": {
-		"value": "2015-09-17",
-		"note": "Apple says watchOS 2 arrives on 16 September PDT, which is 17 September in Australia. Apple's September 2015 release doesn't print an Australian date.",
+		"value": "2015-09-21",
+		"note": "US date. Apple's release announced 16 September, but the update was held back until 21 September.",
 		"evidence": [
 			{
-				"source": "release",
-				"quote": "watchOS™ 2 arrives as a free update on 16 September PDT"
+				"source": "wiki-watchos",
+				"quote": "2.0 9.0 13S344 September 21, 2015"
+			},
+			{
+				"source": "appledb-api",
+				"quote": "\"released\":\"2015-09-21\""
 			}
 		]
 	},
@@ -38,11 +42,17 @@
 			"url": "https://www.apple.com/au/newsroom/2015/06/08Apple-Previews-New-Apple-Watch-Software/",
 			"checked": "2026-12-17"
 		},
-		"release": {
-			"title": "Apple Introduces watchOS 2 with Native Apps and New Gold & Rose Gold Aluminium Apple Watch Sport Models",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2015/09/09Apple-Introduces-watchOS-2-with-Native-Apps-and-New-Gold-Rose-Gold-Aluminum-Apple-Watch-Sport-Models/",
-			"checked": "2026-12-17"
+		"wiki-watchos": {
+			"title": "watchOS version history",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/WatchOS_version_history",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB watchOS 2.0 data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;13S344.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

@@ -69,6 +69,71 @@
 					"quote": "28 November 2023"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23C63",
+			"date": "2023-12-06",
+			"note": "Apple released it on 5 December in the US, which was 6 December in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23c63",
+					"quote": "23C63"
+				},
+				{
+					"source": "adb-23c63",
+					"quote": "2023-12-05"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 2,
+			"build": "23C64",
+			"date": "2023-12-08",
+			"note": "Apple released it on 7 December in the US, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23c64-rc",
+					"quote": "23C64"
+				},
+				{
+					"source": "adb-23c64-rc",
+					"quote": "2023-12-07"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23C64",
+			"date": "2023-12-12",
+			"note": "Apple released it on 11 December in the US, which was 12 December in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23c64",
+					"quote": "23C64"
+				},
+				{
+					"source": "adb-23c64",
+					"quote": "2023-12-11"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23C71",
+			"date": "2023-12-20",
+			"note": "14.2.1. Apple released it on 19 December in the US, which was 20 December in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23c71",
+					"quote": "23C71"
+				},
+				{
+					"source": "adb-23c71",
+					"quote": "2023-12-19"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -77,6 +142,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/14.x",
 			"checked": "2026-12-18"
+		},
+		"adb-23c63": {
+			"title": "macOS 14.2 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23C63.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23c64-rc": {
+			"title": "macOS 14.2 RC 2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23C64-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23c64": {
+			"title": "macOS 14.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23C64.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23c71": {
+			"title": "macOS 14.2.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23C71.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

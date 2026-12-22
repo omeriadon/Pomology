@@ -163,14 +163,20 @@ private struct DevicePageScrollView: View {
 				// Not lazy: making each section as it came into view made scrolling stutter.
 				VStack(alignment: .leading, spacing: 40) {
 					ForEach(sections) { section in
-						DevicePageSection(
-							section: section,
-							shown: shown,
-							art: art,
-							scroll: scroll,
-							finish: finish,
-							picksFinish: $picksFinish
-						)
+						// Only the header follows the finish, so picking one leaves the other sections alone.
+						Group {
+							if section.id == "top" {
+								DevicePageHeader(
+									shown: shown,
+									art: art,
+									scroll: scroll,
+									finish: finish,
+									picksFinish: $picksFinish
+								)
+							} else {
+								DevicePageSection(section: section, shown: shown)
+							}
+						}
 						.id(section.id)
 					}
 				}
@@ -215,21 +221,9 @@ private struct DevicePageSection: View {
 	@Environment(\.catalogue) private var catalogue
 	let section: DeviceView.Section
 	let shown: Device
-	let art: Namespace.ID
-	let scroll: DevicePageScroll
-	let finish: Finish?
-	@Binding var picksFinish: Bool
 
 	var body: some View {
 		switch section.id {
-			case "top":
-				DevicePageHeader(
-					shown: shown,
-					art: art,
-					scroll: scroll,
-					finish: finish,
-					picksFinish: $picksFinish
-				)
 			case "whatChanged":
 				titled {
 					VStack(alignment: .leading, spacing: 14) {
@@ -256,22 +250,20 @@ private struct DevicePageSection: View {
 				}
 			case "design":
 				titled {
-					let sectionRows = catalogue.rows(for: shown).filter { $0.property.section == "design" }
+					let allRows = catalogue.rows(for: shown)
+					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
+					let sectionRows = allRows.filter { $0.property.section == "design" }
 					let hasDims = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
-					let hasButtons = !shown.buttonItems.isEmpty
+					let showsDiagramHere = !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty)
 					VStack(alignment: .leading, spacing: 18) {
 						if hasDims {
 							DeviceDimensionsGraphic(device: shown)
 						}
-						if hasButtons {
-							HardwareSymbolList(title: "Buttons & Switches", items: shown.buttonItems)
+						if showsDiagramHere {
+							DeviceHardwareDiagram(device: shown)
 						}
-						let excluded: Set<String> = {
-							var keys: Set<String> = []
-							if hasDims { keys.formUnion(["height", "width", "depth"]) }
-							if hasButtons { keys.formUnion(["buttons", "controls"]) }
-							return keys
-						}()
+						let excluded = Set((hasDims ? ["height", "width", "depth", "heightClosed", "widthClosed", "depthClosed"] : [])
+							+ (showsDiagramHere ? ["buttons", "controls"] : []))
 						SpecRows(
 							rows: sectionRows.filter { !excluded.contains($0.property.key) },
 							collapsesAdvanced: true,
@@ -309,8 +301,8 @@ private struct DevicePageSection: View {
 						: []).union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
 					let sectionRows = allRows.filter { $0.property.section == section.id }
 					VStack(alignment: .leading, spacing: 18) {
-						if showsPortsHere, !shown.portItems.isEmpty {
-							HardwareSymbolList(title: "Ports", items: shown.portItems)
+						if section.id == "ports", !shown.portItems.isEmpty {
+							DeviceHardwareDiagram(device: shown)
 						}
 						SpecRows(
 							rows: sectionRows.filter { !excludedKeys.contains($0.property.key) },
@@ -509,7 +501,21 @@ private extension View {
 @MainActor @Observable private final class DevicePageScroll {
 	var section: String?
 	/// Where the white showcase ends, in `DeviceView.pageSpace`.
-	var whiteBottom: CGFloat = 400
+	var whiteBottom: CGFloat = 400 { didSet { countRailOnWhite() } }
+	/// Where the rail's first button starts, in `DeviceView.pageSpace`.
+	@ObservationIgnored var railTop: CGFloat = 0 { didSet { countRailOnWhite() } }
+	/// How many of the rail's buttons are over the white. It changes far less often than `whiteBottom`, so the rail follows this.
+	private(set) var railOnWhite = DevicePageScroll.railButtons(above: 400, from: 0)
+
+	private func countRailOnWhite() {
+		let count = Self.railButtons(above: whiteBottom, from: railTop)
+		if count != railOnWhite { railOnWhite = count }
+	}
+
+	/// The buttons whose middles are above `bottom`, in a rail that starts at `top`.
+	private static func railButtons(above bottom: CGFloat, from top: CGFloat) -> Int {
+		max(0, Int(((bottom - top) / RailButton.height - 0.5).rounded(.up)))
+	}
 }
 
 private struct DevicePageRail: View {
@@ -519,7 +525,14 @@ private struct DevicePageRail: View {
 	let jump: (String) -> Void
 
 	var body: some View {
-		SectionRail(page: page, sections: sections, current: scroll.section, whiteBottom: scroll.whiteBottom, jump: jump)
+		SectionRail(
+			page: page,
+			sections: sections,
+			current: scroll.section,
+			onWhite: scroll.railOnWhite,
+			topChanged: { [scroll] in scroll.railTop = $0 },
+			jump: jump
+		)
 	}
 }
 

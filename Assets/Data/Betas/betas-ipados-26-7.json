@@ -1,0 +1,220 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-ipados-26-7",
+	"platform": "iPadOS",
+	"major": 26,
+	"minor": 7,
+	"builds": [
+		{
+			"stage": "releaseCandidate",
+			"build": "23H24",
+			"date": "2026-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h24-rc",
+					"quote": "23H24"
+				},
+				{
+					"source": "adb-23h24-rc",
+					"quote": "2026-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H24",
+			"date": "2026-09-15",
+			"note": "Apple released it on 14 September in the US, which was 15 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h24",
+					"quote": "23H24"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 26.7"
+				},
+				{
+					"source": "security-releases",
+					"quote": "14 Sep 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H30",
+			"date": "2026-09-29",
+			"note": "26.7.1. Apple lists it on 28 September in the US, at 10 am Pacific, which was 29 September in Australia.",
+			"evidence": [
+				{
+					"source": "r-23h30",
+					"quote": "iPadOS 26.7.1 (23H30)"
+				},
+				{
+					"source": "r-23h30",
+					"quote": "September 28, 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23H127",
+			"date": "2026-10-20",
+			"note": "26.7.2, RC. Apple released it on 19 October in the US, which was 20 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h127",
+					"quote": "23H127"
+				},
+				{
+					"source": "adb-23h127",
+					"quote": "2026-10-19"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H128",
+			"date": "2026-10-27",
+			"note": "26.7.2. Apple lists it on 26 October in the US, at 10 am Pacific, which was 27 October in Australia.",
+			"evidence": [
+				{
+					"source": "r-23h128",
+					"quote": "iPadOS 26.7.2 (23H128)"
+				},
+				{
+					"source": "r-23h128",
+					"quote": "October 26, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H131",
+			"date": "2026-11-10",
+			"note": "26.7.3. Apple lists it on 9 November in the US, at 10 am Pacific, which was 10 November in Australia.",
+			"evidence": [
+				{
+					"source": "r-23h131",
+					"quote": "iPadOS 26.7.3 (23H131)"
+				},
+				{
+					"source": "r-23h131",
+					"quote": "November 9, 2026"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23H226",
+			"date": "2026-12-08",
+			"note": "26.7.4, RC. Apple released it on 7 December in the US, which was 8 December in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23h226-rc",
+					"quote": "23H226"
+				},
+				{
+					"source": "adb-23h226-rc",
+					"quote": "2026-12-07"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H226",
+			"date": "2026-12-15",
+			"note": "26.7.4. Apple lists it on 14 December in the US, at 10 am Pacific, which was 15 December in Australia.",
+			"evidence": [
+				{
+					"source": "r-23h226",
+					"quote": "iPadOS 26.7.4 (23H226)"
+				},
+				{
+					"source": "r-23h226",
+					"quote": "December 14, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23H250",
+			"date": "2026-12-22",
+			"note": "26.7.5. Apple lists it on 21 December in the US, at 10 am Pacific, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r-23h250",
+					"quote": "iPadOS 26.7.5 (23H250)"
+				},
+				{
+					"source": "r-23h250",
+					"quote": "December 21, 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"adb-23h24-rc": {
+			"title": "iPadOS 26.7 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;23H24-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23h24": {
+			"title": "iPadOS 26.7",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;23H24.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"r-23h30": {
+			"title": "iPadOS 26.7.1 (23H30)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20260928f/",
+			"checked": "2026-12-22"
+		},
+		"adb-23h127": {
+			"title": "iPadOS 26.7.2 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;23H127.json",
+			"checked": "2026-12-22"
+		},
+		"r-23h128": {
+			"title": "iPadOS 26.7.2 (23H128)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261026h/",
+			"checked": "2026-12-22"
+		},
+		"r-23h131": {
+			"title": "iPadOS 26.7.3 (23H131)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261109g/",
+			"checked": "2026-12-22"
+		},
+		"adb-23h226-rc": {
+			"title": "iPadOS 26.7.4 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;23H226-RC.json",
+			"checked": "2026-12-22"
+		},
+		"r-23h226": {
+			"title": "iPadOS 26.7.4 (23H226)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261214a/",
+			"checked": "2026-12-22"
+		},
+		"r-23h250": {
+			"title": "iPadOS 26.7.5 (23H250)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261221d/",
+			"checked": "2026-12-22"
+		}
+	}
+}

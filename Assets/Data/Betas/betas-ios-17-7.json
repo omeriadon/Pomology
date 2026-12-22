@@ -8,6 +8,42 @@
 	"builds": [
 		{
 			"stage": "releaseCandidate",
+			"build": "21H16",
+			"date": "2024-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21h16-rc",
+					"quote": "21H16"
+				},
+				{
+					"source": "adb-21h16-rc",
+					"quote": "2024-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21H16",
+			"date": "2024-09-17",
+			"note": "Apple released it on 16 September in the US, which was 17 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21h16",
+					"quote": "21H16"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 17.7"
+				},
+				{
+					"source": "security-releases",
+					"quote": "16 Sep 2024"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
 			"date": "2024-10-21",
 			"build": "21H216",
 			"note": "17.7.1.",
@@ -67,6 +103,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPhone/17.x",
 			"checked": "2026-12-18"
+		},
+		"adb-21h16-rc": {
+			"title": "iOS 17.7 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;21H16-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21h16": {
+			"title": "iOS 17.7",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;21H16.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

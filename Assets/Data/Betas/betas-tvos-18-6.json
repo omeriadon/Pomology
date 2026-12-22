@@ -53,6 +53,42 @@
 					"quote": "14 July 2025"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "22M84",
+			"date": "2025-07-22",
+			"note": "Apple released it on 21 July in the US, which was 22 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22m84-rc",
+					"quote": "22M84"
+				},
+				{
+					"source": "adb-22m84-rc",
+					"quote": "2025-07-21"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22M84",
+			"date": "2025-07-30",
+			"note": "Apple released it on 29 July in the US, which was 30 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22m84",
+					"quote": "22M84"
+				},
+				{
+					"source": "security-releases",
+					"quote": "tvOS 18.6"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Jul 2025"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -61,6 +97,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Apple_TV/18.x",
 			"checked": "2026-12-18"
+		},
+		"adb-22m84-rc": {
+			"title": "tvOS 18.6 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/tvOS;22M84-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22m84": {
+			"title": "tvOS 18.6",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/tvOS;22M84.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

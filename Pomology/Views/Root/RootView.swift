@@ -9,11 +9,11 @@ struct RootView: View {
 	var body: some View {
 		Group {
 			#if os(macOS)
-				WideWindow(width: 0)
+				WideWindow(isRoomy: false)
 			#else
 				GeometryReader { proxy in
 					if proxy.size.width >= 670, proxy.size.height >= 500 {
-						WideWindow(width: proxy.size.width)
+						WideWindow(isRoomy: proxy.size.width >= 1000)
 					} else {
 						NarrowWindow()
 					}

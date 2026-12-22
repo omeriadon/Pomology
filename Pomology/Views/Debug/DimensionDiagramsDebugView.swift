@@ -1,0 +1,278 @@
+#if DEBUG
+	import SwiftUI
+
+	/// Every internal debug/testing view reachable from the `#if DEBUG` section at the top of `AllPanel` and `MoreView`.
+	/// Add a case here and handle it in `DebugDestinationView` to expose a new debug screen.
+	nonisolated enum DebugScreen: String, CaseIterable, Identifiable, Codable, Hashable {
+		case dimensionDiagrams
+		case cameraVisualisers
+		case hardwareDiagrams
+
+		var id: Self { self }
+
+		var title: String {
+			switch self {
+				case .dimensionDiagrams: "Dimension Diagrams"
+				case .cameraVisualisers: "Camera Visualisers"
+				case .hardwareDiagrams: "Ports & Buttons Diagrams"
+			}
+		}
+
+		var symbol: String {
+			switch self {
+				case .dimensionDiagrams: "ruler"
+				case .cameraVisualisers: "camera"
+				case .hardwareDiagrams: "cable.connector.horizontal"
+			}
+		}
+	}
+
+	struct DebugDestinationView: View {
+		let screen: DebugScreen
+
+		var body: some View {
+			switch screen {
+				case .dimensionDiagrams:
+					DimensionDiagramsDebugView()
+				case .cameraVisualisers:
+					CameraVisualisersDebugView()
+				case .hardwareDiagrams:
+					HardwareDiagramsDebugView()
+			}
+		}
+	}
+
+	/// Shows one representative device for every distinct hardware silhouette so dimension diagrams can be iterated on together.
+	struct DimensionDiagramsDebugView: View {
+		@Environment(\.catalogue) private var catalogue
+
+		private struct Sample: Identifiable {
+			let id: String
+			let group: String
+			let device: Device
+		}
+
+		private var samples: [Sample] {
+			var result: [Sample] = []
+			var seenIDs = Set<String>()
+
+			func add(_ group: String, _ device: Device?) {
+				guard let device, seenIDs.insert(device.id).inserted else { return }
+				result.append(Sample(id: device.id, group: group, device: device))
+			}
+
+			let iphones = catalogue.devices(in: .iphone)
+			add("Modern iPhone", iphones.first { $0.line == "pro" })
+			add("Foldable iPhone", iphones.first { $0.line == "duo" })
+			add("Classic iPhone", iphones.first { $0.id.contains("se-3") || $0.id == "iphone-8" })
+
+			let ipads = catalogue.devices(in: .ipad)
+			add("Modern iPad", ipads.first { $0.line == "pro" })
+			add("Classic iPad", ipads.first { $0.screens.first?.specs["cutout"]?.value.string == "Home Button" })
+
+			let macs = catalogue.devices(in: .mac)
+			add("MacBook Pro", macs.first { $0.line == "macbook-pro" })
+			add("MacBook Air", macs.first { $0.line == "macbook-air" })
+			add("iMac", macs.first { $0.line == "imac" })
+			add("Mac mini", macs.first { $0.line == "mac-mini" })
+			add("Mac Studio", macs.first { $0.line == "mac-studio" })
+			add("Mac Pro", macs.first { $0.line == "mac-pro" })
+
+			let watches = catalogue.devices(in: .watch)
+			add("Apple Watch Series", watches.first { $0.line == "series" })
+			add("Apple Watch Ultra", watches.first { $0.line == "ultra" })
+
+			add("Apple Vision Pro", catalogue.devices(in: .vision).first)
+
+			let airpods = catalogue.devices(in: .airpods)
+			add("AirPods", airpods.first { $0.line == "standard" })
+			add("AirPods Pro", airpods.first { $0.line == "pro" })
+			add("AirPods Max", airpods.first { $0.line == "max" })
+
+			let homepods = catalogue.devices(in: .homepod)
+			add("HomePod", homepods.first { $0.line == "standard" })
+			add("HomePod mini", homepods.first { $0.line == "mini" })
+
+			add("Apple TV", catalogue.devices(in: .appletv).first)
+
+			let homeviews = catalogue.devices(in: .homeview)
+			add("HomeView", homeviews.first { $0.line == "standard" })
+			add("HomeView (Wall Mount)", homeviews.first { $0.line == "wall-mount" })
+
+			return result
+		}
+
+		var body: some View {
+			ScrollView {
+				VStack(alignment: .leading, spacing: 24) {
+					ForEach(samples) { sample in
+						VStack(alignment: .leading, spacing: 8) {
+							HStack(alignment: .firstTextBaseline) {
+								Text(sample.group)
+									.font(.headline)
+								Spacer()
+								RouteLink(route: .device(sample.device.id)) {
+									Text(sample.device.name)
+										.font(.caption)
+										.foregroundStyle(.secondary)
+								}
+								.buttonStyle(.plain)
+							}
+							DeviceDimensionsGraphic(device: sample.device)
+						}
+					}
+				}
+				.frame(maxWidth: 680, alignment: .leading)
+				.padding(20)
+				.frame(maxWidth: .infinity)
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Dimension Diagrams")
+			.toolbarTitleView("Dimension Diagrams")
+		}
+	}
+
+	/// Shows one representative device for every distinct camera layout (rear + front) across iPhone and iPad.
+	struct CameraVisualisersDebugView: View {
+		@Environment(\.catalogue) private var catalogue
+
+		private struct Sample: Identifiable {
+			let id: String
+			let group: String
+			let device: Device
+		}
+
+		private var samples: [Sample] {
+			var result: [Sample] = []
+			var seenIDs = Set<String>()
+
+			func add(_ group: String, _ device: Device?) {
+				guard let device, !device.cameras.isEmpty, seenIDs.insert(device.id).inserted else { return }
+				result.append(Sample(id: device.id, group: group, device: device))
+			}
+
+			let iphones = catalogue.devices(in: .iphone)
+			add("Triple Plateau (17/18 Pro)", iphones.first { $0.id == "iphone-18-pro" || $0.id == "iphone-17-pro" })
+			add("Triple Square (11–16 Pro)", iphones.first { $0.id == "iphone-16-pro" })
+			add("Dual Horizontal Plateau (Duo)", iphones.first { $0.line == "duo" })
+			add("Dual Vertical Pill (16/17)", iphones.first { $0.id == "iphone-17" || $0.id == "iphone-16" })
+			add("Dual Diagonal (13–15)", iphones.first { $0.id == "iphone-15" })
+			add("Dual Horizontal (7/8 Plus)", iphones.first { $0.id == "iphone-8-plus" })
+			add("Single Plateau (Air)", iphones.first { $0.line == "air" })
+			add("Single Corner (16e/17e/SE)", iphones.first { $0.id == "iphone-17e" || $0.id == "iphone-16e" })
+
+			let ipads = catalogue.devices(in: .ipad)
+			add("iPad Pro Dual (4th–6th gen)", ipads.first { $0.rearCameras.count >= 2 })
+			add("iPad Pro Single (M4/M5)", ipads.first { $0.line == "pro" && $0.rearCameras.count == 1 })
+			add("iPad Air", ipads.first { $0.line == "air" })
+			add("iPad", ipads.first { $0.line == "standard" })
+			add("iPad mini", ipads.first { $0.line == "mini" })
+
+			return result
+		}
+
+		var body: some View {
+			ScrollView {
+				VStack(alignment: .leading, spacing: 24) {
+					ForEach(samples) { sample in
+						VStack(alignment: .leading, spacing: 8) {
+							HStack(alignment: .firstTextBaseline) {
+								Text(sample.group)
+									.font(.headline)
+								Spacer()
+								RouteLink(route: .device(sample.device.id)) {
+									Text(sample.device.name)
+										.font(.caption)
+										.foregroundStyle(.secondary)
+								}
+								.buttonStyle(.plain)
+							}
+							DeviceCameraVisualiser(device: sample.device)
+						}
+					}
+				}
+				.frame(maxWidth: 680, alignment: .leading)
+				.padding(20)
+				.frame(maxWidth: .infinity)
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Camera Visualisers")
+			.toolbarTitleView("Camera Visualisers")
+		}
+	}
+
+	/// Shows one representative device for every distinct ports & buttons diagram.
+	struct HardwareDiagramsDebugView: View {
+		@Environment(\.catalogue) private var catalogue
+
+		private struct Sample: Identifiable {
+			let id: String
+			let group: String
+			let device: Device
+		}
+
+		private var samples: [Sample] {
+			var result: [Sample] = []
+			var seenIDs = Set<String>()
+
+			func add(_ group: String, _ device: Device?) {
+				guard let device, seenIDs.insert(device.id).inserted else { return }
+				result.append(Sample(id: device.id, group: group, device: device))
+			}
+
+			let iphones = catalogue.devices(in: .iphone)
+			add("Modern iPhone (Pro)", iphones.first { $0.line == "pro" })
+			add("Classic iPhone (Home Button)", iphones.first { $0.id.contains("se-3") || $0.id == "iphone-8" })
+
+			let ipads = catalogue.devices(in: .ipad)
+			add("Modern iPad", ipads.first { $0.line == "pro" })
+			add("Classic iPad", ipads.first { $0.screens.first?.specs["cutout"]?.value.string == "Home Button" })
+
+			let macs = catalogue.devices(in: .mac)
+			add("MacBook Pro (3× TB + HDMI + SD)", macs.first { $0.line == "macbook-pro" && ($0.specs["thunderboltPorts"]?.value.number ?? 0) == 3 })
+			add("MacBook Air (MagSafe + 2× TB)", macs.first { $0.line == "macbook-air" && $0.specs["magSafePort"]?.value.bool == true })
+			add("MacBook Neo (USB-C)", macs.first { $0.line == "macbook-neo" })
+			add("Mac mini (M4)", macs.first { $0.line == "mac-mini" })
+			add("Mac Studio", macs.first { $0.line == "mac-studio" })
+			add("iMac", macs.first { $0.line == "imac" })
+
+			let watches = catalogue.devices(in: .watch)
+			add("Apple Watch Series", watches.first { $0.line == "series" })
+			add("Apple Watch Ultra", watches.first { $0.line == "ultra" })
+
+			add("Apple Vision Pro", catalogue.devices(in: .vision).first)
+			add("Apple TV", catalogue.devices(in: .appletv).first)
+
+			return result
+		}
+
+		var body: some View {
+			ScrollView {
+				VStack(alignment: .leading, spacing: 24) {
+					ForEach(samples) { sample in
+						VStack(alignment: .leading, spacing: 8) {
+							HStack(alignment: .firstTextBaseline) {
+								Text(sample.group)
+									.font(.headline)
+								Spacer()
+								RouteLink(route: .device(sample.device.id)) {
+									Text(sample.device.name)
+										.font(.caption)
+										.foregroundStyle(.secondary)
+								}
+								.buttonStyle(.plain)
+							}
+							DeviceHardwareDiagram(device: sample.device)
+						}
+					}
+				}
+				.frame(maxWidth: 680, alignment: .leading)
+				.padding(20)
+				.frame(maxWidth: .infinity)
+			}
+			.scrollEdgeEffectStyle(.soft, for: .all)
+			.navigationTitle("Ports & Buttons")
+			.toolbarTitleView("Ports & Buttons")
+		}
+	}
+#endif

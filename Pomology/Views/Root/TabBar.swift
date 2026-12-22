@@ -346,6 +346,7 @@ struct TabScreen: View {
 				self?.restorePanel()
 			}
 			watchBar()
+			watchSearch()
 		}
 
 		/// Keeps the bar in step with Customise and the pins, which SwiftUI doesn't pass to the host.
@@ -355,11 +356,23 @@ struct TabScreen: View {
 				_ = browser.editingTab
 				_ = browser.barTabs
 				_ = browser.tab
-				_ = browser.searchText
 			} onChange: { [weak self] in
 				Task { @MainActor [weak self] in
 					self?.updateBar()
 					self?.watchBar()
+				}
+			}
+		}
+
+		/// Typing only changes whether the bar may condense, so it doesn't rebuild the bar on every letter.
+		private func watchSearch() {
+			withObservationTracking {
+				_ = browser.searchText
+			} onChange: { [weak self] in
+				Task { @MainActor [weak self] in
+					guard let self else { return }
+					if !mayCondense { bar.setCondensed(false, animated: true) }
+					watchSearch()
 				}
 			}
 		}
@@ -975,6 +988,9 @@ struct TabScreen: View {
 
 		var body: some View {
 			List {
+				#if DEBUG
+					AllPanelDebugSection(close: close)
+				#endif
 				// The recent tab is the bar's old last slot, so it's kept at the top, where the bar's button used to be.
 				Section {
 					AllPanelTabRows(tab: browser.recentTab, close: close)
@@ -1000,6 +1016,33 @@ struct TabScreen: View {
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
 		}
 	}
+
+	#if DEBUG
+		private struct AllPanelDebugSection: View {
+			@Environment(Browser.self) private var browser
+			let close: () -> Void
+
+			var body: some View {
+				Section {
+					ForEach(DebugScreen.allCases) { screen in
+						Button {
+							close()
+							browser.path(for: browser.tab).wrappedValue.append(.debug(screen))
+						} label: {
+							Label(screen.title, systemImage: screen.symbol)
+								.frame(maxWidth: .infinity, alignment: .leading)
+								.contentShape(.rect)
+						}
+						.buttonStyle(.plain)
+						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+					}
+				} header: {
+					Text("Debug")
+						.monospaced()
+				}
+			}
+		}
+	#endif
 
 	/// A list of lists shows the pin in its header, since its rows are what's listed underneath.
 	private struct AllPanelSectionHeader: View {

@@ -7,8 +7,8 @@ struct WideWindow: View {
 	#if os(iOS)
 		@State private var columnVisibility: NavigationSplitViewVisibility = .automatic
 	#endif
-	/// Only used on iPad, to decide how many columns fit.
-	let width: CGFloat
+	/// Only used on iPad, to decide how many columns fit. Not the width itself, so resizing doesn't redraw the columns.
+	let isRoomy: Bool
 
 	private var destination: SidebarDestination { browser.sidebarSelection ?? .category(browser.category) }
 
@@ -30,7 +30,7 @@ struct WideWindow: View {
 			// No title in the toolbar: it splits the buttons into groups with a divider between them.
 			.toolbar(removing: .title)
 		#else
-			.onChange(of: width >= 1000, initial: true) { _, isRoomy in
+			.onChange(of: isRoomy, initial: true) { _, isRoomy in
 				let target: NavigationSplitViewVisibility = isRoomy ? .all : .doubleColumn
 				if columnVisibility != target { columnVisibility = target }
 			}

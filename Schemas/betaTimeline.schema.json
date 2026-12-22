@@ -13,9 +13,9 @@
 			"const": "betaTimeline"
 		},
 		"id": {
-			"description": "`betas-`, the platform in lower case and the version, such as betas-ios-27-4. It's also the file name.",
+			"description": "`betas-`, the platform in lower case and the version, such as betas-ios-27-4. HomePod Software and HomeView Software are `homepod` and `homeview`. It's also the file name.",
 			"type": "string",
-			"pattern": "^betas-(ios|ipados|macos|tvos|visionos|watchos)-[0-9]+-[0-9]+$"
+			"pattern": "^betas-(ios|ipados|macos|tvos|visionos|watchos|homepod|homeview)-[0-9]+-[0-9]+$"
 		},
 		"platform": {
 			"enum": [
@@ -24,7 +24,9 @@
 				"macOS",
 				"tvOS",
 				"visionOS",
-				"watchOS"
+				"watchOS",
+				"HomePod Software",
+				"HomeView Software"
 			]
 		},
 		"major": {

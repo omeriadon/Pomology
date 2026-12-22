@@ -69,6 +69,42 @@
 					"quote": "28 April 2025"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "22F75",
+			"date": "2025-05-07",
+			"note": "Apple released it on 6 May in the US, which was 7 May in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22f75",
+					"quote": "22F75"
+				},
+				{
+					"source": "adb-22f75",
+					"quote": "2025-05-06"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22F76",
+			"date": "2025-05-13",
+			"note": "Apple released it on 12 May in the US, which was 13 May in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22f76",
+					"quote": "22F76"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 18.5"
+				},
+				{
+					"source": "security-releases",
+					"quote": "12 May 2025"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -77,6 +113,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/iPad/18.x",
 			"checked": "2026-12-18"
+		},
+		"adb-22f75": {
+			"title": "iPadOS 18.5 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22F75.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22f76": {
+			"title": "iPadOS 18.5",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22F76.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

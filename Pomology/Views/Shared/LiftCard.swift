@@ -100,9 +100,15 @@ private extension EnvironmentValues {
 		var body: some View {
 			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
 			Morph(isLifted: isLifted, progress: glass) {
-				Halo(progress: glass)
-					.allowsHitTesting(false)
-					.accessibilityHidden(true)
+				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
+				ZStack {
+					if isLifted {
+						Halo(progress: glass)
+							.transition(.identity)
+					}
+				}
+				.allowsHitTesting(false)
+				.accessibilityHidden(true)
 				card
 					.environment(\.liftSlotFrame, $slot)
 					.coordinateSpace(.named("liftCard"))

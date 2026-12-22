@@ -255,12 +255,16 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 	var symbol: String { artSymbol }
 
+	var frontCameras: [SpecGroup] {
+		cameras.filter { $0.id.hasPrefix("front") || $0.specs["cameraPosition"]?.value.string == "Front" }
+	}
+
 	var rearCameras: [SpecGroup] {
-		cameras.filter { $0.id != "front" && $0.specs["cameraPosition"]?.value.string != "Front" }
+		cameras.filter { !$0.id.hasPrefix("front") && $0.specs["cameraPosition"]?.value.string != "Front" }
 	}
 
 	var frontCamera: SpecGroup? {
-		cameras.first { $0.id == "front" || $0.specs["cameraPosition"]?.value.string == "Front" }
+		frontCameras.first
 	}
 
 	var supportsMacroPhotography: Bool {
@@ -304,7 +308,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		let mp = camera.specs["megapixels"]?.value.number
 		let mpText = mp.map { "\($0.formatted(.number.precision(.fractionLength(0 ... 1))))MP" }
 
-		if camera.id == "front" || camera.specs["cameraPosition"]?.value.string == "Front" {
+		if camera.id.hasPrefix("front") || camera.specs["cameraPosition"]?.value.string == "Front" {
 			if let mp, mp == 18 {
 				return "18MP Center Stage"
 			}
@@ -312,6 +316,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		}
 
 		let isFusionEra = category == "iphone" && (year ?? 0) >= 2024
+		let isFusionUltraWide = category == "iphone" && (year ?? 0) >= 2025 && (line == "pro" || line == "pro-max" || line == "duo")
 		let isTriple48Fusion = category == "iphone" && (year ?? 0) >= 2025 && (line == "pro" || line == "pro-max")
 
 		switch camera.id {
@@ -325,7 +330,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 				return camera.name
 			case "ultra-wide":
 				if let mpText {
-					if isTriple48Fusion, mp == 48 {
+					if isFusionUltraWide, mp == 48 {
 						return "\(mpText) Fusion Ultra Wide"
 					}
 					return "\(mpText) Ultra Wide"

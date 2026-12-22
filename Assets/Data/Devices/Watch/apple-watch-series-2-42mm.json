@@ -12,6 +12,12 @@
 	},
 	"predecessor": "apple-watch-series-1-42mm",
 	"sources": {
+		"apple-specs-series-3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111891",
+			"checked": "2026-12-17"
+		},
 		"apple-specs": {
 			"title": "Apple Watch Series 2 - Technical Specifications",
 			"publisher": "Apple",
@@ -530,8 +536,14 @@
 			"name": "Display",
 			"specs": {
 				"displayArea": {
-					"value": null,
-					"note": "Apple doesn't publish a display area for this watch."
+					"value": 740,
+					"evidence": [
+						{
+							"source": "apple-specs-series-3",
+							"quote": "740 sq mm display area"
+						}
+					],
+					"note": "Apple doesn't list one for Series 2. This is its figure for Series 3 (42mm), which has the same resolution and the same display in Apple's dimensional drawings."
 				},
 				"screenCornerRadius": {
 					"value": 0,

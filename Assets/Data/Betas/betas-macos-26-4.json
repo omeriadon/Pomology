@@ -157,6 +157,26 @@
 					"source": "owner"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "25E253",
+			"date": "2026-04-10",
+			"note": "26.4.1. Apple released it on 9 April in the US, which was 10 April in Australia.",
+			"evidence": [
+				{
+					"source": "adb-25e253",
+					"quote": "25E253"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Tahoe 26.4.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "09 Apr 2026"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -183,6 +203,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"adb-25e253": {
+			"title": "macOS 26.4.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;25E253.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

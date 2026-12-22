@@ -30,6 +30,10 @@ import SwiftUI
 		Task.detached(priority: .userInitiated) {
 			await ImageStore.shared.preload(Catalogue.bundled.imageURLs)
 		}
+		// The photo list is read here for the same reason. It's a big file, and the first photo needs it.
+		Task.detached(priority: .userInitiated) {
+			_ = CatalogueFiles.imageIndex()
+		}
 		// Asks what to download the first time, and after that checks for new data quietly: one small request, and nothing downloads unless something changed.
 		CatalogueStore.shared.start()
 		PushManager.shared.start()

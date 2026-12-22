@@ -22,10 +22,10 @@ nonisolated struct CatalogueContents {
 	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
 	var unknown: [URL] = []
 
-	init(files: [URL], using decoder: JSONDecoder = JSONDecoder()) {
-		for file in files {
+	init(files: [URL]) {
+		for (file, result) in zip(files, Self.read(files)) {
 			do {
-				switch try CatalogueRecord.decode(Data(contentsOf: file), using: decoder) {
+				switch try result.get() {
 					case let .properties(list): self.list = list
 					case let .device(device): devices.append(device)
 					case let .part(part): parts[part.id] = part
@@ -43,6 +43,20 @@ nonisolated struct CatalogueContents {
 			} catch {
 				unreadable.append((file, error))
 			}
+		}
+	}
+
+	/// Reads the files on every core, in the order given. There are hundreds, and the app can't show anything until they're read.
+	private static func read(_ files: [URL]) -> [Result<CatalogueRecord, any Error>] {
+		[Result<CatalogueRecord, any Error>](unsafeUninitializedCapacity: files.count) { buffer, count in
+			// Each index is written once, by one thread.
+			nonisolated(unsafe) let slots = buffer
+			DispatchQueue.concurrentPerform(iterations: files.count) { index in
+				slots.initializeElement(at: index, to: Result {
+					try CatalogueRecord.decode(Data(contentsOf: files[index]))
+				})
+			}
+			count = files.count
 		}
 	}
 }
