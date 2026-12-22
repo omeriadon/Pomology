@@ -1,0 +1,642 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "mac-mini-m2",
+	"category": "mac",
+	"name": "Mac mini (M2)",
+	"line": "mac-mini",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/Mac mini (M2)/Silver"
+		}
+	],
+	"predecessor": "mac-mini-m1",
+	"sources": {
+		"apple-specs": {
+			"title": "Mac mini (2023) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111837",
+			"checked": "2026-12-19"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new Mac mini with M2 and M2 Pro — more powerful, capable, and versatile than ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/",
+			"checked": "2026-12-19"
+		},
+		"apple-identify": {
+			"title": "Identify your Mac mini model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102852",
+			"checked": "2026-12-13"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"everymac-mini": {
+			"title": "All Mac mini Model Numbers",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/by-identifier/all-mac-mini-model-numbers.html",
+			"checked": "2026-12-14"
+		},
+		"everymac": {
+			"title": "Mac mini \"M2\" 8 CPU/10 GPU 2023 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m2-8-core-cpu-10-core-gpu-2023-specs.html",
+			"checked": "2026-12-19"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 7",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "Mac mini Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
+			"checked": "2026-12-21"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "M2 chip with an 8-core CPU and a 10-core GPU"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A new starting price of A$999"
+		},
+		{
+			"symbol": "bolt",
+			"text": "Thunderbolt 4 ports"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E for up to 2x faster throughput, and Bluetooth 5.3"
+		},
+		{
+			"symbol": "headphones",
+			"text": "Headphone jack with support for high-impedance headphones"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2023-01-18",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "18 January 2023"
+				}
+			]
+		},
+		"released": {
+			"value": "2023-02-03",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "availability beginning Friday, 3 February"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2024-10-30",
+			"note": "Australian date. It was 29 October in the US, when the M4 Mac mini arrived.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: October 29, 2024"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 999
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "Mac mini with M2 starts at  A$999  inc. GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Mac mini (2023)"
+				}
+			]
+		},
+		"height": {
+			"value": 35.8,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 3.58 cm (1.41 inches)"
+				}
+			]
+		},
+		"width": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 19.70 cm (7.75 inches)"
+				}
+			]
+		},
+		"depth": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 19.70 cm (7.75 inches)"
+				}
+			]
+		},
+		"weight": {
+			"value": 1180,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight (M2): 1.18 kg (2.6 pounds)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure of Mac mini with M2 and M2 Pro"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID needs a Magic Keyboard with Touch ID, which Apple sells separately. Apple's In the Box list has no keyboard.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "In the Box"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Power cord"
+				}
+			]
+		},
+		"chip": {
+			"value": "m2",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple M2 chip"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Apple Intelligence powers Siri AI"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 2643,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2643"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9792,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9792"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 2407,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 @ 3.5 GHz (8 CPU cores, 10 GPU cores)\", \"samples\": 471, \"score\": 2407, \"multicore_score\": 9835"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 9835,
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 @ 3.5 GHz (8 CPU cores, 10 GPU cores)\", \"samples\": 471, \"score\": 2407, \"multicore_score\": 9835"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1931,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1931"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8809,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8809"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 6442,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6442"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 26603,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "26603"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 4 (up to 40 Gbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 6E",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.3,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"note": "One display up to 6K at 60Hz over Thunderbolt and one up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Simultaneously supports up to two displays:"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "6K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One display with up to 6K resolution at 60Hz over Thunderbolt"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 4 ports (M2) or four Thunderbolt 4 ports (M2 Pro) with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 4 ports (M2) or four Thunderbolt 4 ports (M2 Pro) with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Every USB-C port is Thunderbolt 4.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 4 ports (M2) or four Thunderbolt 4 ports (M2 Pro) with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"note": "USB-A ports up to 5 Gbps.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				}
+			]
+		},
+		"hdmiMax": {
+			"value": "4K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Support for one display with up to 4K resolution at 60Hz"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SDXC card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "HDMI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm headphone jack with advanced support for high-impedance headphones"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet",
+				"10Gb Ethernet"
+			],
+			"note": "Gigabit Ethernet is standard. 10Gb Ethernet is configure-to-order.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet port (configurable to 10Gb Ethernet)"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 0,
+			"note": "Apple's Connections and Expansion list has no PCIe slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connections and Expansion"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Two USB-A ports (up to 5 Gbps)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 13",
+			"note": "Shipped with macOS Ventura, version 13.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "the power and ease of macOS Ventura"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 27",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS 27 Golden Gate"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Mac14,3",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: Mac14,3"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A2686"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A2686"
+				},
+				{
+					"source": "everymac-mini",
+					"quote": "A2686"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "8-core-cpu-10-core-gpu",
+			"name": "8-core CPU, 10-core GPU",
+			"specs": {
+				"memory": {
+					"value": [
+						8
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of unified memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						16,
+						24
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Configurable to: 16GB or 24GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						256,
+						512
+					],
+					"note": "Apple's tech specs page lists only 256GB as standard; EveryMac lists 256GB and 512GB standard configurations.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						},
+						{
+							"source": "everymac",
+							"quote": "This Mac mini was sold by default with either 256 GB or 512 GB of onboard SSD storage"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						1024,
+						2048
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB, 1TB or 2TB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 999
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "Mac mini with M2 starts at  A$999  inc. GST"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Silver"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "100 per cent recycled aluminium in the enclosure of Mac mini with M2 and M2 Pro"
+				}
+			]
+		}
+	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	}
+}

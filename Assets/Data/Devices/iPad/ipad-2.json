@@ -100,6 +100,18 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Apple iPad 2 and iPhone 4 LCD Display Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://displaymate.com/iPad_iPhone_ShootOut.htm",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad (Regular) Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -355,13 +367,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4SingleCore": {
+			"value": 336,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "336"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4MultiCore": {
+			"value": 579,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "579"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 721,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "721"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -657,10 +691,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -688,8 +719,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 410,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 410 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -700,10 +737,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gives this display no name. Retina came to iPad with iPad (3rd generation)."
 				},
 				"wideColour": {
 					"value": "sRGB",

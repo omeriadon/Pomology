@@ -134,6 +134,30 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad5,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad5,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 18422751",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/18422751",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 18744836",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/18744836",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -447,12 +471,94 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 423,
+			"note": "Median of 76 Geekbench 6 results for iPad5,1 and iPad5,2 uploaded 11 Jun to 5 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 422, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "422 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 612,
+			"note": "Median of 76 Geekbench 6 results for iPad5,1 and iPad5,2 uploaded 11 Jun to 5 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 613, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "613 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 357,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "357"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 668,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "668"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1654,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1654"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2815,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2815"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1704,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1704"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 3096,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3096"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2611,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2611"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

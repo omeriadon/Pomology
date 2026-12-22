@@ -28,7 +28,14 @@
 			"asset": "Devices/iPhone/iPhone 7 Plus/Rose Gold"
 		}
 	],
+	"predecessor": "iphone-6s-plus",
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Plus Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-plus-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-compare": {
 			"title": "iPhone - Compare Models",
 			"publisher": "Apple",
@@ -124,6 +131,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone9,2",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone9,2",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19284861",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19284861",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19591077",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19591077",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -433,12 +458,74 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 854,
+			"note": "Median of 138 Geekbench 6 results for iPhone9,2 and iPhone9,4 uploaded 14 Sep to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "854 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not checked against Geekbench 6 yet."
+			"value": 1173,
+			"note": "Median of 138 Geekbench 6 results for iPhone9,2 and iPhone9,4 uploaded 14 Sep to 17 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1173 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 742,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "742"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1324,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1324"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3435,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3435"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 5732,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5732"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 3570,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3570"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

@@ -139,6 +139,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad7,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad7,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19411279",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19411279",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Pro Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -446,12 +464,64 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 962,
+			"note": "Median of 42 Geekbench 6 results for iPad7,1 and iPad7,2 uploaded 23 Aug to 6 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "962 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 2339,
+			"note": "Median of 42 Geekbench 6 results for iPad7,1 and iPad7,2 uploaded 23 Aug to 6 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 2336, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "2336 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 832,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "832"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2270,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2270"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3884,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3884"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 9202,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9202"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

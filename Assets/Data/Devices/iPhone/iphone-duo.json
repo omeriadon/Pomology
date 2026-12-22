@@ -16,6 +16,36 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPhone19,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPhone19,4",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19928596",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19928596",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for iPhone19,4",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPhone19,4",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24928681",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24928681",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24926194",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24926194",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone Duo - Tech Specs",
 			"publisher": "Apple",
@@ -77,7 +107,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -93,6 +123,12 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-duo.pdf",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "All Benchmarks for Currently Shipping iPhones",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-current-iphone-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -414,6 +450,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4663,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4663"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 12283,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12283"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3916,
 			"evidence": [
 				{
@@ -422,12 +478,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 10780,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPhone Duo\", \"description\": \"Apple A20 Pro @ 4.9 GHz\", \"samples\": 4834, \"score\": 3916, \"multicore_score\": 10780"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 3177,
+			"note": "Median of 14 Geekbench 5 results for iPhone19,4 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "3178 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 9430,
+			"note": "Median of 14 Geekbench 5 results for iPhone19,4 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "9424 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 13244,
+			"note": "Median of 3 Geekbench 4 results for iPhone19,4 uploaded in late 2026, because EveryMac hasn't averaged this model yet. Only three results exist, two of them identical.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "13244 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37425,
+			"note": "Median of 3 Geekbench 4 results for iPhone19,4 uploaded in late 2026, because EveryMac hasn't averaged this model yet. Only three results exist, two of them identical.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "37425 Multi-Core Score"
 				}
 			]
 		},

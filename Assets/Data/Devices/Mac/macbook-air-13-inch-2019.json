@@ -22,6 +22,24 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for MacBookAir8,2",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacBookAir8,2",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 778311",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/778311",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-multi": {
+			"title": "Geekbench 7 result 781414",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/781414",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Air (Retina, 13-inch, 2019) - Technical Specifications",
 			"publisher": "Apple",
@@ -93,6 +111,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-air-m1/2022/648bb92f-0bb4-452c-bfbc-2898641b22f5/ar/macbook_air_m1_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for MacBookAir8,2",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacBookAir8,2",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19456838",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19456838",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19403022",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19403022",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 13\" Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-macbook-air-13-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -310,12 +352,114 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 983,
+			"note": "Median of 64 Geekbench 6 results for MacBookAir8,2 uploaded 19 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 989, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "989 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 Mac benchmark chart."
+			"value": 1775,
+			"note": "Median of 64 Geekbench 6 results for MacBookAir8,2 uploaded 19 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 1768, the closest to the median.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1768 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 942,
+			"note": "Median of 2 Geekbench 7 results for MacBookAir8,2, because EveryMac hasn't averaged this model yet. Only two results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "906 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 1554,
+			"note": "Median of 2 Geekbench 7 results for MacBookAir8,2, because EveryMac hasn't averaged this model yet. Only two results exist, so treat this as a rough figure.",
+			"evidence": [
+				{
+					"source": "geekbench7-multi",
+					"quote": "1561 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 746,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "746"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1501,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1501"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3971,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3971"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 7379,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7379"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3323,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3323"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 6694,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6694"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 8134,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8134"
+				}
+			]
 		},
 		"speakers": {
 			"value": "Stereo",

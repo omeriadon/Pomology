@@ -12,6 +12,12 @@
 		}
 	],
 	"sources": {
+		"wikipedia-airpods": {
+			"title": "AirPods",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPods",
+			"checked": "2026-12-21"
+		},
 		"apple-specs-1": {
 			"title": "AirPods 1 - Tech Specs",
 			"publisher": "Apple",
@@ -53,6 +59,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/AirPods",
 			"checked": "2026-12-19"
+		},
+		"macrumors-case": {
+			"title": "AirPods 3 Feature Water Resistant AirPods Case",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2021/10/25/airpods-3-features-water-resistant-airpods-case/",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -276,14 +288,6 @@
 				}
 			]
 		},
-		"driver": {
-			"value": null,
-			"note": "Apple doesn't describe the driver of this model."
-		},
-		"amplifier": {
-			"value": null,
-			"note": "Apple doesn't describe the amplifier of this model."
-		},
 		"activeNoiseCancellation": {
 			"value": false,
 			"note": "Apple's feature list for this model has no noise cancellation.",
@@ -405,8 +409,14 @@
 			]
 		},
 		"bluetooth": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't give the Bluetooth version."
+			"value": 4.2,
+			"note": "Apple doesn't publish it. Wikipedia gives Bluetooth 4.2, though TechInsights' teardown couldn't tell whether the W1 chip is 4.2 or 5.0.",
+			"evidence": [
+				{
+					"source": "wikipedia-airpods",
+					"quote": "helps optimize battery use as well as the Bluetooth 4.2 and audio connections"
+				}
+			]
 		},
 		"findMyNetwork": {
 			"value": true,
@@ -557,8 +567,14 @@
 					]
 				},
 				"chargingCaseWaterRating": {
-					"value": null,
-					"note": "Apple gives no water or sweat rating for this case."
+					"value": "None",
+					"note": "AirPods (3rd generation) were the first standard AirPods with a water-resistant case.",
+					"evidence": [
+						{
+							"source": "macrumors-case",
+							"quote": "making the standard AirPods the first to feature an IPX4-rated charging case"
+						}
+					]
 				}
 			}
 		}

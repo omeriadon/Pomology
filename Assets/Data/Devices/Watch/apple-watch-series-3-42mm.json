@@ -83,6 +83,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"gsmarena": {
+			"title": "Apple Watch Series 3 - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_series_3-8860.php",
+			"checked": "2026-12-20"
+		},
+		"whistleout": {
+			"title": "Apple Watch Series 3 adds 4G",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/News/apple-watch-series-3-adds-4g",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -144,8 +156,16 @@
 			]
 		},
 		"launchPrice": {
-			"value": null,
-			"note": "Apple gives one starting price for the Series 3 GPS cases, and no Australian launch price for the 42mm. EveryMac's figure disagrees with Apple's for the 38mm, so it isn't used."
+			"value": {
+				"AUD": 499
+			},
+			"note": "Apple's announcement gives only the 38mm starting price, A$459.",
+			"evidence": [
+				{
+					"source": "whistleout",
+					"quote": "42mm Apple Watch Series 3 (Aluminum): $499"
+				}
+			]
 		},
 		"height": {
 			"value": 42.5,
@@ -559,10 +579,7 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [
-						312,
-						390
-					],
+					"value": [312, 390],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -571,8 +588,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish a pixel density for this screen, and third-party sites disagree (290 and 326 ppi)."
+					"value": 303,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "390 x 312 pixels (~303 ppi density)"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -668,8 +691,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price for the Series 3 GPS cases, and no Australian launch price for the 42mm. EveryMac's figure disagrees with Apple's for the 38mm, so it isn't used."
+					"value": {
+						"AUD": 499
+					},
+					"note": "Apple's announcement gives only the 38mm starting price, A$459.",
+					"evidence": [
+						{
+							"source": "whistleout",
+							"quote": "42mm Apple Watch Series 3 (Aluminum): $499"
+						}
+					]
 				}
 			}
 		},
@@ -787,8 +818,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price for all GPS + Cellular cases, and no source publishes the stainless steel price alone."
+					"value": {
+						"AUD": 919
+					},
+					"note": "Apple gives one starting price for all GPS + Cellular cases.",
+					"evidence": [
+						{
+							"source": "whistleout",
+							"quote": "42mm 4G Apple Watch Series 3 (Stainless Steel): From $919"
+						}
+					]
 				}
 			}
 		},

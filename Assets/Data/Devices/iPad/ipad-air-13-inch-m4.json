@@ -34,6 +34,60 @@
 		}
 	],
 	"sources": {
+		"geekbench7-search": {
+			"title": "Geekbench 7 CPU search results for iPad16,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/search?q=iPad16,10",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-single": {
+			"title": "Geekbench 7 result 1121428",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1121428",
+			"checked": "2026-12-21"
+		},
+		"geekbench7-multi": {
+			"title": "Geekbench 7 result 1096830",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v7/cpu/1096830",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for iPad16,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPad16,10",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24349989",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24349989",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24375380",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24375380",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPad16,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad16,10",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19922263",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19922263",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19779822",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19779822",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPad Air 13-inch (M4) - Tech Specs",
 			"publisher": "Apple",
@@ -111,6 +165,24 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPad16,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad16,10",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19389668",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19389668",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19433106",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19433106",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -350,12 +422,84 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 3742,
+			"note": "Median of 74 Geekbench 6 results for iPad16,10 uploaded 25 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 3741, the closest to the median. Geekbench doesn't name this iPad yet, so its results show as \"iPad16,10\". A search for the cellular model, iPad16,11, only returns other iPads.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "3741 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 13365,
+			"note": "Median of 74 Geekbench 6 results for iPad16,10 uploaded 25 Oct to 19 Dec 2026, because Geekbench's benchmark chart doesn't list this device. The result cited scored 13369, the closest to the median. Geekbench doesn't name this iPad yet, so its results show as \"iPad16,10\". A search for the cellular model, iPad16,11, only returns other iPads.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "13369 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 3196,
+			"note": "Median of 25 Geekbench 7 results for iPad16,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench7-single",
+					"quote": "3196 Single-Core Score"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 12609,
+			"note": "Median of 25 Geekbench 7 results for iPad16,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench7-multi",
+					"quote": "12609 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2533,
+			"note": "Median of 25 Geekbench 5 results for iPad16,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2533 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 11095,
+			"note": "Median of 25 Geekbench 5 results for iPad16,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "11095 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 10896,
+			"note": "Median of 16 Geekbench 4 results for iPad16,10 and iPad16,11, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "10896 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 42636,
+			"note": "Median of 16 Geekbench 4 results for iPad16,10 and iPad16,11, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "42627 Multi-Core Score"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

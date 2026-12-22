@@ -21,6 +21,36 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPhone18,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPhone18,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19922132",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19922132",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19899902",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19899902",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for iPhone18,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPhone18,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24836052",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24836052",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 17e - Tech Specs",
 			"publisher": "Apple",
@@ -142,7 +172,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -164,6 +194,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPhone e Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-e-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -423,6 +459,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3519,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3519"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8889,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8889"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2905,
 			"evidence": [
 				{
@@ -431,12 +487,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 8025,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPhone 17e\", \"description\": \"Apple A19 @ 3.0 GHz\", \"samples\": 1448, \"score\": 2905, \"multicore_score\": 8025"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2605,
+			"note": "Median of 23 Geekbench 5 results for iPhone18,5 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2605 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 7131,
+			"note": "Median of 23 Geekbench 5 results for iPhone18,5 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "7131 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 11031,
+			"note": "Median of 14 Geekbench 4 results for iPhone18,5 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "11018 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 30290,
+			"note": "Median of 14 Geekbench 4 results for iPhone18,5 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "30209 Multi-Core Score"
 				}
 			]
 		},

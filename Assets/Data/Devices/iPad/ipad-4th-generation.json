@@ -94,6 +94,18 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"gsmarena-review": {
+			"title": "Apple iPad 4 review: Marching on",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_ipad_4-review-850p3.php",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad (Regular) Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -353,13 +365,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4SingleCore": {
+			"value": 808,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "808"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4MultiCore": {
+			"value": 1332,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1332"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 1756,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1756"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -651,10 +685,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -682,8 +713,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 476,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness GSMArena measured. Notebookcheck measured 327 nits on its unit.",
+					"evidence": [
+						{
+							"source": "gsmarena-review",
+							"quote": "Apple iPad 4 0.21 163 797 0.63 476 762"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

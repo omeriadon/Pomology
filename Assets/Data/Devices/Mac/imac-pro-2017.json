@@ -1,0 +1,964 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-pro-2017",
+	"category": "mac",
+	"name": "iMac Pro (2017)",
+	"line": "imac",
+	"images": [
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/Mac/iMac Pro (2017)/Space Grey"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"geekbench": {
+			"title": "Mac Benchmarks — Geekbench 7",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/mac-benchmarks.json",
+			"checked": "2026-12-22"
+		},
+		"apple-specs": {
+			"title": "iMac Pro (2017) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111995",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "iMac Pro, the most powerful Mac ever, available today",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/12/imac-pro-the-most-powerful-mac-ever-available-today/",
+			"checked": "2026-12-22"
+		},
+		"apple-preview": {
+			"title": "iMac Pro, the most powerful Mac ever, arrives this December",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/06/imac-pro-most-powerful-mac-arrives-december/",
+			"checked": "2026-12-22"
+		},
+		"apple-2020-update": {
+			"title": "27-inch iMac gets a major update",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/08/27-inch-imac-gets-a-major-update/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your iMac model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108054",
+			"checked": "2026-12-22"
+		},
+		"everymac": {
+			"title": "iMac Pro \"8-Core\" 3.2 27-Inch (5K, Late 2017) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac-pro/specs/imac-pro-eight-core-3.2-xeon-27-inch-late-2017-specs.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-10": {
+			"title": "iMac Pro \"10-Core\" 3.0 27-Inch (5K, Late 2017) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac-pro/specs/imac-pro-ten-core-3.0-xeon-27-inch-late-2017-specs.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-au": {
+			"title": "All MSRP iMac Pro prices in Australia",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-pro-prices-in-australia.html",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Intel Xeon W processors with up to 18 cores, a first for iMac"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Radeon Pro Vega graphics with up to 22 teraflops of half-precision compute"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new space grey finish with matching accessories"
+		},
+		{
+			"symbol": "lock.shield",
+			"text": "The T2 chip, with a secure enclave and encrypted storage"
+		},
+		{
+			"symbol": "camera",
+			"text": "1080p FaceTime HD camera and four microphones"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2017-06-06",
+			"note": "Australian date. Apple previewed it at WWDC and shipped it in December.",
+			"evidence": [
+				{
+					"source": "apple-preview",
+					"quote": "06 June 2017"
+				}
+			]
+		},
+		"released": {
+			"value": "2017-12-14",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iMac Pro is available from 14 December 2017, starting at RRP A$7,299 inc. GST."
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2021-03-19",
+			"note": "EveryMac's date for when Apple's supply of the 10-core model ran out, in the US. The 8-core model left on 4 August 2020, when the 10-core became the standard.",
+			"evidence": [
+				{
+					"source": "everymac-10",
+					"quote": "March 19, 2021"
+				},
+				{
+					"source": "everymac",
+					"quote": "August 4, 2020"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 7299
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iMac Pro is available from 14 December 2017, starting at RRP A$7,299 inc. GST."
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Display"
+				}
+			]
+		},
+		"height": {
+			"value": 516,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 20.3 inches (51.6 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 650,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 25.6 inches (65.0 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 203,
+			"note": "This is the stand's depth, as Apple lists it.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stand depth: 8 inches (20.3 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 9700,
+			"note": "Apple says weight varies by configuration and manufacturing process.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 21.5 pounds (9.7 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "The box has a Magic Keyboard with Numeric Keypad without Touch ID. The Magic Keyboard with Touch ID works only with Macs with Apple silicon.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Space Gray Magic Keyboard with Numeric Keypad"
+				}
+			]
+		},
+		"chip": {
+			"value": "xeon-w-2017",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.2GHz Intel Xeon W"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "iMac (24-inch, M1, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 1305,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1305"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 7369,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "7369"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
+			"value": 1265,
+			"note": "For the 8-core. 10-core: 1339. Configure-to-order 14-core: 1335. Configure-to-order 18-core: 1327.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2140B @ 3.2 GHz (8 cores)\", \"samples\": 100, \"score\": 1265, \"multicore_score\": 7319"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2150B @ 3.0 GHz (10 cores)\", \"samples\": 71, \"score\": 1339, \"multicore_score\": 8582"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2170B @ 2.5 GHz (14 cores)\", \"samples\": 7, \"score\": 1335, \"multicore_score\": 9573"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2191B @ 2.3 GHz (18 cores)\", \"samples\": 27, \"score\": 1327, \"multicore_score\": 10692"
+				}
+			]
+		},
+		"geekbench7MultiCore": {
+			"value": 7319,
+			"note": "For the 8-core. 10-core: 8582. Configure-to-order 14-core: 9573. Configure-to-order 18-core: 10692.",
+			"evidence": [
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2140B @ 3.2 GHz (8 cores)\", \"samples\": 100, \"score\": 1265, \"multicore_score\": 7319"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2150B @ 3.0 GHz (10 cores)\", \"samples\": 71, \"score\": 1339, \"multicore_score\": 8582"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2170B @ 2.5 GHz (14 cores)\", \"samples\": 7, \"score\": 1335, \"multicore_score\": 9573"
+				},
+				{
+					"source": "geekbench",
+					"quote": "\"name\": \"iMac Pro (Late 2017)\", \"description\": \"Intel Xeon W-2191B @ 2.3 GHz (18 cores)\", \"samples\": 27, \"score\": 1327, \"multicore_score\": 10692"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1073,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1073"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8057,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "8057"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 5040,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "5040"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 30893,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "30893"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four microphones"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt (up to 40Gb/s)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 5",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 5.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 4,
+			"note": "Four 4K displays or two 5K displays.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four 3840-by-2160 (4K UHD) external displays at 60Hz with support for 1 billion colors, or"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "5K at 60 Hz",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two 5120‑by‑2880 (5K) external displays at 60Hz with support for 1 billion colors, or"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt 3",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "All four USB-C ports are Thunderbolt 3.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB-A ports"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI port. HDMI works through an adapter on a Thunderbolt 3 port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Connections and Expansion"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "SDXC card slot with support for UHS‑II"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"10Gb Ethernet"
+			],
+			"note": "One Nbase-T port that also runs at 1Gb, 2.5Gb and 5Gb.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Nbase-T Ethernet with support for 1Gb, 2.5Gb, 5Gb, and 10Gb Ethernet using RJ‑45 connector"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.13",
+			"note": "Shipped with macOS High Sierra, version 10.13.2.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "X 10.13.2 (17C2111)"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 15",
+			"note": "macOS Sequoia is version 15.",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Newest compatible operating system: macOS Sequoia"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iMacPro1,1",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Model Identifier: iMacPro1,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1862"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A1862 (EMC 3144)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 27,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						5120,
+						2880
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "5120‑by‑2880 resolution with support for one billion colors"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 218,
+					"note": "Worked out from the resolution and the 27-inch diagonal. Apple doesn't list it.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "5120‑by‑2880 resolution with support for one billion colors"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 500,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "500 nits brightness"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "yes, some also have nantexture"
+						}
+					]
+				},
+				"displayName": {
+					"value": "Retina",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
+						}
+					]
+				},
+				"wideColour": {
+					"value": "P3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple's display specs list no True Tone. iMac (Retina 5K, 27-inch, 2020) was the first iMac with True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide color (P3)"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "Apple's tech specs list no nano-texture glass. iMac (Retina 5K, 27-inch, 2020) was the first iMac to offer it.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "27-inch (diagonal) Retina 5K display"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": 2.1,
+					"note": "Apple gives only the 1080p resolution; 1920 × 1080 pixels is 2.1 megapixels.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "3-2ghz-eight-core-xeon-w",
+			"name": "3.2GHz 8-core Intel Xeon W",
+			"specs": {
+				"memory": {
+					"value": [
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						64,
+						128,
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB of 2666MHz DDR4 ECC memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "128GB of 2666MHz DDR4 ECC memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "256GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "4TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 7299
+					},
+					"evidence": [
+						{
+							"source": "everymac-au",
+							"quote": "iMac Pro \"8-Core\" 3.2 27-Inch (5K, Late 2017)"
+						},
+						{
+							"source": "everymac-au",
+							"quote": "A$7299"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"note": "The power supply is built in, so there's no power adapter. The power cord plugs straight into the iMac.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-10-core-xeon-w",
+			"name": "3.0GHz 10-core Intel Xeon W",
+			"specs": {
+				"memory": {
+					"value": [
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						64,
+						128,
+						256
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64GB of 2666MHz DDR4 ECC memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "128GB of 2666MHz DDR4 ECC memory"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "256GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						1024
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						2048,
+						4096
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "4TB SSD"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 8579
+					},
+					"note": "Its price when it was configure-to-order. It became the standard configuration on 4 August 2020, when the iMac Pro started at A$7,299.",
+					"evidence": [
+						{
+							"source": "everymac-au",
+							"quote": "iMac Pro \"10-Core\" 3.0 27-Inch (5K, Late 2017)"
+						},
+						{
+							"source": "everymac-au",
+							"quote": "A$8579"
+						},
+						{
+							"source": "everymac-10",
+							"quote": "became the standard configuration on August 4, 2020"
+						},
+						{
+							"source": "apple-2020-update",
+							"quote": "Starting at RRP A$1,699 inc. GST and RRP A$7,299 inc. GST, respectively, the updated models of the 21.5-inch iMac and iMac Pro"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"note": "The power supply is built in, so there's no power adapter. The power cord plugs straight into the iMac.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Power cord"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "iMac Pro features a stunning new space grey finish and comes with matching accessories."
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Recyclable aluminum enclosure"
+				}
+			]
+		}
+	],
+	"notes": "Configure-to-order processors: 2.5GHz 14-core and 2.3GHz 18-core Intel Xeon W. Graphics: Radeon Pro Vega 56 (8GB), with Vega 64 (16GB) and Vega 64X (16GB) as options."
+}

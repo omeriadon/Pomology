@@ -98,7 +98,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -108,6 +108,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-air-m2/2022/58a79d66-620c-4d70-8679-8db4c76ff675/ar/macbook_air_m2_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 13\" Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-13-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -302,6 +308,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2560,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2560"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9580,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9580"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2350,
 			"evidence": [
 				{
@@ -310,12 +336,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 9673,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Air (2022)\", \"description\": \"Apple M2 @ 3.5 GHz (8 cores)\", \"samples\": 2417, \"score\": 2350, \"multicore_score\": 9673"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1903,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1903"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8838,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8838"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 6538,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6538"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 27149,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "27149"
 				}
 			]
 		},

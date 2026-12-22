@@ -94,6 +94,18 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "new iPad Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/iPad_ShootOut_1.htm",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad (Regular) Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -350,13 +362,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4SingleCore": {
+			"value": 329,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "329"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4MultiCore": {
+			"value": 569,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "569"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 756,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "756"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -653,10 +687,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -684,8 +715,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 421,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 421 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

@@ -22,6 +22,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac15,6",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,6",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19533325",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19533325",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 18796085",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/18796085",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) - Tech Specs",
 			"publisher": "Apple",
@@ -83,7 +101,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -99,6 +117,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/ar/macbook-pro-14-in-space-black-variant.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 14\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -302,6 +326,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3088,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3088"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 13968,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "13968"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2809,
 			"note": "For 11-core CPU. 12-core CPU: 2800.",
 			"evidence": [
@@ -315,7 +359,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 15317,
 			"note": "For 11-core CPU. 12-core CPU: 16650.",
 			"evidence": [
@@ -326,6 +370,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (14-inch, Nov 2023)\", \"description\": \"Apple M3 Pro @ 4.1 GHz (12 CPU cores, 18 GPU cores)\", \"samples\": 293, \"score\": 2800, \"multicore_score\": 16650"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2223,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2223"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 12832,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12832"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7461,
+			"note": "Median of 8 Geekbench 4 results for Mac15,6 with the 11-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 12-core CPU: 43522.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7451 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37656,
+			"note": "Median of 8 Geekbench 4 results for Mac15,6 with the 11-core CPU, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 12-core CPU: 43522.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "37181 Multi-Core Score"
 				}
 			]
 		},

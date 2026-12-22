@@ -4,7 +4,7 @@
 	"id": "core-10th-generation",
 	"type": "chip",
 	"name": "Intel Core (10th gen)",
-	"summary": "Intel's tenth-gen Core processors in the MacBook Air (2020) and MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports), with two or four cores.",
+	"summary": "Intel's tenth-gen Core processors in the MacBook Air (2020), MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports) and iMac (Retina 5K, 27-inch, 2020), with two to eight cores.",
 	"sources": {
 		"apple-macbook-air-2020": {
 			"title": "MacBook Air (Retina, 13-inch, 2020) - Technical Specifications",
@@ -17,6 +17,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111339",
 			"checked": "2026-12-13"
+		},
+		"apple-imac-27-2020": {
+			"title": "iMac (Retina 5K, 27-inch, 2020) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111913",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {},
@@ -46,6 +52,51 @@
 						{
 							"source": "apple-macbook-pro-13-2020-four",
 							"quote": "2.0GHz quad-core 10th-generation Intel Core i5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-1ghz-six-core-i5",
+			"name": "3.1GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.1GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.5GHz"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-3ghz-six-core-i5",
+			"name": "3.3GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.3GHz 6‑core 10th-generation Intel Core i5, Turbo Boost up to 4.8GHz"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-8ghz-eight-core-i7",
+			"name": "3.8GHz eight-core Intel Core i7",
+			"specs": {
+				"cpuCores": {
+					"value": 8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2020",
+							"quote": "3.8GHz 8‑core 10th-generation Intel Core i7, Turbo Boost up to 5.0GHz"
 						}
 					]
 				}

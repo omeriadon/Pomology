@@ -22,6 +22,42 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,12",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,12",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24793013",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24793013",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24793021",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24793021",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-search": {
+			"title": "Geekbench 6 CPU search results for Mac17,12",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/search?q=Mac17,12",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-single": {
+			"title": "Geekbench 6 result 19604875",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19604875",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-multi": {
+			"title": "Geekbench 6 result 19611128",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19611128",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro with PROLED XDR Display - Technical Specifications",
 			"publisher": "Apple",
@@ -71,7 +107,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -280,6 +316,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4288,
+			"note": "Median of 25 Geekbench 6 results for Mac17,12 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench6-single",
+					"quote": "4288 Single-Core Score"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 28882,
+			"note": "Median of 25 Geekbench 6 results for Mac17,12 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench6-multi",
+					"quote": "28882 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3676,
 			"evidence": [
 				{
@@ -288,12 +344,32 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 33267,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (16-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 390, \"score\": 3676, \"multicore_score\": 33267"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2910,
+			"note": "Median of 7 Geekbench 5 results for Mac17,12, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2910 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 30802,
+			"note": "Median of 7 Geekbench 5 results for Mac17,12, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "30802 Multi-Core Score"
 				}
 			]
 		},

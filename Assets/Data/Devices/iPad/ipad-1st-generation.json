@@ -95,6 +95,18 @@
 			"publisher": "ipsw.me",
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
+		},
+		"notebookcheck": {
+			"title": "Review Apple iPad 3G 64GB",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-iPad-3G-64GB.36469.0.html",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad (Regular) Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -342,13 +354,15 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
-		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench2": {
+			"value": 454,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "454"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [],
@@ -627,10 +641,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -658,8 +669,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 305,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness Notebookcheck measured.",
+					"evidence": [
+						{
+							"source": "notebookcheck",
+							"quote": "Maximum: 305 cd/m² (Nits)"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -670,10 +687,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gives this display no name. Retina came to iPad with iPad (3rd generation)."
 				},
 				"wideColour": {
 					"value": "sRGB",

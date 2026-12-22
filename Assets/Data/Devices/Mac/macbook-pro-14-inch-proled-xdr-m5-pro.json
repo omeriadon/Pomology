@@ -22,6 +22,30 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,13",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24896123",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24896123",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,13",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,13",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19928182",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19928182",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro with PROLED XDR Display - Technical Specifications",
 			"publisher": "Apple",
@@ -71,7 +95,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -87,6 +111,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/proled-xdr-display/2026/6d28dc1b-b32e-419e-8706-47639678b6da/ar/macbook-pro-14-in-space-black-variant.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 14\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -280,6 +310,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4246,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4246"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 26424,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "26424"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3673,
 			"note": "For 15-core CPU. 18-core CPU: 3680.",
 			"evidence": [
@@ -293,7 +343,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 29478,
 			"note": "For 15-core CPU. 18-core CPU: 33438.",
 			"evidence": [
@@ -304,6 +354,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (14-inch PROLED XDR, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 289, \"score\": 3680, \"multicore_score\": 33438"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2888,
+			"note": "Median of 8 Geekbench 5 results for Mac17,13 with the 15-core CPU, because EveryMac hasn't averaged this model yet. 18-core CPU: 31632.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2875 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 26852,
+			"note": "Median of 8 Geekbench 5 results for Mac17,13 with the 15-core CPU, because EveryMac hasn't averaged this model yet. 18-core CPU: 31632.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "26348 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 9538,
+			"note": "One Geekbench 4 result for Mac17,13 with the 15-core CPU, because EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 18-core CPU: 91408 (one result).",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "9538 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 78137,
+			"note": "One Geekbench 4 result for Mac17,13 with the 15-core CPU, because EveryMac hasn't averaged this model yet. Only one result exists, so treat this as a rough figure. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2. 18-core CPU: 91408 (one result).",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "78137 Multi-Core Score"
 				}
 			]
 		},

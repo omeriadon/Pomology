@@ -24,6 +24,42 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24613074",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24613074",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24893574",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24893574",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,5",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,5",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19549613",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19549613",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19889445",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19889445",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Neo - Tech Specs",
 			"publisher": "Apple",
@@ -97,7 +133,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -113,6 +149,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-neo/2026/eee281c9-06d4-45d9-9a37-ef16ad413279/ar/macbook-neo.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Neo Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-macbook-neo-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -311,6 +353,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3487,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3487"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8693,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8693"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2932,
 			"evidence": [
 				{
@@ -319,12 +381,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 7272,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Neo\", \"description\": \"Apple A18 Pro @ 4.0 GHz (6 CPU cores, 5 GPU cores)\", \"samples\": 3078, \"score\": 2932, \"multicore_score\": 7272"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2475,
+			"note": "Median of 28 Geekbench 5 results for Mac17,5, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2475 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 6999,
+			"note": "Median of 28 Geekbench 5 results for Mac17,5, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "6994 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7742,
+			"note": "Median of 19 Geekbench 4 results for Mac17,5, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "7742 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 20161,
+			"note": "Median of 19 Geekbench 4 results for Mac17,5, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "20161 Multi-Core Score"
 				}
 			]
 		},

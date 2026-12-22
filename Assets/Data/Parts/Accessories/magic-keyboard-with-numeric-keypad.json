@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-keyboard-with-numeric-keypad",
+	"type": "accessory",
+	"name": "Magic Keyboard with Numeric Keypad",
+	"summary": "The extended Magic Keyboard with a numeric keypad, a built-in battery and a Lightning port.",
+	"sources": {
+		"apple-specs": {
+			"title": "Magic Keyboard with Numeric Keypad - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112037",
+			"checked": "2026-12-20"
+		},
+		"wiki-magic-keyboard-mac": {
+			"title": "Magic Keyboard (Mac)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Keyboard_(Mac)",
+			"checked": "2026-12-20"
+		},
+		"macrumors-numeric": {
+			"title": "Apple Releases Wireless Magic Keyboard With Numeric Keypad",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/06/05/apple-wireless-keyboard-numeric-keypad/",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2017-06-06",
+			"note": "Australian date. Apple released it on 5 June 2017 in the US, during WWDC.",
+			"evidence": [
+				{
+					"source": "wiki-magic-keyboard-mac",
+					"quote": "On June 5, 2017, Apple released the Magic Keyboard with Numeric Keypad (A1843)"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2017-06-06",
+			"note": "Australian date. Apple sold it from the day it announced it.",
+			"evidence": [
+				{
+					"source": "wiki-magic-keyboard-mac",
+					"quote": "On June 5, 2017, Apple released the Magic Keyboard with Numeric Keypad (A1843)"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 390,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 0.86 pound (0.39 kg)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1843"
+			],
+			"evidence": [
+				{
+					"source": "wiki-magic-keyboard-mac",
+					"quote": "On June 5, 2017, Apple released the Magic Keyboard with Numeric Keypad (A1843)"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Lightning",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning port"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"USD": 129
+			},
+			"note": "US price. No Australian launch price could be found in Apple's newsroom, retailers or news coverage.",
+			"evidence": [
+				{
+					"source": "macrumors-numeric",
+					"quote": "Apple today released a wireless Magic Keyboard with Numeric Keypad priced at $129 in the United States."
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Keyboard with Numeric Keypad/Product"
+		}
+	]
+}

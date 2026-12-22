@@ -24,6 +24,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPad14,10",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad14,10",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19340771",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19340771",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19428081",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19428081",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPad Air 13-inch (M2) - Tech Specs",
 			"publisher": "Apple",
@@ -103,7 +121,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -119,6 +137,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Air Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-air-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -364,6 +388,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2596,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2596"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 9981,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "9981"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2361,
 			"evidence": [
 				{
@@ -372,12 +416,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 9947,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Air 13-inch (M2)\", \"description\": \"Apple M2 @ 3.5 GHz\", \"samples\": 255, \"score\": 2361, \"multicore_score\": 9947"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1885,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1885"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 8479,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8479"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8540,
+			"note": "Median of 25 Geekbench 4 results for iPad14,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "8540 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 33184,
+			"note": "Median of 25 Geekbench 4 results for iPad14,10, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "33184 Multi-Core Score"
 				}
 			]
 		},

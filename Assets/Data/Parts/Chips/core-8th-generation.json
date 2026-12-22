@@ -4,7 +4,7 @@
 	"id": "core-8th-generation",
 	"type": "chip",
 	"name": "Intel Core (8th gen)",
-	"summary": "Intel's eighth-gen Core processors in the MacBook Air (2018) and MacBook Pro (2018 to 2020), with two, four or six cores.",
+	"summary": "Intel's eighth-gen Core processors in the MacBook Air (2018), MacBook Pro (2018 to 2020), iMac (Retina 4K, 21.5-inch, 2019) and Mac mini (2018), with two, four or six cores.",
 	"sources": {
 		"apple-macbook-air-2018": {
 			"title": "MacBook Air (Retina, 13-inch, 2018) - Technical Specifications",
@@ -35,6 +35,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111949",
 			"checked": "2026-12-13"
+		},
+		"apple-imac-21-2019": {
+			"title": "iMac (Retina 4K, 21.5-inch, 2019) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111963",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-2018": {
+			"title": "Mac mini (2018) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111912",
+			"checked": "2026-12-22"
+		},
+		"apple-mac-mini-2018-announcement": {
+			"title": "New Mac mini packs a huge punch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/10/new-mac-mini-packs-huge-punch/",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-2019-announcement": {
+			"title": "iMac gets a 2x performance boost",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/03/imac-gets-a-2x-performance-boost/",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {},
@@ -124,6 +148,52 @@
 						{
 							"source": "apple-macbook-pro-15-2018",
 							"quote": "2.6GHz 6-core Intel Core i7"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-6ghz-quad-core-i3",
+			"name": "3.6GHz quad-core Intel Core i3",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-imac-21-2019",
+							"quote": "3.6GHz quad‑core Intel Core i3"
+						},
+						{
+							"source": "apple-mac-mini-2018",
+							"quote": "3.6GHz quad-core Intel Core i3"
+						},
+						{
+							"source": "apple-mac-mini-2018-announcement",
+							"quote": "Now with quad- and 6-core 8th-generation Intel Core processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-0ghz-six-core-i5",
+			"name": "3.0GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-21-2019",
+							"quote": "3.0GHz 6-core Intel Core i5 (Turbo Boost up to 4.1GHz)"
+						},
+						{
+							"source": "apple-mac-mini-2018",
+							"quote": "3.0GHz 6-core Intel Core i5"
+						},
+						{
+							"source": "apple-imac-2019-announcement",
+							"quote": "The 21.5-inch iMac now features 8th-generation quad-core, and for the first time 6-core processors"
 						}
 					]
 				}

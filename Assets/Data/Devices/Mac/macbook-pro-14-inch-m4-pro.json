@@ -101,7 +101,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -117,6 +117,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/ar/macbook-pro-14-in-space-black-variant.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 14\" Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -331,6 +337,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3844,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3844"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 20182,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "20182"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3332,
 			"note": "For 12-core CPU. 14-core CPU: 3343.",
 			"evidence": [
@@ -344,7 +370,7 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 21697,
 			"note": "For 12-core CPU. 14-core CPU: 24737.",
 			"evidence": [
@@ -355,6 +381,46 @@
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (14-inch, 2024)\", \"description\": \"Apple M4 Pro @ 4.5 GHz (14 CPU cores, 20 GPU cores)\", \"samples\": 798, \"score\": 3343, \"multicore_score\": 24737"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2640,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2640"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 19414,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "19414"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8732,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8732"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 53036,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "53036"
 				}
 			]
 		},

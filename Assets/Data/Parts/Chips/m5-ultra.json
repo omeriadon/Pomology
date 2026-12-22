@@ -1,0 +1,136 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "m5-ultra",
+	"type": "chip",
+	"name": "M5 Ultra",
+	"summary": "Apple's top M5 chip for the 2026 Mac Studio, with a 30- or 36-core CPU and a 64- or 80-core GPU with Neural Accelerators.",
+	"predecessor": "m3-ultra",
+	"siblings": [
+		"m5",
+		"m5-pro",
+		"m5-max"
+	],
+	"sources": {
+		"apple-specs": {
+			"title": "Mac Studio (M5 Max or M5 Ultra) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128107",
+			"checked": "2026-12-20"
+		},
+		"apple-announcement": {
+			"title": "Apple introduces new Mac Studio with M5 Max and M5 Ultra",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+			"checked": "2026-12-20"
+		}
+	},
+	"specs": {
+		"neuralEngine": {
+			"value": "32-core",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "32-core Neural Engine"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Hardware-accelerated ray tracing"
+				}
+			]
+		}
+	},
+	"variants": [
+		{
+			"id": "30-core-cpu-64-core-gpu",
+			"name": "30-core CPU, 64-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 30,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "30-core CPU with 10 super cores and 20 performance cores"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "10 super, 20 performance",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "30-core CPU with 10 super cores and 20 performance cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 64,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "64-core GPU"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 1200,
+					"note": "Apple gives 1.2TB/s.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1.2TB/s memory bandwidth"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "36-core-cpu-80-core-gpu",
+			"name": "36-core CPU, 80-core GPU",
+			"specs": {
+				"cpuCores": {
+					"value": 36,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Ultra with 36-core CPU, 80-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"cpuLayout": {
+					"value": "12 super, 24 performance",
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "an up-to-36-core CPU with 12 super cores and 24 performance cores"
+						}
+					]
+				},
+				"gpuCores": {
+					"value": 80,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Ultra with 36-core CPU, 80-core GPU and 32-core Neural Engine"
+						}
+					]
+				},
+				"memoryBandwidth": {
+					"value": 1200,
+					"note": "Apple gives 1.2TB/s.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "M5 Ultra with 36-core CPU, 80-core GPU and 32-core Neural Engine (1.2TB/s memory bandwidth)"
+						}
+					]
+				}
+			}
+		}
+	]
+}

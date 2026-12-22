@@ -30,6 +30,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone Pro Max Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-pro-max-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 12 Pro Max - Technical Specifications",
 			"publisher": "Apple",
@@ -121,7 +127,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -401,6 +407,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2126,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2126"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 4969,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4969"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1943,
 			"evidence": [
 				{
@@ -409,12 +435,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 4716,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPhone 12 Pro Max\", \"description\": \"Apple A14 Bionic @ 3.0 GHz\", \"samples\": 1944, \"score\": 1943, \"multicore_score\": 4716"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1584,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1584"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 3930,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3930"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 6518,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "6518"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 16753,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "16753"
 				}
 			]
 		},

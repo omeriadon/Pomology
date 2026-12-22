@@ -22,6 +22,42 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for Mac17,8",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,8",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24641725",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24641725",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-multi": {
+			"title": "Geekbench 5 result 24685346",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24685346",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac17,8",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,8",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19871038",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19871038",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19916534",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19916534",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Pro - Technical Specifications",
 			"publisher": "Apple",
@@ -65,7 +101,7 @@
 			"checked": "2026-12-16"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-17"
@@ -81,6 +117,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-pro/2024/00a46e4c-adb6-4301-aa38-917d219bff07/ar/macbook-pro-16in-space-black.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Pro 16\" Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -274,6 +316,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4288,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4288"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 27990,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "27990"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3691,
 			"evidence": [
 				{
@@ -282,12 +344,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 33561,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Pro (16-inch, 2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 2206, \"score\": 3691, \"multicore_score\": 33561"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2822,
+			"note": "Median of 12 Geekbench 5 results for Mac17,8, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2779 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 31140,
+			"note": "Median of 12 Geekbench 5 results for Mac17,8, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-multi",
+					"quote": "31311 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 9373,
+			"note": "Median of 11 Geekbench 4 results for Mac17,8, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "9373 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 86910,
+			"note": "Median of 11 Geekbench 4 results for Mac17,8, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "86910 Multi-Core Score"
 				}
 			]
 		},

@@ -25,6 +25,24 @@
 		}
 	],
 	"sources": {
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for Mac16,12",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,12",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19357394",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19357394",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19075974",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19075974",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "MacBook Air (13-inch, M4, 2025) - Tech Specs",
 			"publisher": "Apple",
@@ -110,7 +128,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -120,6 +138,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/macbook-air/2025/0833fe28-c438-4dc4-8edc-e39ef30df5f9/ar/macbook-air-13in-silver.usdz",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "MacBook Air 13\" Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-air-13-inch-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -322,6 +346,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3721,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3721"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 14684,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "14684"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3207,
 			"evidence": [
 				{
@@ -330,12 +374,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 15044,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"MacBook Air (13-inch, 2025)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 8 GPU cores)\", \"samples\": 3737, \"score\": 3207, \"multicore_score\": 15044"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2605,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2605"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 12650,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12650"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8326,
+			"note": "Median of 25 Geekbench 4 results for Mac16,12, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "8326 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37452,
+			"note": "Median of 25 Geekbench 4 results for Mac16,12, because EveryMac hasn't averaged this model yet. Geekbench 4 has no Apple silicon version, so these Macs ran it under Rosetta 2.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "37452 Multi-Core Score"
 				}
 			]
 		},

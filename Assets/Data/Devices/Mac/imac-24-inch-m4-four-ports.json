@@ -104,7 +104,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "Mac Benchmarks — Geekbench 6",
+			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
 			"checked": "2026-12-16"
@@ -114,6 +114,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
 			"checked": "2026-12-19"
+		},
+		"expertreviews": {
+			"title": "Apple iMac (M4, 2024) review: An upgrade of minor significance",
+			"publisher": "Expert Reviews",
+			"url": "https://www.expertreviews.co.uk/technology/pcs/apple-imac-m4-2024-review",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "iMac Benchmarks (Apple Silicon)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -297,6 +309,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3714,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3714"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 14570,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "14570"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3239,
 			"evidence": [
 				{
@@ -305,12 +337,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 15359,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iMac (24-inch, 2024)\", \"description\": \"Apple M4 @ 4.4 GHz (10 CPU cores, 10 GPU cores)\", \"samples\": 230, \"score\": 3239, \"multicore_score\": 15359"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2596,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2596"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 12665,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "12665"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 8312,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8312"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 37078,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "37078"
 				}
 			]
 		},
@@ -834,84 +906,112 @@
 		{
 			"id": "blue",
 			"name": "Blue",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Blue"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "purple",
 			"name": "Purple",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Purple"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "pink",
 			"name": "Pink",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Pink"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "orange",
 			"name": "Orange",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Orange"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "yellow",
 			"name": "Yellow",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Yellow"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "green",
 			"name": "Green",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Green"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		},
 		{
 			"id": "silver",
 			"name": "Silver",
-			"frame": "Unknown",
-			"back": "Unknown",
+			"frame": "Aluminium",
+			"back": "Aluminium",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Silver"
+				},
+				{
+					"source": "expertreviews",
+					"quote": "a mostly aluminium shell"
 				}
 			]
 		}

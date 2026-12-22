@@ -21,6 +21,12 @@
 		}
 	],
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "All iPhone SE Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-iphone-se-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone SE (3rd generation) - Tech Specs",
 			"publisher": "Apple",
@@ -124,7 +130,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -453,6 +459,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2261,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2261"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 5446,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5446"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2025,
 			"evidence": [
 				{
@@ -461,12 +487,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 5145,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPhone SE (3rd generation)\", \"description\": \"Apple A15 Bionic @ 3.2 GHz\", \"samples\": 2862, \"score\": 2025, \"multicore_score\": 5145"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1726,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1726"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 4504,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4504"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7651,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7651"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 19432,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "19432"
 				}
 			]
 		},

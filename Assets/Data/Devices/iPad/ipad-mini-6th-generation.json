@@ -104,7 +104,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -120,6 +120,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		},
 		"wiki-ipad-mini-6th-generation": {
 			"title": "iPad Mini (6th generation)",
@@ -173,20 +179,6 @@
 				{
 					"source": "apple-announcement",
 					"quote": "with availability beginning Friday, 24 September"
-				}
-			]
-		},
-		"discontinued": {
-			"value": "2024-10-16",
-			"note": "Australian date. It was 15 October in the US.",
-			"evidence": [
-				{
-					"source": "wiki-ipad-mini-6th-generation",
-					"quote": "October 15, 2024"
-				},
-				{
-					"source": "appledb-api",
-					"quote": "\"discontinued\":\"2024-10-15\""
 				}
 			]
 		},
@@ -272,22 +264,6 @@
 				{
 					"source": "apple-specs",
 					"quote": "100 per cent recycled aluminium in the enclosure"
-				}
-			]
-		},
-		"buttons": {
-			"value": [
-				"Volume Buttons",
-				"Top Button"
-			],
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Top button/Touch ID"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Volume buttons"
 				}
 			]
 		},
@@ -377,6 +353,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2118,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2118"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 5363,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "5363"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1908,
 			"evidence": [
 				{
@@ -385,12 +381,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 5019,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad mini (6th generation)\", \"description\": \"Apple A15 Bionic @ 2.9 GHz\", \"samples\": 911, \"score\": 1908, \"multicore_score\": 5019"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1593,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1593"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 4497,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4497"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7102,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7102"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 18489,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "18489"
 				}
 			]
 		},
@@ -704,6 +740,36 @@
 				}
 			],
 			"note": "From the drawing's 4X CORNER PROFILE detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"discontinued": {
+			"value": "2024-10-16",
+			"note": "Australian date. It was 15 October in the US.",
+			"evidence": [
+				{
+					"source": "wiki-ipad-mini-6th-generation",
+					"quote": "October 15, 2024"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2024-10-15\""
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Top button/Touch ID"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume buttons"
+				}
+			]
 		}
 	},
 	"screens": [

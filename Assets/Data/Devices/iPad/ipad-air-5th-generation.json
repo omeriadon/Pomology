@@ -108,7 +108,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -124,6 +124,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Air Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-air-benchmarks.html",
+			"checked": "2026-12-21"
 		},
 		"wiki-ipad-air-5th-generation": {
 			"title": "iPad Air (5th generation)",
@@ -167,20 +173,6 @@
 				{
 					"source": "apple-announcement",
 					"quote": "with availability beginning Friday, 18 March"
-				}
-			]
-		},
-		"discontinued": {
-			"value": "2024-05-08",
-			"note": "Australian date. It was 7 May in the US.",
-			"evidence": [
-				{
-					"source": "wiki-ipad-air-5th-generation",
-					"quote": "May 7, 2024"
-				},
-				{
-					"source": "appledb",
-					"quote": "\"discontinued\":\"2024-05-07\""
 				}
 			]
 		},
@@ -266,22 +258,6 @@
 				{
 					"source": "apple-specs",
 					"quote": "100% recycled aluminum in the enclosure"
-				}
-			]
-		},
-		"buttons": {
-			"value": [
-				"Volume Buttons",
-				"Top Button"
-			],
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Top button/Touch ID"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Volume buttons"
 				}
 			]
 		},
@@ -371,6 +347,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2281,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2281"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8284,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8284"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2148,
 			"evidence": [
 				{
@@ -379,12 +375,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 8529,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Air (5th generation)\", \"description\": \"Apple M1 @ 3.2 GHz\", \"samples\": 1616, \"score\": 2148, \"multicore_score\": 8529"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1711,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1711"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 7128,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7128"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7532,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7532"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 27778,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "27778"
 				}
 			]
 		},
@@ -688,18 +724,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.05,
-				13.13,
-				1.53,
-				6.76,
-				6.76,
-				1.53,
-				12.88,
-				0.01,
-				14.68,
-				0
-			],
+			"value": [0.05, 13.13, 1.53, 6.76, 6.76, 1.53, 12.88, 0.01, 14.68, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -707,6 +732,36 @@
 				}
 			],
 			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners. The drawing prints no figure for where the curve leaves the left edge, so the curve starts at its first printed point."
+		},
+		"discontinued": {
+			"value": "2024-05-08",
+			"note": "Australian date. It was 7 May in the US.",
+			"evidence": [
+				{
+					"source": "wiki-ipad-air-5th-generation",
+					"quote": "May 7, 2024"
+				},
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"2024-05-07\""
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Top button/Touch ID"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume buttons"
+				}
+			]
 		}
 	},
 	"screens": [

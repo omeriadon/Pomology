@@ -44,7 +44,7 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 			case .identify: "Find a device from its model number or identifier."
 			case .specFinder: "Set the specs you need and see which devices have them."
 			case .specHistory: "Chart one spec across every generation of a product line."
-			case .benchmarks: "Rank every iPhone, iPad and Mac by its Geekbench 6 score."
+			case .benchmarks: "Rank every iPhone, iPad and Mac by its Geekbench score, one version at a time."
 			case .worksWith: "See which Pencils and keyboards fit, or which devices an accessory works with."
 			case .bandFit: "See which bands fit a case size or an Apple Watch."
 			case .chargerCheck: "Find the adapter for the fastest charge, and the wireless options."

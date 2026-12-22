@@ -118,6 +118,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPad_Mini_2",
 			"checked": "2026-12-19"
+		},
+		"displaymate": {
+			"title": "Mini Tablet Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/Tablet_ShootOut_4.htm",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -387,13 +399,75 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench5SingleCore": {
+			"value": 258,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "258"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench5MultiCore": {
+			"value": 488,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "488"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1247,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1247"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2113,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2113"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1385,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1385"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2496,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2496"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2274,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2274"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -696,10 +770,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						1536,
-						2048
-					],
+					"value": [1536, 2048],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -727,8 +798,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 414,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 414 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,

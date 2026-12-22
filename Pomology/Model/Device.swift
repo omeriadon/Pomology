@@ -259,7 +259,13 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("mac", "imac"): return "desktopcomputer"
 			case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
 			case ("mac", "mac-studio"): return "macstudio"
-			case ("mac", "mac-pro"): return "macpro.gen3"
+			case ("mac", "mac-pro"):
+				if name.hasPrefix("Mac Pro (Rack") { return "macpro.gen3.server" }
+				switch year ?? 2019 {
+					case ..<2013: return "macpro.gen1"
+					case ..<2019: return "macpro.gen2"
+					default: return "macpro.gen3"
+				}
 			case ("mac", _):
 				switch screens.first?.specs["cutout"]?.value.string {
 					case "None": return "macbook.gen1"

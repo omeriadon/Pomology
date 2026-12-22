@@ -98,6 +98,18 @@
 			"url": "https://api.ipsw.me/v4/devices",
 			"checked": "2026-12-19"
 		},
+		"displaymate": {
+			"title": "iPad mini Display Technology Shoot-Out",
+			"publisher": "DisplayMate",
+			"url": "https://www.displaymate.com/iPad_mini_ShootOut_1.htm",
+			"checked": "2026-12-20"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
+		},
 		"wiki-ipad-mini-1st-generation": {
 			"title": "iPad Mini (1st generation)",
 			"publisher": "Wikipedia",
@@ -267,28 +279,6 @@
 				}
 			]
 		},
-		"buttons": {
-			"value": [
-				"Home Button",
-				"Volume Buttons",
-				"Side Switch",
-				"Top Button"
-			],
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "On/Off; Sleep/Wake"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Silent/Screen rotation lock"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Volume up/down"
-				}
-			]
-		},
 		"biometrics": {
 			"value": "None",
 			"note": "Apple lists a Home button with no fingerprint sensor. Touch ID came to iPad mini with iPad mini 3.",
@@ -376,13 +366,35 @@
 				}
 			]
 		},
-		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4SingleCore": {
+			"value": 329,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "329"
+				}
+			]
 		},
-		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+		"geekbench4MultiCore": {
+			"value": 567,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "567"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 745,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "745"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [
@@ -501,7 +513,7 @@
 			]
 		},
 		"bluetooth": {
-			"value": 4,
+			"value": 4.0,
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -658,6 +670,28 @@
 					"quote": "A1455 on the iPad mini Wi-Fi + Cellular (MM)"
 				}
 			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Side Switch",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off; Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Silent/Screen rotation lock"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -706,8 +740,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple doesn't publish a brightness figure for this iPad, and no source gives one."
+					"value": 388,
+					"note": "Apple didn't publish a brightness for this display. This is the maximum brightness DisplayMate measured.",
+					"evidence": [
+						{
+							"source": "displaymate",
+							"quote": "Brightness 388 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": false,
@@ -718,10 +758,6 @@
 							"quote": "released on one device and ALL devices after"
 						}
 					]
-				},
-				"displayName": {
-					"value": null,
-					"note": "Apple gives this display no name. Retina came to iPad mini with iPad mini 2."
 				},
 				"wideColour": {
 					"value": "sRGB",

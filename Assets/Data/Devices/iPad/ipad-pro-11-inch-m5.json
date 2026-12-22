@@ -22,6 +22,54 @@
 		}
 	],
 	"sources": {
+		"geekbench5-search": {
+			"title": "Geekbench 5 CPU search results for iPad17,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPad17,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench5-single": {
+			"title": "Geekbench 5 result 24916517",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v5/cpu/24916517",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-search": {
+			"title": "Geekbench 4 CPU search results for iPad17,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad17,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-single": {
+			"title": "Geekbench 4 result 19921584",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19921584",
+			"checked": "2026-12-21"
+		},
+		"geekbench4-multi": {
+			"title": "Geekbench 4 result 19929086",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v4/cpu/19929086",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-search": {
+			"title": "Geekbench 6 CPU search results for iPad17,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/search?q=iPad17,1",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-single": {
+			"title": "Geekbench 6 result 19618412",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19618412",
+			"checked": "2026-12-21"
+		},
+		"geekbench6-multi": {
+			"title": "Geekbench 6 result 19616329",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19616329",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPad Pro 11-inch (M5) - Tech Specs",
 			"publisher": "Apple",
@@ -89,7 +137,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -362,6 +410,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 4202,
+			"note": "Median of 23 Geekbench 6 results for iPad17,1 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench6-single",
+					"quote": "4202 Single-Core Score"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 15854,
+			"note": "Median of 23 Geekbench 6 results for iPad17,1 uploaded in late 2026, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench6-multi",
+					"quote": "15854 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 3551,
 			"evidence": [
 				{
@@ -370,12 +438,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 15083,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Pro 11-inch (M5)\", \"description\": \"Apple M5 @ 4.4 GHz\", \"samples\": 9973, \"score\": 3551, \"multicore_score\": 15083"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2873,
+			"note": "Median of 12 Geekbench 5 results for iPad17,1, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "2869 Single-Core Score"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 13437,
+			"note": "Median of 12 Geekbench 5 results for iPad17,1, because EveryMac hasn't averaged this model yet.",
+			"evidence": [
+				{
+					"source": "geekbench5-single",
+					"quote": "13403 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 12303,
+			"note": "Median of 8 Geekbench 4 results for iPad17,1 and iPad17,2 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 10-core CPU (1TB and 2TB): 57891.",
+			"evidence": [
+				{
+					"source": "geekbench4-single",
+					"quote": "12328 Single-Core Score"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 50387,
+			"note": "Median of 8 Geekbench 4 results for iPad17,1 and iPad17,2 with the base CPU configuration, because EveryMac hasn't averaged this model yet. 10-core CPU (1TB and 2TB): 57891.",
+			"evidence": [
+				{
+					"source": "geekbench4-multi",
+					"quote": "50438 Multi-Core Score"
 				}
 			]
 		},

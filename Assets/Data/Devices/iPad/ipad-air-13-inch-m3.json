@@ -113,7 +113,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -141,6 +141,12 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Air Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-air-benchmarks.html",
+			"checked": "2026-12-21"
 		}
 	},
 	"whatChanged": [
@@ -391,6 +397,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 3035,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "3035"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 11589,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11589"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2748,
 			"evidence": [
 				{
@@ -399,12 +425,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 11953,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Air 13-inch (7th generation)\", \"description\": \"Apple M3 @ 4.1 GHz\", \"samples\": 338, \"score\": 2748, \"multicore_score\": 11953"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 2239,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2239"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 10515,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "10515"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 10020,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "10020"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 41024,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "41024"
 				}
 			]
 		},

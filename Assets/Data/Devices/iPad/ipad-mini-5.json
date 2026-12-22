@@ -100,7 +100,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -116,6 +116,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad mini Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
+			"checked": "2026-12-21"
 		},
 		"wiki-ipad-mini-5th-generation": {
 			"title": "iPad Mini (5th generation)",
@@ -169,20 +175,6 @@
 				}
 			]
 		},
-		"discontinued": {
-			"value": "2021-09-15",
-			"note": "Australian date. It was 14 September in the US.",
-			"evidence": [
-				{
-					"source": "wiki-ipad-mini-5th-generation",
-					"quote": "September 14, 2021"
-				},
-				{
-					"source": "appledb-api",
-					"quote": "\"discontinued\":\"2021-09-14\""
-				}
-			]
-		},
 		"launchPrice": {
 			"value": {
 				"AUD": 599
@@ -215,42 +207,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0,
-				10.15,
-				0.02,
-				9.15,
-				0.15,
-				8.16,
-				0.37,
-				7.18,
-				0.68,
-				6.23,
-				1.08,
-				5.3,
-				1.59,
-				4.43,
-				2.19,
-				3.62,
-				2.87,
-				2.87,
-				3.62,
-				2.19,
-				4.43,
-				1.59,
-				5.3,
-				1.08,
-				6.23,
-				0.68,
-				7.18,
-				0.37,
-				8.16,
-				0.15,
-				9.15,
-				0.02,
-				10.15,
-				0
-			],
+			"value": [0.0, 10.15, 0.02, 9.15, 0.15, 8.16, 0.37, 7.18, 0.68, 6.23, 1.08, 5.3, 1.59, 4.43, 2.19, 3.62, 2.87, 2.87, 3.62, 2.19, 4.43, 1.59, 5.3, 1.08, 6.23, 0.68, 7.18, 0.37, 8.16, 0.15, 9.15, 0.02, 10.15, 0.0],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -312,27 +269,6 @@
 				{
 					"source": "everymac",
 					"quote": "a black glass front and a \"Space\" gray aluminum back"
-				}
-			]
-		},
-		"buttons": {
-			"value": [
-				"Home Button",
-				"Volume Buttons",
-				"Top Button"
-			],
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "On/Off - Sleep/Wake"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Volume up/down"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Home"
 				}
 			]
 		},
@@ -417,6 +353,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 1319,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1319"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 2886,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2886"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 1213,
 			"evidence": [
 				{
@@ -425,12 +381,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 2832,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad mini (5th generation)\", \"description\": \"Apple A12 Bionic @ 2.5 GHz\", \"samples\": 327, \"score\": 1213, \"multicore_score\": 2832"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1110,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1110"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2791,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2791"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4797,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4797"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 11337,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "11337"
 				}
 			]
 		},
@@ -727,6 +723,41 @@
 					"quote": "A2124, A2126 on iPad mini (5th generation) Wi-Fi + Cellular"
 				}
 			]
+		},
+		"discontinued": {
+			"value": "2021-09-15",
+			"note": "Australian date. It was 14 September in the US.",
+			"evidence": [
+				{
+					"source": "wiki-ipad-mini-5th-generation",
+					"quote": "September 14, 2021"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2021-09-14\""
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Home"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -848,7 +879,7 @@
 					]
 				},
 				"screenCornerRadius": {
-					"value": 0,
+					"value": 0.0,
 					"evidence": [
 						{
 							"source": "screen-specs",

@@ -28,7 +28,14 @@
 			"asset": "Devices/iPhone/iPhone 8/PRODUCT RED"
 		}
 	],
+	"predecessor": "iphone-7",
 	"sources": {
+		"everymac-benchmarks": {
+			"title": "iPhone 8 (AT&T/T-Mobile/Global/A1905) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-8-att-t-mobile-global-a1905-specs.html",
+			"checked": "2026-12-21"
+		},
 		"apple-specs": {
 			"title": "iPhone 8 - Technical Specifications",
 			"publisher": "Apple",
@@ -124,6 +131,24 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
+		},
+		"geekbench-search": {
+			"title": "Geekbench 6 CPU search results for iPhone10,1",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPhone10,1",
+			"checked": "2026-12-20"
+		},
+		"geekbench-single": {
+			"title": "Geekbench 6 result 19315231",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19315231",
+			"checked": "2026-12-20"
+		},
+		"geekbench-multi": {
+			"title": "Geekbench 6 result 19584666",
+			"publisher": "Geekbench",
+			"url": "https://browser.geekbench.com/v6/cpu/19584666",
+			"checked": "2026-12-20"
 		}
 	},
 	"whatChanged": [
@@ -424,12 +449,64 @@
 			]
 		},
 		"geekbenchSingleCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 1069,
+			"note": "Median of 123 Geekbench 6 results for iPhone10,1 and iPhone10,4 uploaded 27 Sep to 18 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-single",
+					"quote": "1069 Single-Core Score"
+				}
+			]
 		},
 		"geekbenchMultiCore": {
-			"value": null,
-			"note": "Not listed on the Geekbench 6 iOS benchmark chart."
+			"value": 1803,
+			"note": "Median of 123 Geekbench 6 results for iPhone10,1 and iPhone10,4 uploaded 27 Sep to 18 Dec 2026, because Geekbench's benchmark chart doesn't list this device.",
+			"evidence": [
+				{
+					"source": "geekbench-multi",
+					"quote": "1803 Multi-Core Score"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 4212,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "4212"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 10057,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "10057"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 919,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "919"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 2231,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2231"
+				}
+			]
 		},
 		"zoomLevels": {
 			"value": [

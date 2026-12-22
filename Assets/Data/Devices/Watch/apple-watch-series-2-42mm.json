@@ -12,12 +12,6 @@
 	},
 	"predecessor": "apple-watch-series-1-42mm",
 	"sources": {
-		"apple-specs-series-3": {
-			"title": "Apple Watch Series 3 - Technical Specifications",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/111891",
-			"checked": "2026-12-17"
-		},
 		"apple-specs": {
 			"title": "Apple Watch Series 2 - Technical Specifications",
 			"publisher": "Apple",
@@ -95,6 +89,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-19"
+		},
+		"gsmarena": {
+			"title": "Apple Watch Series 2 42mm - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_watch_series_2_42mm-8329.php",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-s3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP766",
+			"checked": "2026-12-20"
+		},
+		"apple-specs-series-3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111891",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -301,8 +313,14 @@
 			]
 		},
 		"wirelessChip": {
-			"value": null,
-			"note": "Apple's pages for this watch don't name its wireless chip."
+			"value": "none",
+			"note": "Apple's first wireless chip in a watch was W2, in Apple Watch Series 3.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "Apple designed a new custom wireless chip called W2"
+				}
+			]
 		},
 		"ultraWidebandChip": {
 			"value": "none",
@@ -451,12 +469,24 @@
 			]
 		},
 		"cellular": {
-			"value": null,
-			"note": "Apple Watch Series 2 wasn't sold with cellular. Apple Watch Series 3 was the first in its line with it."
+			"value": "None",
+			"note": "It wasn't sold with cellular: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"sim": {
-			"value": null,
-			"note": "Apple Watch Series 2 wasn't sold with cellular, so it has no SIM. Apple Watch Series 3 was the first in its line with it."
+			"value": [],
+			"note": "It wasn't sold with cellular, so it has no SIM: Apple Watch Series 3 was the first in its line with it.",
+			"evidence": [
+				{
+					"source": "apple-announcement-2017",
+					"quote": "adding built-in cellular to the world’s number one watch"
+				}
+			]
 		},
 		"gps": {
 			"value": "L1",
@@ -537,13 +567,13 @@
 			"specs": {
 				"displayArea": {
 					"value": 740,
+					"note": "Apple doesn't list one for Series 2. This is its figure for Series 3 (42mm), which has the same resolution and the same display in Apple's dimensional drawings.",
 					"evidence": [
 						{
 							"source": "apple-specs-series-3",
 							"quote": "740 sq mm display area"
 						}
-					],
-					"note": "Apple doesn't list one for Series 2. This is its figure for Series 3 (42mm), which has the same resolution and the same display in Apple's dimensional drawings."
+					]
 				},
 				"screenCornerRadius": {
 					"value": 0,
@@ -568,8 +598,14 @@
 					]
 				},
 				"pixelDensity": {
-					"value": null,
-					"note": "Apple doesn't publish a pixel density for this screen, and third-party sites disagree (290 and 326 ppi)."
+					"value": 303,
+					"note": "Apple doesn't publish it. GSMArena works it out from the resolution and the screen's diagonal.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "390 x 312 pixels (~303 ppi density)"
+						}
+					]
 				},
 				"refreshRate": {
 					"value": 60,
@@ -730,8 +766,16 @@
 					]
 				},
 				"casePrice": {
-					"value": null,
-					"note": "Apple gives one starting price for Series 2 aluminium and stainless steel cases together, and no source for the stainless steel case alone is published by Apple."
+					"value": {
+						"AUD": 879
+					},
+					"note": "Apple's Australian store price for the stainless steel case with a Sport Band, from the store page Adon read in the Wayback Machine (2 October 2016).",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "Stainless Steel Case with White Sport Band A$879.00"
+						}
+					]
 				}
 			}
 		},

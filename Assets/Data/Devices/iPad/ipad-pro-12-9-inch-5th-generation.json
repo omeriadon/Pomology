@@ -113,7 +113,7 @@
 			"checked": "2026-12-15"
 		},
 		"geekbench": {
-			"title": "iOS Benchmarks — Geekbench 6",
+			"title": "iOS Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/ios-benchmarks.json",
 			"checked": "2026-12-16"
@@ -129,6 +129,12 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"everymac-benchmarks": {
+			"title": "All iPad Pro Benchmarks",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
+			"checked": "2026-12-21"
 		},
 		"wiki-ipad-pro-5th-generation": {
 			"title": "iPad Pro (5th generation)",
@@ -179,16 +185,6 @@
 				}
 			]
 		},
-		"discontinued": {
-			"value": "2022-10-19",
-			"note": "Australian date. It was 18 October in the US. AppleDB gives 8 October, ten days before the M2 models were announced.",
-			"evidence": [
-				{
-					"source": "wiki-ipad-pro-5th-generation",
-					"quote": "October 18, 2022"
-				}
-			]
-		},
 		"launchPrice": {
 			"value": {
 				"AUD": 1649
@@ -221,42 +217,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0,
-				13.04,
-				0.07,
-				11.76,
-				0.25,
-				10.5,
-				0.53,
-				9.25,
-				0.92,
-				8.02,
-				1.44,
-				6.84,
-				2.08,
-				5.72,
-				2.85,
-				4.68,
-				3.74,
-				3.74,
-				4.68,
-				2.85,
-				5.72,
-				2.08,
-				6.84,
-				1.44,
-				8.02,
-				0.92,
-				9.25,
-				0.53,
-				10.5,
-				0.25,
-				11.76,
-				0.07,
-				13.04,
-				0
-			],
+			"value": [0.0, 13.04, 0.07, 11.76, 0.25, 10.5, 0.53, 9.25, 0.92, 8.02, 1.44, 6.84, 2.08, 5.72, 2.85, 4.68, 3.74, 3.74, 4.68, 2.85, 5.72, 2.08, 6.84, 1.44, 8.02, 0.92, 9.25, 0.53, 10.5, 0.25, 11.76, 0.07, 13.04, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -316,22 +277,6 @@
 				{
 					"source": "apple-specs",
 					"quote": "100% recycled aluminum in the enclosure"
-				}
-			]
-		},
-		"buttons": {
-			"value": [
-				"Volume Buttons",
-				"Top Button"
-			],
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Top button"
-				},
-				{
-					"source": "apple-specs",
-					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -437,6 +382,26 @@
 			]
 		},
 		"geekbenchSingleCore": {
+			"value": 2313,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "2313"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 8388,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "8388"
+				}
+			]
+		},
+		"geekbench7SingleCore": {
 			"value": 2167,
 			"evidence": [
 				{
@@ -445,12 +410,52 @@
 				}
 			]
 		},
-		"geekbenchMultiCore": {
+		"geekbench7MultiCore": {
 			"value": 8658,
 			"evidence": [
 				{
 					"source": "geekbench",
 					"quote": "\"name\": \"iPad Pro (12.9-inch 5th generation)\", \"description\": \"Apple M1 @ 3.2 GHz\", \"samples\": 1675, \"score\": 2167, \"multicore_score\": 8658"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 1708,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "1708"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 7145,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7145"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 7518,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "7518"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 28253,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "28253"
 				}
 			]
 		},
@@ -763,6 +768,32 @@
 				{
 					"source": "apple-identify",
 					"quote": "A2379 on the iPad Pro Wi-Fi + Cellular with mmWave"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2022-10-19",
+			"note": "Australian date. It was 18 October in the US. AppleDB gives 8 October, ten days before the M2 models were announced.",
+			"evidence": [
+				{
+					"source": "wiki-ipad-pro-5th-generation",
+					"quote": "October 18, 2022"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Top button"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
 				}
 			]
 		}
