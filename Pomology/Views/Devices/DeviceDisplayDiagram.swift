@@ -71,7 +71,7 @@ struct DeviceDisplayDiagram: View {
 		}
 		if category == "watch" { add("wideAngleOLED", "Wide-Angle OLED", .system("field.of.view.ultrawide")) }
 		if category == "mac" { add("touchscreen", "Touchscreen", .system("hand.tap")) }
-		if let symbol = antireflectiveSymbol { add("antireflective", "Antireflective", symbol, isSideways: device.line == "duo") }
+		if let symbol = antireflectiveSymbol { add("antireflective", "Anti-\nreflective", symbol, isSideways: device.line == "duo") }
 		if category == "iphone" { result.append(glass) }
 		if ["ipad", "mac"].contains(category) { add("nanoTexture", "Nano-Texture Option", .system("circle.hexagongrid")) }
 		if category == "ipad" { add("fullyLaminated", "Laminated", .system("rectangle.on.rectangle")) }
@@ -83,7 +83,7 @@ struct DeviceDisplayDiagram: View {
 		// Only one of the iPhone Duo's screens has it.
 		let shield = device.screens.lazy.compactMap { $0.specs["cover"]?.value.string }.first { $0.hasPrefix("Ceramic Shield") }
 		return Feature(
-			key: "cover", title: shield ?? specs["cover"]?.value.string ?? "Glass", symbol: .system("shield"),
+			key: "cover", title: shield?.replacing("Ceramic ", with: "Ceramic\n") ?? specs["cover"]?.value.string ?? "Glass", symbol: .system("shield"),
 			badge: shield.map { $0.hasSuffix("2") ? "2" : "1" }, isAvailable: shield != nil
 		)
 	}
