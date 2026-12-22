@@ -50,6 +50,10 @@ nonisolated struct SpecGroup: Decodable, Hashable, Identifiable, Sendable {
 nonisolated struct Change: Decodable, Hashable, Sendable {
 	let symbol: String
 	let text: String
+	/// Set on a landmark, such as the first iPad without a Home button. Missing on everything else.
+	let breakthrough: Bool?
+
+	var isBreakthrough: Bool { breakthrough == true }
 }
 
 nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
