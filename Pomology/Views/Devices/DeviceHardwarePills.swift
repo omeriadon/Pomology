@@ -95,6 +95,14 @@ extension Device {
 
 	static func buttonSymbol(for button: String, category: String) -> HardwareSymbol {
 		let lower = button.lowercased()
+		if lower.contains("menu button") { return .system("list.bullet") }
+		if lower.contains("centre button") { return .system("smallcircle.filled.circle") }
+		if lower.contains("play/pause") { return .system("playpause") }
+		if lower.contains("previous button") { return .system("backward.end") }
+		if lower.contains("next button") { return .system("forward.end") }
+		if lower.contains("hold switch") { return .system("lock") }
+		if lower.contains("power switch") { return .system("power") }
+		if lower.contains("voiceover") { return .system("voiceover") }
 		if lower.contains("volume") { return .systemPair("speaker.minus", "speaker.plus") }
 		if lower.contains("action") {
 			return category == "watch"

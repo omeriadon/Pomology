@@ -21,7 +21,7 @@ nonisolated enum SpecComparison: String, AppEnum, CaseIterable {
 struct DeviceFilter: TransientAppEntity {
 	static let typeDisplayRepresentation: TypeDisplayRepresentation = "Device Filter"
 
-	@EntityProperty(title: "Kind", description: "Only this kind of device: iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, AirPods, HomePod, Apple TV or HomeView. Leave empty for any kind.")
+	@EntityProperty(title: "Kind", description: "Only this kind of device: iPhone, iPad, Mac, Apple Watch, Apple Vision Pro, AirPods, iPod, HomePod, Apple TV or HomeView. Leave empty for any kind.")
 	var kind: DeviceKind?
 
 	@EntityProperty(title: "Released From", description: "The earliest year it was released, as a four-digit year such as 2021. Leave empty for no limit.")

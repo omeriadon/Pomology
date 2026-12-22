@@ -93,6 +93,7 @@ nonisolated enum CatalogueModels {
 			case "mac": categoryFolder = "Mac"
 			case "watch": categoryFolder = "Watch"
 			case "airpods": categoryFolder = "AirPods"
+			case "ipod": categoryFolder = "iPod"
 			case "homepod": categoryFolder = "HomePod"
 			case "appletv": categoryFolder = "Apple TV"
 			case "homeview": categoryFolder = "HomeView"

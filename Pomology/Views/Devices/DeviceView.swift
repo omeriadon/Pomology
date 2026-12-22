@@ -253,8 +253,10 @@ private struct DevicePageSection: View {
 					let allRows = catalogue.rows(for: shown)
 					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
 					let sectionRows = allRows.filter { $0.property.section == "design" }
-					let hasDims = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
-					let showsDiagramHere = !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty)
+					// iPods have no drawings yet, so their sizes stay in the list.
+					let hasDrawing = shown.category != "ipod"
+					let hasDims = hasDrawing && shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
+					let showsDiagramHere = hasDrawing && !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty)
 					VStack(alignment: .leading, spacing: 18) {
 						if hasDims {
 							DeviceDimensionsGraphic(device: shown)

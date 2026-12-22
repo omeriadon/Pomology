@@ -78,7 +78,7 @@ nonisolated struct DeviceImage: Decodable, Hashable, Identifiable, Sendable {
 }
 
 nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, Codable, Sendable {
-	case iphone, ipad, mac, watch, vision, airpods, homepod, appletv, homeview
+	case iphone, ipad, mac, watch, vision, airpods, ipod, homepod, appletv, homeview
 
 	var id: Self { self }
 
@@ -90,6 +90,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .watch: "Watch"
 			case .vision: "Vision"
 			case .airpods: "AirPods"
+			case .ipod: "iPod"
 			case .homepod: "HomePod"
 			case .appletv: "Apple TV"
 			case .homeview: "HomeView"
@@ -104,6 +105,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .watch: "applewatch"
 			case .vision: "visionpro"
 			case .airpods: "airpodspro"
+			case .ipod: "ipod"
 			case .homepod: "homepod"
 			case .appletv: "appletv"
 			case .homeview: "display"
@@ -140,6 +142,11 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case (.airpods, "standard"): "AirPods"
 			case (.airpods, "pro"): "AirPods Pro"
 			case (.airpods, "max"): "AirPods Max"
+			case (.ipod, "touch"): "iPod touch"
+			case (.ipod, "classic"): "iPod"
+			case (.ipod, "mini"): "iPod mini"
+			case (.ipod, "nano"): "iPod nano"
+			case (.ipod, "shuffle"): "iPod shuffle"
 			case (.homepod, "standard"): "HomePod"
 			case (.homepod, "mini"): "HomePod mini"
 			case (.appletv, _): "Apple TV"
@@ -162,6 +169,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case .watch: ["series", "ultra", "se"]
 			case .vision: ["standard"]
 			case .airpods: ["standard", "pro", "max"]
+			case .ipod: ["touch", "classic", "mini", "nano", "shuffle"]
 			case .homepod: ["standard", "mini"]
 			case .appletv: ["standard"]
 			case .homeview: ["standard", "wall-mount"]
@@ -180,7 +188,7 @@ nonisolated struct VariantGroup: Decodable, Hashable, Sendable {
 
 nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
-	/// `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `homepod`, `appletv` or `homeview`.
+	/// `iphone`, `ipad`, `mac`, `watch`, `vision`, `airpods`, `ipod`, `homepod`, `appletv` or `homeview`.
 	let category: String
 	let name: String
 	/// Product family within the device category, such as `pro`, `macbook-air` or `series`.
@@ -251,6 +259,9 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("airpods", "max"): return "airpodsmax"
 			case ("airpods", "pro"): return "airpodspro"
 			case ("airpods", _): return "airpods.gen4"
+			case ("ipod", "touch"): return "ipodtouch"
+			case ("ipod", "shuffle"): return "ipodshuffle.gen4"
+			case ("ipod", _): return "ipod"
 			case ("homepod", "mini"): return "homepodmini"
 			case ("homepod", _): return "homepod"
 			case ("appletv", _): return "appletv"
@@ -286,6 +297,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case "watch": "Watch"
 			case "vision": "Vision"
 			case "airpods": "AirPods"
+			case "ipod": "iPod"
 			case "homepod": "HomePod"
 			case "appletv": "Apple TV"
 			case "homeview": "HomeView"

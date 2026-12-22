@@ -67,7 +67,7 @@ COLLECTIONS = [
 		 "Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless",
 	 ],
 	 "photos": [
-		 "Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision",
+		 "Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/iPod", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision",
 		 "Devices/Accessories", "Devices/AirTags", "Devices/Displays", "Devices/Keyboards", "Devices/Pencils", "Devices/Remotes",
 	 ]},
 	{"id": "systems", "title": "Software", "group": "Primary", "symbol": "app",
