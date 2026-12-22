@@ -1,0 +1,379 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-mini-1st-generation",
+	"category": "ipod",
+	"name": "iPod mini (1st generation)",
+	"line": "mini",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod mini (1st generation)/Silver"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/iPod/iPod mini (1st generation)/Gold"
+		},
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod mini (1st generation)/Blue"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod mini (1st generation)/Pink"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/iPod/iPod mini (1st generation)/Green"
+		}
+	],
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-mini1": {
+			"title": "Apple Introduces iPod mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2004/01/06Apple-Introduces-iPod-mini/",
+			"checked": "2026-12-22"
+		},
+		"apple-mini2": {
+			"title": "Apple Unveils New iPod mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/02/23Apple-Unveils-New-iPod-mini-Starting-at-Just-199/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112317": {
+			"title": "iPod mini and iPod mini (Second Generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112317",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-minis": {
+			"title": "List of iPod minis",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPod_minis",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Small anodised aluminium body"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Introduced the Click Wheel"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Five colours"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2004-01-06",
+			"evidence": [
+				{
+					"source": "apple-mini1",
+					"quote": "06 January 2004"
+				}
+			]
+		},
+		"released": {
+			"value": "2004-02-20",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-mini1",
+					"quote": "available in five stylish colors-silver"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2005-02-23",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-mini2",
+					"quote": "unveiled the second generation iPod mini lineup"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 249
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-mini1",
+					"quote": "$249 (US), and is expected to be a"
+				}
+			]
+		},
+		"height": {
+			"value": 91.4,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.6 x 2.0 x .54 inches (9.1 x 5.1 x 1.3 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 50.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.6 x 2.0 x .54 inches (9.1 x 5.1 x 1.3 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 12.7,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.6 x 2.0 x .54 inches (9.1 x 5.1 x 1.3 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 104,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.6 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5020",
+			"evidence": [
+				{
+					"source": "applewiki-minis",
+					"quote": "PortalPlayer PP5020"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "iPod mini and iPod mini"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				4
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "4GB (First Generation)"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "4GB hard disk drive(1)"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "Up to 8 hours(4)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1051"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1051: February 2005"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-mini1",
+					"quote": "ortable, lightweight anodised aluminium body available in f"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-mini1",
+					"quote": "ortable, lightweight anodised aluminium body available in f"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.4.1",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.4.1 (2.6.1)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 1.67,
+					"evidence": [
+						{
+							"source": "apple-specs-112317",
+							"quote": "1.67-inch (diagonal) grayscale LCD with"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						138,
+						110
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112317",
+							"quote": "138-by-110-pixel resolution, 0.22-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 106,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112317",
+							"quote": "138-by-110-pixel resolution, 0.22-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "gold",
+			"name": "Gold",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

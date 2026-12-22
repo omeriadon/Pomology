@@ -1,0 +1,341 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-photo",
+	"category": "ipod",
+	"name": "iPod photo",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod photo/White"
+		}
+	],
+	"predecessor": "ipod-4th-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod5": {
+			"title": "Apple Unveils the New iPod",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2005/10/12Apple-Unveils-the-New-iPod/",
+			"checked": "2026-12-22"
+		},
+		"apple-photo": {
+			"title": "Apple Introduces iPod Photo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/10/26Apple-Introduces-iPod-Photo/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112449": {
+			"title": "iPod photo (40 GB, 60 GB) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112449",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "First colour screen on an iPod"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Stores and shows photos"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Up to 15 hours of music"
+		}
+	],
+	"notes": "Apple renamed it iPod with colour display in June 2005.",
+	"specs": {
+		"announced": {
+			"value": "2004-10-26",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "apple-photo",
+					"quote": "October 26, 2004"
+				}
+			]
+		},
+		"released": {
+			"value": "2004-10-26",
+			"evidence": [
+				{
+					"source": "apple-photo",
+					"quote": "shipping today for a suggested retail price"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2005-10-12",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-ipod5",
+					"quote": "today introduced the new iPod, featuring a go"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 499
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-photo",
+					"quote": "$499 (US) and $599 (US) respective"
+				}
+			]
+		},
+		"height": {
+			"value": 104.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "4.1 by 2.4 by 0.75 inches"
+				}
+			]
+		},
+		"width": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "4.1 by 2.4 by 0.75 inches"
+				}
+			]
+		},
+		"depth": {
+			"value": 19.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "4.1 by 2.4 by 0.75 inches"
+				}
+			]
+		},
+		"weight": {
+			"value": 181,
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "6.4 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5020",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "PortalPlayer PP5020"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "iPod photo (40 GB, 60 GB"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				40,
+				60
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "iPod photo (40 GB, 60 GB) - Tech Specs – Apple Support"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "40 GB or 60 GB hard disk drive(1)"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 15,
+			"evidence": [
+				{
+					"source": "apple-specs-112449",
+					"quote": "Up to 15 hours audio playback time(3)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1099"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1099: June 2005"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.032,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "32 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.2.1",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.2.1 (4.2.1)"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-specs-112449",
+							"quote": "2-inch (diagonal) color LCD with LED"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						220,
+						176
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112449",
+							"quote": "220-by-176-pixel resolution, 0.18-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 141,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112449",
+							"quote": "220-by-176-pixel resolution, 0.18-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,360 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-touch-1st-generation",
+	"category": "ipod",
+	"name": "iPod touch (1st generation)",
+	"line": "touch",
+	"images": [
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod touch (1st generation)/Black"
+		}
+	],
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-set2008": {
+			"title": "Apple Introduces New iPod touch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2008/09/09Apple-Introduces-New-iPod-touch/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112319": {
+			"title": "iPod touch (2nd generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112319",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112532": {
+			"title": "iPod touch - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112532",
+			"checked": "2026-12-22"
+		},
+		"apple-touch1": {
+			"title": "Apple Unveils iPod touch",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/09/05Apple-Unveils-iPod-touch/",
+			"checked": "2026-12-22"
+		},
+		"wiki-touch": {
+			"title": "iPod Touch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Multi-Touch screen"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Wi-Fi and Safari"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "First touchscreen iPod"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2007-09-05",
+			"evidence": [
+				{
+					"source": "apple-touch1",
+					"quote": "05 September 2007"
+				}
+			]
+		},
+		"released": {
+			"value": "2007-09-13",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-touch1",
+					"quote": "available later this month"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2008-09-09",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-set2008",
+					"quote": "today introduced the second generation iPod t"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 419
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-touch1",
+					"quote": "A$419 RRP inc GST"
+				}
+			]
+		},
+		"height": {
+			"value": 110,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Height: 4.3 inches (110 mm)"
+				}
+			]
+		},
+		"width": {
+			"value": 61.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Width: 2.4 inches (61.8 mm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 8,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Depth: 0.31 inch (8 mm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 120,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Weight: 4.2 ounces (120 grams)"
+				}
+			]
+		},
+		"chip": {
+			"value": "samsung-arm11",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "Samsung S5L8900"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Multi-Touch",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Multi-Touch display"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "iOS",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "3.1.3"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-touch1",
+					"quote": "switches to Cover Flow™ so you can b"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				8,
+				16
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "8GB, 16GB, or 32GB flash drive1"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "8GB, 16GB, or 32GB flash drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 22,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Music playback time: Up to 22 hours when fully charged"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "Video playback time: Up to 5 hours when fully charged"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1213"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1213: February 2008"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Stainless Steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "stainless steel enclosure"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.128,
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "128 MB"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "802.11b/g)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "iPhone OS 1",
+			"evidence": [
+				{
+					"source": "apple-specs-112532",
+					"quote": "iagonal) widescreen Multi-Touch display"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "iPhone OS 3",
+			"evidence": [
+				{
+					"source": "wiki-touch",
+					"quote": "3.1.3"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112532",
+							"quote": "3.5-inch (diagonal) widescreen Multi-T"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						320,
+						480
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112532",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 163,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112532",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "Apple gives no rate. 60 Hz is the standard rate for these screens.",
+					"evidence": [
+						{
+							"source": "apple-specs-112532",
+							"quote": "480-by-320-pixel resolution at 163 pixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

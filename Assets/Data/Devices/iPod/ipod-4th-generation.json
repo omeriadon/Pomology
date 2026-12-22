@@ -1,0 +1,340 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-4th-generation",
+	"category": "ipod",
+	"name": "iPod (4th generation)",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/iPod/iPod (4th generation)/White"
+		}
+	],
+	"predecessor": "ipod-3rd-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-ipod4": {
+			"title": "Apple Introduces the New iPod",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/07/19Apple-Introduces-the-New-iPod/",
+			"checked": "2026-12-22"
+		},
+		"apple-photo": {
+			"title": "Apple Introduces iPod Photo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/10/26Apple-Introduces-iPod-Photo/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112541": {
+			"title": "iPod with Click Wheel (20 GB, 40 GB including U2 Special Edition) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112541",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Click Wheel from iPod mini"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Up to 12 hours of battery"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "USB 2.0 charging"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2004-07-19",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "apple-ipod4",
+					"quote": "July 19, 2004"
+				}
+			]
+		},
+		"released": {
+			"value": "2004-07-19",
+			"evidence": [
+				{
+					"source": "apple-ipod4",
+					"quote": "available immediately in a 20GB model for $299 and"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2005-06-28",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-photo",
+					"quote": "today introduced iPod® Photo, the newest memb"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 299
+			},
+			"note": "No Australian price is published for this launch.",
+			"evidence": [
+				{
+					"source": "apple-ipod4",
+					"quote": "$299 and a 40GB model for $399"
+				}
+			]
+		},
+		"height": {
+			"value": 104.1,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "4.1 by 2.4 by 0.57 inches"
+				}
+			]
+		},
+		"width": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "4.1 by 2.4 by 0.57 inches"
+				}
+			]
+		},
+		"depth": {
+			"value": 14.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "4.1 by 2.4 by 0.57 inches"
+				}
+			]
+		},
+		"weight": {
+			"value": 158,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "5.6 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "pp5020",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "PortalPlayer PP5020"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "iPod with Click Wheel (2"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				20,
+				40
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "iPod with Click Wheel (20 GB, 40 GB including U2 Special Edition)"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "20 GB or 40 GB hard disk drive(1)"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-specs-112541",
+					"quote": "Up to 12 hours(3)"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1059"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1059: October 2004"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "instead of polycarbonate plastic"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "color of the stainless steel back from a silver chrome to black"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.032,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "32 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "3.1.1",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "3.1.1"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-specs-112541",
+							"quote": "2-inch (diagonal) grayscale LCD with"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						160,
+						128
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112541",
+							"quote": "160-by-128-pixel resolution, 0.24-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 102,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112541",
+							"quote": "160-by-128-pixel resolution, 0.24-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

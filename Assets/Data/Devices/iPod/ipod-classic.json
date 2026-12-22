@@ -1,0 +1,357 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-classic",
+	"category": "ipod",
+	"name": "iPod classic",
+	"line": "classic",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod classic/Silver"
+		},
+		{
+			"finish": "Black",
+			"asset": "Devices/iPod/iPod classic/Black"
+		}
+	],
+	"predecessor": "ipod-5th-generation",
+	"sources": {
+		"apple-classic": {
+			"title": "Apple Introduces New iPod classic",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/09/05Apple-Introduces-New-iPod-classic/",
+			"checked": "2026-12-22"
+		},
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112478": {
+			"title": "iPod classic - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112478",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-ipods": {
+			"title": "List of iPods",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPods",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		},
+		"wiki-ipod": {
+			"title": "iPod",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "All-metal case"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Up to 160GB"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Cover Flow"
+		}
+	],
+	"notes": "Also sold as 120GB (2008) and 160GB (2009). Sizes are the 80GB model's.",
+	"specs": {
+		"announced": {
+			"value": "2007-09-05",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "05 September 2007"
+				}
+			]
+		},
+		"released": {
+			"value": "2007-09-05",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "available immediately worldwide in silver and black"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2014-09-09",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "wiki-ipod",
+					"quote": "Discontinued on September 9, 2014."
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 349
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "A$349 RRP inc GST for the 80GB mode"
+				}
+			]
+		},
+		"height": {
+			"value": 103.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "4.1 x 2.4 x 0.41 inches (103.5 x 61.8 x 10.5 m"
+				}
+			]
+		},
+		"width": {
+			"value": 61.8,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "4.1 x 2.4 x 0.41 inches (103.5 x 61.8 x 10.5 m"
+				}
+			]
+		},
+		"depth": {
+			"value": 10.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "4.1 x 2.4 x 0.41 inches (103.5 x 61.8 x 10.5 m"
+				}
+			]
+		},
+		"weight": {
+			"value": 140,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "4.9 ounces (140 grams)"
+				}
+			]
+		},
+		"chip": {
+			"value": "s5l8702",
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "Samsung S5L8702"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "iPod classic - Tech Spec"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				80,
+				160
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "160GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Hard Drive",
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "80GB or 160GB hard drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 30,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "Up to 30 hours of music playback; up to 5 ho"
+				}
+			]
+		},
+		"videoPlayback": {
+			"value": 5,
+			"evidence": [
+				{
+					"source": "apple-specs-112478",
+					"quote": "Up to 30 hours of music playback; up to 5 hours of video playback"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1238"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1238: September 2009"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "anodised aluminium and polished stainless steel enc"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-classic",
+					"quote": "anodised aluminium and polished stainless steel enc"
+				}
+			]
+		},
+		"ram": {
+			"value": 0.064,
+			"evidence": [
+				{
+					"source": "applewiki-ipods",
+					"quote": "64 MiB"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "2.0.5",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "2.0.5"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112478",
+							"quote": "2.5-inch (diagonal) color LCD with LED"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						320,
+						240
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112478",
+							"quote": "320-by-240-pixel resolution at 163 pixels"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 163,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112478",
+							"quote": "320-by-240-pixel resolution at 163 pixels"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

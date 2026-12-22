@@ -1,0 +1,377 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-nano-2nd-generation",
+	"category": "ipod",
+	"name": "iPod nano (2nd generation)",
+	"line": "nano",
+	"images": [
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod nano (2nd generation)/Blue"
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/iPod/iPod nano (2nd generation)/Green"
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod nano (2nd generation)/Pink"
+		},
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod nano (2nd generation)/Silver"
+		}
+	],
+	"predecessor": "ipod-nano-1st-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-nano2": {
+			"title": "Apple Introduces the New iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/09/12Apple-Introduces-the-New-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-nano3": {
+			"title": "Apple Introduces All New iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/09/05Apple-Introduces-All-New-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112309": {
+			"title": "iPod nano (Second Generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112309",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		},
+		"applewiki-nanos": {
+			"title": "List of iPod nanos",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/List_of_iPod_nanos",
+			"checked": "2026-12-22"
+		},
+		"wiki-classic": {
+			"title": "iPod Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPod_classic",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Aluminium body"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "24 hours of battery"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Five colours"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2006-09-12",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "12 September 2006"
+				}
+			]
+		},
+		"released": {
+			"value": "2006-09-12",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "available worldwide through the Apple Store® (www"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2007-09-05",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-nano3",
+					"quote": "today introduced the all new iPod nano, bring"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 219
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "$219 inc GST, the new 4GB models i"
+				}
+			]
+		},
+		"height": {
+			"value": 88.9,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "3.5 x 1.6 x 0.26 inches"
+				}
+			]
+		},
+		"width": {
+			"value": 40.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "3.5 x 1.6 x 0.26 inches"
+				}
+			]
+		},
+		"depth": {
+			"value": 6.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "3.5 x 1.6 x 0.26 inches"
+				}
+			]
+		},
+		"weight": {
+			"value": 40,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "1.41 ounces"
+				}
+			]
+		},
+		"chip": {
+			"value": "s5l8701",
+			"evidence": [
+				{
+					"source": "applewiki-nanos",
+					"quote": "Samsung S5L8701"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Wheel",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Click Wheel"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "iPod nano (Second Genera"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch"
+			],
+			"evidence": [
+				{
+					"source": "wiki-classic",
+					"quote": "All iPods have five buttons"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				2,
+				4,
+				8
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "8GB (2,000 songs)"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "2GB, 4GB, or 8GB flash drive(1)"
+				}
+			]
+		},
+		"port": {
+			"value": "30-pin",
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "Dock connector"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-specs-112309",
+					"quote": "Up to 24 hours of music playback; up to 5 ho"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1199"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1199: September 2006"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "tal Music Player Features New Aluminium Design in Five Colo"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-nano2",
+					"quote": "tal Music Player Features New Aluminium Design in Five Colo"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.1.3",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.1.3"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 1.5,
+					"evidence": [
+						{
+							"source": "apple-specs-112309",
+							"quote": "1.5-inch (diagonal) color LCD with LED"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						176,
+						132
+					],
+					"evidence": [
+						{
+							"source": "apple-specs-112309",
+							"quote": "176-by-132-pixel resolution, .168-mm dot"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 147,
+					"note": "Worked out from the screen size and resolution.",
+					"evidence": [
+						{
+							"source": "apple-specs-112309",
+							"quote": "176-by-132-pixel resolution, .168-mm dot"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}

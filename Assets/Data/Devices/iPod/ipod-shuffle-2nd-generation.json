@@ -1,0 +1,340 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "ipod-shuffle-2nd-generation",
+	"category": "ipod",
+	"name": "iPod shuffle (2nd generation)",
+	"line": "shuffle",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/iPod/iPod shuffle (2nd generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Blue",
+			"asset": "Devices/iPod/iPod shuffle (2nd generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Green",
+			"asset": "Devices/iPod/iPod shuffle (2nd generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Red",
+			"asset": "Devices/iPod/iPod shuffle (2nd generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		},
+		{
+			"finish": "Pink",
+			"asset": "Devices/iPod/iPod shuffle (2nd generation)/All colours",
+			"note": "Apple's photo of the line-up, showing every colour together."
+		}
+	],
+	"predecessor": "ipod-shuffle-1st-generation",
+	"sources": {
+		"apple-identify": {
+			"title": "Identify your iPod model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103823",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle2": {
+			"title": "Apple Unveils the New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/09/12Apple-Unveils-the-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-shuffle3": {
+			"title": "Apple Announces Incredible New iPod shuffle",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2009/03/11Apple-Announces-Incredible-New-iPod-shuffle/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-112455": {
+			"title": "iPod shuffle (2nd generation) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112455",
+			"checked": "2026-12-22"
+		},
+		"appleinsider-shuffle": {
+			"title": "Samsung swipes SigmaTel's seat in new iPod shuffle",
+			"publisher": "AppleInsider",
+			"url": "https://appleinsider.com/articles/06/11/03/samsung_swipes_sigmatels_seat_in_new_ipod_shuffle",
+			"checked": "2026-12-22"
+		},
+		"applewiki-firmware": {
+			"title": "Firmware/iPod",
+			"publisher": "The Apple Wiki",
+			"url": "https://theapplewiki.com/wiki/Firmware/iPod",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "sparkles",
+			"text": "Half the size"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Built-in clip"
+		},
+		{
+			"symbol": "sparkles",
+			"text": "Aluminium body"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2006-09-12",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "12 September 2006"
+				}
+			]
+		},
+		"released": {
+			"value": "2006-11-01",
+			"note": "Apple gives no exact day, or only the US one.",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "expected to be available worldwide in October through"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2009-03-11",
+			"note": "The date Apple announced its replacement.",
+			"evidence": [
+				{
+					"source": "apple-shuffle3",
+					"quote": "today introduced the all-new iPod shuffle, th"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 119
+			},
+			"note": "The smallest storage size.",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "$119 inc GST"
+				}
+			]
+		},
+		"height": {
+			"value": 27.3,
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "1.62 x 1.07 x 0.41 inches (41.2 x 27.3 x 10.5 mm"
+				}
+			]
+		},
+		"width": {
+			"value": 41.2,
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "1.62 x 1.07 x 0.41 inches (41.2 x 27.3 x 10.5 mm"
+				}
+			]
+		},
+		"depth": {
+			"value": 10.5,
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "1.62 x 1.07 x 0.41 inches (41.2 x 27.3 x 10.5 mm"
+				}
+			]
+		},
+		"weight": {
+			"value": 15.6,
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "0.55 ounce (15.6 grams)"
+				}
+			]
+		},
+		"chip": {
+			"value": "apple-337s3300",
+			"evidence": [
+				{
+					"source": "appleinsider-shuffle",
+					"quote": "The processor is an Apple logo-stamped ARM chip (#337S3300 844A)"
+				}
+			]
+		},
+		"ipodControls": {
+			"value": "Buttons",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Control Pad"
+				}
+			]
+		},
+		"ipodSoftware": {
+			"value": "Firmware",
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "iPod shuffle (2nd genera"
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Volume Buttons",
+				"Power Switch"
+			],
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "switch to listen to their songs in o"
+				}
+			]
+		},
+		"storage": {
+			"value": [
+				1
+			],
+			"note": "Every size sold at launch.",
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "1GB"
+				}
+			]
+		},
+		"storageType": {
+			"value": "Flash",
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "1GB USB flash drive1"
+				}
+			]
+		},
+		"port": {
+			"value": "3.5 mm Headphone Jack",
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "USB through included dock"
+				}
+			]
+		},
+		"audioPlayback": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "apple-specs-112455",
+					"quote": "Up to 12 hours of music playback"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1204"
+			],
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "A1204: February 2008"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "d features a stunning all-new aluminum design and a built-"
+				}
+			]
+		},
+		"backMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "apple-shuffle2",
+					"quote": "d features a stunning all-new aluminum design and a built-"
+				}
+			]
+		},
+		"firmwareVersion": {
+			"value": "1.0.4",
+			"evidence": [
+				{
+					"source": "applewiki-firmware",
+					"quote": "1.0.4"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "blue",
+			"name": "Blue",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "green",
+			"name": "Green",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "red",
+			"name": "Red",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		},
+		{
+			"id": "pink",
+			"name": "Pink",
+			"evidence": [
+				{
+					"source": "apple-identify",
+					"quote": "Navigation: Multi-Touch display"
+				}
+			]
+		}
+	]
+}
