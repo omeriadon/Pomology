@@ -6,36 +6,27 @@ struct SpecRows: View {
 	/// Read once here, not by every row.
 	@Default(.units) private var units
 	@SpecVisibilitySetting private var specVisibility
-	@State private var isExpanded = false
 	let rows: [SpecRow]
-	/// Shows the visible specs first and tucks the rest behind a button.
-	var collapsesAdvanced = false
-	/// Collapses every row behind the button even when none are visible by default.
-	var collapsesWhenAllHidden = false
+	/// Filters rows by the user's spec visibility setting.
+	var filtersByVisibility = true
+	/// Shows non-hidden rows when none are visible by default.
+	var fallsBackWhenAllHidden = false
 
-	private var eligibleRows: [SpecRow] {
-		rows.filter { !SpecVisibility.isAlwaysHidden($0.property) }
-	}
-
-	private var defaultVisibleRows: [SpecRow] {
-		let preferred = eligibleRows.filter { specVisibility.isVisible($0.property) }
-		if !preferred.isEmpty || collapsesWhenAllHidden || !collapsesAdvanced {
+	private var shownRows: [SpecRow] {
+		let eligible = rows.filter { !SpecVisibility.isAlwaysHidden($0.property) }
+		guard filtersByVisibility else { return eligible }
+		let preferred = eligible.filter { specVisibility.isVisible($0.property) }
+		if !preferred.isEmpty || !fallsBackWhenAllHidden {
 			return preferred
 		}
 		// Parts pages often have only advanced specs, so keep non-hidden ones shown rather than opening empty.
-		return eligibleRows.filter { !specVisibility.isExplicitlyHidden($0.property) }
-	}
-
-	private var hiddenCount: Int {
-		guard collapsesAdvanced else { return 0 }
-		return eligibleRows.count - defaultVisibleRows.count
+		return eligible.filter { !specVisibility.isExplicitlyHidden($0.property) }
 	}
 
 	var body: some View {
-		let hidden = hiddenCount
-		let shown = (hidden > 0 && !isExpanded) ? defaultVisibleRows : eligibleRows
+		let shown = shownRows
 		let groups = shown.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
-		if !shown.isEmpty || hidden > 0 {
+		if !shown.isEmpty {
 			VStack(alignment: .leading, spacing: 18) {
 				ForEach(groups, id: \.self) { group in
 					VStack(alignment: .leading, spacing: 0) {
@@ -48,13 +39,6 @@ struct SpecRows: View {
 							if row.id != groupRows.last?.id { Divider() }
 						}
 					}
-				}
-				if hidden > 0 {
-					Button(isExpanded ? "Show Fewer" : "Show \(hidden) More") {
-						withAnimation(.snappy) { isExpanded.toggle() }
-					}
-					.font(.subheadline)
-					.buttonStyle(.borderless)
 				}
 			}
 		}

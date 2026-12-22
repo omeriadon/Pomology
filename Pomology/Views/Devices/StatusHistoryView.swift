@@ -4,16 +4,19 @@ import SwiftUI
 struct StatusHistoryView: View {
 	let device: Device
 	@Environment(\.catalogue) private var catalogue
-
-	/// Fixed, so the card never stretches to the window. It fits the narrowest iPhone.
-	static let width: CGFloat = 348
+	@Environment(\.windowWidth) private var windowWidth
 
 	private static let dateStyle = Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt)
+
+	/// Keeps the card inside the window with breathing room on both sides.
+	private var maxWidth: CGFloat? {
+		windowWidth.map { max(0, $0 - 32) }
+	}
 
 	var body: some View {
 		let history = catalogue.statusHistory(of: device)
 		let support = catalogue.softwareSupport(for: device)
-		HStack(alignment: .top, spacing: 12) {
+		HStack(alignment: .top, spacing: 16) {
 			if let support { supportColumn(support) }
 			// Its pills are the wider ones, so it takes what it needs first.
 			historyColumn(history)
@@ -21,7 +24,7 @@ struct StatusHistoryView: View {
 		}
 		.padding(.horizontal, 16)
 		.padding(.vertical, 20)
-		.frame(width: Self.width, alignment: .leading)
+		.frame(maxWidth: maxWidth, alignment: .leading)
 	}
 
 	private func supportColumn(_ support: SoftwareSupport) -> some View {
@@ -39,7 +42,6 @@ struct StatusHistoryView: View {
 				)
 			}
 		}
-		.frame(maxWidth: .infinity, alignment: .leading)
 	}
 
 	private func supportRow(_ title: String, symbol: String, tint: Color, caption: String) -> some View {

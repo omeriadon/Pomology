@@ -272,9 +272,9 @@ import WidgetKit
 
 	private var activeTaskID = UUID()
 
-	/// For background refresh, which has to know when the work ends.
-	func refreshAndWait() async {
-		refresh()
+	/// Runs a check and waits for it to finish. Used by background refresh and pull-to-refresh.
+	func refreshAndWait(requested: Bool = false) async {
+		refresh(requested: requested)
 		await running?.value
 	}
 

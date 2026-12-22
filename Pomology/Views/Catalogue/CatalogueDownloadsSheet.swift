@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Where the downloads are managed: each collection with its size on this device, to add or remove.
-/// Updates arrive on their own, so there's nothing to check by hand.
+/// Updates arrive on their own, or pull to refresh to recheck now.
 struct CatalogueDownloadsView: View {
 	@Environment(\.dismiss) private var dismiss
 	var showsCloseButton = false
@@ -45,6 +45,13 @@ struct CatalogueDownloadsView: View {
 			store.updateUsage()
 			if store.manifest == nil {
 				await store.loadManifest()
+			}
+		}
+		.refreshable {
+			if store.selection.isEmpty {
+				await store.loadManifest()
+			} else {
+				await store.refreshAndWait(requested: true)
 			}
 		}
 		// With nothing left, the chooser takes over.

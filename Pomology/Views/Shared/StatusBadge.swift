@@ -13,19 +13,33 @@ struct StatusBadge: View {
 	}
 }
 
-/// A symbol and a few words in a capsule of their own colour.
+/// A symbol and a few words in a pill of their own colour: a capsule on one line, a rounded rectangle if it wraps.
 struct TintedPill: View {
 	let title: String
 	let symbol: String
 	let tint: Color
+	@State private var singleLineHeight: CGFloat = 0
 
 	var body: some View {
 		Label(title, systemImage: symbol)
 			.font(.footnote.weight(.semibold))
 			.foregroundStyle(tint)
+			.fixedSize(horizontal: false, vertical: true)
 			.padding(.horizontal, 10)
 			.padding(.vertical, 5)
-			.background(tint.opacity(0.14), in: .capsule)
+			.background {
+				Label("Ag", systemImage: symbol)
+					.font(.footnote.weight(.semibold))
+					.lineLimit(1)
+					.padding(.vertical, 5)
+					.hidden()
+					.accessibilityHidden(true)
+					.onGeometryChange(for: CGFloat.self, of: \.size.height) { singleLineHeight = $0 }
+			}
+			.background(
+				tint.opacity(0.14),
+				in: .rect(cornerRadius: singleLineHeight > 0 ? singleLineHeight / 2 : 14, style: .continuous)
+			)
 	}
 }
 

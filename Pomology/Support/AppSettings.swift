@@ -177,6 +177,8 @@ extension EnvironmentValues {
 	@Entry var screenScope = "window"
 	/// List artwork size, read once per window so every row doesn't subscribe to `UserDefaults`.
 	@Entry var listImageSize = ListImageSize.standard
+	/// The current window's usable width, used to cap floating cards and popovers.
+	@Entry var windowWidth: CGFloat?
 }
 
 extension View {
@@ -253,6 +255,7 @@ extension Color {
 
 private struct WindowStyleModifier: ViewModifier {
 	@Default(.listImageSize) private var listImageSize
+	@State private var windowWidth: CGFloat?
 	let roundsTopCorners: Bool
 
 	func body(content: Content) -> some View {
@@ -260,6 +263,8 @@ private struct WindowStyleModifier: ViewModifier {
 			// Read from the store, so every window redraws when an update arrives.
 			.environment(\.catalogue, CatalogueStore.shared.catalogue)
 			.environment(\.listImageSize, listImageSize)
+			.environment(\.windowWidth, windowWidth)
+			.onGeometryChange(for: CGFloat.self, of: \.size.width) { windowWidth = $0 }
 			.tint(.appAccent)
 			.fontDesign(.monospaced)
 			.scrollEdgeEffectStyle(.soft, for: .all)

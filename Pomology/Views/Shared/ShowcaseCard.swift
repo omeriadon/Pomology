@@ -4,6 +4,7 @@ import SwiftUI
 /// A big button in a page: its title and a chevron, with a row of pictures underneath of what it opens.
 struct ShowcaseCard<Pictures: View>: View {
 	let title: String
+	var subtitle: String?
 	/// Replaces the chevron with a spinner.
 	var isLoading = false
 	let action: () -> Void
@@ -14,8 +15,15 @@ struct ShowcaseCard<Pictures: View>: View {
 		Button(action: action) {
 			VStack(alignment: .leading, spacing: 14) {
 				HStack {
-					Text(title)
-						.font(.title2.bold())
+					VStack(alignment: .leading, spacing: 2) {
+						Text(title)
+							.font(.title2.bold())
+						if let subtitle {
+							Text(subtitle)
+								.font(.subheadline)
+								.foregroundStyle(.secondary)
+						}
+					}
 					Spacer()
 					if isLoading {
 						ProgressView().controlSize(.small)
@@ -36,7 +44,7 @@ struct ShowcaseCard<Pictures: View>: View {
 		}
 		.buttonStyle(.plain)
 		.disabled(isLoading)
-		.accessibilityLabel(title)
+		.accessibilityLabel(subtitle.map { "\(title), \($0)" } ?? title)
 	}
 }
 

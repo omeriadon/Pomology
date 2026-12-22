@@ -4,13 +4,21 @@ import SwiftUI
 struct TwoColumnSheet<Cells: View>: View {
 	@Environment(\.dismiss) private var dismiss
 	let title: String
+	var subtitle: String?
 	@ViewBuilder let cells: Cells
 
 	var body: some View {
 		NavigationStack {
 			ScrollView {
-				LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: 2), spacing: 18) {
-					cells
+				VStack(alignment: .leading, spacing: 16) {
+					if let subtitle {
+						Text(subtitle)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+					}
+					LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: 2), spacing: 18) {
+						cells
+					}
 				}
 				.padding(20)
 			}

@@ -5,6 +5,7 @@ import SwiftUI
 /// When there's a model for each colour, it opens a sheet to pick one from.
 struct ModelViewerCard: View {
 	let title: String
+	let subtitle: String?
 	let options: [CatalogueModels.Option]
 	/// The photo for a finish, or the main one when that finish has none.
 	let photo: (String) -> String?
@@ -12,14 +13,30 @@ struct ModelViewerCard: View {
 	@State private var isPicking = false
 	@State private var opener = ModelOpener()
 
-	init(device: Device) {
-		title = device.name
-		options = CatalogueModels.options(for: device)
-		photo = { device.image(for: $0)?.asset ?? device.imageAsset }
+	init(device: Device, variants: [Device] = []) {
+		if let resolved = CatalogueModels.resolved(for: device, variants: variants) {
+			let source = resolved.device
+			title = resolved.variantLabel == nil ? device.name : source.name
+			subtitle = resolved.variantLabel.map { "Showing the \($0) variant" }
+			options = resolved.options
+			photo = { finish in
+				if resolved.variantLabel == nil {
+					device.image(for: finish)?.asset ?? source.image(for: finish)?.asset ?? device.imageAsset ?? source.imageAsset
+				} else {
+					source.image(for: finish)?.asset ?? source.imageAsset
+				}
+			}
+		} else {
+			title = device.name
+			subtitle = nil
+			options = []
+			photo = { device.image(for: $0)?.asset ?? device.imageAsset }
+		}
 	}
 
 	init(part: Part) {
 		title = part.name
+		subtitle = nil
 		options = CatalogueModels.options(for: part)
 		photo = { finish in part.images?.first { $0.finish == finish }?.asset ?? part.imageAsset }
 	}
@@ -30,7 +47,7 @@ struct ModelViewerCard: View {
 
 	var body: some View {
 		if let first = options.first {
-			ShowcaseCard(title: "View in 3D", isLoading: !isPicking && opener.loadingID != nil) {
+			ShowcaseCard(title: "View in 3D", subtitle: subtitle, isLoading: !isPicking && opener.loadingID != nil) {
 				if options.count == 1 {
 					opener.open(first, named: title)
 				} else {
@@ -41,7 +58,7 @@ struct ModelViewerCard: View {
 			}
 			.modifier(ModelPreview(opener: opener, isActive: !isPicking))
 			.sheet(isPresented: $isPicking) {
-				TwoColumnSheet(title: "View in 3D") {
+				TwoColumnSheet(title: "View in 3D", subtitle: subtitle) {
 					ForEach(options) { option in
 						ModelCell(option: option, photo: photo(option.label), isLoading: opener.loadingID == option.id) {
 							opener.open(option, named: "\(title) — \(option.label)")

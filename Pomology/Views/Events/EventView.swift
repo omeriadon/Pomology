@@ -169,28 +169,14 @@ private struct EventFactsSection: View {
 }
 
 private struct EventHighlightsSection: View {
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-	@State private var showsAllHighlights = false
 	let event: PastEvent
-
-	private static let collapsedCount = 3
-
-	private var visibleHighlights: [PastEvent.Highlight] {
-		showsAllHighlights ? event.highlights : Array(event.highlights.prefix(Self.collapsedCount))
-	}
 
 	var body: some View {
 		EventSection(title: "What Was Announced") {
 			VStack(alignment: .leading, spacing: 18) {
-				ForEach(visibleHighlights, id: \.self) { highlight in
+				ForEach(event.highlights, id: \.self) { highlight in
 					EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
 						.contextMenu { SourceLink(source: source(highlight.evidence)) }
-				}
-				if event.highlights.count > Self.collapsedCount {
-					Button(showsAllHighlights ? "Show Fewer" : "Show All \(event.highlights.count)") {
-						withAnimation(reduceMotion ? nil : .snappy) { showsAllHighlights.toggle() }
-					}
-					.font(.subheadline.weight(.medium))
 				}
 			}
 			.eventCard()

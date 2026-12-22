@@ -285,19 +285,13 @@ private struct BetaBuildHeader: View {
 
 private struct BetaBuildChanges: View {
 	@Environment(\.catalogue) private var catalogue
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-	@State private var showsAll = false
 	let timeline: BetaTimeline
 	let build: BetaTimeline.Build
 
-	/// Changes shown before the rest are folded away.
-	private static let folded = 3
-
 	var body: some View {
 		if let changes = build.changes, !changes.isEmpty {
-			let shown = showsAll ? changes : Array(changes.prefix(Self.folded))
 			VStack(alignment: .leading, spacing: 14) {
-				ForEach(shown, id: \.self) { change in
+				ForEach(changes, id: \.self) { change in
 					BetaChangeRow(change: change, deviceNames: deviceNames(change))
 						.contextMenu {
 							if let source = timeline.source(for: change) {
@@ -306,16 +300,6 @@ private struct BetaBuildChanges: View {
 								}
 							}
 						}
-				}
-				if changes.count > Self.folded {
-					Button {
-						withAnimation(reduceMotion ? nil : .smooth) { showsAll.toggle() }
-					} label: {
-						Text(showsAll ? "Show Fewer" : "Show All \(changes.count) Changes")
-							.font(.subheadline.weight(.medium))
-					}
-					.buttonStyle(.plain)
-					.foregroundStyle(.tint)
 				}
 			}
 		} else if !build.isPredicted {

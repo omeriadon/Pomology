@@ -137,12 +137,12 @@ private struct PartDetailsSection: View {
 	var body: some View {
 		let usedEntries = catalogue.devices(using: part)
 		if !part.specs.isEmpty {
-			SpecRows(rows: rows(part.specs, prefix: part.id), collapsesAdvanced: true)
+			SpecRows(rows: rows(part.specs, prefix: part.id), fallsBackWhenAllHidden: true)
 		}
 		ForEach(part.variants ?? []) { variant in
 			VStack(alignment: .leading, spacing: 6) {
 				Text("\(variant.name) Version").font(.headline)
-				SpecRows(rows: rows(variant.specs, prefix: variant.id), collapsesAdvanced: true)
+				SpecRows(rows: rows(variant.specs, prefix: variant.id), fallsBackWhenAllHidden: true)
 			}
 		}
 

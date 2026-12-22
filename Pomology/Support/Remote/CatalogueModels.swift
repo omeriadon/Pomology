@@ -11,6 +11,15 @@ nonisolated enum CatalogueModels {
 		var id: String { entry.asset }
 	}
 
+	/// Resolved 3D models for a device, including when they come from another variant in the same group.
+	struct Resolved: Hashable, Sendable {
+		let options: [Option]
+		/// The device the 3D models belong to (either the requested device or a sibling variant).
+		let device: Device
+		/// Short label for the variant shown when it differs physically from the requested device (e.g. "13-inch" or "Pro").
+		let variantLabel: String?
+	}
+
 	private static let downloads = Downloads()
 	private static let logger = Logger(subsystem: "Pomology", category: "Models")
 
@@ -20,6 +29,75 @@ nonisolated enum CatalogueModels {
 		let entries = entries(in: folder)
 		guard !entries.isEmpty else { return [] }
 		return orderedOptions(entries, preferredFinishes: device.finishes.map(\.name))
+	}
+
+	/// Available 3D models for a device, falling back to another variant in the same group when only that variant has models.
+	static func resolved(for device: Device, variants: [Device] = []) -> Resolved? {
+		let direct = options(for: device)
+		if !direct.isEmpty {
+			return Resolved(options: direct, device: device, variantLabel: nil)
+		}
+		let candidates: [(device: Device, options: [Option])] = variants
+			.filter { $0.id != device.id }
+			.compactMap { sibling in
+				let opts = options(for: sibling)
+				return opts.isEmpty ? nil : (sibling, opts)
+			}
+		guard !candidates.isEmpty else { return nil }
+
+		// Prefer a physically identical variant first; otherwise pick the closest matching label (e.g. same chip tier).
+		let chosen = candidates.first { hasSameDimensions(device, $0.device) }
+			?? bestMatchingCandidate(for: device, from: candidates)
+
+		if hasSameDimensions(device, chosen.device) {
+			return Resolved(options: chosen.options, device: chosen.device, variantLabel: nil)
+		}
+
+		// When several variants share the same fallback models (e.g. 14-inch M5 Pro and 14-inch M5 Max),
+		// use the part of their labels they have in common (e.g. "14-inch").
+		let matching = candidates.filter { $0.options == chosen.options || hasSameDimensions(chosen.device, $0.device) }
+		let label = sharedLabel(of: matching.map(\.device))
+			?? chosen.device.variantGroup?.label
+			?? chosen.device.name
+		return Resolved(options: chosen.options, device: chosen.device, variantLabel: label)
+	}
+
+	private static func hasSameDimensions(_ first: Device, _ second: Device) -> Bool {
+		guard let h1 = first.specs["height"]?.value.number,
+		      let w1 = first.specs["width"]?.value.number,
+		      let d1 = first.specs["depth"]?.value.number,
+		      let h2 = second.specs["height"]?.value.number,
+		      let w2 = second.specs["width"]?.value.number,
+		      let d2 = second.specs["depth"]?.value.number
+		else { return false }
+		return h1 == h2 && w1 == w2 && d1 == d2
+	}
+
+	private static func labelParts(of device: Device) -> [String] {
+		guard let label = device.variantGroup?.label else { return [] }
+		return label.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+	}
+
+	private static func bestMatchingCandidate(
+		for device: Device,
+		from candidates: [(device: Device, options: [Option])]
+	) -> (device: Device, options: [Option]) {
+		let targetParts = Set(labelParts(of: device))
+		guard !targetParts.isEmpty else { return candidates[0] }
+		return candidates.max { lhs, rhs in
+			let lhsOverlap = Set(labelParts(of: lhs.device)).intersection(targetParts).count
+			let rhsOverlap = Set(labelParts(of: rhs.device)).intersection(targetParts).count
+			return lhsOverlap < rhsOverlap
+		} ?? candidates[0]
+	}
+
+	private static func sharedLabel(of devices: [Device]) -> String? {
+		guard devices.count > 1 else { return nil }
+		let partLists = devices.map(labelParts)
+		guard let first = partLists.first, !first.isEmpty else { return nil }
+		let rest = partLists.dropFirst().map(Set.init)
+		let common = first.filter { part in rest.allSatisfy { $0.contains(part) } }
+		return common.isEmpty ? nil : common.joined(separator: ", ")
 	}
 
 	/// Available 3D models for a part (such as a Display or AirTag).

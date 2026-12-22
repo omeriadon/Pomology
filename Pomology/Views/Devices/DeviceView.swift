@@ -120,15 +120,32 @@ struct DeviceView: View {
 		if !shown.whatChanged.isEmpty {
 			result.append(Section(id: "whatChanged", title: shown.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
 		}
-		let rows = catalogue.rows(for: shown).filter { !SpecVisibility.isAlwaysHidden($0.property) }
+		let allRows = catalogue.rows(for: shown).filter { !SpecVisibility.isAlwaysHidden($0.property) }
+		let visibleRows = allRows.filter { specVisibility.isVisible($0.property) }
+		let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" }
+		let hasDrawing = shown.category != "ipod"
+		let hasDesignVisual = hasDrawing && (
+			(shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil)
+				|| (!hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty))
+		)
+		let hasCameraVisual = !shown.cameras.isEmpty || DeviceCameraFeatures(device: shown).hasItems
+		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
+		let hasPortsVisual = !shown.portItems.isEmpty
 		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
-			if rows.contains(where: { $0.property.section == section.id }) {
+			let hasVisual = switch section.id {
+				case "design": hasDesignVisual
+				case "cameras": hasCameraVisual
+				case "display": hasDisplayVisual
+				case "ports": hasPortsVisual
+				default: false
+			}
+			if hasVisual || visibleRows.contains(where: { $0.property.section == section.id }) {
 				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
 			}
 		}
 		// Models can arrive in a download while the page is open.
 		_ = CatalogueStore.shared.state?.modelIndex
-		if !CatalogueModels.options(for: shown).isEmpty {
+		if CatalogueModels.resolved(for: shown, variants: catalogue.variants(of: shown)) != nil {
 			result.append(Section(id: "model", title: "View in 3D", symbol: "view.3d"))
 		}
 		if !catalogue.wallpapers(for: shown).isEmpty {
@@ -138,7 +155,7 @@ struct DeviceView: View {
 			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
 		}
 		if let more = catalogue.sections.first(where: { $0.id == "more" }),
-		   rows.contains(where: { $0.property.section == "more" })
+		   visibleRows.contains(where: { $0.property.section == "more" })
 		{
 			result.append(Section(id: more.id, title: more.title, symbol: more.symbol))
 		}
@@ -241,7 +258,7 @@ private struct DevicePageSection: View {
 				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
 					.devicePageColumn(alignment: .leading)
 			case "model":
-				ModelViewerCard(device: shown)
+				ModelViewerCard(device: shown, variants: catalogue.variants(of: shown))
 					.id(shown.id)
 					.devicePageColumn(alignment: .leading)
 			case "about":
@@ -266,25 +283,22 @@ private struct DevicePageSection: View {
 						}
 						let excluded = Set((hasDims ? ["height", "width", "depth", "heightClosed", "widthClosed", "depthClosed"] : [])
 							+ (showsDiagramHere ? ["buttons", "controls"] : []))
-						SpecRows(
-							rows: sectionRows.filter { !excluded.contains($0.property.key) },
-							collapsesAdvanced: true,
-							collapsesWhenAllHidden: true
-						)
+						SpecRows(rows: sectionRows.filter { !excluded.contains($0.property.key) })
 					}
 				}
 			case "cameras":
 				titled {
-					let sectionRows = catalogue.rows(for: shown).filter { $0.property.section == "cameras" }
+					let features = DeviceCameraFeatures(device: shown)
+					let excluded = features.shownKeys
+					let sectionRows = catalogue.rows(for: shown).filter {
+						$0.property.section == "cameras" && !$0.id.hasPrefix("camera.") && !excluded.contains($0.property.key)
+					}
 					VStack(alignment: .leading, spacing: 18) {
 						if !shown.cameras.isEmpty {
 							DeviceCameraVisualiser(device: shown)
 						}
-						SpecRows(
-							rows: sectionRows.filter { !$0.id.hasPrefix("camera.") },
-							collapsesAdvanced: true,
-							collapsesWhenAllHidden: true
-						)
+						features
+						SpecRows(rows: sectionRows)
 					}
 				}
 			case "display":
@@ -292,14 +306,13 @@ private struct DevicePageSection: View {
 					let diagram = DeviceDisplayDiagram(device: shown)
 					// The size diagram draws the screen, with its size and cutout.
 					let drawsScreen = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
-					let excluded = diagram.shownKeys.union(drawsScreen ? ["screenSize", "cutout"] : [])
+					// Every Apple Watch is 60 Hz, so it isn't worth a row.
+					let excluded = diagram.shownKeys
+						.union(drawsScreen ? ["screenSize", "cutout"] : [])
+						.union(shown.category == "watch" ? ["refreshRate"] : [])
 					VStack(alignment: .leading, spacing: 18) {
 						diagram
-						SpecRows(
-							rows: catalogue.rows(for: shown).filter { $0.property.section == "display" && !excluded.contains($0.property.key) },
-							collapsesAdvanced: true,
-							collapsesWhenAllHidden: true
-						)
+						SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "display" && !excluded.contains($0.property.key) })
 					}
 				}
 			case "connectivity", "ports":
@@ -321,20 +334,12 @@ private struct DevicePageSection: View {
 						if section.id == "ports", !shown.portItems.isEmpty {
 							DeviceHardwareDiagram(device: shown)
 						}
-						SpecRows(
-							rows: sectionRows.filter { !excludedKeys.contains($0.property.key) },
-							collapsesAdvanced: true,
-							collapsesWhenAllHidden: true
-						)
+						SpecRows(rows: sectionRows.filter { !excludedKeys.contains($0.property.key) })
 					}
 				}
 			default:
 				titled {
-					SpecRows(
-						rows: catalogue.rows(for: shown).filter { $0.property.section == section.id },
-						collapsesAdvanced: true,
-						collapsesWhenAllHidden: true
-					)
+					SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == section.id })
 				}
 		}
 	}
@@ -391,7 +396,7 @@ private struct DevicePageHeader: View {
 				}
 			}
 			// The status tag opens their history, so these dates and the service status don't repeat here.
-			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) })
+			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) }, filtersByVisibility: false)
 				.devicePageColumn(alignment: .center)
 		}
 	}

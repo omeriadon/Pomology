@@ -98,6 +98,9 @@ private extension EnvironmentValues {
 		let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
 		@Environment(\.liftGeometry) private var geometry
+		@Environment(\.windowWidth) private var windowWidth
+		/// Space kept between the open card and the window's horizontal safe area edges.
+		private static var horizontalMargin: CGFloat { 16 }
 		/// How open the glass is, how far everything has moved from the tag's place to the card's, and how far the tag has flown
 		/// across and down inside the card, each from 0 to 1 and each on its own spring.
 		@State private var glass: CGFloat = 0
@@ -108,9 +111,13 @@ private extension EnvironmentValues {
 		@State private var slot: CGRect?
 		@State private var cardSize = CGSize.zero
 
+		private var maxCardWidth: CGFloat? {
+			windowWidth.map { max(0, $0 - Self.horizontalMargin * 2) }
+		}
+
 		var body: some View {
 			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
-			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel) {
+			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel, maxWidth: maxCardWidth) {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
 					if isLifted {
@@ -123,8 +130,8 @@ private extension EnvironmentValues {
 				card
 					.environment(\.liftSlotFrame, $slot)
 					.coordinateSpace(.named("liftCard"))
-					.fixedSize()
-					.onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
+					.frame(width: cardSize.width > 0 ? cardSize.width : nil)
+					.fixedSize(horizontal: cardSize.width == 0, vertical: true)
 					.scaleEffect(0.7 + 0.3 * glass, anchor: .top)
 					.opacity(min(1, max(0, glass)))
 					.allowsHitTesting(isOpen)
@@ -142,7 +149,10 @@ private extension EnvironmentValues {
 					.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
 				// Hidden copies, only there to be measured.
 				tag.fixedSize().hidden().accessibilityHidden(true)
-				card.fixedSize().hidden().accessibilityHidden(true)
+				card
+					.hidden()
+					.accessibilityHidden(true)
+					.onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
 			}
 			.onChange(of: isOpen) { _, isOpen in move(to: isOpen ? 1 : 0) }
 		}
@@ -157,7 +167,7 @@ private extension EnvironmentValues {
 			}
 			let safe = window.bounds.inset(by: window.safeAreaInsets)
 			let hanging = CGPoint(x: source.midX - cardSize.width / 2, y: source.minY)
-			let x = fit(hanging.x, cardSize.width, from: safe.minX + 16, to: safe.maxX - 16)
+			let x = fit(hanging.x, cardSize.width, from: safe.minX + Self.horizontalMargin, to: safe.maxX - Self.horizontalMargin)
 			let inSafeArea = fit(source.midY - cardSize.height / 2, cardSize.height, from: safe.minY + 8, to: safe.maxY - 8)
 			let y = fit(inSafeArea, cardSize.height, from: window.bounds.minY, to: window.bounds.maxY)
 			return CGSize(width: x - hanging.x, height: y - hanging.y)
@@ -221,6 +231,7 @@ private extension EnvironmentValues {
 		let shift: CGSize
 		var progress: CGFloat
 		var travel: CGFloat
+		let maxWidth: CGFloat?
 
 		var animatableData: AnimatablePair<CGFloat, CGFloat> {
 			get { AnimatablePair(progress, travel) }
@@ -230,13 +241,17 @@ private extension EnvironmentValues {
 			}
 		}
 
+		private var cardProposal: ProposedViewSize {
+			ProposedViewSize(width: maxWidth, height: nil)
+		}
+
 		func sizeThatFits(proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
-			subviews[isLifted ? 4 : 3].sizeThatFits(.unspecified)
+			isLifted ? subviews[4].sizeThatFits(cardProposal) : subviews[3].sizeThatFits(.unspecified)
 		}
 
 		func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
 			let tag = subviews[3].sizeThatFits(.unspecified)
-			let card = subviews[4].sizeThatFits(.unspecified)
+			let card = subviews[4].sizeThatFits(cardProposal)
 			// A bounce past shut can't turn the glass inside out.
 			let size = CGSize(
 				width: max(tag.width * 0.8, tag.width + (card.width - tag.width) * progress),
@@ -252,9 +267,9 @@ private extension EnvironmentValues {
 				proposal: ProposedViewSize(width: size.width + reach * 2, height: size.height + reach * 2)
 			)
 			subviews[1].place(at: top, anchor: .top, proposal: ProposedViewSize(size))
-			for index in 2 ... 4 {
-				subviews[index].place(at: top, anchor: .top, proposal: .unspecified)
-			}
+			subviews[2].place(at: top, anchor: .top, proposal: .unspecified)
+			subviews[3].place(at: top, anchor: .top, proposal: .unspecified)
+			subviews[4].place(at: top, anchor: .top, proposal: cardProposal)
 		}
 	}
 #endif
