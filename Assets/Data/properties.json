@@ -388,7 +388,8 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"options": [
 				"Aluminium",
@@ -407,7 +408,8 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
-				"ipad"
+				"ipad",
+				"ipod"
 			]
 		},
 		{
@@ -496,7 +498,8 @@
 				"iphone",
 				"ipad",
 				"watch",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"options": [
 				"Home Button",
@@ -507,7 +510,15 @@
 				"Camera Control",
 				"Digital Crown",
 				"Side Button",
-				"Top Button"
+				"Top Button",
+				"Menu Button",
+				"Centre Button",
+				"Play/Pause Button",
+				"Previous Button",
+				"Next Button",
+				"Hold Switch",
+				"Power Switch",
+				"VoiceOver Button"
 			],
 			"help": "Every physical button and switch. On older iPhones and iPads, Top Button covers the On/Off – Sleep/Wake button. Side Switch is the Silent/Screen rotation lock switch on early iPads."
 		},
@@ -584,7 +595,8 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"homeview"
+				"homeview",
+				"ipod"
 			],
 			"unit": "in"
 		},
@@ -712,6 +724,7 @@
 		},
 		{
 			"key": "refreshRate",
+			"ipodOptional": true,
 			"label": "Max Refresh Rate",
 			"type": "number",
 			"scope": "screen",
@@ -1027,6 +1040,7 @@
 		},
 		{
 			"key": "ram",
+			"ipodOptional": true,
 			"label": "Memory",
 			"type": "number",
 			"scope": "device",
@@ -1036,7 +1050,8 @@
 				"iphone",
 				"ipad",
 				"watch",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"better": "higher",
 			"unit": "GB"
@@ -1053,7 +1068,8 @@
 				"ipad",
 				"watch",
 				"appletv",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"unit": "GB",
 			"help": "Every size sold at launch. 1TB is 1024."
@@ -1792,6 +1808,7 @@
 		},
 		{
 			"key": "videoPlayback",
+			"ipodOptional": true,
 			"label": "Video Playback",
 			"type": "number",
 			"scope": "device",
@@ -1801,7 +1818,8 @@
 				"iphone",
 				"ipad",
 				"mac",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"formFactors": [
 				"Laptop"
@@ -2420,12 +2438,16 @@
 			"categories": [
 				"iphone",
 				"ipad",
-				"homeview"
+				"homeview",
+				"ipod"
 			],
 			"options": [
+				"FireWire",
 				"30-pin",
 				"Lightning",
-				"USB-C"
+				"USB-C",
+				"USB-A",
+				"3.5 mm Headphone Jack"
 			]
 		},
 		{
@@ -2445,6 +2467,7 @@
 		},
 		{
 			"key": "wifi",
+			"ipodOptional": true,
 			"label": "Wi-Fi",
 			"type": "choice",
 			"scope": "device",
@@ -2458,7 +2481,8 @@
 				"homepod",
 				"appletv",
 				"homeview",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"better": "higher",
 			"options": [
@@ -2894,6 +2918,7 @@
 		},
 		{
 			"key": "launchOS",
+			"ipodOptional": true,
 			"label": "Launched With",
 			"type": "text",
 			"scope": "device",
@@ -2904,12 +2929,14 @@
 				"ipad",
 				"mac",
 				"watch",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"help": "The version it shipped with, such as iOS 26, iOS 27.1, iPadOS 26, macOS 10.15, watchOS 26 or visionOS 26: the one released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version."
 		},
 		{
 			"key": "latestOS",
+			"ipodOptional": true,
 			"label": "Latest Supported OS",
 			"type": "text",
 			"scope": "device",
@@ -2920,7 +2947,8 @@
 				"ipad",
 				"mac",
 				"watch",
-				"vision"
+				"vision",
+				"ipod"
 			],
 			"help": "Major version only, such as iOS 27, iPadOS 27, watchOS 27 or visionOS 27."
 		},
@@ -4010,6 +4038,80 @@
 				"homeview"
 			],
 			"help": "Designed to be fixed to a wall. Say in note whether the mount is sold separately."
+		},
+		{
+			"key": "ipodControls",
+			"label": "Controls",
+			"type": "choice",
+			"scope": "device",
+			"section": "design",
+			"level": "simple",
+			"categories": [
+				"ipod"
+			],
+			"options": [
+				"Buttons",
+				"Wheel",
+				"Multi-Touch"
+			],
+			"help": "How an iPod is controlled. Wheel covers the scroll wheel, touch wheel and Click Wheel."
+		},
+		{
+			"key": "ipodSoftware",
+			"label": "Software",
+			"type": "choice",
+			"scope": "device",
+			"section": "more",
+			"level": "simple",
+			"categories": [
+				"ipod"
+			],
+			"options": [
+				"Firmware",
+				"iOS"
+			],
+			"help": "iPod touch runs iOS. Every other iPod runs its own firmware."
+		},
+		{
+			"key": "firmwareVersion",
+			"label": "Latest Firmware",
+			"type": "text",
+			"scope": "device",
+			"section": "more",
+			"level": "advanced",
+			"categories": [
+				"ipod"
+			],
+			"optional": true,
+			"help": "The last firmware update. iPod touch gives its iOS version instead."
+		},
+		{
+			"key": "storageType",
+			"label": "Storage Type",
+			"type": "choice",
+			"scope": "device",
+			"section": "performance",
+			"level": "simple",
+			"categories": [
+				"ipod"
+			],
+			"options": [
+				"Hard Drive",
+				"Flash"
+			]
+		},
+		{
+			"key": "audioPlayback",
+			"label": "Audio Playback",
+			"type": "number",
+			"scope": "device",
+			"section": "battery",
+			"level": "simple",
+			"categories": [
+				"ipod"
+			],
+			"better": "higher",
+			"unit": "hours"
 		}
 	]
 }

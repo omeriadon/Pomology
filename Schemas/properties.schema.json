@@ -106,6 +106,10 @@
 						},
 						"description": "Only for device, screen and camera properties. Leave out when the property applies to every category. Configuration properties are for Macs only. Case properties are for Apple Watches only. Charging case properties are for AirPods only."
 					},
+					"ipodOptional": {
+						"const": true,
+						"description": "iPods may leave this out, because only some of them have it."
+					},
 					"formFactors": {
 						"type": "array",
 						"minItems": 1,
