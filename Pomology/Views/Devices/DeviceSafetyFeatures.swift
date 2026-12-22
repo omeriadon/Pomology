@@ -48,22 +48,12 @@ struct DeviceSafetyFeatures: View {
 		}
 
 		result.append(Feature(
-			id: "satellite.Find My",
+			id: "satellite",
 			keys: ["satellite"],
-			title: "Satellite\nFind My",
-			symbol: .custom("findmy"),
-			isAvailable: satellite.contains("Find My")
+			title: "Satellite",
+			symbol: .custom("satellite.wave.2"),
+			isAvailable: !satellite.isEmpty
 		))
-
-		if device.category == "iphone" || satellite.contains("Messages") {
-			result.append(Feature(
-				id: "satellite.Messages",
-				keys: ["satellite"],
-				title: "Satellite\nMessages",
-				symbol: .system("message"),
-				isAvailable: satellite.contains("Messages")
-			))
-		}
 
 		return result
 	}

@@ -58,17 +58,30 @@ struct ChipConfigurationsSection: View {
 
 	private func box(_ configuration: ChipConfiguration, capacity: ChipCapacity, comparedWith biggest: ChipConfiguration? = nil) -> some View {
 		var figures = ChipFigure.all(of: configuration, in: part, properties: catalogue.properties)
-		if let biggest {
+		var sources: [Source] = []
+		if configuration.hasDiagram {
+			// What the drawing already says isn't written out again.
+			var drawn: Set = ["cpuCores", "cpuLayout", "gpuCores", "neuralEngine"]
+			if biggest == nil, ChipSchematic.drawsMemory(configuration) {
+				drawn.formUnion(["maxMemory", "memoryBandwidth"])
+			}
+			for figure in figures where drawn.contains(figure.id) {
+				if let source = figure.source, !sources.contains(source) { sources.append(source) }
+			}
+			figures.removeAll { drawn.contains($0.id) }
+		}
+		if let biggest, configuration.hasDiagram {
 			// The full version's box already gives what they share.
 			let shared = ChipFigure.all(of: biggest, in: part, properties: catalogue.properties)
 			figures.removeAll { figure in
-				!["cpuCores", "gpuCores"].contains(figure.id) && shared.contains { $0.id == figure.id && $0.value == figure.value }
+				shared.contains { $0.id == figure.id && $0.value == figure.value }
 			}
 		}
 		return ChipConfigurationBox(
 			configuration: configuration,
 			capacity: capacity,
 			figures: figures,
+			sources: sources,
 			isCompact: biggest != nil
 		)
 	}
@@ -127,6 +140,8 @@ struct ChipConfigurationBox: View {
 	let configuration: ChipConfiguration
 	let capacity: ChipCapacity
 	let figures: [ChipFigure]
+	/// Where the figures the drawing states came from.
+	let sources: [Source]
 	let isCompact: Bool
 
 	var body: some View {
@@ -140,6 +155,11 @@ struct ChipConfigurationBox: View {
 				}
 				if configuration.hasDiagram {
 					ChipDiagram(configuration: configuration, capacity: capacity, isCompact: isCompact)
+						.contextMenu {
+							ForEach(sources, id: \.url) { source in
+								Link(destination: source.url) { Label(sources.count == 1 ? "Open Source" : source.title, systemImage: "safari") }
+							}
+						}
 				}
 				if !figures.isEmpty {
 					LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 200 : 110), spacing: 10, alignment: .top)], alignment: .leading, spacing: 12) {

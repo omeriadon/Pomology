@@ -131,7 +131,7 @@ struct DeviceView: View {
 		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
 		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
 		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
-		let hasPortsVisual = !shown.portItems.isEmpty
+		let hasPortsVisual = hasDedicatedPortsSection && !shown.portItems.isEmpty
 		let hasBatteryVisual = DeviceBatteryDiagram(device: shown).hasItems
 		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
 			let hasVisual = switch section.id {
