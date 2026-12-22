@@ -18,7 +18,7 @@
 		var body: some View {
 			HazeEffect(
 				maskProvider: RoundedRectangleMaskProvider(cornerRadius: 28 + Self.margin, blurRadius: Self.feather),
-				maxBlurRadius: 5 * max(0, progress),
+				maxBlurRadius: 2 * max(0, progress),
 				// It's redrawn as it grows, and it's too soft for the lost detail to show.
 				scale: 0.2
 			)
