@@ -1,0 +1,82 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "core-8th-9th-generation",
+	"type": "chip",
+	"name": "Intel Core (8th and 9th gen)",
+	"summary": "Intel's desktop Core processors in the iMac (Retina 5K, 27-inch, 2019), with six cores. The 3.0GHz and 3.1GHz Core i5 are eighth-gen; the 3.7GHz Core i5 and the configure-to-order 3.6GHz 8-core Core i9 are ninth-gen.",
+	"sources": {
+		"apple-imac-27-2019": {
+			"title": "iMac (Retina 5K, 27-inch, 2019) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111998",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-2019-announcement": {
+			"title": "iMac gets a 2x performance boost",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/03/imac-gets-a-2x-performance-boost/",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {},
+	"variants": [
+		{
+			"id": "3-0ghz-six-core-i5",
+			"name": "3.0GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.0GHz 6‑core Intel Core i5 (Turbo Boost up to 4.1GHz)"
+						},
+						{
+							"source": "apple-imac-2019-announcement",
+							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-1ghz-six-core-i5",
+			"name": "3.1GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.1GHz 6‑core Intel Core i5 (Turbo Boost up to 4.3GHz)"
+						},
+						{
+							"source": "apple-imac-2019-announcement",
+							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3-7ghz-six-core-i5",
+			"name": "3.7GHz six-core Intel Core i5",
+			"specs": {
+				"cpuCores": {
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.7GHz 6‑core Intel Core i5 (Turbo Boost up to 4.6GHz)"
+						},
+						{
+							"source": "apple-imac-2019-announcement",
+							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
+						}
+					]
+				}
+			}
+		}
+	]
+}
