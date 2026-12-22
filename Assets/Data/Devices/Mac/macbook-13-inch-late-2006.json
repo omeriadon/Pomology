@@ -1,0 +1,826 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "macbook-13-inch-late-2006",
+	"category": "mac",
+	"name": "MacBook (13-inch, Late 2006)",
+	"line": "macbook",
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-specs": {
+			"title": "MacBook (13-inch, Late 2006) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112522",
+			"checked": "2026-12-22"
+		},
+		"apple-announcement": {
+			"title": "Apple Unveils New MacBook With Intel Core 2 Duo Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/11/08Apple-Unveils-New-MacBook-With-Intel-Core-2-Duo-Processors/",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"appledb": {
+			"title": "Device Selection (MacBook)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/MacBook.html",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-polycarbonate": {
+			"title": "MacBook (13-inch, Early 2009) - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/SP504?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"appledb-os": {
+			"title": "macOS 10.7.5",
+			"publisher": "AppleDB",
+			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/11x%20-%2010.7.x/11G1120.json",
+			"checked": "2026-12-22"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Core 2 Duo processors"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Larger hard drives"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2006-11-08",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "08 November 2006"
+				}
+			]
+		},
+		"released": {
+			"value": "2006-11-08",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "08 November 2006"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2007-05-15",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "2007-05-15"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "MacBook (13-inch, Late 2006)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1749
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "A$1749"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Laptop",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MacBook (13-inch, Late 2006)"
+				}
+			]
+		},
+		"height": {
+			"value": 27.5,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.08 inches (2.75 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 325.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 12.78 inches (32.5 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 227.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 8.92 inches (22.7 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 2360,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 5.2 pounds (2.36 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Polycarbonate",
+			"note": "This page doesn’t name the enclosure; this is Apple’s description of the same design.",
+			"evidence": [
+				{
+					"source": "apple-specs-polycarbonate",
+					"quote": "polycarbonate enclosure"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"backlitKeyboard": {
+			"value": false,
+			"note": "Only the aluminium and Pro laptops had a backlit keyboard then. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"forceTouchTrackpad": {
+			"value": false,
+			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"microphones": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "omnidirectional microphone"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-2-duo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1.83GHz Intel Core 2 Duo"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "The 13-inch MacBook has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "stereo speakers, built-in omnidire"
+				}
+			]
+		},
+		"wirelessWeb": {
+			"value": 6,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "up to 6 hours of battery life"
+				}
+			]
+		},
+		"batteryEnergy": {
+			"value": 55.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "55-watt-hour"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "802.11g standard; 802.11n capable wit"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 2.0,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.0 + Enhanced Data Rate (EDR)"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Extended desktop and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 1920 by 1200 pixels on an external display, both at millions of colors"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "1920 × 1200",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Extended desktop and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 1920 by 1200 pixels on an external display, both at millions of colors"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "Apple lists the ports and no Thunderbolt port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple’s list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple lists the ports and no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple lists the ports and no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two USB 2.0 ports (up to 480 Mbps)"
+				}
+			]
+		},
+		"magSafePort": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "MagSafe Power"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "audio output/headphone out"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100/1000BASE-T (Gigabit)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.4",
+			"note": "The macOS release current when this Mac went on sale.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on the same day as the devices release or the one taht came right before it"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.7",
+			"note": "The newest macOS whose installer lists this model.",
+			"evidence": [
+				{
+					"source": "appledb-os",
+					"quote": "MacBook2,1"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "MacBook2,1",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MacBook2,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1181"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1181"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 13.3,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal)"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						1280,
+						800
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1280 by 800"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 113,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1280 by 800"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple published no brightness figure for this Mac."
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "iSight"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "iSight camera; mini-DVI ou"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "Apple doesn’t give this camera’s resolution on the page."
+				},
+				"cameraVideo": {
+					"value": null,
+					"note": "Apple doesn’t give this camera’s resolution on the page."
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "1-83ghz-dual-core-2-duo",
+			"name": "1.83GHz Intel Core 2 Duo",
+			"specs": {
+				"memory": {
+					"value": [
+						0.5
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB (2x256MB) of 667MHz DDR2 SDRAM (PC2-5300); supports up to 2GB"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						1,
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB (2x512MB) of 667MHz DDR2 SDRAM (PC2-5300); supports up to 2GB"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "512MB (2x256MB) of 667MHz DDR2 SDRAM (PC2-5300); supports up to 2GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60GB Serial ATA; 5400-rpm"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						80,
+						120,
+						160,
+						200
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB Serial ATA; 5400-rpm"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "120GB Serial ATA; 5400-rpm"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "160GB (5400 rpm) hard drive"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "200GB (4200 rpm) hard drive"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1749
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$1749"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe Power Adapter, AC w"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe Power Adapter, AC w"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-0ghz-dual-core-2-duo",
+			"name": "2.0GHz Intel Core 2 Duo",
+			"specs": {
+				"memory": {
+					"value": [
+						1
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB (2x512MB) of 667MHz DDR2 SDRAM (PC2-5300); supports up to 2GB"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB (2x256MB) of 667MHz DDR2 SDRAM (PC2-5300); supports up to 2GB"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						80
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB Serial ATA; 5400-rpm"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						120,
+						160,
+						200
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "120GB Serial ATA; 5400-rpm"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "160GB (5400 rpm) hard drive"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "200GB (4200 rpm) hard drive"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 2099
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "A$2099"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [
+						60
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe Power Adapter, AC w"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60W MagSafe Power Adapter, AC w"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"frame": "Polycarbonate",
+			"back": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "White"
+				},
+				{
+					"source": "apple-specs-polycarbonate",
+					"quote": "polycarbonate enclosure"
+				}
+			]
+		},
+		{
+			"id": "black",
+			"name": "Black",
+			"frame": "Polycarbonate",
+			"back": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Black"
+				},
+				{
+					"source": "apple-specs-polycarbonate",
+					"quote": "polycarbonate enclosure"
+				}
+			]
+		}
+	],
+	"predecessor": "macbook-13-inch-mid-2006"
+}
