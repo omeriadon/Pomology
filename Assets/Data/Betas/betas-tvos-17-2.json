@@ -20,6 +20,13 @@
 					"source": "wb",
 					"quote": "26 October 2023"
 				}
+			],
+			"changes": [
+				{
+					"text": "Redesigned Apple TV app with a sidebar",
+					"symbol": "sidebar.left",
+					"source": "9to5-20231026-tvos-17-2-tv-app"
+				}
 			]
 		},
 		{
@@ -52,6 +59,13 @@
 					"source": "wb",
 					"quote": "14 November 2023"
 				}
+			],
+			"changes": [
+				{
+					"text": "Trailers in the TV app gain an Add to Up Next button",
+					"symbol": "plus.circle",
+					"source": "9to5-20231116-tvos-apple-tv-add-to-queue-trailer-button"
+				}
 			]
 		},
 		{
@@ -68,6 +82,13 @@
 					"source": "wb",
 					"quote": "28 November 2023"
 				}
+			],
+			"changes": [
+				{
+					"text": "Siri Remote’s Siri button now opens on-screen search",
+					"symbol": "magnifyingglass",
+					"source": "9to5-20231201-tvos-17-2-siri-button-apple-tv-remote"
+				}
 			]
 		},
 		{
@@ -83,6 +104,13 @@
 				{
 					"source": "wb",
 					"quote": "5 December 2023"
+				}
+			],
+			"changes": [
+				{
+					"text": "Film and TV purchases move from the iTunes apps to the TV app",
+					"symbol": "xmark.circle",
+					"source": "mr-20231208-apple-seeds-tvos-17-2-release-candidate-2"
 				}
 			]
 		},
@@ -118,14 +146,23 @@
 			],
 			"changes": [
 				{
-					"text": "Redesigned Apple TV app with a sidebar",
-					"symbol": "sidebar.left",
-					"source": "mr-20231211-apple-releases-tvos-17-2"
+					"text": "Answer FaceTime calls on Apple TV, including audio calls",
+					"symbol": "video",
+					"source": "tv",
+					"devices": [
+						"apple-tv-4k-2nd-generation",
+						"apple-tv-4k-3rd-generation"
+					]
 				},
 				{
-					"text": "Purchases move out of the iTunes apps",
-					"symbol": "xmark.circle",
-					"source": "mr-20231211-apple-releases-tvos-17-2"
+					"text": "Watch Now tab renamed Home",
+					"symbol": "house",
+					"source": "tv"
+				},
+				{
+					"text": "Fixes two possibly exploited WebKit flaws triggered by web content",
+					"symbol": "lock.shield",
+					"source": "apple-ht214040"
 				}
 			]
 		}
@@ -143,10 +180,40 @@
 			"url": "https://theapplewiki.com/wiki/Firmware/Apple_TV/17.x",
 			"checked": "2026-12-18"
 		},
-		"mr-20231211-apple-releases-tvos-17-2": {
-			"title": "Apple Releases tvOS 17.2 With Revamped Apple TV App",
+		"9to5-20231026-tvos-17-2-tv-app": {
+			"title": "tvOS 17.2 beta brings new navigation sidebar to the TV app",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/10/26/tvos-17-2-tv-app/",
+			"checked": "2026-12-22"
+		},
+		"mr-20231208-apple-seeds-tvos-17-2-release-candidate-2": {
+			"title": "Apple Seeds Second tvOS 17.2 Release Candidate to Developers",
 			"publisher": "MacRumors",
-			"url": "https://www.macrumors.com/2023/12/11/apple-releases-tvos-17-2/",
+			"url": "https://www.macrumors.com/2023/12/08/apple-seeds-tvos-17-2-release-candidate-2/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20231116-tvos-apple-tv-add-to-queue-trailer-button": {
+			"title": "tvOS 17.2: Apple TV app upgrades its preshow trailers with ‘add to queue’ button",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/11/16/tvos-apple-tv-add-to-queue-trailer-button/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20231201-tvos-17-2-siri-button-apple-tv-remote": {
+			"title": "tvOS 17.2 changes the behavior of the Siri button on the Apple TV Remote",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2023/12/01/tvos-17-2-siri-button-apple-tv-remote/",
+			"checked": "2026-12-22"
+		},
+		"tv": {
+			"title": "About Apple TV software updates",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/106336",
+			"checked": "2026-12-22"
+		},
+		"apple-ht214040": {
+			"title": "About the security content of tvOS 17.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT214040",
 			"checked": "2026-12-22"
 		}
 	}

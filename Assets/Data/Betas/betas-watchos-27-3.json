@@ -24,9 +24,9 @@
 			],
 			"changes": [
 				{
-					"text": "Live Rewind shows the last 15 seconds of speech as text when you double-press the Digital Crown, with an Apple Intelligence iPhone",
+					"text": "Live Rewind shows the last 15 seconds of speech as text on a Digital Crown double-press",
 					"symbol": "waveform",
-					"source": "owner",
+					"source": "9to5-20261111-watchos-27-3",
 					"devices": [
 						"apple-watch-series-12-42mm",
 						"apple-watch-series-12-46mm",
@@ -34,14 +34,24 @@
 					]
 				},
 				{
-					"text": "Siri Recap sums up conversations, with an Apple Intelligence iPhone",
+					"text": "Siri Recap summarises the day's conversations",
 					"symbol": "text.bubble",
-					"source": "owner",
+					"source": "9to5-20261111-watchos-27-3",
 					"devices": [
 						"apple-watch-series-12-42mm",
 						"apple-watch-series-12-46mm",
 						"apple-watch-ultra-4"
 					]
+				},
+				{
+					"text": "Siri AI gains actions in Mail, Calendar, Maps, Messages, Music, Notes, Photos and Weather",
+					"symbol": "apple.intelligence",
+					"source": "9to5-20261111-watchos-27-3"
+				},
+				{
+					"text": "Siri AI adds Traditional Chinese, Norwegian, Turkish and Vietnamese",
+					"symbol": "translate",
+					"source": "9to5-20261111-watchos-27-3"
 				}
 			]
 		},
@@ -60,13 +70,6 @@
 					"source": "beta2",
 					"quote": "November 16, 2026"
 				}
-			],
-			"changes": [
-				{
-					"text": "Bug fixes and performance improvements",
-					"symbol": "ladybug",
-					"source": "owner"
-				}
 			]
 		},
 		{
@@ -83,13 +86,6 @@
 				{
 					"source": "beta3",
 					"quote": "November 30, 2026"
-				}
-			],
-			"changes": [
-				{
-					"text": "Bug fixes and security updates before the release candidate",
-					"symbol": "ladybug",
-					"source": "owner"
 				}
 			]
 		},
@@ -126,9 +122,29 @@
 			],
 			"changes": [
 				{
-					"text": "Siri AI adds Traditional Chinese, Norwegian, Turkish and Vietnamese",
-					"symbol": "translate",
-					"source": "9to5-20261214-watchos-27-3-available-now-for-apple-watch-heres"
+					"text": "Apple delayed Siri Recap and Live Rewind to a later update",
+					"symbol": "xmark.circle",
+					"source": "9to5-20261214-watchos-27-3-available-now-for-apple-watch-heres",
+					"devices": [
+						"apple-watch-series-12-42mm",
+						"apple-watch-series-12-46mm",
+						"apple-watch-ultra-4"
+					]
+				},
+				{
+					"text": "Siri can control several smart home accessories and scenes in one request",
+					"symbol": "homekit",
+					"source": "mr-20261214-watchos-27-3"
+				},
+				{
+					"text": "The new Health app shows the Readiness score",
+					"symbol": "heart.text.square",
+					"source": "mr-20261214-watchos-27-3",
+					"devices": [
+						"apple-watch-series-12-42mm",
+						"apple-watch-series-12-46mm",
+						"apple-watch-ultra-4"
+					]
 				},
 				{
 					"text": "New Siri Modular face options",
@@ -136,39 +152,19 @@
 					"source": "9to5-20261214-watchos-27-3-available-now-for-apple-watch-heres"
 				},
 				{
-					"text": "Apple pulled Siri Recap and Live Rewind, saying they're delayed to address feedback",
-					"symbol": "xmark.circle",
-					"source": "owner",
-					"devices": [
-						"apple-watch-series-12-42mm",
-						"apple-watch-series-12-46mm",
-						"apple-watch-ultra-4"
-					]
-				},
-				{
-					"text": "Siri can run several smart home commands in one request",
-					"symbol": "homekit",
-					"source": "owner"
-				},
-				{
-					"text": "Health shows the Readiness score and Insights and Longevity data",
-					"symbol": "heart.text.square",
-					"source": "owner",
-					"devices": [
-						"apple-watch-series-12-42mm",
-						"apple-watch-series-12-46mm",
-						"apple-watch-ultra-4"
-					]
-				},
-				{
 					"text": "Supports Apple Home Collection accessories",
 					"symbol": "house",
-					"source": "owner"
+					"source": "mr-20261214-watchos-27-3"
 				},
 				{
-					"text": "61 security fixes, and final bug fixes",
+					"text": "Enhanced Safety Alerts about floods and other emergencies, with maps",
+					"symbol": "exclamationmark.triangle",
+					"source": "mr-20261214-watchos-27-3"
+				},
+				{
+					"text": "61 security fixes",
 					"symbol": "lock.shield",
-					"source": "owner"
+					"source": "apple-security-27-3"
 				}
 			]
 		},
@@ -227,12 +223,6 @@
 			"url": "https://developer.apple.com/news/releases/release-20261214b/",
 			"checked": "2026-12-17"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
 		"r27-3-1": {
 			"title": "watchOS 27.3.1 (24S320)",
 			"publisher": "Apple",
@@ -249,6 +239,24 @@
 			"title": "watchOS 27.3 available now for Apple Watch, here’s what’s new",
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2026/12/14/watchos-27-3-available-now-for-apple-watch-heres-whats-new/",
+			"checked": "2026-12-22"
+		},
+		"apple-security-27-3": {
+			"title": "About the security content of watchOS 27.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150147",
+			"checked": "2026-12-22"
+		},
+		"mr-20261214-watchos-27-3": {
+			"title": "Apple Releases watchOS 27.3",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/12/14/apple-releases-watchos-27-3/",
+			"checked": "2026-12-22"
+		},
+		"9to5-20261111-watchos-27-3": {
+			"title": "watchOS 27.3: Three new features coming soon to Apple Watch",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/11/watchos-27-3-three-new-features-coming-soon-to-apple-watch/",
 			"checked": "2026-12-22"
 		}
 	}
