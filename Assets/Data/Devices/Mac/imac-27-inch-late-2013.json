@@ -59,6 +59,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-imac-displays": {
+			"title": "iMac display differences",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/differences-between-imac-intel-white-aluminum-displays-viewable-angle-brightness.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -489,8 +495,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 375,
+					"note": "Apple publishes no figure. Macs of one range share a display brightness, so this is the figure for iMac (27-inch, Mid 2011).",
+					"evidence": [
+						{
+							"source": "everymac-imac-displays",
+							"quote": "375 cd/m2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

@@ -9,6 +9,14 @@
 		{
 			"finish": "Silver",
 			"asset": "Devices/Mac/MacBook (Retina, 12-inch, Early 2015)/Silver"
+		},
+		{
+			"finish": "Gold",
+			"asset": "Devices/Mac/MacBook (Retina, 12-inch, Early 2015)/Gold"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/Mac/MacBook (Retina, 12-inch, Early 2015)/Space Grey"
 		}
 	],
 	"sources": {
@@ -58,6 +66,12 @@
 			"title": "All MSRP MacBook Prices in Australia",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-prices-in-australia.html",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-mb12-15": {
+			"title": "Apple MacBook 12 Early 2015 Notebook Preview",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-12-Early-2015-Notebook-Preview.142672.0.html",
 			"checked": "2026-12-22"
 		}
 	},
@@ -559,8 +573,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple published no brightness figure for this Mac."
+					"value": 325,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average.",
+					"evidence": [
+						{
+							"source": "notebookcheck-mb12-15",
+							"quote": "Average: 324.7 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
