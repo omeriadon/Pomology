@@ -282,6 +282,17 @@ Magic Keyboards for a Mac, and the Magic Mouse and Magic Trackpad, are parts wit
 - Apple's tech specs page gives the year only, so dates stay `null` with a note.
 - A colour, such as white or black keys, has nowhere to go yet, so it goes in the summary.
 
+## Layout
+
+`layout` says where each button, port, camera, sensor and display cutout is, in millimetres. The app draws its dimensions, buttons and camera diagrams from it, and leaves out a part that isn't listed, so leave out one whose place you can't find. The outlines of AirPods, HomePods, Vision Pro and HomeView's stand are drawn in the app.
+
+- `face` is the side it's on, and `x` and `y` are its **centre**, from the left and top of that face as you look at it. So the back's `x` starts at the edge that's on the right from the front.
+- A part on a thin edge gives only its place along it: `y` and `height` on the left and right, `x` and `width` on the top and bottom. On a MacBook's left and right, `y` starts at the hinge.
+- `state` is only for a part that moves: `open` or `closed` on iPhone Duo, and `case` for the AirPods charging case.
+- `radius` is a corner radius, left out for circles. `rise` is how far it stands out from the body, and a lens counts from the back glass rather than from its plateau.
+- `source` is one of the file's `sources`. Use the figures printed on Apple's dimensional drawings, which are in the Accessory Design Guidelines and its archived editions.
+- Add `"estimated": true` when any of its figures was measured off a drawing, photo or 3D model, or taken from a similar device. If Apple prints some of them, say which in `note`.
+
 ## True Tone, colour gamut and Centre Stage
 
 These apply to iPhones and iPads. They're optional for now, because the iPhone files don't have them yet. Add them to every new device anyway.
@@ -301,6 +312,9 @@ Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of
 - Each entry has `"finish"`, spelt exactly as `finishes` spells it, and `"asset"` with that name. Every folder in the catalogue is a namespace, so keep images inside `Devices/<category>` or `Systems`.
 - **Every finish needs its own image.** The validator fails when one is missing, when an image isn't a finish, or when two images show the same finish. A device can still have no `images` at all.
 - AirPods photos show both earbuds in the open case. Take them from Apple's store page at `apple.com/au/shop/buy-airpods`, as `https://as-images.apple.com/is/<name>?wid=800&hei=800&fmt=png-alpha`, and open the file to check it. Apple publishes no dark photos of devices, so device photos have no dark variant.
+- Every finish of a device uses the same pose, angle and scale, and devices in a category match where they can. iPhones and iPads are upright, with the back at left and the front overlapping it. If one finish has no photo in that pose, switch the whole device to a pose every finish has.
+- Photos have a transparent background and sit centred on a square canvas, with the longest side at 92% of it. If a background can't be removed cleanly, keep every finish of that device on white.
+- Apple's compare pages have the best matching set of iPhones and iPads, with one photo for each finish. Old versions still download from Apple, so use the Wayback Machine only to find their names: list `apple.com/v/iphone/compare/*` or `apple.com/v/ipad/compare/*` in its CDX index and take the `_large_2x` files. The store address above also still serves many old names, such as `iphone-xs-space-select-2018`, with real transparency.
 - Every image is a copy inside the repo, under `Assets/Photos`. Never link one to an outside site, even when the copy hasn't been made yet.
 
 ## Sources

@@ -16,7 +16,8 @@ struct DiagramArt {
 
 	/// A display to mark with its diagonal.
 	struct Display {
-		let rect: CGRect
+		/// Its lit area, with its real corners.
+		let path: Path
 		let inches: Double
 	}
 
@@ -154,9 +155,9 @@ struct DiagramArt {
 		layers.append(Layer(path: RoundedRectangle(cornerRadius: 1.2, style: .continuous).path(in: rect), fill: 0.2, stroke: 0.42, lineWidth: 1, hidesBelow: true))
 	}
 
-	mutating func display(_ rect: CGRect, inches: Double?) {
+	mutating func display(_ path: Path, inches: Double?) {
 		guard let inches else { return }
-		displays.append(Display(rect: rect, inches: inches))
+		displays.append(Display(path: path, inches: inches))
 	}
 
 	/// Cuts off what's past the bottom edge, and the right edge too for a corner of a larger device.
@@ -184,7 +185,7 @@ struct DiagramArt {
 			moved.path = layer.path.applying(move)
 			return moved
 		}
-		displays += other.displays.map { Display(rect: $0.rect.applying(move), inches: $0.inches) }
+		displays += other.displays.map { Display(path: $0.path.applying(move), inches: $0.inches) }
 	}
 }
 
@@ -239,7 +240,7 @@ struct DiagramArtView: View {
 
 	/// A double-headed arrow along the display's diagonal, with its size in the middle. Always in inches, because that's how displays are sold everywhere.
 	private func drawDiagonal(of display: DiagramArt.Display, in context: GraphicsContext) {
-		let rect = display.rect
+		let rect = display.path.boundingRect
 		let length = hypot(rect.width, rect.height)
 		guard length > 24 else { return }
 		let across = rect.width / length, down = -rect.height / length
@@ -252,13 +253,15 @@ struct DiagramArtView: View {
 		let labelSize = label.measure(in: CGSize(width: 200, height: 50))
 		// Where the line leaves the label's box.
 		let gap = min((labelSize.width / 2 + 3) / max(abs(across), 0.001), (labelSize.height / 2 + 1) / max(abs(down), 0.001))
-		let reach = max(min(length * 0.34, length / 2 - 8), gap + 7)
 		let centre = CGPoint(x: rect.midX, y: rect.midY)
 		func along(_ distance: CGFloat, off: CGFloat = 0) -> CGPoint {
 			CGPoint(x: centre.x + across * distance - down * off, y: centre.y + down * distance + across * off)
 		}
+		// As far into each corner as its curve allows, stopping before anything cut out of the display.
 		var arrow = Path()
 		for side in [CGFloat(1), -1] {
+			var reach = gap + 7
+			while reach < length / 2 - 3, display.path.contains(along(side * (reach + 4))) { reach += 1 }
 			arrow.move(to: along(side * gap))
 			arrow.addLine(to: along(side * reach))
 			arrow.addLines([along(side * (reach - 4), off: 3), along(side * reach), along(side * (reach - 4), off: -3)])

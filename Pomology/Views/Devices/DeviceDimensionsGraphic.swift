@@ -41,7 +41,7 @@ struct DeviceDimensionsGraphic: View {
 				case "vision":
 					let scale = 230 / (width + depth) * zoom
 					pair(
-						DeviceDrawing.visionFront(width: width, height: height, scale: scale), DeviceDrawing.visionSide(width: depth, height: height, scale: scale),
+						DeviceDrawing.visionFront(device, width: width, height: height, scale: scale), DeviceDrawing.visionSide(width: depth, height: height, scale: scale),
 						width: width, height: height, depth: depth
 					)
 				case "appletv":
@@ -84,7 +84,7 @@ struct DeviceDimensionsGraphic: View {
 	@ViewBuilder private func folding(width: Double, height: Double, depth: Double, zoom: CGFloat) -> some View {
 		let scale = 178 / width * zoom
 		if let open = DeviceDrawing.front(of: device, scale: scale),
-		   let closed = DeviceDrawing.front(of: device, scale: scale, fold: .closed),
+		   let closed = DeviceDrawing.front(of: device, scale: scale, state: .closed),
 		   let closedWidth = device.number("widthClosed"), let closedHeight = device.number("heightClosed"), let closedDepth = device.number("depthClosed")
 		{
 			VStack(spacing: 18) {
@@ -92,7 +92,7 @@ struct DeviceDimensionsGraphic: View {
 					pair(open, DeviceDrawing.side(of: device, height: height, depth: depth, scale: scale), width: width, height: height, depth: depth)
 				}
 				captioned("Closed") {
-					pair(closed, DeviceDrawing.side(of: device, height: closedHeight, depth: closedDepth, scale: scale, fold: .closed), width: closedWidth, height: closedHeight, depth: closedDepth)
+					pair(closed, DeviceDrawing.side(of: device, height: closedHeight, depth: closedDepth, scale: scale, state: .closed), width: closedWidth, height: closedHeight, depth: closedDepth)
 				}
 			}
 		}
@@ -122,7 +122,7 @@ struct DeviceDimensionsGraphic: View {
 		if device.line == "max" {
 			let scale = 146 / height * zoom
 			pair(
-				DeviceDrawing.airPodsMaxFront(width: width, height: height, scale: scale), DeviceDrawing.airPodsMaxSide(width: depth, height: height, scale: scale),
+				DeviceDrawing.airPodsMaxFront(width: width, height: height, scale: scale), DeviceDrawing.airPodsMaxSide(device, width: depth, height: height, scale: scale),
 				width: width, height: height, depth: depth
 			)
 		} else {

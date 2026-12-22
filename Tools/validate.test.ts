@@ -26,6 +26,11 @@ const mistakes: [string, (p: any) => void, string][] = [
 	["link to the wrong kind", (p) => (p.specs.modem = { ...p.specs.wirelessChip, value: [p.specs.wirelessChip.value] }), "not a modem"],
 	["missing chip version", (p) => delete p.specs.chip.variant, "several versions"],
 	["source that isn't listed", (p) => (p.specs.weight.evidence[0].source = "nope"), 'no source called "nope"'],
+	["part from a source that isn't listed", (p) => (p.layout[0].source = "nope"), 'no source called "nope"'],
+	["part past the device's edge", (p) => (p.layout.find((l: any) => l.part === "volume-button").y = 160), "goes past the device's top or bottom"],
+	["part listed twice", (p) => p.layout.push(p.layout[0]), "listed twice in the same place"],
+	["part with a place but no size", (p) => delete p.layout[0].height, "must have required property 'height'"],
+	["part that isn't a known kind", (p) => (p.layout[0].part = "antenna"), "must be equal to one of the allowed values"],
 	["ppi that doesn't add up", (p) => (p.screens[0].specs.pixelDensity.value = 326), "ppi"],
 	["Pro with two cameras", (p) => p.cameras.splice(1, 1), "three rear cameras"],
 	["cutout from another category", (p) => (p.screens[0].specs.cutout.value = "Home Button"), "isn't one for iphone"],
@@ -52,9 +57,9 @@ test("one outside source is enough", () => {
 	expect(errors).toBe("");
 });
 
-// The made-up devices aren't in any event, so their catalogue has none.
+// The made-up devices aren't in any event, so their catalogue has none, and no leaders, whose pages name events.
 function dropEvents(files: Record<string, any>) {
-	for (const path in files) if (files[path].kind === "event") delete files[path];
+	for (const path in files) if (["event", "leadership"].includes(files[path].kind)) delete files[path];
 }
 
 // iPads. There's no iPad data yet, so this test-only fixture is built from the iPhone 17 Pro file.
@@ -73,6 +78,7 @@ function withIPad(change: (ipad: any, files: any) => void = () => {}) {
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
 	allowUnknown(registry);
 	const ipad = structuredClone(files[phone]);
+	delete ipad.layout;
 	Object.assign(ipad, { id: "test-ipad", category: "ipad", name: "Test iPad (fixture)", line: "pro" });
 	delete ipad.predecessor;
 	delete ipad.wikipedia;
@@ -223,6 +229,7 @@ function withMac(line: string, change: (mac: any, files: any) => void = () => {}
 	const desktop = ["mac-mini", "mac-studio", "mac-pro"].includes(line);
 	const formFactor = desktop ? "Desktop" : line === "imac" ? "All-in-One" : "Laptop";
 	const mac = structuredClone(files[phone]);
+	delete mac.layout;
 	Object.assign(mac, { id: "test-mac", category: "mac", name: "Test Mac (fixture)", line });
 	delete mac.predecessor;
 	delete mac.wikipedia;
@@ -405,6 +412,7 @@ function withWatch(change: (watch: any, files: any) => void = () => {}) {
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
 	allowUnknown(registry);
 	const watch = structuredClone(files[phone]);
+	delete watch.layout;
 	Object.assign(watch, { id: "test-watch", category: "watch", name: "Test Apple Watch (fixture)", line: "series" });
 	delete watch.predecessor;
 	delete watch.wikipedia;
@@ -568,6 +576,7 @@ function withAirPods(line: string, change: (airpods: any, files: any) => void = 
 	const registry = Object.values(files).find((f: any) => f.kind === "properties") as any;
 	allowUnknown(registry);
 	const airpods = structuredClone(files[phone]);
+	delete airpods.layout;
 	Object.assign(airpods, { id: "test-airpods", category: "airpods", name: "Test AirPods (fixture)", line, screens: [], cameras: [] });
 	delete airpods.predecessor;
 	delete airpods.wikipedia;

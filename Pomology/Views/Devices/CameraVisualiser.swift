@@ -6,9 +6,9 @@ struct DeviceCameraVisualiser: View {
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
-			if !device.rearCameras.isEmpty, let layout = CameraLayout(device) {
+			if !device.rearCameras.isEmpty, let width = DeviceDrawing.cameraWidth(device), let layout = CameraLayout(device, within: width) {
 				DiagramPanel { zoom in
-					rear(layout, zoom: zoom)
+					rear(layout, width: width, zoom: zoom)
 				}
 			}
 			if !device.frontCameras.isEmpty {
@@ -17,38 +17,38 @@ struct DeviceCameraVisualiser: View {
 		}
 	}
 
-	@ViewBuilder private func rear(_ layout: CameraLayout, zoom: CGFloat) -> some View {
+	@ViewBuilder private func rear(_ layout: CameraLayout, width: Double, zoom: CGFloat) -> some View {
 		let isPad = device.category == "ipad"
-		let width = device.line == "duo" ? DeviceDrawing.duoClosedSize.width : device.number("width") ?? 71
 		let scale = (isPad ? 2.2 : 108 / width) * zoom
 		if let art = DeviceDrawing.cameraBack(device, layout: layout, scale: scale) {
 			CalloutDiagram(
-				art: art, callouts: layout.items.compactMap { callout(for: $0, in: layout, scale: scale) }, showsDiagonal: false,
+				art: art, callouts: layout.items.compactMap { callout(for: $0, scale: scale) }, showsDiagonal: false,
 				fade: DiagramFade(trailing: isPad), gap: 22
 			)
 		}
 	}
 
-	private func callout(for item: CameraLayout.Item, in _: CameraLayout, scale: CGFloat) -> DiagramCallout? {
+	private func callout(for item: CameraLayout.Item, scale: CGFloat) -> DiagramCallout? {
 		let title: String
 		let symbols: [HardwareSymbol]
-		switch item.part {
-			case .main, .ultraWide, .telephoto:
-				guard let lens = item.part.lens(in: device.rearCameras) else { return nil }
+		switch item.kind {
+			case .mainCamera, .ultraWideCamera, .telephotoCamera:
+				guard let lens = item.kind.lens(in: device.rearCameras) else { return nil }
 				title = device.cameraLabel(for: lens)
-				let symbol: HardwareSymbol = switch item.part {
-					case .ultraWide: .system("field.of.view.ultrawide")
-					case .telephoto: .custom("field.of.view.telephoto")
+				let symbol: HardwareSymbol = switch item.kind {
+					case .ultraWideCamera: .system("field.of.view.ultrawide")
+					case .telephotoCamera: .custom("field.of.view.telephoto")
 					default: .system("field.of.view.wide")
 				}
-				symbols = item.part == .ultraWide && device.supportsMacroPhotography ? [symbol, .system("camera.macro")] : [symbol]
-			case .flash: (title, symbols) = (flashName, [.system("bolt.fill")])
+				symbols = item.kind == .ultraWideCamera && device.supportsMacroPhotography ? [symbol, .system("camera.macro")] : [symbol]
+			case .flash: (title, symbols) = (item.label ?? "Flash", [.system("bolt.fill")])
 			case .microphone: (title, symbols) = ("Microphone", [.system("mic.fill")])
 			case .lidar: (title, symbols) = ("LiDAR Scanner", [.system("cube.transparent")])
 			case .ambientLight: (title, symbols) = ("Ambient Light Sensor", [.system("sun.max")])
+			default: return nil
 		}
-		let radius = max(item.diameter * scale / 2, 1) + 1
-		let tall = max((item.height ?? item.diameter) * scale / 2, 1) + 1
+		let radius = max(item.width * scale / 2, 1) + 1
+		let tall = max(item.height * scale / 2, 1) + 1
 		let centre = CGPoint(x: item.x * scale, y: item.y * scale)
 		let point = switch item.exit {
 			case .left: CGPoint(x: centre.x - radius, y: centre.y)
@@ -56,20 +56,10 @@ struct DeviceCameraVisualiser: View {
 			case .topLeft, .topRight: CGPoint(x: centre.x, y: centre.y - tall)
 		}
 		return DiagramCallout(
-			id: "\(item.part)", title: title, symbols: symbols, points: [point],
+			id: "\(item.id)", title: title, symbols: symbols, points: [point],
 			side: item.exit == .left || item.exit == .topLeft ? .left : .right,
 			exit: item.exit == .topLeft || item.exit == .topRight ? .up : .sideways
 		)
-	}
-
-	private var flashName: String {
-		let year = device.year ?? 0
-		if device.category == "ipad" {
-			return device.line == "pro" && year >= 2024 ? "Adaptive True Tone Flash" : "True Tone Flash"
-		}
-		if ["iphone-4", "iphone-4s", "iphone-5", "iphone-5c"].contains(device.id) { return "LED Flash" }
-		let isAdaptive = ["air", "duo"].contains(device.line) || (["pro", "pro-max"].contains(device.line) && year >= 2022)
-		return isAdaptive ? "Adaptive True Tone Flash" : "True Tone Flash"
 	}
 }
 
@@ -113,10 +103,12 @@ private struct FrontCameraDrawing: View {
 	private let height: CGFloat = 38
 
 	var body: some View {
-		if let whole = DeviceDrawing.frontCamera(device, camera: camera, scale: 1), let art = DeviceDrawing.frontCamera(device, camera: camera, scale: scale(whole.size.width)) {
+		if let whole = DeviceDrawing.frontCamera(device, camera: camera, scale: 1),
+		   let (art, middle) = DeviceDrawing.frontCamera(device, camera: camera, scale: scale(whole.art.size.width))
+		{
 			// Where only the middle fits, both sides fade out.
 			let isCropped = art.size.width > width + 1
-			let start = isCropped ? offset(art) : 0
+			let start = isCropped ? min(max(middle - width / 2, 0), art.size.width - width) : 0
 			DiagramArtView(art: art, showsDiagonal: false)
 				.offset(x: -start)
 				.frame(width: width, height: height, alignment: .topLeading)
@@ -128,11 +120,5 @@ private struct FrontCameraDrawing: View {
 
 	private func scale(_ millimetres: CGFloat) -> CGFloat {
 		millimetres > 95 ? 1.3 : width / millimetres
-	}
-
-	/// How much of the left is hidden, so the camera is in view.
-	private func offset(_ art: DiagramArt) -> CGFloat {
-		let camera = camera.id == "front-inner" ? 115.8 * art.scale : device.id == "ipad-mini-a20-pro" ? 84.92 * art.scale : art.size.width / 2
-		return min(max(camera - width / 2, 0), art.size.width - width)
 	}
 }
