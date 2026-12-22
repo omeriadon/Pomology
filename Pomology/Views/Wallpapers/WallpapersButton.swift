@@ -10,8 +10,8 @@ struct WallpapersButton: View {
 		ShowcaseCard(title: "Wallpapers") {
 			isShowing = true
 		} pictures: {
-			ForEach(wallpapers) { wallpaper in
-				CatalogueImage(colorScheme == .dark ? wallpaper.darkAsset ?? wallpaper.asset : wallpaper.asset)
+			ForEach(wallpapers.prefix(ShowcasePicture.limit)) { wallpaper in
+				ShowcasePicture(asset: colorScheme == .dark ? wallpaper.darkAsset ?? wallpaper.asset : wallpaper.asset)
 					.clipShape(.rect(cornerRadius: 10, style: .continuous))
 			}
 		}

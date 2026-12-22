@@ -5,16 +5,27 @@ struct StatusBadge: View {
 	let status: LifecycleStatus
 
 	var body: some View {
-		Label(status.title, systemImage: status.symbol)
-			.font(.footnote.weight(.semibold))
-			.foregroundStyle(status.tint)
-			.padding(.horizontal, 10)
-			.padding(.vertical, 5)
-			.background(status.tint.opacity(0.14), in: .capsule)
+		TintedPill(title: status.title, symbol: status.symbol, tint: status.tint)
 			.accessibilityElement(children: .ignore)
 			.accessibilityLabel(status.title)
 			.accessibilityHint(status.explanation)
 			.help(status.explanation)
+	}
+}
+
+/// A symbol and a few words in a capsule of their own colour.
+struct TintedPill: View {
+	let title: String
+	let symbol: String
+	let tint: Color
+
+	var body: some View {
+		Label(title, systemImage: symbol)
+			.font(.footnote.weight(.semibold))
+			.foregroundStyle(tint)
+			.padding(.horizontal, 10)
+			.padding(.vertical, 5)
+			.background(tint.opacity(0.14), in: .capsule)
 	}
 }
 

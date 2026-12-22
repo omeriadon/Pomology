@@ -235,7 +235,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.38, 0.05, 10.26, 0.18, 9.15, 0.4, 8.05, 0.72, 6.96, 1.15, 5.91, 1.7, 4.91, 2.36, 3.98, 3.13, 3.13, 3.98, 2.36, 4.91, 1.7, 5.91, 1.15, 6.96, 0.72, 8.05, 0.4, 9.15, 0.18, 10.26, 0.05, 11.38, 0.0],
+			"value": [
+				0,
+				11.38,
+				0.05,
+				10.26,
+				0.18,
+				9.15,
+				0.4,
+				8.05,
+				0.72,
+				6.96,
+				1.15,
+				5.91,
+				1.7,
+				4.91,
+				2.36,
+				3.98,
+				3.13,
+				3.13,
+				3.98,
+				2.36,
+				4.91,
+				1.7,
+				5.91,
+				1.15,
+				6.96,
+				0.72,
+				8.05,
+				0.4,
+				9.15,
+				0.18,
+				10.26,
+				0.05,
+				11.38,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -292,7 +327,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Side Button"
 			],
 			"evidence": [
 				{
@@ -302,6 +339,14 @@
 				{
 					"source": "apple-specs",
 					"quote": "Ring/Silent"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -509,6 +554,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},
@@ -822,7 +877,7 @@
 					]
 				},
 				"screenCornerRadius": {
-					"value": 0.0,
+					"value": 0,
 					"evidence": [
 						{
 							"source": "screen-specs",

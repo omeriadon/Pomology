@@ -7,6 +7,14 @@ struct MoreView: View {
 
 	var body: some View {
 		PromptList(selection: selection) {
+			#if DEBUG
+				Section("Debug") {
+					ForEach(DebugScreen.allCases) { screen in
+						Label(screen.title, systemImage: screen.symbol)
+							.pickable(Route.debug(screen))
+					}
+				}
+			#endif
 			Section {
 				Label("Apple Events", image: AppTab.eventsSymbol)
 					.pickable(Route.events)

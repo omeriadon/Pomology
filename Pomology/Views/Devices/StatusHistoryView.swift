@@ -13,11 +13,14 @@ struct StatusHistoryView: View {
 	var body: some View {
 		let history = catalogue.statusHistory(of: device)
 		let support = catalogue.softwareSupport(for: device)
-		HStack(alignment: .top, spacing: 16) {
+		HStack(alignment: .top, spacing: 12) {
 			if let support { supportColumn(support) }
+			// Its pills are the wider ones, so it takes what it needs first.
 			historyColumn(history)
+				.layoutPriority(1)
 		}
-		.padding(20)
+		.padding(.horizontal, 16)
+		.padding(.vertical, 20)
 		.frame(width: Self.width, alignment: .leading)
 	}
 
@@ -25,21 +28,30 @@ struct StatusHistoryView: View {
 		VStack(alignment: .leading, spacing: 18) {
 			Text("Software Support")
 				.font(.headline)
-			VStack(alignment: .leading, spacing: 4) {
-				Text("Started on")
-					.font(.footnote)
-					.foregroundStyle(.secondary)
-				Text(support.launch.label)
-			}
-			VStack(alignment: .leading, spacing: 4) {
-				Text("Updates")
-					.font(.footnote)
-					.foregroundStyle(.secondary)
-				Text(updatesText(support))
-					.fixedSize(horizontal: false, vertical: true)
+			supportRow(support.launch.label, symbol: "shippingbox", tint: .blue, caption: "Started on")
+			supportRow(yearsText(support), symbol: "calendar", tint: yearsTint(support), caption: updatesText(support))
+			if let last = support.last {
+				supportRow(
+					last.label,
+					symbol: "flag.checkered",
+					tint: .indigo,
+					caption: support.isEstimate ? "Latest expected" : "Last version"
+				)
 			}
 		}
-		.frame(width: 112, alignment: .leading)
+		.frame(maxWidth: .infinity, alignment: .leading)
+	}
+
+	private func supportRow(_ title: String, symbol: String, tint: Color, caption: String) -> some View {
+		VStack(alignment: .leading, spacing: 4) {
+			TintedPill(title: title, symbol: symbol, tint: tint)
+			Text(caption)
+				.font(.footnote)
+				.foregroundStyle(.secondary)
+		}
+		.accessibilityElement(children: .ignore)
+		.accessibilityLabel(caption)
+		.accessibilityValue(title)
 	}
 
 	private func historyColumn(_ history: [StatusChange]) -> some View {
@@ -65,9 +77,25 @@ struct StatusHistoryView: View {
 		return "\(isEstimate ? "~" : "")\(since.formatted(Self.dateStyle))"
 	}
 
+	/// Apple releases one major version a year, so the versions still to come are also the years left.
+	private func yearsText(_ support: SoftwareSupport) -> String {
+		guard let remaining = support.remaining else { return "Unknown" }
+		guard support.isEstimate else { return "Ended" }
+		guard remaining > 0 else { return "<1 year left" }
+		return "~\(remaining) \(remaining == 1 ? "year" : "years") left"
+	}
+
+	private func yearsTint(_ support: SoftwareSupport) -> Color {
+		guard let remaining = support.remaining else { return .secondary }
+		return switch remaining {
+			case ...0: .red
+			case 1 ... 2: .orange
+			default: .green
+		}
+	}
+
 	private func updatesText(_ support: SoftwareSupport) -> String {
-		guard let updates = support.updates, let last = support.last else { return "Unknown" }
-		let count = "\(support.isEstimate ? "~" : "")\(updates) \(updates == 1 ? "update" : "updates")"
-		return "\(count), to \(last.label)"
+		guard let updates = support.updates else { return "Updates" }
+		return "\(support.isEstimate ? "~" : "")\(updates) \(updates == 1 ? "update" : "updates") in all"
 	}
 }

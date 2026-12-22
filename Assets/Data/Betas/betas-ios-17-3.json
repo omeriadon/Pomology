@@ -53,6 +53,62 @@
 					"quote": "9 January 2024"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "21D50",
+			"date": "2024-01-18",
+			"note": "Apple released it on 17 January in the US, which was 18 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21d50-rc",
+					"quote": "21D50"
+				},
+				{
+					"source": "adb-21d50-rc",
+					"quote": "2024-01-17"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21D50",
+			"date": "2024-01-23",
+			"note": "Apple released it on 22 January in the US, which was 23 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21d50",
+					"quote": "21D50"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 17.3"
+				},
+				{
+					"source": "security-releases",
+					"quote": "22 Jan 2024"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21D61",
+			"date": "2024-02-09",
+			"note": "17.3.1. Apple released it on 8 February in the US, which was 9 February in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21d61",
+					"quote": "21D61"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 17.3.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "08 Feb 2024"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -61,6 +117,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/iPhone/17.x",
 			"checked": "2026-12-18"
+		},
+		"adb-21d50-rc": {
+			"title": "iOS 17.3 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;21D50-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21d50": {
+			"title": "iOS 17.3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;21D50.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-21d61": {
+			"title": "iOS 17.3.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;21D61.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

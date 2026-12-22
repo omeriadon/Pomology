@@ -15,8 +15,7 @@ struct DeviceView: View {
 	@Environment(Browser.self) private var browser
 	@Environment(\.screenScope) private var scope
 	@Namespace private var art
-	@Default(.showsRail) private var showsRail
-	@Default(.showsWikipedia) private var showsWikipedia
+	@SpecVisibilitySetting private var specVisibility
 	@Default(.units) private var units
 	@State private var scroll = DevicePageScroll()
 	@State private var owningDevice: Device?
@@ -48,8 +47,6 @@ struct DeviceView: View {
 			deviceID: device.id,
 			shown: shown,
 			sections: sections,
-			showsRail: showsRail,
-			showsWikipedia: showsWikipedia,
 			art: art,
 			scroll: scroll,
 			finish: shownFinish(of: shown),
@@ -123,8 +120,8 @@ struct DeviceView: View {
 		if !shown.whatChanged.isEmpty {
 			result.append(Section(id: "whatChanged", title: shown.predecessor == nil ? "What's New" : "What Changed", symbol: "wand.and.sparkles"))
 		}
-		let rows = catalogue.rows(for: shown)
-		for section in catalogue.sections where section.id != "overview" && section.id != "more" {
+		let rows = catalogue.rows(for: shown).filter { !SpecVisibility.isAlwaysHidden($0.property) }
+		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
 			if rows.contains(where: { $0.property.section == section.id }) {
 				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
 			}
@@ -137,10 +134,12 @@ struct DeviceView: View {
 		if !catalogue.wallpapers(for: shown).isEmpty {
 			result.append(Section(id: "wallpapers", title: "Wallpapers", symbol: "photo.on.rectangle.angled"))
 		}
-		if shown.notes != nil || (showsWikipedia && shown.wikipedia != nil) {
+		if shown.notes != nil || shown.wikipedia != nil {
 			result.append(Section(id: "about", title: "About", symbol: "text.book.closed"))
 		}
-		if let more = catalogue.sections.first(where: { $0.id == "more" }) {
+		if let more = catalogue.sections.first(where: { $0.id == "more" }),
+		   rows.contains(where: { $0.property.section == "more" })
+		{
 			result.append(Section(id: more.id, title: more.title, symbol: more.symbol))
 		}
 		return result
@@ -152,8 +151,6 @@ private struct DevicePageScrollView: View {
 	let deviceID: String
 	let shown: Device
 	let sections: [DeviceView.Section]
-	let showsRail: Bool
-	let showsWikipedia: Bool
 	let art: Namespace.ID
 	let scroll: DevicePageScroll
 	let finish: Finish?
@@ -166,16 +163,20 @@ private struct DevicePageScrollView: View {
 				// Not lazy: making each section as it came into view made scrolling stutter.
 				VStack(alignment: .leading, spacing: 40) {
 					ForEach(sections) { section in
-						DevicePageSection(
-							section: section,
-							shown: shown,
-							showsRail: showsRail,
-							showsWikipedia: showsWikipedia,
-							art: art,
-							scroll: scroll,
-							finish: finish,
-							picksFinish: $picksFinish
-						)
+						// Only the header follows the finish, so picking one leaves the other sections alone.
+						Group {
+							if section.id == "top" {
+								DevicePageHeader(
+									shown: shown,
+									art: art,
+									scroll: scroll,
+									finish: finish,
+									picksFinish: $picksFinish
+								)
+							} else {
+								DevicePageSection(section: section, shown: shown)
+							}
+						}
 						.id(section.id)
 					}
 				}
@@ -185,13 +186,11 @@ private struct DevicePageScrollView: View {
 			.scrollPosition(id: Binding { scroll.section } set: { scroll.section = $0 }, anchor: .top)
 			.detailHeaderScroll()
 			.overlay(alignment: .trailing) {
-				if showsRail {
-					DevicePageRail(scroll: scroll, page: shown.id, sections: sections) { id in
-						// Scrolls even when the section is already current but partly scrolled past.
-						withAnimation(reduceMotion ? nil : .snappy) {
-							page.scrollTo(id, anchor: .top)
-							scroll.section = id
-						}
+				DevicePageRail(scroll: scroll, page: shown.id, sections: sections) { id in
+					// Scrolls even when the section is already current but partly scrolled past.
+					withAnimation(reduceMotion ? nil : .snappy) {
+						page.scrollTo(id, anchor: .top)
+						scroll.section = id
 					}
 				}
 			}
@@ -222,24 +221,9 @@ private struct DevicePageSection: View {
 	@Environment(\.catalogue) private var catalogue
 	let section: DeviceView.Section
 	let shown: Device
-	let showsRail: Bool
-	let showsWikipedia: Bool
-	let art: Namespace.ID
-	let scroll: DevicePageScroll
-	let finish: Finish?
-	@Binding var picksFinish: Bool
 
 	var body: some View {
 		switch section.id {
-			case "top":
-				DevicePageHeader(
-					shown: shown,
-					showsRail: showsRail,
-					art: art,
-					scroll: scroll,
-					finish: finish,
-					picksFinish: $picksFinish
-				)
 			case "whatChanged":
 				titled {
 					VStack(alignment: .leading, spacing: 14) {
@@ -255,14 +239,77 @@ private struct DevicePageSection: View {
 				}
 			case "wallpapers":
 				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
-					.devicePageColumn(alignment: .leading, showsRail: showsRail)
+					.devicePageColumn(alignment: .leading)
 			case "model":
 				ModelViewerCard(device: shown)
 					.id(shown.id)
-					.devicePageColumn(alignment: .leading, showsRail: showsRail)
+					.devicePageColumn(alignment: .leading)
 			case "about":
 				titled {
-					DevicePageAbout(shown: shown, showsWikipedia: showsWikipedia)
+					DevicePageAbout(shown: shown)
+				}
+			case "design":
+				titled {
+					let allRows = catalogue.rows(for: shown)
+					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
+					let sectionRows = allRows.filter { $0.property.section == "design" }
+					let hasDims = shown.specs["height"]?.value.number != nil && shown.specs["width"]?.value.number != nil
+					let showsDiagramHere = !hasDedicatedPortsSection && (!shown.buttonItems.isEmpty || !shown.portItems.isEmpty)
+					VStack(alignment: .leading, spacing: 18) {
+						if hasDims {
+							DeviceDimensionsGraphic(device: shown)
+						}
+						if showsDiagramHere {
+							DeviceHardwareDiagram(device: shown)
+						}
+						let excluded = Set((hasDims ? ["height", "width", "depth", "heightClosed", "widthClosed", "depthClosed"] : [])
+							+ (showsDiagramHere ? ["buttons", "controls"] : []))
+						SpecRows(
+							rows: sectionRows.filter { !excluded.contains($0.property.key) },
+							collapsesAdvanced: true,
+							collapsesWhenAllHidden: true
+						)
+					}
+				}
+			case "cameras":
+				titled {
+					let sectionRows = catalogue.rows(for: shown).filter { $0.property.section == "cameras" }
+					VStack(alignment: .leading, spacing: 18) {
+						if !shown.cameras.isEmpty {
+							DeviceCameraVisualiser(device: shown)
+						}
+						SpecRows(
+							rows: sectionRows.filter { !$0.id.hasPrefix("camera.") },
+							collapsesAdvanced: true,
+							collapsesWhenAllHidden: true
+						)
+					}
+				}
+			case "connectivity", "ports":
+				titled {
+					let allRows = catalogue.rows(for: shown)
+					let hasDedicatedPortsSection = allRows.contains { $0.property.section == "ports" && !SpecVisibility.isAlwaysHidden($0.property) }
+					let showsPortsHere = section.id == "ports" || (!hasDedicatedPortsSection && section.id == "connectivity")
+					let hasThunderbolt = (shown.specs["thunderboltPorts"]?.value.number ?? 0) > 0
+					let hasNonThunderboltUSB = (shown.specs["usbCPorts"]?.value.number ?? 0) > 0 || (shown.specs["usbAPorts"]?.value.number ?? 0) > 0
+					let excludedKeys = Set(showsPortsHere
+						? [
+							"port", "chargingPort", "thunderboltPorts", "thunderboltVersion",
+							"usbCPorts", "usbAPorts", "hdmi", "hdmiVersion", "hdmiMax",
+							"sdCard", "magSafePort", "headphoneJack", "ethernet",
+						]
+						: []).union(hasThunderbolt && !hasNonThunderboltUSB ? ["usbSpeed"] : [])
+					let sectionRows = allRows.filter { $0.property.section == section.id }
+					VStack(alignment: .leading, spacing: 18) {
+						if section.id == "ports", !shown.portItems.isEmpty {
+							DeviceHardwareDiagram(device: shown)
+						}
+						SpecRows(
+							rows: sectionRows.filter { !excludedKeys.contains($0.property.key) },
+							collapsesAdvanced: true,
+							collapsesWhenAllHidden: true
+						)
+					}
 				}
 			default:
 				titled {
@@ -282,7 +329,7 @@ private struct DevicePageSection: View {
 				.accessibilityAddTraits(.isHeader)
 			content()
 		}
-		.devicePageColumn(alignment: .leading, showsRail: showsRail)
+		.devicePageColumn(alignment: .leading)
 	}
 }
 
@@ -292,7 +339,6 @@ private struct DevicePageHeader: View {
 
 	@Environment(\.catalogue) private var catalogue
 	let shown: Device
-	let showsRail: Bool
 	let art: Namespace.ID
 	let scroll: DevicePageScroll
 	let finish: Finish?
@@ -302,7 +348,7 @@ private struct DevicePageHeader: View {
 		VStack(spacing: 20) {
 			let hasChoice = shown.finishes.count > 1
 			DetailHeader(
-				hasRail: showsRail,
+				hasRail: true,
 				title: shown.name,
 				finishes: shown.finishes.map(\.name),
 				bottomChanged: { [scroll] in scroll.whiteBottom = $0 },
@@ -329,21 +375,20 @@ private struct DevicePageHeader: View {
 			}
 			// The status tag opens their history, so these dates and the service status don't repeat here.
 			SpecRows(rows: catalogue.rows(for: shown).filter { $0.property.section == "overview" && !Self.statusHistoryKeys.contains($0.property.key) })
-				.devicePageColumn(alignment: .center, showsRail: showsRail)
+				.devicePageColumn(alignment: .center)
 		}
 	}
 }
 
 private struct DevicePageAbout: View {
 	let shown: Device
-	let showsWikipedia: Bool
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 16) {
 			if let notes = shown.notes {
 				Text(notes).fontDesign(.serif)
 			}
-			if showsWikipedia, let wikipedia = shown.wikipedia {
+			if let wikipedia = shown.wikipedia {
 				Text(wikipedia.text)
 					.fontDesign(.serif)
 					.lineSpacing(4)
@@ -443,10 +488,10 @@ private struct DevicePageToolbar: ToolbarContent {
 }
 
 private extension View {
-	func devicePageColumn(alignment: Alignment, showsRail: Bool) -> some View {
+	func devicePageColumn(alignment: Alignment) -> some View {
 		frame(maxWidth: 680, alignment: alignment)
 			.padding(.leading, 20)
-			.padding(.trailing, showsRail ? 50 : 20)
+			.padding(.trailing, 50)
 			.frame(maxWidth: .infinity)
 	}
 }
@@ -456,7 +501,21 @@ private extension View {
 @MainActor @Observable private final class DevicePageScroll {
 	var section: String?
 	/// Where the white showcase ends, in `DeviceView.pageSpace`.
-	var whiteBottom: CGFloat = 400
+	var whiteBottom: CGFloat = 400 { didSet { countRailOnWhite() } }
+	/// Where the rail's first button starts, in `DeviceView.pageSpace`.
+	@ObservationIgnored var railTop: CGFloat = 0 { didSet { countRailOnWhite() } }
+	/// How many of the rail's buttons are over the white. It changes far less often than `whiteBottom`, so the rail follows this.
+	private(set) var railOnWhite = DevicePageScroll.railButtons(above: 400, from: 0)
+
+	private func countRailOnWhite() {
+		let count = Self.railButtons(above: whiteBottom, from: railTop)
+		if count != railOnWhite { railOnWhite = count }
+	}
+
+	/// The buttons whose middles are above `bottom`, in a rail that starts at `top`.
+	private static func railButtons(above bottom: CGFloat, from top: CGFloat) -> Int {
+		max(0, Int(((bottom - top) / RailButton.height - 0.5).rounded(.up)))
+	}
 }
 
 private struct DevicePageRail: View {
@@ -466,7 +525,14 @@ private struct DevicePageRail: View {
 	let jump: (String) -> Void
 
 	var body: some View {
-		SectionRail(page: page, sections: sections, current: scroll.section, whiteBottom: scroll.whiteBottom, jump: jump)
+		SectionRail(
+			page: page,
+			sections: sections,
+			current: scroll.section,
+			onWhite: scroll.railOnWhite,
+			topChanged: { [scroll] in scroll.railTop = $0 },
+			jump: jump
+		)
 	}
 }
 

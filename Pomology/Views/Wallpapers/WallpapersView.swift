@@ -52,30 +52,31 @@ private struct WallpapersScrollContent: View {
 
 	var body: some View {
 		ScrollView {
-			LazyVStack(alignment: .leading, spacing: 28) {
+			// Headers and grids are direct children, so a grid further down isn't built until it's scrolled to.
+			LazyVStack(alignment: .leading, spacing: 0) {
 				filterBar
 
 				ForEach(collections) { collection in
-					VStack(alignment: .leading, spacing: 12) {
-						HStack(alignment: .firstTextBaseline) {
-							Label(collection.title, systemImage: collection.group.symbol)
-								.font(.title2.bold())
-								.accessibilityAddTraits(.isHeader)
-							Spacer()
-							Text("\(collection.wallpapers.count)")
-								.font(.subheadline)
-								.foregroundStyle(.secondary)
-								.monospacedDigit()
-						}
+					HStack(alignment: .firstTextBaseline) {
+						Label(collection.title, systemImage: collection.group.symbol)
+							.font(.title2.bold())
+							.accessibilityAddTraits(.isHeader)
+						Spacer()
+						Text("\(collection.wallpapers.count)")
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.monospacedDigit()
+					}
+					.padding(.top, 28)
 
-						LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 16)], spacing: 18) {
-							ForEach(collection.wallpapers) { wallpaper in
-								WallpaperCard(wallpaper: wallpaper, subtitle: subtitle(for: wallpaper)) {
-									selected = wallpaper
-								}
+					LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 16)], spacing: 18) {
+						ForEach(collection.wallpapers) { wallpaper in
+							WallpaperCard(wallpaper: wallpaper, subtitle: subtitle(for: wallpaper)) {
+								selected = wallpaper
 							}
 						}
 					}
+					.padding(.top, 12)
 				}
 
 				if showsFooter {
@@ -83,7 +84,7 @@ private struct WallpapersScrollContent: View {
 						.font(.footnote)
 						.foregroundStyle(.secondary)
 						.frame(maxWidth: .infinity)
-						.padding(.top, 8)
+						.padding(.top, 36)
 				}
 			}
 			.padding(.horizontal, 20)

@@ -139,6 +139,18 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"macrumors-discontinued-2025": {
+			"title": "Apple Discontinues These Three Apple Watch Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/09/09/apple-discontinues-these-apple-watch-models/",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Watch7,8.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -180,6 +192,20 @@
 				{
 					"source": "apple-announcement",
 					"quote": "with availability beginning Friday, 20 September"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "macrumors-discontinued-2025",
+					"quote": "Apple Watch SE 2, Apple Watch Series 10, and Apple Watch Ultra 2 are no longer available"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2025-09-09\""
 				}
 			]
 		},

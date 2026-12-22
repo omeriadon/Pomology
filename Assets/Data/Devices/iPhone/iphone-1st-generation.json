@@ -34,7 +34,7 @@
 			"title": "Identify your iPhone model",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108044",
-			"checked": "2026-12-17"
+			"checked": "2026-12-22"
 		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -227,7 +227,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 10.59, 0.08, 9.55, 0.23, 8.53, 0.26, 7.45, 0.5, 6.41, 0.93, 5.43, 1.47, 4.49, 2.1, 3.63, 2.82, 2.82, 3.63, 2.1, 4.49, 1.47, 5.43, 0.93, 6.41, 0.5, 7.45, 0.26, 8.53, 0.23, 9.55, 0.08, 10.59, 0.0],
+			"value": [
+				0,
+				10.59,
+				0.08,
+				9.55,
+				0.23,
+				8.53,
+				0.26,
+				7.45,
+				0.5,
+				6.41,
+				0.93,
+				5.43,
+				1.47,
+				4.49,
+				2.1,
+				3.63,
+				2.82,
+				2.82,
+				3.63,
+				2.1,
+				4.49,
+				1.47,
+				5.43,
+				0.93,
+				6.41,
+				0.5,
+				7.45,
+				0.26,
+				8.53,
+				0.23,
+				9.55,
+				0.08,
+				10.59,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2015",
@@ -289,13 +324,14 @@
 		"storage": {
 			"value": [
 				4,
-				8
+				8,
+				16
 			],
-			"note": "Apple's identify page also lists a 16GB model, so the tech specs page and identify page disagree.",
+			"note": "Every capacity Apple's identify page lists, including ones added or dropped after launch. AppleDB lists them too.",
 			"evidence": [
 				{
-					"source": "apple-spec-1st",
-					"quote": "4GB or 8GB flash drive"
+					"source": "apple-identify",
+					"quote": "Capacity: 4 GB, 8 GB, 16 GB The model number on the back case is A1203."
 				}
 			]
 		},
@@ -391,6 +427,16 @@
 				}
 			]
 		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
+				}
+			]
+		},
 		"batteryCapacity": {
 			"value": 1400,
 			"note": "Apple doesn't publish it.",
@@ -426,7 +472,7 @@
 			]
 		},
 		"bluetooth": {
-			"value": 2.0,
+			"value": 2,
 			"evidence": [
 				{
 					"source": "apple-spec-1st",
@@ -598,7 +644,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Top Button"
 			],
 			"evidence": [
 				{
@@ -608,6 +656,10 @@
 				{
 					"source": "engadget-review",
 					"quote": "a ringer on / off switch"
+				},
+				{
+					"source": "wiki-1st",
+					"quote": "a power and sleep button, a volume up and volume down button"
 				}
 			]
 		},

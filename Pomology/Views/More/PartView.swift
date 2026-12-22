@@ -190,7 +190,8 @@ private struct PartDetailsSection: View {
 	private func rows(_ specs: [String: Spec], prefix: String) -> [SpecRow] {
 		catalogue.properties.compactMap { property in
 			specs[property.key].map { spec in
-				SpecRow(id: "\(prefix).\(property.key)", label: property.label, group: nil, property: property, spec: spec, source: spec.evidence?.first.flatMap { part.sources[$0.source] })
+				let label = property.key == "displayRefreshRate" ? "ProMotion" : property.label
+				return SpecRow(id: "\(prefix).\(property.key)", label: label, group: nil, property: property, spec: spec, source: spec.evidence?.first.flatMap { part.sources[$0.source] })
 			}
 		}
 	}

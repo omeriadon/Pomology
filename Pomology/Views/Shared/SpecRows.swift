@@ -13,23 +13,27 @@ struct SpecRows: View {
 	/// Collapses every row behind the button even when none are visible by default.
 	var collapsesWhenAllHidden = false
 
+	private var eligibleRows: [SpecRow] {
+		rows.filter { !SpecVisibility.isAlwaysHidden($0.property) }
+	}
+
 	private var defaultVisibleRows: [SpecRow] {
-		let preferred = rows.filter { specVisibility.isVisible($0.property) }
+		let preferred = eligibleRows.filter { specVisibility.isVisible($0.property) }
 		if !preferred.isEmpty || collapsesWhenAllHidden || !collapsesAdvanced {
 			return preferred
 		}
 		// Parts pages often have only advanced specs, so keep non-hidden ones shown rather than opening empty.
-		return rows.filter { !specVisibility.hiddenSpecs.contains($0.property.key) }
+		return eligibleRows.filter { !specVisibility.isExplicitlyHidden($0.property) }
 	}
 
 	private var hiddenCount: Int {
 		guard collapsesAdvanced else { return 0 }
-		return rows.count - defaultVisibleRows.count
+		return eligibleRows.count - defaultVisibleRows.count
 	}
 
 	var body: some View {
 		let hidden = hiddenCount
-		let shown = (hidden > 0 && !isExpanded) ? defaultVisibleRows : rows
+		let shown = (hidden > 0 && !isExpanded) ? defaultVisibleRows : eligibleRows
 		let groups = shown.reduce(into: [String?]()) { if !$0.contains($1.group) { $0.append($1.group) } }
 		if !shown.isEmpty || hidden > 0 {
 			VStack(alignment: .leading, spacing: 18) {
@@ -64,7 +68,7 @@ struct SpecRowView: View {
 
 	var body: some View {
 		HStack(alignment: .firstTextBaseline, spacing: 16) {
-			Text(row.label).foregroundStyle(.secondary)
+			rowLabel
 			Spacer(minLength: 0)
 			value.multilineTextAlignment(.trailing)
 		}
@@ -77,13 +81,45 @@ struct SpecRowView: View {
 		}
 	}
 
+	@ViewBuilder private var rowLabel: some View {
+		switch row.property.key {
+			case "spatialVideo":
+				Label(row.label, systemImage: "spatial.capture")
+					.foregroundStyle(.secondary)
+			case "satellite":
+				Label { Text(row.label) } icon: { Image("satellite").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			case "wirelessCharging", "chargingCaseQi":
+				Label { Text(row.label) } icon: { Image("wirelesscharging").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			case "magSafe", "chargingCaseMagSafe":
+				Label { Text(row.label) } icon: { Image("magsafe.charger").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			case "bluetooth", "airtagBluetooth":
+				Label { Text(row.label) } icon: { Image("bluetooth").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			case "airtagNFC":
+				Label { Text(row.label) } icon: { Image("nfc.app").imageScale(.small) }
+					.foregroundStyle(.secondary)
+			default:
+				Text(row.label).foregroundStyle(.secondary)
+		}
+	}
+
 	/// The pages this value leads to: parts, or an operating system.
 	private var links: [(name: String, route: Route)] {
 		if ["launchOS", "latestOS"].contains(row.property.key), let text = row.value.string, let system = catalogue.system(named: text) {
 			return [(text, .system(system.id))]
 		}
 		guard row.property.type == .link || row.property.type == .links else { return [] }
-		return row.value.strings.compactMap { catalogue.parts[$0] }.map { ($0.name, .part($0.id)) }
+		let variantID = row.spec?.variant
+		return row.value.strings.enumerated().compactMap { index, id in
+			guard let part = catalogue.parts[id] else { return nil }
+			if index == 0, let variantID, let variant = part.variants?.first(where: { $0.id == variantID }) {
+				return ("\(part.name) (\(variant.name))", .part(part.id))
+			}
+			return (part.name, .part(part.id))
+		}
 	}
 
 	@ViewBuilder private var value: some View {

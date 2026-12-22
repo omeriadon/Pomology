@@ -76,9 +76,54 @@ final class PushManager {
 
 	var selectedTopics: [String] {
 		var topics: [String] = []
-		if Defaults[.notifyEventConfirmed] { topics.append("event.confirmed") }
-		if Defaults[.notifyEventReminders] { topics.append("event.reminder") }
-		if Defaults[.notifyEventLive] { topics.append("event.live") }
+
+		if Defaults[.notifyLeadershipChanges] {
+			topics.append("leadership.changes")
+		}
+
+		let eventOffsets = Defaults[.notifyEventReminderOffsets]
+		if !eventOffsets.isEmpty {
+			topics.append("event.confirmed")
+			topics.append("event.reminder")
+			for offset in EventReminderOffset.allCases where eventOffsets.contains(offset) {
+				topics.append("event.reminder.\(offset.rawValue)")
+			}
+			if eventOffsets.contains(.atStart) {
+				topics.append("event.live")
+			}
+		}
+
+		let pressOffsets = Defaults[.notifyPressReleaseOffsets]
+		if !pressOffsets.isEmpty {
+			topics.append("pressRelease.confirmed")
+			for offset in ReleaseReminderOffset.allCases where pressOffsets.contains(offset) {
+				topics.append("pressRelease.\(offset.rawValue)")
+			}
+		}
+
+		let availabilityOffsets = Defaults[.notifyAvailabilityOffsets]
+		for offset in ReleaseReminderOffset.allCases where availabilityOffsets.contains(offset) {
+			topics.append("availability.\(offset.rawValue)")
+		}
+
+		let osLevels = Defaults[.notifyOSLevels]
+		for platform in BetaTimeline.Platform.allCases {
+			let level = osLevels[platform.rawValue] ?? .off
+			switch level {
+				case .off:
+					break
+				case .publicOnly:
+					topics.append("os.\(platform.rawValue).public")
+				case .publicBeta:
+					topics.append("os.\(platform.rawValue).public")
+					topics.append("os.\(platform.rawValue).publicBeta")
+				case .developerBeta:
+					topics.append("os.\(platform.rawValue).public")
+					topics.append("os.\(platform.rawValue).publicBeta")
+					topics.append("os.\(platform.rawValue).developerBeta")
+			}
+		}
+
 		return topics
 	}
 

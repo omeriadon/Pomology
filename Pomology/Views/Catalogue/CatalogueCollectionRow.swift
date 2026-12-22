@@ -1,29 +1,86 @@
 import SwiftUI
 
-/// Collections under one heading, such as Devices.
-struct CatalogueGroup: Identifiable {
+/// One row in Downloads: a single collection, or linked collections toggled together (such as Hardware).
+struct CatalogueDownloadItem: Identifiable, Hashable {
+	let id: String
 	let title: String
-	let collections: [RemoteCatalogue.Collection]
+	let symbol: String
+	let collectionIDs: Set<String>
+	let estimatedBytes: Int64
 
-	var id: String { title }
-
-	/// In the order the server lists them.
-	static func groups(of collections: [RemoteCatalogue.Collection]) -> [CatalogueGroup] {
-		var order: [String] = []
-		var byGroup: [String: [RemoteCatalogue.Collection]] = [:]
-		for collection in collections {
-			if byGroup[collection.group] == nil {
-				order.append(collection.group)
-			}
-			byGroup[collection.group, default: []].append(collection)
-		}
-		return order.map { CatalogueGroup(title: $0, collections: byGroup[$0] ?? []) }
+	func onDevice(in usage: [String: Int64]) -> Int64? {
+		let total = collectionIDs.reduce(Int64(0)) { $0 + (usage[$1] ?? 0) }
+		return total > 0 ? total : nil
 	}
 }
 
-/// One collection: whether it's downloaded and how big it is.
+/// A section of download rows. Only Wallpapers carries a heading; Hardware & Software and everything else are unlabelled.
+struct CatalogueGroup: Identifiable {
+	let id: String
+	let title: String?
+	let items: [CatalogueDownloadItem]
+
+	/// Collections bundled into another row when an older manifest still lists them separately.
+	nonisolated static let linkedIDs: [String: [String]] = [
+		"devices": ["accessories", "components", "bands"],
+		"systems": ["betas"],
+	]
+
+	private static let titleOverrides: [String: String] = [
+		"devices": "Hardware",
+		"systems": "Software",
+	]
+
+	private static let primaryOrder = ["devices", "systems"]
+
+	/// Groups collections into Hardware & Software, everything else, and Wallpapers.
+	static func groups(of collections: [RemoteCatalogue.Collection]) -> [CatalogueGroup] {
+		let byID = Dictionary(collections.map { ($0.id, $0) }) { first, _ in first }
+		let absorbed = Set(linkedIDs.flatMap { parent, children in
+			byID[parent] != nil ? children : []
+		})
+
+		var primary: [CatalogueDownloadItem] = []
+		var other: [CatalogueDownloadItem] = []
+		var wallpapers: [CatalogueDownloadItem] = []
+
+		for collection in collections where !absorbed.contains(collection.id) {
+			let linked = (linkedIDs[collection.id] ?? []).compactMap { byID[$0] }
+			let bundled = [collection] + linked
+			let item = CatalogueDownloadItem(
+				id: collection.id,
+				title: titleOverrides[collection.id] ?? collection.title,
+				symbol: collection.symbol,
+				collectionIDs: Set(bundled.map(\.id)),
+				estimatedBytes: bundled.reduce(Int64(0)) {
+					$0 + Int64($1.data.bytes + $1.photos.bytes + ($1.models?.bytes ?? 0))
+				}
+			)
+
+			if primaryOrder.contains(collection.id) {
+				primary.append(item)
+			} else if collection.group == "Wallpapers" {
+				wallpapers.append(item)
+			} else {
+				other.append(item)
+			}
+		}
+
+		primary.sort {
+			(primaryOrder.firstIndex(of: $0.id) ?? .max) < (primaryOrder.firstIndex(of: $1.id) ?? .max)
+		}
+
+		return [
+			CatalogueGroup(id: "primary", title: nil, items: primary),
+			CatalogueGroup(id: "other", title: nil, items: other),
+			CatalogueGroup(id: "wallpapers", title: "Wallpapers", items: wallpapers),
+		].filter { !$0.items.isEmpty }
+	}
+}
+
+/// One download row: whether it's downloaded and how big it is.
 struct CatalogueCollectionRow: View {
-	let collection: RemoteCatalogue.Collection
+	let item: CatalogueDownloadItem
 	@Binding var isDownloaded: Bool
 	/// What it takes on this device, shown in Downloads once it's there.
 	let onDevice: Int64?
@@ -50,7 +107,7 @@ struct CatalogueCollectionRow: View {
 				.animation(.easeInOut(duration: 0.2), value: isDownloaded)
 				.accessibilityHidden(true)
 				VStack(alignment: .leading, spacing: 1) {
-					Text(collection.title)
+					Text(item.title)
 					Text(detail)
 						.font(.caption)
 						.foregroundStyle(.secondary)
@@ -59,18 +116,13 @@ struct CatalogueCollectionRow: View {
 			}
 		}
 		.toggleAccent()
-		.accessibilityLabel(collection.title)
+		.accessibilityLabel(item.title)
 		.accessibilityValue(isDownloaded ? "Downloaded" : "Not downloaded")
 		.accessibilityHint(detail)
 	}
 
 	@ViewBuilder private var icon: some View {
-		switch collection.id {
-			case "bands":
-				Image(Part.Kind.bandPicture)
-					.resizable()
-					.scaledToFit()
-					.frame(width: 20, height: 20)
+		switch item.id {
 			case "models":
 				Image("spatial")
 			case "systems":
@@ -79,7 +131,7 @@ struct CatalogueCollectionRow: View {
 				let major = min(max(ProcessInfo.processInfo.operatingSystemVersion.majorVersion, 1), 50)
 				Image(systemName: "\(major).square")
 			default:
-				Image(systemName: collection.symbol)
+				Image(systemName: item.symbol)
 		}
 	}
 
@@ -87,7 +139,7 @@ struct CatalogueCollectionRow: View {
 		if let onDevice, onDevice > 0 {
 			return onDevice.formattedSize
 		}
-		return Int64(collection.data.bytes + collection.photos.bytes + (collection.models?.bytes ?? 0)).formattedSize
+		return item.estimatedBytes.formattedSize
 	}
 }
 

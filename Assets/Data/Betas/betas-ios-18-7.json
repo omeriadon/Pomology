@@ -22,6 +22,46 @@
 			]
 		},
 		{
+			"stage": "release",
+			"build": "22H20",
+			"date": "2025-09-16",
+			"note": "Apple released it on 15 September in the US, which was 16 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22h20",
+					"quote": "22H20"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 18.7"
+				},
+				{
+					"source": "security-releases",
+					"quote": "15 Sep 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22H31",
+			"date": "2025-09-30",
+			"note": "18.7.1. Apple released it on 29 September in the US, which was 30 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22h31",
+					"quote": "22H31"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 18.7.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Sep 2025"
+				}
+			]
+		},
+		{
 			"stage": "releaseCandidate",
 			"date": "2025-10-28",
 			"build": "22H123",
@@ -308,6 +348,29 @@
 					"quote": "9 November 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "22H401",
+			"date": "2026-12-22",
+			"note": "18.7.13. Apple lists it on 21 December in the US, at 10 am Pacific, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r18-7-13",
+					"quote": "iOS 18.7.13 (22H401)"
+				},
+				{
+					"source": "r18-7-13",
+					"quote": "December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r18-7-13-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -322,6 +385,36 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPhone/18.x",
 			"checked": "2026-12-18"
+		},
+		"r18-7-13": {
+			"title": "iOS 18.7.13 (22H401)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261221c/",
+			"checked": "2026-12-22"
+		},
+		"r18-7-13-security": {
+			"title": "About the security content of iOS 18.7.13 and iPadOS 18.7.13",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150283",
+			"checked": "2026-12-22"
+		},
+		"adb-22h20": {
+			"title": "iOS 18.7",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;22H20.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-22h31": {
+			"title": "iOS 18.7.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;22H31.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

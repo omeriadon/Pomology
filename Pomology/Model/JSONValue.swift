@@ -13,12 +13,13 @@ nonisolated enum JSONValue: Decodable, Hashable, Sendable {
 		let container = try decoder.singleValueContainer()
 		if container.decodeNil() {
 			self = .null
-		} else if let value = try? container.decode(Bool.self) {
-			self = .bool(value)
+		} else if let value = try? container.decode(String.self) {
+			// Most values are strings, and each wrong guess throws, so this goes first.
+			self = .string(value)
 		} else if let value = try? container.decode(Double.self) {
 			self = .number(value)
-		} else if let value = try? container.decode(String.self) {
-			self = .string(value)
+		} else if let value = try? container.decode(Bool.self) {
+			self = .bool(value)
 		} else if let value = try? container.decode([JSONValue].self) {
 			self = .array(value)
 		} else {

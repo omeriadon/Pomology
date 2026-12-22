@@ -8,6 +8,57 @@
 	"builds": [
 		{
 			"stage": "developerBeta",
+			"number": 1,
+			"build": "22B5007p",
+			"date": "2024-07-30",
+			"note": "Apple released it on 29 July in the US, which was 30 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b5007p",
+					"quote": "22B5007p"
+				},
+				{
+					"source": "adb-22b5007p",
+					"quote": "2024-07-29"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 2,
+			"build": "22B5023e",
+			"date": "2024-08-13",
+			"note": "Apple released it on 12 August in the US, which was 13 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b5023e",
+					"quote": "22B5023e"
+				},
+				{
+					"source": "adb-22b5023e",
+					"quote": "2024-08-12"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
+			"number": 3,
+			"build": "22B5034e",
+			"date": "2024-08-29",
+			"note": "Apple released it on 28 August in the US, which was 29 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b5034e",
+					"quote": "22B5034e"
+				},
+				{
+					"source": "adb-22b5034e",
+					"quote": "2024-08-28"
+				}
+			]
+		},
+		{
+			"stage": "developerBeta",
 			"number": 4,
 			"date": "2024-09-17",
 			"build": "22B5045g",
@@ -69,6 +120,62 @@
 					"quote": "14 October 2024"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "22B82",
+			"date": "2024-10-22",
+			"note": "Apple released it on 21 October in the US, which was 22 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b82",
+					"quote": "22B82"
+				},
+				{
+					"source": "adb-22b82",
+					"quote": "2024-10-21"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22B83",
+			"date": "2024-10-29",
+			"note": "Apple released it on 28 October in the US, which was 29 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b83",
+					"quote": "22B83"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 18.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "28 Oct 2024"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22B91",
+			"date": "2024-11-20",
+			"note": "18.1.1. Apple released it on 19 November in the US, which was 20 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22b91",
+					"quote": "22B91"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 18.1.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "19 Nov 2024"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -77,6 +184,48 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/iPad/18.x",
 			"checked": "2026-12-18"
+		},
+		"adb-22b5007p": {
+			"title": "iPadOS 18.1 beta",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B5007p.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22b5023e": {
+			"title": "iPadOS 18.1 beta 2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B5023e.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22b5034e": {
+			"title": "iPadOS 18.1 beta 3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B5034e.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22b82": {
+			"title": "iPadOS 18.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B82.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22b83": {
+			"title": "iPadOS 18.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B83.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-22b91": {
+			"title": "iPadOS 18.1.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22B91.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

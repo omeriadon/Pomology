@@ -271,7 +271,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 10.15, 0.03, 9.15, 0.17, 8.17, 0.39, 7.19, 0.71, 6.24, 1.1, 5.31, 1.61, 4.44, 2.22, 3.64, 2.88, 2.88, 3.64, 2.22, 4.44, 1.61, 5.31, 1.1, 6.24, 0.71, 7.19, 0.39, 8.17, 0.17, 9.15, 0.03, 10.15, 0.0],
+			"value": [
+				0,
+				10.15,
+				0.03,
+				9.15,
+				0.17,
+				8.17,
+				0.39,
+				7.19,
+				0.71,
+				6.24,
+				1.1,
+				5.31,
+				1.61,
+				4.44,
+				2.22,
+				3.64,
+				2.88,
+				2.88,
+				3.64,
+				2.22,
+				4.44,
+				1.61,
+				5.31,
+				1.1,
+				6.24,
+				0.71,
+				7.19,
+				0.39,
+				8.17,
+				0.17,
+				9.15,
+				0.03,
+				10.15,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -335,6 +370,27 @@
 				}
 			]
 		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Home"
+				}
+			]
+		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -389,7 +445,9 @@
 			]
 		},
 		"modem": {
-			"value": ["qualcomm-mdm9625"],
+			"value": [
+				"qualcomm-mdm9625"
+			],
 			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
 			"evidence": [
 				{
@@ -900,7 +958,7 @@
 					]
 				},
 				"screenCornerRadius": {
-					"value": 0.0,
+					"value": 0,
 					"evidence": [
 						{
 							"source": "screen-specs",

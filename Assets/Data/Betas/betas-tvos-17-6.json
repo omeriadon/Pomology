@@ -69,6 +69,62 @@
 					"quote": "16 July 2024"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "21M71",
+			"date": "2024-07-24",
+			"note": "Apple released it on 23 July in the US, which was 24 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21m71-rc",
+					"quote": "21M71"
+				},
+				{
+					"source": "adb-21m71-rc",
+					"quote": "2024-07-23"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21M71",
+			"date": "2024-07-30",
+			"note": "Apple released it on 29 July in the US, which was 30 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21m71",
+					"quote": "21M71"
+				},
+				{
+					"source": "security-releases",
+					"quote": "tvOS 17.6"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Jul 2024"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21M80",
+			"date": "2024-08-20",
+			"note": "17.6.1. Apple released it on 19 August in the US, which was 20 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21m80",
+					"quote": "21M80"
+				},
+				{
+					"source": "security-releases",
+					"quote": "tvOS 17.6.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "19 Aug 2024"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -77,6 +133,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Apple_TV/17.x",
 			"checked": "2026-12-18"
+		},
+		"adb-21m71-rc": {
+			"title": "tvOS 17.6 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/tvOS;21M71-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21m71": {
+			"title": "tvOS 17.6",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/tvOS;21M71.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-21m80": {
+			"title": "tvOS 17.6.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/tvOS;21M80.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

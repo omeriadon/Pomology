@@ -243,13 +243,17 @@
 		},
 		"buttons": {
 			"value": [
-				"Digital Crown"
+				"Digital Crown",
+				"Side Button"
 			],
-			"note": "Apple's page names only the Digital Crown. The side button isn't named there.",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Digital Crown"
+				},
+				{
+					"source": "apple-newsroom-2014",
+					"quote": "Pressing the side button brings up Friends"
 				}
 			]
 		},
@@ -628,11 +632,11 @@
 				},
 				"displayArea": {
 					"value": 740,
-					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 312 by 390 display in the same size case.",
+					"note": "Calculated from the display active area in Apple's dimensional drawing, 24.34 by 30.42 mm. It matches the figure Apple lists for Series 3 (42mm).",
 					"evidence": [
 						{
-							"source": "apple-specs-s3",
-							"quote": "740 sq mm display area"
+							"source": "apple-guidelines-2020",
+							"quote": "40.116 Apple Watch (1st generation) & Apple Watch Series 1, 42 mm"
 						}
 					]
 				},
@@ -657,7 +661,10 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [312, 390],
+					"value": [
+						312,
+						390
+					],
 					"note": "Apple's tech specs page doesn't give it. EveryMac cites Apple's developer guidelines.",
 					"evidence": [
 						{

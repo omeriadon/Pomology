@@ -101,6 +101,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/kb/SP766",
 			"checked": "2026-12-20"
+		},
+		"apple-specs-series-3": {
+			"title": "Apple Watch Series 3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/111891",
+			"checked": "2026-12-17"
 		}
 	},
 	"whatChanged": [
@@ -561,10 +567,10 @@
 			"specs": {
 				"displayArea": {
 					"value": 740,
-					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 312 by 390 display in the same size case.",
+					"note": "Apple doesn't list one for Series 2. This is its figure for Series 3 (42mm), which has the same resolution and the same display in Apple's dimensional drawings.",
 					"evidence": [
 						{
-							"source": "apple-specs-s3",
+							"source": "apple-specs-series-3",
 							"quote": "740 sq mm display area"
 						}
 					]
@@ -580,7 +586,10 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [312, 390],
+					"value": [
+						312,
+						390
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",

@@ -34,6 +34,14 @@ enum AppBridge {
 	static func compare(_ devices: [Device]) {
 		browser?.compare(devices)
 	}
+
+	/// Opens the Search screen and runs a query right away, used by Spotlight and search intents.
+	static func search(_ query: String) {
+		guard let browser else { return }
+		browser.searchText = query
+		browser.searchSubmitRequests += 1
+		browser.open(DeepLink.search, in: .bundled)
+	}
 }
 
 /// Puts the catalogue in Spotlight, so Siri can find devices, chips, parts, systems, events and betas by what they are.

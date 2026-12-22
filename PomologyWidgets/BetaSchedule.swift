@@ -1,6 +1,6 @@
 import Foundation
 
-/// One platform's newest beta and the one after it.
+/// Where one update of one platform is up to, and the build after that.
 nonisolated struct BetaStatus: Identifiable, Hashable, Sendable {
 	enum Next: Hashable, Sendable {
 		/// Written into the catalogue, so it's a prediction someone made.
@@ -70,23 +70,54 @@ nonisolated struct BetaStatus: Identifiable, Hashable, Sendable {
 }
 
 nonisolated enum BetaSchedule {
-	/// The newest build of each platform, newest platform first when `byRecency`, otherwise in the catalogue's order.
-	static func statuses(from timelines: [BetaTimeline], byRecency: Bool = false, calendar: Calendar = .current) -> [BetaStatus] {
-		let statuses = BetaTimeline.Platform.allCases.compactMap { platform in
-			status(for: timelines.filter { $0.platform == platform }, calendar: calendar)
+	/// One status for each platform, in the catalogue's order.
+	/// A `version`, such as "27.4", shows that update on every platform that has it.
+	/// Without one, or when no platform has a build of it, each platform shows its latest update.
+	static func statuses(from timelines: [BetaTimeline], version: String? = nil, calendar: Calendar = .current) -> [BetaStatus] {
+		if let version {
+			let chosen = BetaTimeline.Platform.allCases.compactMap { platform in
+				timelines.first { $0.platform == platform && $0.versionID == version }.flatMap { status(for: $0, calendar: calendar) }
+			}
+			if !chosen.isEmpty { return chosen }
 		}
-		return byRecency ? statuses.sorted { $0.latestDate > $1.latestDate } : statuses
+		return BetaTimeline.Platform.allCases.compactMap { platform in
+			latest(of: timelines.filter { $0.platform == platform }).flatMap { status(for: $0, calendar: calendar) }
+		}
 	}
 
-	private static func status(for timelines: [BetaTimeline], calendar: Calendar) -> BetaStatus? {
-		// The update whose newest build is the newest. An older update that's still shipping point releases loses to a newer one.
-		let candidates = timelines.compactMap { timeline -> (timeline: BetaTimeline, build: BetaTimeline.Build, date: Date)? in
-			guard let build = timeline.builds.last(where: { !$0.isPredicted }), let date = EventDate(build.date, calendar: calendar)?.start else { return nil }
-			return (timeline, build, date)
+	/// The versions with a build that has come out on any platform, newest first, each with the platforms that have it.
+	static func versions(in timelines: [BetaTimeline]) -> [(id: String, name: String, platforms: [BetaTimeline.Platform])] {
+		let real = timelines.filter { !$0.isPredicted }
+		return Dictionary(grouping: real, by: \.versionID)
+			.values
+			.sorted { ($0[0].major, $0[0].minor) > ($1[0].major, $1[0].minor) }
+			.map { group in
+				(group[0].versionID, group[0].version, BetaTimeline.Platform.allCases.filter { platform in group.contains { $0.platform == platform } })
+			}
+	}
+
+	/// The systems to show when there isn't room for them all: betas in progress first, then the most recent.
+	static func prominent(_ statuses: [BetaStatus], limit: Int) -> [BetaStatus] {
+		Array(statuses.sorted { ($0.isRelease ? 0 : 1, $0.latestDate) > ($1.isRelease ? 0 : 1, $1.latestDate) }.prefix(limit))
+	}
+
+	/// One platform's newest update with a beta in progress, or its newest update when there's none.
+	/// An update is in progress when its newest real build is a beta or release candidate, unless a newer update has been released.
+	/// So a maintenance beta of an older version never beats a newer one.
+	private static func latest(of timelines: [BetaTimeline]) -> BetaTimeline? {
+		let real = timelines.filter { !$0.isPredicted }.sorted { ($0.major, $0.minor) < ($1.major, $1.minor) }
+		let released = real.last { timeline in timeline.builds.contains { !$0.isPredicted && $0.stage == .release } }
+		let inProgress = real.last { timeline in
+			guard timeline.latest?.stage != .release else { return false }
+			guard let released else { return true }
+			return (timeline.major, timeline.minor) >= (released.major, released.minor)
 		}
-		guard let newest = candidates.max(by: { ($0.date, $0.timeline.major, $0.timeline.minor) < ($1.date, $1.timeline.major, $1.timeline.minor) }) else { return nil }
-		let timeline = newest.timeline
-		let isRelease = newest.build.stage == .release
+		return inProgress ?? real.last
+	}
+
+	private static func status(for timeline: BetaTimeline, calendar: Calendar) -> BetaStatus? {
+		guard let build = timeline.builds.last(where: { !$0.isPredicted }), let date = EventDate(build.date, calendar: calendar)?.start else { return nil }
+		let isRelease = build.stage == .release
 
 		let realDates = timelineDates(timeline, calendar: calendar)
 		let betweenBuilds = zip(realDates, realDates.dropFirst()).map { calendar.dateComponents([.day], from: $0, to: $1).day ?? 0 }.filter { $0 > 0 }
@@ -97,18 +128,18 @@ nonisolated enum BetaSchedule {
 			if let predicted = timeline.builds.first(where: \.isPredicted) {
 				let parsed = EventDate(predicted.date, calendar: calendar)
 				next = .predicted(parsed?.isExact == true ? parsed?.start : nil, text: parsed?.expectedText(now: .now, calendar: calendar) ?? predicted.dateText)
-			} else if let estimate = calendar.date(byAdding: .day, value: median, to: newest.date) {
+			} else if let estimate = calendar.date(byAdding: .day, value: median, to: date) {
 				next = .estimated(estimate)
 			}
 		}
 		var gap = median
-		if case let .predicted(date?, _) = next { gap = max(1, calendar.dateComponents([.day], from: newest.date, to: date).day ?? median) }
+		if case let .predicted(date?, _) = next { gap = max(1, calendar.dateComponents([.day], from: date, to: date).day ?? median) }
 
 		return BetaStatus(
 			platform: timeline.platform,
 			title: timeline.title,
-			stage: stageText(newest.build),
-			latestDate: newest.date,
+			stage: stageText(build),
+			latestDate: date,
 			isRelease: isRelease,
 			next: next,
 			usualGap: gap
@@ -134,5 +165,12 @@ nonisolated enum BetaSchedule {
 			case .releaseCandidate: build.number.map { "RC \($0)" } ?? "RC"
 			case .release: "release"
 		}
+	}
+}
+
+nonisolated extension BetaTimeline {
+	/// Such as "27.4" or "28.0", the same for every platform. The widget's saved setting holds it, so it mustn't change.
+	var versionID: String {
+		"\(major).\(minor)"
 	}
 }

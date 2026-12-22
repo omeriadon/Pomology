@@ -204,7 +204,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 10.98, 0.02, 9.9, 0.14, 8.82, 0.34, 7.75, 0.64, 6.69, 1.05, 5.67, 1.57, 4.69, 2.21, 3.79, 2.96, 2.96, 3.79, 2.21, 4.69, 1.57, 5.67, 1.05, 6.69, 0.64, 7.75, 0.34, 8.82, 0.14, 9.9, 0.02, 10.98, 0.0],
+			"value": [
+				0,
+				10.98,
+				0.02,
+				9.9,
+				0.14,
+				8.82,
+				0.34,
+				7.75,
+				0.64,
+				6.69,
+				1.05,
+				5.67,
+				1.57,
+				4.69,
+				2.21,
+				3.79,
+				2.96,
+				2.96,
+				3.79,
+				2.21,
+				4.69,
+				1.57,
+				5.67,
+				1.05,
+				6.69,
+				0.64,
+				7.75,
+				0.34,
+				8.82,
+				0.14,
+				9.9,
+				0.02,
+				10.98,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -214,7 +249,7 @@
 			"note": "Measured from the outline in Apple's dimensional drawing, which is a vector drawing, and scaled from the body's published size. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The same method gives the corner points Apple prints for iPhone 12 mini, 12 and 12 Pro Max to about 0.01 mm."
 		},
 		"width": {
-			"value": 67.0,
+			"value": 67,
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -261,7 +296,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Side Button"
 			],
 			"evidence": [
 				{
@@ -271,6 +308,14 @@
 				{
 					"source": "apple-specs",
 					"quote": "Ring/silent"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "On/off-Sleep/wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -449,6 +494,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},

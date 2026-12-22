@@ -18,7 +18,7 @@ struct BetasView: View {
 			}
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.requiresCatalogue(["betas"], title: "Beta Timelines")
+		.requiresCatalogue(["systems"], title: "Beta Timelines")
 		.toolbarTitleView("Beta Timelines")
 	}
 }
@@ -183,6 +183,11 @@ private struct BetaTimelineCard: View {
 	let timeline: BetaTimeline
 
 	var body: some View {
+		// Formatting dates isn't free while scrolling, so the card and its spoken label share one go at it.
+		let status = timeline.status
+		let latest = timeline.latest
+		let latestText = latest.map(latestText)
+		let relative = latest?.relativeText
 		RouteLink(route: .betaTimeline(timeline.id)) {
 			HStack(alignment: .top, spacing: 14) {
 				BetaTimelineIcon(timeline: timeline, size: 52)
@@ -191,13 +196,13 @@ private struct BetaTimelineCard: View {
 						Text(timeline.title)
 							.font(.headline)
 						Spacer(minLength: 4)
-						BetaStatusBadge(status: timeline.status)
+						BetaStatusBadge(status: status)
 					}
-					if let latest = timeline.latest {
-						Text(latestText(latest))
+					if let latestText {
+						Text(latestText)
 							.font(.subheadline)
 							.foregroundStyle(.secondary)
-						if let relative = latest.relativeText {
+						if let relative {
 							Text(relative)
 								.font(.caption)
 								.foregroundStyle(.tertiary)
@@ -213,20 +218,11 @@ private struct BetaTimelineCard: View {
 			.contentShape(.rect(cornerRadius: 22, style: .continuous))
 		}
 		.accessibilityElement(children: .combine)
-		.accessibilityLabel(accessibilityText)
+		.accessibilityLabel([timeline.title, status.title, latestText, relative].compactMap(\.self).joined(separator: ", "))
 	}
 
 	private func latestText(_ latest: BetaTimeline.Build) -> String {
 		latest.isPredicted ? "\(latest.title) · Expected \(latest.dateText)" : "\(latest.title) · \(latest.dateText)"
-	}
-
-	private var accessibilityText: String {
-		var parts = [timeline.title, timeline.status.title]
-		if let latest = timeline.latest {
-			parts.append(latestText(latest))
-			if let relative = latest.relativeText { parts.append(relative) }
-		}
-		return parts.joined(separator: ", ")
 	}
 }
 

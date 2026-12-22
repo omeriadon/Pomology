@@ -55,6 +55,62 @@
 			]
 		},
 		{
+			"stage": "releaseCandidate",
+			"build": "22D60",
+			"date": "2025-01-22",
+			"note": "Apple released it on 21 January in the US, which was 22 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22d60",
+					"quote": "22D60"
+				},
+				{
+					"source": "adb-22d60",
+					"quote": "2025-01-21"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22D63",
+			"date": "2025-01-28",
+			"note": "Apple released it on 27 January in the US, which was 28 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22d63",
+					"quote": "22D63"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 18.3"
+				},
+				{
+					"source": "security-releases",
+					"quote": "27 Jan 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22D72",
+			"date": "2025-02-11",
+			"note": "18.3.1. Apple released it on 10 February in the US, which was 11 February in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22d72",
+					"quote": "22D72"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 18.3.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "10 Feb 2025"
+				}
+			]
+		},
+		{
 			"stage": "release",
 			"date": "2025-03-11",
 			"build": "22D2082",
@@ -83,6 +139,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPad/18.x",
 			"checked": "2026-12-18"
+		},
+		"adb-22d60": {
+			"title": "iPadOS 18.3 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22D60.json",
+			"checked": "2026-12-22"
+		},
+		"adb-22d63": {
+			"title": "iPadOS 18.3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22D63.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-22d72": {
+			"title": "iPadOS 18.3.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;22D72.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

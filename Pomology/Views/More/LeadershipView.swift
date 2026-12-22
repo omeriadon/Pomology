@@ -31,35 +31,40 @@ struct LeadershipView: View {
 	}
 
 	var body: some View {
-		ScrollView {
-			VStack(alignment: .leading, spacing: 24) {
-				if !catalogue.leaders.isEmpty {
-					Picker("View", selection: $mode) {
-						ForEach(Mode.allCases) { item in
-							Text(item.rawValue).tag(item)
+		// Searched once here, for both the results and the empty state.
+		let matches = filteredLeaders
+		Group {
+			if !trimmedQuery.isEmpty || mode == .people {
+				ScrollView {
+					VStack(alignment: .leading, spacing: 24) {
+						if !catalogue.leaders.isEmpty {
+							modePicker
+						}
+
+						if !trimmedQuery.isEmpty {
+							searchResults(matches)
+						} else {
+							peopleContent
 						}
 					}
-					.pickerStyle(.segmented)
-					.frame(maxWidth: 320)
-					.frame(maxWidth: .infinity)
-					.padding(.horizontal)
+					.padding(.vertical, 16)
 				}
-
-				if !trimmedQuery.isEmpty {
-					searchResults
-				} else if mode == .people {
-					peopleContent
-				} else {
-					LeadershipHierarchyView()
+				.scrollEdgeEffectStyle(.soft, for: .all)
+			} else {
+				VStack(spacing: 0) {
+					if !catalogue.leaders.isEmpty {
+						modePicker
+							.padding(.vertical, 12)
+					}
+					LeadershipDiagramView()
+						.frame(maxWidth: .infinity, maxHeight: .infinity)
 				}
 			}
-			.padding(.vertical, 16)
 		}
-		.scrollEdgeEffectStyle(.soft, for: .all)
 		.overlay {
 			if catalogue.leaders.isEmpty {
 				ContentUnavailableView("No Leadership Data Yet", systemImage: "person.3")
-			} else if !trimmedQuery.isEmpty, filteredLeaders.isEmpty {
+			} else if !trimmedQuery.isEmpty, matches.isEmpty {
 				ContentUnavailableView.search(text: query)
 			}
 		}
@@ -69,8 +74,19 @@ struct LeadershipView: View {
 		.toolbarTitleView("Apple Leadership")
 	}
 
-	@ViewBuilder private var searchResults: some View {
-		let matches = filteredLeaders
+	private var modePicker: some View {
+		Picker("View", selection: $mode) {
+			ForEach(Mode.allCases) { item in
+				Text(item.rawValue).tag(item)
+			}
+		}
+		.pickerStyle(.segmented)
+		.frame(maxWidth: 320)
+		.frame(maxWidth: .infinity)
+		.padding(.horizontal)
+	}
+
+	@ViewBuilder private func searchResults(_ matches: [Leader]) -> some View {
 		if !matches.isEmpty {
 			VStack(alignment: .leading, spacing: 14) {
 				Text("\(matches.count) \(matches.count == 1 ? "person" : "people")")
@@ -166,8 +182,8 @@ private struct LeaderFeaturedCard: View {
 							.font(.caption.weight(.semibold))
 							.padding(.horizontal, 8)
 							.padding(.vertical, 2)
-							.background(Color.accentColor.opacity(0.14), in: Capsule())
-							.foregroundStyle(Color.accentColor)
+							.background(Color.secondary.opacity(0.14), in: Capsule())
+							.foregroundStyle(.secondary)
 						if let joined = leader.joinedApple {
 							Text("At Apple since \(String(joined))")
 								.font(.caption)
@@ -254,258 +270,6 @@ private struct LeaderCard: View {
 			return "Director since \(String(joined))"
 		}
 		return nil
-	}
-}
-
-/// Interactive reporting structure: Board of Directors -> CEO -> C-Suite, SVPs, VPs, dual-reporting lines and Apple Fellow.
-private struct LeadershipHierarchyView: View {
-	@Environment(\.catalogue) private var catalogue
-
-	var body: some View {
-		let board = catalogue.boardOfDirectors
-		let ceo = catalogue.executives.first(where: { $0.tier == .ceo })
-		let cSuite = catalogue.executives.filter { $0.tier == .cSuite }
-		let svps = catalogue.executives.filter { $0.tier == .svp }
-		let vps = catalogue.executives.filter { $0.tier == .vp }
-		let fellows = catalogue.executives.filter { $0.tier == .fellow }
-
-		VStack(alignment: .leading, spacing: 0) {
-			// Level 1: Board of Directors
-			if !board.isEmpty {
-				HierarchyTierBox(
-					label: "Board of Directors",
-					caption: "Corporate governance and CEO oversight",
-					symbol: "building.columns"
-				) {
-					let chair = board.filter { $0.tier == .chair || $0.tier == .leadDirector }
-					let others = board.filter { $0.tier != .chair && $0.tier != .leadDirector }
-					VStack(alignment: .leading, spacing: 10) {
-						if !chair.isEmpty {
-							HierarchyNodeGrid(leaders: chair, compact: false)
-						}
-						if !others.isEmpty {
-							HierarchyNodeGrid(leaders: others, compact: true)
-						}
-					}
-				}
-			}
-
-			// Connector: Board -> CEO
-			if !board.isEmpty, ceo != nil {
-				HierarchyConnector(label: "Oversees CEO")
-			}
-
-			// Level 2: CEO
-			if let ceo {
-				HierarchyTierBox(
-					label: "Chief Executive Officer",
-					caption: "\(catalogue.directReports(of: ceo).count) direct executive reports",
-					symbol: "person.crop.circle.badge.checkmark"
-				) {
-					RouteLink(route: .leader(ceo.id)) {
-						HierarchyNodeRow(leader: ceo, badge: "CEO")
-					}
-				}
-			}
-
-			// Connector: CEO -> Direct Reports
-			if ceo != nil, !cSuite.isEmpty || !svps.isEmpty || !vps.isEmpty {
-				HierarchyConnector(label: "Reports to CEO")
-			}
-
-			// Level 3: Executive Direct Reports grouped by tier
-			VStack(alignment: .leading, spacing: 16) {
-				if !cSuite.isEmpty {
-					HierarchyTierBox(
-						label: "C-Suite",
-						caption: "Operations, Finance and Hardware leadership",
-						symbol: "briefcase"
-					) {
-						VStack(alignment: .leading, spacing: 10) {
-							ForEach(cSuite) { leader in
-								let subReports = catalogue.directReports(of: leader)
-								VStack(alignment: .leading, spacing: 6) {
-									RouteLink(route: .leader(leader.id)) {
-										HierarchyNodeRow(leader: leader, badge: leader.department)
-									}
-									if !subReports.isEmpty {
-										ForEach(subReports) { report in
-											HStack(spacing: 8) {
-												Image(systemName: "arrow.turn.down.right")
-													.font(.caption)
-													.foregroundStyle(.secondary)
-													.padding(.leading, 18)
-												RouteLink(route: .leader(report.id)) {
-													HierarchyNodeRow(
-														leader: report,
-														badge: report.managerIDs.count > 1 ? "Dual report" : report.department
-													)
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-
-				if !svps.isEmpty {
-					HierarchyTierBox(
-						label: "Senior Vice Presidents",
-						caption: "Direct reports to the CEO",
-						symbol: "person.2"
-					) {
-						HierarchyNodeGrid(leaders: svps, compact: false)
-					}
-				}
-
-				if !vps.isEmpty {
-					HierarchyTierBox(
-						label: "Vice Presidents",
-						caption: "Direct reports to the CEO",
-						symbol: "person.3"
-					) {
-						HierarchyNodeGrid(leaders: vps, compact: false, showsDualReportBadge: true)
-					}
-				}
-
-				if !fellows.isEmpty {
-					HierarchyTierBox(
-						label: "Apple Fellow",
-						caption: "Executive advisory leadership",
-						symbol: "star"
-					) {
-						HierarchyNodeGrid(leaders: fellows, compact: false)
-					}
-				}
-			}
-		}
-		.padding(.horizontal)
-	}
-}
-
-private struct HierarchyConnector: View {
-	let label: String
-
-	var body: some View {
-		HStack(spacing: 8) {
-			Rectangle()
-				.fill(Color.secondary.opacity(0.35))
-				.frame(width: 2, height: 24)
-				.padding(.leading, 22)
-			Text(label)
-				.font(.caption.weight(.medium))
-				.foregroundStyle(.secondary)
-			Spacer()
-		}
-		.accessibilityHidden(true)
-	}
-}
-
-private struct HierarchyTierBox<Content: View>: View {
-	let label: String
-	let caption: String
-	let symbol: String
-	@ViewBuilder let content: () -> Content
-
-	var body: some View {
-		VStack(alignment: .leading, spacing: 12) {
-			HStack(spacing: 8) {
-				Image(systemName: symbol)
-					.font(.subheadline.weight(.semibold))
-					.foregroundStyle(Color.accentColor)
-				VStack(alignment: .leading, spacing: 1) {
-					Text(label)
-						.font(.headline)
-						.accessibilityAddTraits(.isHeader)
-					Text(caption)
-						.font(.caption)
-						.foregroundStyle(.secondary)
-				}
-				Spacer()
-			}
-			content()
-		}
-		.padding(14)
-		.frame(maxWidth: .infinity, alignment: .leading)
-		.background(Color.secondary.opacity(0.06), in: .rect(cornerRadius: 18, style: .continuous))
-		.overlay(
-			RoundedRectangle(cornerRadius: 18, style: .continuous)
-				.strokeBorder(Color.secondary.opacity(0.16), lineWidth: 1)
-		)
-	}
-}
-
-private struct HierarchyNodeGrid: View {
-	let leaders: [Leader]
-	let compact: Bool
-	var showsDualReportBadge = false
-
-	private var columns: [GridItem] {
-		[GridItem(.adaptive(minimum: compact ? 210 : 250, maximum: 420), spacing: 10, alignment: .top)]
-	}
-
-	var body: some View {
-		LazyVGrid(columns: columns, spacing: 10) {
-			ForEach(leaders) { leader in
-				RouteLink(route: .leader(leader.id)) {
-					HierarchyNodeRow(
-						leader: leader,
-						badge: badge(for: leader)
-					)
-				}
-			}
-		}
-	}
-
-	private func badge(for leader: Leader) -> String? {
-		if showsDualReportBadge, leader.managerIDs.count > 1 {
-			return "CEO + COO"
-		}
-		if leader.group == .executive, leader.isOnBoard, compact {
-			return "CEO"
-		}
-		return nil
-	}
-}
-
-private struct HierarchyNodeRow: View {
-	let leader: Leader
-	let badge: String?
-
-	var body: some View {
-		HStack(spacing: 10) {
-			LeaderPortrait(leader: leader, size: 42)
-			VStack(alignment: .leading, spacing: 2) {
-				HStack(spacing: 6) {
-					Text(leader.name)
-						.font(.subheadline.weight(.semibold))
-						.foregroundStyle(.primary)
-						.lineLimit(1)
-					if let badge {
-						Text(badge)
-							.font(.caption2.weight(.semibold))
-							.padding(.horizontal, 6)
-							.padding(.vertical, 1)
-							.background(Color.accentColor.opacity(0.14), in: Capsule())
-							.foregroundStyle(Color.accentColor)
-					}
-				}
-				Text(leader.title)
-					.font(.caption)
-					.foregroundStyle(.secondary)
-					.lineLimit(2)
-			}
-			Spacer(minLength: 0)
-			Image(systemName: "chevron.right")
-				.font(.caption2.weight(.semibold))
-				.foregroundStyle(.tertiary)
-		}
-		.padding(10)
-		.frame(maxWidth: .infinity, alignment: .leading)
-		.background(Color.secondary.opacity(0.08), in: .rect(cornerRadius: 12, style: .continuous))
-		.contentShape(.rect(cornerRadius: 12, style: .continuous))
 	}
 }
 

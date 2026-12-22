@@ -4,30 +4,37 @@ import SwiftUI
 	/// Has its own tab bar, as the system's colours the picked tab blue.
 	struct MacSettingsView: View {
 		@State private var tab = SettingsTab.general
-		@State private var showsSpecVisibility = false
 
 		var body: some View {
-			Form {
+			Group {
 				switch tab {
 					case .general:
-						GeneralSettingsSection()
-						CatalogueSettingsSection()
-						NotificationsSettingsSection()
-						ListsSettingsSection()
-						ClearBookmarksSection()
-						#if DEBUG
-							SpotlightDebugSection()
-						#endif
-				case .devicePages:
-						DevicePagesSettingsSection {
-							showsSpecVisibility = true
+						Form {
+							GeneralSettingsSection()
+							ClearBookmarksSection()
+							#if DEBUG
+								SpotlightDebugSection()
+							#endif
 						}
+						.formStyle(.grouped)
+						.scrollContentBackground(.hidden)
+						.scrollEdgeEffectStyle(.soft, for: .all)
+				case .notifications:
+						NotificationsSettingsView()
+				case .downloads:
+						CatalogueDownloadsView()
+				case .visibleSpecs:
+						SpecVisibilityView()
+				case .lists:
+						Form {
+							ListsSettingsSection()
+						}
+						.formStyle(.grouped)
+						.scrollContentBackground(.hidden)
+						.scrollEdgeEffectStyle(.soft, for: .all)
 				}
 			}
-			.formStyle(.grouped)
-			.scrollContentBackground(.hidden)
-			.scrollEdgeEffectStyle(.soft, for: .all)
-			// A fresh form for each tab, so it starts at the top.
+			// A fresh view for each tab, so it starts at the top.
 			.id(tab)
 			.safeAreaBar(edge: .top) {
 				HStack(spacing: 4) {
@@ -35,34 +42,34 @@ import SwiftUI
 				}
 				.padding(.bottom, 8)
 			}
-			.sheet(isPresented: $showsSpecVisibility) {
-				NavigationStack {
-					SpecVisibilityView(showsDismiss: true)
-				}
-				.frame(minWidth: 540, minHeight: 620)
-			}
 			// Names the window in the Window menu without drawing it.
 			.navigationTitle(tab.title)
 			.toolbar(removing: .title)
-			.frame(width: 460, height: 560)
+			.frame(width: 560, height: 600)
 		}
 	}
 
 	private enum SettingsTab: CaseIterable, Identifiable {
-		case general, devicePages
+		case general, notifications, downloads, visibleSpecs, lists
 
 		var id: Self { self }
 		var title: String {
 			switch self {
 				case .general: "General"
-				case .devicePages: "Device Pages"
+				case .notifications: "Notifications"
+				case .downloads: "Downloads"
+				case .visibleSpecs: "Visible Specs"
+				case .lists: "Lists"
 			}
 		}
 
 		var symbol: String {
 			switch self {
 				case .general: "gearshape"
-				case .devicePages: "doc.text"
+				case .notifications: "bell"
+				case .downloads: "square.and.arrow.down"
+				case .visibleSpecs: "eye"
+				case .lists: "list.bullet"
 			}
 		}
 	}

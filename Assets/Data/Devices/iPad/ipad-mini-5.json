@@ -122,6 +122,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-ipad-mini-5th-generation": {
+			"title": "iPad Mini (5th generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_Mini_(5th_generation)",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPad11,1.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -309,7 +321,9 @@
 			]
 		},
 		"modem": {
-			"value": ["intel-xmm7560"],
+			"value": [
+				"intel-xmm7560"
+			],
 			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
 			"evidence": [
 				{
@@ -707,6 +721,41 @@
 				{
 					"source": "apple-identify",
 					"quote": "A2124, A2126 on iPad mini (5th generation) Wi-Fi + Cellular"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2021-09-15",
+			"note": "Australian date. It was 14 September in the US.",
+			"evidence": [
+				{
+					"source": "wiki-ipad-mini-5th-generation",
+					"quote": "September 14, 2021"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2021-09-14\""
+				}
+			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Home"
 				}
 			]
 		}

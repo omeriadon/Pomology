@@ -255,7 +255,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 10.15, 0.02, 9.15, 0.15, 8.16, 0.37, 7.18, 0.68, 6.22, 1.09, 5.3, 1.59, 4.43, 2.19, 3.62, 2.87, 2.87, 3.62, 2.19, 4.43, 1.59, 5.3, 1.09, 6.22, 0.68, 7.18, 0.37, 8.16, 0.15, 9.15, 0.02, 10.15, 0.0],
+			"value": [
+				0,
+				10.15,
+				0.02,
+				9.15,
+				0.15,
+				8.16,
+				0.37,
+				7.18,
+				0.68,
+				6.22,
+				1.09,
+				5.3,
+				1.59,
+				4.43,
+				2.19,
+				3.62,
+				2.87,
+				2.87,
+				3.62,
+				2.19,
+				4.43,
+				1.59,
+				5.3,
+				1.09,
+				6.22,
+				0.68,
+				7.18,
+				0.37,
+				8.16,
+				0.15,
+				9.15,
+				0.02,
+				10.15,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -321,6 +356,27 @@
 				}
 			]
 		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Fingerprint identity sensor built into the Home button"
+				}
+			]
+		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -370,7 +426,9 @@
 			]
 		},
 		"modem": {
-			"value": ["qualcomm-mdm9635"],
+			"value": [
+				"qualcomm-mdm9635"
+			],
 			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
 			"evidence": [
 				{

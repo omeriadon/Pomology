@@ -8,6 +8,42 @@
 	"builds": [
 		{
 			"stage": "releaseCandidate",
+			"build": "21H16",
+			"date": "2024-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21h16-rc",
+					"quote": "21H16"
+				},
+				{
+					"source": "adb-21h16-rc",
+					"quote": "2024-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "21H16",
+			"date": "2024-09-17",
+			"note": "Apple released it on 16 September in the US, which was 17 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-21h16",
+					"quote": "21H16"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iPadOS 17.7"
+				},
+				{
+					"source": "security-releases",
+					"quote": "16 Sep 2024"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
 			"date": "2024-10-21",
 			"build": "21H216",
 			"note": "17.7.1.",
@@ -277,6 +313,29 @@
 					"quote": "11 May 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "21H472",
+			"date": "2026-12-22",
+			"note": "17.7.12. Apple lists it on 21 December in the US, at 10 am Pacific, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r17-7-12",
+					"quote": "iPadOS 17.7.12 (21H472)"
+				},
+				{
+					"source": "r17-7-12",
+					"quote": "December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r17-7-12-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -291,6 +350,36 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPad/17.x",
 			"checked": "2026-12-18"
+		},
+		"r17-7-12": {
+			"title": "iPadOS 17.7.12 (21H472)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261221a/",
+			"checked": "2026-12-22"
+		},
+		"r17-7-12-security": {
+			"title": "About the security content of iPadOS 17.7.12",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150284",
+			"checked": "2026-12-22"
+		},
+		"adb-21h16-rc": {
+			"title": "iPadOS 17.7 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;21H16-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-21h16": {
+			"title": "iPadOS 17.7",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iPadOS;21H16.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

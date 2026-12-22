@@ -60,6 +60,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
 			"checked": "2026-12-17"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/RealityDevice14,1.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -102,6 +108,20 @@
 				{
 					"source": "apple-newsroom",
 					"quote": "beginning Friday, July 12"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2025-10-16",
+			"note": "Australian date. It was 15 October in the US.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "On October 15, 2025, Apple announced an updated Apple Vision Pro featuring the M5 chip"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2025-10-15\""
 				}
 			]
 		},
@@ -186,13 +206,17 @@
 		},
 		"buttons": {
 			"value": [
-				"Digital Crown"
+				"Digital Crown",
+				"Top Button"
 			],
-			"note": "Apple also lists a top button, which isn't one of the catalogue's options.",
 			"evidence": [
 				{
 					"source": "apple-product",
 					"quote": "Press the Digital Crown to bring up the Home View"
+				},
+				{
+					"source": "apple-product",
+					"quote": "top button"
 				}
 			]
 		},

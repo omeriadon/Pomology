@@ -8,8 +8,18 @@ import SwiftUI
 /// Lazy stacks can't do it: they'd drop the pinned names and headers once their own place had scrolled away.
 struct DeviceTable: View {
 	@Environment(\.catalogue) private var catalogue
-	@Environment(Browser.self) private var browser
 	@SpecVisibilitySetting private var specVisibility
+	let devices: [Device]
+	let category: DeviceCategory
+
+	/// Picks the columns out here, so scrolling doesn't filter every property again.
+	var body: some View {
+		DeviceTableGrid(devices: devices, columns: catalogue.columns(for: category).filter { specVisibility.isVisible($0) })
+	}
+}
+
+private struct DeviceTableGrid: View {
+	@Environment(Browser.self) private var browser
 	@Default(.units) private var units
 	@ScaledMetric private var rowHeight = 46
 	@ScaledMetric private var columnWidth = 122
@@ -17,10 +27,9 @@ struct DeviceTable: View {
 	/// What's on screen, plus some to spare. A guess until the table has been laid out.
 	@State private var visible = CellRange(rows: 0 ..< 24, columns: 0 ..< 12)
 	let devices: [Device]
-	let category: DeviceCategory
+	let columns: [Property]
 
 	var body: some View {
-		let columns = catalogue.columns(for: category).filter { specVisibility.isVisible($0) }
 		let shownColumns = visible.columns.clamped(to: 0 ..< columns.count)
 		let shownRows = visible.rows.clamped(to: 0 ..< devices.count)
 		ScrollView([.horizontal, .vertical]) {
@@ -261,9 +270,8 @@ private struct DeviceTableCell: View, Equatable {
 	}
 
 	var body: some View {
-		let formatter = SpecFormatter(units: units, catalogue: catalogue)
-		let plain = formatter.plain(row)
-		formatter.text(row)
+		let (text, plain) = SpecFormatter(units: units, catalogue: catalogue).textAndPlain(row)
+		text
 			.font(.subheadline)
 			.lineLimit(2)
 			.minimumScaleFactor(0.8)

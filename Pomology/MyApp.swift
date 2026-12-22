@@ -30,6 +30,10 @@ import SwiftUI
 		Task.detached(priority: .userInitiated) {
 			await ImageStore.shared.preload(Catalogue.bundled.imageURLs)
 		}
+		// The photo list is read here for the same reason. It's a big file, and the first photo needs it.
+		Task.detached(priority: .userInitiated) {
+			_ = CatalogueFiles.imageIndex()
+		}
 		// Asks what to download the first time, and after that checks for new data quietly: one small request, and nothing downloads unless something changed.
 		CatalogueStore.shared.start()
 		PushManager.shared.start()
@@ -49,9 +53,7 @@ import SwiftUI
 				// Spotlight's "Search in App" button. `CoreSpotlightContinuation` in Info.plist is what shows it.
 				.onContinueUserActivity(CSQueryContinuationActionType) { activity in
 					guard let query = activity.userInfo?[CSSearchQueryString] as? String else { return }
-					browser.searchText = query
-					browser.searchSubmitRequests += 1
-					browser.open(DeepLink.search, in: Catalogue.bundled)
+					AppBridge.search(query)
 				}
 				.onChange(of: scenePhase) { _, phase in
 					// Every time the app comes back, the data is brought up to date without a word.

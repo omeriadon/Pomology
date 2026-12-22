@@ -1,6 +1,7 @@
 import ImageIO
 import OSLog
 import SwiftUI
+import Synchronization
 #if os(iOS)
 	import UIKit
 #elseif os(macOS)
@@ -72,30 +73,58 @@ nonisolated enum CatalogueImages {
 			guard let url = await file(for: key) else {
 				return bundledImage(named: key.asset)
 			}
-			return decode(url, maxPixels: key.quality.maxPixels)
+			return await onDecodeQueue { decode(url, maxPixels: key.quality.maxPixels) }
 		}
 		guard let image = await task.value else { return nil }
 		memory.setObject(Box(image), forKey: cacheKey(key), cost: image.bytesPerRow * image.height)
 		return image
 	}
 
-	/// A photo already in memory or on disk, without touching the network.
-	static func localImage(for key: Key) -> CGImage? {
+	/// A photo already in memory or on disk, without touching the network. It's read and decoded off the main thread,
+	/// and skipped if the view that asked has gone by the time its turn comes, as rows do in a fast scroll.
+	static func localImage(for key: Key) async -> CGImage? {
 		if let image = memoryImage(for: key) {
 			return image
 		}
-		if let url = CatalogueFiles.cachedImageURL(asset: key.asset, dark: key.dark, small: key.quality.usesSmallFile),
-		   let image = decode(url, maxPixels: key.quality.maxPixels ?? 1800)
-		{
-			memory.setObject(Box(image), forKey: cacheKey(key), cost: image.bytesPerRow * image.height)
-			return image
+		return await onDecodeQueue {
+			// Another view may have asked for the same photo while this one waited.
+			if let image = memoryImage(for: key) {
+				return image
+			}
+			if let url = CatalogueFiles.cachedImageURL(asset: key.asset, dark: key.dark, small: key.quality.usesSmallFile),
+			   let image = decode(url, maxPixels: key.quality.maxPixels ?? 1800)
+			{
+				memory.setObject(Box(image), forKey: cacheKey(key), cost: image.bytesPerRow * image.height)
+				return image
+			}
+			return bundledImage(named: key.asset)
 		}
-		return bundledImage(named: key.asset)
 	}
 
-	static func hasLocalFile(for key: Key) -> Bool {
-		memoryImage(for: key) != nil
-			|| CatalogueFiles.cachedImageURL(asset: key.asset, dark: key.dark, small: key.quality.usesSmallFile) != nil
+	/// A few at a time, so a screen full of photos leaves processor time for scrolling.
+	private static let decodeQueue: OperationQueue = {
+		let queue = OperationQueue()
+		queue.name = "Pomology.decode"
+		queue.qualityOfService = .userInitiated
+		queue.maxConcurrentOperationCount = max(2, ProcessInfo.processInfo.activeProcessorCount / 2)
+		return queue
+	}()
+
+	private final class CancelFlag: Sendable {
+		let isSet = Atomic(false)
+	}
+
+	private static func onDecodeQueue(_ work: @escaping @Sendable () -> CGImage?) async -> CGImage? {
+		let cancelled = CancelFlag()
+		return await withTaskCancellationHandler {
+			await withCheckedContinuation { continuation in
+				decodeQueue.addOperation {
+					continuation.resume(returning: cancelled.isSet.load(ordering: .relaxed) ? nil : work())
+				}
+			}
+		} onCancel: {
+			cancelled.isSet.store(true, ordering: .relaxed)
+		}
 	}
 
 	/// A photo on disk, without downloading, for places that can't wait, such as Siri's cards.
@@ -261,6 +290,8 @@ struct CatalogueImage<Placeholder: View>: View {
 
 	@Environment(\.colorScheme) private var colorScheme
 	@State private var loaded: Loaded?
+	/// The photo that turned out not to be on this device, so it's being downloaded and the placeholder is up.
+	@State private var missing: CatalogueImages.Key?
 	let asset: String
 	var quality: CatalogueImages.Quality = .thumbnail
 	var contentMode: ContentMode = .fit
@@ -270,43 +301,56 @@ struct CatalogueImage<Placeholder: View>: View {
 		CatalogueImages.Key(asset: asset, dark: colorScheme == .dark, quality: quality)
 	}
 
-	/// The photo for this key, decoding local thumbnails immediately so downloaded photos never flash a placeholder.
+	/// The photo for this key, if it's decoded already. Nothing here reads the disk: this runs for every row as it scrolls in.
 	private var image: CGImage? {
-		if let loaded, loaded.key == key { return loaded.image }
-		if let cached = CatalogueImages.memoryImage(for: key) { return cached }
-		if quality == .thumbnail {
-			return CatalogueImages.localImage(for: key)
-		}
+		if let ready = readyImage { return ready }
+		// Switching between light and dark keeps the old one up until the new one is ready.
+		if let loaded, loaded.key.asset == asset, loaded.key.quality == quality { return loaded.image }
 		return nil
+	}
+
+	private var readyImage: CGImage? {
+		if let loaded, loaded.key == key { return loaded.image }
+		return CatalogueImages.memoryImage(for: key)
 	}
 
 	var body: some View {
 		let current = image
-		let isLocal = current != nil || CatalogueImages.hasLocalFile(for: key)
+		let isMissing = missing == key
 		ZStack {
 			if let current {
 				Image(decorative: current, scale: 1)
 					.resizable()
 					.aspectRatio(contentMode: contentMode)
-					.transition(isLocal ? .identity : .blurOpacity)
-			} else if !isLocal {
+					.transition(isMissing ? .blurOpacity : .identity)
+			} else if isMissing {
 				placeholder()
 					.transition(.opacity)
+			} else {
+				// Keeps the space for the moment it takes to read a photo that's already here, so the placeholder never flashes.
+				Color.clear
 			}
 		}
-		.animation(isLocal ? nil : .smooth(duration: 0.35), value: current == nil)
+		.animation(isMissing ? .smooth(duration: 0.35) : nil, value: current == nil)
 		.task(id: LoadID(key: key, imageIndex: CatalogueStore.shared.state?.imageIndex)) {
-			guard image == nil else { return }
-			// While the full photo loads, the small copy shows if it's already here.
-			if quality != .thumbnail {
-				let preview = CatalogueImages.Key(asset: asset, dark: key.dark, quality: .thumbnail)
-				if let thumbnail = CatalogueImages.localImage(for: preview) {
-					loaded = Loaded(key: key, image: thumbnail)
-				}
-			}
-			if let image = await CatalogueImages.image(for: key) {
-				loaded = Loaded(key: key, image: image)
-			}
+			await load(key)
+		}
+	}
+
+	private func load(_ key: CatalogueImages.Key) async {
+		guard readyImage == nil else { return }
+		// While the full photo loads, the small copy shows if it's already here.
+		let small = CatalogueImages.Key(asset: key.asset, dark: key.dark, quality: .thumbnail)
+		let local = await CatalogueImages.localImage(for: small)
+		guard !Task.isCancelled else { return }
+		if let local {
+			loaded = Loaded(key: key, image: local)
+			if key.quality == .thumbnail { return }
+		} else {
+			missing = key
+		}
+		if let image = await CatalogueImages.image(for: key), !Task.isCancelled {
+			loaded = Loaded(key: key, image: image)
 		}
 	}
 }

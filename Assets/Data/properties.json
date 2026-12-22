@@ -462,7 +462,7 @@
 		},
 		{
 			"key": "dustResistant",
-			"label": "IP6X Dust Resistance",
+			"label": "Water & Dust Rating",
 			"type": "boolean",
 			"scope": "device",
 			"section": "design",
@@ -494,22 +494,26 @@
 			"level": "advanced",
 			"categories": [
 				"iphone",
+				"ipad",
 				"watch",
 				"vision"
 			],
 			"options": [
 				"Home Button",
+				"Volume Buttons",
 				"Ring/Silent Switch",
+				"Side Switch",
 				"Action Button",
 				"Camera Control",
 				"Digital Crown",
-				"Side Button"
+				"Side Button",
+				"Top Button"
 			],
-			"help": "Watches: the Digital Crown, side button and Action button."
+			"help": "Every physical button and switch. On older iPhones and iPads, Top Button covers the On/Off – Sleep/Wake button. Side Switch is the Silent/Screen rotation lock switch on early iPads."
 		},
 		{
 			"key": "biometrics",
-			"label": "Unlock",
+			"label": "Biometric Security",
 			"type": "choice",
 			"scope": "device",
 			"section": "design",
@@ -837,7 +841,7 @@
 		},
 		{
 			"key": "cover",
-			"label": "Cover",
+			"label": "Glass Material",
 			"type": "text",
 			"scope": "screen",
 			"section": "display",
@@ -1431,7 +1435,7 @@
 			"label": "LiDAR Scanner",
 			"type": "boolean",
 			"scope": "device",
-			"section": "cameras",
+			"section": "health",
 			"level": "advanced",
 			"categories": [
 				"iphone",
@@ -1484,6 +1488,18 @@
 		{
 			"key": "spatialVideo",
 			"label": "Spatial Video",
+			"type": "boolean",
+			"scope": "device",
+			"section": "cameras",
+			"level": "advanced",
+			"categories": [
+				"iphone"
+			],
+			"better": "higher"
+		},
+		{
+			"key": "cinematicVideo",
+			"label": "Cinematic Video",
 			"type": "boolean",
 			"scope": "device",
 			"section": "cameras",

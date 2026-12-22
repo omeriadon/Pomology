@@ -27,7 +27,6 @@ private struct EventsTimelineScroll: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(Browser.self) private var browser
 	let rows: [TimelineRow]
-	@State private var visibleRow: String?
 	@State private var hasPositioned = false
 	@State private var showsCalendar = false
 
@@ -49,7 +48,7 @@ private struct EventsTimelineScroll: View {
 				.padding(.bottom, 30)
 				.frame(maxWidth: .infinity)
 			}
-			.scrollPosition(id: $visibleRow, anchor: .top)
+			.modifier(RemembersTimelineRow())
 			.toolbar {
 				ToolbarItem(placement: .primaryAction) { calendarButton(page: page) }
 			}
@@ -63,9 +62,6 @@ private struct EventsTimelineScroll: View {
 				} else {
 					page.scrollTo(TimelineRow.todayID, anchor: .center)
 				}
-			}
-			.onChange(of: visibleRow) { _, row in
-				if let row { browser.timelineRow = row }
 			}
 		}
 	}
@@ -85,6 +81,20 @@ private struct EventsTimelineScroll: View {
 		withAnimation(reduceMotion ? nil : .snappy) {
 			page.scrollTo(id, anchor: anchor)
 		}
+	}
+}
+
+/// Notes the row at the top. It holds that state itself, so passing a month rebuilds none of the rows.
+private struct RemembersTimelineRow: ViewModifier {
+	@Environment(Browser.self) private var browser
+	@State private var visibleRow: String?
+
+	func body(content: Content) -> some View {
+		content
+			.scrollPosition(id: $visibleRow, anchor: .top)
+			.onChange(of: visibleRow) { _, row in
+				if let row { browser.timelineRow = row }
+			}
 	}
 }
 

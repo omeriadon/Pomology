@@ -142,6 +142,18 @@
 			"publisher": "bestlatestapps.com (not Apple), CC BY 4.0",
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
+		},
+		"9to5mac-discontinued-2024": {
+			"title": "Here's everything Apple discontinued after the iPhone 16 event",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2024/09/14/apple-products-discontinued/",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Watch7,2.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -183,6 +195,20 @@
 				{
 					"source": "apple-announcement",
 					"quote": "with availability beginning Friday, 22 September"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2024-09-10",
+			"note": "Australian date. It was 9 September in the US.",
+			"evidence": [
+				{
+					"source": "9to5mac-discontinued-2024",
+					"quote": "Traditionally, older flagship Apple Watches haven’t stuck around in the lineup, and that continued to be the case yesterday."
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"discontinued\":\"2024-09-09\""
 				}
 			]
 		},

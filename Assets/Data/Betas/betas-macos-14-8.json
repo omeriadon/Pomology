@@ -8,6 +8,127 @@
 	"builds": [
 		{
 			"stage": "releaseCandidate",
+			"build": "23J8",
+			"date": "2025-08-06",
+			"note": "Apple released it on 5 August in the US, which was 6 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j8",
+					"quote": "23J8"
+				},
+				{
+					"source": "adb-23j8",
+					"quote": "2025-08-05"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 2,
+			"build": "23J10",
+			"date": "2025-08-12",
+			"note": "Apple released it on 11 August in the US, which was 12 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j10",
+					"quote": "23J10"
+				},
+				{
+					"source": "adb-23j10",
+					"quote": "2025-08-11"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 3,
+			"build": "23J15",
+			"date": "2025-08-19",
+			"note": "Apple released it on 18 August in the US, which was 19 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j15",
+					"quote": "23J15"
+				},
+				{
+					"source": "adb-23j15",
+					"quote": "2025-08-18"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 4,
+			"build": "23J18",
+			"date": "2025-08-26",
+			"note": "Apple released it on 25 August in the US, which was 26 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j18",
+					"quote": "23J18"
+				},
+				{
+					"source": "adb-23j18",
+					"quote": "2025-08-25"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 5,
+			"build": "23J19",
+			"date": "2025-09-03",
+			"note": "Apple released it on 2 September in the US, which was 3 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j19",
+					"quote": "23J19"
+				},
+				{
+					"source": "adb-23j19",
+					"quote": "2025-09-02"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 6,
+			"build": "23J21",
+			"date": "2025-09-10",
+			"note": "Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j21-rc",
+					"quote": "23J21"
+				},
+				{
+					"source": "adb-23j21-rc",
+					"quote": "2025-09-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23J21",
+			"date": "2025-09-16",
+			"note": "Apple released it on 15 September in the US, which was 16 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j21",
+					"quote": "23J21"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sonoma 14.8"
+				},
+				{
+					"source": "security-releases",
+					"quote": "15 Sep 2025"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
 			"number": 1,
 			"date": "2025-09-22",
 			"build": "23J111",
@@ -20,6 +141,26 @@
 				{
 					"source": "wb",
 					"quote": "22 September 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23J30",
+			"date": "2025-09-30",
+			"note": "14.8.1. Apple released it on 29 September in the US, which was 30 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23j30",
+					"quote": "23J30"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sonoma 14.8.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Sep 2025"
 				}
 			]
 		},
@@ -610,6 +751,29 @@
 					"quote": "6 August 2026"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "23J643",
+			"date": "2026-12-22",
+			"note": "14.8.10. Apple released it on 21 December in the US, which was 22 December in Australia.",
+			"evidence": [
+				{
+					"source": "r14-8-10",
+					"quote": "23J643"
+				},
+				{
+					"source": "r14-8-10-security",
+					"quote": "Released December 21, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that could let an attacker on the network intercept traffic",
+					"symbol": "network.badge.shield.half.filled",
+					"source": "r14-8-10-security"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -624,6 +788,72 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/Mac/14.x",
 			"checked": "2026-12-18"
+		},
+		"r14-8-10": {
+			"title": "macOS 14.8.10",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J643.json",
+			"checked": "2026-12-22"
+		},
+		"r14-8-10-security": {
+			"title": "About the security content of macOS Sonoma 14.8.10",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150288",
+			"checked": "2026-12-22"
+		},
+		"adb-23j8": {
+			"title": "macOS 14.8 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J8.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j10": {
+			"title": "macOS 14.8 RC 2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J10.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j15": {
+			"title": "macOS 14.8 RC 3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J15.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j18": {
+			"title": "macOS 14.8 RC 4",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J18.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j19": {
+			"title": "macOS 14.8 RC 5",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J19.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j21-rc": {
+			"title": "macOS 14.8 RC 6",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J21-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23j21": {
+			"title": "macOS 14.8",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J21.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-23j30": {
+			"title": "macOS 14.8.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23J30.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

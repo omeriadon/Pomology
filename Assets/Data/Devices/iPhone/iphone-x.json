@@ -214,7 +214,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.38, 0.04, 10.26, 0.17, 9.15, 0.4, 8.05, 0.72, 6.96, 1.16, 5.91, 1.71, 4.92, 2.37, 3.98, 3.14, 3.14, 3.98, 2.37, 4.92, 1.71, 5.91, 1.16, 6.96, 0.72, 8.05, 0.4, 9.15, 0.17, 10.26, 0.04, 11.38, 0.0],
+			"value": [
+				0,
+				11.38,
+				0.04,
+				10.26,
+				0.17,
+				9.15,
+				0.4,
+				8.05,
+				0.72,
+				6.96,
+				1.16,
+				5.91,
+				1.71,
+				4.92,
+				2.37,
+				3.98,
+				3.14,
+				3.14,
+				3.98,
+				2.37,
+				4.92,
+				1.71,
+				5.91,
+				1.16,
+				6.96,
+				0.72,
+				8.05,
+				0.4,
+				9.15,
+				0.17,
+				10.26,
+				0.04,
+				11.38,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -289,12 +324,22 @@
 		},
 		"buttons": {
 			"value": [
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Side Button"
 			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Ring/Silent switch"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume buttons"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Side button"
 				}
 			]
 		},
@@ -343,7 +388,9 @@
 			]
 		},
 		"modem": {
-			"value": ["qualcomm-mdm9655"],
+			"value": [
+				"qualcomm-mdm9655"
+			],
 			"note": "The Australian model, A1865, uses Qualcomm's MDM9655. The A1901 sold in some other countries uses an Intel modem instead.",
 			"evidence": [
 				{
@@ -500,6 +547,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},

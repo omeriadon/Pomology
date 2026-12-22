@@ -13,6 +13,10 @@
 		{
 			"finish": "White & Silver",
 			"asset": "Devices/iPad/iPad mini/White & Silver"
+		},
+		{
+			"finish": "Space Grey",
+			"asset": "Devices/iPad/iPad mini 2/Space Grey"
 		}
 	],
 	"sources": {
@@ -99,6 +103,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-ipad-mini-1st-generation": {
+			"title": "iPad Mini (1st generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_Mini_(1st_generation)",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPad2,5.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -648,6 +664,28 @@
 					"quote": "A1455 on the iPad mini Wi-Fi + Cellular (MM)"
 				}
 			]
+		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Side Switch",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off; Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Silent/Screen rotation lock"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -665,7 +703,10 @@
 					]
 				},
 				"resolution": {
-					"value": [768, 1024],
+					"value": [
+						768,
+						1024
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -845,6 +886,22 @@
 				{
 					"source": "news-2012-10",
 					"quote": "iPad mini comes in a beautiful new aluminium and glass design"
+				}
+			]
+		},
+		{
+			"id": "space-grey",
+			"name": "Space Grey",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "wiki-ipad-mini-1st-generation",
+					"quote": "the slate color was changed to space gray"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"name\":\"Space Gray\""
 				}
 			]
 		}

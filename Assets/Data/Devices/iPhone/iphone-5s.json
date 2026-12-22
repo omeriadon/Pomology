@@ -111,11 +111,17 @@
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
 		},
-		"itechpost-discontinued": {
-			"title": "Apple Discontinues iPhone 5s, 6 Plus",
-			"publisher": "iTechPost",
-			"url": "https://www.itechpost.com/articles/28152/20160908/apple-discontinues-iphone-5s-6-plus.htm",
-			"checked": "2026-12-19"
+		"wiki-iphone-5s": {
+			"title": "iPhone 5s",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPhone_5s",
+			"checked": "2026-12-22"
+		},
+		"appledb-api": {
+			"title": "AppleDB device data",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iPhone6,1.json",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -152,12 +158,16 @@
 			]
 		},
 		"discontinued": {
-			"value": "2016-09-07",
-			"note": "The US date. The Australian date isn't confirmed.",
+			"value": "2016-03-21",
+			"note": "The US date, the day Apple announced the iPhone SE. The Australian date isn't confirmed.",
 			"evidence": [
 				{
-					"source": "itechpost-discontinued",
-					"quote": "iPhone 6, iPhone 6 Plus, and iPhone 5s phone models are discontinued"
+					"source": "wiki-iphone-5s",
+					"quote": "March 21, 2016"
+				},
+				{
+					"source": "appledb-api",
+					"quote": "\"2016-03-21\""
 				}
 			]
 		},
@@ -192,7 +202,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 8.94, 0.05, 8.07, 0.18, 7.2, 0.38, 6.34, 0.66, 5.51, 1.01, 4.7, 1.46, 3.94, 1.99, 3.24, 2.57, 2.57, 3.24, 1.99, 3.94, 1.46, 4.7, 1.01, 5.51, 0.66, 6.34, 0.38, 7.2, 0.18, 8.07, 0.05, 8.94, 0.0],
+			"value": [
+				0,
+				8.94,
+				0.05,
+				8.07,
+				0.18,
+				7.2,
+				0.38,
+				6.34,
+				0.66,
+				5.51,
+				1.01,
+				4.7,
+				1.46,
+				3.94,
+				1.99,
+				3.24,
+				2.57,
+				2.57,
+				3.24,
+				1.99,
+				3.94,
+				1.46,
+				4.7,
+				1.01,
+				5.51,
+				0.66,
+				6.34,
+				0.38,
+				7.2,
+				0.18,
+				8.07,
+				0.05,
+				8.94,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -280,12 +325,22 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Top Button"
 			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Ring/silent Home/Touch ID sensor"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "On/off - Sleep/wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -421,6 +476,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},

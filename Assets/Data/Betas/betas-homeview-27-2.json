@@ -1,0 +1,100 @@
+{
+	"$schema": "../../../Schemas/betaTimeline.schema.json",
+	"kind": "betaTimeline",
+	"id": "betas-homeview-27-2",
+	"platform": "HomeView Software",
+	"major": 27,
+	"minor": 2,
+	"builds": [
+		{
+			"stage": "release",
+			"build": "24V514",
+			"date": "2026-10-31",
+			"note": "Apple released it on 30 October in the US, which was 31 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24v514",
+					"quote": "24V514"
+				},
+				{
+					"source": "adb-24v514",
+					"quote": "2026-10-30"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24V526",
+			"date": "2026-11-13",
+			"note": "Apple lists it on 12 November in the US, at 10 am Pacific, which was 13 November in Australia.",
+			"evidence": [
+				{
+					"source": "r-24v526",
+					"quote": "HomeView Software 27.2 (24V526)"
+				},
+				{
+					"source": "r-24v526",
+					"quote": "November 12, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24V553",
+			"date": "2026-11-19",
+			"note": "27.2.1. Apple lists it on 18 November in the US, at 10 am Pacific, which was 19 November in Australia.",
+			"evidence": [
+				{
+					"source": "r-24v553",
+					"quote": "HomeView Software 27.2.1 (24V553)"
+				},
+				{
+					"source": "r-24v553",
+					"quote": "November 18, 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24V560",
+			"date": "2026-12-03",
+			"note": "27.2.2. Apple lists it on 2 December in the US, at 10 am Pacific, which was 3 December in Australia.",
+			"evidence": [
+				{
+					"source": "r-24v560",
+					"quote": "HomeView Software 27.2.2 (24V560)"
+				},
+				{
+					"source": "r-24v560",
+					"quote": "December 2, 2026"
+				}
+			]
+		}
+	],
+	"sources": {
+		"adb-24v514": {
+			"title": "HomeView Software 27.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/HomeView%20Software;24V514.json",
+			"checked": "2026-12-22"
+		},
+		"r-24v526": {
+			"title": "HomeView Software 27.2 (24V526)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261112a/",
+			"checked": "2026-12-22"
+		},
+		"r-24v553": {
+			"title": "HomeView Software 27.2.1 (24V553)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261118a/",
+			"checked": "2026-12-22"
+		},
+		"r-24v560": {
+			"title": "HomeView Software 27.2.2 (24V560)",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/news/releases/release-20261202a/",
+			"checked": "2026-12-22"
+		}
+	}
+}

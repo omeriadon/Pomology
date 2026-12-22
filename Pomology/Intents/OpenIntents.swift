@@ -86,3 +86,18 @@ struct OpenBetaTimelineIntent: OpenIntent {
 		return .result()
 	}
 }
+
+struct SearchCatalogueIntent: ShowInAppSearchResultsIntent {
+	static let title: LocalizedStringResource = "Search Pomology"
+	static let description = IntentDescription("Searches the Pomology catalogue.")
+	static let searchScopes: [StringSearchScope] = [.general]
+
+	@Parameter(title: "Criteria", description: "What to search for in Pomology.", requestValueDialog: "What would you like to search for?")
+	var criteria: StringSearchCriteria
+
+	@MainActor
+	func perform() async throws -> some IntentResult {
+		AppBridge.search(criteria.term)
+		return .result()
+	}
+}

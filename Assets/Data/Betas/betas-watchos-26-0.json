@@ -222,6 +222,22 @@
 			]
 		},
 		{
+			"stage": "releaseCandidate",
+			"build": "23R8351",
+			"date": "2025-09-10",
+			"note": "26.0.1, RC. Apple released it on 9 September in the US, which was 10 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23r8351",
+					"quote": "23R8351"
+				},
+				{
+					"source": "adb-23r8351",
+					"quote": "2025-09-09"
+				}
+			]
+		},
+		{
 			"stage": "release",
 			"build": "23R352",
 			"date": "2025-09-16",
@@ -238,6 +254,42 @@
 				{
 					"source": "apple-security",
 					"quote": "15 Sep 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23R8352",
+			"date": "2025-09-16",
+			"note": "26.0.1. Apple released it on 15 September in the US, which was 16 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23r8352",
+					"quote": "23R8352"
+				},
+				{
+					"source": "adb-23r8352",
+					"quote": "2025-09-15"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23R362",
+			"date": "2025-09-30",
+			"note": "26.0.2. Apple released it on 29 September in the US, which was 30 September in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23r362",
+					"quote": "23R362"
+				},
+				{
+					"source": "security-releases",
+					"quote": "watchOS 26.0.2"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Sep 2025"
 				}
 			]
 		}
@@ -266,6 +318,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"adb-23r8351": {
+			"title": "watchOS 26.0.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;23R8351.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23r8352": {
+			"title": "watchOS 26.0.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;23R8352.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23r362": {
+			"title": "watchOS 26.0.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/watchOS;23R362.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

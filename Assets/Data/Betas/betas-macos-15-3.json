@@ -53,6 +53,82 @@
 					"quote": "16 January 2025"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "24D60",
+			"date": "2025-01-22",
+			"note": "Apple released it on 21 January in the US, which was 22 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24d60-rc",
+					"quote": "24D60"
+				},
+				{
+					"source": "adb-24d60-rc",
+					"quote": "2025-01-21"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24D60",
+			"date": "2025-01-28",
+			"note": "Apple released it on 27 January in the US, which was 28 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24d60",
+					"quote": "24D60"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.3"
+				},
+				{
+					"source": "security-releases",
+					"quote": "27 Jan 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24D70",
+			"date": "2025-02-11",
+			"note": "15.3.1. Apple released it on 10 February in the US, which was 11 February in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24d70",
+					"quote": "24D70"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.3.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "10 Feb 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24D81",
+			"date": "2025-03-12",
+			"note": "15.3.2. Apple released it on 11 March in the US, which was 12 March in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24d81",
+					"quote": "24D81"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.3.2"
+				},
+				{
+					"source": "security-releases",
+					"quote": "11 Mar 2025"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -61,6 +137,36 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/15.x",
 			"checked": "2026-12-18"
+		},
+		"adb-24d60-rc": {
+			"title": "macOS 15.3 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24D60-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24d60": {
+			"title": "macOS 15.3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24D60.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-24d70": {
+			"title": "macOS 15.3.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24D70.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24d81": {
+			"title": "macOS 15.3.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24D81.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

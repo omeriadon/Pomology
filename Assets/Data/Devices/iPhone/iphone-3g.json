@@ -219,7 +219,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 12.88, 0.03, 11.62, 0.11, 10.34, 0.25, 9.05, 0.5, 7.75, 0.89, 6.47, 1.45, 5.24, 2.18, 4.1, 3.07, 3.07, 4.1, 2.18, 5.24, 1.45, 6.47, 0.89, 7.75, 0.5, 9.05, 0.25, 10.34, 0.11, 11.62, 0.03, 12.88, 0.0],
+			"value": [
+				0,
+				12.88,
+				0.03,
+				11.62,
+				0.11,
+				10.34,
+				0.25,
+				9.05,
+				0.5,
+				7.75,
+				0.89,
+				6.47,
+				1.45,
+				5.24,
+				2.18,
+				4.1,
+				3.07,
+				3.07,
+				4.1,
+				2.18,
+				5.24,
+				1.45,
+				6.47,
+				0.89,
+				7.75,
+				0.5,
+				9.05,
+				0.25,
+				10.34,
+				0.11,
+				11.62,
+				0.03,
+				12.88,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2015",
@@ -276,7 +311,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Top Button"
 			],
 			"evidence": [
 				{
@@ -286,6 +323,14 @@
 				{
 					"source": "apple-spec-3g",
 					"quote": "Home"
+				},
+				{
+					"source": "apple-spec-3g",
+					"quote": "Sleep/wake"
+				},
+				{
+					"source": "apple-spec-3g",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -407,6 +452,16 @@
 				}
 			]
 		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
+				}
+			]
+		},
 		"batteryCapacity": {
 			"value": 1150,
 			"note": "Apple doesn't publish it.",
@@ -442,7 +497,7 @@
 			]
 		},
 		"bluetooth": {
-			"value": 2.0,
+			"value": 2,
 			"evidence": [
 				{
 					"source": "apple-spec-3g",

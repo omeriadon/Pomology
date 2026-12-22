@@ -2,40 +2,37 @@ import SwiftUI
 
 /// Where the downloads are managed: each collection with its size on this device, to add or remove.
 /// Updates arrive on their own, so there's nothing to check by hand.
-struct CatalogueDownloadsSheet: View {
+struct CatalogueDownloadsView: View {
 	@Environment(\.dismiss) private var dismiss
+	var showsCloseButton = false
 
 	private var store: CatalogueStore { .shared }
 
 	var body: some View {
-		NavigationStack {
-			List {
-				ForEach(CatalogueGroup.groups(of: store.collections)) { group in
-					Section(group.title) {
-						ForEach(group.collections) { collection in
-							CatalogueCollectionRow(
-								collection: collection,
-								isDownloaded: Binding {
-									store.selection.collections.contains(collection.id)
-								} set: { isOn in
-									store.setDownloaded(isOn, for: collection)
-								},
-								onDevice: store.usage[collection.id]
-							)
-						}
+		List {
+			ForEach(store.downloadGroups) { group in
+				if let title = group.title {
+					Section(title) {
+						rows(for: group.items)
+					}
+				} else {
+					Section {
+						rows(for: group.items)
 					}
 				}
+			}
 
-				storage
-			}
-			.scrollContentBackground(.hidden)
-			.scrollEdgeEffectStyle(.soft, for: .all)
-			.safeAreaInset(edge: .bottom, spacing: 0) {
-				CatalogueProgressInset()
-			}
-			.navigationTitle("Downloads")
-			.toolbarTitleDisplayMode(.inline)
-			.toolbar {
+			storage
+		}
+		.scrollContentBackground(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .all)
+		.safeAreaInset(edge: .bottom, spacing: 0) {
+			CatalogueProgressInset()
+		}
+		.navigationTitle("Downloads")
+		.toolbarTitleView("Downloads")
+		.toolbar {
+			if showsCloseButton {
 				ToolbarItem(placement: .cancellationAction) {
 					Button(role: .cancel) { dismiss() } label: {
 						Image(systemName: "xmark")
@@ -52,13 +49,24 @@ struct CatalogueDownloadsSheet: View {
 		}
 		// With nothing left, the chooser takes over.
 		.onChange(of: store.needsChoice) { _, needsChoice in
-			if needsChoice {
+			if needsChoice, showsCloseButton {
 				dismiss()
 			}
 		}
-		#if os(macOS)
-		.frame(minWidth: 480, minHeight: 620)
-		#endif
+	}
+
+	private func rows(for items: [CatalogueDownloadItem]) -> some View {
+		ForEach(items) { item in
+			CatalogueCollectionRow(
+				item: item,
+				isDownloaded: Binding {
+					store.selection.collections.contains(item.id)
+				} set: { isOn in
+					store.setDownloaded(isOn, for: item)
+				},
+				onDevice: item.onDevice(in: store.usage)
+			)
+		}
 	}
 
 	private var storage: some View {
@@ -72,5 +80,17 @@ struct CatalogueDownloadsSheet: View {
 			}
 		}
 		.animation(.smooth, value: store.usage)
+	}
+}
+
+/// Sheet wrapper used when tapping the floating download banner.
+struct CatalogueDownloadsSheet: View {
+	var body: some View {
+		NavigationStack {
+			CatalogueDownloadsView(showsCloseButton: true)
+		}
+		#if os(macOS)
+		.frame(minWidth: 480, minHeight: 620)
+		#endif
 	}
 }

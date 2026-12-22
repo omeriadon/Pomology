@@ -195,7 +195,7 @@ struct TabScreen: View {
 	@MainActor final class TabBarCoordinator: NSObject, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate, UIGestureRecognizerDelegate {
 		static let allIdentifier = "all"
 
-		/// Sees every touch in the window without taking any, so the bar can find the scroll view being dragged.
+		/// Sees touches on the tab controller's view without taking any, so the bar can find the scroll view being dragged.
 		private var scrollWatch: UIPanGestureRecognizer?
 		/// The vertical scroll view the bar follows, and where it was last seen. Only one is watched at a time.
 		private weak var followed: UIScrollView?
@@ -346,6 +346,7 @@ struct TabScreen: View {
 				self?.restorePanel()
 			}
 			watchBar()
+			watchSearch()
 		}
 
 		/// Keeps the bar in step with Customise and the pins, which SwiftUI doesn't pass to the host.
@@ -355,11 +356,23 @@ struct TabScreen: View {
 				_ = browser.editingTab
 				_ = browser.barTabs
 				_ = browser.tab
-				_ = browser.searchText
 			} onChange: { [weak self] in
 				Task { @MainActor [weak self] in
 					self?.updateBar()
 					self?.watchBar()
+				}
+			}
+		}
+
+		/// Typing only changes whether the bar may condense, so it doesn't rebuild the bar on every letter.
+		private func watchSearch() {
+			withObservationTracking {
+				_ = browser.searchText
+			} onChange: { [weak self] in
+				Task { @MainActor [weak self] in
+					guard let self else { return }
+					if !mayCondense { bar.setCondensed(false, animated: true) }
+					watchSearch()
 				}
 			}
 		}
@@ -454,40 +467,54 @@ struct TabScreen: View {
 			// Not its frame, which means nothing while it's slid down.
 			barHolder.bounds = CGRect(origin: .zero, size: host.bounds.size)
 			barHolder.center = CGPoint(x: host.bounds.midX, y: host.bounds.midY)
-			watchScreenTouches(in: window)
+			watchScreenTouches(in: controller.view)
 			// Where the system floats its own bar.
 			let safe = window.safeAreaInsets
 			// The same gap below as at the sides, so the bar sits evenly in the screen.
 			bottomMargin = 16
-			let left = max(safe.left, 16)
-			let right = max(safe.right, 16)
+			let left = max(safe.left, 24)
+			let right = max(safe.right, 24)
 			let barTop = host.bounds.height - bottomMargin - LensTabBar.height
 			bar.frame = CGRect(x: left, y: barTop, width: host.bounds.width - left - right, height: LensTabBar.height)
 			makeRoom(above: barTop, for: controller)
 		}
 
-		/// One pan over the whole window, which cancels nothing. A drag that starts on a page's scroll view makes that the
-		/// one the bar follows, so no screen or list has to report its scrolling.
-		private func watchScreenTouches(in window: UIWindow) {
+		/// One pan over the tab controller's view, which cancels nothing. A drag that starts on a page's scroll view makes
+		/// that the one the bar follows, so no screen or list has to report its scrolling. Watching the controller's view
+		/// rather than the window keeps menus, popovers and sheets out of reach.
+		private func watchScreenTouches(in view: UIView) {
 			guard scrollWatch == nil else { return }
 			let pan = UIPanGestureRecognizer(target: self, action: #selector(screenTouched(_:)))
 			pan.cancelsTouchesInView = false
 			pan.delegate = self
-			window.addGestureRecognizer(pan)
+			view.addGestureRecognizer(pan)
 			scrollWatch = pan
 		}
 
 		@objc private func screenTouched(_ pan: UIPanGestureRecognizer) {
-			guard pan.state == .began, let root = pan.view else { return }
+			guard pan.state == .began,
+			      let root = pan.view,
+			      let page = tabController?.selectedViewController?.viewIfLoaded
+			else { return }
 			var view = root.hitTest(pan.location(in: root), with: nil)
+			var found: UIScrollView?
 			while let current = view {
+				if Self.isMenuView(current) { return }
 				// A carousel scrolls sideways and doesn't fill its height, so the bar follows the one that goes up and down.
-				if let scroll = current as? UIScrollView, scroll.contentSize.height > scroll.bounds.height + 1 {
-					follow(scroll)
+				if found == nil, let scroll = current as? UIScrollView, scroll.contentSize.height > scroll.bounds.height + 1 {
+					found = scroll
+				}
+				if current === page {
+					if let found { follow(found) }
 					return
 				}
 				view = current.superview
 			}
+		}
+
+		private static func isMenuView(_ view: UIView) -> Bool {
+			let name = String(describing: type(of: view))
+			return name.contains("ContextMenu") || name.contains("EditMenu")
 		}
 
 		private func follow(_ scroll: UIScrollView) {
@@ -961,6 +988,9 @@ struct TabScreen: View {
 
 		var body: some View {
 			List {
+				#if DEBUG
+					AllPanelDebugSection(close: close)
+				#endif
 				// The recent tab is the bar's old last slot, so it's kept at the top, where the bar's button used to be.
 				Section {
 					AllPanelTabRows(tab: browser.recentTab, close: close)
@@ -986,6 +1016,33 @@ struct TabScreen: View {
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
 		}
 	}
+
+	#if DEBUG
+		private struct AllPanelDebugSection: View {
+			@Environment(Browser.self) private var browser
+			let close: () -> Void
+
+			var body: some View {
+				Section {
+					ForEach(DebugScreen.allCases) { screen in
+						Button {
+							close()
+							browser.path(for: browser.tab).wrappedValue.append(.debug(screen))
+						} label: {
+							Label(screen.title, systemImage: screen.symbol)
+								.frame(maxWidth: .infinity, alignment: .leading)
+								.contentShape(.rect)
+						}
+						.buttonStyle(.plain)
+						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
+					}
+				} header: {
+					Text("Debug")
+						.monospaced()
+				}
+			}
+		}
+	#endif
 
 	/// A list of lists shows the pin in its header, since its rows are what's listed underneath.
 	private struct AllPanelSectionHeader: View {

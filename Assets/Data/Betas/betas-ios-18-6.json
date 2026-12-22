@@ -71,6 +71,46 @@
 		},
 		{
 			"stage": "release",
+			"build": "22G86",
+			"date": "2025-07-30",
+			"note": "Apple released it on 29 July in the US, which was 30 July in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22g86",
+					"quote": "22G86"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 18.6"
+				},
+				{
+					"source": "security-releases",
+					"quote": "29 Jul 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "22G90",
+			"date": "2025-08-15",
+			"note": "18.6.1. Apple released it on 14 August in the US, which was 15 August in Australia.",
+			"evidence": [
+				{
+					"source": "adb-22g90",
+					"quote": "22G90"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 18.6.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "14 Aug 2025"
+				}
+			]
+		},
+		{
+			"stage": "release",
 			"date": "2025-08-20",
 			"build": "22G100",
 			"note": "18.6.2.",
@@ -98,6 +138,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/iPhone/18.x",
 			"checked": "2026-12-18"
+		},
+		"adb-22g86": {
+			"title": "iOS 18.6",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;22G86.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-22g90": {
+			"title": "iOS 18.6.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;22G90.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

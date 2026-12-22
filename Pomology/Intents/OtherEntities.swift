@@ -362,7 +362,7 @@ struct BetaTimelineEntity: IndexedEntity {
 	@EntityProperty(title: "Name", description: "The platform and version of the update, such as iOS 27.4 or macOS 26.")
 	var name: String
 
-	@EntityProperty(title: "Platform", description: "Which Apple platform it's for: iOS, iPadOS, macOS, watchOS, tvOS or visionOS.")
+	@EntityProperty(title: "Platform", description: "Which Apple platform it's for: iOS, iPadOS, macOS, watchOS, tvOS, visionOS, HomePod Software or HomeView Software.")
 	var platform: String
 
 	@EntityProperty(title: "Latest Build", description: "The newest build Apple has released, such as Beta 2 or Release. Empty when nothing has come out yet.")

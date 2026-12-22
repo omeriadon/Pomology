@@ -55,7 +55,7 @@ struct AppCommands: Commands {
 	@Environment(\.openWindow) private var openWindow
 	@Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
 	@Default(.devicesMode) private var mode
-	@Default(.showsAdvanced) private var showsAdvanced
+	@Default(.specVisibilityMode) private var specVisibilityMode
 	@Default(.differencesOnly) private var differencesOnly
 	@FocusedValue(\.searchFocus) private var searchFocus
 	@FocusedValue(\.openDevice) private var device
@@ -118,9 +118,13 @@ struct AppCommands: Commands {
 			modeToggle(.table, key: "2")
 			modeToggle(.compare, key: "3")
 			Divider()
-			Toggle("Show Advanced Specs", isOn: $showsAdvanced)
-				.keyboardShortcut("a", modifiers: [.shift, .command])
-				.disabled(showsDevices == nil && device == nil)
+			Toggle("Show Advanced Specs", isOn: Binding {
+				specVisibilityMode == .advanced
+			} set: { isOn in
+				specVisibilityMode = isOn ? .advanced : .simple
+			})
+			.keyboardShortcut("a", modifiers: [.shift, .command])
+			.disabled(showsDevices == nil && device == nil)
 			Toggle("Only Show Differences", isOn: $differencesOnly)
 				.keyboardShortcut("d", modifiers: [.shift, .command])
 				.disabled(showsDevices == nil || mode != .compare)

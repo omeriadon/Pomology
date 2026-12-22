@@ -34,14 +34,34 @@ struct SpecFormatter {
 	}
 
 	func text(_ row: SpecRow?) -> Text {
-		pieces(row).reduce(Text(verbatim: "")) { result, piece in
+		Self.text(of: pieces(row))
+	}
+
+	/// Both at once, so the value is only formatted once.
+	func textAndPlain(_ row: SpecRow?) -> (text: Text, plain: String) {
+		let pieces = pieces(row)
+		return (Self.text(of: pieces), pieces.map(\.text).joined())
+	}
+
+	private static func text(of pieces: [Piece]) -> Text {
+		pieces.reduce(Text(verbatim: "")) { result, piece in
 			Text("\(result)\(Text(verbatim: piece.text).fontDesign(piece.isNumber ? .monospaced : .default))")
 		}
 	}
 
 	private func pieces(_ row: SpecRow?) -> [Piece] {
 		guard let row, row.isKnown else { return [Piece(text: "—")] }
+		if let displayText = row.displayText {
+			return [Piece(text: displayText)]
+		}
 		let property = row.property
+		if row.label == "ProMotion" || property.key == "displayRefreshRate" {
+			guard let rate = row.value.number else { return [Piece(text: "—")] }
+			return [Piece(text: rate >= 120 ? "Yes" : "—")]
+		}
+		if property.key == "dustResistant" {
+			return [Piece(text: row.value.bool == true ? "IP6X" : "—")]
+		}
 		switch property.type {
 			case .number:
 				guard let number = row.value.number else { break }

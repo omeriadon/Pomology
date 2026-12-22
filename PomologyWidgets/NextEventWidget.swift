@@ -45,28 +45,29 @@ struct NextEventProvider: TimelineProvider {
 	/// One entry now and one at each midnight, so the countdown turns over on time and "Just announced" ends when it should.
 	@MainActor
 	private static func entries(from now: Date, count: Int) -> [NextEventEntry] {
-		let events = WidgetData.pastEvents().compactMap(EventSummary.init)
-			+ WidgetData.confirmedEvents().compactMap(EventSummary.init)
-			+ WidgetData.upcomingEvents().compactMap(EventSummary.init)
+		let files = WidgetData.files()
+		let events = WidgetData.pastEvents(in: files).compactMap(EventSummary.init)
+			+ WidgetData.confirmedEvents(in: files).compactMap(EventSummary.init)
+			+ WidgetData.upcomingEvents(in: files).compactMap(EventSummary.init)
 		var loaded: [String: (art: Image?, photos: [ProductPhoto])] = [:]
 		let dates = [now] + EventSchedule.midnights(after: now, count: count)
 		return dates.map { date in
 			guard let moment = EventSchedule.moment(in: events, at: date) else {
 				return NextEventEntry(date: date, moment: nil, art: nil, photos: [])
 			}
-			if loaded[moment.event.id] == nil { loaded[moment.event.id] = artwork(for: moment.event) }
+			if loaded[moment.event.id] == nil { loaded[moment.event.id] = artwork(for: moment.event, files: files) }
 			let artwork = loaded[moment.event.id]
 			return NextEventEntry(date: date, moment: moment, art: artwork?.art, photos: artwork?.photos ?? [])
 		}
 	}
 
 	@MainActor
-	private static func artwork(for event: EventSummary) -> (art: Image?, photos: [ProductPhoto]) {
+	private static func artwork(for event: EventSummary, files: [URL]) -> (art: Image?, photos: [ProductPhoto]) {
 		let art = event.inviteAsset.flatMap { WidgetImages.image(named: $0, maxPixels: 700) }
 		var photos: [ProductPhoto] = []
 		var candidates: [(product: EventSummary.Product, category: String, asset: String)] = []
 		for product in event.products where candidates.count < 12 {
-			guard let id = product.deviceID, let device = WidgetData.device(id),
+			guard let id = product.deviceID, let device = WidgetData.device(id, in: files),
 			      let asset = device.images?.compactMap(\.asset).first
 			else { continue }
 			candidates.append((product, device.category, asset))

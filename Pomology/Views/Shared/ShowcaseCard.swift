@@ -1,3 +1,4 @@
+import ImageIO
 import SwiftUI
 
 /// A big button in a page: its title and a chevron, with a row of pictures underneath of what it opens.
@@ -36,6 +37,40 @@ struct ShowcaseCard<Pictures: View>: View {
 		.buttonStyle(.plain)
 		.disabled(isLoading)
 		.accessibilityLabel(title)
+	}
+}
+
+/// A photo in a `ShowcaseCard`. It's framed to the photo's shape, read from the file's header,
+/// so the row has its final height before the photo has loaded.
+struct ShowcasePicture: View {
+	/// More than could ever fit across the widest card, so there's no need to make or load the rest.
+	static let limit = 24
+
+	@Environment(\.colorScheme) private var colorScheme
+	let asset: String
+
+	var body: some View {
+		if let ratio = Self.ratio(of: asset, dark: colorScheme == .dark) {
+			CatalogueImage(asset)
+				.aspectRatio(ratio, contentMode: .fit)
+		} else {
+			// Not on this device yet, so its shape isn't known.
+			CatalogueImage(asset)
+		}
+	}
+
+	private static func ratio(of asset: String, dark: Bool) -> CGFloat? {
+		guard let url = CatalogueFiles.cachedImageURL(asset: asset, dark: dark, small: true),
+		      let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+		      let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+		      let width = properties[kCGImagePropertyPixelWidth] as? Int,
+		      let height = properties[kCGImagePropertyPixelHeight] as? Int,
+		      width > 0, height > 0
+		else { return nil }
+		// Matches the decoder, which turns a photo upright only when it also scales it down.
+		let isTurned = (properties[kCGImagePropertyOrientation] as? Int ?? 1) >= 5
+			&& max(width, height) > (CatalogueImages.Quality.thumbnail.maxPixels ?? .max)
+		return isTurned ? CGFloat(height) / CGFloat(width) : CGFloat(width) / CGFloat(height)
 	}
 }
 

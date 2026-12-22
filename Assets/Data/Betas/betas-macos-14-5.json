@@ -69,6 +69,42 @@
 					"quote": "30 April 2024"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23F79",
+			"date": "2024-05-10",
+			"note": "Apple released it on 9 May in the US, which was 10 May in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23f79-rc",
+					"quote": "23F79"
+				},
+				{
+					"source": "adb-23f79-rc",
+					"quote": "2024-05-09"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23F79",
+			"date": "2024-05-14",
+			"note": "Apple released it on 13 May in the US, which was 14 May in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23f79",
+					"quote": "23F79"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sonoma 14.5"
+				},
+				{
+					"source": "security-releases",
+					"quote": "13 May 2024"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -77,6 +113,24 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/14.x",
 			"checked": "2026-12-18"
+		},
+		"adb-23f79-rc": {
+			"title": "macOS 14.5 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23F79-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23f79": {
+			"title": "macOS 14.5",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23F79.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

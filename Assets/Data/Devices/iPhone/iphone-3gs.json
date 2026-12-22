@@ -41,7 +41,7 @@
 			"title": "Identify your iPhone model",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108044",
-			"checked": "2026-12-17"
+			"checked": "2026-12-22"
 		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -227,7 +227,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 12.88, 0.03, 11.62, 0.11, 10.34, 0.25, 9.05, 0.5, 7.75, 0.89, 6.47, 1.45, 5.24, 2.18, 4.1, 3.07, 3.07, 4.1, 2.18, 5.24, 1.45, 6.47, 0.89, 7.75, 0.5, 9.05, 0.25, 10.34, 0.11, 11.62, 0.03, 12.88, 0.0],
+			"value": [
+				0,
+				12.88,
+				0.03,
+				11.62,
+				0.11,
+				10.34,
+				0.25,
+				9.05,
+				0.5,
+				7.75,
+				0.89,
+				6.47,
+				1.45,
+				5.24,
+				2.18,
+				4.1,
+				3.07,
+				3.07,
+				4.1,
+				2.18,
+				5.24,
+				1.45,
+				6.47,
+				0.89,
+				7.75,
+				0.5,
+				9.05,
+				0.25,
+				10.34,
+				0.11,
+				11.62,
+				0.03,
+				12.88,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2015",
@@ -275,7 +310,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Top Button"
 			],
 			"evidence": [
 				{
@@ -285,6 +322,14 @@
 				{
 					"source": "apple-spec-3gs",
 					"quote": "Home"
+				},
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Sleep/wake"
+				},
+				{
+					"source": "apple-spec-3gs",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -304,13 +349,15 @@
 		},
 		"storage": {
 			"value": [
-				8
+				8,
+				16,
+				32
 			],
-			"note": "Apple's identify page and the 2009 US release also list 16GB and 32GB models. The tech specs page lists only 8GB.",
+			"note": "Every capacity Apple's identify page lists, including ones added or dropped after launch. AppleDB lists them too.",
 			"evidence": [
 				{
-					"source": "apple-spec-3gs",
-					"quote": "8GB flash drive"
+					"source": "apple-identify",
+					"quote": "Capacity: 8 GB, 16 GB, 32 GB Colours: Black and white Model number on the back cover: A1325, A1303"
 				}
 			]
 		},
@@ -403,6 +450,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},

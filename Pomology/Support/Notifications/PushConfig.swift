@@ -1,10 +1,95 @@
 import Defaults
 import Foundation
 
+/// Reminder lead times for upcoming Apple events.
+nonisolated enum EventReminderOffset: String, CaseIterable, Identifiable, Codable, Hashable, Defaults.Serializable, Sendable {
+	case twoWeeks = "2w"
+	case oneWeek = "1w"
+	case twoDays = "2d"
+	case oneDay = "1d"
+	case fiveHours = "5h"
+	case twoHours = "2h"
+	case oneHour = "1h"
+	case thirtyMinutes = "30m"
+	case fifteenMinutes = "15m"
+	case tenMinutes = "10m"
+	case fiveMinutes = "5m"
+	case atStart = "0m"
+
+	var id: Self { self }
+
+	var title: String {
+		switch self {
+			case .twoWeeks: "2 weeks before"
+			case .oneWeek: "1 week before"
+			case .twoDays: "2 days before"
+			case .oneDay: "1 day before"
+			case .fiveHours: "5 hours before"
+			case .twoHours: "2 hours before"
+			case .oneHour: "1 hour before"
+			case .thirtyMinutes: "30 minutes before"
+			case .fifteenMinutes: "15 minutes before"
+			case .tenMinutes: "10 minutes before"
+			case .fiveMinutes: "5 minutes before"
+			case .atStart: "At start"
+		}
+	}
+
+	var shortTitle: String {
+		switch self {
+			case .twoWeeks: "2w"
+			case .oneWeek: "1w"
+			case .twoDays: "2d"
+			case .oneDay: "1d"
+			case .fiveHours: "5h"
+			case .twoHours: "2h"
+			case .oneHour: "1h"
+			case .thirtyMinutes: "30m"
+			case .fifteenMinutes: "15m"
+			case .tenMinutes: "10m"
+			case .fiveMinutes: "5m"
+			case .atStart: "Start"
+		}
+	}
+}
+
+/// Reminder lead times for product press releases and device public availability.
+nonisolated enum ReleaseReminderOffset: String, CaseIterable, Identifiable, Codable, Hashable, Defaults.Serializable, Sendable {
+	case oneDay = "1d"
+	case now = "0m"
+
+	var id: Self { self }
+
+	var title: String {
+		switch self {
+			case .oneDay: "1 day before"
+			case .now: "Now"
+		}
+	}
+}
+
+/// Which OS build channels trigger a notification for a given platform.
+nonisolated enum OSNotificationLevel: String, CaseIterable, Identifiable, Codable, Hashable, Defaults.Serializable, Sendable {
+	case off
+	case publicOnly
+	case publicBeta
+	case developerBeta
+
+	var id: Self { self }
+
+	var title: String {
+		switch self {
+			case .off: "Off"
+			case .publicOnly: "Public Releases"
+			case .publicBeta: "Public + Public Betas"
+			case .developerBeta: "Public + All Betas"
+		}
+	}
+}
+
 /// Configuration and stored preferences for the Pomology APNs push server.
 nonisolated enum PushConfig {
 	/// Default base URL of the deployed Pomology Vapor push server (e.g. `https://push.pomology.app`).
-	/// Set this once your Dokploy service has a domain, or override it in Settings.
 	static let defaultServerURL = "https://pomology.adonis.pt"
 
 	enum Environment: String, Codable, Sendable {
@@ -39,8 +124,33 @@ nonisolated extension Defaults.Keys {
 	static let pushDeviceID = Key<String>("pushDeviceID", default: "")
 	/// iCloud-synced identifier grouping all of one person's devices so notification toggles apply to all of them at once.
 	static let pushAccountID = Key<String>("pushAccountID", default: "", iCloud: true)
-	static let notifyEventConfirmed = Key<Bool>("notifyEventConfirmed", default: true, iCloud: true)
-	static let notifyEventReminders = Key<Bool>("notifyEventReminders", default: true, iCloud: true)
-	static let notifyEventLive = Key<Bool>("notifyEventLive", default: true, iCloud: true)
+
+	/// Apple leadership changes.
+	static let notifyLeadershipChanges = Key<Bool>("notifyLeadershipChanges", default: true, iCloud: true)
+	/// Upcoming Apple event reminder intervals. Having any selected also subscribes to confirmed event alerts.
+	static let notifyEventReminderOffsets = Key<Set<EventReminderOffset>>(
+		"notifyEventReminderOffsets",
+		default: [.oneDay, .fifteenMinutes, .atStart],
+		iCloud: true
+	)
+	/// Product press release reminder intervals. Having any selected also subscribes to confirmed press release alerts.
+	static let notifyPressReleaseOffsets = Key<Set<ReleaseReminderOffset>>(
+		"notifyPressReleaseOffsets",
+		default: [.oneDay, .now],
+		iCloud: true
+	)
+	/// New device public availability reminder intervals.
+	static let notifyAvailabilityOffsets = Key<Set<ReleaseReminderOffset>>(
+		"notifyAvailabilityOffsets",
+		default: [.oneDay, .now],
+		iCloud: true
+	)
+	/// Per-OS notification channel, keyed by `BetaTimeline.Platform.rawValue`.
+	static let notifyOSLevels = Key<[String: OSNotificationLevel]>(
+		"notifyOSLevels",
+		default: Dictionary(uniqueKeysWithValues: BetaTimeline.Platform.allCases.map { ($0.rawValue, .publicOnly) }),
+		iCloud: true
+	)
+	/// Live Activities for Apple events (not public releases).
 	static let liveActivitiesEnabled = Key<Bool>("liveActivitiesEnabled", default: true, iCloud: true)
 }

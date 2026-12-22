@@ -252,6 +252,46 @@
 					"source": "owner"
 				}
 			]
+		},
+		{
+			"stage": "release",
+			"build": "23E254",
+			"date": "2026-04-09",
+			"note": "26.4.1. Apple released it on 8 April in the US, which was 9 April in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23e254",
+					"quote": "23E254"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.4.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "08 Apr 2026"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23E261",
+			"date": "2026-04-23",
+			"note": "26.4.2. Apple released it on 22 April in the US, which was 23 April in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23e261",
+					"quote": "23E261"
+				},
+				{
+					"source": "security-releases",
+					"quote": "iOS 26.4.2"
+				},
+				{
+					"source": "security-releases",
+					"quote": "22 Apr 2026"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -278,6 +318,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"adb-23e254": {
+			"title": "iOS 26.4.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23E254.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-23e261": {
+			"title": "iOS 26.4.2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/iOS;23E261.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

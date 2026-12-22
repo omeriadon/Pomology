@@ -27,7 +27,14 @@ import WidgetKit
 
 	/// The catalogue every screen reads.
 	private(set) var catalogue: Catalogue
-	private(set) var phase = Phase.idle
+	private(set) var phase = Phase.idle {
+		didSet {
+			if isBusy != phase.isBusy { isBusy = phase.isBusy }
+		}
+	}
+
+	/// Stored rather than worked out from `phase`, so a view that only needs this isn't redrawn at every step of a download.
+	private(set) var isBusy = false
 	/// What the last check found, kept between launches.
 	private(set) var state: CatalogueFiles.State?
 	/// What someone chose to download.
@@ -74,13 +81,6 @@ import WidgetKit
 		manifest = state?.manifest
 	}
 
-	var isBusy: Bool {
-		switch phase {
-			case .checking, .working: true
-			default: false
-		}
-	}
-
 	/// Nothing is chosen, so there's nothing to show yet.
 	var needsChoice: Bool { selection.isEmpty }
 
@@ -90,16 +90,17 @@ import WidgetKit
 	}
 
 	func hasLoaded(allOf ids: Set<String>) -> Bool {
-		ids.allSatisfy { hasLoaded($0) }
+		expanded(ids).allSatisfy { hasLoaded($0) }
 	}
 
 	func isLoading(anyOf ids: Set<String>) -> Bool {
-		!loadingCollections.isDisjoint(with: ids)
+		!loadingCollections.isDisjoint(with: expanded(ids))
 	}
 
 	/// Ensures the requested collections are loaded in `catalogue`, fetching them on demand from R2 if online.
 	func ensureAvailable(_ ids: Set<String>) async {
-		let missing = ids.filter { !hasLoaded($0) && !loadingCollections.contains($0) }
+		let expanded = expanded(ids)
+		let missing = expanded.filter { !hasLoaded($0) && !loadingCollections.contains($0) }
 		guard !missing.isEmpty else { return }
 		loadingCollections.formUnion(missing)
 		failedOnlineCollections.subtract(missing)
@@ -126,9 +127,37 @@ import WidgetKit
 		}
 	}
 
+	/// Expands merged collection IDs (e.g. `devices` -> `accessories`, `components`, `bands`) when the manifest still lists them separately.
+	private func expanded(_ ids: Set<String>) -> Set<String> {
+		let listed = manifest.map { Set($0.collections.map(\.id)) }
+		var result = ids
+		for id in ids {
+			if let extras = CatalogueGroup.linkedIDs[id] {
+				for extra in extras where listed?.contains(extra) ?? true {
+					result.insert(extra)
+				}
+			}
+		}
+		if let listed {
+			result.formIntersection(listed)
+		}
+		return result.isEmpty ? ids : result
+	}
+
 	/// The collections someone can pick, in the order the server lists them.
 	var collections: [RemoteCatalogue.Collection] {
-		manifest?.collections.filter { !$0.required } ?? []
+		guard let manifest else { return [] }
+		let required = CatalogueSync.requiredIDs(in: manifest)
+		return manifest.collections.filter { !required.contains($0.id) }
+	}
+
+	/// The grouped rows shown in Downloads and the first-launch chooser.
+	var downloadGroups: [CatalogueGroup] {
+		CatalogueGroup.groups(of: collections)
+	}
+
+	var downloadItems: [CatalogueDownloadItem] {
+		downloadGroups.flatMap(\.items)
 	}
 
 	/// Whether something is downloading outside the chooser, which shows its own progress. Its progress sits at the top of the screen.
@@ -197,17 +226,17 @@ import WidgetKit
 		refresh(requested: true)
 	}
 
-	/// Adds or removes one collection's data and photos.
-	func setDownloaded(_ downloaded: Bool, for collection: RemoteCatalogue.Collection) {
+	/// Adds or removes a download item's data and photos.
+	func setDownloaded(_ downloaded: Bool, for item: CatalogueDownloadItem) {
 		var selection = selection
 		if downloaded {
-			selection.collections.insert(collection.id)
-			selection.offlinePhotos.insert(collection.id)
+			selection.collections.formUnion(item.collectionIDs)
+			selection.offlinePhotos.formUnion(item.collectionIDs)
 		} else {
-			selection.collections.remove(collection.id)
-			selection.offlinePhotos.remove(collection.id)
-			onlineCollections.remove(collection.id)
-			onlineFiles.removeAll { $0.collection == collection.id }
+			selection.collections.subtract(item.collectionIDs)
+			selection.offlinePhotos.subtract(item.collectionIDs)
+			onlineCollections.subtract(item.collectionIDs)
+			onlineFiles.removeAll { item.collectionIDs.contains($0.collection) }
 		}
 		choose(selection)
 		if selection.isEmpty {
@@ -291,7 +320,8 @@ import WidgetKit
 						}
 				}
 				manifest = state?.manifest ?? manifest
-				try await CatalogueSync.shared.syncOfflinePhotos(used) { progress in
+				let required = manifest.map(CatalogueSync.requiredIDs(in:)) ?? []
+				try await CatalogueSync.shared.syncOfflinePhotos(used, required: required) { progress in
 					Task { @MainActor in
 						CatalogueStore.shared.show(progress)
 					}

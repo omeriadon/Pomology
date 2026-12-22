@@ -53,6 +53,62 @@
 					"quote": "9 January 2024"
 				}
 			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"build": "23D56",
+			"date": "2024-01-18",
+			"note": "Apple released it on 17 January in the US, which was 18 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23d56-rc",
+					"quote": "23D56"
+				},
+				{
+					"source": "adb-23d56-rc",
+					"quote": "2024-01-17"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23D56",
+			"date": "2024-01-23",
+			"note": "Apple released it on 22 January in the US, which was 23 January in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23d56",
+					"quote": "23D56"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sonoma 14.3"
+				},
+				{
+					"source": "security-releases",
+					"quote": "22 Jan 2024"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "23D60",
+			"date": "2024-02-09",
+			"note": "14.3.1. Apple released it on 8 February in the US, which was 9 February in Australia.",
+			"evidence": [
+				{
+					"source": "adb-23d60",
+					"quote": "23D60"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sonoma 14.3.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "08 Feb 2024"
+				}
+			]
 		}
 	],
 	"sources": {
@@ -61,6 +117,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Beta_Firmware/Mac/14.x",
 			"checked": "2026-12-18"
+		},
+		"adb-23d56-rc": {
+			"title": "macOS 14.3 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23D56-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-23d56": {
+			"title": "macOS 14.3",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23D56.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"adb-23d60": {
+			"title": "macOS 14.3.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;23D60.json",
+			"checked": "2026-12-22"
 		}
 	}
 }

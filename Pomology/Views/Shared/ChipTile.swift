@@ -26,20 +26,21 @@ struct ChipTile<Content: View>: View {
 		ZStack {
 			ChipTileBackground(palette: palette, width: width, height: height)
 			if height >= 44 {
+				// Fades out towards the middle. The gradient is the line's own colour, as a mask costs a pass per tile.
 				DieFloorplan()
-					.stroke(palette.ink.opacity(0.22), lineWidth: max(0.5, side * 0.006))
-					.padding(side * 0.06)
-					.mask(
+					.stroke(
 						RadialGradient(
 							stops: [
-								.init(color: .clear, location: 0.5),
-								.init(color: .black, location: 1),
+								.init(color: palette.ink.opacity(0), location: 0.5),
+								.init(color: palette.ink.opacity(0.22), location: 1),
 							],
 							center: .center,
 							startRadius: 0,
 							endRadius: side * 0.62
-						)
+						),
+						lineWidth: max(0.5, side * 0.006)
 					)
+					.padding(side * 0.06)
 			}
 			content
 				.padding(.horizontal, width * 0.06)

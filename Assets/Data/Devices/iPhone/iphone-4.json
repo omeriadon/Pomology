@@ -53,7 +53,7 @@
 			"title": "Identify your iPhone model",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108044",
-			"checked": "2026-12-17"
+			"checked": "2026-12-22"
 		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -227,7 +227,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 8.94, 0.05, 8.07, 0.18, 7.2, 0.38, 6.35, 0.66, 5.51, 1.01, 4.7, 1.46, 3.94, 1.98, 3.23, 2.59, 2.59, 3.23, 1.98, 3.94, 1.46, 4.7, 1.01, 5.51, 0.66, 6.35, 0.38, 7.2, 0.18, 8.07, 0.05, 8.94, 0.0],
+			"value": [
+				0,
+				8.94,
+				0.05,
+				8.07,
+				0.18,
+				7.2,
+				0.38,
+				6.35,
+				0.66,
+				5.51,
+				1.01,
+				4.7,
+				1.46,
+				3.94,
+				1.98,
+				3.23,
+				2.59,
+				2.59,
+				3.23,
+				1.98,
+				3.94,
+				1.46,
+				4.7,
+				1.01,
+				5.51,
+				0.66,
+				6.35,
+				0.38,
+				7.2,
+				0.18,
+				8.07,
+				0.05,
+				8.94,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2015",
@@ -284,7 +319,9 @@
 		"buttons": {
 			"value": [
 				"Home Button",
-				"Ring/Silent Switch"
+				"Volume Buttons",
+				"Ring/Silent Switch",
+				"Top Button"
 			],
 			"evidence": [
 				{
@@ -294,6 +331,14 @@
 				{
 					"source": "apple-spec-4",
 					"quote": "Home"
+				},
+				{
+					"source": "apple-spec-4",
+					"quote": "Sleep/wake"
+				},
+				{
+					"source": "apple-spec-4",
+					"quote": "Volume up/down"
 				}
 			]
 		},
@@ -322,14 +367,15 @@
 		},
 		"storage": {
 			"value": [
+				8,
 				16,
 				32
 			],
-			"note": "Apple's identify page also lists an 8GB model.",
+			"note": "Every capacity Apple's identify page lists, including ones added or dropped after launch. AppleDB lists them too.",
 			"evidence": [
 				{
-					"source": "apple-spec-4",
-					"quote": "16GB or 32GB flash drive"
+					"source": "apple-identify",
+					"quote": "Capacity: 8 GB, 16 GB, 32 GB Colours: Black and white Model number on the back cover: A1349, A1332"
 				}
 			]
 		},
@@ -422,6 +468,16 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"cinematicVideo": {
+			"value": false,
+			"note": "Cinematic mode arrived with iPhone 13.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "Cinematic mode arrived with iPhone 13"
 				}
 			]
 		},

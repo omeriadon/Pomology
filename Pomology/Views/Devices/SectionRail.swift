@@ -3,13 +3,14 @@ import SwiftUI
 /// Jumps between sections. Tap a symbol, or drag along the rail to scrub.
 struct SectionRail: View {
 	@State private var height: CGFloat = 0
-	@State private var railTop: CGFloat = 0
 	/// The device these sections belong to.
 	let page: String
 	let sections: [DeviceView.Section]
 	let current: String?
-	/// Where the device page's white header ends, in `DeviceView.pageSpace`.
-	var whiteBottom: CGFloat = 0
+	/// How many buttons, from the first, are over the device page's white header.
+	var onWhite = 0
+	/// Where the first button starts, in `DeviceView.pageSpace`.
+	var topChanged: (CGFloat) -> Void = { _ in }
 	let jump: (String) -> Void
 
 	private var currentID: String? { current ?? sections.first?.id }
@@ -39,11 +40,10 @@ struct SectionRail: View {
 	private var buttons: some View {
 		VStack(spacing: 0) {
 			ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
-				let midY = railTop + (CGFloat(index) + 0.5) * RailButton.height
 				RailButton(
 					section: section,
 					isCurrent: section.id == currentID,
-					isOnWhite: midY < whiteBottom,
+					isOnWhite: index < onWhite,
 					jump: jump
 				)
 				.equatable()
@@ -52,7 +52,7 @@ struct SectionRail: View {
 		.onGeometryChange(for: CGFloat.self) {
 			$0.frame(in: .named(DeviceView.pageSpace)).minY
 		} action: {
-			railTop = $0
+			topChanged($0)
 		}
 	}
 

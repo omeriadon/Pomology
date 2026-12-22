@@ -581,7 +581,10 @@
 					"note": "0 means square. Apple's dimensional drawing shows the display's active area as a plain rectangle with square corners."
 				},
 				"resolution": {
-					"value": [272, 340],
+					"value": [
+						272,
+						340
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -630,11 +633,11 @@
 				},
 				"displayArea": {
 					"value": 563,
-					"note": "Apple doesn't publish it for this watch. It's the area Apple lists for Apple Watch Series 3, which has the same 272 by 340 display in the same size case.",
+					"note": "Calculated from the display active area in Apple's dimensional drawing, 21.22 by 26.52 mm. It matches the figure Apple lists for Series 3 (38mm).",
 					"evidence": [
 						{
-							"source": "apple-specs-s3",
-							"quote": "563 sq mm display area"
+							"source": "apple-guidelines-2020",
+							"quote": "40.117 Apple Watch (1st generation) & Apple Watch Series 1, 38 mm"
 						}
 					]
 				},

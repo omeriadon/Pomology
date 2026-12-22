@@ -285,6 +285,27 @@
 				}
 			]
 		},
+		"buttons": {
+			"value": [
+				"Home Button",
+				"Volume Buttons",
+				"Top Button"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "On/Off - Sleep/Wake"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Volume up/down"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Home"
+				}
+			]
+		},
 		"biometrics": {
 			"value": "Touch ID",
 			"evidence": [
@@ -334,7 +355,9 @@
 			]
 		},
 		"modem": {
-			"value": ["intel-xmm7560"],
+			"value": [
+				"intel-xmm7560"
+			],
 			"note": "Apple doesn't name it. Only The Apple Wiki's baseband list names it for this iPad.",
 			"evidence": [
 				{
@@ -714,14 +737,14 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 15.61, 4.17, 11.43, 8.69, 6.91, 12.74, 2.87, 15.06, 0.56, 15.59, 0.02],
+			"value": [0, 15.61, 0.02, 11.44, 0.56, 6.92, 2.87, 2.87, 6.91, 0.55, 11.43, 0.02, 15.61, 0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
 					"quote": "FRONT PROFILE (ALL FOUR CORNERS)"
 				}
 			],
-			"note": "From the drawing's FRONT PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+			"note": "From the drawing's FRONT PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. Its heights are measured from where the curve ends, so they're taken from 15.61 here. It says the profile applies to all four corners."
 		}
 	},
 	"screens": [
@@ -866,28 +889,8 @@
 					],
 					"note": "The drawing prints 9.28 mm for this side."
 				},
-				"bezelLeft": {
-					"value": 9.28,
-					"evidence": [
-						{
-							"source": "apple-drawing",
-							"quote": "9.28 ACTIVE AREA"
-						}
-					],
-					"note": "Not printed for this side. It's the body's 174.08 mm, less the active area's 155.52 mm and the opposite side's 9.28 mm, all from the same drawing."
-				},
-				"bezelRight": {
-					"value": 9.28,
-					"evidence": [
-						{
-							"source": "apple-drawing",
-							"quote": "9.28 ACTIVE AREA"
-						}
-					],
-					"note": "The drawing prints 9.28 mm for this side."
-				},
 				"screenCornerRadius": {
-					"value": 0.0,
+					"value": 0,
 					"evidence": [
 						{
 							"source": "screen-specs",

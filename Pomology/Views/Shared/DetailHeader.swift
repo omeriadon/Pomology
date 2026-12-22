@@ -9,6 +9,8 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 	var isWhite = true
 	/// Leaves room for the device page's section rail.
 	var hasRail = false
+	/// Space beneath the artwork inside the showcase. Set to 0 for cutout portraits that sit flush on the bottom edge.
+	var bottomPadding: CGFloat = 24
 	let title: String
 	/// Finish or colour names.
 	var finishes: [String] = []
@@ -61,7 +63,7 @@ struct DetailHeader<Art: View, Subtitle: View>: View {
 			.padding(.horizontal, hasRail ? 44 : 20)
 			// All the space above the artwork is here, so scrolling to the header goes right to the top.
 			.padding(.top, 12)
-			.padding(.bottom, 24)
+			.padding(.bottom, bottomPadding)
 			.frame(maxWidth: .infinity)
 			// Mirrors the showcase out under the top bar and any glass column beside it, instead of leaving a plain edge.
 			.backgroundExtensionEffect(isEnabled: Self.extendsUnderSidebar)

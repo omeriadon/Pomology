@@ -11,13 +11,16 @@ nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
 	let property: Property
 	let spec: Spec?
 	let source: Source?
+	/// Optional pre-formatted marketing text (e.g. "18MP Center Stage", "48MP Fusion Telephoto") while keeping numeric `spec` intact.
+	var displayText: String?
 
 	var value: JSONValue { spec?.value ?? .null }
 	var isKnown: Bool { value != .null }
 }
 
 /// Everything in the catalogue. A value never changes; an update from GitHub swaps in a new one.
-nonisolated struct Catalogue: Sendable {
+/// It's a class so that handing it to a view copies one reference, not every list in it, and SwiftUI can tell at once that it's the same.
+final nonisolated class Catalogue: Sendable {
 	let sections: [PropertySection]
 	let properties: [Property]
 	let devices: [Device]
@@ -74,7 +77,7 @@ nonisolated struct Catalogue: Sendable {
 	/// The catalogue the app shows now. It changes when an update from GitHub is applied.
 	static var current: Catalogue { LiveCatalogue.shared.catalogue }
 
-	init(files: [URL]) {
+	convenience init(files: [URL]) {
 		self.init(contents: CatalogueContents(files: files))
 	}
 
@@ -372,11 +375,21 @@ nonisolated struct Catalogue: Sendable {
 
 	/// Properties that make sense as a table column: one value per device.
 	var columns: [Property] {
-		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" && isInUse($0) }
+		properties.filter {
+			!SpecVisibility.isAlwaysHidden($0)
+				&& ($0.scope == .device || $0.scope == .screen)
+				&& $0.key != "accessories"
+				&& isInUse($0)
+		}
 	}
 
 	func columns(for category: DeviceCategory) -> [Property] {
-		properties.filter { ($0.scope == .device || $0.scope == .screen) && $0.key != "accessories" && $0.applies(to: category.rawValue) }
+		properties.filter {
+			!SpecVisibility.isAlwaysHidden($0)
+				&& ($0.scope == .device || $0.scope == .screen)
+				&& $0.key != "accessories"
+				&& $0.applies(to: category.rawValue)
+		}
 	}
 
 	/// The row a table column shows. Screen columns use the main screen.
@@ -384,28 +397,44 @@ nonisolated struct Catalogue: Sendable {
 		property.scope == .screen ? "screen.0.\(property.key)" : property.key
 	}
 
-	private static func makeRows(for device: Device, properties: [Property], parts: [String: Part]) -> [SpecRow] {
+	private static func makeRows(for device: Device, properties: [Property], parts _: [String: Part]) -> [SpecRow] {
 		func row(_ id: String, _ label: String, _ property: Property, _ spec: Spec?, _ sources: [String: Source], group: String? = nil) -> SpecRow {
 			SpecRow(id: id, label: label, group: group, property: property, spec: spec, source: spec?.evidence?.first.flatMap { sources[$0.source] })
 		}
 
-		let chip = device.chipID.flatMap { parts[$0] }
-		let variantID = device.specs["chip"]?.variant
-		let variant = chip?.variants?.first { $0.id == variantID }
 		var rows: [SpecRow] = []
 
 		for property in properties {
 			switch property.scope {
 				case .device:
+					if property.key == "chip" {
+						// Consolidate primary chip, co-processor, modem, wireless chip, and UWB chip into one Chips row.
+						// Chip internals are never expanded onto the device page; each chip links to its own PartView.
+						let chipKeys = ["chip", "coProcessor", "modem", "wirelessChip", "ultraWidebandChip"]
+						var chipIDs: [String] = []
+						var seen = Set<String>()
+						for key in chipKeys {
+							guard let spec = device.specs[key] else { continue }
+							for id in spec.value.strings where id != "none" && seen.insert(id).inserted {
+								chipIDs.append(id)
+							}
+						}
+						if !chipIDs.isEmpty {
+							let primary = device.specs["chip"]
+							let combined = Spec(
+								value: .array(chipIDs.map(JSONValue.string)),
+								variant: primary?.variant,
+								note: primary?.note,
+								evidence: primary?.evidence
+							)
+							let label = chipIDs.count > 1 ? "Chips" : "Chip"
+							rows.append(row("chip", label, property, combined, device.sources))
+						}
+						continue
+					}
 					// Optional properties, such as closed height, only appear on devices that have them.
 					guard let spec = device.specs[property.key] else { continue }
 					rows.append(row(property.key, property.label, property, spec, device.sources))
-					if property.key == "chip", let chip {
-						for chipProperty in properties where chipProperty.scope == .chip {
-							guard let spec = variant?.specs[chipProperty.key] ?? chip.specs[chipProperty.key] else { continue }
-							rows.append(row("chip.\(chipProperty.key)", chipProperty.label, chipProperty, spec, chip.sources))
-						}
-					}
 				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .airtag, .display, .remote, .accessory, .watchCase, .product, .chargingCase:
 					continue
 			}
@@ -413,23 +442,15 @@ nonisolated struct Catalogue: Sendable {
 		for (index, screen) in device.screens.enumerated() {
 			for property in properties where property.scope == .screen && property.applies(to: device.category) {
 				let group = device.screens.count > 1 ? screen.name : nil
-				rows.append(row("screen.\(index).\(property.key)", property.label, property, screen.specs[property.key], device.sources, group: group))
+				let label = (property.key == "refreshRate" && device.category != "vision") ? "ProMotion" : property.label
+				rows.append(row("screen.\(index).\(property.key)", label, property, screen.specs[property.key], device.sources, group: group))
 			}
 		}
-		// Each Mac configuration is one version of its chip, so it shows that version's cores alongside its memory and storage.
+		// Each Mac configuration lists its memory, storage and starting price without repeating chip internals.
 		for (index, configuration) in (device.configurations ?? []).enumerated() {
-			let version = chip?.variants?.first { $0.id == configuration.id }
-			for property in properties {
-				switch property.scope {
-					case .configuration:
-						guard let spec = configuration.specs[property.key] else { continue }
-						rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
-					case .chip:
-						guard let chip, let spec = version?.specs[property.key] else { continue }
-						rows.append(row("configuration.\(index).chip.\(property.key)", property.label, property, spec, chip.sources, group: configuration.name))
-					default:
-						continue
-				}
+			for property in properties where property.scope == .configuration {
+				guard let spec = configuration.specs[property.key] else { continue }
+				rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
 			}
 		}
 		// Each Apple Watch case shows its own material, weight and price, grouped under its name.
@@ -448,7 +469,9 @@ nonisolated struct Catalogue: Sendable {
 		}
 		if let property = properties.first(where: { $0.key == "megapixels" }) {
 			for camera in device.cameras {
-				rows.append(row("camera.\(camera.id)", "\(camera.name) Camera", property, camera.specs["megapixels"], device.sources))
+				var cameraRow = row("camera.\(camera.id)", "\(camera.name) Camera", property, camera.specs["megapixels"], device.sources)
+				cameraRow.displayText = device.cameraLabel(for: camera)
+				rows.append(cameraRow)
 			}
 		}
 		return rows

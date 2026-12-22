@@ -119,6 +119,39 @@
 			]
 		},
 		{
+			"stage": "releaseCandidate",
+			"build": "24B82",
+			"date": "2024-10-22",
+			"note": "Apple released it on 21 October in the US, which was 22 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24b82",
+					"quote": "24B82"
+				},
+				{
+					"source": "adb-24b82",
+					"quote": "2024-10-21"
+				}
+			]
+		},
+		{
+			"stage": "releaseCandidate",
+			"number": 2,
+			"build": "24B83",
+			"date": "2024-10-25",
+			"note": "Apple released it on 24 October in the US, which was 25 October in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24b83-rc",
+					"quote": "24B83"
+				},
+				{
+					"source": "adb-24b83-rc",
+					"quote": "2024-10-24"
+				}
+			]
+		},
+		{
 			"stage": "release",
 			"date": "2024-10-30",
 			"build": "24B2082",
@@ -131,6 +164,26 @@
 				{
 					"source": "wf",
 					"quote": "30 October 2024"
+				}
+			]
+		},
+		{
+			"stage": "release",
+			"build": "24B91",
+			"date": "2024-11-20",
+			"note": "15.1.1. Apple released it on 19 November in the US, which was 20 November in Australia.",
+			"evidence": [
+				{
+					"source": "adb-24b91",
+					"quote": "24B91"
+				},
+				{
+					"source": "security-releases",
+					"quote": "macOS Sequoia 15.1.1"
+				},
+				{
+					"source": "security-releases",
+					"quote": "19 Nov 2024"
 				}
 			]
 		}
@@ -147,6 +200,30 @@
 			"publisher": "The Apple Wiki",
 			"url": "https://theapplewiki.com/wiki/Firmware/Mac/15.x",
 			"checked": "2026-12-18"
+		},
+		"adb-24b82": {
+			"title": "macOS 15.1 RC",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24B82.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24b83-rc": {
+			"title": "macOS 15.1 RC 2",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24B83-RC.json",
+			"checked": "2026-12-22"
+		},
+		"adb-24b91": {
+			"title": "macOS 15.1.1",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/ios/macOS;24B91.json",
+			"checked": "2026-12-22"
+		},
+		"security-releases": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
 		}
 	}
 }

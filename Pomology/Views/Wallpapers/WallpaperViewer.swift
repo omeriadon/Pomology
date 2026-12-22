@@ -250,6 +250,13 @@ private struct WallpaperViewerBottomBar: View {
 	let wallpaperName: String
 	let activeAsset: String
 	let save: () -> Void
+	/// Loaded off the main thread, rather than read from disk each time the bar redraws.
+	@State private var preview: (asset: String, image: CGImage)?
+
+	private var previewImage: Image {
+		guard let preview, preview.asset == activeAsset else { return Image(systemName: "photo") }
+		return Image(decorative: preview.image, scale: 1)
+	}
 
 	var body: some View {
 		HStack(spacing: 12) {
@@ -265,7 +272,7 @@ private struct WallpaperViewerBottomBar: View {
 
 			ShareLink(
 				item: WallpaperFile(asset: activeAsset, name: wallpaperName),
-				preview: SharePreview(wallpaperName, image: Image(catalogueAsset: activeAsset))
+				preview: SharePreview(wallpaperName, image: previewImage)
 			) {
 				Label("Share", systemImage: "square.and.arrow.up")
 					.font(.subheadline.weight(.semibold))
@@ -275,6 +282,13 @@ private struct WallpaperViewerBottomBar: View {
 					.glassEffect(.clear.interactive(), in: .capsule)
 			}
 			.buttonStyle(.plain)
+		}
+		.task(id: activeAsset) {
+			let asset = activeAsset
+			let key = CatalogueImages.Key(asset: asset, dark: false, quality: .thumbnail)
+			if let image = await CatalogueImages.image(for: key) {
+				preview = (asset, image)
+			}
 		}
 	}
 }
