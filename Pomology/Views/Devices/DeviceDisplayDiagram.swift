@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// A device's screen seen edge-on, with each of its brightnesses at its own height above it, and symbols for what else it can do.
+/// A device's screen seen edge-on, glowing upwards, with its brightnesses side by side above it and symbols for what else it can do.
 struct DeviceDisplayDiagram: View {
 	private struct Level: Identifiable {
 		let name: String
-		let nits: Double
+		/// Missing where the screen doesn't have this brightness, or nobody gives a figure.
+		let nits: Double?
 		var id: String { name }
 	}
 
@@ -14,49 +15,66 @@ struct DeviceDisplayDiagram: View {
 		let symbol: HardwareSymbol
 		/// Turned on its side.
 		var isSideways = false
+		/// Drawn inside the symbol.
+		var badge: String?
+		let isAvailable: Bool
 		var id: String { key }
 	}
 
 	@Environment(\.colorScheme) private var colorScheme
-	@ScaledMetric(relativeTo: .subheadline) private var lineHeight: CGFloat = 18
+	@Environment(\.dynamicTypeSize) private var typeSize
 	let device: Device
 
-	private static let brightnesses = [
-		("brightnessMinimum", "Minimum"), ("brightnessTypical", "Typical"), ("brightnessHDR", "HDR"), ("brightnessOutdoor", "Outdoor"), ("brightnessPeak", "Peak"),
-	]
+	private static let dimmed = 0.22
+
+	private var brightnesses: [(key: String, name: String)] {
+		guard !device.screens.isEmpty else { return [] }
+		return switch device.category {
+			case "iphone", "ipad", "mac", "homeview":
+				[("brightnessMinimum", "Minimum"), ("brightnessTypical", "Typical"), ("brightnessHDR", "HDR"), ("brightnessOutdoor", "Outdoor")]
+			case "watch": [("brightnessMinimum", "Minimum"), ("brightnessPeak", "Peak")]
+			default: []
+		}
+	}
 
 	private var specs: [String: Spec] { device.screens.first?.specs ?? [:] }
 
 	private var displayName: String? { specs["displayName"]?.value.string }
 
-	/// Dimmest first. Brightnesses that are the same share a level.
 	private var levels: [Level] {
-		let known = Self.brightnesses.compactMap { key, name in specs[key]?.value.number.map { (name: name, nits: $0) } }
-		return Dictionary(grouping: known, by: \.nits)
-			.map { Level(name: $0.value.map(\.name).formatted(.list(type: .and)), nits: $0.key) }
-			.sorted { $0.nits < $1.nits }
+		brightnesses.map { Level(name: $0.name, nits: specs[$0.key]?.value.number) }
 	}
 
-	/// Only what the screen has. Anything without a symbol of its own stays in the rows.
+	/// The same ones for every device of a kind, so what a screen lacks is dimmed rather than missing.
 	private var features: [Feature] {
+		guard !device.screens.isEmpty else { return [] }
+		let category = device.category
 		var result: [Feature] = []
-		if device.category != "vision", let rate = specs["refreshRate"]?.value.number, rate >= 120 {
-			result.append(Feature(key: "refreshRate", title: "ProMotion", symbol: .custom("circle.motion")))
+		func add(_ key: String, _ title: String, _ symbol: HardwareSymbol, isSideways: Bool = false) {
+			let isAvailable = key == "refreshRate" ? (specs[key]?.value.number ?? 0) >= 120 : specs[key]?.value.bool == true
+			result.append(Feature(key: key, title: title, symbol: symbol, isSideways: isSideways, isAvailable: isAvailable))
 		}
-		if specs["alwaysOn"]?.value.bool == true {
-			let name = device.category == "watch" ? "applewatch" : device.line == "duo" ? "iphone.duo" : "iphone"
-			result.append(Feature(key: "alwaysOn", title: "Always-On", symbol: .custom("\(name).always.on.display")))
+		if ["iphone", "ipad", "mac"].contains(category) { add("refreshRate", "ProMotion", .custom("circle.motion")) }
+		if ["iphone", "watch"].contains(category) {
+			let name = category == "watch" ? "applewatch" : device.line == "duo" ? "iphone.duo" : "iphone"
+			add("alwaysOn", "Always-On", .custom("\(name).always.on.display"))
 		}
-		if specs["touchscreen"]?.value.bool == true {
-			result.append(Feature(key: "touchscreen", title: "Touchscreen", symbol: .system("hand.tap")))
-		}
-		if specs["antireflective"]?.value.bool == true, let symbol = antireflectiveSymbol {
-			result.append(Feature(key: "antireflective", title: "Antireflective", symbol: symbol, isSideways: device.line == "duo"))
-		}
-		if specs["nanoTexture"]?.value.bool == true {
-			result.append(Feature(key: "nanoTexture", title: "Nano-Texture Option", symbol: .system("circle.hexagongrid")))
-		}
+		if category == "mac" { add("touchscreen", "Touchscreen", .system("hand.tap")) }
+		if let symbol = antireflectiveSymbol { add("antireflective", "Antireflective", symbol, isSideways: device.line == "duo") }
+		if category == "iphone" { result.append(glass) }
+		if ["ipad", "mac"].contains(category) { add("nanoTexture", "Nano-Texture Option", .system("circle.hexagongrid")) }
+		if category == "ipad" { add("fullyLaminated", "Fully Laminated", .system("rectangle.on.rectangle")) }
 		return result
+	}
+
+	/// A shield numbered by its generation of Ceramic Shield, or an empty one on ordinary glass.
+	private var glass: Feature {
+		// Only one of the iPhone Duo's screens has it.
+		let shield = device.screens.lazy.compactMap { $0.specs["cover"]?.value.string }.first { $0.hasPrefix("Ceramic Shield") }
+		return Feature(
+			key: "cover", title: shield ?? specs["cover"]?.value.string ?? "Glass", symbol: .system("shield"),
+			badge: shield.map { $0.hasSuffix("2") ? "2" : "1" }, isAvailable: shield != nil
+		)
 	}
 
 	/// The iPhone Duo's open screen is shaped like an iPad on its side.
@@ -71,7 +89,7 @@ struct DeviceDisplayDiagram: View {
 
 	/// The same for every device whose diagram looks the same.
 	var signature: String {
-		([device.category, displayName ?? ""] + levels.map { "\($0.name) \($0.nits)" } + features.map { "\($0.key) \($0.symbol)" }).joined(separator: "|")
+		([device.category, displayName ?? ""] + levels.map { "\($0.name) \($0.nits ?? 0)" } + features.map { "\($0.title) \($0.symbol) \($0.isAvailable)" }).joined(separator: "|")
 	}
 
 	var hasItems: Bool {
@@ -81,7 +99,7 @@ struct DeviceDisplayDiagram: View {
 	/// The specs this shows, so the rows below don't repeat them. A spec that differs between two screens stays in the rows.
 	var shownKeys: Set<String> {
 		var keys = Set(features.map(\.key))
-		keys.formUnion(Self.brightnesses.map(\.0).filter { specs[$0]?.value.number != nil })
+		keys.formUnion(brightnesses.map(\.key))
 		if displayName != nil { keys.insert("displayName") }
 		return keys.filter { key in device.screens.allSatisfy { $0.specs[key]?.value == specs[key]?.value } }
 	}
@@ -90,7 +108,7 @@ struct DeviceDisplayDiagram: View {
 		if hasItems {
 			DiagramPanel { zoom in
 				VStack(spacing: 20) {
-					screen(zoom)
+					screen
 					if !features.isEmpty { symbols }
 				}
 				.frame(maxWidth: 320 * zoom)
@@ -98,22 +116,29 @@ struct DeviceDisplayDiagram: View {
 		}
 	}
 
-	private func screen(_ zoom: CGFloat) -> some View {
-		let levels = levels
-		return VStack(spacing: 0) {
-			ForEach(levels.indices.reversed(), id: \.self) { index in
-				HStack(alignment: .firstTextBaseline) {
-					Text(levels[index].name)
-						.foregroundStyle(.secondary)
-					Spacer(minLength: 12)
-					Text("\(levels[index].nits.formatted()) \(levels[index].nits == 1 ? "nit" : "nits")")
-						.fontWeight(.semibold)
-						.monospacedDigit()
+	private var screen: some View {
+		VStack(spacing: 0) {
+			LazyVGrid(columns: columns(levels.count), spacing: 12) {
+				ForEach(levels) { level in
+					VStack(spacing: 1) {
+						Text(level.name)
+							.font(.caption)
+							.foregroundStyle(.secondary)
+						Text(level.nits?.formatted() ?? "–")
+							.font(.headline)
+							.monospacedDigit()
+						Text("nits")
+							.font(.caption2)
+							.foregroundStyle(.secondary)
+							.opacity(level.nits == nil ? 0 : 1)
+					}
+					.opacity(level.nits == nil ? Self.dimmed : 1)
+					.accessibilityElement(children: .ignore)
+					.accessibilityLabel("\(level.name) brightness")
+					.accessibilityValue(level.nits.map { "\($0.formatted()) nits" } ?? "Not available")
 				}
-				.font(.subheadline)
-				.accessibilityElement(children: .combine)
-				.padding(.bottom, gap(below: index, in: levels, zoom: zoom))
 			}
+			.padding(.bottom, levels.isEmpty ? 0 : 22)
 			screenEdge
 			if let displayName {
 				Text(displayName)
@@ -123,48 +148,58 @@ struct DeviceDisplayDiagram: View {
 		}
 	}
 
-	/// The screen itself, with a soft glow that's a little stronger on brighter screens.
+	/// The screen itself, with a soft glow above it that's a little stronger on brighter screens.
 	private var screenEdge: some View {
-		let strength = min((levels.last?.nits ?? 0) / 3000, 1)
+		let strength = min((levels.compactMap(\.nits).max() ?? 0) / 3000, 1)
 		// White light wouldn't show on a light background.
 		let light: Color = colorScheme == .dark ? .white : .blue
+		let spill: CGFloat = 24
 		return Capsule()
 			.frame(height: 5)
-			.background {
-				Capsule()
-					.fill(light.opacity(0.35 + 0.25 * strength))
-					.padding(.vertical, -3)
-					.blur(radius: 7 + 5 * strength)
-			}
-			.background {
-				Capsule()
-					.fill(light.opacity(0.5))
-					.blur(radius: 3)
+			.background(alignment: .bottom) {
+				// Cut off along the bottom of the screen, so no light goes down.
+				Color.clear
+					.frame(height: 64)
+					.overlay(alignment: .bottom) {
+						Capsule()
+							.fill(light.opacity(0.35 + 0.25 * strength))
+							.frame(height: 14)
+							.padding(.horizontal, spill + 8)
+							.blur(radius: 12 + 4 * strength)
+					}
+					.clipped()
+					.padding(.horizontal, -spill)
 			}
 			.accessibilityHidden(true)
 	}
 
-	/// Heights are to one scale on every device, so a brighter screen is taller. Levels too close together to fit are pushed apart.
-	private func gap(below index: Int, in levels: [Level], zoom: CGFloat) -> CGFloat {
-		let below = index > 0 ? levels[index - 1].nits : 0
-		let distance = (levels[index].nits - below) * 0.052 * zoom
-		return max(distance - (index > 0 ? lineHeight : 0), 6)
+	/// One row, or pairs when the text is very large.
+	private func columns(_ count: Int) -> [GridItem] {
+		Array(repeating: GridItem(.flexible(), spacing: 4, alignment: .top), count: max(typeSize.isAccessibilitySize ? min(count, 2) : count, 1))
 	}
 
 	private var symbols: some View {
-		LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: features.count > 3 ? 2 : features.count), spacing: 16) {
+		LazyVGrid(columns: columns(features.count), spacing: 16) {
 			ForEach(features) { feature in
 				VStack(spacing: 6) {
 					image(feature.symbol)
 						.font(.title2)
 						.rotationEffect(.degrees(feature.isSideways ? 90 : 0))
+						.overlay {
+							if let badge = feature.badge {
+								Text(badge)
+									.font(.system(.caption2, design: .rounded, weight: .bold))
+							}
+						}
 						.frame(minHeight: 28)
 						.accessibilityHidden(true)
 					Text(feature.title)
-						.font(.caption.weight(.medium))
+						.font((features.count > 3 ? Font.caption2 : .caption).weight(.medium))
 						.multilineTextAlignment(.center)
 				}
+				.opacity(feature.isAvailable ? 1 : Self.dimmed)
 				.accessibilityElement(children: .combine)
+				.accessibilityValue(feature.isAvailable ? "Yes" : "No")
 			}
 		}
 	}
