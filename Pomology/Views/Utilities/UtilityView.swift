@@ -26,7 +26,6 @@ private struct UtilityContent: View {
 			case .benchmarks: BenchmarksView()
 			case .worksWith: WorksWithView()
 			case .bandFit: BandFitView()
-			case .watchStudio: WatchStudioView()
 			case .chargerCheck: ChargerCheckView()
 			case .actualSize: ActualSizeView()
 			case .sizeCompare: SizeCompareView()

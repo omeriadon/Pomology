@@ -13,6 +13,12 @@ struct DeviceCameraFeatures: View {
 		var id: String { key }
 	}
 
+	private struct Section: Identifiable {
+		let title: String
+		let features: [Feature]
+		var id: String { title }
+	}
+
 	@Environment(\.dynamicTypeSize) private var typeSize
 	let device: Device
 
@@ -20,7 +26,7 @@ struct DeviceCameraFeatures: View {
 
 	private var specs: [String: Spec] { device.specs }
 
-	private var groups: [[Feature]] {
+	private var sections: [Section] {
 		guard device.category == "iphone" else { return [] }
 
 		let style = specs["photographicStyles"]?.value.string
@@ -117,7 +123,7 @@ struct DeviceCameraFeatures: View {
 			Feature(
 				key: "appleLog",
 				title: isLog2 ? "Apple\nLog 2" : "Apple\nLog",
-				letters: isLog2 ? "Log 2" : "Log",
+				letters: isLog2 ? "LOG 2" : "LOG",
 				isAvailable: hasLog
 			),
 			Feature(
@@ -128,26 +134,37 @@ struct DeviceCameraFeatures: View {
 			),
 		]
 
-		return [photo, video, proVideo]
+		return [
+			Section(title: "PHOTO", features: photo),
+			Section(title: "VIDEO", features: video),
+			Section(title: "PRO", features: proVideo),
+		]
 	}
 
 	var hasItems: Bool {
-		!groups.isEmpty
+		!sections.isEmpty
 	}
 
 	/// The specs this shows, so the rows below don't repeat them.
 	var shownKeys: Set<String> {
-		Set(groups.joined().map(\.key))
+		Set(sections.flatMap(\.features).map(\.key))
 	}
 
 	var body: some View {
 		if hasItems {
-			let groups = groups
+			let sections = sections
 			DiagramPanel { zoom in
 				VStack(spacing: 18) {
-					ForEach(Array(groups.enumerated()), id: \.offset) { index, features in
+					ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
 						if index > 0 { Divider() }
-						symbols(features, zoom: zoom)
+						VStack(spacing: 12) {
+							Text(section.title)
+								.font(.caption2.weight(.semibold))
+								.tracking(0.8)
+								.foregroundStyle(.tertiary)
+								.accessibilityAddTraits(.isHeader)
+							symbols(section.features, zoom: zoom)
+						}
 					}
 				}
 				.frame(maxWidth: 320 * zoom)
