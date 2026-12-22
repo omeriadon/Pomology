@@ -12,6 +12,8 @@ nonisolated struct SoftwareSupport: Hashable, Sendable {
 	let updates: Int?
 	/// The version `updates` gets to. `nil` alongside `updates`.
 	let last: OperatingSystem.Version?
+	/// The major versions it probably still has to come, about one a year. 0 once it has ended, and `nil` alongside `updates`.
+	let remaining: Int?
 	/// Whether it still gets the newest major version, so `updates` and `last` are estimates.
 	let isEstimate: Bool
 }
@@ -32,16 +34,17 @@ extension Catalogue {
 		let newest = LifecycleStatus.newestOS(in: systems, on: date)
 		guard let history = updateHistory(of: device, newest: newest) else { return nil }
 		if history.hasEnded {
-			return SoftwareSupport(launch: history.launch, updates: history.received, last: history.latest, isEstimate: false)
+			return SoftwareSupport(launch: history.launch, updates: history.received, last: history.latest, remaining: 0, isEstimate: false)
 		}
 		guard let typical = typicalUpdates(for: device, newest: newest) else {
-			return SoftwareSupport(launch: history.launch, updates: nil, last: nil, isEstimate: true)
+			return SoftwareSupport(launch: history.launch, updates: nil, last: nil, remaining: nil, isEstimate: true)
 		}
 		let total = max(typical, history.received)
 		return SoftwareSupport(
 			launch: history.launch,
 			updates: total,
 			last: history.version(afterUpdates: total),
+			remaining: total - history.received,
 			isEstimate: true
 		)
 	}

@@ -31,6 +31,7 @@ private extension EnvironmentValues {
 	import Portal
 
 	/// A small tag that lifts into a clear glass card with Portal, blurring the page around it, and drops back onto the tag.
+	/// The card opens in the middle of the window's height, so a tall one has room wherever its tag is.
 	///
 	/// Portal resizes its viewport at once, and anything animating its size along with that slides in from a corner. So the
 	/// viewport is only resized while the glass is still the size of the tag, and all the movement happens inside it.
@@ -42,21 +43,27 @@ private extension EnvironmentValues {
 		@State private var isLifted = false
 		/// The glass has grown into the card, or is on its way.
 		@State private var isOpen = false
+		/// How far the open card is from hanging straight down from the tag.
+		@State private var shift = CGSize.zero
 		/// The next step of opening or closing, cancelled when the other one starts.
 		@State private var step: Task<Void, Never>?
 
 		var body: some View {
 			// Portal closes the lift by setting this to false, so the card shrinks first.
 			Lift(isPresented: Binding { isLifted } set: { if !$0 { close() } }) {
-				LiftStage(isLifted: isLifted, isOpen: isOpen, open: open, tag: tag, card: card)
+				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, open: open, tag: tag, card: card)
 			}
-			.liftPlacement(.source(anchor: .top))
+			.liftPlacement(.source(anchor: .top, offset: shift))
+			// `shift` already keeps the card in the window. If Portal moved it as well, the tag would jump by the difference.
+			.liftAvoidance(.unrestricted)
 			.liftDismissal(.outsideInteraction)
 			.liftFade(.never)
 		}
 
-		private func open() {
+		private func open(shift: CGSize) {
 			step?.cancel()
+			// Opened again while closing, it's still where the last shift put it.
+			if !isLifted { self.shift = shift }
 			isLifted = true
 			step = Task {
 				// A frame for Portal to take the content before anything moves.
@@ -85,21 +92,25 @@ private extension EnvironmentValues {
 	private struct LiftStage<Tag: View, Card: View>: View {
 		let isLifted: Bool
 		let isOpen: Bool
-		let open: () -> Void
+		let shift: CGSize
+		let open: (CGSize) -> Void
 		let tag: Tag
 		let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
-		/// How open the glass is, and how far the tag has flown across and down, each from 0 to 1 and each on its own spring.
+		@Environment(\.liftGeometry) private var geometry
+		/// How open the glass is, how far everything has moved from the tag's place to the card's, and how far the tag has flown
+		/// across and down inside the card, each from 0 to 1 and each on its own spring.
 		@State private var glass: CGFloat = 0
+		@State private var travel: CGFloat = 0
 		@State private var across: CGFloat = 0
 		@State private var down: CGFloat = 0
 		/// Where in the card the tag lands.
 		@State private var slot: CGRect?
-		@State private var cardWidth: CGFloat = 0
+		@State private var cardSize = CGSize.zero
 
 		var body: some View {
 			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
-			Morph(isLifted: isLifted, progress: glass) {
+			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel) {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
 					if isLifted {
@@ -113,7 +124,7 @@ private extension EnvironmentValues {
 					.environment(\.liftSlotFrame, $slot)
 					.coordinateSpace(.named("liftCard"))
 					.fixedSize()
-					.onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = $0 }
+					.onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
 					.scaleEffect(0.7 + 0.3 * glass, anchor: .top)
 					.opacity(min(1, max(0, glass)))
 					.allowsHitTesting(isOpen)
@@ -122,18 +133,32 @@ private extension EnvironmentValues {
 					.clipShape(shape)
 					.glassEffect(.clear.interactive(), in: shape)
 				// The one tag, which travels between the page and its row in the card.
-				Button(action: open) { tag.fixedSize() }
+				Button { open(shiftToMiddle()) } label: { tag.fixedSize() }
 					.buttonStyle(.plain)
 					.allowsHitTesting(!isOpen)
 					// A card with no row for it has nowhere to put it.
 					.opacity(slot == nil ? 1 - min(1, max(0, glass)) : 1)
 					.modifier(Pop(trigger: isOpen, isEnabled: !reduceMotion))
-					.offset(x: ((slot?.midX ?? cardWidth / 2) - cardWidth / 2) * across, y: (slot?.minY ?? 0) * down)
+					.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
 				// Hidden copies, only there to be measured.
 				tag.fixedSize().hidden().accessibilityHidden(true)
 				card.fixedSize().hidden().accessibilityHidden(true)
 			}
 			.onChange(of: isOpen) { _, isOpen in move(to: isOpen ? 1 : 0) }
+		}
+
+		/// How far to move the card from hanging under the tag to the middle of the window's height, staying clear of its sides.
+		private func shiftToMiddle() -> CGSize {
+			guard let geometry, let window = geometry.sourceView?.window, let source = geometry.sourceFrame(in: window) else { return .zero }
+			// Centred when it doesn't fit, which is what Portal does too.
+			func fit(_ start: CGFloat, _ length: CGFloat, from lower: CGFloat, to upper: CGFloat) -> CGFloat {
+				length > upper - lower ? (lower + upper - length) / 2 : min(max(start, lower), upper - length)
+			}
+			let safe = window.bounds.inset(by: window.safeAreaInsets)
+			let hanging = CGPoint(x: source.midX - cardSize.width / 2, y: source.minY)
+			let x = fit(hanging.x, cardSize.width, from: safe.minX + 16, to: safe.maxX - 16)
+			let y = fit(safe.midY - cardSize.height / 2, cardSize.height, from: window.bounds.minY, to: window.bounds.maxY)
+			return CGSize(width: x - hanging.x, height: y - hanging.y)
 		}
 
 		/// The tag is looser than the glass, and looser across than down, so it swings into its row. Closing bounces less, so the
@@ -142,6 +167,10 @@ private extension EnvironmentValues {
 			let opening = end == 1
 			withAnimation(reduceMotion ? nil : .spring(response: opening ? 0.48 : 0.38, dampingFraction: opening ? 0.6 : 0.74)) {
 				glass = end
+			}
+			// Steadier than the rest, because it can cover much of the screen.
+			withAnimation(reduceMotion ? nil : .spring(response: opening ? 0.46 : 0.4, dampingFraction: opening ? 0.78 : 0.88)) {
+				travel = end
 			}
 			withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.42)) {
 				across = end
@@ -181,16 +210,22 @@ private extension EnvironmentValues {
 	}
 
 	/// Lays out the blur, the glass, the tag, and hidden copies of the tag and card, with the blur and glass somewhere between
-	/// shut, at 0, and open, at 1. Everything hangs from the top, so the glass grows downwards from the tag.
+	/// shut, at 0, and open, at 1. Everything hangs from the top, so the glass grows downwards from the tag,
+	/// while all of it moves by `shift` from the tag's place to the card's.
 	///
 	/// While lifted it always takes up the card's size, so the viewport doesn't change during the animation.
 	private struct Morph: Layout {
 		let isLifted: Bool
+		let shift: CGSize
 		var progress: CGFloat
+		var travel: CGFloat
 
-		var animatableData: CGFloat {
-			get { progress }
-			set { progress = newValue }
+		var animatableData: AnimatablePair<CGFloat, CGFloat> {
+			get { AnimatablePair(progress, travel) }
+			set {
+				progress = newValue.first
+				travel = newValue.second
+			}
 		}
 
 		func sizeThatFits(proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
@@ -205,7 +240,8 @@ private extension EnvironmentValues {
 				width: max(tag.width * 0.8, tag.width + (card.width - tag.width) * progress),
 				height: max(tag.height * 0.8, tag.height + (card.height - tag.height) * progress)
 			)
-			let top = CGPoint(x: bounds.midX, y: bounds.minY)
+			// The viewport is already where the card ends up, so this starts back at the tag.
+			let top = CGPoint(x: bounds.midX - shift.width * (1 - travel), y: bounds.minY - shift.height * (1 - travel))
 
 			let reach = Halo.margin + Halo.feather
 			subviews[0].place(

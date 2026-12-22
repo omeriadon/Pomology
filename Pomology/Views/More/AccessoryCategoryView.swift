@@ -37,7 +37,7 @@ struct AccessoryCategoryView: View {
 				.scrollEdgeEffectStyle(.soft, for: .all)
 			}
 		}
-		.requiresCatalogue([kind == .band ? "bands" : "devices"], title: kind.title)
+		.requiresCatalogue(["devices"], title: kind.title)
 		.toolbarTitleView(kind.title)
 		.toolbar {
 			if kind.sidebarKind == .keyboard {

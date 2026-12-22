@@ -127,7 +127,7 @@ import WidgetKit
 		}
 	}
 
-	/// Expands merged collection IDs (e.g. `devices` -> `accessories`, `components`) when the manifest still lists them separately.
+	/// Expands merged collection IDs (e.g. `devices` -> `accessories`, `components`, `bands`) when the manifest still lists them separately.
 	private func expanded(_ ids: Set<String>) -> Set<String> {
 		let listed = manifest.map { Set($0.collections.map(\.id)) }
 		var result = ids

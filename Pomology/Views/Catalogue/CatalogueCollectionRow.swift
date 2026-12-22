@@ -22,7 +22,7 @@ struct CatalogueGroup: Identifiable {
 
 	/// Collections bundled into another row when an older manifest still lists them separately.
 	nonisolated static let linkedIDs: [String: [String]] = [
-		"devices": ["accessories", "components"],
+		"devices": ["accessories", "components", "bands"],
 		"systems": ["betas"],
 	]
 
@@ -123,11 +123,6 @@ struct CatalogueCollectionRow: View {
 
 	@ViewBuilder private var icon: some View {
 		switch item.id {
-			case "bands":
-				Image(Part.Kind.bandPicture)
-					.resizable()
-					.scaledToFit()
-					.frame(width: 20, height: 20)
 			case "models":
 				Image("spatial")
 			case "systems":

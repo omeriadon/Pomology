@@ -63,7 +63,7 @@ COLLECTIONS = [
 	{"id": "devices", "title": "Hardware", "group": "Primary", "symbol": "laptopcomputer.and.iphone",
 	 "data": [
 		 "Devices",
-		 "Parts/Accessories", "Parts/AirTags", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes",
+		 "Parts/Accessories", "Parts/AirTags", "Parts/Bands", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes",
 		 "Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless",
 	 ],
 	 "photos": [
@@ -74,8 +74,6 @@ COLLECTIONS = [
 	 "data": ["Systems", "Betas"], "photos": ["Systems"]},
 	{"id": "models", "title": "3D Models", "group": "More", "symbol": "spatial",
 	 "data": [], "photos": [], "models": ["Devices"]},
-	{"id": "bands", "title": "Watch Bands", "group": "More", "symbol": "applewatch.side.right",
-	 "data": ["Parts/Bands"], "photos": ["Devices/Watch/Bands"]},
 	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",
 	 "data": ["Wallpapers/wallpapers-iphone.json"], "photos": ["Wallpapers/iPhone"]},
 	{"id": "wallpapers-ipad", "title": "iPad Wallpapers", "group": "Wallpapers", "symbol": "ipad.landscape",
