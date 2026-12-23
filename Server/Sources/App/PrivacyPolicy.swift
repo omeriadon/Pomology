@@ -1,7 +1,7 @@
 /// The privacy policy served at `/privacy`. Change the date whenever the text changes, and change the text
 /// whenever the app or server starts keeping something new.
 enum PrivacyPolicy {
-	static let updated = "23 December 2026"
+	static let updated = "22 December 2026"
 
 	static func html(contactEmail: String?) -> String {
 		let contact = if let contactEmail {

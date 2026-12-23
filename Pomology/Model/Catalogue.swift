@@ -16,6 +16,19 @@ nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
 
 	var value: JSONValue { spec?.value ?? .null }
 	var isKnown: Bool { value != .null }
+
+	/// Every number this row has: one, several, or each memory size when that depends on storage.
+	var numbers: [Double] {
+		if property.type == .number, let groups = spec?.byStorage {
+			return Array(Set(groups.flatMap(\.memory))).sorted()
+		}
+		return value.number.map { [$0] } ?? value.numbers
+	}
+
+	/// What makes two known values the same. Unlike `value`, it counts the chip version and every memory size.
+	var identity: [String] {
+		[value.description, spec?.variant ?? "", spec?.byStorage == nil ? "" : numbers.description]
+	}
 }
 
 /// Everything in the catalogue. A value never changes; an update from GitHub swaps in a new one.
@@ -433,7 +446,8 @@ final nonisolated class Catalogue: Sendable {
 							let primary = device.specs["chip"]
 							let combined = Spec(
 								value: .array(chipIDs.map(JSONValue.string)),
-								variant: primary?.variant,
+								// One version would be wrong when it changes with storage, and the memory row gives each.
+								variant: device.chipVersionDependsOnStorage ? nil : primary?.variant,
 								note: primary?.note,
 								evidence: primary?.evidence
 							)

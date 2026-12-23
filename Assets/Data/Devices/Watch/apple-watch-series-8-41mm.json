@@ -146,6 +146,18 @@
 			"url": "https://api.appledb.dev/device/Watch6,14.json",
 			"checked": "2026-12-22"
 		},
+		"9to5mac-watch": {
+			"title": "Apple Watch Ultra battery capacity and LTE impact",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2022/09/13/apple-watch-battery-mah-lte/",
+			"checked": "2026-12-22"
+		},
+		"macrumors-capacities": {
+			"title": "Apple Watch Series 9 and Ultra 2 Battery Capacities Revealed in Regulatory Database",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/09/15/apple-watch-series-9-ultra-2-battery-capacities/",
+			"checked": "2026-12-22"
+		},
 		"apple-watchos": {
 			"title": "watchOS",
 			"publisher": "Apple",
@@ -604,48 +616,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				13.38,
-				0.01,
-				12.13,
-				0.05,
-				10.89,
-				0.11,
-				9.65,
-				0.23,
-				8.41,
-				0.44,
-				7.18,
-				0.78,
-				5.98,
-				1.28,
-				4.84,
-				1.94,
-				3.79,
-				2.75,
-				2.84,
-				3.68,
-				2.02,
-				4.73,
-				1.35,
-				5.86,
-				0.83,
-				7.05,
-				0.47,
-				8.28,
-				0.25,
-				9.52,
-				0.12,
-				10.76,
-				0.05,
-				12.01,
-				0.02,
-				13.25,
-				0.0,
-				14.5,
-				0.0
-			],
+			"value": [0.0, 13.38, 0.01, 12.13, 0.05, 10.89, 0.11, 9.65, 0.23, 8.41, 0.44, 7.18, 0.78, 5.98, 1.28, 4.84, 1.94, 3.79, 2.75, 2.84, 3.68, 2.02, 4.73, 1.35, 5.86, 0.83, 7.05, 0.47, 8.28, 0.25, 9.52, 0.12, 10.76, 0.05, 12.01, 0.02, 13.25, 0.0, 14.5, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -662,6 +633,20 @@
 				{
 					"source": "apple-specs",
 					"quote": "USB-C magnetic fast charging cable"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 282,
+			"note": "From certification filings.",
+			"evidence": [
+				{
+					"source": "9to5mac-watch",
+					"quote": "Apple Watch Series 8 41mm: 282 mAh"
+				},
+				{
+					"source": "macrumors-capacities",
+					"quote": "Apple Watch Series 8 (41mm) 282 mAh"
 				}
 			]
 		},
@@ -768,40 +753,7 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [
-						0.0,
-						8.7,
-						0.02,
-						7.7,
-						0.06,
-						6.7,
-						0.14,
-						5.7,
-						0.28,
-						4.71,
-						0.53,
-						3.74,
-						0.94,
-						2.83,
-						1.52,
-						2.01,
-						2.25,
-						1.33,
-						3.1,
-						0.8,
-						4.03,
-						0.45,
-						5.01,
-						0.23,
-						6.01,
-						0.12,
-						7.01,
-						0.05,
-						8.01,
-						0.02,
-						9.01,
-						0.0
-					],
+					"value": [0.0, 8.7, 0.02, 7.7, 0.06, 6.7, 0.14, 5.7, 0.28, 4.71, 0.53, 3.74, 0.94, 2.83, 1.52, 2.01, 2.25, 1.33, 3.1, 0.8, 4.03, 0.45, 5.01, 0.23, 6.01, 0.12, 7.01, 0.05, 8.01, 0.02, 9.01, 0.0],
 					"evidence": [
 						{
 							"source": "apple-drawing",

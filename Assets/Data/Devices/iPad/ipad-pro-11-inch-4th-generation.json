@@ -130,6 +130,12 @@
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(6th_generation)",
 			"checked": "2026-12-19"
 		},
+		"notebookcheck": {
+			"title": "Apple iPad Pro 11 (2022) tablet review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iPad-Pro-11-2022-tablet-Another-power-boost-for-Apple-s-creative-tool.668660.0.html",
+			"checked": "2026-12-22"
+		},
 		"apple-compare": {
 			"title": "Compare iPad models",
 			"publisher": "Apple",
@@ -300,11 +306,35 @@
 		},
 		"ram": {
 			"value": 8,
-			"note": "8GB on 128GB, 256GB and 512GB models. 1TB and 2TB models have 16GB of memory.",
+			"byStorage": [
+				{
+					"memory": [
+						8
+					],
+					"storage": [
+						128,
+						256,
+						512
+					]
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					]
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "8GB RAM on models with 128GB, 256GB, or 512GB storage"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "16GB RAM on models with 1TB or 2TB storage"
 				}
 			]
 		},
@@ -535,6 +565,16 @@
 				}
 			]
 		},
+		"batteryCapacity": {
+			"value": 7538,
+			"note": "From Notebookcheck alone; Apple publishes no figure.",
+			"evidence": [
+				{
+					"source": "notebookcheck",
+					"quote": "28.65 Wh, 7538 mAh"
+				}
+			]
+		},
 		"batteryEnergy": {
 			"value": 28.65,
 			"evidence": [
@@ -761,24 +801,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				18.79,
-				0.1,
-				12.38,
-				1.79,
-				6.26,
-				6.26,
-				1.79,
-				12.38,
-				0.1,
-				12.88,
-				0.07,
-				14.68,
-				0.01,
-				18.79,
-				0.0
-			],
+			"value": [0.0, 18.79, 0.1, 12.38, 1.79, 6.26, 6.26, 1.79, 12.38, 0.1, 12.88, 0.07, 14.68, 0.01, 18.79, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",

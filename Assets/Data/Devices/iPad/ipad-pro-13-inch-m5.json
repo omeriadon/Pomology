@@ -155,6 +155,12 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf",
 			"checked": "2026-12-18"
+		},
+		"apple-eu-sheet": {
+			"title": "EU Product Information Sheet, A3360",
+			"publisher": "Apple",
+			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3360_V1/A3360/A3360_Product_Information_Sheet_EN_EU.pdf",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -326,7 +332,6 @@
 		"chip": {
 			"value": "m5",
 			"variant": "9-core-cpu-10-core-gpu",
-			"note": "For 256GB and 512GB. 1TB and 2TB have 16GB of memory and a 10-core CPU.",
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -340,11 +345,40 @@
 		},
 		"ram": {
 			"value": 12,
-			"note": "For 256GB and 512GB. 1TB and 2TB have 16GB of memory and a 10-core CPU.",
+			"byStorage": [
+				{
+					"memory": [
+						12
+					],
+					"storage": [
+						256,
+						512
+					],
+					"variant": "9-core-cpu-10-core-gpu"
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					],
+					"variant": "10-core-cpu-10-core-gpu"
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "12GB unified memory"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Models with 256GB or 512GB storage: 9-core CPU with 3 super cores and 6 efficiency cores 10-core GPU Neural Accelerators Hardware-accelerated ray tracing 16-core Neural Engine 153GB/s memory bandwidth 12GB unified memory"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Models with 1TB or 2TB storage: 10-core CPU with 4 super cores and 6 efficiency cores 10-core GPU Neural Accelerators Hardware-accelerated ray tracing 16-core Neural Engine 153GB/s memory bandwidth 16GB unified memory"
 				}
 			]
 		},
@@ -594,6 +628,16 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 50% charge in around 30 minutes with 60W adapter or higher"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 10209,
+			"note": "Rated capacity from Apple's EU sheet for A3360, the Wi-Fi model sold in Australia.",
+			"evidence": [
+				{
+					"source": "apple-eu-sheet",
+					"quote": "Rated battery capacity (Crated [mAh]) 10209"
 				}
 			]
 		},

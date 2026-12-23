@@ -130,6 +130,12 @@
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(5th_generation)",
 			"checked": "2026-12-19"
 		},
+		"macrumors-teardown": {
+			"title": "iFixit Digs Into M1 iPad Pro in New XDR Display Teardown",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2021/06/04/ifixit-m1-ipad-pro-teardown/",
+			"checked": "2026-12-22"
+		},
 		"apple-compare": {
 			"title": "Compare iPad models",
 			"publisher": "Apple",
@@ -215,42 +221,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				13.04,
-				0.07,
-				11.76,
-				0.25,
-				10.5,
-				0.53,
-				9.25,
-				0.92,
-				8.02,
-				1.44,
-				6.84,
-				2.08,
-				5.72,
-				2.85,
-				4.68,
-				3.74,
-				3.74,
-				4.68,
-				2.85,
-				5.72,
-				2.08,
-				6.84,
-				1.44,
-				8.02,
-				0.92,
-				9.25,
-				0.53,
-				10.5,
-				0.25,
-				11.76,
-				0.07,
-				13.04,
-				0.0
-			],
+			"value": [0.0, 13.04, 0.07, 11.76, 0.25, 10.5, 0.53, 9.25, 0.92, 8.02, 1.44, 6.84, 2.08, 5.72, 2.85, 4.68, 3.74, 3.74, 4.68, 2.85, 5.72, 2.08, 6.84, 1.44, 8.02, 0.92, 9.25, 0.53, 10.5, 0.25, 11.76, 0.07, 13.04, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -344,11 +315,35 @@
 		},
 		"ram": {
 			"value": 8,
-			"note": "8GB on 128GB, 256GB and 512GB models. 1TB and 2TB models have 16GB of memory.",
+			"byStorage": [
+				{
+					"memory": [
+						8
+					],
+					"storage": [
+						128,
+						256,
+						512
+					]
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					]
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "8GB RAM on models with 128GB, 256GB, or 512GB storage"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "16GB RAM on models with 1TB or 2TB storage"
 				}
 			]
 		},
@@ -575,6 +570,16 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 10 hours of surfing the web on Wi-Fi or watching video"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 10566,
+			"note": "From iFixit's teardown as MacRumors reports it. It reads 40.33 Wh, under Apple's 40.88.",
+			"evidence": [
+				{
+					"source": "macrumors-teardown",
+					"quote": "10566 mAh (40.33Wh) battery"
 				}
 			]
 		},

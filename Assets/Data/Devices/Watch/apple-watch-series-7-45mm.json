@@ -156,6 +156,12 @@
 			"url": "https://raw.githubusercontent.com/aryansbtloe/apple-device-screen-specs/983212fbb97a87ee9b05efed57b661884c7f163f/data/devices.json",
 			"checked": "2026-12-18"
 		},
+		"macrumors-s7": {
+			"title": "Apple Watch Series 7 Teardown Reveals Battery Capacity, Display Updates and More",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2021/10/21/apple-watch-series-7-teardown-ifixit/",
+			"checked": "2026-12-22"
+		},
 		"apple-watchos": {
 			"title": "watchOS",
 			"publisher": "Apple",
@@ -613,48 +619,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				15.46,
-				0.01,
-				14.08,
-				0.03,
-				12.7,
-				0.07,
-				11.32,
-				0.15,
-				9.94,
-				0.31,
-				8.57,
-				0.59,
-				7.22,
-				1.03,
-				5.92,
-				1.65,
-				4.69,
-				2.45,
-				3.57,
-				3.42,
-				2.58,
-				4.52,
-				1.76,
-				5.73,
-				1.11,
-				7.03,
-				0.64,
-				8.38,
-				0.34,
-				9.74,
-				0.17,
-				11.12,
-				0.07,
-				12.5,
-				0.03,
-				13.88,
-				0.01,
-				15.26,
-				0.0
-			],
+			"value": [0.0, 15.46, 0.01, 14.08, 0.03, 12.7, 0.07, 11.32, 0.15, 9.94, 0.31, 8.57, 0.59, 7.22, 1.03, 5.92, 1.65, 4.69, 2.45, 3.57, 3.42, 2.58, 4.52, 1.76, 5.73, 1.11, 7.03, 0.64, 8.38, 0.34, 9.74, 0.17, 11.12, 0.07, 12.5, 0.03, 13.88, 0.01, 15.26, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -671,6 +636,16 @@
 				{
 					"source": "apple-specs",
 					"quote": "USB-C magnetic fast charging cable"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 309,
+			"note": "From iFixit's teardown. Certification filings give 308 mAh.",
+			"evidence": [
+				{
+					"source": "macrumors-s7",
+					"quote": "1.189Wh battery inside (309 mAh)"
 				}
 			]
 		},
@@ -777,38 +752,7 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [
-						0.0,
-						12.03,
-						0.01,
-						10.57,
-						0.03,
-						9.11,
-						0.08,
-						7.65,
-						0.19,
-						6.19,
-						0.43,
-						4.75,
-						0.93,
-						3.38,
-						1.75,
-						2.18,
-						2.85,
-						1.23,
-						4.17,
-						0.6,
-						5.59,
-						0.27,
-						7.04,
-						0.11,
-						8.5,
-						0.04,
-						9.96,
-						0.01,
-						11.42,
-						0.0
-					],
+					"value": [0.0, 12.03, 0.01, 10.57, 0.03, 9.11, 0.08, 7.65, 0.19, 6.19, 0.43, 4.75, 0.93, 3.38, 1.75, 2.18, 2.85, 1.23, 4.17, 0.6, 5.59, 0.27, 7.04, 0.11, 8.5, 0.04, 9.96, 0.01, 11.42, 0.0],
 					"evidence": [
 						{
 							"source": "apple-drawing",

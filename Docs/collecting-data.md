@@ -71,14 +71,14 @@ These fields are filled in from Apple's tech specs page first.
 Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above all apply. These are the differences.
 
 - `id` follows Apple's name, such as `ipad-pro-13-inch-m5`, `ipad-air-11-inch-m3`, `ipad-a16` or `ipad-mini-a17-pro`. `line` is `standard`, `air`, `pro` or `mini`.
-- Some iPads change CPU cores or memory with storage, such as iPad Pro (M5). Give `ram` and the chip `variant` for the smallest storage size, and the rest in `note`.
+- Some iPads change CPU cores or memory with storage, such as iPad Pro (M5). Give `ram` and the chip `variant` for the smallest storage size, then add `byStorage` to `ram`, such as `[{ "memory": [12], "storage": [256, 512], "variant": "9-core-cpu-10-core-gpu" }, { "memory": [16], "storage": [1024, 2048], "variant": "10-core-cpu-10-core-gpu" }]`. Leave out `variant` when the chip is the same at every size. The evidence has to cover every group.
 - Apple now publishes memory on many iPad tech specs pages. Use Apple's figure where it does.
 - iPads have `waterRating` and `waterDepth`. Leave them out when Apple gives none.
 - `refreshRate` is 120 on an iPad with ProMotion and 60 on every other iPad, even where Apple's page gives no rate.
 - Leave `maxFrameRate4K` out on an iPad that can't record 4K.
 - `zoomLevels` is `[1]` for an iPad with one rear camera, quoting that camera, with a `note` that any other zoom is digital.
 - Device-wide values describe the Wi-Fi model. `weightCellular`, `launchPriceCellular` and `webBrowsingCellular` describe the Wi-Fi + Cellular model, and so do `cellular`, `sim` and `modem`. `modelNumbers` lists both.
-- `videoPlayback` is Apple's "surfing the web on Wi-Fi or watching video" figure. `batteryEnergy` is the watt-hour figure on the tech specs page. iPads don't use `batteryCapacity`.
+- `videoPlayback` is Apple's "surfing the web on Wi-Fi or watching video" figure. `batteryEnergy` is the watt-hour figure on the tech specs page, and `batteryCapacity` is the mAh figure, from Apple's EU sheet where there is one.
 - `displayName` is the name Apple gives the display, such as Liquid Retina or Ultra Retina XDR. `nanoTexture` is true when any configuration offers it. Say which in `note`.
 - `finishes`: use the enclosure material for both `frame` and `back`, as the tech specs page gives it.
 - `pencils` lists every Apple Pencil on Apple's compatibility page for this iPad, `https://support.apple.com/en-au/108937`. If the iPad needs an adapter for one, say so in `note`. Leave `pencils` out when no Apple Pencil works with the iPad.
@@ -102,6 +102,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - Each configuration holds what changes with the chip version:
 	- `memory` and `storageOptions` are the sizes in Apple's standard configurations, the first list on the tech specs page.
 	- `memoryToOrder` and `storageToOrder` are the larger "Configurable to" sizes that aren't standard. Use an empty list when there are none.
+	- When a memory size is only sold with some storage sizes, add `byStorage` to `memory`: groups of `memory` and `storage` sizes that are sold together, including the configure-to-order ones, with evidence for the limit. Leave it out when every combination is sold, or when Apple doesn't say.
 	- `startingPrice` is the Australian price on release of the cheapest standard configuration with that version. The device's `launchPrice` is the cheapest of these.
 	- `powerAdapter` lists the adapters in the box, or that Apple lets you pick at no cost. `powerAdapterToOrder` lists the ones that cost extra. Laptops and iMacs only.
 - Anything else that changes between configurations goes on the device as the standard configuration's value, with the rest in `note`. If a configure-to-order option changes it, say so too.
@@ -111,7 +112,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - Display: `brightnessTypical` is Apple's SDR figure, `brightnessHDR` its peak HDR figure, and `brightnessOutdoor` its outdoor SDR figure where Apple gives one. `cutout` is `Notch`, `Dynamic Island`, or `None` when the camera sits in the bezel above the display. `refreshRate` is 120 with ProMotion and 60 on every other Mac. `touchscreen` is `true` on a Mac with a touch display, such as MacBook Pro with PROLED XDR Display, and left out on the rest.
 - Ports come from the Charging and Expansion section of the tech specs page. Count every port, front and back. `thunderboltVersion` is the name Apple gives them, such as `Thunderbolt / USB 4` or `Thunderbolt 5`. `usbCPorts` counts USB-C ports that aren't Thunderbolt, with their speed in `note`. Use `0` when Apple lists none. `usbSpeed` is the fastest port's rate. `hdmiMax` is only for a Mac with an HDMI port. `ethernet` lists every speed offered, and is empty when there's no Ethernet port.
 - `externalDisplays` and `externalDisplayMax` come from the Display Support section. Give the most displays Apple lists at once, and the other arrangements in `note`.
-- Battery: `batteryEnergy` is the watt-hour figure, `videoPlayback` is Apple's video streaming figure (Apple TV app movie playback on older pages), and `wirelessWeb` is its wireless web figure.
+- Battery: `batteryCapacity` is the rated mAh of the whole pack on laptops, never worked out from watt-hours. `batteryEnergy` is the watt-hour figure, `videoPlayback` is Apple's video streaming figure (Apple TV app movie playback on older pages), and `wirelessWeb` is its wireless web figure.
 - `touchID` is true when it's built into the Mac or into the keyboard in the box. If it's configure-to-order, say so in `note`.
 - `deskView` is Desk View from the Mac's own camera, as Apple lists under Camera. Desk View through an iPhone depends on macOS, so it doesn't count.
 - `fanless` is true when Apple describes a fanless design.
@@ -374,6 +375,8 @@ Other useful Apple pages:
 - Latest iOS: `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`
 - Latest iPadOS: `https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados`
 - Apple Pencil compatibility: `https://support.apple.com/en-au/108937`
+
+`batteryCapacity` applies to iPhones, iPads, MacBooks, Apple Watches, AirPods (one earbud, or the AirPods Max headphones, not the case), iPods and Apple Vision Pro (its external battery). Use `null` with a `note` where no source gives it. Never calculate it from watt-hours, or copy it from a similar model without a source saying they share the battery. Ratings of third-party replacement batteries don't count.
 
 Apple doesn't publish memory for iPhones, or model identifiers or most modem names for iPhones and iPads. Some iPads' pages don't give memory either. Those, and any battery capacity without an Apple sheet, need **two independent sources that agree**. Sites that copy each other count as one. Regulatory filings and real teardowns are the strongest. If you can't find two, leave the value unknown. If sources disagree, leave it unknown and report the conflict. Don't spend long on these.
 

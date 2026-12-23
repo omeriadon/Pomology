@@ -113,6 +113,18 @@
 			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
 			"checked": "2026-12-21"
 		},
+		"gsmarena": {
+			"title": "Apple iPad 2 Wi-Fi - Full tablet specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_ipad_2_wi_fi-3847.php",
+			"checked": "2026-12-22"
+		},
+		"ifixit-teardown": {
+			"title": "iPad 2 Wi-Fi EMC 2415 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/iPad+2+Wi-Fi+EMC+2415+Teardown/5071",
+			"checked": "2026-12-22"
+		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -485,6 +497,20 @@
 				}
 			]
 		},
+		"batteryCapacity": {
+			"value": 6930,
+			"note": "GSMArena and iFixit's reading of the battery's label agree.",
+			"evidence": [
+				{
+					"source": "gsmarena",
+					"quote": "6930 mAh"
+				},
+				{
+					"source": "ifixit-teardown",
+					"quote": "Also listed on the battery is a capacity of 6930 mAh"
+				}
+			]
+		},
 		"batteryEnergy": {
 			"value": 25,
 			"evidence": [
@@ -766,10 +792,7 @@
 					]
 				},
 				"resolution": {
-					"value": [
-						768,
-						1024
-					],
+					"value": [768, 1024],
 					"evidence": [
 						{
 							"source": "apple-specs",

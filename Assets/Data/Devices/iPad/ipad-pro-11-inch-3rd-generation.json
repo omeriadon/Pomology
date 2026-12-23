@@ -130,6 +130,12 @@
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(5th_generation)",
 			"checked": "2026-12-19"
 		},
+		"gsmarena": {
+			"title": "Apple iPad Pro 11 (2021) - Full tablet specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_ipad_pro_11_(2021)-10865.php",
+			"checked": "2026-12-22"
+		},
 		"apple-compare": {
 			"title": "Compare iPad models",
 			"publisher": "Apple",
@@ -295,11 +301,35 @@
 		},
 		"ram": {
 			"value": 8,
-			"note": "8GB on 128GB, 256GB and 512GB models. 1TB and 2TB models have 16GB of memory.",
+			"byStorage": [
+				{
+					"memory": [
+						8
+					],
+					"storage": [
+						128,
+						256,
+						512
+					]
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					]
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "8GB RAM on models with 128GB, 256GB, or 512GB storage"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "16GB RAM on models with 1TB or 2TB storage"
 				}
 			]
 		},
@@ -529,6 +559,16 @@
 				}
 			]
 		},
+		"batteryCapacity": {
+			"value": 7538,
+			"note": "From GSMArena alone; Apple publishes no figure.",
+			"evidence": [
+				{
+					"source": "gsmarena",
+					"quote": "7538 mAh"
+				}
+			]
+		},
 		"batteryEnergy": {
 			"value": 28.65,
 			"evidence": [
@@ -755,20 +795,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0,
-				18.79,
-				0.05,
-				13.15,
-				1.53,
-				6.76,
-				6.76,
-				1.53,
-				12.88,
-				0.01,
-				14.68,
-				0.0
-			],
+			"value": [0, 18.79, 0.05, 13.15, 1.53, 6.76, 6.76, 1.53, 12.88, 0.01, 14.68, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",

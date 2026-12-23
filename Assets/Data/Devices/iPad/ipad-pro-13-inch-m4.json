@@ -147,6 +147,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-ipad-pro-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-eu-sheet": {
+			"title": "EU Product Information Sheet, A2925",
+			"publisher": "Apple",
+			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A2925_V1/A2925/A2925_Product_Information_Sheet_EN_EU.pdf",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
@@ -340,7 +346,6 @@
 		"chip": {
 			"value": "m4",
 			"variant": "9-core-cpu-10-core-gpu",
-			"note": "For 256GB and 512GB. 1TB and 2TB have a 10-core CPU and 16GB of memory.",
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -354,11 +359,40 @@
 		},
 		"ram": {
 			"value": 8,
-			"note": "For 256GB and 512GB. 1TB and 2TB have 16GB.",
+			"byStorage": [
+				{
+					"memory": [
+						8
+					],
+					"storage": [
+						256,
+						512
+					],
+					"variant": "9-core-cpu-10-core-gpu"
+				},
+				{
+					"memory": [
+						16
+					],
+					"storage": [
+						1024,
+						2048
+					],
+					"variant": "10-core-cpu-10-core-gpu"
+				}
+			],
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "8GB RAM"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Models with 256GB or 512GB storage: 9-core CPU with three performance cores and six efficiency cores 10-core GPU Hardware-accelerated ray tracing 16-core Neural Engine 120GB/s memory bandwidth 8GB RAM"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Models with 1TB or 2TB storage: 10-core CPU with four performance cores and six efficiency cores 10-core GPU Hardware-accelerated ray tracing 16-core Neural Engine 120GB/s memory bandwidth 16GB RAM"
 				}
 			]
 		},
@@ -601,6 +635,16 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 9 hours of surfing the web using a mobile data network"
+				}
+			]
+		},
+		"batteryCapacity": {
+			"value": 10209,
+			"note": "Rated capacity from Apple's EU sheet for A2925, the Wi-Fi model sold in Australia.",
+			"evidence": [
+				{
+					"source": "apple-eu-sheet",
+					"quote": "Rated battery capacity (Crated [mAh]) 10209"
 				}
 			]
 		},

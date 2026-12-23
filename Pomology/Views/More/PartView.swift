@@ -195,7 +195,9 @@ private struct PartDetailsSection: View {
 	}
 
 	private func versionName(for device: Device) -> String? {
-		part.variants?.first { $0.id == device.specs["chip"]?.variant }?.name
+		// The device's own page says which version comes with which storage.
+		guard !device.chipVersionDependsOnStorage else { return nil }
+		return part.variants?.first { $0.id == device.specs["chip"]?.variant }?.name
 	}
 
 	/// Siblings only need listing on one of the two parts. Both pages show the link.

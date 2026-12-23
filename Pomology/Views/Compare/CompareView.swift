@@ -23,7 +23,7 @@ private struct CompareLine: Identifiable {
 	private static func differ(_ rows: [SpecRow?]) -> Bool {
 		guard rows.contains(where: { $0?.isKnown == true }) else { return false }
 		if rows.contains(where: { $0 == nil }) { return true }
-		return Set(rows.compactMap(\.self).filter(\.isKnown).map { [$0.value.description, $0.spec?.variant ?? ""] }).count > 1
+		return Set(rows.compactMap(\.self).filter(\.isKnown).map(\.identity)).count > 1
 	}
 
 	/// Which devices have the best value. Empty if it's a tie or there's no better.

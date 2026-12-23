@@ -276,6 +276,15 @@
 				"additionalProperties": false
 			}
 		},
+		"sizes": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "number",
+				"exclusiveMinimum": 0
+			}
+		},
 		"spec": {
 			"description": "One value. null means unknown, which is different from false.",
 			"type": "object",
@@ -288,6 +297,32 @@
 				"note": {
 					"type": "string",
 					"minLength": 1
+				},
+				"byStorage": {
+					"description": "On ram and memory only, when the storage size decides which memory sizes are sold. Sizes are in gigabytes.",
+					"type": "array",
+					"minItems": 2,
+					"items": {
+						"type": "object",
+						"properties": {
+							"memory": {
+								"$ref": "#/$defs/sizes"
+							},
+							"storage": {
+								"$ref": "#/$defs/sizes"
+							},
+							"variant": {
+								"description": "The version of the chip these sizes come with. iPads only, because Macs have a configuration for each version.",
+								"type": "string",
+								"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+							}
+						},
+						"required": [
+							"memory",
+							"storage"
+						],
+						"additionalProperties": false
+					}
 				},
 				"evidence": {
 					"$ref": "#/$defs/evidence"

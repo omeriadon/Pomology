@@ -33,9 +33,16 @@ struct SpecRows: View {
 						if let group {
 							Text(group).font(.headline).padding(.bottom, 4)
 						}
-						let groupRows = shown.filter { $0.group == group }
+						let everyRow = shown.filter { $0.group == group }
+						let linksMemory = everyRow.contains { $0.spec?.byStorage != nil }
+						// The memory row already gives the storage sizes when the two are linked.
+						let groupRows = linksMemory ? everyRow.filter { !MemoryStorageRow.absorbedKeys.contains($0.property.key) } : everyRow
 						ForEach(groupRows) { row in
-							SpecRowView(row: row, units: units)
+							if let sizes = row.spec?.byStorage {
+								MemoryStorageRow(row: row, groups: sizes, toOrder: rows.filter { $0.group == group && $0.property.key.hasSuffix("ToOrder") })
+							} else {
+								SpecRowView(row: row, units: units)
+							}
 							if row.id != groupRows.last?.id { Divider() }
 						}
 					}

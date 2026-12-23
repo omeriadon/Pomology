@@ -49,7 +49,7 @@ enum ShareCardComparison {
 		let rows = devices.map { catalogue.row(sample.id, for: $0) }
 		let known = rows.compactMap(\.self).filter(\.isKnown)
 		guard known.count >= 2 else { return nil }
-		let values = Set(known.map { [$0.value.description, $0.spec?.variant ?? ""] })
+		let values = Set(known.map(\.identity))
 		guard values.count > 1 else { return nil }
 		return Line(id: sample.id, label: sample.label, rows: rows, best: best(in: rows, property: sample.property))
 	}
