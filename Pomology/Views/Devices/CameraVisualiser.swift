@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// A device's cameras on a drawing of its back, with everything else in the camera labelled, each lens's details, and where its front cameras are.
+/// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are. Each lens opens into its details.
 struct DeviceCameraVisualiser: View {
+	@Environment(\.catalogue) private var catalogue
+	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 
 	var body: some View {
@@ -10,10 +12,11 @@ struct DeviceCameraVisualiser: View {
 				DiagramPanel { zoom in
 					rear(layout, width: width, zoom: zoom)
 				}
+			} else if !device.rearCameras.isEmpty {
+				CameraRows(device: device, cameras: device.rearCameras, isFront: false)
 			}
-			RearLensCards(device: device)
 			if !device.frontCameras.isEmpty {
-				FrontCameraCard(device: device, cameras: device.frontCameras)
+				CameraRows(device: device, cameras: device.frontCameras, isFront: true)
 			}
 		}
 	}
@@ -25,7 +28,20 @@ struct DeviceCameraVisualiser: View {
 			CalloutDiagram(
 				art: art, callouts: layout.items.compactMap { callout(for: $0, scale: scale) }, showsDiagonal: false,
 				fade: DiagramFade(trailing: isPad), gap: 22
-			)
+			) {
+				ZStack {
+					ForEach(layout.items) { item in
+						if let lens = item.kind.lens(in: device.rearCameras) {
+							let details = LensDetails(lens, of: device, in: catalogue, visibility: specVisibility)
+							if !details.isEmpty {
+								LensButton(details: details, diameter: item.width * scale)
+									.position(x: item.x * scale, y: item.y * scale)
+							}
+						}
+					}
+				}
+				.frame(width: art.size.width, height: art.size.height)
+			}
 		}
 	}
 
@@ -70,33 +86,6 @@ private extension SpecGroup {
 	}
 }
 
-/// A card for each lens on the back, side by side where there's room.
-private struct RearLensCards: View {
-	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
-	let device: Device
-
-	var body: some View {
-		let lenses = device.rearCameras.filter { !LensRows.rows(for: $0, of: device, in: catalogue, visibility: specVisibility).isEmpty }
-		if !lenses.isEmpty {
-			let column = lenses.count > 1 ? GridItem(.adaptive(minimum: 260), spacing: 14, alignment: .top) : GridItem(.flexible())
-			LazyVGrid(columns: [column], spacing: 14) {
-				ForEach(lenses) { lens in
-					VStack(alignment: .leading, spacing: 6) {
-						LensTitle(device: device, camera: lens)
-							.accessibilityAddTraits(.isHeader)
-						LensRows(device: device, camera: lens)
-					}
-					.frame(maxWidth: .infinity, alignment: .leading)
-					.padding(.horizontal, 16)
-					.padding(.vertical, 14)
-					.background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 18, style: .continuous))
-				}
-			}
-		}
-	}
-}
-
 private struct LensTitle: View {
 	let device: Device
 	let camera: SpecGroup
@@ -119,61 +108,72 @@ private struct LensTitle: View {
 	}
 }
 
-/// What's known about one lens. Its resolution is already in its title, and anything unknown is left out.
-private struct LensRows: View {
-	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
-	let device: Device
-	let camera: SpecGroup
-
-	var body: some View {
-		let rows = Self.rows(for: camera, of: device, in: catalogue, visibility: specVisibility)
-		if !rows.isEmpty {
-			VStack(spacing: 0) {
-				ForEach(rows) { row in
-					// Always metric, because focal lengths are never given in inches.
-					SpecRowView(row: row, units: .metric)
-					if row.id != rows.last?.id { Divider() }
-				}
+private extension LensDetails {
+	/// Anything unknown is left out, and the resolution is already in the title. Like the drawings, the rest shows in Simple too,
+	/// unless it's been hidden one by one.
+	init(_ camera: SpecGroup, of device: Device, in catalogue: Catalogue, visibility: SpecVisibility) {
+		// Always metric, because focal lengths are never given in inches.
+		let formatter = SpecFormatter(units: .metric, catalogue: catalogue)
+		func facts(_ styles: [(key: String, symbol: String, tint: Color)]) -> [Fact] {
+			styles.compactMap { style in
+				guard let property = catalogue.properties.first(where: { $0.key == style.key }), !visibility.isExplicitlyHidden(property),
+				      let spec = camera.specs[style.key], spec.value != .null
+				else { return nil }
+				let row = SpecRow(id: style.key, label: property.label, group: nil, property: property, spec: spec, source: nil)
+				return Fact(
+					id: style.key, label: property.label, value: formatter.plain(row), symbol: style.symbol,
+					tint: spec.value.string == "None" ? .secondary : style.tint
+				)
 			}
-			.font(.subheadline)
 		}
-	}
 
-	/// Like the drawings, these show in Simple too, unless they've been hidden one by one.
-	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue, visibility: SpecVisibility) -> [SpecRow] {
-		catalogue.properties.compactMap { property in
-			guard property.scope == .camera, !["cameraPosition", "megapixels"].contains(property.key),
-			      !visibility.isExplicitlyHidden(property),
-			      let spec = camera.specs[property.key], spec.value != .null
-			else { return nil }
-			return SpecRow(
-				id: "lens.\(camera.id).\(property.key)", label: property.label, group: nil, property: property, spec: spec,
-				source: spec.evidence?.first.flatMap { device.sources[$0.source] }
-			)
-		}
+		let isFront = device.frontCameras.contains { $0.id == camera.id }
+		title = device.cameraLabel(for: camera)
+		subtitle = isFront ? "Front Camera" : "Rear Camera"
+		optics = facts([
+			("aperture", "camera.aperture", .orange),
+			("focalLength", "arrow.left.and.right", .blue),
+			("fieldOfView", camera.isUltraWide ? "field.of.view.ultrawide" : "field.of.view.wide", .teal),
+			("pixelSize", "square.grid.3x3", .purple),
+			("lensElements", "square.stack.3d.up", .indigo),
+		])
+		capture = facts([
+			("stabilisation", "gyroscope", .green),
+			("cameraAutofocus", "viewfinder", .yellow),
+			("cameraVideo", "video", .red),
+			("slowMotion", "slowmo", .pink),
+		])
+		focalLength = camera.specs["focalLength"]?.value.number
+		focalLengths = isFront ? [] : device.rearCameras.compactMap { $0.specs["focalLength"]?.value.number }
 	}
 }
 
-private struct FrontCameraCard: View {
+/// Cameras in a list, each with its lens at the end to open. The front ones have a drawing of where they are.
+private struct CameraRows: View {
+	@Environment(\.catalogue) private var catalogue
+	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 	let cameras: [SpecGroup]
+	let isFront: Bool
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
 			ForEach(cameras) { camera in
-				VStack(alignment: .leading, spacing: 6) {
-					HStack(spacing: 16) {
+				HStack(spacing: 16) {
+					if isFront {
 						FrontCameraDrawing(device: device, camera: camera)
-						VStack(alignment: .leading, spacing: 2) {
-							Text(cameras.count > 1 ? camera.name : "Front Camera")
-								.font(.caption)
-								.foregroundStyle(.secondary)
-							LensTitle(device: device, camera: camera)
-						}
-						Spacer(minLength: 0)
 					}
-					LensRows(device: device, camera: camera)
+					VStack(alignment: .leading, spacing: 2) {
+						Text(cameras.count > 1 ? camera.name : isFront ? "Front Camera" : "Rear Camera")
+							.font(.caption)
+							.foregroundStyle(.secondary)
+						LensTitle(device: device, camera: camera)
+					}
+					Spacer(minLength: 0)
+					let details = LensDetails(camera, of: device, in: catalogue, visibility: specVisibility)
+					if !details.isEmpty {
+						LensButton(details: details, diameter: 32)
+					}
 				}
 			}
 		}

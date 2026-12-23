@@ -36,6 +36,8 @@ private extension EnvironmentValues {
 	/// Portal resizes its viewport at once, and anything animating its size along with that slides in from a corner. So the
 	/// viewport is only resized while the glass is still the size of the tag, and all the movement happens inside it.
 	struct LiftCard<Tag: View, Card: View>: View {
+		/// The corners of the glass while it's behind the tag. Half the tag's height for a round one.
+		var tagRadius: CGFloat = 14
 		@ViewBuilder let tag: Tag
 		@ViewBuilder let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -51,7 +53,7 @@ private extension EnvironmentValues {
 		var body: some View {
 			// Portal closes the lift by setting this to false, so the card shrinks first.
 			Lift(isPresented: Binding { isLifted } set: { if !$0 { close() } }) {
-				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, open: open, tag: tag, card: card)
+				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, tagRadius: tagRadius, open: open, tag: tag, card: card)
 			}
 			.liftPlacement(.source(anchor: .top, offset: shift))
 			// `shift` already keeps the card in the window. If Portal moved it as well, the tag would jump by the difference.
@@ -93,6 +95,7 @@ private extension EnvironmentValues {
 		let isLifted: Bool
 		let isOpen: Bool
 		let shift: CGSize
+		let tagRadius: CGFloat
 		let open: (CGSize) -> Void
 		let tag: Tag
 		let card: Card
@@ -116,7 +119,7 @@ private extension EnvironmentValues {
 		}
 
 		var body: some View {
-			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
+			let shape = RoundedRectangle(cornerRadius: tagRadius + (28 - tagRadius) * min(1, max(0, glass)), style: .continuous)
 			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel, maxWidth: maxCardWidth) {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
