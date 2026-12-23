@@ -1,0 +1,102 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-512k",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh 512K",
+	"summary": "The second Macintosh, from 1984, with four times the memory of the first.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh 512K",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_512K",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh 512K (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20512K.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1984-09-12",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1984-09-12\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0001W"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0001W\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1986-04-14",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "April 14, 1986"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 3195
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$3,195"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68000, 7.8 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68000 @ 7.8338 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "512 KB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 KB RAM"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh 512K/Product",
+			"note": "Photo: Wikimedia Commons, File:Mac512k-front.jpg, by Pratyeka, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), background removed."
+		}
+	]
+}

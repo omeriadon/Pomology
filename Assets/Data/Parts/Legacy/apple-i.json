@@ -1,0 +1,89 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-i",
+	"type": "legacy",
+	"family": "Apple I & Apple II",
+	"name": "Apple I",
+	"summary": "Apple’s first computer, sold in 1976 as a bare circuit board that needed a case, keyboard and screen.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple I",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_I",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "July 1976; no day given."
+		},
+		"productDiscontinued": {
+			"value": "1977-09-30",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "September 30, 1977"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 666.66
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$666.66"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "MOS 6502, 1 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "MOS 6502 @ 1 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "4 KB or 8 KB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4 or 8 KB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "Cassette tape",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Cassette tape"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "40 × 24 characters of text",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "40×24 characters"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Apple I/Product",
+			"note": "Photo: Wikimedia Commons, File:CopsonApple1 2k cropped.jpg, by Achim Baqué, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), background removed."
+		}
+	]
+}

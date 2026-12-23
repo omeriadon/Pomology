@@ -1,0 +1,111 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-ii",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh II",
+	"summary": "The first modular Macintosh, from 1987, with expansion slots and colour graphics. It is shown with its monitor, keyboard and mouse.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh II",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_II",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh II (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20II.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1987-03-02",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1987-03-02\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M5000"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M5000\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1990-01-15",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "January 15, 1990"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 3769
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$3,769"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68020, 16 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68020 @ 16 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "1 MB, up to 8 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 MB, expandable to 8 MB"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 4.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 4.1"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Milwaukee",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Milwaukee"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh II/Product",
+			"note": "Photo: Wikimedia Commons, File:MacintoshII.jpg, by Ed Hurtley, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), background removed."
+		}
+	]
+}
