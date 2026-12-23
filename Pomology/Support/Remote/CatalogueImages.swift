@@ -127,7 +127,7 @@ nonisolated enum CatalogueImages {
 		}
 	}
 
-	/// A photo on disk, without downloading, for places that can't wait, such as Siri's cards.
+	/// A photo on disk, without downloading, for places that can't wait, such as share cards.
 	static func diskImage(for key: Key) -> CGImage? {
 		if let image = memoryImage(for: key) {
 			return image
@@ -364,7 +364,7 @@ extension CatalogueImage where Placeholder == CatalogueImagePlaceholder {
 }
 
 extension Image {
-	/// A catalogue photo for places that draw once and can't wait, such as Siri's cards. Falls back to the app's asset catalogue.
+	/// A catalogue photo for places that draw once and can't wait, such as share cards. Falls back to the app's asset catalogue.
 	init(catalogueAsset asset: String, dark: Bool = false) {
 		let key = CatalogueImages.Key(asset: asset, dark: dark, quality: .thumbnail)
 		if let image = CatalogueImages.diskImage(for: key) {

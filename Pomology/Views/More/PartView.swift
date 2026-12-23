@@ -4,22 +4,20 @@ struct PartView: View {
 	let part: Part
 
 	var body: some View {
-		Group {
-			if let chart = part.chart {
-				PartBandFamilyScroll(part: part, chart: chart)
-			} else {
-				PartDetailScroll(part: part)
-			}
-		}
-		.toolbar {
-			if part.isAccessory, part.type != .band {
-				ToolbarItemGroup(placement: .primaryAction) {
-					OwnActions(item: part)
-					BookmarkButton(item: part)
+		if let chart = part.chart {
+			PartBandFamilyScroll(part: part, chart: chart)
+		} else {
+			PartDetailScroll(part: part)
+				.toolbar {
+					if part.isAccessory, part.type != .band {
+						ToolbarItemGroup(placement: .primaryAction) {
+							OwnActions(item: part)
+							BookmarkButton(item: part)
+						}
+					}
 				}
-			}
+				.shareLinkToolbar(.part(part.id), title: part.name)
 		}
-		.shareLinkToolbar(.part(part.id), title: part.name)
 	}
 }
 

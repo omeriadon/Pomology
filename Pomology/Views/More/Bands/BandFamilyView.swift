@@ -2,11 +2,8 @@ import SwiftUI
 
 /// One band family's page: its heading, then a card for every colour.
 struct BandFamilyView: View {
-	@Environment(Browser.self) private var browser
-	@Environment(\.screenScope) private var scope
 	let part: Part
 	let chart: BandChart
-	@State private var selected: Band?
 
 	var body: some View {
 		let bands = part.bands
@@ -14,27 +11,15 @@ struct BandFamilyView: View {
 		let store = bands.filter { $0.card == nil }
 		VStack(alignment: .leading, spacing: 30) {
 			BandFamilyHeader(name: part.name, chart: chart)
-			BandFamilyGrid(items: cardBands) { selected = $0 }
+			BandFamilyGrid(items: cardBands)
 			if !store.isEmpty {
-				BandStoreSection(bands: store) { selected = $0 }
+				BandStoreSection(bands: store)
 			}
 		}
 		.toolbar {
 			ToolbarItem(placement: .primaryAction) {
 				BandColumnsButton()
 			}
-		}
-		.sheet(item: $selected) { band in
-			BandDetail(band: band)
-				.hidesTabBar()
-		}
-		.onAppear {
-			if let sheet = browser.openSheet, sheet.page == "\(scope)/part.\(part.id)" {
-				selected = part.bands.first { $0.colour.id == sheet.item }
-			}
-		}
-		.onChange(of: selected?.colour.id) { _, newValue in
-			browser.setSheet(newValue, on: "\(scope)/part.\(part.id)")
 		}
 	}
 }
@@ -78,21 +63,17 @@ private struct BandFamilyHeader: View {
 
 private struct BandFamilyGrid: View {
 	let items: [(band: Band, card: ChartBand)]
-	let onSelect: (Band) -> Void
 
 	var body: some View {
 		BandGridFade { columns in
 			LazyVGrid(columns: columns, spacing: 16) {
 				ForEach(items, id: \.band.id) { item in
-					Button {
-						onSelect(item.band)
-					} label: {
+					RouteLink(route: item.band.route) {
 						BandCardView(band: item.card)
 							.overlay(alignment: .topTrailing) {
 								BandMarks(band: item.band)
 							}
 					}
-					.buttonStyle(.plain)
 					.contextMenu { BandActions(band: item.band) }
 				}
 			}
@@ -102,7 +83,6 @@ private struct BandFamilyGrid: View {
 
 private struct BandStoreSection: View {
 	let bands: [Band]
-	let onSelect: (Band) -> Void
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
@@ -112,9 +92,7 @@ private struct BandStoreSection: View {
 			BandGridFade { columns in
 				LazyVGrid(columns: columns, spacing: 16) {
 					ForEach(bands) { band in
-						Button {
-							onSelect(band)
-						} label: {
+						RouteLink(route: band.route) {
 							VStack(spacing: 6) {
 								BandPhoto(asset: band.image)
 									.aspectRatio(1, contentMode: .fit)
@@ -128,7 +106,6 @@ private struct BandStoreSection: View {
 							.contentShape(.rect)
 							.accessibilityElement(children: .combine)
 						}
-						.buttonStyle(.plain)
 						.contextMenu { BandActions(band: band) }
 					}
 				}
@@ -154,10 +131,9 @@ private struct BandCardView: View {
 					if !badges.isEmpty {
 						HStack(spacing: 4) {
 							ForEach(badges) { badge in
-								badge.icon
+								badge.icon(side: badge.isStriped ? 26 : 16)
 									.font(.caption)
 									.foregroundStyle(badge.style)
-									.frame(minWidth: badge.isStriped ? 26 : 16, minHeight: badge.isStriped ? 26 : 16)
 									.padding(badge.isStriped ? 0 : 5)
 									.background {
 										Capsule().fill(.background)

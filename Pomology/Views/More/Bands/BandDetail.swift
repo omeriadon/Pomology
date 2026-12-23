@@ -1,54 +1,43 @@
 import SwiftUI
 
+/// One band's page.
 struct BandDetail: View {
-	@Environment(\.dismiss) private var dismiss
 	let band: Band
 
 	var body: some View {
-		NavigationStack {
-			ScrollView {
-				VStack(spacing: 18) {
-					BandPhoto(asset: band.image)
-						.aspectRatio(1, contentMode: .fit)
-						.frame(maxWidth: 288)
-					if let page = card?.page, !page.gallery.isEmpty {
-						BandGalleryStrip(gallery: page.gallery, galleryAlt: page.galleryAlt)
+		ScrollView {
+			VStack(spacing: 18) {
+				BandPhoto(asset: band.image)
+					.aspectRatio(1, contentMode: .fit)
+					.frame(maxWidth: 288)
+				if let page = card?.page, !page.gallery.isEmpty {
+					BandGalleryStrip(gallery: page.gallery, galleryAlt: page.galleryAlt)
+				}
+				VStack(spacing: 4) {
+					Text(band.name)
+						.font(.title.bold())
+						.accessibilityAddTraits(.isHeader)
+					if let subtitle = card?.subtitle {
+						Text(subtitle).foregroundStyle(.secondary)
 					}
-					VStack(spacing: 4) {
-						Text(band.name)
-							.font(.title.bold())
-							.accessibilityAddTraits(.isHeader)
-						if let subtitle = card?.subtitle {
-							Text(subtitle).foregroundStyle(.secondary)
-						}
-					}
-					.multilineTextAlignment(.center)
+				}
+				.multilineTextAlignment(.center)
 
-					BandDetailRows(band: band, card: card)
-					BandDetailBadges(badges: card.map { BandBadge.badges(for: $0) } ?? [])
-				}
-				.frame(maxWidth: 480)
-				.padding(20)
-				.frame(maxWidth: .infinity)
+				BandDetailRows(band: band, card: card)
+				BandDetailBadges(badges: card.map { BandBadge.badges(for: $0) } ?? [])
 			}
-			.scrollIndicators(.visible)
-			// Pinned, so they're there without scrolling. A Mac sheet leaves out most toolbar buttons.
-			.safeAreaBar(edge: .bottom) {
-				HStack(spacing: 12) {
-					BandActions(band: band)
-				}
-				.buttonStyle(.glass)
-				.controlSize(.large)
-				.padding(12)
-			}
-			.toolbarTitleView(band.name)
-			.toolbar {
-				ToolbarItem(placement: .confirmationAction) {
-					Button("Done") { dismiss() }
-				}
+			.frame(maxWidth: 480)
+			.padding(20)
+			.frame(maxWidth: .infinity)
+		}
+		.scrollIndicators(.visible)
+		.returnsToTop(for: band.id)
+		.toolbarTitleView(band.name)
+		.toolbar {
+			ToolbarItemGroup(placement: .primaryAction) {
+				BandActions(band: band)
 			}
 		}
-		.frame(minWidth: 320, minHeight: 480)
 	}
 
 	private var card: ChartBand? { band.card }
@@ -129,9 +118,8 @@ private struct BandDetailBadges: View {
 				Label {
 					Text(badge.label)
 				} icon: {
-					badge.icon
+					badge.icon(side: 18)
 						.foregroundStyle(badge.style)
-						.frame(minWidth: 18, minHeight: 18)
 				}
 			}
 		}

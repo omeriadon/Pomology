@@ -1,27 +1,6 @@
-import AppIntents
-import Defaults
 import Foundation
 
-/// Said when Siri asks for something the catalogue can't answer.
-nonisolated struct PomologyError: Error, CustomLocalizedStringResourceConvertible {
-	let message: String
-	var localizedStringResource: LocalizedStringResource { LocalizedStringResource(stringLiteral: message) }
-	init(_ message: String) { self.message = message }
-}
-
-nonisolated extension IntentDialog {
-	/// A dialog from text worked out at run time.
-	init(text: String) {
-		self.init(LocalizedStringResource(stringLiteral: text))
-	}
-}
-
 nonisolated enum CatalogueDates {
-	/// A catalogue date as a `Date`, read in UTC like the app does.
-	static func date(_ text: String?) -> Date? {
-		text.flatMap { try? Date($0, strategy: .iso8601.year().month().day()) }
-	}
-
 	/// Such as "13 Sep 2017", "March 2027" or "Q1 2027".
 	static func title(_ text: String) -> String {
 		BetaDate.text(text)
@@ -53,21 +32,5 @@ nonisolated enum UpcomingTiming {
 			.filter { $0.1 >= currentIndex }
 			.sorted { ($0.1, $0.0.id) < ($1.1, $1.0.id) }
 			.map(\.0)
-	}
-}
-
-/// Formats specs the way the app does, in the units the person chose in Settings.
-enum Answer {
-	static var formatter: SpecFormatter {
-		SpecFormatter(units: Defaults[.units], catalogue: .bundled)
-	}
-
-	static func text(_ row: SpecRow) -> String {
-		formatter.plain(row).replacingOccurrences(of: "\u{00A0}", with: " ")
-	}
-
-	/// Where a spec's value comes from, such as "Source: Apple".
-	static func source(of rows: [SpecRow]) -> String? {
-		rows.first { $0.isKnown && $0.source != nil }?.source.map { "Source: \($0.publisher)." }
 	}
 }

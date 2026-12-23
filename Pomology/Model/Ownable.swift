@@ -54,8 +54,16 @@ nonisolated struct Band: Identifiable, Hashable {
 
 	/// Also what a bookmark is saved under.
 	var id: String { "\(part.id)/\(colour.id)" }
+	var route: Route { .band(family: part.id, colour: colour.id) }
 	var name: String { card?.name ?? colour.name }
 	var image: String? {
 		if let card { card.image } else { part.images?.first { $0.finish == colour.name }?.asset }
+	}
+}
+
+extension Catalogue {
+	/// One band, by its colour and its family.
+	nonisolated func band(_ colour: String, in family: String) -> Band? {
+		parts[family]?.bands.first { $0.colour.id == colour }
 	}
 }

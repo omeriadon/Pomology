@@ -1,7 +1,7 @@
 import Foundation
 import FuzzyMatch
 
-/// Shared fuzzy-text matcher used by global search, device search, per-screen searches and App Intents.
+/// Shared fuzzy-text matcher used by global search, device search and per-screen searches.
 ///
 /// Matching rules are length- and type-aware to prevent noisy false positives:
 /// - Subsequence and acronym matching are disabled everywhere so "neo" never matches "Single Tour" or "IMEI".

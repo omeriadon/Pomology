@@ -7,7 +7,7 @@ Not built yet. This is the plan for the page that opens before you search.
 - **Home and Search are one page.** Before you type, it shows the hub below. Once you type, it shows results.
 - **On the tab bar:** the detached button on the left, which is already there as Search. Tapping it opens the page.
 - **In wide windows:** it sits at the top of the sidebar, above Devices.
-- **Opened by links:** `pomology://search` and Spotlight's Search in App open the page with the text filled in. A `pomology://home` link would open the hub with nothing typed.
+- **Opened by links:** `pomology://search` opens the page with the text filled in. A `pomology://home` link would open the hub with nothing typed.
 
 ## What it shows before you search
 
@@ -29,7 +29,6 @@ Each section hides itself when it has nothing to show, so the page never has emp
 ## Open questions
 
 - Should "X years ago today" show more than one item, with a tap to shuffle?
-- Does word of the day also appear in the Spotlight results? The glossary is already indexed.
 - Should the hub go into a widget later? (Widgets are already on the to-do list, so they'd reuse the same picks.)
 
 ## Implementation notes

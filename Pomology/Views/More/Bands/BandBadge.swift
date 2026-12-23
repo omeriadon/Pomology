@@ -20,25 +20,30 @@ struct BandBadge: Identifiable {
 		if let colour { AnyShapeStyle(colour) } else { AnyShapeStyle(.secondary) }
 	}
 
-	/// The badge's picture, sized by the caller.
+	/// The badge's picture, in a square this big. Only text can be wider.
 	@ViewBuilder
-	var icon: some View {
+	func icon(side: CGFloat) -> some View {
 		if let text {
 			Text(text)
 				.font(.system(size: 7, weight: .heavy))
+				.fixedSize()
+				.frame(minWidth: side, minHeight: side)
 		} else if let stripes {
 			HStack(spacing: 0) {
 				ForEach(stripes.indices, id: \.self) { index in
 					Rectangle().fill(stripes[index])
 				}
 			}
+			.frame(width: side, height: side)
 			.clipShape(.circle)
 		} else if let asset {
 			Image(asset)
 				.resizable()
 				.scaledToFit()
+				.frame(width: side, height: side)
 		} else {
 			Image(systemName: symbol)
+				.frame(width: side, height: side)
 		}
 	}
 

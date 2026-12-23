@@ -1,4 +1,3 @@
-import AppIntents
 import Defaults
 import SwiftUI
 
@@ -74,8 +73,6 @@ struct DeviceView: View {
 				picksFinish: $picksFinish
 			)
 		}
-		// Lets Siri resolve "this" and "how heavy is it" to the device on screen.
-		.appEntityIdentifier(EntityIdentifier(for: DeviceEntity.self, identifier: shown.id))
 		.sheet(item: $owningDevice) { device in
 			NavigationStack { OwnDeviceView(finishID: shownFinishID, device: device, namespace: art) }
 				.hidesTabBar()

@@ -6,7 +6,6 @@ struct CollectionView: View {
 	@Environment(\.modelContext) private var context
 	@Environment(Browser.self) private var browser
 	var selection: Binding<Route?>?
-	@State private var shownBand: Band?
 
 	/// Only where the menu swaps the list. A wide window's sidebar changes columns at once.
 	private var sectionAnimation: Animation? {
@@ -16,7 +15,7 @@ struct CollectionView: View {
 	var body: some View {
 		let section = browser.collectionSection
 		ZStack {
-			CollectionSectionContent(section: section, selection: selection, shownBand: $shownBand)
+			CollectionSectionContent(section: section, selection: selection)
 				.id(section)
 				.transition(.blurOpacity)
 		}
@@ -35,7 +34,6 @@ struct CollectionView: View {
 				#endif
 			}
 		}
-		.sheet(item: $shownBand) { BandDetail(band: $0).hidesTabBar() }
 		.toolbarTitleDisplayMode(.inline)
 		.fontDesign(.monospaced)
 		.haptic(.selection, trigger: section)
@@ -50,7 +48,6 @@ private struct CollectionSectionContent: View {
 	@Environment(SavedLibrary.self) private var saved
 	let section: CollectionSection
 	let selection: Binding<Route?>?
-	@Binding var shownBand: Band?
 
 	private var emptyTitle: String {
 		section == .owned ? "No Devices Yet" : "No Bookmarks"
@@ -76,13 +73,13 @@ private struct CollectionSectionContent: View {
 					PromptList(selection: selection) {
 						CollectionDeviceRows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: true)
 						CollectionAccessorySection(parts: parts, section: section, selectable: true)
-						CollectionBandSection(bands: bands, section: section, shownBand: $shownBand)
+						CollectionBandSection(bands: bands, section: section, selectable: true)
 					}
 				} else {
 					List {
 						CollectionDeviceRows(devices: devices, section: section, currentDeviceID: currentDeviceID, selectable: false)
 						CollectionAccessorySection(parts: parts, section: section, selectable: false)
-						CollectionBandSection(bands: bands, section: section, shownBand: $shownBand)
+						CollectionBandSection(bands: bands, section: section, selectable: false)
 					}
 				}
 			}
@@ -191,17 +188,17 @@ private struct CollectionAccessorySection: View {
 	}
 }
 
-/// Each band on its own. They open the same sheet as on their family's page.
+/// Each band on its own. They open the same page as from their family's.
 private struct CollectionBandSection: View {
 	let bands: [Band]
 	let section: CollectionSection
-	@Binding var shownBand: Band?
+	let selectable: Bool
 
 	var body: some View {
 		if !bands.isEmpty {
 			Section("Watch Bands") {
 				ForEach(bands) { band in
-					CollectionBandRow(band: band, section: section, shownBand: $shownBand)
+					CollectionBandRow(band: band, section: section, selectable: selectable)
 				}
 			}
 		}
@@ -212,24 +209,27 @@ private struct CollectionBandRow: View {
 	@Environment(SavedLibrary.self) private var saved
 	let band: Band
 	let section: CollectionSection
-	@Binding var shownBand: Band?
+	let selectable: Bool
 
 	private var isOwnedSection: Bool { section == .owned }
 
 	var body: some View {
-		Button {
-			shownBand = band
-		} label: {
-			CatalogueRow(
-				title: band.name,
-				detail: band.part.name,
-				isOwned: !isOwnedSection && saved.isOwned(band),
-				isBookmarked: isOwnedSection && saved.isBookmarked(band)
-			) { _ in
-				BandPhoto(asset: band.image)
+		let row = CatalogueRow(
+			title: band.name,
+			detail: band.part.name,
+			isOwned: !isOwnedSection && saved.isOwned(band),
+			isBookmarked: isOwnedSection && saved.isBookmarked(band)
+		) { _ in
+			BandPhoto(asset: band.image)
+		}
+		Group {
+			if selectable {
+				row
+			} else {
+				NavigationLink(value: band.route) { row }
 			}
 		}
-		.buttonStyle(.plain)
+		.listRowInsets(.catalogueRow)
 		.swipeActions(edge: .trailing) {
 			if isOwnedSection {
 				Button("I Don't Own This", systemImage: "checkmark.seal") { saved.toggleOwned(band) }
@@ -240,5 +240,6 @@ private struct CollectionBandRow: View {
 			}
 		}
 		.contextMenu { BandActions(band: band) }
+		.pickable(band.route, enabled: selectable)
 	}
 }

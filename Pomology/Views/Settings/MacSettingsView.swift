@@ -12,18 +12,15 @@ import SwiftUI
 						Form {
 							GeneralSettingsSection()
 							ClearBookmarksSection()
-							#if DEBUG
-								SpotlightDebugSection()
-							#endif
 						}
 						.formStyle(.grouped)
 						.scrollContentBackground(.hidden)
 						.scrollEdgeEffectStyle(.soft, for: .all)
-				case .notifications:
+					case .notifications:
 						NotificationsSettingsView()
-				case .downloads:
+					case .downloads:
 						CatalogueDownloadsView()
-				case .lists:
+					case .lists:
 						Form {
 							ListsSettingsSection()
 						}

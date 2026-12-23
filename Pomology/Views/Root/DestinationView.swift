@@ -10,6 +10,8 @@ struct DestinationView: View {
 				deviceView(id)
 			case let .part(id):
 				partView(id)
+			case let .band(family, colour):
+				bandView(colour, in: family)
 			case let .system(id):
 				systemView(id)
 			case .settings:
@@ -59,6 +61,10 @@ struct DestinationView: View {
 
 	@ViewBuilder private func partView(_ id: String) -> some View {
 		if let part = catalogue.parts[id] { PartView(part: part) } else { missing }
+	}
+
+	@ViewBuilder private func bandView(_ colour: String, in family: String) -> some View {
+		if let band = catalogue.band(colour, in: family) { BandDetail(band: band) } else { missing }
 	}
 
 	@ViewBuilder private func systemView(_ id: String) -> some View {

@@ -1,4 +1,3 @@
-import CoreSpotlight
 import SwiftData
 import SwiftUI
 
@@ -15,13 +14,10 @@ import SwiftUI
 	private let savedDevices = PomologyStore.container
 
 	init() {
-		// Siri and Spotlight open pages through this same navigation.
+		// Notifications open pages through this same navigation.
 		let browser = Browser()
 		_browser = State(initialValue: browser)
 		AppBridge.browser = browser
-		Task.detached(priority: .utility) {
-			await CatalogueIndexer.indexIfNeeded()
-		}
 		_library = State(initialValue: SavedLibrary(context: savedDevices.mainContext))
 		#if os(macOS)
 			NSWindow.allowsAutomaticWindowTabbing = false
@@ -49,11 +45,6 @@ import SwiftUI
 				.environment(library)
 				.onOpenURL { url in
 					if let link = DeepLink(url) { browser.open(link, in: Catalogue.bundled) }
-				}
-				// Spotlight's "Search in App" button. `CoreSpotlightContinuation` in Info.plist is what shows it.
-				.onContinueUserActivity(CSQueryContinuationActionType) { activity in
-					guard let query = activity.userInfo?[CSSearchQueryString] as? String else { return }
-					AppBridge.search(query)
 				}
 				.onChange(of: scenePhase) { _, phase in
 					// Every time the app comes back, the data is brought up to date without a word.

@@ -37,9 +37,6 @@ struct SettingsView: View {
 				HapticsSettingsSection()
 			#endif
 			ClearBookmarksSection()
-			#if DEBUG
-				SpotlightDebugSection()
-			#endif
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)

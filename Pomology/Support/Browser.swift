@@ -4,6 +4,8 @@ import SwiftUI
 nonisolated enum Route: Hashable, Codable {
 	case device(String)
 	case part(String)
+	/// One band: a family, and its colour in it.
+	case band(family: String, colour: String)
 	case system(String)
 	case settings
 	case about
@@ -44,6 +46,7 @@ extension Route {
 		switch self {
 			case let .device(id): "device.\(id)"
 			case let .part(id): "part.\(id)"
+			case let .band(family, colour): "band.\(family)/\(colour)"
 			case let .system(id): "system.\(id)"
 			case .settings: "root.settings"
 			case .about: "root.about"
@@ -215,9 +218,6 @@ final class Browser {
 
 	/// Goes up each time something asks for the Search field to start typing. Not saved.
 	var searchFocusRequests = 0
-
-	/// Goes up each time something asks Search to run immediately without waiting for debounce. Not saved.
-	var searchSubmitRequests = 0
 
 	/// Which list the Collection screen shows.
 	var collectionSection = Browser.restored.collection {
@@ -583,6 +583,7 @@ final class Browser {
 			case let .collection(section):
 				return library.devices(in: section, of: catalogue).first.map { .device($0.id) }
 					?? library.accessories(in: section, of: catalogue).first.map { .part($0.id) }
+					?? library.bands(in: section, of: catalogue).first.map(\.route)
 			case .events:
 				return .events
 			case .betas:
@@ -610,11 +611,15 @@ final class Browser {
 				return catalogue.parts[id].map { visibleChipKinds.contains($0.type) } == true
 			case let (.accessory(kind), .part(id)):
 				return catalogue.parts[id]?.type.sidebarKind == kind
+			case let (.accessory(kind), .band(family, colour)):
+				return kind == .band && catalogue.band(colour, in: family) != nil
 			case let (.collection(section), .device(id)):
 				guard let device = catalogue.device(id) else { return false }
 				return library.contains(device, in: section, currentDeviceID: catalogue.currentDevice?.id)
 			case let (.collection(section), .part(id)):
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
+			case let (.collection(section), .band(family, colour)):
+				return catalogue.band(colour, in: family).map { library.contains($0, in: section) } == true
 			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
 				return true
 			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.wallpapers, .wallpapers), (.search, .search):
@@ -647,6 +652,8 @@ final class Browser {
 				guard let part = catalogue.parts[id] else { return nil }
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(part.type) ? .chips : .accessory(part.type.sidebarKind)
 				return current == column ? nil : column
+			case .band:
+				return current == .accessory(.band) ? nil : .accessory(.band)
 			case .events, .event:
 				#if os(macOS)
 					return current == .events ? nil : .events
