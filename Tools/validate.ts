@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,11 +41,14 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
 			for (const e of check.errors ?? []) errors.push(`${path}${e.instancePath}: ${e.message}`);
+		} else if (file.kind === "translation") {
+			// Only a lookup table of the other files' text, so the schema is the whole check.
+			if (basename(path, ".json") !== `translation-${file.language}`) errors.push(`${path}: file name must match language "${file.language}"`);
 		} else {
 			entries.push([path, file]);
 		}
@@ -115,6 +118,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 				if (!scopes.includes(property.scope)) errors.push(`${at}: belongs on a ${property.scope}, not a ${scopes[0]}`);
 				const reason = doesNotApply(property);
 				if (reason) errors.push(`${at}: ${reason}`);
+				if (spec.us) {
+					checkEvidence(`${at}.us`, spec.us.evidence);
+					const usProblem = typeProblem(property, spec.us.value);
+					if (usProblem) errors.push(`${at}.us: ${usProblem}`);
+					if (property.type === "money" && !spec.us.value?.USD) errors.push(`${at}.us: a US price is in USD`);
+				}
 				if (spec.value === null) {
 					if (!property.nullable) errors.push(`${at}: can't be unknown. Find the value, or mark "${key}" nullable in properties.json if Apple doesn't publish it for every device`);
 					continue;

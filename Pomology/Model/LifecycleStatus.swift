@@ -23,13 +23,13 @@ nonisolated enum LifecycleStatus: String, CaseIterable, Codable, Sendable {
 
 	var title: String {
 		switch self {
-			case .comingSoon: "Announced"
-			case .onSale: "On Sale"
-			case .refurbished: "Refurbished by Apple"
-			case .supported: "Supported"
-			case .noLongerUpdated: "No Longer Updated"
-			case .vintage: "Vintage"
-			case .obsolete: "Obsolete"
+			case .comingSoon: String(localized: "Announced")
+			case .onSale: String(localized: "On Sale")
+			case .refurbished: String(localized: "Refurbished by Apple")
+			case .supported: String(localized: "Supported")
+			case .noLongerUpdated: String(localized: "No Longer Updated")
+			case .vintage: String(localized: "Vintage")
+			case .obsolete: String(localized: "Obsolete")
 		}
 	}
 

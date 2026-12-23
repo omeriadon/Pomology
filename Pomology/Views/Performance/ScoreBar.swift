@@ -6,8 +6,8 @@ enum ScoreKind {
 
 	var title: String {
 		switch self {
-			case .single: "Single-Core"
-			case .multi: "Multi-Core"
+			case .single: String(localized: "Single-Core")
+			case .multi: String(localized: "Multi-Core")
 		}
 	}
 

@@ -181,6 +181,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_12_pro_max-review-2200p6.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple announces iPhone 12 and iPhone 12 mini: A new era for iPhone with 5G",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -218,7 +230,16 @@
 					"source": "apple-announcement",
 					"quote": "14 October 2020"
 				}
-			]
+			],
+			"us": {
+				"value": "2020-10-13",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "October 13, 2020"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2020-10-23",
@@ -248,7 +269,19 @@
 					"source": "apple-announcement",
 					"quote": "A$1,349 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 799
+				},
+				"note": "Apple's announced price, which includes a US$30 carrier discount.",
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 (64GB) / $699 (64GB) / $999 (128GB) / $1,099 (128GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 146.7,

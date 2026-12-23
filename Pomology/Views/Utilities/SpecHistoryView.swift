@@ -138,7 +138,7 @@ struct SpecHistoryView: View {
 
 	private func text(_ value: Double, _ property: Property) -> String {
 		if property.type == .money {
-			return value.formatted(.currency(code: "AUD").precision(.fractionLength(0)))
+			return value.formatted(.currency(code: Region.current.currencyCode).precision(.fractionLength(0)))
 		}
 		let converted = units.convert(value, from: property.unit ?? "")
 		let number = converted.value.trimmed()

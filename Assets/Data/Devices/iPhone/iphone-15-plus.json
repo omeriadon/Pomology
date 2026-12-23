@@ -177,6 +177,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2024/https://www.gsmarena.com/apple_iphone_15_plus-12558.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple debuts iPhone 15 and iPhone 15 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -214,7 +226,16 @@
 					"source": "apple-announcement",
 					"quote": "13 September 2023"
 				}
-			]
+			],
+			"us": {
+				"value": "2023-09-12",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 12, 2023"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2023-09-22",
@@ -248,7 +269,19 @@
 					"source": "apple-announcement",
 					"quote": "RRP A$1649 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 899
+				},
+				"note": "Apple's announced price, which includes a US$30 carrier discount.",
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 (128GB) / $899 (128GB) / $999 (128GB) / $1,199 (256GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 160.9,

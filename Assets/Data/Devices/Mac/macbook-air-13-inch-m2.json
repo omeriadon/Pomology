@@ -144,6 +144,12 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-M2-Entry.643523.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils all-new MacBook Air, supercharged by the new M2 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/06/apple-unveils-all-new-macbook-air-supercharged-by-the-new-m2-chip/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -180,7 +186,16 @@
 					"source": "apple-announcement",
 					"quote": "07 June 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-06-06",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "June 6, 2022"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2022-07-15",
@@ -214,7 +229,18 @@
 					"source": "apple-announcement",
 					"quote": "MacBook Air with M2 starts at A$1,899 RRP inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1199
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "MacBook Air with M2 starts at $1,199 (US) and $1,099 (US) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Laptop",
@@ -955,7 +981,18 @@
 							"source": "apple-announcement",
 							"quote": "MacBook Air with M2 starts at A$1,899 RRP inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1199
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "MacBook Air with M2 starts at $1,199 (US) and $1,099 (US) for education."
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

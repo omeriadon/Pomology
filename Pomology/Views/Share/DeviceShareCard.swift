@@ -55,7 +55,7 @@ struct DeviceShareCard: View {
 			return String(year)
 		}
 		let formatter = DateFormatter()
-		formatter.locale = Locale(identifier: "en_AU")
+		formatter.locale = Locale.current
 		formatter.timeZone = TimeZone(identifier: "UTC")
 		formatter.dateFormat = "LLLL yyyy"
 		return formatter.string(from: month)

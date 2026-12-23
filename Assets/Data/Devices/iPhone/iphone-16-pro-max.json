@@ -167,6 +167,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_16_pro_max-13123.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple debuts iPhone 16 Pro and iPhone 16 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -204,7 +216,16 @@
 					"source": "apple-announcement",
 					"quote": "10 September 2024"
 				}
-			]
+			],
+			"us": {
+				"value": "2024-09-09",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 9, 2024"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2024-09-20",
@@ -238,7 +259,18 @@
 					"source": "apple-announcement",
 					"quote": "iPhone 16 Pro Max starts at RRP A$2,149"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1199
+				},
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 (128GB) / $899 (128GB) / $999 (128GB) / $1,199 (256GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 163,

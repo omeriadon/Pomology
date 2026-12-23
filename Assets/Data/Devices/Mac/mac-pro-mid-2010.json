@@ -103,6 +103,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20090423044731/http://images.apple.com/macpro/images/design_io_hero20090303.png",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Unveils New Mac Pro With Up to 12 Processing Cores",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/07/27Apple-Unveils-New-Mac-Pro-With-Up-to-12-Processing-Cores/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -128,7 +134,16 @@
 					"source": "apple-announcement",
 					"quote": "SYDNEY, Australia—28 July 2010"
 				}
-			]
+			],
+			"us": {
+				"value": "2010-07-27",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "July 27, 2010"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2010-08-09",
@@ -168,7 +183,18 @@
 					"source": "apple-announcement",
 					"quote": "The new quad-core Mac Pro, with a recommended retail price of A$3,499 inc GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 2499
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new quad-core Mac Pro, with a suggested retail price of $2,499 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -718,7 +744,18 @@
 							"source": "apple-announcement",
 							"quote": "The new quad-core Mac Pro, with a recommended retail price of A$3,499 inc GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 2499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new quad-core Mac Pro, with a suggested retail price of $2,499 (US), includes:"
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "1066MHz DDR3 ECC SDRAM",
@@ -828,7 +865,18 @@
 							"source": "apple-announcement",
 							"quote": "The new 8-core Mac Pro, with a recommended retail price of A$4,899 inc GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 3499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new 8-core Mac Pro, with a suggested retail price of $3,499 (US), includes:"
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "1066MHz DDR3 ECC SDRAM",

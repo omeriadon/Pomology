@@ -8,17 +8,17 @@ nonisolated enum UtilityKind: String, Codable, CaseIterable, Identifiable, Hasha
 
 	var title: String {
 		switch self {
-			case .identify: "Identify"
-			case .specFinder: "Spec Finder"
-			case .specHistory: "Spec History"
-			case .benchmarks: "Benchmarks"
-			case .worksWith: "Works With"
-			case .bandFit: "Band Fit"
-			case .chargerCheck: "Charger Check"
-			case .actualSize: "Actual Size"
-			case .sizeCompare: "Size Compare"
-			case .externalDisplays: "External Displays"
-			case .colourBrowser: "Colour Browser"
+			case .identify: String(localized: "Identify")
+			case .specFinder: String(localized: "Spec Finder")
+			case .specHistory: String(localized: "Spec History")
+			case .benchmarks: String(localized: "Benchmarks")
+			case .worksWith: String(localized: "Works With")
+			case .bandFit: String(localized: "Band Fit")
+			case .chargerCheck: String(localized: "Charger Check")
+			case .actualSize: String(localized: "Actual Size")
+			case .sizeCompare: String(localized: "Size Compare")
+			case .externalDisplays: String(localized: "External Displays")
+			case .colourBrowser: String(localized: "Colour Browser")
 		}
 	}
 

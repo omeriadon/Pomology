@@ -119,6 +119,12 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-13-2022-M2.641862.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils all-new MacBook Air, supercharged by the new M2 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/06/apple-unveils-all-new-macbook-air-supercharged-by-the-new-m2-chip/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -139,7 +145,16 @@
 					"source": "apple-announcement",
 					"quote": "07 June 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-06-06",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "June 6, 2022"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2022-06-24",
@@ -160,7 +175,18 @@
 					"source": "apple-announcement",
 					"quote": "The 13-inch MacBook Pro with M2 starts at A$1,999 RRP inc"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1299
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 13-inch MacBook Pro with M2 starts at $1,299 (US) and $1,199 (US) for education."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2023-10-31",
@@ -871,7 +897,18 @@
 							"source": "apple-announcement",
 							"quote": "The 13-inch MacBook Pro with M2 starts at A$1,999 RRP inc"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1299
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 13-inch MacBook Pro with M2 starts at $1,299 (US) and $1,199 (US) for education."
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

@@ -123,6 +123,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2026/https://www.gsmarena.com/apple_iphone_duo_fold-13804.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils iPhone Duo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -161,7 +173,16 @@
 					"source": "apple-announcement",
 					"quote": "10 September 2026"
 				}
-			]
+			],
+			"us": {
+				"value": "2026-09-09",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 9, 2026"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2026-10-23",
@@ -190,7 +211,18 @@
 					"source": "apple-announcement",
 					"quote": "starts at RRP A$3499 inc.GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1999
+				},
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$1,999"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 117.8,

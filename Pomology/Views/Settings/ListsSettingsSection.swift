@@ -20,7 +20,7 @@ struct ListsSettingsSection: View {
 				.pickerStyle(.segmented)
 				.fixedSize()
 			}
-			SettingsToggle("Combine Variants", isOn: combineVariantsBinding)
+			SettingsToggle(String(localized: "Combine Variants"), isOn: combineVariantsBinding)
 
 			if let first = variants.first {
 				let groupName = first.variantGroup?.name ?? first.name

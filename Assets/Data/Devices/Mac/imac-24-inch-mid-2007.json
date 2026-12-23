@@ -83,6 +83,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20140308141416/https://manuals.info.apple.com/MANUALS/0/MA273/en_US/iMac_Intel-based_Mid2007_UserGuide.pdf",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Unveils New iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/08/07Apple-Unveils-New-iMac/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -112,7 +118,16 @@
 					"source": "apple-announcement",
 					"quote": "8 August 2007"
 				}
-			]
+			],
+			"us": {
+				"value": "2007-08-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "August 7, 2007"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2007-08-08",
@@ -121,7 +136,16 @@
 					"source": "apple-announcement",
 					"quote": "8 August 2007"
 				}
-			]
+			],
+			"us": {
+				"value": "2007-08-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe new iMac line is available immediately through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2008-04-29",
@@ -151,7 +175,18 @@
 					"source": "apple-announcement",
 					"quote": "$2,599"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1799
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new 24-inch 2.4 GHz iMac, for a suggested retail price of $1,799 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "All-in-One",
@@ -755,7 +790,18 @@
 							"source": "apple-announcement",
 							"quote": "$2,599"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1799
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new 24-inch 2.4 GHz iMac, for a suggested retail price of $1,799 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [],

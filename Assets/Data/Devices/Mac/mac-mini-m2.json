@@ -84,6 +84,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20231101065714/http://images.apple.com/v/mac-mini/t/images/overview/connectivity_m2__ffzkr1jnhfqm_large.jpg",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple introduces new Mac mini with M2 and M2 Pro — more powerful, capable, and versatile than ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -105,7 +111,16 @@
 					"source": "apple-announcement",
 					"quote": "18 January 2023"
 				}
-			]
+			],
+			"us": {
+				"value": "2023-01-17",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "January 17, 2023"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2023-02-03",
@@ -135,7 +150,18 @@
 					"source": "apple-announcement",
 					"quote": "Mac mini with M2 starts at  A$999  inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 599
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Mac mini with M2 starts at $599 (US) and $499 (US) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -617,7 +643,18 @@
 							"source": "apple-announcement",
 							"quote": "Mac mini with M2 starts at  A$999  inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 599
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Mac mini with M2 starts at $599 (US) and $499 (US) for education."
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "6400MHz LPDDR5",

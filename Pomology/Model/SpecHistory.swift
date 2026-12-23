@@ -24,12 +24,11 @@ nonisolated enum SpecHistory {
 		}
 	}
 
-	/// The number a device has for this spec, or `nil` when it's unknown. Prices use Australian dollars.
+	/// The number a device has for this spec, or `nil` when it's unknown. Prices use the current region's currency.
 	static func value(of property: Property, on device: Device) -> Double? {
 		guard let value = device.specs[property.key]?.value else { return nil }
 		if property.type == .money {
-			guard case let .object(prices) = value else { return nil }
-			return prices["AUD"]?.number
+			return value.price
 		}
 		return value.number
 	}

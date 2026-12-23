@@ -8,6 +8,7 @@ trap 'rm -rf "$build"' EXIT
 # The decoding types, which the app compiles too, plus the checker. No app-only frameworks are needed.
 swiftc -parse-as-library -o "$build/check-catalogue" \
 	Pomology/Model/JSONValue.swift \
+	Pomology/Model/Region.swift \
 	Pomology/Model/Property.swift \
 	Pomology/Model/FinishAppearance.swift \
 	Pomology/Model/Device.swift \

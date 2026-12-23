@@ -62,9 +62,9 @@ struct GetSpecIntent: AppIntent {
 @AppIntent(.tool)
 struct FindDevicesIntent: AppIntent {
 	static let title: LocalizedStringResource = "Find Devices"
-	static let description = IntentDescription("Finds Apple devices that match a description, such as iPads released since 2021 with a 120 Hz screen for under A$1,500. Devices whose value for the asked-about spec or price is unknown are left out and counted.")
+	static let description = IntentDescription("Finds Apple devices that match a description, such as iPads released since 2021 with a 120 Hz screen for under $1,500. Devices whose value for the asked-about spec or price is unknown are left out and counted.")
 
-	@Parameter(title: "Filter", description: "What the devices must match: their kind, release years, launch price in Australian dollars and optionally one spec.")
+	@Parameter(title: "Filter", description: "What the devices must match: their kind, release years, launch price in the region picked in Settings, and optionally one spec.")
 	var filter: DeviceFilter
 
 	@MainActor
@@ -316,9 +316,9 @@ nonisolated enum WatchService: String, AppEnum, CaseIterable {
 
 	var title: String {
 		switch self {
-			case .youtube: "YouTube"
-			case .appleTV: "Apple TV"
-			case .podcasts: "Apple Podcasts"
+			case .youtube: String(localized: "YouTube")
+			case .appleTV: String(localized: "Apple TV")
+			case .podcasts: String(localized: "Apple Podcasts")
 		}
 	}
 }

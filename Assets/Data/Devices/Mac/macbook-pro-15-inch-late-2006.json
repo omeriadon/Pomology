@@ -89,6 +89,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro2,2.json",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple MacBook Pro Notebooks Now with Intel Core 2 Duo Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/10/24Apple-MacBook-Pro-Notebooks-Now-with-Intel-Core-2-Duo-Processors/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -110,7 +116,16 @@
 					"source": "apple-announcement",
 					"quote": "25 October 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-10-24",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "October 24, 2006"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2006-10-25",
@@ -119,7 +134,16 @@
 					"source": "apple-announcement",
 					"quote": "25 October 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-10-24",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe new 15-inch MacBook Pro is shipping today, the new 17-inch MacBook Pro will ship next week, and every model will be available through the Apple Store® (www.apple.com), Apple's retail stores and Apple Authorized Resellers."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2007-06-06",
@@ -149,7 +173,18 @@
 					"source": "apple-announcement",
 					"quote": "A$3,199"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1999
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 2.16 GHz, 15-inch MacBook Pro, for a suggested retail price of $1,999 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Laptop",
@@ -823,7 +858,18 @@
 							"source": "apple-announcement",
 							"quote": "A$3,199"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1999
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 2.16 GHz, 15-inch MacBook Pro, for a suggested retail price of $1,999 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [
@@ -944,7 +990,18 @@
 							"source": "apple-announcement",
 							"quote": "A$3,999"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 2499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 2.33 GHz, 15-inch MacBook Pro, for a suggested retail price of $2,499 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

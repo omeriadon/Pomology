@@ -9,11 +9,11 @@ nonisolated struct Wallpaper: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-				case .iphone: "iPhone"
-				case .ipad: "iPad"
-				case .mac: "Mac"
-				case .ios: "iOS & iPadOS"
-				case .macos: "macOS"
+				case .iphone: String(localized: "iPhone")
+				case .ipad: String(localized: "iPad")
+				case .mac: String(localized: "Mac")
+				case .ios: String(localized: "iOS & iPadOS")
+				case .macos: String(localized: "macOS")
 			}
 		}
 

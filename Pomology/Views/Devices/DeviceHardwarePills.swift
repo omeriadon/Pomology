@@ -22,10 +22,10 @@ extension Device {
 		var items: [HardwareSymbolItem] = []
 
 		if let port = specs["port"]?.value.string, !port.isEmpty {
-			items.append(HardwareSymbolItem(id: "port.\(port)", title: port, symbol: Self.portSymbol(for: port)))
+			items.append(HardwareSymbolItem(id: "port.\(port)", title: CatalogueTranslation.text(port), symbol: Self.portSymbol(for: port)))
 		}
 		if let charging = specs["chargingPort"]?.value.string, !charging.isEmpty {
-			items.append(HardwareSymbolItem(id: "charging.\(charging)", title: charging, symbol: Self.portSymbol(for: charging)))
+			items.append(HardwareSymbolItem(id: "charging.\(charging)", title: CatalogueTranslation.text(charging), symbol: Self.portSymbol(for: charging)))
 		}
 		if let tb = specs["thunderboltPorts"]?.value.number, tb > 0 {
 			let count = Int(tb)
@@ -49,10 +49,10 @@ extension Device {
 		}
 		if let hdmiVersion = specs["hdmiVersion"]?.value.string, !hdmiVersion.isEmpty {
 			let maxOut = specs["hdmiMax"]?.value.string
-			items.append(HardwareSymbolItem(id: "hdmiVersion", title: hdmiVersion, detail: maxOut, symbol: .custom("port.hdmi")))
+			items.append(HardwareSymbolItem(id: "hdmiVersion", title: hdmiVersion, detail: maxOut.map(CatalogueTranslation.text), symbol: .custom("port.hdmi")))
 		} else if specs["hdmi"]?.value.bool == true {
 			let maxOut = specs["hdmiMax"]?.value.string
-			items.append(HardwareSymbolItem(id: "hdmi", title: "HDMI", detail: maxOut, symbol: .custom("port.hdmi")))
+			items.append(HardwareSymbolItem(id: "hdmi", title: "HDMI", detail: maxOut.map(CatalogueTranslation.text), symbol: .custom("port.hdmi")))
 		}
 		if specs["sdCard"]?.value.bool == true {
 			items.append(HardwareSymbolItem(id: "sdCard", title: "SDXC Card Slot", symbol: .system("sdcard")))
@@ -62,7 +62,7 @@ extension Device {
 		}
 		if let ethernets = specs["ethernet"]?.value.strings, !ethernets.isEmpty {
 			for eth in ethernets {
-				items.append(HardwareSymbolItem(id: "eth.\(eth)", title: eth, symbol: .custom("port.ethernet")))
+				items.append(HardwareSymbolItem(id: "eth.\(eth)", title: CatalogueTranslation.text(eth), symbol: .custom("port.ethernet")))
 			}
 		}
 
@@ -74,7 +74,7 @@ extension Device {
 		let raw = (specs["buttons"]?.value.strings ?? []) + (specs["controls"]?.value.strings ?? [])
 		var seen = Set<String>()
 		return raw.filter { seen.insert($0).inserted }.map { name in
-			HardwareSymbolItem(id: name, title: name, symbol: Self.buttonSymbol(for: name, category: category))
+			HardwareSymbolItem(id: name, title: CatalogueTranslation.text(name), symbol: Self.buttonSymbol(for: name, category: category))
 		}
 	}
 

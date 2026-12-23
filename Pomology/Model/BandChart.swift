@@ -8,9 +8,9 @@ nonisolated enum BandMaker: String, Decodable, CaseIterable, Identifiable, Senda
 
 	var title: String {
 		switch self {
-			case .apple: "Apple"
-			case .nike: "Nike"
-			case .hermes: "Hermès"
+			case .apple: String(localized: "Apple")
+			case .nike: String(localized: "Nike")
+			case .hermes: String(localized: "Hermès")
 		}
 	}
 

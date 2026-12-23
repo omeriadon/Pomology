@@ -47,6 +47,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/AppleDisplay2,1.json",
 			"checked": "2026-12-22"
+		},
+		"apple-newsroom-us": {
+			"title": "Apple unveils all-new Mac Studio and Studio Display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/03/apple-unveils-all-new-mac-studio-and-studio-display/",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -57,7 +63,16 @@
 					"source": "apple-newsroom",
 					"quote": "PRESS RELEASE 09 March 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-03-08",
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "March 8, 2022"
+					}
+				]
+			}
 		},
 		"productReleased": {
 			"value": "2022-03-18",
@@ -91,7 +106,18 @@
 					"source": "apple-newsroom",
 					"quote": "Studio Display is A$2,499 RRP inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1599
+				},
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "Studio Display is $1,599 (US), and $1,499 (US) for education."
+					}
+				]
+			}
 		},
 		"productWeight": {
 			"value": 6300,

@@ -6,8 +6,8 @@ nonisolated enum EventFormat: String, Codable, Hashable, Sendable {
 
 	var title: String {
 		switch self {
-			case .keynote: "Keynote"
-			case .release: "Press Release"
+			case .keynote: String(localized: "Keynote")
+			case .release: String(localized: "Press Release")
 		}
 	}
 }

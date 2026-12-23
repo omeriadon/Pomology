@@ -324,6 +324,25 @@
 						"additionalProperties": false
 					}
 				},
+				"us": {
+					"description": "What differs in the United States, such as the US price or launch date. Left out when it's the same. A price is never carried over, so it shows as unknown in the US without this.",
+					"type": "object",
+					"properties": {
+						"value": {},
+						"note": {
+							"type": "string",
+							"minLength": 1
+						},
+						"evidence": {
+							"$ref": "#/$defs/evidence"
+						}
+					},
+					"required": [
+						"value",
+						"evidence"
+					],
+					"additionalProperties": false
+				},
 				"evidence": {
 					"$ref": "#/$defs/evidence"
 				}

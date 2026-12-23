@@ -179,6 +179,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/104959",
 			"checked": "2026-12-22"
+		},
+		"apple-availability-us": {
+			"title": "Apple Watch Series 7 orders start Friday, October 8",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/10/apple-watch-series-7-orders-start-friday-october-8/",
+			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple reveals Apple Watch Series 7, featuring the largest, most advanced display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/09/apple-reveals-apple-watch-series-7-featuring-the-largest-most-advanced-display/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -208,7 +220,16 @@
 					"source": "apple-announcement",
 					"quote": "PRESS RELEASE 15 September 2021"
 				}
-			]
+			],
+			"us": {
+				"value": "2021-09-14",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 14, 2021"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2021-10-15",
@@ -239,7 +260,18 @@
 					"source": "apple-availability",
 					"quote": "Apple Watch Series 7 starts at A$599 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 399
+				},
+				"evidence": [
+					{
+						"source": "apple-availability-us",
+						"quote": "Apple Watch Series 7 starts at $399 (US), Apple Watch SE starts at $279 (US), and Apple Watch Series 3 starts at $199 (US)."
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 41,
@@ -895,7 +927,18 @@
 							"source": "apple-availability",
 							"quote": "Apple Watch Series 7 starts at A$599 inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 399
+						},
+						"evidence": [
+							{
+								"source": "apple-availability-us",
+								"quote": "Apple Watch Series 7 starts at $399 (US), Apple Watch SE starts at $279 (US), and Apple Watch Series 3 starts at $199 (US)."
+							}
+						]
+					}
 				}
 			}
 		},

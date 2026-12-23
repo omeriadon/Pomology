@@ -74,8 +74,8 @@ nonisolated enum CollectionSection: String, Codable, CaseIterable, Identifiable 
 	var id: Self { self }
 	var title: String {
 		switch self {
-			case .owned: "My Devices"
-			case .bookmarks: "Bookmarks"
+			case .owned: String(localized: "My Devices")
+			case .bookmarks: String(localized: "Bookmarks")
 		}
 	}
 

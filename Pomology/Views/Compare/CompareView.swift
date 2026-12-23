@@ -322,7 +322,7 @@ private struct CompareHiddenSpecsMenu: View {
 	let onShow: ([String]?) -> Void
 
 	private var labelTitle: String {
-		properties.count == 1 ? "1 hidden spec" : "\(properties.count) hidden specs"
+		properties.count == 1 ? String(localized: "1 hidden spec") : String(localized: "\(properties.count) hidden specs")
 	}
 
 	private var accessibilityTitle: String {

@@ -30,8 +30,8 @@ struct DeviceFilter: TransientAppEntity {
 	@EntityProperty(title: "Released Until", description: "The latest year it was released, as a four-digit year such as 2024. Leave empty for no limit.")
 	var releasedUntilYear: Int?
 
-	@EntityProperty(title: "Maximum Price", description: "The most it cost at launch, in whole Australian dollars (A$) with no symbol or commas, such as 1500. Leave empty for no limit.")
-	var maximumPriceAUD: Int?
+	@EntityProperty(title: "Maximum Price", description: "The most it cost at launch, in whole units of the currency of the region picked in Settings, with no symbol or commas, such as 1500. Leave empty for no limit.")
+	var maximumPrice: Int?
 
 	@EntityProperty(title: "Spec", description: "The name of a spec to require, in plain English, such as refresh rate, weight, screen size, battery life or chip. Leave empty when the request doesn't mention a spec.")
 	var spec: String?
@@ -51,7 +51,7 @@ struct DeviceFilter: TransientAppEntity {
 		var parts = [kind?.title ?? "Any device"]
 		if let releasedFromYear { parts.append("from \(releasedFromYear)") }
 		if let releasedUntilYear { parts.append("until \(releasedUntilYear)") }
-		if let maximumPriceAUD { parts.append("up to A$\(maximumPriceAUD)") }
+		if let maximumPrice { parts.append("up to \(Region.current.currencyPrefix)\(maximumPrice)") }
 		if let spec { parts.append("\(spec) \(comparison?.rawValue ?? "equals") \(value ?? "")") }
 		return parts.joined(separator: ", ")
 	}
@@ -74,7 +74,7 @@ nonisolated enum DeviceFiltering {
 		if let kind = filter.kind { candidates = candidates.filter { $0.category == kind.rawValue } }
 		if let from = filter.releasedFromYear { candidates = candidates.filter { ($0.year ?? 0) >= from } }
 		if let until = filter.releasedUntilYear { candidates = candidates.filter { $0.year.map { $0 <= until } ?? false } }
-		if let limit = filter.maximumPriceAUD {
+		if let limit = filter.maximumPrice {
 			candidates = candidates.filter { device in
 				guard let price = DeviceEntity.price(of: device) else {
 					outcome.unknown += 1
@@ -128,7 +128,7 @@ nonisolated enum DeviceFiltering {
 				guard let target = number(in: wanted) else { return nil }
 				let values: [Double] = switch row.property.type {
 					case .number, .numbers: row.numbers
-					default: if case let .object(prices) = row.value, let aud = prices["AUD"]?.number { [aud] } else { [] }
+					default: row.value.price.map { [$0] } ?? []
 				}
 				return values.contains { compare($0, comparison, target) }
 			case .boolean:
@@ -162,7 +162,7 @@ nonisolated enum DeviceFiltering {
 		}
 	}
 
-	/// The first number in text such as "120", "120Hz" or "A$1,500".
+	/// The first number in text such as "120", "120Hz" or "$1,500".
 	private static func number(in text: String) -> Double? {
 		var digits = ""
 		for character in text {

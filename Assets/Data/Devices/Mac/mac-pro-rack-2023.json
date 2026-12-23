@@ -97,6 +97,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20230922012529/https://help.apple.com/assets/63C70FC569A04C59D009C348/63C713A8D1F7997A3D0704B3/en_US/2a3fb05a4bb8082930e730332cfc253f.png",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils new Mac Studio and brings Apple silicon to Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -126,7 +132,16 @@
 					"source": "apple-announcement",
 					"quote": "06 June 2023"
 				}
-			]
+			],
+			"us": {
+				"value": "2023-06-05",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "June 5, 2023"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2023-06-13",
@@ -157,7 +172,18 @@
 					"source": "apple-announcement",
 					"quote": "Mac Pro (Rack Enclosure) starts at  RRP A$12,999 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 7499
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Mac Pro (Rack Enclosure) starts at $7,499 (U.S.) and $6,999 (U.S.) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -634,7 +660,18 @@
 							"source": "apple-announcement",
 							"quote": "Mac Pro (Rack Enclosure) starts at  RRP A$12,999 inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 7499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Mac Pro (Rack Enclosure) starts at $7,499 (U.S.) and $6,999 (U.S.) for education."
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "6400MHz LPDDR5",
