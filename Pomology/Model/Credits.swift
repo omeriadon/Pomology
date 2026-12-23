@@ -309,5 +309,68 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"Macintosh IIcx",
+			file: "Macintosh IIcx.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_IIcx.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh IIx",
+			file: "Macintosh IIx.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_IIx.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh LC III",
+			file: "Macintosh LC III.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_LC_III.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 605",
+			file: "Macintosh Quadra 605.jpg",
+			author: "Danamania",
+			licence: "CC BY-SA 2.5",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Quadra_605.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.5/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 610",
+			file: "Macintosh Quadra 610.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Quadra_610.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 650",
+			file: "Macintosh Quadra 650.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Quadra_650.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"PowerBook 150",
+			file: "PowerBook 150.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:PowerBook_150.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
 	]
 }
