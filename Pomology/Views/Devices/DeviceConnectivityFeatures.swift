@@ -162,7 +162,7 @@ struct DeviceConnectivityFeatures: View {
 
 	private static func partGroups(for part: Part) -> [[Feature]] {
 		let specs = part.specs
-		if part.type == .pencil { return [pencilFeatures(specs)] }
+		if part.type == .pencil { return pencilGroups(specs) }
 		var items: [Feature] = []
 
 		if let connection = specs["accessoryConnection"]?.value.string {
@@ -222,20 +222,36 @@ struct DeviceConnectivityFeatures: View {
 		return items.isEmpty ? [] : [items]
 	}
 
-	private static func pencilFeatures(_ specs: [String: Spec]) -> [Feature] {
+	private static func pencilGroups(_ specs: [String: Spec]) -> [[Feature]] {
 		func feature(_ key: String, _ title: String, _ symbol: HardwareSymbol, hasPencilOnTop: Bool = false) -> Feature {
 			Feature(id: key, keys: [key], title: title, symbol: symbol, isAvailable: specs[key]?.value.bool == true, hasPencilOnTop: hasPencilOnTop)
 		}
-		return [
-			feature("pressureSensitivity", String(localized: "Pressure Sensitivity"), .system("scribble.variable")),
-			feature("tiltSensitivity", String(localized: "Tilt Sensitivity"), .system("angle")),
-			feature("hover", String(localized: "Hover"), .system("applepencil.hover")),
-			feature("doubleTap", String(localized: "Double-Tap"), .system("applepencil.doubletap")),
-			feature("squeeze", String(localized: "Squeeze"), .system("applepencil.squeeze")),
-			feature("barrelRoll", String(localized: "Barrel Roll"), .system("arrow.trianglehead.clockwise.rotate.90")),
-			feature("hapticFeedback", String(localized: "Haptic Feedback"), .system("water.waves")),
-			feature("findMy", String(localized: "Find My"), .custom("findmy")),
+		var attachment = [
 			feature("magneticAttachment", String(localized: "Attaches Magnetically"), .system("ipad.landscape"), hasPencilOnTop: true),
+		]
+		if let charging = specs["pencilCharging"]?.value.string {
+			attachment.append(Feature(
+				id: "pencilCharging",
+				keys: ["pencilCharging"],
+				title: String(localized: "Pairing & Charging"),
+				detail: CatalogueTranslation.text(charging),
+				symbol: charging == "Wireless" ? .custom("wirelesscharging") : Device.portSymbol(for: charging),
+				isAvailable: true,
+				accessibilityValue: CatalogueTranslation.text(charging)
+			))
+		}
+		return [
+			[
+				feature("pressureSensitivity", String(localized: "Pressure Sensitivity"), .system("scribble.variable")),
+				feature("tiltSensitivity", String(localized: "Tilt Sensitivity"), .system("angle")),
+				feature("hover", String(localized: "Hover"), .system("applepencil.hover")),
+				feature("doubleTap", String(localized: "Double-Tap"), .system("applepencil.doubletap")),
+				feature("squeeze", String(localized: "Squeeze"), .system("applepencil.squeeze")),
+				feature("barrelRoll", String(localized: "Barrel Roll"), .system("arrow.trianglehead.clockwise.rotate.90")),
+				feature("hapticFeedback", String(localized: "Haptic Feedback"), .system("water.waves")),
+				feature("findMy", String(localized: "Find My"), .custom("findmy")),
+			],
+			attachment,
 		]
 	}
 
@@ -433,8 +449,8 @@ private struct PencilOnTop: View {
 		GeometryReader { proxy in
 			let width = proxy.size.width
 			Capsule()
-				.frame(width: width * 0.6, height: width * 0.1)
-				.position(x: width / 2, y: -width * 0.09)
+				.frame(width: width * 0.6, height: width * 0.07)
+				.position(x: width / 2, y: -width * 0.05)
 		}
 	}
 }

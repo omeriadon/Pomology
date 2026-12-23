@@ -390,6 +390,8 @@ final nonisolated class Catalogue: Sendable {
 		let first: Release
 		/// `nil` when only one release works.
 		let last: Release?
+		/// Whether the last one is the newest in its family.
+		let includesNewest: Bool
 
 		var id: String { first.deviceID }
 	}
@@ -403,9 +405,13 @@ final nonisolated class Catalogue: Sendable {
 				let releases = Dictionary(grouping: families[family] ?? []) { $0.released ?? "" }
 					.sorted { $0.key < $1.key }
 					.map { $0.value.filter { compatible.contains($0.id) }.sorted { $0.name < $1.name } }
-				return releases.split(whereSeparator: \.isEmpty).compactMap { run in
+				return releases.split(whereSeparator: \.isEmpty).compactMap { run -> CompatibleRange? in
 					guard let first = run.first.flatMap(CompatibleRange.Release.init) else { return nil }
-					return CompatibleRange(first: first, last: run.count > 1 ? run.last.flatMap(CompatibleRange.Release.init) : nil)
+					return CompatibleRange(
+						first: first,
+						last: run.count > 1 ? run.last.flatMap(CompatibleRange.Release.init) : nil,
+						includesNewest: run.endIndex == releases.endIndex
+					)
 				}
 			}
 		}
