@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Symbols for a device's connectivity capabilities, grouped and dimmed when a model doesn't support them.
+/// Symbols for a device's connectivity capabilities, or an accessory's features, grouped and dimmed when a model doesn't support them.
 struct DeviceConnectivityFeatures: View {
 	struct Feature: Identifiable {
 		let id: String
@@ -10,6 +10,8 @@ struct DeviceConnectivityFeatures: View {
 		let symbol: HardwareSymbol
 		let isAvailable: Bool
 		var accessibilityValue: String?
+		/// Draws an Apple Pencil lying along the top edge of the symbol.
+		var hasPencilOnTop = false
 	}
 
 	@Environment(\.dynamicTypeSize) private var typeSize
@@ -66,6 +68,9 @@ struct DeviceConnectivityFeatures: View {
 	private func symbol(_ feature: Feature, isSmall: Bool) -> some View {
 		VStack(spacing: 6) {
 			image(feature.symbol)
+				.overlay {
+					if feature.hasPencilOnTop { PencilOnTop() }
+				}
 				.font(.title2)
 				.frame(minHeight: 28)
 				.accessibilityHidden(true)
@@ -157,6 +162,7 @@ struct DeviceConnectivityFeatures: View {
 
 	private static func partGroups(for part: Part) -> [[Feature]] {
 		let specs = part.specs
+		if part.type == .pencil { return [pencilFeatures(specs)] }
 		var items: [Feature] = []
 
 		if let connection = specs["accessoryConnection"]?.value.string {
@@ -214,6 +220,23 @@ struct DeviceConnectivityFeatures: View {
 		}
 
 		return items.isEmpty ? [] : [items]
+	}
+
+	private static func pencilFeatures(_ specs: [String: Spec]) -> [Feature] {
+		func feature(_ key: String, _ title: String, _ symbol: HardwareSymbol, hasPencilOnTop: Bool = false) -> Feature {
+			Feature(id: key, keys: [key], title: title, symbol: symbol, isAvailable: specs[key]?.value.bool == true, hasPencilOnTop: hasPencilOnTop)
+		}
+		return [
+			feature("pressureSensitivity", String(localized: "Pressure Sensitivity"), .system("scribble.variable")),
+			feature("tiltSensitivity", String(localized: "Tilt Sensitivity"), .system("angle")),
+			feature("hover", String(localized: "Hover"), .system("applepencil.hover")),
+			feature("doubleTap", String(localized: "Double-Tap"), .system("applepencil.doubletap")),
+			feature("squeeze", String(localized: "Squeeze"), .system("applepencil.squeeze")),
+			feature("barrelRoll", String(localized: "Barrel Roll"), .system("arrow.trianglehead.clockwise.rotate.90")),
+			feature("hapticFeedback", String(localized: "Haptic Feedback"), .system("water.waves")),
+			feature("findMy", String(localized: "Find My"), .custom("findmy")),
+			feature("magneticAttachment", String(localized: "Attaches Magnetically"), .system("ipad.landscape"), hasPencilOnTop: true),
+		]
 	}
 
 	// MARK: Individual device tiles
@@ -401,6 +424,28 @@ struct DeviceConnectivityFeatures: View {
 			symbol: .system("display"),
 			isAvailable: specs["fullExternalDisplay"]?.value.bool == true
 		)
+	}
+}
+
+/// A capsule just above an iPad symbol, sized from the symbol so it keeps its proportions with larger text.
+private struct PencilOnTop: View {
+	var body: some View {
+		GeometryReader { proxy in
+			let width = proxy.size.width
+			Capsule()
+				.frame(width: width * 0.6, height: width * 0.1)
+				.position(x: width / 2, y: -width * 0.09)
+		}
+	}
+}
+
+#Preview("Apple Pencils") {
+	@Previewable @Environment(\.catalogue) var catalogue
+	ScrollView {
+		VStack(spacing: 16) {
+			ForEach(catalogue.parts(.pencil)) { DeviceConnectivityFeatures(part: $0) }
+		}
+		.padding()
 	}
 }
 

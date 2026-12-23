@@ -8,7 +8,9 @@ struct UtilityView: View {
 		UtilityContent(kind: kind)
 			.scrollContentBackground(.hidden)
 			.toolbarTitleView(kind.title, kind.symbol)
-			.shareLinkToolbar(.utility(kind), title: kind.title)
+			.shareCardToolbar(.utility(kind), title: kind.title) {
+				UtilityShareCard(kind: kind)
+			}
 		#if os(macOS)
 			.navigationTitle(kind.title)
 		#endif

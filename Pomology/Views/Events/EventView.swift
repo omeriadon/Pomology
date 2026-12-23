@@ -71,7 +71,9 @@ struct EventView: View {
 		}
 		.detailHeaderScroll(isWhite: false)
 		.returnsToTop(for: event.id)
-		.shareLinkToolbar(.event(event.id), title: displayTitle)
+		.shareCardToolbar(.event(event.id), title: displayTitle, artwork: ShareCardArtwork(asset: event.icon?.asset)) {
+			EventShareCard(event: event, title: displayTitle)
+		}
 	}
 }
 

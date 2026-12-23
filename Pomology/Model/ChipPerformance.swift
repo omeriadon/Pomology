@@ -33,10 +33,6 @@ nonisolated struct ChipPerformance: Sendable {
 		let chipID: String
 		let name: String
 		let scores: Scores
-		/// The chip it replaced, when both it and this chip have scores.
-		let predecessorName: String?
-		let singleChange: Double?
-		let multiChange: Double?
 
 		var id: String { chipID }
 	}
@@ -160,30 +156,14 @@ nonisolated struct ChipPerformance: Sendable {
 				let rungs = members
 					.filter { $0.placement.line == lineTitle }
 					.sorted { $0.placement.order.lexicographicallyPrecedes($1.placement.order) }
-					.compactMap { member in rung(for: member.part, scores: scores, parts: parts) }
+					.compactMap { member in
+						scores[member.part.id].map { Rung(chipID: member.part.id, name: member.part.name, scores: $0) }
+					}
 				return Line(title: lineTitle, rungs: rungs)
 			}
 			let family = Family(title: title, lines: lines)
 			for member in members { result[member.part.id] = family }
 		}
 		return result
-	}
-
-	private static func rung(for part: Part, scores: [String: Scores], parts: [String: Part]) -> Rung? {
-		guard let own = scores[part.id] else { return nil }
-		let previous = part.predecessor.flatMap { id in scores[id].map { (parts[id], $0) } }
-		return Rung(
-			chipID: part.id,
-			name: part.name,
-			scores: own,
-			predecessorName: previous?.0?.name,
-			singleChange: change(from: previous?.1.single, to: own.single),
-			multiChange: change(from: previous?.1.multi, to: own.multi)
-		)
-	}
-
-	private static func change(from old: Double?, to new: Double?) -> Double? {
-		guard let old, let new, old > 0 else { return nil }
-		return (new - old) / old
 	}
 }

@@ -365,6 +365,52 @@ final nonisolated class Catalogue: Sendable {
 		}
 	}
 
+	/// The first and last devices of one product family that work with a part, with every release between them working too.
+	nonisolated struct CompatibleRange: Identifiable, Hashable, Sendable {
+		/// Devices released together, such as both sizes of an iPad Pro.
+		struct Release: Hashable, Sendable {
+			let name: String
+			let deviceID: String
+
+			init?(_ devices: [Device]) {
+				guard let first = devices.first else { return nil }
+				deviceID = first.id
+				let groups = Set(devices.map { $0.variantGroup?.id })
+				let namesWithoutSize = Set(devices.map { $0.name.replacing(/\s[\d.]+-inch/, with: "") })
+				if devices.count > 1, groups.count == 1, let group = first.variantGroup {
+					name = group.name
+				} else if devices.count > 1, namesWithoutSize.count == 1, let shared = namesWithoutSize.first {
+					name = shared
+				} else {
+					name = first.name
+				}
+			}
+		}
+
+		let first: Release
+		/// `nil` when only one release works.
+		let last: Release?
+
+		var id: String { first.deviceID }
+	}
+
+	/// The ranges of devices a part works with, by product family. A family has more than one range if a release in the middle doesn't work.
+	func compatibleRanges(for part: Part) -> [CompatibleRange] {
+		let compatible = Set(devices(using: part).map(\.id))
+		return DeviceCategory.allCases.flatMap { category in
+			let families = Dictionary(grouping: devicesByCategory[category.rawValue] ?? [], by: \.family)
+			return category.orderedFamilies(Set(families.keys)).flatMap { family -> [CompatibleRange] in
+				let releases = Dictionary(grouping: families[family] ?? []) { $0.released ?? "" }
+					.sorted { $0.key < $1.key }
+					.map { $0.value.filter { compatible.contains($0.id) }.sorted { $0.name < $1.name } }
+				return releases.split(whereSeparator: \.isEmpty).compactMap { run in
+					guard let first = run.first.flatMap(CompatibleRange.Release.init) else { return nil }
+					return CompatibleRange(first: first, last: run.count > 1 ? run.last.flatMap(CompatibleRange.Release.init) : nil)
+				}
+			}
+		}
+	}
+
 	/// The versions from a device's `launchOS` to its `latestOS`.
 	private nonisolated struct Support: Sendable {
 		let launch: OperatingSystem.Version?

@@ -115,7 +115,7 @@ Most Macs share the same kinds of facts, so the rules above apply. These are the
 - Battery: `batteryCapacity` is the rated mAh of the whole pack on laptops, never worked out from watt-hours. `batteryEnergy` is the watt-hour figure, `videoPlayback` is Apple's video streaming figure (Apple TV app movie playback on older pages), and `wirelessWeb` is its wireless web figure.
 - `touchID` is true when it's built into the Mac or into the keyboard in the box. If it's configure-to-order, say so in `note`.
 - `deskView` is Desk View from the Mac's own camera, as Apple lists under Camera. Desk View through an iPhone depends on macOS, so it doesn't count.
-- `fanless` is true when Apple describes a fanless design.
+- `fanCooled` is true when the Mac has a fan, and false when Apple describes a fanless design.
 - Apple quotes no fast-charge time for any Mac, so Macs have no `fastChargeTime`. `fastChargeAdapter` is the adapter Apple says fast-charges a MacBook, and is left out where Apple doesn't call it fast-charge capable. iPads leave out both where Apple quotes no time.
 - `finishes`: as for iPads, the enclosure material for both `frame` and `back`.
 - Apple publishes Mac model identifiers on its Identify your Mac model pages, such as `https://support.apple.com/en-au/108052` for MacBook Pro, so one Apple source is enough. It publishes memory on the tech specs page.

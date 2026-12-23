@@ -56,7 +56,9 @@ struct BetaTimelineView: View {
 		}
 		.detailHeaderScroll(isWhite: false)
 		.returnsToTop(for: timeline.id)
-		.shareLinkToolbar(.betaTimeline(timeline.id), title: timeline.title)
+		.shareCardToolbar(.betaTimeline(timeline.id), title: timeline.title, artwork: system.flatMap { SystemShareIcon.artwork(for: $0) }) {
+			BetaTimelineShareCard(timeline: timeline, system: system)
+		}
 	}
 
 	/// What can be worked out from the dates, and nothing more.

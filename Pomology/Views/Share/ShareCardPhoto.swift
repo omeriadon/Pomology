@@ -6,21 +6,16 @@ struct ShareCardPhoto: View {
 	let finish: Finish?
 
 	var body: some View {
+		ShareCardPicture(
+			artwork: Self.artwork(for: device, finish: finish),
+			fallback: Image(systemName: device.artSymbol),
+			fallbackPadding: 24
+		)
+	}
+
+	/// The photo the card shows, so the share sheet can fetch it.
+	static func artwork(for device: Device, finish: Finish?) -> ShareCardArtwork? {
 		let image = finish.flatMap { device.image(for: $0.name) } ?? device.images?.first
-		if let asset = image?.asset {
-			Image(catalogueAsset: asset)
-				.resizable()
-				.scaledToFit()
-		} else if let url = image?.value, let photo = ImageStore.shared.image(for: url) {
-			Image(decorative: photo, scale: 1)
-				.resizable()
-				.scaledToFit()
-		} else {
-			Image(systemName: device.artSymbol)
-				.resizable()
-				.scaledToFit()
-				.foregroundStyle(.secondary)
-				.padding(24)
-		}
+		return ShareCardArtwork(asset: image?.asset, url: image?.value)
 	}
 }

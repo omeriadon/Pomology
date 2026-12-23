@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// Shows a card before it's shared, with a choice of light or dark, and of finish when there's more than one.
+/// Sharing sends the card along with the page's link.
 struct ShareCardSheet<Card: View>: View {
 	private struct RenderKey: Hashable {
 		let style: ShareCardStyle
@@ -14,21 +15,28 @@ struct ShareCardSheet<Card: View>: View {
 	@State private var finishID: String?
 	@State private var rendered: (preview: CGImage, image: ShareCardImage)?
 	let title: String
+	let link: DeepLink
 	var finishes: [Finish]
 	/// Whether the sheet offers light or dark. A card that's always one look turns it off.
 	var showsAppearance: Bool
+	/// The pictures the card draws, fetched so it can be drawn again with them.
+	let artwork: (Finish?) -> [ShareCardArtwork]
 	@ViewBuilder let card: (ShareCardStyle, Finish?) -> Card
 
 	init(
 		title: String,
+		link: DeepLink,
 		finishes: [Finish] = [],
 		initialFinishID: String? = nil,
 		showsAppearance: Bool = true,
+		artwork: @escaping (Finish?) -> [ShareCardArtwork] = { _ in [] },
 		@ViewBuilder card: @escaping (ShareCardStyle, Finish?) -> Card
 	) {
 		self.title = title
+		self.link = link
 		self.finishes = finishes
 		self.showsAppearance = showsAppearance
+		self.artwork = artwork
 		self.card = card
 		_finishID = State(initialValue: initialFinishID)
 	}
@@ -49,22 +57,24 @@ struct ShareCardSheet<Card: View>: View {
 						.listRowBackground(Color.clear)
 						.listRowInsets(EdgeInsets())
 				}
-				Section {
-					ShareCardControls(
-						showsAppearance: showsAppearance,
-						finishes: finishes,
-						currentStyle: currentStyle,
-						currentFinish: currentFinish,
-						onStyleChange: { style = $0 },
-						onFinishChange: { finishID = $0 }
-					)
+				if showsAppearance || finishes.count > 1 {
+					Section {
+						ShareCardControls(
+							showsAppearance: showsAppearance,
+							finishes: finishes,
+							currentStyle: currentStyle,
+							currentFinish: currentFinish,
+							onStyleChange: { style = $0 },
+							onFinishChange: { finishID = $0 }
+						)
+					}
 				}
 			}
 			.navigationTitle(title)
 			.toolbarTitleDisplayMode(.inline)
 			.toolbar { toolbar }
 			.task(id: RenderKey(style: currentStyle, finishID: currentFinish?.id)) {
-				rendered = ShareCardRenderer.render(card(currentStyle, currentFinish), named: title)
+				await draw(style: currentStyle, finish: currentFinish)
 			}
 		}
 		.presentationDetents([.large])
@@ -73,6 +83,19 @@ struct ShareCardSheet<Card: View>: View {
 			// Mac sheets are only as big as their content asks for, and a List asks for very little.
 			.frame(minWidth: 420, minHeight: 600)
 		#endif
+	}
+
+	/// Draws with what's ready at once, so it never waits on a connection, then again if more pictures arrive.
+	private func draw(style: ShareCardStyle, finish: Finish?) async {
+		rendered = ShareCardRenderer.render(card(style, finish), named: title)
+		var arrived = false
+		for picture in artwork(finish) {
+			if await picture.load() { arrived = true }
+			if Task.isCancelled { return }
+		}
+		if arrived {
+			rendered = ShareCardRenderer.render(card(style, finish), named: title)
+		}
 	}
 
 	@ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -85,6 +108,7 @@ struct ShareCardSheet<Card: View>: View {
 			if let rendered {
 				ShareLink(
 					item: rendered.image,
+					message: Text(verbatim: link.url.absoluteString),
 					preview: SharePreview(title, image: Image(decorative: rendered.preview, scale: ShareCardLayout.scale))
 				) {
 					Label("Share", systemImage: "square.and.arrow.up")

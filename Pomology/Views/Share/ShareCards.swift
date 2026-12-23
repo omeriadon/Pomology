@@ -4,7 +4,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 // Share cards are drawn in one go by ImageRenderer, so everything on them has to be ready at once:
-// photos come from the asset packs or the photo cache, never from the network.
+// photos come from the asset packs or the photo cache. The share sheet fetches missing ones and draws again.
 
 /// How a share card looks. Picked in the share sheet, apart from the app's own appearance.
 enum ShareCardStyle: String, CaseIterable, Identifiable {
@@ -33,6 +33,24 @@ enum ShareCardLayout {
 	static let size = CGSize(width: 400, height: 500)
 	/// 1200 by 1500 pixels.
 	static let scale: CGFloat = 3
+}
+
+enum ShareCardDate {
+	/// Such as "September 2017". Only the year when the catalogue doesn't know the month, so nothing is made up.
+	static func monthYear(_ released: String?, year knownYear: Int? = nil) -> String? {
+		let parts = (released ?? "").split(separator: "-").compactMap { Int($0) }
+		guard let year = parts.first ?? knownYear else { return nil }
+		var calendar = Calendar(identifier: .gregorian)
+		calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
+		guard parts.count >= 2, let month = calendar.date(from: DateComponents(year: year, month: parts[1], day: 1)) else {
+			return String(year)
+		}
+		let formatter = DateFormatter()
+		formatter.locale = Locale.current
+		formatter.timeZone = TimeZone(identifier: "UTC")
+		formatter.dateFormat = "LLLL yyyy"
+		return formatter.string(from: month)
+	}
 }
 
 /// A drawn card, ready for the share sheet as a PNG.

@@ -93,20 +93,33 @@ struct ChipPerformanceSection: View {
 	}
 }
 
-/// Every chip in a family on the same scale, with the one being viewed highlighted.
+/// The chip being viewed stays at the top while every other chip in its family scrolls below, on the same scale.
 struct ChipLadderView: View {
 	@Environment(\.dismiss) private var dismiss
 	let family: ChipPerformance.Family
 	let currentID: String
 
+	private var current: ChipPerformance.Rung? {
+		family.lines.lazy.flatMap(\.rungs).first { $0.chipID == currentID }
+	}
+
+	/// The family without the chip at the top, leaving out a line that had only that chip.
+	private var otherLines: [ChipPerformance.Line] {
+		family.lines.compactMap { line in
+			let rungs = line.rungs.filter { $0.chipID != currentID }
+			return rungs.isEmpty ? nil : ChipPerformance.Line(title: line.title, rungs: rungs)
+		}
+	}
+
 	var body: some View {
+		let current = current
 		NavigationStack {
 			ScrollView {
 				LazyVStack(alignment: .leading, spacing: 28) {
 					Text("Median Geekbench 6 scores for each chip, on one scale.")
 						.font(.subheadline)
 						.foregroundStyle(.secondary)
-					ForEach(family.lines) { line in
+					ForEach(otherLines) { line in
 						VStack(alignment: .leading, spacing: 8) {
 							if family.lines.count > 1 {
 								Text("\(line.title) Chips")
@@ -114,7 +127,7 @@ struct ChipLadderView: View {
 									.accessibilityAddTraits(.isHeader)
 							}
 							ForEach(line.rungs) { rung in
-								RungRow(rung: rung, isCurrent: rung.chipID == currentID)
+								RungRow(rung: rung, current: current)
 							}
 						}
 					}
@@ -123,6 +136,16 @@ struct ChipLadderView: View {
 				.padding(20)
 				.frame(maxWidth: .infinity)
 			}
+			.safeAreaBar(edge: .top) {
+				if let current {
+					CurrentChipCard(rung: current)
+						.frame(maxWidth: 680)
+						.padding(.horizontal, 20)
+						.padding(.vertical, 8)
+						.frame(maxWidth: .infinity)
+				}
+			}
+			.scrollEdgeEffectStyle(.soft, for: .top)
 			.navigationTitle(family.title)
 			#if !os(macOS)
 				.navigationBarTitleDisplayMode(.inline)
@@ -142,23 +165,42 @@ struct ChipLadderView: View {
 	}
 }
 
+/// The chip the others are compared with.
+private struct CurrentChipCard: View {
+	let rung: ChipPerformance.Rung
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 8) {
+			HStack {
+				Text(rung.name).font(.headline)
+				Text("This Chip")
+					.font(.caption2.weight(.semibold))
+					.padding(.horizontal, 6)
+					.padding(.vertical, 2)
+					.background(.tint.opacity(0.18), in: .capsule)
+					.foregroundStyle(.tint)
+			}
+			ScoreBars(single: rung.scores.single, multi: rung.scores.multi)
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.padding(12)
+		.glassEffect(.regular, in: .rect(cornerRadius: 14))
+		.overlay {
+			RoundedRectangle(cornerRadius: 14).strokeBorder(.tint.opacity(0.5), lineWidth: 1.5)
+		}
+		.accessibilityElement(children: .contain)
+	}
+}
+
 private struct RungRow: View {
 	let rung: ChipPerformance.Rung
-	let isCurrent: Bool
+	let current: ChipPerformance.Rung?
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
 			RouteLink(route: .part(rung.chipID)) {
 				HStack {
 					Text(rung.name).font(.headline)
-					if isCurrent {
-						Text("This Chip")
-							.font(.caption2.weight(.semibold))
-							.padding(.horizontal, 6)
-							.padding(.vertical, 2)
-							.background(.tint.opacity(0.18), in: .capsule)
-							.foregroundStyle(.tint)
-					}
 					Spacer()
 					Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 				}
@@ -170,23 +212,23 @@ private struct RungRow: View {
 			}
 		}
 		.padding(12)
-		.background(isCurrent ? AnyShapeStyle(.tint.opacity(0.1)) : AnyShapeStyle(.quaternary.opacity(0.4)), in: .rect(cornerRadius: 14))
-		.overlay {
-			if isCurrent { RoundedRectangle(cornerRadius: 14).strokeBorder(.tint.opacity(0.5), lineWidth: 1.5) }
-		}
-		.accessibilityAddTraits(isCurrent ? .isSelected : [])
+		.background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
 	}
 
-	/// "Multi-core +18% over A18 Pro", from the median of each chip.
+	/// "Multi-core +18% against A18 Pro", from the median of each chip.
 	private var changeText: String? {
-		guard let name = rung.predecessorName else { return nil }
+		guard let current else { return nil }
 		let parts = [
-			rung.singleChange.map { "Single-core \(percent($0))" },
-			rung.multiChange.map { "Multi-core \(percent($0))" },
+			change(from: current.scores.single, to: rung.scores.single).map { "Single-core \(percent($0))" },
+			change(from: current.scores.multi, to: rung.scores.multi).map { "Multi-core \(percent($0))" },
 		].compactMap(\.self)
 		guard !parts.isEmpty else { return nil }
-		let isUp = (rung.multiChange ?? rung.singleChange ?? 0) >= 0
-		return parts.joined(separator: " · ") + (isUp ? " over " : " against ") + name
+		return parts.joined(separator: " · ") + " against " + current.name
+	}
+
+	private func change(from old: Double?, to new: Double?) -> Double? {
+		guard let old, let new, old > 0 else { return nil }
+		return (new - old) / old
 	}
 
 	private func percent(_ change: Double) -> String {

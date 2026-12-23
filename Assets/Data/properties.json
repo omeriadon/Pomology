@@ -1151,11 +1151,11 @@
 			],
 			"linksTo": "thermal",
 			"optional": true,
-			"help": "A heatsink or vapour chamber Apple names, such as iPhone 17 Pro's. Left out on devices without one. Macs use fanless instead."
+			"help": "A heatsink or vapour chamber Apple names, such as iPhone 17 Pro's. Left out on devices without one. Macs use fanCooled instead."
 		},
 		{
-			"key": "fanless",
-			"label": "Fanless",
+			"key": "fanCooled",
+			"label": "Fan-Cooled",
 			"type": "boolean",
 			"scope": "device",
 			"section": "performance",
@@ -1163,7 +1163,7 @@
 			"categories": [
 				"mac"
 			],
-			"help": "True when Apple describes a fanless design."
+			"help": "True when the Mac has a fan. False when Apple describes a fanless design."
 		},
 		{
 			"key": "appleIntelligence",

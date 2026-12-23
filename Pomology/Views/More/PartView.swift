@@ -16,7 +16,9 @@ struct PartView: View {
 						}
 					}
 				}
-				.shareLinkToolbar(.part(part.id), title: part.name)
+				.shareCardToolbar(.part(part.id), title: part.name, artwork: PartShareCard.artwork(for: part)) {
+					PartShareCard(part: part)
+				}
 		}
 	}
 }
@@ -196,7 +198,9 @@ private struct PartDetailsSection: View {
 		if part.type == .chip {
 			ChipPerformanceSection(part: part)
 		}
-		if !usedEntries.isEmpty {
+		if part.type == .pencil {
+			CompatibleRangeList(ranges: catalogue.compatibleRanges(for: part))
+		} else if !usedEntries.isEmpty {
 			PartLinkList(title: "Used In", links: usedInLinks(for: usedEntries))
 		}
 		// A band family has no header link, so it lists what it replaced here.
@@ -270,5 +274,49 @@ private struct PartLinkList: View {
 				if link.route != links.last?.route { Divider() }
 			}
 		}
+	}
+}
+
+/// The first and last device in each product family that work with a part, each linking to its page.
+private struct CompatibleRangeList: View {
+	let ranges: [Catalogue.CompatibleRange]
+
+	var body: some View {
+		if !ranges.isEmpty {
+			VStack(alignment: .leading, spacing: 0) {
+				Text("Compatible With")
+					.font(.title2.bold())
+					.padding(.bottom, 6)
+					.accessibilityAddTraits(.isHeader)
+				ForEach(ranges) { range in
+					HStack(spacing: 10) {
+						link(range.first)
+						if let last = range.last {
+							Text(verbatim: "–")
+								.foregroundStyle(.secondary)
+							link(last)
+						}
+						Spacer(minLength: 0)
+					}
+					if range.id != ranges.last?.id { Divider() }
+				}
+			}
+		}
+	}
+
+	private func link(_ release: Catalogue.CompatibleRange.Release) -> some View {
+		RouteLink(route: .device(release.deviceID)) {
+			HStack(spacing: 4) {
+				Text(release.name)
+					.multilineTextAlignment(.leading)
+				Image(systemName: "chevron.right")
+					.imageScale(.small)
+					.foregroundStyle(.tertiary)
+					.accessibilityHidden(true)
+			}
+			.padding(.vertical, 10)
+			.contentShape(.rect)
+		}
+		.buttonStyle(.plain)
 	}
 }

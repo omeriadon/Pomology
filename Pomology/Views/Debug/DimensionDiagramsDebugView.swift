@@ -11,6 +11,7 @@
 		case batteryDiagrams
 		case chipDiagrams
 		case finishes
+		case shareCards
 
 		var id: Self { self }
 
@@ -23,6 +24,7 @@
 				case .batteryDiagrams: "Battery Diagrams"
 				case .chipDiagrams: "Chip Diagrams"
 				case .finishes: "Finishes"
+				case .shareCards: "Share Cards"
 			}
 		}
 
@@ -35,6 +37,7 @@
 				case .batteryDiagrams: "battery.75percent"
 				case .chipDiagrams: "cpu"
 				case .finishes: "paintpalette"
+				case .shareCards: "square.and.arrow.up"
 			}
 		}
 	}
@@ -58,6 +61,8 @@
 					ChipDiagramsDebugView()
 				case .finishes:
 					FinishesDebugView()
+				case .shareCards:
+					ShareCardsDebugView()
 			}
 		}
 	}
