@@ -27,6 +27,8 @@ struct ServiceMark: View {
 				.resizable()
 				.scaledToFit()
 				.padding(size * 0.1)
+				// Two sets of books side by side would be tiny in a square, so this one spills into the space around it.
+				.frame(width: symbol == "books.vertical.divided" ? size * 1.5 : size)
 		} else {
 			Color.clear
 		}

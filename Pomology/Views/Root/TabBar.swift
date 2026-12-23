@@ -42,8 +42,8 @@ extension AppTab {
 	/// `Tools/publish_remote.py` names it too, for the download.
 	static let environmentsSymbol = "mountain.2"
 
-	/// Temporary, until one is picked. `Tools/publish_remote.py` names it too, for the services collection.
-	static let servicesSymbol = "circle.dashed"
+	/// `Tools/publish_remote.py` names it too, for the services collection.
+	static let servicesSymbol = "play.square.stack"
 
 	@MainActor func symbol(in catalogue: Catalogue) -> String {
 		switch self {
