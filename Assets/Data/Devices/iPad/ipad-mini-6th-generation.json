@@ -150,6 +150,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/ipad/compare/",
 			"checked": "2026-12-23"
+		},
+		"everymac-specs": {
+			"title": "EveryMac iPad mini (6th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-mini-6th-gen-2021-a2567-wifi-only-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -759,7 +765,22 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0, 18.79, 0.01, 14.68, 0.07, 12.88, 1.53, 6.76, 6.76, 1.53, 13.15, 0.05, 18.79, 0],
+			"value": [
+				0,
+				18.79,
+				0.01,
+				14.68,
+				0.07,
+				12.88,
+				1.53,
+				6.76,
+				6.76,
+				1.53,
+				13.15,
+				0.05,
+				18.79,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -1158,8 +1179,13 @@
 					]
 				},
 				"fieldOfView": {
-					"value": null,
-					"note": "Apple gives no field of view for this camera."
+					"value": 122,
+					"evidence": [
+						{
+							"source": "everymac-specs",
+							"quote": "12 megapixel \"Ultra Wide\" FaceTime HD camera with a 122-degree field of view"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1202,14 +1228,74 @@
 		}
 	],
 	"layout": [
-		{ "part": "top-button", "face": "top", "x": 113.55, "width": 17.12, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "top", "x": 17.85, "width": 10.06, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "top", "x": 29.91, "width": 10.06, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 67.4, "y": 4.42, "width": 3, "height": 3, "source": "apple-drawing", "estimated": true },
-		{ "part": "main-camera", "face": "back", "x": 12.8, "y": 12.8, "width": 11.89, "height": 11.89, "rise": 1.74, "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 12.8, "y": 22.6, "width": 0.9, "height": 0.9, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 12.8, "y": 27.8, "width": 3.75, "height": 3.75, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 67.4, "width": 8.54, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 113.55,
+			"width": 17.12,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "top",
+			"x": 17.85,
+			"width": 10.06,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "top",
+			"x": 29.91,
+			"width": 10.06,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 67.4,
+			"y": 4.42,
+			"width": 3,
+			"height": 3,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 12.8,
+			"y": 12.8,
+			"width": 11.89,
+			"height": 11.89,
+			"rise": 1.74,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 12.8,
+			"y": 22.6,
+			"width": 0.9,
+			"height": 0.9,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 12.8,
+			"y": 27.8,
+			"width": 3.75,
+			"height": 3.75,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 67.4,
+			"width": 8.54,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

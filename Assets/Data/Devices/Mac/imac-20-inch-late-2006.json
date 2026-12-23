@@ -83,6 +83,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iMac5,1-20-inch.json",
 			"checked": "2026-12-23"
+		},
+		"ifixit-imac-20-board": {
+			"title": "iMac Intel 20\" EMC 2105 and 2118 Logic Board Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iMac+Intel+20-Inch+EMC+2105+and+2118+Logic+Board+Replacement/1093",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-late-2006-guide": {
+			"title": "iMac User’s Guide (late 2006)",
+			"publisher": "Apple",
+			"url": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma181_imac_intel-based_late2006.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -791,6 +803,18 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 45, "y": 370, "width": 7, "height": 7, "source": "ifixit-imac-20-board", "estimated": true, "note": "Order from the back view in Apple’s guide. Places along the back were estimated from the port solder points on the logic board in iFixit’s teardown photos of the 20-inch white iMac, and the height from those photos and the case’s proportions. The power button’s place was taken from Apple’s drawing." },
+		{ "part": "audio-port", "face": "back", "x": 56, "y": 370, "width": 7, "height": 7, "label": "Audio in", "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 68.8, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 80.7, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 92.6, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "port", "face": "back", "x": 104.5, "y": 370, "width": 8, "height": 12, "label": "FireWire 400", "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "port", "face": "back", "x": 116.8, "y": 370, "width": 8, "height": 12, "label": "FireWire 400", "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 134.2, "y": 370, "width": 16, "height": 12, "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "port", "face": "back", "x": 150, "y": 370, "width": 9, "height": 11, "label": "Mini-DVI", "source": "ifixit-imac-20-board", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 451, "y": 370, "width": 15, "height": 15, "source": "apple-imac-late-2006-guide", "estimated": true }
 	],
 	"finishes": [
 		{

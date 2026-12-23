@@ -157,6 +157,42 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/library/content/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Displays/Displays.html",
 			"checked": "2026-12-23"
+		},
+		"apple-iphone14": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-23"
+		},
+		"apple-cameras": {
+			"title": "iOS Device Compatibility Reference: Cameras",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html",
+			"checked": "2026-12-23"
+		},
+		"macrumors-iphone7-live": {
+			"title": "Live Coverage of Apple's iPhone 7 Event",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2016/09/07/live-coverage-iphone-7-event",
+			"checked": "2026-12-23"
+		},
+		"anandtech-7": {
+			"title": "The iPhone 7 and iPhone 7 Plus Review",
+			"publisher": "AnandTech (Internet Archive)",
+			"url": "https://web.archive.org/web/2019id_/https://www.anandtech.com/show/10685/the-iphone-7-and-iphone-7-plus-review/6",
+			"checked": "2026-12-23"
+		},
+		"sspai-sensors": {
+			"title": "iPhone image sensors by model, 2007 to 2022 (in Chinese)",
+			"publisher": "sspai",
+			"url": "https://sspai.com/post/76639",
+			"checked": "2026-12-23"
+		},
+		"systemplus-7-mics": {
+			"title": "Apple iPhone 7 Plus MEMS Microphones",
+			"publisher": "System Plus Consulting (Internet Archive)",
+			"url": "https://web.archive.org/web/2019id_/https://www.systemplus.fr/reverse-costing-reports/apple-iphone-7-plus-mems-microphones/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -911,8 +947,14 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Apple's specs name microphones without counting them, and no other count was found."
+			"value": 4,
+			"note": "Not from Apple.",
+			"evidence": [
+				{
+					"source": "systemplus-7-mics",
+					"quote": "The Apple iPhone 7 and 7 Plus each have four MEMS microphones"
+				}
+			]
 		},
 		"accelerometer": {
 			"value": true,
@@ -1227,7 +1269,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1275,8 +1317,14 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"value": 1.22,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "anandtech-7",
+							"quote": "(1.22 µm, 1/3\")"
+						}
+					]
 				},
 				"lensElements": {
 					"value": 6,
@@ -1288,8 +1336,14 @@
 					]
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 28,
+					"note": "From Apple's keynote, as reported live.",
+					"evidence": [
+						{
+							"source": "macrumors-iphone7-live",
+							"quote": "One camera has a 28mm wide-angle lens and the other has a 56mm telephoto lens"
+						}
+					]
 				}
 			}
 		},
@@ -1317,7 +1371,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1329,16 +1383,41 @@
 					]
 				},
 				"slowMotion": {
-					"value": null,
-					"note": "Apple doesn't say whether slo-mo works with the Telephoto camera."
+					"value": "720p at 240 fps",
+					"note": "Apple's camera reference also lists 1080p at up to 120 fps.",
+					"evidence": [
+						{
+							"source": "apple-cameras",
+							"quote": "iPhone 7 Plus Back Telephoto Camera"
+						},
+						{
+							"source": "apple-cameras",
+							"quote": "1280 x 720 6-240"
+						}
+					]
 				},
 				"stabilisation": {
-					"value": null,
-					"note": "Apple lists optical image stabilisation for the phone without saying it covers the Telephoto camera."
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-cameras",
+							"quote": "the telephoto camera does not support optical image stabilization"
+						}
+					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say how this camera focuses."
+					"value": "Focus Pixels",
+					"note": "Apple's camera reference lists phase detection, which it calls focus pixels, for this camera.",
+					"evidence": [
+						{
+							"source": "apple-cameras",
+							"quote": "iPhone 7 Plus Back Telephoto Camera"
+						},
+						{
+							"source": "apple-cameras",
+							"quote": "P - Phase detection (focus pixels; faster)"
+						}
+					]
 				},
 				"aperture": {
 					"value": "ƒ/2.8",
@@ -1350,16 +1429,28 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"value": 1.0,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "sspai-sensors",
+							"quote": "长焦（7 Plus）：Sony 12M 1/3.4 1.0um 堆栈式 CMOS"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
-					"note": "Apple doesn't say how many elements this camera's lens has."
+					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 56,
+					"note": "From Apple's keynote, as reported live.",
+					"evidence": [
+						{
+							"source": "macrumors-iphone7-live",
+							"quote": "One camera has a 28mm wide-angle lens and the other has a 56mm telephoto lens"
+						}
+					]
 				}
 			}
 		},
@@ -1387,7 +1478,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "1080p",
@@ -1419,8 +1510,14 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"note": "Worked out from Apple saying iPhone 14's TrueDepth camera was using autofocus for the first time.",
+					"evidence": [
+						{
+							"source": "apple-iphone14",
+							"quote": "Using autofocus for the first time"
+						}
+					]
 				},
 				"aperture": {
 					"value": "ƒ/2.2",
@@ -1432,34 +1529,148 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"value": 1.0,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "anandtech-7",
+							"quote": "(1.0 µm, 1/?\")"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
-					"note": "Apple doesn't say how many elements this camera's lens has."
+					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 32,
+					"note": "From AnandTech.",
+					"evidence": [
+						{
+							"source": "anandtech-7",
+							"quote": "2.87mm (32mm eff)"
+						}
+					]
 				}
 			}
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 21.59, "height": 5.61, "source": "apple-guidelines-2020" },
-		{ "part": "volume-button", "face": "left", "y": 35.55, "height": 10.62, "source": "apple-guidelines-2020" },
-		{ "part": "volume-button", "face": "left", "y": 48.16, "height": 10.62, "source": "apple-guidelines-2020" },
-		{ "part": "side-button", "face": "right", "y": 35.55, "height": 10.62, "source": "apple-guidelines-2020" },
-		{ "part": "home-button", "face": "front", "x": 38.95, "y": 148.36, "width": 10.9, "height": 10.9, "source": "apple-guidelines-2020" },
-		{ "part": "front-camera", "face": "front", "x": 25.53, "y": 9.68, "width": 2.4, "height": 2.4, "source": "apple-guidelines-2020", "estimated": true },
-		{ "part": "earpiece", "face": "front", "x": 38.96, "y": 9.68, "width": 14.27, "height": 1.2, "source": "apple-guidelines-2020" },
-		{ "part": "camera-plateau", "face": "back", "x": 15.65, "y": 10.47, "width": 17.81, "height": 7.54, "radius": 3.77, "rise": 1.31, "dark": true, "source": "apple-guidelines-2020" },
-		{ "part": "main-camera", "face": "back", "x": 10.5, "y": 10.47, "width": 6.6, "height": 6.6, "source": "apple-guidelines-2020", "estimated": true },
-		{ "part": "telephoto-camera", "face": "back", "x": 20.8, "y": 10.47, "width": 6.6, "height": 6.6, "source": "apple-guidelines-2020", "estimated": true },
-		{ "part": "microphone", "face": "back", "x": 28.51, "y": 10.47, "width": 1.4, "height": 1.4, "source": "apple-guidelines-2020" },
-		{ "part": "flash", "face": "back", "x": 33.19, "y": 10.47, "width": 4.1, "height": 4.1, "label": "True Tone Flash", "source": "apple-guidelines-2020" },
-		{ "part": "port", "face": "bottom", "x": 38.95, "width": 9.05, "source": "apple-guidelines-2020", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 21.59,
+			"height": 5.61,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 35.55,
+			"height": 10.62,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 48.16,
+			"height": 10.62,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 35.55,
+			"height": 10.62,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 38.95,
+			"y": 148.36,
+			"width": 10.9,
+			"height": 10.9,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 25.53,
+			"y": 9.68,
+			"width": 2.4,
+			"height": 2.4,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		},
+		{
+			"part": "earpiece",
+			"face": "front",
+			"x": 38.96,
+			"y": 9.68,
+			"width": 14.27,
+			"height": 1.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 15.65,
+			"y": 10.47,
+			"width": 17.81,
+			"height": 7.54,
+			"radius": 3.77,
+			"rise": 1.31,
+			"dark": true,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 10.5,
+			"y": 10.47,
+			"width": 6.6,
+			"height": 6.6,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		},
+		{
+			"part": "telephoto-camera",
+			"face": "back",
+			"x": 20.8,
+			"y": 10.47,
+			"width": 6.6,
+			"height": 6.6,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 28.51,
+			"y": 10.47,
+			"width": 1.4,
+			"height": 1.4,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 33.19,
+			"y": 10.47,
+			"width": 4.1,
+			"height": 4.1,
+			"label": "True Tone Flash",
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 38.95,
+			"width": 9.05,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

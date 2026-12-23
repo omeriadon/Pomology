@@ -11,6 +11,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/10W%20USB%20Power%20Adapter.json",
 			"checked": "2026-12-23"
+		},
+		"archive-store-au": {
+			"title": "Apple iPad 10W USB Power Adapter (archived Apple Store Australia page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20100513215402/http://store.apple.com/au/product/MC359X/A",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -25,8 +31,16 @@
 			]
 		},
 		"productPrice": {
-			"value": null,
-			"note": "Looked in Apple's Australian store and Newsroom; no Australian launch price found."
+			"value": {
+				"AUD": 39
+			},
+			"note": "Australian Apple Store price in an archived copy of 13 May 2010, six weeks after release.",
+			"evidence": [
+				{
+					"source": "archive-store-au",
+					"quote": "Purchase Information A$ 39.00"
+				}
+			]
 		},
 		"productModelNumbers": {
 			"value": [

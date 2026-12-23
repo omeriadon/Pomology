@@ -192,6 +192,24 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2023/10/08/iphone-15-upgraded-5g-performance/",
 			"checked": "2026-12-23"
+		},
+		"apple-specs-archive": {
+			"title": "iPhone 14 and 14 Plus - Technical Specifications (archived)",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/202209/https://www.apple.com/iphone-14/specs/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 14 review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_14-review-2481p5.php",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive-2": {
+			"title": "Apple iPhone 14 Plus review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_14_plus-review-2493p5.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -1294,8 +1312,13 @@
 					]
 				},
 				"lensElements": {
-					"value": null,
-					"note": "Apple gives no element count for this camera."
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "12MP Main: 26 mm, ƒ/1.5 aperture, sensor‑shift optical image stabilization, seven‑element lens"
+						}
+					]
 				},
 				"stabilisation": {
 					"value": "Sensor-Shift Optical",
@@ -1391,8 +1414,13 @@
 					"note": "Apple gives no pixel size, and no other figure was found."
 				},
 				"lensElements": {
-					"value": null,
-					"note": "Apple gives no element count for this camera."
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "12MP Ultra Wide: 13 mm, ƒ/2.4 aperture and 120° field of view, five‑element lens"
+						}
+					]
 				},
 				"stabilisation": {
 					"value": "None",
@@ -1405,8 +1433,18 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"note": "GSMArena says the iPhone 14 can't autofocus this camera, and that the Plus seems to have the same one.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "it is carried forward from the vanilla iPhone 13 instead of the Pro models. That means that, among other things, it lacks autofocus"
+						},
+						{
+							"source": "gsmarena-review-archive-2",
+							"quote": "It seems to be identical to the ultrawide on the vanilla iPhone 12 and iPhone 13"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1480,8 +1518,13 @@
 					]
 				},
 				"lensElements": {
-					"value": null,
-					"note": "Apple gives no element count for this camera."
+					"value": 6,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Six‑element lens"
+						}
+					]
 				},
 				"stabilisation": {
 					"value": "None",
@@ -1524,18 +1567,114 @@
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 31.98, "height": 5.92, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 45.43, "height": 11.84, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 59.63, "height": 11.84, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 52.53, "height": 18.34, "source": "apple-drawing" },
-		{ "part": "notch", "face": "front", "x": 39.05, "y": 6.26, "width": 26.79, "height": 5.58, "radius": 3.72, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 30.75, "y": 6.17, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 18.93, "y": 18.93, "width": 35.29, "height": 35.29, "radius": 10.4, "rise": 1.85, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its size and place. The corner radius is measured from it." },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 12.55, "y": 12.55, "width": 14.38, "height": 14.38, "rise": 3.42, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 25.3, "y": 25.3, "width": 14.38, "height": 14.38, "rise": 3.42, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 26.97, "y": 10.87, "width": 6.28, "height": 6.28, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 11.29, "y": 26.56, "width": 2.1, "height": 2.1, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 39.05, "width": 9.05, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 31.98,
+			"height": 5.92,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 45.43,
+			"height": 11.84,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 59.63,
+			"height": 11.84,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 52.53,
+			"height": 18.34,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 39.05,
+			"y": 6.26,
+			"width": 26.79,
+			"height": 5.58,
+			"radius": 3.72,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 30.75,
+			"y": 6.17,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 18.93,
+			"y": 18.93,
+			"width": 35.29,
+			"height": 35.29,
+			"radius": 10.4,
+			"rise": 1.85,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its size and place. The corner radius is measured from it."
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 12.55,
+			"y": 12.55,
+			"width": 14.38,
+			"height": 14.38,
+			"rise": 3.42,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 25.3,
+			"y": 25.3,
+			"width": 14.38,
+			"height": 14.38,
+			"rise": 3.42,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 26.97,
+			"y": 10.87,
+			"width": 6.28,
+			"height": 6.28,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 11.29,
+			"y": 26.56,
+			"width": 2.1,
+			"height": 2.1,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 39.05,
+			"width": 9.05,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

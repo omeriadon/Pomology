@@ -130,6 +130,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-23"
+		},
+		"anandtech-ipad2": {
+			"title": "The Apple iPad 2 Review",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/2014/http://www.anandtech.com/show/4225/the-ipad-2-review/8",
+			"checked": "2026-12-23"
+		},
+		"anandtech-air2": {
+			"title": "The Apple iPad Air 2 Review",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/2016/http://www.anandtech.com/show/8666/the-apple-ipad-air-2-review/8",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -792,7 +804,10 @@
 					]
 				},
 				"resolution": {
-					"value": [768, 1024],
+					"value": [
+						768,
+						1024
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -917,8 +932,13 @@
 					]
 				},
 				"aperture": {
-					"value": null,
-					"note": "Apple's tech specs give no aperture for this camera."
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "anandtech-air2",
+							"quote": "Apple iPad 2 0.7MP 960 x 720 f/2.4"
+						}
+					]
 				},
 				"fieldOfView": {
 					"value": null,
@@ -939,8 +959,13 @@
 					"note": "Apple's list of camera features has no optical stabilisation."
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say whether this camera can focus."
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "anandtech-ipad2",
+							"quote": "since the rear camera is fixed focus, focus doesn’t change"
+						}
+					]
 				},
 				"slowMotion": {
 					"value": "None",
@@ -1035,13 +1060,61 @@
 		}
 	],
 	"layout": [
-		{ "part": "top-button", "face": "top", "x": 166.15, "width": 12.1, "source": "apple-guidelines-2015" },
-		{ "part": "side-switch", "face": "right", "y": 29.85, "height": 6.5, "source": "apple-guidelines-2015" },
-		{ "part": "volume-button", "face": "right", "y": 48.35, "height": 20.1, "source": "apple-guidelines-2015" },
-		{ "part": "home-button", "face": "front", "x": 92.85, "y": 230.4, "width": 11.3, "height": 11.3, "source": "apple-guidelines-2015" },
-		{ "part": "front-camera", "face": "front", "x": 92.9, "y": 11.1, "width": 2.7, "height": 2.7, "source": "apple-guidelines-2015" },
-		{ "part": "main-camera", "face": "back", "x": 22.9, "y": 12.3, "width": 5.7, "height": 5.7, "source": "apple-guidelines-2015" },
-		{ "part": "port", "face": "bottom", "x": 92.85, "width": 22.1, "source": "apple-guidelines-2015" }
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 166.15,
+			"width": 12.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "side-switch",
+			"face": "right",
+			"y": 29.85,
+			"height": 6.5,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "volume-button",
+			"face": "right",
+			"y": 48.35,
+			"height": 20.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 92.85,
+			"y": 230.4,
+			"width": 11.3,
+			"height": 11.3,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 92.9,
+			"y": 11.1,
+			"width": 2.7,
+			"height": 2.7,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 22.9,
+			"y": 12.3,
+			"width": 5.7,
+			"height": 5.7,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 92.85,
+			"width": 22.1,
+			"source": "apple-guidelines-2015"
+		}
 	],
 	"finishes": [
 		{

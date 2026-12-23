@@ -139,6 +139,12 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"gsmarena-archive": {
+			"title": "Apple iPhone 17 Pro - Full phone specifications (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2026/https://www.gsmarena.com/apple_iphone_17_pro-14049.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -1258,8 +1264,14 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.22,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "48 MP, f/1.8, 24mm (wide), 1/1.28\", 1.22µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1355,8 +1367,14 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 0.7,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "48 MP, f/2.2, 13mm, 120˚ (ultrawide), 1/2.55\", 0.7µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1442,8 +1460,14 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 0.7,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "48 MP, f/2.8, 100mm (periscope telephoto), 1/2.55\", 0.7µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1515,8 +1539,14 @@
 					]
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length for this camera."
+					"value": 20,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "18 MP multi-aspect, f/1.9, 20mm (ultrawide), PDAF"
+						}
+					]
 				},
 				"fieldOfView": {
 					"value": null,
@@ -1571,21 +1601,138 @@
 		}
 	],
 	"layout": [
-		{ "part": "action-button", "face": "left", "y": 34.28, "height": 6.9, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 48.43, "height": 11.2, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 62.63, "height": 11.2, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 55.53, "height": 17.7, "source": "apple-drawing" },
-		{ "part": "camera-control", "face": "right", "y": 98.4, "height": 17.1, "source": "apple-drawing" },
-		{ "part": "dynamic-island", "face": "front", "x": 35.95, "y": 7.99, "width": 20.7, "height": 6.07, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 43.27, "y": 7.99, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 35.95, "y": 23.98, "width": 61.9, "height": 37.95, "radius": 9.6, "rise": 2.55, "source": "apple-drawing", "estimated": true },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 14.37, "y": 14.37, "width": 16.2, "height": 16.2, "rise": 4.43, "source": "apple-drawing" },
-		{ "part": "telephoto-camera", "face": "back", "x": 32.36, "y": 23.99, "width": 16.2, "height": 16.2, "rise": 4.43, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 14.37, "y": 33.61, "width": 16.2, "height": 16.2, "rise": 4.43, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 58.03, "y": 13.82, "width": 6.8, "height": 6.8, "label": "Adaptive True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 58.03, "y": 23.99, "width": 1.05, "height": 1.05, "source": "apple-drawing" },
-		{ "part": "lidar-scanner", "face": "back", "x": 58.03, "y": 34.16, "width": 6.65, "height": 6.65, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 35.95, "width": 8.54, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "action-button",
+			"face": "left",
+			"y": 34.28,
+			"height": 6.9,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 48.43,
+			"height": 11.2,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 62.63,
+			"height": 11.2,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 55.53,
+			"height": 17.7,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "camera-control",
+			"face": "right",
+			"y": 98.4,
+			"height": 17.1,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "dynamic-island",
+			"face": "front",
+			"x": 35.95,
+			"y": 7.99,
+			"width": 20.7,
+			"height": 6.07,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 43.27,
+			"y": 7.99,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 35.95,
+			"y": 23.98,
+			"width": 61.9,
+			"height": 37.95,
+			"radius": 9.6,
+			"rise": 2.55,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 14.37,
+			"y": 14.37,
+			"width": 16.2,
+			"height": 16.2,
+			"rise": 4.43,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "telephoto-camera",
+			"face": "back",
+			"x": 32.36,
+			"y": 23.99,
+			"width": 16.2,
+			"height": 16.2,
+			"rise": 4.43,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 14.37,
+			"y": 33.61,
+			"width": 16.2,
+			"height": 16.2,
+			"rise": 4.43,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 58.03,
+			"y": 13.82,
+			"width": 6.8,
+			"height": 6.8,
+			"label": "Adaptive True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 58.03,
+			"y": 23.99,
+			"width": 1.05,
+			"height": 1.05,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "lidar-scanner",
+			"face": "back",
+			"x": 58.03,
+			"y": 34.16,
+			"width": 6.65,
+			"height": 6.65,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 35.95,
+			"width": 8.54,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -101,6 +101,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-3.5-27-inch-aluminum-retina-5k-late-2014-specs.html",
 			"checked": "2026-12-23"
+		},
+		"macworld-imac-5k-2014": {
+			"title": "Complete, detailed review of the Apple iMac with Retina 5K display",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/667289/retina-5k-imac-review.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -638,8 +644,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure for this model, and no measurement of this model was found."
+					"value": 445,
+					"note": "Apple publishes no figure. Macworld measured this at full brightness.",
+					"evidence": [
+						{
+							"source": "macworld-imac-5k-2014",
+							"quote": "Full brightness from this panel was searingly bright at 445 cd/m^2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

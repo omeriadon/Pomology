@@ -169,6 +169,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
 			"checked": "2026-12-22"
+		},
+		"apple-specs-archive": {
+			"title": "iPhone 12 and 12 mini - Technical Specifications (archived)",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/2020/https://www.apple.com/iphone-12/specs/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 12 Pro Max review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_12_pro_max-review-2200p6.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -1261,12 +1273,22 @@
 					]
 				},
 				"stabilisation": {
-					"value": null,
-					"note": "Apple's list doesn't say for this camera."
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Optical image stabilization (Wide)"
+						}
+					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "100% Focus Pixels (Wide)"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1364,8 +1386,17 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The focus is fixed, and there is no stabilization whatsoever."
+						},
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "it is the same cam across all four iPhone 12 devices."
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1484,19 +1515,124 @@
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 25.99, "height": 5.7, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 39.31, "height": 11.3, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 53.31, "height": 11.3, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 46.31, "height": 17.8, "source": "apple-drawing" },
-		{ "part": "notch", "face": "front", "x": 35.75, "y": 6.12, "width": 34.83, "height": 5.3, "radius": 3.8, "source": "apple-drawing" },
-		{ "part": "earpiece", "face": "front", "x": 35.75, "y": 5.07, "width": 8.6, "height": 1, "source": "apple-drawing", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 44.35, "y": 5.27, "width": 2.4, "height": 2.4, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 18.78, "y": 19.86, "width": 30.7, "height": 32.87, "radius": 9.3, "rise": 0.73, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its size and place. The corner radius is measured from it." },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 12.73, "y": 12.73, "width": 12.1, "height": 12.1, "rise": 1.51, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 12.73, "y": 27.01, "width": 12.1, "height": 12.1, "rise": 1.51, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 25.28, "y": 19.87, "width": 5.66, "height": 5.66, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 25.28, "y": 12.28, "width": 2.4, "height": 2.4, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 35.75, "width": 9.05, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 25.99,
+			"height": 5.7,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 39.31,
+			"height": 11.3,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 53.31,
+			"height": 11.3,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 46.31,
+			"height": 17.8,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 35.75,
+			"y": 6.12,
+			"width": 34.83,
+			"height": 5.3,
+			"radius": 3.8,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "earpiece",
+			"face": "front",
+			"x": 35.75,
+			"y": 5.07,
+			"width": 8.6,
+			"height": 1,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 44.35,
+			"y": 5.27,
+			"width": 2.4,
+			"height": 2.4,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 18.78,
+			"y": 19.86,
+			"width": 30.7,
+			"height": 32.87,
+			"radius": 9.3,
+			"rise": 0.73,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its size and place. The corner radius is measured from it."
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 12.73,
+			"y": 12.73,
+			"width": 12.1,
+			"height": 12.1,
+			"rise": 1.51,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 12.73,
+			"y": 27.01,
+			"width": 12.1,
+			"height": 12.1,
+			"rise": 1.51,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 25.28,
+			"y": 19.87,
+			"width": 5.66,
+			"height": 5.66,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 25.28,
+			"y": 12.28,
+			"width": 2.4,
+			"height": 2.4,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 35.75,
+			"width": 9.05,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

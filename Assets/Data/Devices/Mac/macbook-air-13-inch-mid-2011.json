@@ -95,6 +95,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130611122724/http://images.apple.com/macbook-air/images/features_display_main_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-camera": {
+			"title": "MacBook Air (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -741,8 +747,14 @@
 					"note": "Apple gives no resolution for this camera, and no source found gives its megapixels."
 				},
 				"cameraVideo": {
-					"value": null,
-					"note": "Apple gives no video resolution, and the Wikipedia table found doesn’t clearly name this model for its 480p entry."
+					"value": "480p",
+					"note": "Wikipedia’s table of MacBook Air models gives this for the Late 2010 and Mid 2011 models.",
+					"evidence": [
+						{
+							"source": "wikipedia-camera",
+							"quote": "iSight (480p)"
+						}
+					]
 				}
 			}
 		}

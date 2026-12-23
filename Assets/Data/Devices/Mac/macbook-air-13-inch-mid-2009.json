@@ -59,6 +59,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102869",
 			"checked": "2026-12-23"
+		},
+		"nbc-air13-mid-2009": {
+			"title": "Review Apple MacBook Air Mid 2009 (MC234*/A)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Air-Mid-2009-MC234-A.21056.0.html",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-camera": {
+			"title": "MacBook Air (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"ifixit-air-teardown": {
+			"title": "MacBook Air Models A1237 and A1304 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+Models+A1237+and+A1304+Teardown/598",
+			"checked": "2026-12-23"
+		},
+		"apple-air-guide": {
+			"title": "MacBook Air User Guide (late 2008)",
+			"publisher": "Apple",
+			"url": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma658_macbook_air_late2008_userguide.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -386,7 +410,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No source found yet that gives the rated mAh."
+			"note": "No teardown, filing or review found that gives the rated mAh."
 		},
 		"batteryEnergy": {
 			"value": 40.0,
@@ -644,8 +668,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure, and no measurement of this model was found."
+					"value": 286,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average at full brightness. The review unit was the 2.13 GHz configuration.",
+					"evidence": [
+						{
+							"source": "nbc-air13-mid-2009",
+							"quote": "Average: 286.1 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -694,12 +724,23 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "The sources give no resolution for this model’s camera."
+					"value": 0.3,
+					"note": "640 × 480 pixels is 0.3 megapixels.",
+					"evidence": [
+						{
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480)"
+						}
+					]
 				},
 				"cameraVideo": {
-					"value": null,
-					"note": "The sources give no video resolution for this model’s camera."
+					"value": "480p",
+					"evidence": [
+						{
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480)"
+						}
+					]
 				}
 			}
 		}
@@ -941,6 +982,12 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 29.6, "height": 14, "source": "ifixit-air-teardown", "estimated": true, "note": "MagSafe and the port door were measured from the hinge edge on iFixit’s photo of the open case, scaled by the published depth. The photo shows the first model of the same case." },
+		{ "part": "port", "face": "right", "y": 38, "height": 8, "label": "Mini DisplayPort", "source": "apple-air-guide", "estimated": true, "note": "The three ports’ places inside the port door were estimated from Apple’s drawing and iFixit’s photos. The photos show the first model of the same case." },
+		{ "part": "usb-a-port", "face": "right", "y": 52, "height": 13, "source": "ifixit-air-teardown", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 66, "height": 5, "source": "ifixit-air-teardown", "estimated": true }
 	],
 	"finishes": [
 		{

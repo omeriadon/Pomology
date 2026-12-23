@@ -95,6 +95,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iMac13,2.json",
 			"checked": "2026-12-23"
+		},
+		"macdailynews-imac-27-2012": {
+			"title": "PC & Tech Authority reviews Apple 27-in iMac",
+			"publisher": "MacDailyNews",
+			"url": "https://macdailynews.com/2013/05/06/pc-tech-authority-reviews-apple-27-in-imac-the-ultimate-all-in-one-pc-reigns-supreme/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -630,8 +636,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure for this model, and no measurement of this model was found."
+					"value": 437,
+					"note": "Apple publishes no figure. PC & Tech Authority measured this with a colorimeter, as quoted by MacDailyNews.",
+					"evidence": [
+						{
+							"source": "macdailynews-imac-27-2012",
+							"quote": "With a maximum brightness of 437cd/m² and a contrast ratio of 949:1"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

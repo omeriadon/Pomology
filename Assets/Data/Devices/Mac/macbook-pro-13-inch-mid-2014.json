@@ -95,6 +95,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro11,1-Mid-2014.json",
 			"checked": "2026-12-23"
+		},
+		"macworld-mbp13-mid-2014": {
+			"title": "13in Retina MacBook Pro review, 2.6GHz, 2014",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/667265/retina-macbook-pro-review-13in-2-6ghz-2014.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -703,8 +709,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure, and no measurement of this model was found. Figures for other models were removed."
+					"value": 322,
+					"note": "Apple publishes no figure. Macworld measured this at full brightness.",
+					"evidence": [
+						{
+							"source": "macworld-mbp13-mid-2014",
+							"quote": "870:1 when set to full brightness of 322 cd/m^2"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

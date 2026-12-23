@@ -169,6 +169,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
 			"checked": "2026-12-22"
+		},
+		"apple-specs-archive": {
+			"title": "iPhone 13 and 13 mini - Technical Specifications (archived)",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/2022/https://www.apple.com/iphone-13/specs/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 13 review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_13-review-2325p5.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -1253,16 +1265,31 @@
 					]
 				},
 				"lensElements": {
-					"value": null,
-					"note": "Apple gives no element count for this camera."
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
 				},
 				"stabilisation": {
-					"value": null,
-					"note": "Apple's list doesn't say for this camera."
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Sensor‑shift optical image stabilization (Main)"
+						}
+					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "100% Focus Pixels (Main)"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1347,8 +1374,13 @@
 					]
 				},
 				"lensElements": {
-					"value": null,
-					"note": "Apple gives no element count for this camera."
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
 				},
 				"stabilisation": {
 					"value": "None",
@@ -1361,8 +1393,13 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "for ultrawide photos. The focus is fixed, and there is no stabilization."
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1481,18 +1518,114 @@
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 32.22, "height": 5.8, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 45.53, "height": 11.64, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 59.53, "height": 11.64, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 52.53, "height": 18.14, "source": "apple-drawing" },
-		{ "part": "notch", "face": "front", "x": 35.75, "y": 6.26, "width": 26.79, "height": 5.58, "radius": 3.72, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 27.45, "y": 6.17, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 18.13, "y": 18.13, "width": 33.97, "height": 33.97, "radius": 9.8, "rise": 1.5, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its size and place. The corner radius is measured from it." },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 11.88, "y": 11.88, "width": 13.69, "height": 13.69, "rise": 2.59, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 24.24, "y": 24.24, "width": 13.69, "height": 13.69, "rise": 2.59, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 26.11, "y": 10.01, "width": 6.28, "height": 6.28, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 10.43, "y": 25.69, "width": 2.4, "height": 2.4, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 35.75, "width": 9.05, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 32.22,
+			"height": 5.8,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 45.53,
+			"height": 11.64,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 59.53,
+			"height": 11.64,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 52.53,
+			"height": 18.14,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 35.75,
+			"y": 6.26,
+			"width": 26.79,
+			"height": 5.58,
+			"radius": 3.72,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 27.45,
+			"y": 6.17,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 18.13,
+			"y": 18.13,
+			"width": 33.97,
+			"height": 33.97,
+			"radius": 9.8,
+			"rise": 1.5,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its size and place. The corner radius is measured from it."
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 11.88,
+			"y": 11.88,
+			"width": 13.69,
+			"height": 13.69,
+			"rise": 2.59,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 24.24,
+			"y": 24.24,
+			"width": 13.69,
+			"height": 13.69,
+			"rise": 2.59,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 26.11,
+			"y": 10.01,
+			"width": 6.28,
+			"height": 6.28,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 10.43,
+			"y": 25.69,
+			"width": 2.4,
+			"height": 2.4,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 35.75,
+			"width": 9.05,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -71,6 +71,18 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20130305235602/http://images.apple.com/macbook-pro/specs/images/display_mbp_15_2x.jpg",
 			"checked": "2026-12-22"
+		},
+		"nbc-mbp15-late-2008": {
+			"title": "Review Apple MacBook Pro 15\" v5 2008 (Unibody, 9600M GT + 9400M)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-v5-2008-Unibody-9600M-GT-9400M.11973.0.html",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-camera": {
+			"title": "MacBook Pro (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -431,7 +443,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No source found yet that gives the rated mAh."
+			"note": "No teardown, filing or review found that gives the rated mAh."
 		},
 		"batteryEnergy": {
 			"value": 50.0,
@@ -701,8 +713,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure, and no measurement of this model was found."
+					"value": 312,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average at full brightness. A second review unit averaged 294 cd/m².",
+					"evidence": [
+						{
+							"source": "nbc-mbp15-late-2008",
+							"quote": "Average: 312 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,
@@ -755,8 +773,14 @@
 					"note": "The sources give no resolution for this model’s camera."
 				},
 				"cameraVideo": {
-					"value": null,
-					"note": "The sources give no video resolution for this model’s camera."
+					"value": "480p",
+					"note": "Wikipedia’s table of MacBook Pro models gives this for the Late 2008 to Mid 2010 models.",
+					"evidence": [
+						{
+							"source": "wikipedia-camera",
+							"quote": "iSight (480p)"
+						}
+					]
 				}
 			}
 		}

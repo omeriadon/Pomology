@@ -83,6 +83,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro8,2-Late-2011.json",
 			"checked": "2026-12-23"
+		},
+		"nbc-mbp15-early-2011-glossy": {
+			"title": "Review Apple MacBook Pro 15 Early 2011 (2.0 GHz quad-core, glare-type screen)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Early-2011-2-0-GHz-quad-core-glare-type-screen.50340.0.html",
+			"checked": "2026-12-23"
+		},
+		"nbc-mbp15-late-2011": {
+			"title": "Review Apple MacBook Pro 15 Late 2011 (2.4 GHz, 6770M, glare)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Late-2011-2-4-GHz-6770M-glare.66918.0.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -681,8 +693,18 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure, and no measurement of this model was found. Figures for other models were removed."
+					"value": 227,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average for the glossy screen of the Early 2011 model, which its Late 2011 review says is the same panel.",
+					"evidence": [
+						{
+							"source": "nbc-mbp15-early-2011-glossy",
+							"quote": "Average: 227.4 cd/m²"
+						},
+						{
+							"source": "nbc-mbp15-late-2011",
+							"quote": "Our test model features the same glossy LP154WP4-TLA1 display as our"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

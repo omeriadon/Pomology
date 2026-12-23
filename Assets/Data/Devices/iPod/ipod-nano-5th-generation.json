@@ -92,6 +92,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-23"
+		},
+		"appleinsider-review": {
+			"title": "Review: Apple's fifth-generation iPod nano (2009)",
+			"publisher": "AppleInsider",
+			"url": "https://web.archive.org/web/2010/http://forums.appleinsider.com/discussion/102893",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -429,8 +435,13 @@
 					"note": "Apple's list of camera features has no optical stabilisation."
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say whether this camera can focus."
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "appleinsider-review",
+							"quote": "the nano has a wider angle, fixed focus lens"
+						}
+					]
 				},
 				"slowMotion": {
 					"value": "None",

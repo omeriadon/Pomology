@@ -190,6 +190,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/",
 			"checked": "2026-12-23"
+		},
+		"reviewed-3gs": {
+			"title": "Apple iPhone 3G S Digital Camera Review",
+			"publisher": "Reviewed",
+			"url": "https://www.reviewed.com/cameras/content/apple-iphone-3g-s-digital-camera-review-20701",
+			"checked": "2026-12-23"
+		},
+		"ubergizmo-3g": {
+			"title": "iPhone 3G and iPhone 3GS specifications",
+			"publisher": "Ubergizmo",
+			"url": "https://www.ubergizmo.com/products/lang/en_us/devices/iphone-3g,iphone-3gs",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -871,7 +883,7 @@
 		},
 		"microphones": {
 			"value": null,
-			"note": "No source was found that counts the microphones. Looked at Apple's announcements and specs, iFixit teardowns, Wikipedia and EveryMac."
+			"note": "No reliable source counts this model's microphones."
 		},
 		"accelerometer": {
 			"value": true,
@@ -1101,7 +1113,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "480p",
@@ -1142,32 +1154,96 @@
 					]
 				},
 				"aperture": {
-					"value": null,
-					"note": "Apple gives no aperture for this camera, and none was found."
+					"value": "ƒ/2.8",
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "reviewed-3gs",
+							"quote": "the aperture is fixed at f/2.8"
+						},
+						{
+							"source": "ubergizmo-3g",
+							"quote": "37mm 3-MP f/2.8"
+						}
+					]
 				},
 				"pixelSize": {
 					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"note": "No published pixel size was found for this camera."
 				},
 				"lensElements": {
 					"value": null,
-					"note": "Apple doesn't say how many elements this camera's lens has."
+					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 37,
+					"note": "From Ubergizmo.",
+					"evidence": [
+						{
+							"source": "ubergizmo-3g",
+							"quote": "37mm 3-MP f/2.8"
+						}
+					]
 				}
 			}
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 14.25, "height": 5.1, "source": "apple-guidelines-2015" },
-		{ "part": "volume-button", "face": "left", "y": 30.7, "height": 20.1, "source": "apple-guidelines-2015" },
-		{ "part": "top-button", "face": "top", "x": 46.25, "width": 10.1, "source": "apple-guidelines-2015" },
-		{ "part": "earpiece", "face": "front", "x": 31.05, "y": 11.3, "width": 11.2, "height": 2.4, "source": "apple-guidelines-2015" },
-		{ "part": "home-button", "face": "front", "x": 31.05, "y": 104.2, "width": 11.2, "height": 11.2, "source": "apple-guidelines-2015" },
-		{ "part": "main-camera", "face": "back", "x": 10.75, "y": 10.2, "width": 5.33, "height": 5.33, "source": "apple-guidelines-2015" },
-		{ "part": "port", "face": "bottom", "x": 31.05, "width": 22.1, "source": "apple-guidelines-2015" }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 14.25,
+			"height": 5.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 30.7,
+			"height": 20.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 46.25,
+			"width": 10.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "earpiece",
+			"face": "front",
+			"x": 31.05,
+			"y": 11.3,
+			"width": 11.2,
+			"height": 2.4,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 31.05,
+			"y": 104.2,
+			"width": 11.2,
+			"height": 11.2,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 10.75,
+			"y": 10.2,
+			"width": 5.33,
+			"height": 5.33,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 31.05,
+			"width": 22.1,
+			"source": "apple-guidelines-2015"
+		}
 	],
 	"finishes": [
 		{

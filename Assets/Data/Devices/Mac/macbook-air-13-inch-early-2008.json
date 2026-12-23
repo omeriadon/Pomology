@@ -71,6 +71,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
 			"checked": "2026-12-23"
+		},
+		"ifixit-air-teardown": {
+			"title": "MacBook Air Models A1237 and A1304 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+Models+A1237+and+A1304+Teardown/598",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -825,6 +831,12 @@
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 29.6, "height": 14, "source": "ifixit-air-teardown", "estimated": true, "note": "MagSafe and the port door were measured from the hinge edge on iFixit’s photo of the open case, scaled by the published depth." },
+		{ "part": "port", "face": "right", "y": 38, "height": 8, "label": "Micro-DVI", "source": "ifixit-air-teardown", "estimated": true, "note": "The three ports’ places inside the port door were estimated from iFixit’s photos." },
+		{ "part": "usb-a-port", "face": "right", "y": 52, "height": 13, "source": "ifixit-air-teardown", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 66, "height": 5, "source": "ifixit-air-teardown", "estimated": true }
 	],
 	"finishes": [
 		{

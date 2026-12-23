@@ -165,6 +165,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Guide/iPhone+15+Plus+Microphone+Replacement/166862",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 15 Plus review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_15_plus-review-2621p5.php",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-archive": {
+			"title": "Apple iPhone 15 Plus - Full phone specifications (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2024/https://www.gsmarena.com/apple_iphone_15_plus-12558.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -934,8 +946,13 @@
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
 		},
 		"speakers": {
-			"value": null,
-			"note": "Apple's tech specs page doesn't mention speakers."
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "gsmarena-archive",
+					"quote": "Yes, with stereo speakers"
+				}
+			]
 		},
 		"microphones": {
 			"value": 3,
@@ -1289,8 +1306,14 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "48 MP, f/1.6, 26mm (wide), 1/1.56\", 1.0µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1386,8 +1409,14 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 0.7,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "12 MP, f/2.4, 13mm, 120˚ (ultrawide), 0.7µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
@@ -1404,8 +1433,13 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple's list doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "ultrawide that sits behind an f/2.4 lens. It lacks any fancy features like autofocus."
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "4K",
@@ -1455,8 +1489,14 @@
 					]
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length for this camera."
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena-archive",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", PDAF"
+						}
+					]
 				},
 				"fieldOfView": {
 					"value": null,
@@ -1511,18 +1551,113 @@
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 31.94, "height": 5.92, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 45.39, "height": 11.2, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 59.59, "height": 11.2, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 52.49, "height": 17.7, "source": "apple-drawing" },
-		{ "part": "dynamic-island", "face": "front", "x": 38.9, "y": 8.18, "width": 20.7, "height": 6.07, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 46.22, "y": 8.18, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 19.18, "y": 19.18, "width": 35.93, "height": 35.93, "radius": 11, "rise": 1.85, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its size and place. The corner radius is measured from it." },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 12.73, "y": 12.73, "width": 15.07, "height": 15.07, "rise": 3.48, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 25.64, "y": 25.64, "width": 15.07, "height": 15.07, "rise": 3.48, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 27.32, "y": 11.06, "width": 6.28, "height": 6.28, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 11.47, "y": 26.9, "width": 2.1, "height": 2.1, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 38.9, "width": 8.54, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 31.94,
+			"height": 5.92,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 45.39,
+			"height": 11.2,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 59.59,
+			"height": 11.2,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 52.49,
+			"height": 17.7,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "dynamic-island",
+			"face": "front",
+			"x": 38.9,
+			"y": 8.18,
+			"width": 20.7,
+			"height": 6.07,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 46.22,
+			"y": 8.18,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 19.18,
+			"y": 19.18,
+			"width": 35.93,
+			"height": 35.93,
+			"radius": 11,
+			"rise": 1.85,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its size and place. The corner radius is measured from it."
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 12.73,
+			"y": 12.73,
+			"width": 15.07,
+			"height": 15.07,
+			"rise": 3.48,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 25.64,
+			"y": 25.64,
+			"width": 15.07,
+			"height": 15.07,
+			"rise": 3.48,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 27.32,
+			"y": 11.06,
+			"width": 6.28,
+			"height": 6.28,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 11.47,
+			"y": 26.9,
+			"width": 2.1,
+			"height": 2.1,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 38.9,
+			"width": 8.54,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -77,6 +77,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080215083929/http://images.apple.com/macbookpro/images/design_topright20061024.jpg",
 			"checked": "2026-12-23"
+		},
+		"nbc-mbp15-early-2008": {
+			"title": "Review Apple MacBook Pro 15\" V4.1 (2.5 GHz Penryn)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-V4-1-2-5-GHz-Penryn.9059.0.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -429,7 +435,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No source found yet that gives the rated mAh."
+			"note": "No teardown, filing or review found that gives the rated mAh."
 		},
 		"batteryEnergy": {
 			"value": 60.0,
@@ -704,8 +710,14 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": null,
-					"note": "Apple publishes no figure, and no measurement of this model was found."
+					"value": 271,
+					"note": "Apple publishes no figure. This is Notebookcheck's measured average at full brightness.",
+					"evidence": [
+						{
+							"source": "nbc-mbp15-early-2008",
+							"quote": "Average: 270.9 cd/m²"
+						}
+					]
 				},
 				"antireflective": {
 					"value": true,

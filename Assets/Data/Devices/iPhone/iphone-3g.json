@@ -166,6 +166,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/",
 			"checked": "2026-12-22"
+		},
+		"sspai-sensors": {
+			"title": "iPhone image sensors by model, 2007 to 2022 (in Chinese)",
+			"publisher": "sspai",
+			"url": "https://sspai.com/post/76639",
+			"checked": "2026-12-23"
+		},
+		"ubergizmo-3g": {
+			"title": "iPhone 3G and iPhone 3GS specifications",
+			"publisher": "Ubergizmo",
+			"url": "https://www.ubergizmo.com/products/lang/en_us/devices/iphone-3g,iphone-3gs",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -833,7 +845,7 @@
 		},
 		"microphones": {
 			"value": null,
-			"note": "No source was found that counts the microphones. Looked at Apple's announcements and specs, iFixit teardowns, Wikipedia and EveryMac."
+			"note": "No reliable source counts this model's microphones."
 		},
 		"accelerometer": {
 			"value": true,
@@ -1064,7 +1076,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"slowMotion": {
 					"value": "None",
@@ -1096,32 +1108,98 @@
 					]
 				},
 				"aperture": {
-					"value": null,
-					"note": "Apple gives no aperture for this camera, and none was found."
+					"value": "ƒ/2.8",
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "ubergizmo-3g",
+							"quote": "37mm 2-MP f/2.8"
+						}
+					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"value": 2.2,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "sspai-sensors",
+							"quote": "主摄：Aptina MT9D112 2M 1/4 2.2um 前照式 CMOS"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
-					"note": "Apple doesn't say how many elements this camera's lens has."
+					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 37,
+					"note": "From Ubergizmo.",
+					"evidence": [
+						{
+							"source": "ubergizmo-3g",
+							"quote": "37mm 2-MP f/2.8"
+						}
+					]
 				}
 			}
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 14.25, "height": 5.1, "source": "apple-guidelines-2015" },
-		{ "part": "volume-button", "face": "left", "y": 30.7, "height": 20.1, "source": "apple-guidelines-2015" },
-		{ "part": "top-button", "face": "top", "x": 46.25, "width": 10.1, "source": "apple-guidelines-2015" },
-		{ "part": "earpiece", "face": "front", "x": 31.05, "y": 11.3, "width": 11.2, "height": 2.4, "source": "apple-guidelines-2015" },
-		{ "part": "home-button", "face": "front", "x": 31.05, "y": 104.2, "width": 11.2, "height": 11.2, "source": "apple-guidelines-2015" },
-		{ "part": "main-camera", "face": "back", "x": 10.75, "y": 10.2, "width": 5.33, "height": 5.33, "source": "apple-guidelines-2015" },
-		{ "part": "port", "face": "bottom", "x": 31.05, "width": 22.1, "source": "apple-guidelines-2015" }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 14.25,
+			"height": 5.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 30.7,
+			"height": 20.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 46.25,
+			"width": 10.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "earpiece",
+			"face": "front",
+			"x": 31.05,
+			"y": 11.3,
+			"width": 11.2,
+			"height": 2.4,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 31.05,
+			"y": 104.2,
+			"width": 11.2,
+			"height": 11.2,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 10.75,
+			"y": 10.2,
+			"width": 5.33,
+			"height": 5.33,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 31.05,
+			"width": 22.1,
+			"source": "apple-guidelines-2015"
+		}
 	],
 	"finishes": [
 		{

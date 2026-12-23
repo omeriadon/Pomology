@@ -160,6 +160,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Lightning_(connector)",
 			"checked": "2026-12-23"
+		},
+		"apple-iphone14": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-23"
+		},
+		"anandtech-6s": {
+			"title": "The Apple iPhone 6s and iPhone 6s Plus Review",
+			"publisher": "AnandTech (Internet Archive)",
+			"url": "https://web.archive.org/web/2016id_/http://www.anandtech.com/show/9686/the-apple-iphone-6s-and-iphone-6s-plus-review/9",
+			"checked": "2026-12-23"
+		},
+		"macreports-mics": {
+			"title": "Where Are Your iPhone’s Microphones Located?",
+			"publisher": "macReports",
+			"url": "https://macreports.com/where-are-your-iphones-microphones-located-all-models-explained/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -871,8 +889,18 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Apple's specs name microphones without counting them, and no other count was found."
+			"value": 3,
+			"note": "Not from Apple.",
+			"evidence": [
+				{
+					"source": "macreports-mics",
+					"quote": "Phone 5, 5c, 5s, SE, 6 and 6+ microphones"
+				},
+				{
+					"source": "macreports-mics",
+					"quote": "These models have 3 microphones"
+				}
+			]
 		},
 		"accelerometer": {
 			"value": true,
@@ -1156,7 +1184,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "1080p",
@@ -1227,8 +1255,14 @@
 					]
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 29,
+					"note": "From AnandTech.",
+					"evidence": [
+						{
+							"source": "anandtech-6s",
+							"quote": "4.15mm (29mm eff)"
+						}
+					]
 				}
 			}
 		},
@@ -1256,7 +1290,7 @@
 				},
 				"fieldOfView": {
 					"value": null,
-					"note": "Apple gives no field of view, and none was found."
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
 				},
 				"cameraVideo": {
 					"value": "720p",
@@ -1288,8 +1322,14 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say how this camera focuses."
+					"value": "Fixed Focus",
+					"note": "Worked out from Apple saying iPhone 14's TrueDepth camera was using autofocus for the first time.",
+					"evidence": [
+						{
+							"source": "apple-iphone14",
+							"quote": "Using autofocus for the first time"
+						}
+					]
 				},
 				"aperture": {
 					"value": "ƒ/2.2",
@@ -1301,32 +1341,126 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size for this camera, and none was found."
+					"value": 1.9,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "anandtech-6s",
+							"quote": "(1.9 µm, 1/5\")"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,
-					"note": "Apple doesn't say how many elements this camera's lens has."
+					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length, and none was found."
+					"value": 31,
+					"note": "From AnandTech.",
+					"evidence": [
+						{
+							"source": "anandtech-6s",
+							"quote": "2.65mm (31mm eff)"
+						}
+					]
 				}
 			}
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 20.3, "height": 5.61, "source": "apple-guidelines-2020" },
-		{ "part": "volume-button", "face": "left", "y": 34.49, "height": 10.2, "source": "apple-guidelines-2020" },
-		{ "part": "volume-button", "face": "left", "y": 47.1, "height": 10.2, "source": "apple-guidelines-2020" },
-		{ "part": "side-button", "face": "right", "y": 34.49, "height": 10.2, "source": "apple-guidelines-2020" },
-		{ "part": "home-button", "face": "front", "x": 33.5, "y": 129, "width": 10.9, "height": 10.9, "source": "apple-guidelines-2020" },
-		{ "part": "front-camera", "face": "front", "x": 22.85, "y": 9.01, "width": 2.4, "height": 2.4, "source": "apple-guidelines-2020", "estimated": true },
-		{ "part": "earpiece", "face": "front", "x": 33.49, "y": 9.01, "width": 10.7, "height": 1.2, "source": "apple-guidelines-2020" },
-		{ "part": "main-camera", "face": "back", "x": 13.31, "y": 6.88, "width": 7.2, "height": 7.2, "rise": 0.77, "source": "apple-guidelines-2020" },
-		{ "part": "microphone", "face": "back", "x": 19.11, "y": 6.88, "width": 1.5, "height": 1.5, "source": "apple-guidelines-2020" },
-		{ "part": "flash", "face": "back", "x": 23.36, "y": 6.88, "width": 4.11, "height": 4.11, "label": "True Tone Flash", "source": "apple-guidelines-2020" },
-		{ "part": "port", "face": "bottom", "x": 33.5, "width": 9.05, "source": "apple-guidelines-2020", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 20.3,
+			"height": 5.61,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 34.49,
+			"height": 10.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 47.1,
+			"height": 10.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 34.49,
+			"height": 10.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 33.5,
+			"y": 129,
+			"width": 10.9,
+			"height": 10.9,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 22.85,
+			"y": 9.01,
+			"width": 2.4,
+			"height": 2.4,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		},
+		{
+			"part": "earpiece",
+			"face": "front",
+			"x": 33.49,
+			"y": 9.01,
+			"width": 10.7,
+			"height": 1.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 13.31,
+			"y": 6.88,
+			"width": 7.2,
+			"height": 7.2,
+			"rise": 0.77,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 19.11,
+			"y": 6.88,
+			"width": 1.5,
+			"height": 1.5,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 23.36,
+			"y": 6.88,
+			"width": 4.11,
+			"height": 4.11,
+			"label": "True Tone Flash",
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 33.5,
+			"width": 9.05,
+			"source": "apple-guidelines-2020",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{
