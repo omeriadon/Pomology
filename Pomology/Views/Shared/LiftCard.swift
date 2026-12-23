@@ -38,8 +38,8 @@ private extension EnvironmentValues {
 	struct LiftCard<Tag: View, Card: View>: View {
 		/// How much the tag squashes and swells in flight, where 1 suits a small tag. A wide one needs less, or it leaves the window.
 		var pop: CGFloat = 1
-		/// Leaves out the glass until it's lifted, for a tag that's plain text on the page.
-		var isPlainAtRest = false
+		/// Whether the card is glass. Without it, the card floats on a stronger blur with soft white or black behind it.
+		var hasGlass = true
 		@ViewBuilder let tag: Tag
 		@ViewBuilder let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -55,7 +55,7 @@ private extension EnvironmentValues {
 		var body: some View {
 			// Portal closes the lift by setting this to false, so the card shrinks first.
 			Lift(isPresented: Binding { isLifted } set: { if !$0 { close() } }) {
-				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, pop: pop, hasGlass: isLifted || !isPlainAtRest, open: open, tag: tag, card: card)
+				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, pop: pop, hasGlass: hasGlass, open: open, tag: tag, card: card)
 			}
 			.liftPlacement(.source(anchor: .top, offset: shift))
 			// `shift` already keeps the card in the window. If Portal moved it as well, the tag would jump by the difference.
@@ -127,7 +127,7 @@ private extension EnvironmentValues {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
 					if isLifted {
-						Halo(progress: glass)
+						Halo(progress: glass, isBacked: !hasGlass)
 							.transition(.identity)
 					}
 				}
