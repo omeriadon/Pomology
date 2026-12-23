@@ -372,5 +372,32 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"Macintosh Performa 400",
+			file: "Apple-macintosh-performa-400.jpg",
+			author: "Akbkuku",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple-macintosh-performa-400.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Performa 5200",
+			file: "Macintosh Performa 5200.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Performa_5200.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"PowerBook 540c",
+			file: "540c open.jpg",
+			author: "Danamania",
+			licence: "CC BY-SA 2.5",
+			source: "https://commons.wikimedia.org/wiki/File:540c_open.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.5/",
+			backgroundRemoved: true
+		),
 	]
 }
