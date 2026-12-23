@@ -1,10 +1,10 @@
 {
 	"$schema": "../../../../Schemas/part.schema.json",
 	"kind": "part",
-	"id": "magsafe-charger",
-	"type": "magsafe",
-	"name": "MagSafe Charger",
-	"summary": "The first MagSafe charger for iPhone, a magnetic puck with an attached USB-C cable.",
+	"id": "iphone-leather-wallet-with-magsafe",
+	"type": "charger",
+	"name": "iPhone Leather Wallet with MagSafe",
+	"summary": "The first leather card wallet that attaches to an iPhone with magnets. The photo shows black.",
 	"sources": {
 		"apple-news-20": {
 			"title": "Apple announces iPhone 12 and iPhone 12 mini: A new era for iPhone with 5G",
@@ -12,16 +12,10 @@
 			"url": "https://www.apple.com/au/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/",
 			"checked": "2026-12-23"
 		},
-		"appledb": {
-			"title": "MagSafe Charger (AppleDB device record)",
-			"publisher": "AppleDB",
-			"url": "https://api.appledb.dev/device/MagSafe%20Charger.json",
-			"checked": "2026-12-23"
-		},
 		"archive-store": {
-			"title": "MagSafe Charger (archived Apple Store page)",
+			"title": "iPhone Leather Wallet with MagSafe — Black (archived Apple Store page)",
 			"publisher": "Internet Archive",
-			"url": "https://web.archive.org/web/20201101115124/https://www.apple.com/au/shop/product/MHXH3/magsafe-charger",
+			"url": "https://web.archive.org/web/20201101050500/https://www.apple.com/au/shop/product/MHLR3/iphone-leather-wallet-with-magsafe-black",
 			"checked": "2026-12-23"
 		},
 		"apple-news-20-us": {
@@ -51,35 +45,23 @@
 			}
 		},
 		"productReleased": {
-			"value": "2020-10-23",
-			"note": "From AppleDB only; Apple gives no date.",
+			"value": "2020-10-16",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "\"released\":\"2020-10-23\""
+					"source": "apple-news-20",
+					"quote": "Leather Wallet with MagSafe, and iPhone 12 Silicone Case and Clear Case will be available beginning Friday, 16 October"
 				}
 			]
 		},
 		"productPrice": {
 			"value": {
-				"AUD": 65
+				"AUD": 89
 			},
 			"note": "Price on Apple's Australian store in November 2020, from an archived copy.",
 			"evidence": [
 				{
 					"source": "archive-store",
-					"quote": "MagSafe Charger A$65.00"
-				}
-			]
-		},
-		"productModelNumbers": {
-			"value": [
-				"A2140"
-			],
-			"evidence": [
-				{
-					"source": "appledb",
-					"quote": "\"model\":[\"A2140\"]"
+					"quote": "iPhone Leather Wallet with MagSafe — Black A$89.00"
 				}
 			]
 		},
@@ -88,23 +70,14 @@
 			"evidence": [
 				{
 					"source": "apple-news-20",
-					"quote": "MagSafe Charger"
-				}
-			]
-		},
-		"wirelessOutput": {
-			"value": 15,
-			"evidence": [
-				{
-					"source": "apple-news-20",
-					"quote": "MagSafe chargers efficiently provide up to 15W of power"
+					"quote": "The MagSafe leather wallet"
 				}
 			]
 		}
 	},
 	"images": [
 		{
-			"asset": "Devices/MagSafe/MagSafe Charger/Product"
+			"asset": "Devices/Chargers/iPhone Leather Wallet with MagSafe/Product"
 		}
 	]
 }

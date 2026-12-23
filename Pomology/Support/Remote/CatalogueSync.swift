@@ -1,7 +1,7 @@
 import Foundation
 import OSLog
 
-/// The catalogue the app shows, readable from any thread. Every screen reads it here.
+/// The catalogue the app shows, readable from any thread. Siri, Spotlight and the screens all read it here.
 final nonisolated class LiveCatalogue: @unchecked Sendable {
 	static let shared = LiveCatalogue()
 

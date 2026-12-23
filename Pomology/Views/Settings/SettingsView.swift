@@ -37,6 +37,11 @@ struct SettingsView: View {
 				HapticsSettingsSection()
 			#endif
 			ClearBookmarksSection()
+			#if DEBUG
+				if #available(iOS 27.3, macOS 27.3, *) {
+					SpotlightDebugSection()
+				}
+			#endif
 		}
 		.scrollContentBackground(.hidden)
 		.scrollEdgeEffectStyle(.soft, for: .all)

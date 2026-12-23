@@ -1,10 +1,10 @@
 {
 	"$schema": "../../../../Schemas/part.schema.json",
 	"kind": "part",
-	"id": "iphone-air-magsafe-battery",
-	"type": "magsafe",
-	"name": "iPhone Air MagSafe Battery",
-	"summary": "A thin MagSafe battery made to fit iPhone Air.",
+	"id": "magsafe-charger-2025-2m",
+	"type": "charger",
+	"name": "MagSafe Charger (2 m, 2025)",
+	"summary": "The 2-metre MagSafe charger that is certified for Qi2 25W.",
 	"sources": {
 		"apple-news-25": {
 			"title": "Introducing iPhone Air, a powerful new iPhone with a breakthrough design",
@@ -13,15 +13,15 @@
 			"checked": "2026-12-23"
 		},
 		"apple-store": {
-			"title": "iPhone Air MagSafe Battery",
+			"title": "MagSafe Charger (2 m)",
 			"publisher": "Apple",
-			"url": "https://www.apple.com/au/shop/product/mgpg4za/a/iphone-air-magsafe-battery",
+			"url": "https://www.apple.com/au/shop/product/mgdm4am/a/magsafe-charger-2-m",
 			"checked": "2026-12-23"
 		},
 		"appledb": {
-			"title": "iPhone Air MagSafe Battery (AppleDB device record)",
+			"title": "MagSafe Charger (2m) (AppleDB device record)",
 			"publisher": "AppleDB",
-			"url": "https://api.appledb.dev/device/iPhone%20Air%20MagSafe%20Battery.json",
+			"url": "https://api.appledb.dev/device/MagSafe%20Charger%20%282m%29-2.json",
 			"checked": "2026-12-23"
 		},
 		"apple-news-25-us": {
@@ -51,46 +51,45 @@
 			}
 		},
 		"productReleased": {
-			"value": "2025-09-12",
+			"value": "2025-09-11",
 			"note": "From AppleDB only; Apple gives no date.",
 			"evidence": [
 				{
 					"source": "appledb",
-					"quote": "\"released\":\"2025-09-12\""
+					"quote": "\"released\":\"2025-09-11\""
 				}
 			]
 		},
 		"productPrice": {
 			"value": {
-				"AUD": 159
+				"AUD": 89
 			},
 			"evidence": [
 				{
 					"source": "apple-news-25",
-					"quote": "iPhone Air MagSafe Battery will be available for RRP A$159 inc. GST"
+					"quote": "2-metre length for RRP A$89 inc. GST"
 				}
 			],
 			"us": {
 				"value": {
-					"USD": 99
+					"USD": 49
 				},
 				"evidence": [
 					{
 						"source": "apple-news-25-us",
-						"quote": "iPhone Air MagSafe Battery will be available for $99 (U.S.). iPhone Air Case with MagSafe is available for $49 (U.S.), iPhone Air Bumper will be available for $39 (U.S.), and a Crossbody Strap will be available for $59 (U.S.)."
+						"quote": "The Apple-designed 40W Dynamic Power Adapter with 60W Max will be available for $39 (U.S.), and a Qi2 25W-certified MagSafe Charger will be available in a 1-meter length for $39 (U.S.) or a 2-meter length for $49 (U.S.).8"
 					}
 				]
 			}
 		},
 		"productModelNumbers": {
 			"value": [
-				"A3385",
-				"A3466"
+				"A3503"
 			],
 			"evidence": [
 				{
 					"source": "appledb",
-					"quote": "\"model\":[\"A3385\",\"A3466\"]"
+					"quote": "\"model\":[\"A3503\"]"
 				}
 			]
 		},
@@ -98,24 +97,33 @@
 			"value": "MagSafe",
 			"evidence": [
 				{
-					"source": "apple-store",
-					"quote": "MagSafe Battery"
+					"source": "apple-news-25",
+					"quote": "MagSafe Charger"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(2m)"
 				}
 			]
 		},
 		"wirelessOutput": {
-			"value": 12,
+			"value": 25,
 			"evidence": [
 				{
-					"source": "apple-store",
-					"quote": "up to 12W of fast wireless charging"
+					"source": "apple-news-25",
+					"quote": "Qi2 25W-certified MagSafe Charger"
 				}
 			]
 		}
 	},
 	"images": [
 		{
-			"asset": "Devices/MagSafe/iPhone Air MagSafe Battery/Product"
+			"asset": "Devices/Chargers/MagSafe Charger (2 m, 2025)/Product"
 		}
 	]
 }

@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -197,16 +197,17 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			checkImages(path, f, errors);
 			checkAssets(path, (f.images ?? []).map((i: Json) => i.asset).filter(Boolean), errors);
 			// Apple Pencils, keyboards and every other stand-alone accessory are products, so each one has a photo.
-			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type) && !f.images?.length) {
+			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote", "charger", "legacy"].includes(f.type) && !f.images?.length) {
 				errors.push(`${path}: no photo. An Apple Pencil, keyboard or other accessory needs one`);
 			}
 			if (f.type === "band") checkChart(path, f, errors, warnings);
 			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
-			if (["pencil", "keyboard", "band", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type)) {
+			if (["pencil", "keyboard", "band", "airtag", "display", "remote", "charger", "legacy"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
 				// Families that only the chart knows have no store page to quote.
 				const chartOnly = f.chart && Object.keys(f.sources).join() === "bandbreite";
-				if (missing.length && !chartOnly) warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
+				// A legacy machine lists only what is known about it.
+				if (missing.length && !chartOnly && f.type !== "legacy") warnings.push(`${path}: no value yet for ${missing.join(", ")}`);
 				if (f.type !== "band") checkProduct(path, f, errors);
 			}
 			for (const id of f.siblings ?? []) if (!byID.has(id)) warnings.push(`${path}: sibling "${id}" isn't in the catalogue yet`);
@@ -341,8 +342,7 @@ const partScopes: Record<string, string[]> = {
 	display: ["display", "product"],
 	remote: ["remote", "accessory", "product"],
 	charger: ["accessory", "product"],
-	magsafe: ["accessory", "product"],
-	airport: ["accessory", "product"],
+	legacy: ["legacy", "accessory", "product"],
 };
 
 /** The extra schema each kind of part has, beyond the part schema. */
@@ -350,6 +350,7 @@ const partSchemas: Record<string, string> = {
 	airtag: "airtag.schema.json",
 	display: "display.schema.json",
 	remote: "remote.schema.json",
+	legacy: "legacy.schema.json",
 };
 
 /** Catches Apple Pencil and keyboard values that have the right type but can't be right. */
@@ -365,8 +366,8 @@ function checkProduct(path: string, f: Json, errors: string[]) {
 		display: [3000, 20000],
 		accessory: [40, 1000],
 		charger: [5, 1000],
-		magsafe: [5, 500],
-		airport: [100, 2000],
+		// Anything from a Newton to a tower or a printer.
+		legacy: [100, 60000],
 	};
 	const [lightest, heaviest] = ranges[f.type] ?? [100, 1000];
 	if (value("productWeight") < lightest || value("productWeight") > heaviest) fail(`a weight of ${value("productWeight")} g isn't believable`);
@@ -537,13 +538,19 @@ function checkImages(path: string, f: Json, errors: string[]) {
 	const images = f.images.map((x: Json) => x.finish ?? null);
 	// Apple no longer has a photo of every colour of an iPod or an Intel MacBook from before 2018.
 	const isOldMac = f.category === "mac" && f.specs?.released?.value < "2018";
+	// A legacy machine also has photos that show no finish, such as its back or inside, and only its photos have captions.
+	const isLegacy = f.type === "legacy";
+	if (!isLegacy && f.images.some((x: Json) => x.caption)) fail("only a legacy machine's photos have captions");
 	if (f.category !== "ipod" && !isOldMac) for (const name of finishes) if (!images.includes(name)) fail(`no image for the ${name} finish`);
 	for (const finish of images) {
 		if (finish && !finishes.includes(finish)) fail(`"${finish}" isn't a finish`);
-		else if (!finish && finishes.length) fail("an image with no finish, but this has finishes");
+		else if (!finish && finishes.length && !isLegacy) fail("an image with no finish, but this has finishes");
 	}
-	if (!finishes.length && images.length > 1) fail("one image is enough when there are no finishes");
-	if (new Set(images).size !== images.length) fail("two images for one finish");
+	if (!finishes.length && images.length > 1 && !isLegacy) fail("one image is enough when there are no finishes");
+	const shown = isLegacy ? images.filter((finish: string | null) => finish) : images;
+	if (new Set(shown).size !== shown.length) fail("two images for one finish");
+	const sources = f.images.map((x: Json) => x.asset ?? x.value);
+	if (isLegacy && new Set(sources).size !== sources.length) fail("the same photo is listed twice");
 }
 
 /** Memory that depends on storage: every size the device lists must be in a group, and the groups must differ. */

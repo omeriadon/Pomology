@@ -724,6 +724,21 @@ function errorsAfterPart(path: string, change: (part: any) => void) {
 	return validate(files).errors.join("\n");
 }
 
+// Legacy machines can have several photos with no finish, each with a caption.
+const legacyPart = "Assets/Data/Parts/Legacy/airport-extreme-802-11ac.json";
+
+test("a legacy machine can have several captioned photos", () => {
+	expect(errorsAfterPart(legacyPart, (p) => p.images.push({ asset: "Devices/Legacy/AirPort Express 802.11n (2nd Generation)/Product", caption: "Test fixture." }))).toBe("");
+});
+
+test("catches a legacy machine with no family", () => {
+	expect(errorsAfterPart(legacyPart, (p) => delete p.family)).toContain("family");
+});
+
+test("catches a caption on anything but a legacy machine", () => {
+	expect(errorsAfterPart(pencilPart, (p) => (p.images[0].caption = "Test fixture."))).toContain("only a legacy machine");
+});
+
 test("catches a part with no photo", () => {
 	expect(errorsAfterPart(pencilPart, (p) => delete p.images)).toContain("no photo");
 });

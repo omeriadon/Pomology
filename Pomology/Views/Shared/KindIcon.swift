@@ -4,10 +4,15 @@ extension Part.Kind {
 	/// Apple's Watch band picture, from the asset catalogue. Bands are the only kind with one.
 	static let bandPicture = "Bands/Icons/applewatch-band"
 
-	/// The kind's picture, to size as the caller likes. Every kind except bands uses its SF Symbol.
+	/// The kind's picture, to size as the caller likes. Bands use a picture, legacy machines our own symbol, and every
+	/// other kind its SF Symbol.
 	@MainActor
 	var image: Image {
-		self == .band ? Image(Self.bandPicture) : Image(systemName: symbol)
+		switch self {
+			case .band: Image(Self.bandPicture)
+			case .legacy: Image(symbol)
+			default: Image(systemName: symbol)
+		}
 	}
 
 	/// The kind's picture for a menu. Menus ignore frames, so the band picture is redrawn at the size of a symbol.

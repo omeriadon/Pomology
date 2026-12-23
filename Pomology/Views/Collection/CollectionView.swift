@@ -180,9 +180,16 @@ private struct CollectionAccessorySection: View {
 	let selectable: Bool
 
 	var body: some View {
-		if !parts.isEmpty {
+		let accessories = parts.filter { $0.type != .legacy }
+		let legacy = parts.filter { $0.type == .legacy }
+		if !accessories.isEmpty {
 			Section("Accessories") {
-				PartRows(parts: parts, selectable: selectable, section: section)
+				PartRows(parts: accessories, selectable: selectable, section: section)
+			}
+		}
+		if !legacy.isEmpty {
+			Section("Legacy") {
+				PartRows(parts: legacy, selectable: selectable, section: section)
 			}
 		}
 	}

@@ -103,7 +103,7 @@ final class SavedLibrary {
 	}
 
 	func accessories(in section: CollectionSection, of catalogue: Catalogue) -> [Part] {
-		catalogue.parts(in: Part.Kind.accessoryKinds + [.accessory]).filter { contains($0, in: section) }
+		catalogue.parts(in: Part.Kind.savableKinds + [.accessory]).filter { contains($0, in: section) }
 	}
 
 	func toggleBookmark(for item: some Ownable) {

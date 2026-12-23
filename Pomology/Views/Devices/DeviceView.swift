@@ -73,6 +73,7 @@ struct DeviceView: View {
 				picksFinish: $picksFinish
 			)
 		}
+		.deviceOnScreen(shown.id)
 		.sheet(item: $owningDevice) { device in
 			NavigationStack { OwnDeviceView(finishID: shownFinishID, device: device, namespace: art) }
 				.hidesTabBar()

@@ -31,7 +31,7 @@ nonisolated struct RegionalValue: Decodable, Hashable, Sendable {
 /// One value and where it came from. A `null` value means unknown, never "no".
 nonisolated struct Spec: Decodable, Hashable, Sendable {
 	/// Already the one for the region picked when the file was read, so changing region reads the catalogue again.
-	let value: JSONValue
+	var value: JSONValue
 	let variant: String?
 	let note: String?
 	let evidence: [Evidence]?
@@ -110,8 +110,10 @@ nonisolated struct DeviceImage: Decodable, Hashable, Identifiable, Sendable {
 	let value: URL?
 	let asset: String?
 	let note: String?
+	/// Legacy machines only: what the photo shows.
+	let caption: String?
 
-	var id: String { asset ?? finish ?? "" }
+	var id: String { asset ?? value?.absoluteString ?? finish ?? "" }
 }
 
 /// Where one button, port, lens or sensor is on a device, in millimetres. The drawings on the device page are built from these.
@@ -445,11 +447,32 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	nonisolated enum Kind: String, Codable, CaseIterable, Identifiable {
-		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory, airtag, display, remote, charger, magsafe, airport
+		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory, airtag, display, remote, charger, legacy
 
 		static let chipKinds: [Kind] = [.chip, .modem, .wireless, .ultraWideband]
-		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .airtag, .display, .remote, .charger, .magsafe, .airport]
+		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .airtag, .display, .remote, .charger]
 		static let defaultAccessoryKinds: [Kind] = [.keyboard, .pencil, .band]
+		/// What can be owned and bookmarked. Legacy machines aren't accessories, but they can be saved the same way.
+		static let savableKinds: [Kind] = accessoryKinds + [.legacy]
+
+		/// The kind saved under a name, including names used before two kinds were folded into others. Saved tabs,
+		/// shared links and downloads already on a device can still use them.
+		init?(savedName: String) {
+			switch savedName {
+				case "magsafe": self = .charger
+				case "airport": self = .legacy
+				default: self.init(rawValue: savedName)
+			}
+		}
+
+		init(from decoder: any Decoder) throws {
+			let container = try decoder.singleValueContainer()
+			let name = try container.decode(String.self)
+			guard let kind = Kind(savedName: name) else {
+				throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unknown kind of part: \(name)")
+			}
+			self = kind
+		}
 
 		var id: Self { self }
 
@@ -471,8 +494,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .display: String(localized: "Displays")
 				case .remote: String(localized: "Apple TV Remotes")
 				case .charger: String(localized: "Chargers & Cables")
-				case .magsafe: String(localized: "MagSafe Accessories")
-				case .airport: String(localized: "AirPort")
+				case .legacy: String(localized: "Legacy")
 			}
 		}
 
@@ -489,10 +511,9 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .accessory: "puzzlepiece"
 				case .airtag: "airtag"
 				case .display: "display"
-				case .remote: "av.remote"
+				case .remote: "appletvremote.gen4"
 				case .charger: "powerplug"
-				case .magsafe: "magsafe.batterypack"
-				case .airport: "wifi.router"
+				case .legacy: "macintosh.classic"
 			}
 		}
 	}
@@ -500,7 +521,10 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let id: String
 	let type: Kind
 	let name: String
+	/// On a legacy machine, the paragraph on its page.
 	let summary: String
+	/// Legacy machines only: the heading it's listed under, such as Macintosh.
+	let family: String?
 	let predecessor: String?
 	let siblings: [String]?
 	let sources: [String: Source]
@@ -509,6 +533,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	/// Apple Pencils, keyboards and bands: Apple's colour names.
 	let finishes: [Finish]?
 	/// A photo of the part, for each colour it comes in. An Apple Pencil or accessory with one colour has a single photo with no finish.
+	/// A legacy machine can have several, such as its front and back.
 	let images: [DeviceImage]?
 	/// Bands only: every colour on the Bandbreite chart.
 	let chart: BandChart?

@@ -176,6 +176,7 @@ struct AppCommands: Commands {
 		Section("Catalogue") {
 			go("Software", Image(systemName: "square.stack.3d.up"), to: .software)
 			go("Chips", Image(systemName: "cpu"), to: .chips)
+			go(Part.Kind.legacy.title, Part.Kind.legacy.menuImage, to: .accessory(.legacy))
 		}
 	}
 

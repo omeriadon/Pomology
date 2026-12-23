@@ -1,0 +1,23 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "legacy.schema.json",
+	"title": "Legacy machine",
+	"description": "A legacy machine part file. It is a part like any other, with the family it's listed under, a short paragraph as its summary and at least one photo. No specs are required.",
+	"type": "object",
+	"allOf": [
+		{
+			"$ref": "part.schema.json"
+		},
+		{
+			"properties": {
+				"type": {
+					"const": "legacy"
+				}
+			},
+			"required": [
+				"family",
+				"images"
+			]
+		}
+	]
+}

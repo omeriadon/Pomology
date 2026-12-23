@@ -22,6 +22,8 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 		case product
 		/// One of an AirPods model's charging cases, such as the USB-C case.
 		case chargingCase
+		/// What a legacy machine lists, such as its processor.
+		case legacy
 	}
 
 	enum Level: String, Decodable {

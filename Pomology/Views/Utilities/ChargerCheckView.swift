@@ -46,7 +46,7 @@ struct ChargerCheckView: View {
 								.foregroundStyle(.secondary)
 						}
 						if !optional.isEmpty {
-							Text("Configure to order: \(watts(optional))")
+							Text("Upgrade option: \(watts(optional))")
 								.font(.caption)
 								.foregroundStyle(.secondary)
 						}

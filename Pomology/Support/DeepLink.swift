@@ -59,7 +59,7 @@ nonisolated enum DeepLink: Equatable {
 			case ("software", _): self = .software
 			case ("chips", _): self = .chips
 			case let ("kind", id?):
-				guard let kind = Part.Kind(rawValue: id) else { return nil }
+				guard let kind = Part.Kind(savedName: id) else { return nil }
 				self = .kind(kind)
 			case ("events", _): self = .events
 			case let ("event", id?): self = .event(id)

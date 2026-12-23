@@ -393,7 +393,8 @@ final nonisolated class Catalogue: Sendable {
 
 	/// Whether any device in the catalogue can have this property, so iPad-only ones stay hidden until there are iPads.
 	func isInUse(_ property: Property) -> Bool {
-		categories.contains { property.applies(to: $0) }
+		// Upgrades are part of the row for the standard sizes.
+		!property.key.hasSuffix("ToOrder") && categories.contains { property.applies(to: $0) }
 	}
 
 	/// Properties that make sense as a table column: one value per device.
@@ -459,7 +460,7 @@ final nonisolated class Catalogue: Sendable {
 					// Optional properties, such as closed height, only appear on devices that have them.
 					guard let spec = device.specs[property.key] else { continue }
 					rows.append(row(property.key, property.label, property, spec, device.sources))
-				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .airtag, .display, .remote, .accessory, .watchCase, .product, .chargingCase:
+				case .screen, .camera, .chip, .pencil, .keyboard, .configuration, .band, .airtag, .display, .remote, .accessory, .watchCase, .product, .chargingCase, .legacy:
 					continue
 			}
 		}
@@ -470,10 +471,16 @@ final nonisolated class Catalogue: Sendable {
 				rows.append(row("screen.\(index).\(property.key)", label, property, screen.specs[property.key], device.sources, group: group))
 			}
 		}
+		let upgradeKeys = ["memory": "memoryToOrder", "storageOptions": "storageToOrder", "powerAdapter": "powerAdapterToOrder"]
 		// Each Mac configuration lists its memory, storage and starting price without repeating chip internals.
 		for (index, configuration) in (device.configurations ?? []).enumerated() {
 			for property in properties where property.scope == .configuration {
-				guard let spec = configuration.specs[property.key] else { continue }
+				// The data keeps upgrades apart from standard sizes. People only need to know which sizes there are.
+				if property.key.hasSuffix("ToOrder") { continue }
+				guard var spec = configuration.specs[property.key] else { continue }
+				if let key = upgradeKeys[property.key], let upgrades = configuration.specs[key]?.value.numbers, !upgrades.isEmpty, spec.value != .null {
+					spec.value = .array(Set(spec.value.numbers + upgrades).sorted().map(JSONValue.number))
+				}
 				rows.append(row("configuration.\(index).\(property.key)", property.label, property, spec, device.sources, group: configuration.name))
 			}
 		}

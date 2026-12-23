@@ -1,6 +1,11 @@
 import Foundation
 
 nonisolated enum CatalogueDates {
+	/// A catalogue date as a `Date`, read in UTC like the app does.
+	static func date(_ text: String?) -> Date? {
+		text.flatMap { try? Date($0, strategy: .iso8601.year().month().day()) }
+	}
+
 	/// Such as "13 Sep 2017", "March 2027" or "Q1 2027".
 	static func title(_ text: String) -> String {
 		BetaDate.text(text)

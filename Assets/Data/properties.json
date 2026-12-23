@@ -85,7 +85,7 @@
 		{
 			"id": "remote",
 			"title": "Remote",
-			"symbol": "av.remote"
+			"symbol": "appletvremote.gen4"
 		},
 		{
 			"id": "worksWith",
@@ -1369,7 +1369,7 @@
 		},
 		{
 			"key": "memoryToOrder",
-			"label": "Memory (Configure to Order)",
+			"label": "Memory Upgrades",
 			"type": "numbers",
 			"scope": "configuration",
 			"section": "performance",
@@ -1391,7 +1391,7 @@
 		},
 		{
 			"key": "storageToOrder",
-			"label": "Storage (Configure to Order)",
+			"label": "Storage Upgrades",
 			"type": "numbers",
 			"scope": "configuration",
 			"section": "performance",
@@ -2555,7 +2555,7 @@
 		},
 		{
 			"key": "powerAdapterToOrder",
-			"label": "Power Adapter (Configure to Order)",
+			"label": "Power Adapter Upgrades",
 			"type": "numbers",
 			"scope": "configuration",
 			"section": "battery",
@@ -4080,10 +4080,80 @@
 			"help": "The most power it gives an iPhone without a cable."
 		},
 		{
+			"key": "legacyProcessor",
+			"label": "Processor",
+			"type": "text",
+			"scope": "legacy",
+			"section": "performance",
+			"level": "simple",
+			"optional": true,
+			"help": "The processor, as Apple named it."
+		},
+		{
+			"key": "legacyMemory",
+			"label": "Memory",
+			"type": "text",
+			"scope": "legacy",
+			"section": "performance",
+			"level": "simple",
+			"optional": true,
+			"help": "The memory it shipped with, and how far it could go."
+		},
+		{
+			"key": "legacyStorage",
+			"label": "Storage",
+			"type": "text",
+			"scope": "legacy",
+			"section": "performance",
+			"level": "simple",
+			"optional": true,
+			"help": "The drives it shipped with."
+		},
+		{
+			"key": "legacyDisplay",
+			"label": "Display",
+			"type": "text",
+			"scope": "legacy",
+			"section": "display",
+			"level": "simple",
+			"optional": true,
+			"help": "Its built-in display, or the display itself."
+		},
+		{
+			"key": "legacyPorts",
+			"label": "Ports",
+			"type": "texts",
+			"scope": "legacy",
+			"section": "ports",
+			"level": "simple",
+			"optional": true,
+			"help": "Every port on it."
+		},
+		{
+			"key": "legacySystem",
+			"label": "Shipped With",
+			"type": "text",
+			"scope": "legacy",
+			"section": "overview",
+			"level": "simple",
+			"optional": true,
+			"help": "The system software it first shipped with."
+		},
+		{
+			"key": "legacyCodename",
+			"label": "Codename",
+			"type": "text",
+			"scope": "legacy",
+			"section": "overview",
+			"level": "simple",
+			"optional": true,
+			"help": "Apple's internal name for it."
+		},
+		{
 			"key": "routerWiFi",
 			"label": "Wi-Fi",
 			"type": "text",
-			"scope": "accessory",
+			"scope": "legacy",
 			"section": "connectivity",
 			"level": "simple",
 			"optional": true,
@@ -4093,7 +4163,7 @@
 			"key": "routerPorts",
 			"label": "Ports",
 			"type": "texts",
-			"scope": "accessory",
+			"scope": "legacy",
 			"section": "ports",
 			"level": "advanced",
 			"optional": true,
@@ -4103,7 +4173,7 @@
 			"key": "routerStorage",
 			"label": "Storage",
 			"type": "numbers",
-			"scope": "accessory",
+			"scope": "legacy",
 			"section": "performance",
 			"level": "advanced",
 			"optional": true,

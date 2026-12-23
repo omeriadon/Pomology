@@ -11,8 +11,11 @@ struct SpecRows: View {
 	var filtersByVisibility = true
 	/// Shows the advanced specs when there are no simple ones.
 	var fallsBackWhenAllHidden = false
+	/// Shows every row, including dates and advanced specs, on a page that says everything in its rows.
+	var showsEverything = false
 
 	private var shownRows: [SpecRow] {
+		if showsEverything { return rows }
 		let eligible = rows.filter { !SpecVisibility.isAlwaysHidden($0.property) }
 		guard filtersByVisibility else { return eligible }
 		let preferred = eligible.filter { specVisibility.isVisible($0.property) }
@@ -44,7 +47,7 @@ struct SpecRows: View {
 							if GeekbenchRows.includes(row) {
 								GeekbenchRows(rows: benchmarks, units: units)
 							} else if let sizes = row.spec?.byStorage {
-								MemoryStorageRow(row: row, groups: sizes, toOrder: rows.filter { $0.group == group && $0.property.key.hasSuffix("ToOrder") })
+								MemoryStorageRow(row: row, groups: sizes)
 							} else {
 								SpecRowView(row: row, units: units)
 							}

@@ -15,6 +15,8 @@ struct SearchView: View {
 	@FocusState private var isTyping: Bool
 	/// The last request to start typing that was acted on.
 	@State private var answeredFocusRequests = 0
+	/// The last request to run search immediately (e.g. Spotlight continuation) that was acted on.
+	@State private var answeredSubmitRequests = 0
 	@State private var hub: HomeContent?
 	@State private var results = SearchResults()
 	@State private var isSearching = false
@@ -83,6 +85,11 @@ struct SearchView: View {
 				guard requests != answeredFocusRequests else { return }
 				answeredFocusRequests = requests
 				isTyping = browser.searchText.isEmpty
+			}
+			.onChange(of: browser.searchSubmitRequests, initial: true) { _, requests in
+				guard requests != answeredSubmitRequests else { return }
+				answeredSubmitRequests = requests
+				scheduleSearch(immediate: true)
 			}
 			.onChange(of: browser.searchText) { _, _ in
 				scheduleSearch(immediate: false)

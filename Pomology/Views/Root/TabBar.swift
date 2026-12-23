@@ -79,7 +79,8 @@ extension AppTab {
 				}.withRenderingMode(.alwaysTemplate)
 			}
 			let name = symbol(in: catalogue)
-			return self == .events ? UIImage(named: name) : UIImage(systemName: name)
+			// Our own symbols come from the asset catalogue.
+			return self == .events || self == .accessory(.legacy) ? UIImage(named: name) : UIImage(systemName: name)
 		}
 	#endif
 }
@@ -104,7 +105,7 @@ extension AppTab {
 	static func sections(in catalogue: Catalogue) -> [TabSection] {
 		[
 			TabSection(title: "Devices", tabs: [.devices]),
-			TabSection(title: "Catalogue", tabs: [.software]),
+			TabSection(title: "Catalogue", tabs: [.software, .accessory(.legacy)]),
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),

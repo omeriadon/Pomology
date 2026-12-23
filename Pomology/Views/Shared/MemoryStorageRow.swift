@@ -6,22 +6,13 @@ struct MemoryStorageRow: View {
 	@Environment(\.catalogue) private var catalogue
 	let row: SpecRow
 	let groups: [MemoryByStorage]
-	/// The configure-to-order rows beside this one, whose sizes are grey. Macs only.
-	var toOrder: [SpecRow] = []
-
 	/// The rows this one stands in for.
-	static let absorbedKeys: Set = ["storage", "memoryToOrder", "storageOptions", "storageToOrder"]
+	static let absorbedKeys: Set = ["storage", "storageOptions"]
 
 	private var formatter: SpecFormatter { SpecFormatter(units: .metric, catalogue: catalogue) }
 
-	private func sizesToOrder(_ key: String) -> Set<Double> {
-		Set(toOrder.first { $0.property.key == key }?.value.numbers ?? [])
-	}
-
 	var body: some View {
-		let memoryToOrder = sizesToOrder("memoryToOrder")
-		let storageToOrder = sizesToOrder("storageToOrder")
-		VStack(alignment: .leading, spacing: 8) {
+		VStack(alignment: .leading, spacing: 10) {
 			HStack(spacing: 16) {
 				Text("Memory")
 				Spacer(minLength: 0)
@@ -29,13 +20,10 @@ struct MemoryStorageRow: View {
 			}
 			.foregroundStyle(.secondary)
 			.accessibilityHidden(true)
-			ForEach(groups, id: \.self) { group in
-				line(group, memoryToOrder: memoryToOrder, storageToOrder: storageToOrder)
-			}
-			if !memoryToOrder.isEmpty || !storageToOrder.isEmpty {
-				Text("Sizes in grey are configure-to-order.")
-					.font(.footnote)
-					.foregroundStyle(.secondary)
+			VStack(spacing: 18) {
+				ForEach(groups, id: \.self) { group in
+					line(group)
+				}
 			}
 		}
 		.padding(.vertical, 9)
@@ -46,10 +34,10 @@ struct MemoryStorageRow: View {
 		}
 	}
 
-	private func line(_ group: MemoryByStorage, memoryToOrder: Set<Double>, storageToOrder: Set<Double>) -> some View {
+	private func line(_ group: MemoryByStorage) -> some View {
 		HStack(alignment: .firstTextBaseline, spacing: 16) {
 			VStack(alignment: .leading, spacing: 2) {
-				sizes(group.memory, toOrder: memoryToOrder, name: memorySize)
+				sizes(group.memory, name: memorySize)
 				if let version = versionName(group.variant) {
 					// A line each for CPU and GPU, so "10-core" never splits.
 					Text(verbatim: version.replacing(", ", with: "\n"))
@@ -58,21 +46,15 @@ struct MemoryStorageRow: View {
 				}
 			}
 			Spacer(minLength: 0)
-			sizes(group.storage, toOrder: storageToOrder, name: formatter.storageSize)
+			sizes(group.storage, name: formatter.storageSize)
 				.multilineTextAlignment(.trailing)
 		}
 		.accessibilityElement(children: .ignore)
-		.accessibilityLabel(spoken(group, memoryToOrder: memoryToOrder, storageToOrder: storageToOrder))
+		.accessibilityLabel(spoken(group))
 	}
 
-	private func sizes(_ sizes: [Double], toOrder: Set<Double>, name: (Double) -> String) -> some View {
-		var text = AttributedString()
-		for size in sizes {
-			var piece = AttributedString(name(size) + (size == sizes.last ? "" : ", "))
-			if toOrder.contains(size) { piece.foregroundColor = .secondary }
-			text += piece
-		}
-		return Text(text)
+	private func sizes(_ sizes: [Double], name: (Double) -> String) -> some View {
+		Text(verbatim: sizes.map(name).joined(separator: ", "))
 			.fontDesign(.monospaced)
 			.fixedSize(horizontal: false, vertical: true)
 	}
@@ -84,12 +66,9 @@ struct MemoryStorageRow: View {
 		return catalogue.parts.values.lazy.compactMap { $0.variants?.first { $0.id == id } }.first?.name
 	}
 
-	private func spoken(_ group: MemoryByStorage, memoryToOrder: Set<Double>, storageToOrder: Set<Double>) -> String {
-		func list(_ sizes: [Double], _ ordered: Set<Double>, _ name: (Double) -> String) -> String {
-			sizes.map { name($0) + (ordered.contains($0) ? " configure-to-order" : "") }.formatted(.list(type: .or))
-		}
-		let memory = list(group.memory, memoryToOrder, memorySize)
-		let storage = list(group.storage, storageToOrder, formatter.storageSize)
+	private func spoken(_ group: MemoryByStorage) -> String {
+		let memory = group.memory.map(memorySize).formatted(.list(type: .or))
+		let storage = group.storage.map(formatter.storageSize).formatted(.list(type: .or))
 		let version = versionName(group.variant).map { ", \($0)," } ?? ""
 		return "\(memory) of memory\(version) with \(storage) of storage"
 	}

@@ -31,7 +31,7 @@ struct CatalogueGroup: Identifiable {
 		"systems": "Software",
 	]
 
-	private static let primaryOrder = ["devices", "systems"]
+	private static let primaryOrder = ["devices", "systems", "legacy"]
 
 	/// Groups collections into Hardware & Software, everything else, and Wallpapers.
 	static func groups(of collections: [RemoteCatalogue.Collection]) -> [CatalogueGroup] {
@@ -125,6 +125,8 @@ struct CatalogueCollectionRow: View {
 		switch item.id {
 			case "models":
 				Image("spatial")
+			case "legacy":
+				Image("macintosh.classic")
 			case "systems":
 				Image(systemName: "app")
 			case "wallpapers-system":

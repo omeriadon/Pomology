@@ -71,7 +71,7 @@ nonisolated enum CatalogueTranslation {
 	/// Fields that are only ever shown, so replacing them can't change how the app sorts, filters or matches.
 	/// Spec values aren't among them: the app compares those, so they're translated as they're shown.
 	private static let proseKeys: Set<String> = [
-		"additionalDetails", "bio", "committees", "definition", "department", "description", "education",
+		"additionalDetails", "bio", "caption", "committees", "definition", "department", "description", "education",
 		"galleryAlt", "help", "note", "notes", "role", "subtitle", "summary", "text", "title",
 	]
 

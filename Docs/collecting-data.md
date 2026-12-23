@@ -297,15 +297,23 @@ Accessories sold on their own are parts, and each `type` has its own list in the
 | Kind | `type` | Folder in `Parts/` and `Photos/Devices/` |
 |---|---|---|
 | Mac keyboards, mice and trackpads | `accessory` | `Accessories/` |
-| Power adapters and charging cables | `charger` | `Chargers/` |
-| MagSafe chargers, battery packs, wallets and stands | `magsafe` | `MagSafe/` |
-| AirPort base stations and Time Capsules | `airport` | `AirPort/` |
+| Power adapters, cables, Apple Watch chargers and MagSafe chargers, battery packs, wallets and stands | `charger` | `Chargers/` |
 
-- They take the `product` facts and any `accessory` ones that apply, such as `chargerOutput` or `routerWiFi`. Leave out the ones that don't.
+- They take the `product` facts and any `accessory` ones that apply, such as `chargerOutput`. Leave out the ones that don't.
 - Cover everything Apple sold in 2015 or later, even if it came out earlier.
+- The app groups Chargers & Cables by name: names starting with `Apple Watch` are Apple Watch chargers, those starting with `MagSafe` or `iPhone` are MagSafe, those with `Converter`, or `Adapter` but not `Cable`, are power adapters, and the rest are cables.
 - One file for each version Apple gives its own model number, unless only the colour or the plug differs.
 - Each one needs a photo (see Images). One sold in several colours can have `finishes`, with a photo for each.
 - Older tech specs pages give the year only. Leave a date `null` with a note when no source gives the day.
+
+## Legacy machines
+
+Apple's old machines of every kind, such as early Macs and AirPort base stations, are parts with `"type": "legacy"`, in `Assets/Data/Parts/Legacy/`, with photos in `Assets/Photos/Devices/Legacy/<name>/`. They have their own list in the app, and their own download. Their pages are simple: photos, a paragraph, then rows.
+
+- `family` is the heading it's listed under, one of `Apple I & Apple II`, `Apple III & Lisa`, `Macintosh`, `Power Macintosh`, `PowerBook`, `Newton`, `AirPort`, `Displays`, `Printers` or `Other`.
+- `summary` is the paragraph on its page: a few sentences.
+- The photos matter most. At least one is required, and the first is the one in the header and lists. Add more without `finish`, such as the front, back and inside, each with an optional `caption` shown under it.
+- The rows are any of `legacyProcessor`, `legacyMemory`, `legacyStorage`, `legacyDisplay`, `legacyPorts`, `legacySystem` and `legacyCodename`, plus the `product` facts, the `accessory` ones that apply, and on AirPort the `router` ones. All are optional, so leave out what you can't source.
 
 ## Layout
 

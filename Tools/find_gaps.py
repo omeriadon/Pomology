@@ -12,8 +12,8 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "Assets" / "Data"
 PROPERTIES = json.loads((DATA / "properties.json").read_text())["properties"]
 FORM = {"macbook-air": "Laptop", "macbook-pro": "Laptop", "macbook": "Laptop", "macbook-neo": "Laptop", "imac": "All-in-One"}
-PART_SCOPES = {"chip": ["chip"], "accessory": ["accessory", "product"], "charger": ["accessory", "product"], "magsafe": ["accessory", "product"],
-	"airport": ["accessory", "product"], "remote": ["remote", "accessory", "product"], "band": ["band"]}
+PART_SCOPES = {"chip": ["chip"], "accessory": ["accessory", "product"], "charger": ["accessory", "product"], "legacy": ["legacy", "accessory", "product"],
+	"remote": ["remote", "accessory", "product"], "band": ["band"]}
 
 
 def applies(prop, record):

@@ -161,7 +161,7 @@
 			"additionalProperties": false
 		},
 		"images": {
-			"description": "One photo for each finish, named by the finish, or a single photo with no finish for a product sold in one colour. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. They can't be quoted, so they have no evidence.",
+			"description": "One photo for each finish, named by the finish, or a single photo with no finish for a product sold in one colour. A legacy machine can have several photos with no finish. Either `asset`, the name of a copy in Assets.xcassets, or `value`, a link to Apple's copy. They can't be quoted, so they have no evidence.",
 			"type": "array",
 			"minItems": 1,
 			"items": {
@@ -184,6 +184,11 @@
 					"note": {
 						"type": "string",
 						"minLength": 1
+					},
+					"caption": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Legacy machines only: what the photo shows, such as the back or inside, printed under it."
 					}
 				},
 				"anyOf": [

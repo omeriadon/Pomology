@@ -30,13 +30,27 @@
 				"display",
 				"remote",
 				"charger",
-				"magsafe",
-				"airport"
+				"legacy"
 			]
 		},
 		"name": {
 			"type": "string",
 			"minLength": 1
+		},
+		"family": {
+			"description": "Legacy machines only: the heading it's listed under.",
+			"enum": [
+				"Apple I & Apple II",
+				"Apple III & Lisa",
+				"Macintosh",
+				"Power Macintosh",
+				"PowerBook",
+				"Newton",
+				"AirPort",
+				"Displays",
+				"Printers",
+				"Other"
+			]
 		},
 		"summary": {
 			"type": "string",
@@ -148,6 +162,24 @@
 				"properties": {
 					"type": {
 						"not": {
+							"const": "legacy"
+						}
+					}
+				}
+			},
+			"then": {
+				"not": {
+					"required": [
+						"family"
+					]
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"type": {
+						"not": {
 							"const": "band"
 						}
 					}
@@ -172,8 +204,7 @@
 								"band",
 								"accessory",
 								"charger",
-								"magsafe",
-								"airport"
+								"legacy"
 							]
 						}
 					}

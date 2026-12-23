@@ -30,7 +30,7 @@ nonisolated extension Part: Ownable {
 	/// People have drawers full of bands, so each colour is owned on its own.
 	var ownsSeveralColours: Bool { type == .band }
 
-	var isAccessory: Bool { Kind.accessoryKinds.contains(type.sidebarKind) }
+	var isSavable: Bool { Kind.savableKinds.contains(type.sidebarKind) }
 
 	/// Some families repeat a colour's name, so the line and release tell them apart.
 	func colour(of band: ChartBand) -> Finish {

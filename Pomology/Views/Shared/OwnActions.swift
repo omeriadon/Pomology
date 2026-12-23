@@ -44,11 +44,11 @@ struct OwnActions<Item: Ownable>: View {
 }
 
 extension View {
-	/// Bookmark and own, on an accessory's row or card. Chips get no menu, and neither does a band family:
+	/// Bookmark and own, on an accessory's or legacy machine's row or card. Chips get no menu, and neither does a band family:
 	/// bands are saved one at a time.
 	func accessoryMenu(_ part: Part) -> some View {
 		contextMenu {
-			if part.isAccessory, part.type != .band {
+			if part.isSavable, part.type != .band {
 				BookmarkButton(item: part)
 				OwnActions(item: part)
 			}

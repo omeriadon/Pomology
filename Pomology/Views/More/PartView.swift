@@ -9,7 +9,7 @@ struct PartView: View {
 		} else {
 			PartDetailScroll(part: part)
 				.toolbar {
-					if part.isAccessory, part.type != .band {
+					if part.isSavable, part.type != .band {
 						ToolbarItemGroup(placement: .primaryAction) {
 							OwnActions(item: part)
 							BookmarkButton(item: part)
@@ -54,12 +54,18 @@ private struct PartDetailScroll: View {
 					if Part.Kind.chipKinds.contains(part.type) {
 						ChipConfigurationsSection(part: part)
 					} else {
+						// A legacy machine is mostly its photos, so they come before its paragraph.
+						if part.type == .legacy {
+							LegacyPhotosView(part: part)
+						}
 						Text(part.summary)
 							.lineSpacing(4)
 					}
-					let _ = CatalogueStore.shared.state?.modelIndex
-					ModelViewerCard(part: part)
-					PartGalleryView(part: part)
+					if part.type != .legacy {
+						let _ = CatalogueStore.shared.state?.modelIndex
+						ModelViewerCard(part: part)
+						PartGalleryView(part: part)
+					}
 					PartDetailsSection(part: part)
 				}
 				.frame(maxWidth: 680, alignment: .leading)
@@ -137,6 +143,30 @@ private struct PartGalleryView: View {
 	}
 }
 
+/// A legacy machine's photos after the one in the header, shown large with their captions.
+private struct LegacyPhotosView: View {
+	let part: Part
+
+	var body: some View {
+		ForEach(part.images?.dropFirst() ?? []) { image in
+			VStack(spacing: 8) {
+				if let asset = image.asset {
+					CatalogueImage(asset, quality: .large)
+						.frame(height: 360)
+						.accessibilityLabel(image.caption ?? part.name)
+				}
+				if let caption = image.caption {
+					Text(caption)
+						.font(.callout)
+						.foregroundStyle(.secondary)
+						.multilineTextAlignment(.center)
+				}
+			}
+			.frame(maxWidth: .infinity)
+		}
+	}
+}
+
 /// What follows the top of the page: specs, then links to everything related.
 private struct PartDetailsSection: View {
 	@Environment(\.catalogue) private var catalogue
@@ -144,16 +174,17 @@ private struct PartDetailsSection: View {
 
 	var body: some View {
 		let usedEntries = catalogue.devices(using: part)
-		let connectivity = DeviceConnectivityFeatures(part: part)
-		if connectivity.hasItems {
+		// A legacy machine has no boxes, so every spec is a row.
+		let connectivity = part.type == .legacy ? nil : DeviceConnectivityFeatures(part: part)
+		if let connectivity, connectivity.hasItems {
 			connectivity
 		}
 		// What the chip's boxes already show isn't listed again.
 		let boxes = ChipConfigurationsSection(part: part)
 		if !part.specs.isEmpty {
-			let excluded = connectivity.shownKeys.union(boxes.shownKeys)
+			let excluded = boxes.shownKeys.union(connectivity?.shownKeys ?? [])
 			let remaining = rows(part.specs, prefix: part.id).filter { !excluded.contains($0.property.key) }
-			SpecRows(rows: remaining, fallsBackWhenAllHidden: true)
+			SpecRows(rows: remaining, fallsBackWhenAllHidden: true, showsEverything: part.type == .legacy)
 		}
 		ForEach(boxes.hasItems ? [] : part.variants ?? []) { variant in
 			VStack(alignment: .leading, spacing: 6) {

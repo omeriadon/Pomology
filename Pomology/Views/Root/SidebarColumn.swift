@@ -54,6 +54,7 @@ struct SidebarColumn: View {
 		Section("Catalogue") {
 			SidebarItem(title: "Software", destination: .software) { Image(systemName: "square.stack.3d.up") }
 			SidebarItem(title: "Chips", destination: .chips) { Image(systemName: "cpu") }
+			SidebarItem(title: Part.Kind.legacy.title, destination: .accessory(.legacy)) { Part.Kind.legacy.icon }
 		}
 	}
 

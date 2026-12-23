@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where a device is in its life, worked out from the catalogue so every screen and widget agrees.
+/// Where a device is in its life, worked out from the catalogue so every screen, widget and Siri answer agrees.
 ///
 /// Nothing here is stored. It comes from the dates (`announced`, `released`, `discontinued`), the OS support
 /// (`latestOS` against the newest released OS), and two sourced, dated properties: `store`, how Apple's Australian

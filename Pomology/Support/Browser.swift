@@ -133,7 +133,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			return
 		}
 		let prefix = "accessory."
-		guard identifier.hasPrefix(prefix), let kind = Part.Kind(rawValue: String(identifier.dropFirst(prefix.count))) else { return nil }
+		guard identifier.hasPrefix(prefix), let kind = Part.Kind(savedName: String(identifier.dropFirst(prefix.count))) else { return nil }
 		self = .accessory(kind.sidebarKind)
 	}
 
@@ -219,6 +219,9 @@ final class Browser {
 	/// Goes up each time something asks for the Search field to start typing. Not saved.
 	var searchFocusRequests = 0
 
+	/// Goes up each time something asks Search to run immediately without waiting for debounce. Not saved.
+	var searchSubmitRequests = 0
+
 	/// Which list the Collection screen shows.
 	var collectionSection = Browser.restored.collection {
 		didSet {
@@ -261,7 +264,11 @@ final class Browser {
 	@ObservationIgnored var timelineRow: String?
 
 	/// The tabs pinned to the bar, in order. Saved to iCloud with the other settings.
-	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:)).prefix(Browser.maximumPinned)) {
+	var pinnedTabs: [AppTab] = Array(Defaults[.pinnedTabs].compactMap(AppTab.init(identifier:))
+		// Two old kinds can now be one tab.
+		.reduce(into: [AppTab]()) { if !$0.contains($1) { $0.append($1) } }
+		.prefix(Browser.maximumPinned))
+	{
 		didSet { Defaults[.pinnedTabs] = pinnedTabs.map(\.identifier) }
 	}
 

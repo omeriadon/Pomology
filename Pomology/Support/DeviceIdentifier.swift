@@ -1,7 +1,7 @@
 import Foundation
 
 /// Finds the devices behind a model number such as A2848, or a model identifier such as iPhone15,2.
-/// The Identify screen uses this.
+/// The Identify screen and Siri both use this, so they always agree.
 nonisolated enum DeviceIdentifier {
 	/// The devices a model number or identifier belongs to, in the catalogue's order. Empty when nothing matches.
 	/// Matching is exact once case and spaces are set aside, so "a2848" finds A2848 but "A28" finds nothing.
