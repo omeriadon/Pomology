@@ -60,8 +60,11 @@ private struct PartDetailScroll: View {
 						if part.type == .legacy {
 							LegacyPhotosView(part: part)
 						}
-						Text(part.summary)
-							.lineSpacing(4)
+						// An Apple Pencil's diagram already says everything its summary does.
+						if part.type != .pencil {
+							Text(part.summary)
+								.lineSpacing(4)
+						}
 					}
 					if part.type != .legacy {
 						let _ = CatalogueStore.shared.state?.modelIndex
@@ -277,7 +280,7 @@ private struct PartLinkList: View {
 	}
 }
 
-/// The first and last device in each product family that work with a part, each linking to its page.
+/// The range of devices in each product family that work with a part, such as "iPad Pro (M4) and later".
 private struct CompatibleRangeList: View {
 	let ranges: [Catalogue.CompatibleRange]
 
@@ -290,11 +293,15 @@ private struct CompatibleRangeList: View {
 					.accessibilityAddTraits(.isHeader)
 				ForEach(ranges) { range in
 					HStack(spacing: 10) {
-						link(range.first)
-						if let last = range.last {
+						if let last = range.last, !range.includesNewest {
+							link(range.first, title: range.first.name)
 							Text(verbatim: "–")
 								.foregroundStyle(.secondary)
-							link(last)
+							link(last, title: last.name)
+						} else if range.last != nil {
+							link(range.first, title: String(localized: "\(range.first.name) and later"))
+						} else {
+							link(range.first, title: range.first.name)
 						}
 						Spacer(minLength: 0)
 					}
@@ -304,10 +311,10 @@ private struct CompatibleRangeList: View {
 		}
 	}
 
-	private func link(_ release: Catalogue.CompatibleRange.Release) -> some View {
+	private func link(_ release: Catalogue.CompatibleRange.Release, title: String) -> some View {
 		RouteLink(route: .device(release.deviceID)) {
 			HStack(spacing: 4) {
-				Text(release.name)
+				Text(title)
 					.multilineTextAlignment(.leading)
 				Image(systemName: "chevron.right")
 					.imageScale(.small)
