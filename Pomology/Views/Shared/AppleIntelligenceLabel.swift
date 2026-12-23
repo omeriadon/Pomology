@@ -21,21 +21,31 @@ struct AppleIntelligenceLabel: View {
 							.mask { words }
 					}
 			} else {
-				words
-					// One line, so the strike always crosses the words.
-					.lineLimit(1)
-					.minimumScaleFactor(0.5)
+				struckWords
+					.hidden()
 					.overlay {
-						// Drawn rather than a text strikethrough, so it crosses the symbol too.
-						Capsule()
-							.frame(height: 1.5)
-							.padding(.horizontal, -3)
+						// Masked as one, so the grey is even where the strike crosses the words.
+						Rectangle()
+							.fill(.quaternary)
+							.mask { struckWords.foregroundStyle(.black) }
 					}
-					.foregroundStyle(.tertiary)
 			}
 		}
 		.accessibilityElement(children: .ignore)
 		.accessibilityLabel(isSupported ? "Supports Apple Intelligence" : "Doesn’t support Apple Intelligence")
+	}
+
+	private var struckWords: some View {
+		words
+			// One line, so the strike always crosses the words.
+			.lineLimit(1)
+			.minimumScaleFactor(0.5)
+			.padding(.horizontal, 3)
+			.overlay {
+				// Drawn rather than a text strikethrough, so it crosses the symbol too.
+				Capsule()
+					.frame(height: 1.5)
+			}
 	}
 
 	private var words: some View {
