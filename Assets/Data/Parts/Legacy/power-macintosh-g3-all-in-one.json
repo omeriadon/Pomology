@@ -1,0 +1,139 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "power-macintosh-g3-all-in-one",
+	"type": "legacy",
+	"family": "Power Macintosh",
+	"name": "Power Macintosh G3 (All-in-One)",
+	"summary": "A G3 Mac with its screen built in, sold to schools in 1998.",
+	"sources": {
+		"wikipedia": {
+			"title": "Power Macintosh G3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Power_Macintosh_G3",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Power Macintosh G3 (All-in-One) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac%2C510-All-in-One.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1998-03-31",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1998-03-31\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1999-01-05",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"1999-01-05\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M4787"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M4787\""
+				}
+			]
+		},
+		"productWeight": {
+			"value": 26800,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "59.5 lb (26.8 kg)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC 750 (G3), 233 or 266 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "PowerPC 750"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "32 MB, up to 768 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "32 MB Low Profile PC66 SDRAM Expandable to 768 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "4 GB or 6 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4 GB or 6 GB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "15-inch CRT, 1024 × 768",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "15-inch (38 cm) RGB multiple scan CRT display"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1024 × 768 pixel resolution"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"ADB",
+				"SCSI",
+				"Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 ADB port"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1 DB-25 SCSI port"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "10BASE-T Ethernet"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 8.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 8.1"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Power Macintosh G3 (All-in-One)/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Mac G3 All In One (1997).jpg, CC0."
+		}
+	]
+}
