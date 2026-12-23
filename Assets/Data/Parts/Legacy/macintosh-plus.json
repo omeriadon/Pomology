@@ -1,0 +1,167 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-plus",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh Plus",
+	"summary": "The 1986 Macintosh that added SCSI, more memory and room to expand it.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh Plus",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_Plus",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh Plus (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20Plus.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1986-01-16",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1986-01-16\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0001A"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0001A\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1990-10-15",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "October 15, 1990"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 2599
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$2,599"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 7500,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "16.5 lb (7.5 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 345,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 244,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 277,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68000, 7.8 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68000 @ 7.8 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "1 MB, up to 4 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 MB RAM, expandable to 4 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "800 KB floppy drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "800 KB floppy drive"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"SCSI"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "SCSI port"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 3.0",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 3.0"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh Plus/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Macintosh Plus white background (cropped).jpg. Licence not yet checked."
+		}
+	]
+}
