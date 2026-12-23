@@ -1,0 +1,156 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-classic-ii",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh Classic II",
+	"summary": "The faster 1991 compact Mac with a 68030 processor.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh Classic II",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_Classic_II",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh Classic II (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20Classic%20II.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1991-10-21",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1991-10-21\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M4150"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M4150\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1993-10-18",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "October 18, 1993"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1900
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$1,900"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 7300,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "16 pounds (7.3 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 340,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.2 inches (34 cm) Width: 9.7 inches (25 cm) Depth: 11.2 inches (28 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 250,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.2 inches (34 cm) Width: 9.7 inches (25 cm) Depth: 11.2 inches (28 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 280,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.2 inches (34 cm) Width: 9.7 inches (25 cm) Depth: 11.2 inches (28 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68030, 16 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68030 @ 16 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "2 MB, up to 10 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2 MB, expandable to 10 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "40 MB or 80 MB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "40 or 80 MB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 6.0.8L",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 6.0.8L"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh Classic II/Product",
+			"note": "Photo: Wikimedia Commons, File:Macintosh ClassicII.JPG, CC0."
+		}
+	]
+}
