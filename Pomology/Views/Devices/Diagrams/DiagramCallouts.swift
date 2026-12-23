@@ -20,20 +20,23 @@ nonisolated struct DiagramCallout: Identifiable {
 }
 
 /// A drawing with labels on each side. Lines run straight out from the part before they turn, so they never cut across the device.
-struct CalloutDiagram: View {
+struct CalloutDiagram<Parts: View>: View {
 	let art: DiagramArt
 	let callouts: [DiagramCallout]
 	var showsDiagonal = true
 	var fade: DiagramFade?
 	/// Between the drawing and its labels, where the lines turn.
 	var gap: CGFloat = 26
+	/// Views over the drawing, such as parts that can be tapped, in its own coordinates.
+	@ViewBuilder var parts: Parts
 	/// How far the lines run before turning, so they clear buttons and camera bumps.
-	private let stub: CGFloat = 7
+	private var stub: CGFloat { 7 }
 
 	var body: some View {
 		CalloutLayout(artSize: art.size, callouts: callouts, gap: gap) {
 			DiagramArtView(art: art, showsDiagonal: showsDiagonal)
 				.modifier(FadeModifier(fade: fade))
+				.overlay(alignment: .topLeading) { parts }
 				.anchorPreference(key: DiagramFrames.self, value: .bounds) { [DiagramFrames.art: $0] }
 			ForEach(callouts) { callout in
 				DiagramCalloutLabel(title: callout.title, detail: callout.detail, symbols: callout.symbols, side: callout.side)
@@ -115,6 +118,12 @@ struct CalloutDiagram: View {
 					path.addLine(to: end)
 			}
 		}
+	}
+}
+
+extension CalloutDiagram where Parts == EmptyView {
+	init(art: DiagramArt, callouts: [DiagramCallout], showsDiagonal: Bool = true, fade: DiagramFade? = nil, gap: CGFloat = 26) {
+		self.init(art: art, callouts: callouts, showsDiagonal: showsDiagonal, fade: fade, gap: gap) { EmptyView() }
 	}
 }
 

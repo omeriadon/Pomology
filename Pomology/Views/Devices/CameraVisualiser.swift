@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// A device's cameras on a drawing of its back, with everything else in the camera labelled, each lens's details, and where its front cameras are.
+/// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are. Each lens opens into its details.
 struct DeviceCameraVisualiser: View {
+	@Environment(\.catalogue) private var catalogue
 	let device: Device
 
 	var body: some View {
@@ -10,12 +11,17 @@ struct DeviceCameraVisualiser: View {
 				DiagramPanel { zoom in
 					rear(layout, width: width, zoom: zoom)
 				}
+			} else if device.rearCameras.contains(where: hasDetails) {
+				RearLensCards(device: device)
 			}
-			RearLensCards(device: device)
 			if !device.frontCameras.isEmpty {
 				FrontCameraCard(device: device, cameras: device.frontCameras)
 			}
 		}
+	}
+
+	private func hasDetails(_ camera: SpecGroup) -> Bool {
+		!LensRows.rows(for: camera, of: device, in: catalogue).isEmpty
 	}
 
 	@ViewBuilder private func rear(_ layout: CameraLayout, width: Double, zoom: CGFloat) -> some View {
@@ -25,7 +31,19 @@ struct DeviceCameraVisualiser: View {
 			CalloutDiagram(
 				art: art, callouts: layout.items.compactMap { callout(for: $0, scale: scale) }, showsDiagonal: false,
 				fade: DiagramFade(trailing: isPad), gap: 22
-			)
+			) {
+				ZStack {
+					ForEach(layout.items) { item in
+						if let lens = item.kind.lens(in: device.rearCameras), hasDetails(lens) {
+							LensButton(device: device, camera: lens, radius: item.width * scale / 2) {
+								DiagramArtView(art: DeviceDrawing.lens(item, scale: scale), showsDiagonal: false)
+							}
+							.position(x: item.x * scale, y: item.y * scale)
+						}
+					}
+				}
+				.frame(width: art.size.width, height: art.size.height)
+			}
 		}
 	}
 
@@ -70,27 +88,71 @@ private extension SpecGroup {
 	}
 }
 
-/// A card for each lens on the back, side by side where there's room.
+/// Part of a drawing that opens into a camera's details. On iPhone and iPad it lifts into the card with Portal, the way the
+/// status tag does. The Mac shows the card in a popover.
+private struct LensButton<Tag: View>: View {
+	let device: Device
+	let camera: SpecGroup
+	let radius: CGFloat
+	@ViewBuilder let tag: Tag
+	@State private var isShowing = false
+
+	var body: some View {
+		#if canImport(UIKit)
+			LiftCard(tagRadius: radius, isHiddenAtRest: true, tagLabel: device.cameraLabel(for: camera)) {
+				tag
+			} card: {
+				card
+			}
+		#else
+			Button {
+				isShowing = true
+			} label: {
+				// The drawing underneath already shows it.
+				tag
+					.opacity(0)
+					.contentShape(.rect(cornerRadius: radius, style: .continuous))
+			}
+			.buttonStyle(.plain)
+			.accessibilityLabel(device.cameraLabel(for: camera))
+			.popover(isPresented: $isShowing, arrowEdge: .bottom) { card }
+		#endif
+	}
+
+	private var card: some View {
+		LensDetails(device: device, camera: camera)
+			.padding(.horizontal, 16)
+			.padding(.vertical, 14)
+			.frame(maxWidth: 340)
+	}
+}
+
+/// A lens's name and everything known about it.
+private struct LensDetails: View {
+	let device: Device
+	let camera: SpecGroup
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 6) {
+			LensTitle(device: device, camera: camera)
+				.accessibilityAddTraits(.isHeader)
+			LensRows(device: device, camera: camera)
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+	}
+}
+
+/// The rear cameras' details on the page, for a device with no drawing to open them from.
 private struct RearLensCards: View {
-	@Environment(\.catalogue) private var catalogue
 	let device: Device
 
 	var body: some View {
-		let lenses = device.rearCameras.filter { !LensRows.rows(for: $0, of: device, in: catalogue).isEmpty }
-		if !lenses.isEmpty {
-			let column = lenses.count > 1 ? GridItem(.adaptive(minimum: 260), spacing: 14, alignment: .top) : GridItem(.flexible())
-			LazyVGrid(columns: [column], spacing: 14) {
-				ForEach(lenses) { lens in
-					VStack(alignment: .leading, spacing: 6) {
-						LensTitle(device: device, camera: lens)
-							.accessibilityAddTraits(.isHeader)
-						LensRows(device: device, camera: lens)
-					}
-					.frame(maxWidth: .infinity, alignment: .leading)
+		VStack(spacing: 14) {
+			ForEach(device.rearCameras) { lens in
+				LensDetails(device: device, camera: lens)
 					.padding(.horizontal, 16)
 					.padding(.vertical, 14)
 					.background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 18, style: .continuous))
-				}
 			}
 		}
 	}
@@ -153,15 +215,24 @@ private struct LensRows: View {
 }
 
 private struct FrontCameraCard: View {
+	@Environment(\.catalogue) private var catalogue
 	let device: Device
 	let cameras: [SpecGroup]
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
 			ForEach(cameras) { camera in
+				let hasDrawing = DeviceDrawing.frontCamera(device, camera: camera, scale: 1) != nil
 				VStack(alignment: .leading, spacing: 6) {
 					HStack(spacing: 16) {
 						FrontCameraDrawing(device: device, camera: camera)
+							.overlay {
+								if hasDrawing, hasDetails(camera) {
+									LensButton(device: device, camera: camera, radius: 14) {
+										FrontCameraDrawing(device: device, camera: camera)
+									}
+								}
+							}
 						VStack(alignment: .leading, spacing: 2) {
 							Text(cameras.count > 1 ? camera.name : "Front Camera")
 								.font(.caption)
@@ -170,13 +241,19 @@ private struct FrontCameraCard: View {
 						}
 						Spacer(minLength: 0)
 					}
-					LensRows(device: device, camera: camera)
+					if !hasDrawing {
+						LensRows(device: device, camera: camera)
+					}
 				}
 			}
 		}
 		.padding(.horizontal, 16)
 		.padding(.vertical, 14)
 		.background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 18, style: .continuous))
+	}
+
+	private func hasDetails(_ camera: SpecGroup) -> Bool {
+		!LensRows.rows(for: camera, of: device, in: catalogue).isEmpty
 	}
 }
 
