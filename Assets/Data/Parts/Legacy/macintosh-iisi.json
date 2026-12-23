@@ -1,0 +1,179 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-iisi",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh IIsi",
+	"summary": "A cheaper, one-slot Macintosh II from 1990.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh IIsi",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_IIsi",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh IIsi (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20IIsi.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1990-10-15",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1990-10-15\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0360"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0360\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1993-03-15",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "March 15, 1993"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 3800
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$3,800"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 4500,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "10 lb (4.5 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 100,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4 × 12.4 × 14.9 in (10 × 31 × 38 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 310,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4 × 12.4 × 14.9 in (10 × 31 × 38 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 380,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4 × 12.4 × 14.9 in (10 × 31 × 38 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68030, 20 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68030 @ 20 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "2 MB or 5 MB, up to 17 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2 or 5 MB, expandable to 17 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "40 MB or 80 MB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "40 or 80 MB hard disk"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "640 × 480 or 512 × 384 video out",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "640 × 480 or 512 × 384 pixels"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Video out",
+				"SCSI",
+				"Two serial",
+				"ADB"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "a DA-15 video output, a SCSI port, two serial ports, an ADB port"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 6.0.7",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 6.0.7"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Ericson",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Ericson"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh IIsi/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Macintosh IIsi (1990).jpg, CC0."
+		}
+	]
+}
