@@ -1,0 +1,89 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-ii-plus",
+	"type": "legacy",
+	"family": "Apple I & Apple II",
+	"name": "Apple II Plus",
+	"summary": "The 1979 Apple II with Applesoft BASIC built in and more memory.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple II Plus",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_II_Plus",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "June 1979; no day given."
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1195
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$1,195"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "MOS 6502, 1.023 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "MOS Technology 6502 @ 1.023 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "16 KB, 32 KB or 48 KB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "16, 32, or 48 KB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "Cassette, or optional floppy disk drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Compact Cassette; 5+1⁄4-inch 140 KB Disk II floppy disk (optional)"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "Composite video out",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "NTSC video out (built-in RCA connector)"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Apple DOS, ProDOS or Apple Pascal",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Apple DOS; Apple ProDOS; Apple Pascal"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Apple II Plus/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Apple II Plus (1979).jpg, CC0."
+		}
+	]
+}
