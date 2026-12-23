@@ -43,6 +43,8 @@ struct AboutView: View {
 				.font(.system(.callout, design: .serif))
 			}
 
+			CreditsSection()
+
 			Section("Sources") {
 				DisclosureGroup("All Cited Sources (\(Self.citedSources.count))", isExpanded: $showingAllSources) {
 					ForEach(Self.citedSources) { source in
@@ -188,6 +190,7 @@ private extension AboutView {
 		CitedSource("VibeView", "https://vibeview.io"),
 		CitedSource("WhistleOut", "https://www.whistleout.com.au"),
 		CitedSource("WikiChip", "https://en.wikichip.org"),
+		CitedSource("Wikimedia Commons", "https://commons.wikimedia.org"),
 		CitedSource("Wikipedia", "https://en.wikipedia.org"),
 		CitedSource("Your Mac Tech", "https://yourmactech.com.au"),
 	]

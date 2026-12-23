@@ -1,0 +1,142 @@
+//
+//  Credits.swift
+//  Pomology
+//
+
+import Foundation
+
+/// A photo whose licence asks for its author to be named.
+struct PhotoCredit: Identifiable {
+	let subject: String
+	let file: String
+	let author: String
+	let licence: String
+	let source: URL
+	let licenceURL: URL
+	let backgroundRemoved: Bool
+
+	var id: String {
+		file
+	}
+
+	private init(
+		_ subject: String,
+		file: String,
+		author: String,
+		licence: String,
+		source: String,
+		licenceURL: String,
+		backgroundRemoved: Bool
+	) {
+		self.subject = subject
+		self.file = file
+		self.author = author
+		self.licence = licence
+		self.source = URL(string: source)!
+		self.licenceURL = URL(string: licenceURL)!
+		self.backgroundRemoved = backgroundRemoved
+	}
+
+	/// Add a photo here when its licence isn't public domain or CC0.
+	static let all: [PhotoCredit] = [
+		PhotoCredit(
+			"Apple I",
+			file: "CopsonApple1 2k cropped.jpg",
+			author: "Achim Baqué",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:CopsonApple1_2k_cropped.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Apple Lisa",
+			file: "Apple Lisa.jpg",
+			author: "Stahlkocher",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Lisa.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"iPhone 6",
+			file: "IPhone6 silver frontface.png",
+			author: "Rayukk",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:IPhone6_silver_frontface.png",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: false
+		),
+		PhotoCredit(
+			"iPhone 6 Plus",
+			file: "IPhone6Plus.png",
+			author: "KLPeople",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:IPhone6Plus.png",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: false
+		),
+		PhotoCredit(
+			"Macintosh 512K",
+			file: "Mac512k-front.jpg",
+			author: "Pratyeka",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Mac512k-front.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Color Classic",
+			file: "Macintosh Colour Classic 1994 (retouched).jpg",
+			author: "Mystère Martin",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Colour_Classic_1994_(retouched).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh II",
+			file: "MacintoshII.jpg",
+			author: "Ed Hurtley",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:MacintoshII.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh IIfx",
+			file: "Macintosh IIfx.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_IIfx.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh SE/30",
+			file: "Macintosh SE30 cropped.jpg",
+			author: "Shelby Jueden",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_SE30_cropped.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"PowerBook 1400",
+			file: "Macintosh PowerBook 1400cs.jpg",
+			author: "ThisDoesNotComp",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_PowerBook_1400cs.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Power Macintosh 6100",
+			file: "Power Macintosh 6100-60AV - front.jpg",
+			author: "MIKI Yoshihito",
+			licence: "CC BY 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Power_Macintosh_6100-60AV_-_front.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/2.0/",
+			backgroundRemoved: true
+		),
+	]
+}
