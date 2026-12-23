@@ -81,9 +81,11 @@ struct DeviceView: View {
 		.sheet(item: $sharingDevice) { device in
 			ShareCardSheet(
 				title: device.name,
+				link: .device(device.id),
 				finishes: device.finishes,
 				initialFinishID: shownFinishID.wrappedValue,
-				showsAppearance: false
+				showsAppearance: false,
+				artwork: { finish in [ShareCardPhoto.artwork(for: device, finish: finish)].compactMap(\.self) }
 			) { _, finish in
 				DeviceShareCard(device: device, finish: finish)
 			}
@@ -534,19 +536,10 @@ private struct DevicePageToolbar: ToolbarContent {
 		}
 
 		ToolbarItem(placement: .primaryAction) {
-			Menu {
-				Button("Share Card", systemImage: "photo") {
-					picksFinish = false
-					sharingDevice = shown
-				}
-				Button("Copy Link", systemImage: "link") {
-					Pasteboard.copy(DeepLink.device(shown.id).url)
-				}
-			} label: {
-				Label("Share", systemImage: "square.and.arrow.up")
+			ShareMenu(link: .device(shown.id), title: shown.name, help: "Share this device") {
+				picksFinish = false
+				sharingDevice = shown
 			}
-			.help("Share this device")
-			.accessibilityLabel("Share \(shown.name)")
 		}
 	}
 }

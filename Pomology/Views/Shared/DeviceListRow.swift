@@ -96,7 +96,7 @@ struct DeviceRowActions: ViewModifier {
 		let isBookmarked = entry.variants.contains { saved.isBookmarked($0) }
 		content
 			.swipeActions(edge: .trailing) {
-				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
+				Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
 					saved.toggleBookmark(for: device)
 				}
 				.tint(.orange)

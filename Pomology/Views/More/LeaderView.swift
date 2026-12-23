@@ -144,7 +144,9 @@ struct LeaderView: View {
 		}
 		.detailHeaderScroll(isWhite: true)
 		.returnsToTop(for: leader.id)
-		.shareLinkToolbar(.leader(leader.id), title: leader.name)
+		.shareCardToolbar(.leader(leader.id), title: leader.name, artwork: .asset(leader.portrait)) {
+			LeaderShareCard(leader: leader)
+		}
 	}
 }
 

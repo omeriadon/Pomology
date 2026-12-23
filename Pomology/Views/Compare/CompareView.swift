@@ -217,7 +217,11 @@ private struct CompareContentView: View {
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.sheet(isPresented: $isSharing) {
-			ShareCardSheet(title: devices.map(\.name).joined(separator: " vs ")) { style, _ in
+			ShareCardSheet(
+				title: devices.map(\.name).joined(separator: " vs "),
+				link: .compare(devices.map(\.id)),
+				artwork: { _ in devices.compactMap { ShareCardPhoto.artwork(for: $0, finish: $0.finishes.first) } }
+			) { style, _ in
 				CompareShareCard(
 					devices: devices,
 					style: style,

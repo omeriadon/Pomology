@@ -125,7 +125,7 @@ private struct CollectionDeviceRow: View {
 	}
 
 	private var trailingSymbol: String {
-		isOwnedSection ? "checkmark.seal" : "bookmark.slash"
+		isOwnedSection ? "checkmark.seal" : "bookmark.fill"
 	}
 
 	private var trailingTint: Color {
@@ -242,7 +242,7 @@ private struct CollectionBandRow: View {
 				Button("I Don't Own This", systemImage: "checkmark.seal") { saved.toggleOwned(band) }
 					.tint(.red)
 			} else {
-				Button("Remove Bookmark", systemImage: "bookmark.slash") { saved.toggleBookmark(for: band) }
+				Button("Remove Bookmark", systemImage: "bookmark.fill") { saved.toggleBookmark(for: band) }
 					.tint(.orange)
 			}
 		}

@@ -7,7 +7,7 @@ struct BookmarkButton<Item: Ownable>: View {
 
 	var body: some View {
 		let isBookmarked = saved.isBookmarked(item)
-		Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.slash" : "bookmark") {
+		Button(isBookmarked ? "Remove Bookmark" : "Bookmark", systemImage: isBookmarked ? "bookmark.fill" : "bookmark") {
 			saved.toggleBookmark(for: item)
 		}
 	}

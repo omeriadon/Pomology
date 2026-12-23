@@ -55,7 +55,7 @@ struct PartRows: View {
 						Button("I Don't Own This", systemImage: "checkmark.seal") { saved.disown(part) }
 							.tint(.red)
 					case .bookmarks?:
-						Button("Remove Bookmark", systemImage: "bookmark.slash") { saved.toggleBookmark(for: part) }
+						Button("Remove Bookmark", systemImage: "bookmark.fill") { saved.toggleBookmark(for: part) }
 							.tint(.orange)
 					case nil:
 						EmptyView()

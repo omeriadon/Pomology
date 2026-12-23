@@ -48,7 +48,9 @@ struct ConfirmedEventView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.toolbarTitleDisplayMode(.inline)
 		.returnsToTop(for: event.id)
-		.shareLinkToolbar(.event(event.id), title: event.title)
+		.shareCardToolbar(.event(event.id), title: event.title, artwork: ShareCardArtwork(asset: event.icon?.asset)) {
+			ConfirmedEventShareCard(event: event)
+		}
 	}
 }
 
