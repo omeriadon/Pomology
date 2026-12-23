@@ -116,6 +116,28 @@ private extension EnvironmentValues {
 		/// Where in the card the tag lands.
 		@State private var slot: CGRect?
 		@State private var cardSize = CGSize.zero
+		@State private var tagWidth: CGFloat = 0
+		/// How far past the card its contents can bounce when there's no glass around them.
+		private static var bounceRoom: CGFloat { 28 }
+		/// The furthest the tag goes past where it lands, or past its own edges as it swells, so it stays in the window.
+		private static var tagOvershoot: CGFloat { 10 }
+
+		/// `pop`, or less for a tag so wide that it would swell out of the window.
+		private var fittedPop: CGFloat {
+			// It swells by 30% of its width, half of it on each side.
+			tagWidth > 0 ? min(pop, Self.tagOvershoot / (0.15 * tagWidth)) : pop
+		}
+
+		/// How far across the card the tag flies.
+		private var flight: CGFloat { (slot?.midX ?? cardSize.width / 2) - cardSize.width / 2 }
+
+		/// Loose for a short flight, and steadier the further the tag flies, so the bounce never passes `tagOvershoot`.
+		private var acrossDamping: CGFloat {
+			let loosest: CGFloat = 0.42
+			guard abs(flight) > Self.tagOvershoot else { return loosest }
+			let decay = log(abs(flight) / Self.tagOvershoot)
+			return max(loosest, decay / (CGFloat.pi * CGFloat.pi + decay * decay).squareRoot())
+		}
 
 		private var maxCardWidth: CGFloat? {
 			windowWidth.map { max(0, $0 - Self.horizontalMargin * 2) }
@@ -143,7 +165,8 @@ private extension EnvironmentValues {
 					.allowsHitTesting(isOpen)
 					.accessibilityHidden(!isOpen)
 					.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
-					.clipShape(shape)
+					// With no glass there's no edge to keep to, so leave room for the bounce. Otherwise the text is cut off where it passes the edge.
+					.clipShape(shape.inset(by: hasGlass ? 0 : -Self.bounceRoom))
 					.glassEffect(hasGlass ? .regular.interactive() : .identity, in: shape)
 				// The one tag, which travels between the page and its row in the card.
 				Button { open(shiftToCentre()) } label: { tag.fixedSize() }
@@ -151,10 +174,11 @@ private extension EnvironmentValues {
 					.allowsHitTesting(!isOpen)
 					// A card with no row for it has nowhere to put it.
 					.opacity(slot == nil ? 1 - min(1, max(0, glass)) : 1)
-					.modifier(Pop(trigger: isOpen, strength: pop, isEnabled: !reduceMotion))
-					.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
+					.modifier(Pop(trigger: isOpen, strength: fittedPop, isEnabled: !reduceMotion))
+					.offset(x: flight * across, y: (slot?.minY ?? 0) * down)
 				// Hidden copies, only there to be measured.
 				tag.fixedSize().hidden().accessibilityHidden(true)
+					.onGeometryChange(for: CGFloat.self, of: \.size.width) { tagWidth = $0 }
 				card
 					.hidden()
 					.accessibilityHidden(true)
@@ -190,7 +214,7 @@ private extension EnvironmentValues {
 			withAnimation(reduceMotion ? nil : .spring(response: opening ? 0.46 : 0.4, dampingFraction: opening ? 0.78 : 0.88)) {
 				travel = end
 			}
-			withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.42)) {
+			withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: acrossDamping)) {
 				across = end
 			}
 			withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: opening ? 0.56 : 0.7)) {

@@ -145,7 +145,7 @@ struct DeviceView: View {
 				default: false
 			}
 			if hasVisual || visibleRows.contains(where: { $0.property.section == section.id }) {
-				result.append(Section(id: section.id, title: section.title, symbol: section.symbol))
+				result.append(Section(id: section.id, title: section.title(for: [shown]), symbol: section.symbol))
 			}
 		}
 		// Models can arrive in a download while the page is open.

@@ -296,7 +296,7 @@ private struct CompareSectionView: View {
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 10) {
-			Label(section.title, systemImage: section.symbol)
+			Label(section.title(for: devices), systemImage: section.symbol)
 				.font(.title3.bold())
 				.accessibilityAddTraits(.isHeader)
 			ForEach(lines) { line in

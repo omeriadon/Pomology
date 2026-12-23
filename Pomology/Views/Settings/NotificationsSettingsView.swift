@@ -8,7 +8,8 @@ struct NotificationsSettingsView: View {
 	@Default(.notifyEventReminderOffsets) private var eventOffsets
 	@Default(.notifyPressReleaseOffsets) private var pressReleaseOffsets
 	@Default(.notifyAvailabilityOffsets) private var availabilityOffsets
-	@Default(.notifyOSLevels) private var osLevels
+	@Default(.notifyOSPlatforms) private var osPlatforms
+	@Default(.notifyOSLevel) private var osLevel
 	@Default(.liveActivitiesEnabled) private var liveActivitiesEnabled
 	@State private var expandsEventReminders = false
 
@@ -39,7 +40,8 @@ struct NotificationsSettingsView: View {
 		.onChange(of: eventOffsets) { sync() }
 		.onChange(of: pressReleaseOffsets) { sync() }
 		.onChange(of: availabilityOffsets) { sync() }
-		.onChange(of: osLevels) { sync() }
+		.onChange(of: osPlatforms) { sync() }
+		.onChange(of: osLevel) { sync() }
 		.onChange(of: liveActivitiesEnabled) { sync() }
 		.task { await push.refreshAuthorizationStatus() }
 	}
@@ -111,16 +113,18 @@ struct NotificationsSettingsView: View {
 	private var osReleasesSection: some View {
 		Section {
 			ForEach(BetaTimeline.Platform.allCases) { platform in
-				Picker(platform.rawValue, selection: osLevelBinding(for: platform)) {
-					ForEach(OSNotificationLevel.allCases) { level in
-						Text(level.title).tag(level)
-					}
+				SettingsToggle(platform.rawValue, isOn: osPlatformBinding(platform))
+			}
+			Picker("Notify For", selection: $osLevel) {
+				ForEach(OSNotificationLevel.allCases) { level in
+					Text(level.title).tag(level)
 				}
 			}
+			.disabled(osPlatforms.isEmpty)
 		} header: {
 			Text("OS Releases & Betas")
 		} footer: {
-			Text("Choose whether each platform notifies for public releases only, public betas as well, or developer betas too.")
+			Text("Choose the platforms to follow, then whether to be notified for public releases only, public betas as well, or developer betas too.")
 		}
 	}
 
@@ -179,11 +183,15 @@ struct NotificationsSettingsView: View {
 		}
 	}
 
-	private func osLevelBinding(for platform: BetaTimeline.Platform) -> Binding<OSNotificationLevel> {
+	private func osPlatformBinding(_ platform: BetaTimeline.Platform) -> Binding<Bool> {
 		Binding {
-			osLevels[platform.rawValue] ?? .off
-		} set: { newValue in
-			osLevels[platform.rawValue] = newValue
+			osPlatforms.contains(platform.rawValue)
+		} set: { isOn in
+			if isOn {
+				osPlatforms.insert(platform.rawValue)
+			} else {
+				osPlatforms.remove(platform.rawValue)
+			}
 		}
 	}
 

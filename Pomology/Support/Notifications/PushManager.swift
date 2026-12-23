@@ -106,21 +106,15 @@ final class PushManager {
 			topics.append("availability.\(offset.rawValue)")
 		}
 
-		let osLevels = Defaults[.notifyOSLevels]
-		for platform in BetaTimeline.Platform.allCases {
-			let level = osLevels[platform.rawValue] ?? .off
-			switch level {
-				case .off:
-					break
-				case .publicOnly:
-					topics.append("os.\(platform.rawValue).public")
-				case .publicBeta:
-					topics.append("os.\(platform.rawValue).public")
-					topics.append("os.\(platform.rawValue).publicBeta")
-				case .developerBeta:
-					topics.append("os.\(platform.rawValue).public")
-					topics.append("os.\(platform.rawValue).publicBeta")
-					topics.append("os.\(platform.rawValue).developerBeta")
+		let osPlatforms = Defaults[.notifyOSPlatforms]
+		let osChannels = switch Defaults[.notifyOSLevel] {
+			case .publicOnly: ["public"]
+			case .publicBeta: ["public", "publicBeta"]
+			case .developerBeta: ["public", "publicBeta", "developerBeta"]
+		}
+		for platform in BetaTimeline.Platform.allCases where osPlatforms.contains(platform.rawValue) {
+			for channel in osChannels {
+				topics.append("os.\(platform.rawValue).\(channel)")
 			}
 		}
 

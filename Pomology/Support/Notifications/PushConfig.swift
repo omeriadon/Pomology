@@ -68,9 +68,8 @@ nonisolated enum ReleaseReminderOffset: String, CaseIterable, Identifiable, Coda
 	}
 }
 
-/// Which OS build channels trigger a notification for a given platform.
+/// Which OS builds trigger a notification, for every platform the person follows.
 nonisolated enum OSNotificationLevel: String, CaseIterable, Identifiable, Codable, Hashable, Defaults.Serializable, Sendable {
-	case off
 	case publicOnly
 	case publicBeta
 	case developerBeta
@@ -79,7 +78,6 @@ nonisolated enum OSNotificationLevel: String, CaseIterable, Identifiable, Codabl
 
 	var title: String {
 		switch self {
-			case .off: "Off"
 			case .publicOnly: "Public Releases"
 			case .publicBeta: "Public + Public Betas"
 			case .developerBeta: "Public + All Betas"
@@ -147,12 +145,14 @@ nonisolated extension Defaults.Keys {
 		default: [.oneDay, .now],
 		iCloud: true
 	)
-	/// Per-OS notification channel, keyed by `BetaTimeline.Platform.rawValue`.
-	static let notifyOSLevels = Key<[String: OSNotificationLevel]>(
-		"notifyOSLevels",
-		default: Dictionary(uniqueKeysWithValues: BetaTimeline.Platform.allCases.map { ($0.rawValue, .publicOnly) }),
+	/// The platforms to notify about, as `BetaTimeline.Platform.rawValue`.
+	static let notifyOSPlatforms = Key<Set<String>>(
+		"notifyOSPlatforms",
+		default: Set(BetaTimeline.Platform.allCases.map(\.rawValue)),
 		iCloud: true
 	)
+	/// Which builds to notify about, shared by every platform in `notifyOSPlatforms`.
+	static let notifyOSLevel = Key<OSNotificationLevel>("notifyOSLevel", default: .publicOnly, iCloud: true)
 	/// Live Activities for Apple events (not public releases).
 	static let liveActivitiesEnabled = Key<Bool>("liveActivitiesEnabled", default: true, iCloud: true)
 }

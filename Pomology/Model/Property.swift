@@ -58,6 +58,11 @@ nonisolated struct PropertySection: Decodable, Hashable, Identifiable, Sendable 
 	let id: String
 	let title: String
 	let symbol: String
+
+	/// The heading over these specs for some devices. iPhones have sensors here but no health features.
+	func title(for devices: [Device]) -> String {
+		id == "health" && !devices.isEmpty && devices.allSatisfy { $0.category == "iphone" } ? "Sensors" : title
+	}
 }
 
 nonisolated struct PropertyList: Decodable, Sendable {

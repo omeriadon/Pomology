@@ -32,7 +32,7 @@ struct GeekbenchRows: View {
 				lifting(latest)
 					.frame(minWidth: 0, maxWidth: .infinity)
 					.onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
-					.padding(.vertical, 9)
+					.padding(.vertical, GeekbenchInsets.outside)
 			}
 		}
 	}
@@ -42,7 +42,7 @@ struct GeekbenchRows: View {
 			.accessibilityHint("Shows scores from every Geekbench version")
 		#if canImport(UIKit)
 			if width > 0 {
-				LiftCard(pop: 0.15) {
+				LiftCard(pop: 0.15, hasGlass: false) {
 					lines.frame(width: width)
 				} card: {
 					GeekbenchCard(results: results, units: units)
@@ -66,6 +66,20 @@ struct GeekbenchRows: View {
 			}
 		#endif
 	}
+}
+
+/// Space for the box the rows have on the Mac. On iPhone and iPad they have none, so they line up with the rows around them.
+private enum GeekbenchInsets {
+	#if canImport(UIKit)
+		static let sides: CGFloat = 0
+		static let outside: CGFloat = 0
+		/// Keeps the last line clear of the card's rounded corners, which still clip it.
+		static let bottom: CGFloat = 30
+	#else
+		static let sides: CGFloat = 14
+		static let outside: CGFloat = 9
+		static let bottom: CGFloat = 18
+	#endif
 }
 
 /// One Geekbench version's scores for a device.
@@ -119,7 +133,7 @@ private struct GeekbenchLines: View {
 				if row.id != result.rows.last?.id { Divider() }
 			}
 		}
-		.padding(.horizontal, 14)
+		.padding(.horizontal, GeekbenchInsets.sides)
 		.accessibilityElement(children: .combine)
 	}
 }
@@ -172,10 +186,10 @@ private struct GeekbenchCard: View {
 					.fixedSize(horizontal: false, vertical: true)
 					.padding(.top, 8)
 			}
-			.padding(.horizontal, 14)
+			.padding(.horizontal, GeekbenchInsets.sides)
 		}
 		.padding(.top, 8)
-		.padding(.bottom, 18)
+		.padding(.bottom, GeekbenchInsets.bottom)
 	}
 
 	private func line(
