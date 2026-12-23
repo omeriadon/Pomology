@@ -36,14 +36,10 @@ private extension EnvironmentValues {
 	/// Portal resizes its viewport at once, and anything animating its size along with that slides in from a corner. So the
 	/// viewport is only resized while the glass is still the size of the tag, and all the movement happens inside it.
 	struct LiftCard<Tag: View, Card: View>: View {
-		/// The corners of the glass while it's behind the tag. Half the tag's height for a round one.
-		var tagRadius: CGFloat = 14
-		/// The page already draws what the tag looks like, so the tag only appears once it's lifted.
-		var isHiddenAtRest = false
-		/// What VoiceOver calls the tag, when it can't read it from the tag itself.
-		var tagLabel: String?
 		/// How much the tag squashes and swells in flight, where 1 suits a small tag. A wide one needs less, or it leaves the window.
 		var pop: CGFloat = 1
+		/// Leaves out the glass until it's lifted, for a tag that's plain text on the page.
+		var isPlainAtRest = false
 		@ViewBuilder let tag: Tag
 		@ViewBuilder let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -59,7 +55,7 @@ private extension EnvironmentValues {
 		var body: some View {
 			// Portal closes the lift by setting this to false, so the card shrinks first.
 			Lift(isPresented: Binding { isLifted } set: { if !$0 { close() } }) {
-				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, tagRadius: tagRadius, isTagHidden: isHiddenAtRest && !isLifted, tagLabel: tagLabel, pop: pop, open: open, tag: tag, card: card)
+				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, pop: pop, hasGlass: isLifted || !isPlainAtRest, open: open, tag: tag, card: card)
 			}
 			.liftPlacement(.source(anchor: .top, offset: shift))
 			// `shift` already keeps the card in the window. If Portal moved it as well, the tag would jump by the difference.
@@ -101,10 +97,8 @@ private extension EnvironmentValues {
 		let isLifted: Bool
 		let isOpen: Bool
 		let shift: CGSize
-		let tagRadius: CGFloat
-		let isTagHidden: Bool
-		let tagLabel: String?
 		let pop: CGFloat
+		let hasGlass: Bool
 		let open: (CGSize) -> Void
 		let tag: Tag
 		let card: Card
@@ -128,7 +122,7 @@ private extension EnvironmentValues {
 		}
 
 		var body: some View {
-			let shape = RoundedRectangle(cornerRadius: tagRadius + (28 - tagRadius) * min(1, max(0, glass)), style: .continuous)
+			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
 			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel, maxWidth: maxCardWidth) {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
@@ -150,20 +144,15 @@ private extension EnvironmentValues {
 					.accessibilityHidden(!isOpen)
 					.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
 					.clipShape(shape)
-					.glassEffect(isTagHidden ? .identity : .regular.interactive(), in: shape)
+					.glassEffect(hasGlass ? .regular.interactive() : .identity, in: shape)
 				// The one tag, which travels between the page and its row in the card.
-				Button { open(shiftToCentre()) } label: {
-					tag.fixedSize()
-						.opacity(isTagHidden ? 0 : 1)
-						.contentShape(.rect(cornerRadius: tagRadius, style: .continuous))
-				}
-				.buttonStyle(.plain)
-				.accessibilityLabel(tagLabel ?? "", isEnabled: tagLabel != nil)
-				.allowsHitTesting(!isOpen)
-				// A card with no row for it has nowhere to put it.
-				.opacity(slot == nil ? 1 - min(1, max(0, glass)) : 1)
-				.modifier(Pop(trigger: isOpen, strength: pop, isEnabled: !reduceMotion))
-				.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
+				Button { open(shiftToCentre()) } label: { tag.fixedSize() }
+					.buttonStyle(.plain)
+					.allowsHitTesting(!isOpen)
+					// A card with no row for it has nowhere to put it.
+					.opacity(slot == nil ? 1 - min(1, max(0, glass)) : 1)
+					.modifier(Pop(trigger: isOpen, strength: pop, isEnabled: !reduceMotion))
+					.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
 				// Hidden copies, only there to be measured.
 				tag.fixedSize().hidden().accessibilityHidden(true)
 				card
