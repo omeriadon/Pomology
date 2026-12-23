@@ -1,0 +1,43 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2009-04-08",
+	"title": "Xserve",
+	"format": "release",
+	"date": {
+		"value": "2009-04-08",
+		"note": "The date on Apple’s Australian release. It was 7 April 2009 in the US.",
+		"evidence": [
+			{
+				"source": "apple-updates-xserve",
+				"quote": "8 April 2009"
+			}
+		]
+	},
+	"summary": "A press release introduced a new Xserve with Intel Nehalem processors.",
+	"devices": [
+		"xserve-early-2009"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Xserve",
+			"description": "Twice the performance in the same rack server.",
+			"symbol": "server.rack",
+			"evidence": [
+				{
+					"source": "apple-updates-xserve",
+					"quote": "delivers up to twice the performance of the previous system"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-xserve": {
+			"title": "Apple Updates Xserve with Twice the Performance",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2009/04/07Apple-Updates-Xserve-with-Twice-the-Performance/",
+			"checked": "2026-12-23"
+		}
+	}
+}

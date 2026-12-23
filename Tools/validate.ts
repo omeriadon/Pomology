@@ -407,6 +407,7 @@ const macFormFactors: Record<string, string> = {
 	"mac-mini": "Desktop",
 	"mac-studio": "Desktop",
 	"mac-pro": "Desktop",
+	"xserve": "Desktop",
 };
 
 /** Macs come in configurations, and their screens and cameras follow from their form factor. */
