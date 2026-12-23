@@ -399,5 +399,32 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/2.5/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"LaserWriter 16/600 PS",
+			file: "Apple Laserwriter 16-600 PS.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Laserwriter_16-600_PS.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"LaserWriter Pro 630",
+			file: "Apple LaserWriter Pro 630.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 2.5 it",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_LaserWriter_Pro_630.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.5/it/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"LaserWriter Select 360",
+			file: "Apple LaserWriter Select 360.jpg",
+			author: "Knio",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_LaserWriter_Select_360.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
 	]
 }
