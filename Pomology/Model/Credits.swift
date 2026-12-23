@@ -192,5 +192,50 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"Color LaserWriter 12/600 PS",
+			file: "Apple Color LaserWriter 12-600 PS.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Color_LaserWriter_12-600_PS.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Color StyleWriter 2500",
+			file: "Apple color StyleWriter 2500.jpg",
+			author: "Hellis",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_color_StyleWriter_2500.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"LaserWriter II",
+			file: "Apple Laserwriter II.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Laserwriter_II.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Personal LaserWriter 320",
+			file: "Apple Personal LaserWriter 320.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Personal_LaserWriter_320.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"StyleWriter II",
+			file: "Apple StyleWriter II.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_StyleWriter_II.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
 	]
 }
