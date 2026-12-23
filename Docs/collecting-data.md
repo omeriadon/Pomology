@@ -19,6 +19,7 @@ Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Wat
 	- Apple Vision Pro: `Vision/apple-vision-pro-m5.json`, with `m5` and `r1` in `Parts/Chips/`
 - `Assets/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
 - `Assets/Data/Services/` holds Apple's subscriptions, one file each, with their icons in `Assets/Photos/Services/`. See `Services`.
+- `Assets/Data/Environments/` lists the visionOS Environments in one file, with their pictures in `Assets/Photos/Environments/`. See `Environments`.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `scripts/check.sh`. It must finish with "All checks passed". It runs `bun run validate`, which can tell whether a value makes sense but not whether it's true, and `Tools/check_catalogue.sh`, which reads every file with the app's own decoding code, as the app does at launch, and catches a value the schema allows but the app can't read, such as an unknown scope.
@@ -484,6 +485,12 @@ One file per subscription, `Assets/Data/Services/service-<name>.json`, following
 Prices come from Apple's own pages first (`apple.com/au` and `apple.com`, then Apple Support), with a quote that includes the amount. To refresh them, run `python3 Tools/check_service_prices.py`: it downloads each price's page afresh and lists quotes that have gone. Update the amount, quote and the source's `checked` date, then set `pricesChecked` once every price in the file has been checked. A page it can't read has to be checked by hand.
 
 `icon`, on a service or a feature, is an asset name such as `Services/Apple Music`, saved as `Assets/Photos/Services/Apple Music.heic` or `.png`, with an optional `~dark` version. It's shown instead of `symbol`, and keeps its own shape and colours. `symbol` is optional, and Adon picks every one, so don't add any.
+
+## Environments
+
+Every visionOS Environment is in `Assets/Data/Environments/environments-visionos.json`, following `Schemas/environmentCollection.schema.json`. `kind` is `landscape` for a place, or `light` for the ones that only tint the room.
+
+`day` and `night` are the light and dark versions. With `up` and `down`, the picture is a panorama people can look around: an equirectangular image covering a full 360°, with the best view in the middle, where `up` and `down` are how many degrees it reaches above and below the horizon. Without them it's shown as a still. `credit` names whoever recorded a panorama, and every panorama made from someone's recording needs it.
 
 ## Writing
 

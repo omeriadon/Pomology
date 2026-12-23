@@ -37,7 +37,7 @@ struct EnvironmentsView: View {
 				ContentUnavailableView("No Environments Yet", systemImage: AppTab.environmentsSymbol)
 			}
 		}
-		.requiresCatalogue(["environments"], title: String(localized: "Environments"))
+		.requiresCatalogue(["devices"], title: String(localized: "Environments"))
 		.toolbarTitleView(String(localized: "Environments"))
 		.environmentViewer($selected)
 	}
