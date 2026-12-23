@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are.
+/// A device's cameras on a drawing of its back, with everything else in the camera labelled, each lens's details, and where its front cameras are.
 struct DeviceCameraVisualiser: View {
 	let device: Device
 
@@ -11,6 +11,7 @@ struct DeviceCameraVisualiser: View {
 					rear(layout, width: width, zoom: zoom)
 				}
 			}
+			RearLensCards(device: device)
 			if !device.frontCameras.isEmpty {
 				FrontCameraCard(device: device, cameras: device.frontCameras)
 			}
@@ -35,11 +36,7 @@ struct DeviceCameraVisualiser: View {
 			case .mainCamera, .ultraWideCamera, .telephotoCamera:
 				guard let lens = item.kind.lens(in: device.rearCameras) else { return nil }
 				title = device.cameraLabel(for: lens)
-				let symbol: HardwareSymbol = switch item.kind {
-					case .ultraWideCamera: .system("field.of.view.ultrawide")
-					case .telephotoCamera: .custom("field.of.view.telephoto")
-					default: .system("field.of.view.wide")
-				}
+				let symbol = lens.lensSymbol
 				symbols = item.kind == .ultraWideCamera && device.supportsMacroPhotography ? [symbol, .system("camera.macro")] : [symbol]
 			case .flash: (title, symbols) = (item.label ?? "Flash", [.system("bolt.fill")])
 			case .microphone: (title, symbols) = ("Microphone", [.system("mic.fill")])
@@ -65,7 +62,97 @@ struct DeviceCameraVisualiser: View {
 
 private extension SpecGroup {
 	/// Wide unless its field of view says otherwise, because few cameras have a published figure.
-	var isUltraWide: Bool { (specs["fieldOfView"]?.value.number ?? 0) >= 100 }
+	var isUltraWide: Bool { id == "ultra-wide" || (specs["fieldOfView"]?.value.number ?? 0) >= 100 }
+
+	var lensSymbol: HardwareSymbol {
+		if id == "telephoto" { return .custom("field.of.view.telephoto") }
+		return .system(isUltraWide ? "field.of.view.ultrawide" : "field.of.view.wide")
+	}
+}
+
+/// A card for each lens on the back, side by side where there's room.
+private struct RearLensCards: View {
+	@Environment(\.catalogue) private var catalogue
+	@SpecVisibilitySetting private var specVisibility
+	let device: Device
+
+	var body: some View {
+		let lenses = device.rearCameras.filter { !LensRows.rows(for: $0, of: device, in: catalogue, visibility: specVisibility).isEmpty }
+		if !lenses.isEmpty {
+			let column = lenses.count > 1 ? GridItem(.adaptive(minimum: 260), spacing: 14, alignment: .top) : GridItem(.flexible())
+			LazyVGrid(columns: [column], spacing: 14) {
+				ForEach(lenses) { lens in
+					VStack(alignment: .leading, spacing: 6) {
+						LensTitle(device: device, camera: lens)
+							.accessibilityAddTraits(.isHeader)
+						LensRows(device: device, camera: lens)
+					}
+					.frame(maxWidth: .infinity, alignment: .leading)
+					.padding(.horizontal, 16)
+					.padding(.vertical, 14)
+					.background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 18, style: .continuous))
+				}
+			}
+		}
+	}
+}
+
+private struct LensTitle: View {
+	let device: Device
+	let camera: SpecGroup
+
+	var body: some View {
+		HStack(spacing: 5) {
+			Group {
+				switch camera.lensSymbol {
+					case let .system(name): Image(systemName: name)
+					case let .custom(name): Image(name)
+					case .systemPair: EmptyView()
+				}
+			}
+			.imageScale(.small)
+			.foregroundStyle(.secondary)
+			.accessibilityHidden(true)
+			Text(device.cameraLabel(for: camera))
+				.font(.subheadline.weight(.medium))
+		}
+	}
+}
+
+/// What's known about one lens. Its resolution is already in its title, and anything unknown is left out.
+private struct LensRows: View {
+	@Environment(\.catalogue) private var catalogue
+	@SpecVisibilitySetting private var specVisibility
+	let device: Device
+	let camera: SpecGroup
+
+	var body: some View {
+		let rows = Self.rows(for: camera, of: device, in: catalogue, visibility: specVisibility)
+		if !rows.isEmpty {
+			VStack(spacing: 0) {
+				ForEach(rows) { row in
+					// Always metric, because focal lengths are never given in inches.
+					SpecRowView(row: row, units: .metric)
+					if row.id != rows.last?.id { Divider() }
+				}
+			}
+			.font(.subheadline)
+		}
+	}
+
+	/// Like the drawings, these show in Simple too, unless they've been hidden one by one.
+	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue, visibility: SpecVisibility) -> [SpecRow] {
+		catalogue.properties.compactMap { property in
+			guard property.scope == .camera, !["cameraPosition", "megapixels"].contains(property.key),
+			      !visibility.isExplicitlyHidden(property),
+			      let spec = camera.specs[property.key], spec.value != .null
+			else { return nil }
+			return SpecRow(
+				id: "lens.\(camera.id).\(property.key)", label: property.label, group: nil, property: property, spec: spec,
+				source: spec.evidence?.first.flatMap { device.sources[$0.source] }
+			)
+		}
+	}
 }
 
 private struct FrontCameraCard: View {
@@ -75,21 +162,18 @@ private struct FrontCameraCard: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
 			ForEach(cameras) { camera in
-				HStack(spacing: 16) {
-					FrontCameraDrawing(device: device, camera: camera)
-					VStack(alignment: .leading, spacing: 2) {
-						Text(cameras.count > 1 ? camera.name : "Front Camera")
-							.font(.caption)
-							.foregroundStyle(.secondary)
-						HStack(spacing: 5) {
-							Image(systemName: camera.isUltraWide ? "field.of.view.ultrawide" : "field.of.view.wide")
-								.imageScale(.small)
+				VStack(alignment: .leading, spacing: 6) {
+					HStack(spacing: 16) {
+						FrontCameraDrawing(device: device, camera: camera)
+						VStack(alignment: .leading, spacing: 2) {
+							Text(cameras.count > 1 ? camera.name : "Front Camera")
+								.font(.caption)
 								.foregroundStyle(.secondary)
-							Text(device.cameraLabel(for: camera))
-								.font(.subheadline.weight(.medium))
+							LensTitle(device: device, camera: camera)
 						}
+						Spacer(minLength: 0)
 					}
-					Spacer(minLength: 0)
+					LensRows(device: device, camera: camera)
 				}
 			}
 		}

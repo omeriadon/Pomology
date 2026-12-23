@@ -153,7 +153,7 @@
 		}
 	}
 
-	/// Shows one representative device for every distinct camera layout (rear + front) across iPhone and iPad.
+	/// Shows one representative device for every distinct camera layout, with each lens's details.
 	struct CameraVisualisersDebugView: View {
 		@Environment(\.catalogue) private var catalogue
 
@@ -188,6 +188,10 @@
 			add("iPad Air", ipads.first { $0.line == "air" })
 			add("iPad", ipads.first { $0.line == "standard" })
 			add("iPad mini", ipads.first { $0.line == "mini" })
+			add("iPad, ultra-wide front camera", ipads.first { $0.frontCameras.contains { ($0.specs["fieldOfView"]?.value.number ?? 0) >= 100 } })
+
+			add("Mac, front camera only", catalogue.devices(in: .mac).first { !$0.cameras.isEmpty })
+			add("iPod touch", catalogue.devices(in: .ipod).first { !$0.cameras.isEmpty })
 
 			return result
 		}
