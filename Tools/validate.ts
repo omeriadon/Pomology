@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "service", "translation"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "translation"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "service", "translation"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "translation"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -80,6 +80,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		// Wallpaper collections have no sources, so checkWallpapers covers them.
 		if (f.kind === "wallpaperCollection") continue;
+
+		// Environments have no specs, so checkEnvironments covers them.
+		if (f.kind === "environmentCollection") continue;
 
 		// Leadership rosters link directly to apple.com/leadership profiles, so checkLeadership covers them.
 		if (f.kind === "leadership") continue;
@@ -242,6 +245,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkGlossary(entries, errors);
 	checkWordOfTheDay(entries, errors, warnings);
 	checkWallpapers(entries, byID, errors);
+	checkEnvironments(entries, byID, errors);
 	checkLeadership(entries, byID, errors);
 	checkServices(entries, errors);
 	const unknown = unknowns(files);
@@ -895,6 +899,23 @@ function checkWallpapers(entries: [string, Json][], byID: Map<string, Json>, err
 				if (seenAssets.has(a)) errors.push(`${path}: wallpaper asset "${a}" is duplicated (also used by ${seenAssets.get(a)})`);
 				seenAssets.set(a, `${path} (${w.id})`);
 			}
+		}
+	}
+}
+
+/** Every environment arrived with a real visionOS, cites a source, and has its pictures. A panorama says how far it reaches and who recorded it. */
+function checkEnvironments(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seen = new Set<string>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "environmentCollection") continue;
+		for (const e of f.environments) {
+			const where = `${path} (${e.id})`;
+			if (seen.has(e.id)) errors.push(`${where}: this id is used twice`);
+			seen.add(e.id);
+			if (byID.get(e.system)?.platform !== "visionOS") errors.push(`${where}: "${e.system}" isn't a visionOS version`);
+			for (const x of e.evidence) if (!f.sources[x.source]) errors.push(`${where}: no source called "${x.source}"`);
+			checkAssets(where, [e.preview, e.day?.asset, e.night?.asset].filter(Boolean), errors);
+			if (e.kind === "landscape" && !e.day && !e.night) errors.push(`${where}: a landscape needs a day or night scene`);
 		}
 	}
 }

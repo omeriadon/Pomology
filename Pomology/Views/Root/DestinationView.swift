@@ -40,6 +40,8 @@ struct DestinationView: View {
 				serviceView(id)
 			case .wallpapers:
 				WallpapersView()
+			case .environments:
+				EnvironmentsView()
 			case .search:
 				SearchView()
 			case .utilities:

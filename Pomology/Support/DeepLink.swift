@@ -13,7 +13,7 @@ import SwiftUI
 /// - `pomology://events`, `pomology://event/<id>`, `pomology://betas` and `pomology://beta/<id>` open those pages.
 /// - `pomology://glossary` and `pomology://glossary/<id>` open the glossary and one of its terms.
 /// - `pomology://services` and `pomology://services/<id>` open the subscriptions and one of them.
-/// - `pomology://wallpapers`, `pomology://utilities` and `pomology://utility/<kind>` open those pages. `pomology://identify` opens Identify.
+/// - `pomology://wallpapers`, `pomology://environments`, `pomology://utilities` and `pomology://utility/<kind>` open those pages. `pomology://identify` opens Identify.
 nonisolated enum DeepLink: Equatable {
 	/// Search with nothing typed, which shows the hub.
 	case home
@@ -40,6 +40,7 @@ nonisolated enum DeepLink: Equatable {
 	case services
 	case service(String)
 	case wallpapers
+	case environments
 	case utilities
 	case utility(UtilityKind)
 
@@ -75,6 +76,7 @@ nonisolated enum DeepLink: Equatable {
 			case ("services", nil): self = .services
 			case let ("services", id?): self = .service(id)
 			case ("wallpapers", _): self = .wallpapers
+			case ("environments", _): self = .environments
 			case ("utilities", _): self = .utilities
 			case ("identify", _): self = .utility(.identify)
 			case let ("utility", id?):
@@ -108,6 +110,7 @@ nonisolated enum DeepLink: Equatable {
 			case .services: ("services", [])
 			case let .service(id): ("services", [id])
 			case .wallpapers: ("wallpapers", [])
+			case .environments: ("environments", [])
 			case .utilities: ("utilities", [])
 			case let .utility(kind): ("utility", [kind.rawValue])
 		}
@@ -214,6 +217,8 @@ extension Browser {
 				}
 			case .wallpapers:
 				reveal(.wallpapers)
+			case .environments:
+				reveal(.environments)
 			case .utilities:
 				reveal(.utilities)
 			case let .utility(kind):

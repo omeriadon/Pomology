@@ -204,6 +204,7 @@ struct AppCommands: Commands {
 			go("Apple Leadership", Image(systemName: "person.3"), to: .leadership)
 			go("Services", Image(systemName: AppTab.servicesSymbol), to: .services)
 			go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
+			go("Environments", Image(systemName: AppTab.environmentsSymbol), to: .environments)
 			Menu("Utilities", systemImage: "wrench.and.screwdriver") {
 				ForEach(UtilityKind.allCases) { kind in
 					Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }

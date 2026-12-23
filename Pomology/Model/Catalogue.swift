@@ -58,6 +58,8 @@ final nonisolated class Catalogue: Sendable {
 	let wallpaperCollections: [WallpaperCollection]
 	/// All unique wallpapers across every collection.
 	let wallpapers: [Wallpaper]
+	/// The Environments built into visionOS, newest landscapes first.
+	let environments: [VisionEnvironment]
 	/// Apple's executive team and Board of Directors, in display order.
 	let leaders: [Leader]
 	/// Apple's subscriptions, by category and then their order in it.
@@ -134,6 +136,7 @@ final nonisolated class Catalogue: Sendable {
 			(groupOrder.firstIndex(of: $0.group) ?? 0) < (groupOrder.firstIndex(of: $1.group) ?? 0)
 		}
 		wallpapers = wallpaperCollections.flatMap(\.wallpapers)
+		environments = contents.environments
 		wallpapersByID = Dictionary(uniqueKeysWithValues: wallpapers.map { ($0.id, $0) })
 		var byDevice: [String: [Wallpaper]] = [:]
 		var bySystem: [String: [Wallpaper]] = [:]

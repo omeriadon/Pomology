@@ -17,6 +17,7 @@ nonisolated struct CatalogueContents {
 	var glossary: [GlossaryPage] = []
 	var wordOfTheDay: WordOfTheDay?
 	var wallpaperCollections: [WallpaperCollection] = []
+	var environments: [VisionEnvironment] = []
 	var leadership: [LeadershipRoster] = []
 	var services: [Service] = []
 	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
@@ -40,6 +41,7 @@ nonisolated struct CatalogueContents {
 					case let .glossary(page): glossary.append(page)
 					case let .wordOfTheDay(list): wordOfTheDay = list
 					case let .wallpaperCollection(collection): wallpaperCollections.append(collection)
+					case let .environmentCollection(collection): environments += collection.environments
 					case let .leadership(roster): leadership.append(roster)
 					case let .service(service): services.append(service)
 					case .other: unknown.append(file)

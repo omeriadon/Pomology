@@ -28,6 +28,8 @@ struct MoreView: View {
 					.pickable(Route.services)
 				Label("Wallpapers", systemImage: "photo.on.rectangle.angled")
 					.pickable(Route.wallpapers)
+				Label("Environments", systemImage: AppTab.environmentsSymbol)
+					.pickable(Route.environments)
 				Label("Utilities", systemImage: "wrench.and.screwdriver")
 					.pickable(Route.utilities)
 			}

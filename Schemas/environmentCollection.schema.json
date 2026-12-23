@@ -1,0 +1,148 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "environmentCollection.schema.json",
+	"title": "visionOS Environments",
+	"description": "The Environments built into visionOS, in the order the app shows them.",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"minLength": 1
+		},
+		"kind": {
+			"const": "environmentCollection"
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^environments-[a-z0-9-]+$"
+		},
+		"environments": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"kind": {
+						"enum": [
+							"landscape",
+							"light"
+						],
+						"description": "A light only tints the room, so it has no scenes."
+					},
+					"place": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Where it is, such as Oregon."
+					},
+					"summary": {
+						"type": "string",
+						"minLength": 1
+					},
+					"system": {
+						"type": "string",
+						"pattern": "^visionos-[0-9]+$",
+						"description": "The visionOS version it arrived with."
+					},
+					"preview": {
+						"type": "string",
+						"pattern": "^Environments/",
+						"description": "The picture in the grid."
+					},
+					"day": {
+						"$ref": "#/$defs/scene"
+					},
+					"night": {
+						"$ref": "#/$defs/scene"
+					},
+					"evidence": {
+						"$ref": "common.schema.json#/$defs/evidence"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"kind",
+					"summary",
+					"system",
+					"preview",
+					"evidence"
+				],
+				"additionalProperties": false
+			}
+		},
+		"sources": {
+			"$ref": "common.schema.json#/$defs/sources"
+		}
+	},
+	"required": [
+		"kind",
+		"id",
+		"environments",
+		"sources"
+	],
+	"additionalProperties": false,
+	"$defs": {
+		"scene": {
+			"type": "object",
+			"properties": {
+				"asset": {
+					"type": "string",
+					"pattern": "^Environments/",
+					"description": "The asset name of the picture in Assets/Photos."
+				},
+				"up": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"maximum": 90,
+					"description": "For a panorama, how many degrees above the horizon its top edge is. It goes all the way around, in equirectangular projection. Left out of a still."
+				},
+				"down": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"maximum": 90,
+					"description": "The same for its bottom edge, below the horizon."
+				},
+				"credit": {
+					"type": "object",
+					"properties": {
+						"name": {
+							"type": "string",
+							"minLength": 1
+						},
+						"url": {
+							"type": "string",
+							"pattern": "^https://"
+						}
+					},
+					"required": [
+						"name",
+						"url"
+					],
+					"additionalProperties": false,
+					"description": "Whoever recorded it, when it isn't Apple's own picture."
+				}
+			},
+			"required": [
+				"asset"
+			],
+			"additionalProperties": false,
+			"dependentRequired": {
+				"up": [
+					"down",
+					"credit"
+				],
+				"down": [
+					"up"
+				]
+			}
+		}
+	}
+}

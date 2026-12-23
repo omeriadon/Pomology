@@ -78,6 +78,8 @@ COLLECTIONS = [
 	 "data": ["Systems", "Betas"], "photos": ["Systems"]},
 	{"id": "legacy", "title": "Legacy", "group": "Primary", "symbol": "macintosh.classic",
 	 "data": ["Parts/Legacy"], "photos": ["Devices/Legacy"]},
+	{"id": "environments", "title": "visionOS Environments", "group": "More", "symbol": "mountain.2",
+	 "data": ["Environments"], "photos": ["Environments"]},
 	{"id": "models", "title": "3D Models", "group": "More", "symbol": "spatial",
 	 "data": [], "photos": [], "models": ["Devices"]},
 	{"id": "wallpapers-iphone", "title": "iPhone Wallpapers", "group": "Wallpapers", "symbol": "iphone.gen3",

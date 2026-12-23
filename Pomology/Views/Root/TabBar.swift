@@ -28,6 +28,7 @@ extension AppTab {
 			case .leadership: String(localized: "Apple Leadership")
 			case .services: String(localized: "Services")
 			case .wallpapers: String(localized: "Wallpapers")
+			case .environments: String(localized: "Environments")
 			case .utilities: String(localized: "Utilities")
 			case .search: String(localized: "Search")
 		}
@@ -37,6 +38,9 @@ extension AppTab {
 	static let eventsSymbol = "apple.logo.tvscreen"
 
 	static let betasSymbol = "testtube.2"
+
+	/// `Tools/publish_remote.py` names it too, for the download.
+	static let environmentsSymbol = "mountain.2"
 
 	/// Temporary, until one is picked. `Tools/publish_remote.py` names it too, for the services collection.
 	static let servicesSymbol = "circle.dashed"
@@ -56,6 +60,7 @@ extension AppTab {
 			case .leadership: "person.3"
 			case .services: Self.servicesSymbol
 			case .wallpapers: "photo.on.rectangle.angled"
+			case .environments: Self.environmentsSymbol
 			case .utilities: "wrench.and.screwdriver"
 			case .search: "house"
 		}
@@ -114,7 +119,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .betas, .glossary, .leadership, .services, .wallpapers, .utilities]),
+			TabSection(title: "More", tabs: [.events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .utilities]),
 			// Settings and About sit in a section of their own, with no title.
 			TabSection(title: "", tabs: [.settings, .about]),
 		]
@@ -157,6 +162,7 @@ struct TabScreen: View {
 			case .leadership: LeadershipView()
 			case .services: ServicesView()
 			case .wallpapers: WallpapersView()
+			case .environments: EnvironmentsView()
 			case .utilities: UtilitiesView()
 			case .search: SearchView()
 		}

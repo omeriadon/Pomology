@@ -30,7 +30,7 @@ struct ContentColumn: View {
 				CollectionView(selection: $browser.detailSelection)
 					.toolbarTitleView(section.title)
 					.holdsToolbarSection()
-			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .search:
+			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .search:
 				// Folded away: these pages fill the window.
 				Color.clear
 			case .more:

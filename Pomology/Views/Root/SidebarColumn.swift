@@ -92,6 +92,7 @@ private struct SidebarMoreSection: View {
 				SidebarItem(title: "Apple Leadership", destination: .leadership) { Image(systemName: "person.3") }
 				SidebarItem(title: "Services", destination: .services) { Image(systemName: AppTab.servicesSymbol) }
 				SidebarItem(title: "Wallpapers", destination: .wallpapers) { Image(systemName: "photo.on.rectangle.angled") }
+				SidebarItem(title: "Environments", destination: .environments) { Image(systemName: AppTab.environmentsSymbol) }
 				// Utilities live in a window of their own, not in this one.
 				Button {
 					openWindow(id: "utilities")
