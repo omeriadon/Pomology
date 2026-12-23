@@ -20,15 +20,15 @@ nonisolated struct DiagramCallout: Identifiable {
 }
 
 /// A drawing with labels on each side. Lines run straight out from the part before they turn, so they never cut across the device.
-struct CalloutDiagram<Parts: View>: View {
+struct CalloutDiagram<Label: View>: View {
 	let art: DiagramArt
 	let callouts: [DiagramCallout]
 	var showsDiagonal = true
 	var fade: DiagramFade?
 	/// Between the drawing and its labels, where the lines turn.
 	var gap: CGFloat = 26
-	/// Views over the drawing, such as parts that can be tapped, in its own coordinates.
-	@ViewBuilder var parts: Parts
+	/// Wraps a callout's label, such as to make it open something.
+	@ViewBuilder let label: (DiagramCallout, DiagramCalloutLabel) -> Label
 	/// How far the lines run before turning, so they clear buttons and camera bumps.
 	private var stub: CGFloat { 7 }
 
@@ -36,10 +36,9 @@ struct CalloutDiagram<Parts: View>: View {
 		CalloutLayout(artSize: art.size, callouts: callouts, gap: gap) {
 			DiagramArtView(art: art, showsDiagonal: showsDiagonal)
 				.modifier(FadeModifier(fade: fade))
-				.overlay(alignment: .topLeading) { parts }
 				.anchorPreference(key: DiagramFrames.self, value: .bounds) { [DiagramFrames.art: $0] }
 			ForEach(callouts) { callout in
-				DiagramCalloutLabel(title: callout.title, detail: callout.detail, symbols: callout.symbols, side: callout.side)
+				label(callout, DiagramCalloutLabel(title: callout.title, detail: callout.detail, symbols: callout.symbols, side: callout.side))
 					.anchorPreference(key: DiagramFrames.self, value: .bounds) { [callout.id: $0] }
 			}
 		}
@@ -121,9 +120,9 @@ struct CalloutDiagram<Parts: View>: View {
 	}
 }
 
-extension CalloutDiagram where Parts == EmptyView {
+extension CalloutDiagram where Label == DiagramCalloutLabel {
 	init(art: DiagramArt, callouts: [DiagramCallout], showsDiagonal: Bool = true, fade: DiagramFade? = nil, gap: CGFloat = 26) {
-		self.init(art: art, callouts: callouts, showsDiagonal: showsDiagonal, fade: fade, gap: gap) { EmptyView() }
+		self.init(art: art, callouts: callouts, showsDiagonal: showsDiagonal, fade: fade, gap: gap) { $1 }
 	}
 }
 

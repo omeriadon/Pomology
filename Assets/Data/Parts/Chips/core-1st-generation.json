@@ -7,6 +7,12 @@
 	"predecessor": "core-2-duo",
 	"summary": "Intel's first-gen Core processors.",
 	"sources": {
+		"everymac-macbook-pro-15-inch-mid-2010": {
+			"title": "MacBook Pro (15-inch, Mid 2010) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.4-aluminum-15-mid-2010-unibody-specs.html",
+			"checked": "2026-12-23"
+		},
 		"apple-macbook-pro-15-inch-mid-2010": {
 			"title": "MacBook Pro (15-inch, Mid 2010) - Tech Specs",
 			"publisher": "Apple",
@@ -69,8 +75,13 @@
 					]
 				},
 				"turboSpeed": {
-					"value": null,
-					"note": "Intel supports Turbo Boost on this processor, but Apple gives no Turbo Boost speed for it."
+					"value": 2.93,
+					"evidence": [
+						{
+							"source": "everymac-macbook-pro-15-inch-mid-2010",
+							"quote": "up to 2.93 GHz for this model"
+						}
+					]
 				},
 				"process": {
 					"value": "32 nm",
