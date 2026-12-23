@@ -6,6 +6,12 @@
 	"name": "Intel Xeon (Nehalem and Westmere)",
 	"summary": "Intel's Xeon 3500, 5500, 3600 and 5600 series, with the Nehalem microarchitecture and its Westmere die shrink, used in the Mac Pro from 2009 to 2012.",
 	"sources": {
+		"everymac-mac-pro-early-2009": {
+			"title": "Mac Pro (Early 2009) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-quad-core-2.66-early-2009-nehalem-specs.html",
+			"checked": "2026-12-23"
+		},
 		"apple-mac-pro-2009": {
 			"title": "Mac Pro (Early 2009) - Technical Specifications",
 			"publisher": "Apple",
@@ -62,8 +68,13 @@
 					]
 				},
 				"turboSpeed": {
-					"value": null,
-					"note": "Apple only gives a Turbo Boost ceiling for the fastest Mac Pro processors of 2009, not this one."
+					"value": 2.93,
+					"evidence": [
+						{
+							"source": "everymac-mac-pro-early-2009",
+							"quote": "Turbo Boost: 2.93 GHz"
+						}
+					]
 				},
 				"process": {
 					"value": "45 nm",
