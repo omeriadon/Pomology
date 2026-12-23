@@ -190,6 +190,7 @@ private extension AboutView {
 		CitedSource("VibeView", "https://vibeview.io"),
 		CitedSource("WhistleOut", "https://www.whistleout.com.au"),
 		CitedSource("WikiChip", "https://en.wikichip.org"),
+		CitedSource("apple-history.com", "https://apple-history.com"),
 		CitedSource("Wikimedia Commons", "https://commons.wikimedia.org"),
 		CitedSource("Wikipedia", "https://en.wikipedia.org"),
 		CitedSource("Your Mac Tech", "https://yourmactech.com.au"),
