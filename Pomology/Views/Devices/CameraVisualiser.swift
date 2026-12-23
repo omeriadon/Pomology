@@ -99,7 +99,7 @@ private struct LensButton<Tag: View>: View {
 				.accessibilityHidden(true)
 				.onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
 				.overlay {
-					LiftCard(isPlainAtRest: true) {
+					LiftCard(hasGlass: false) {
 						tag
 							.frame(width: size?.width, height: size?.height)
 							.contentShape(Rectangle().inset(by: -4))
