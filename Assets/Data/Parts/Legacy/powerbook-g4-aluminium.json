@@ -1,0 +1,166 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powerbook-g4-aluminium",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "PowerBook G4 (Aluminium)",
+	"summary": "The aluminium PowerBook, made with 12-inch, 15-inch and 17-inch screens from 2003 to 2006.",
+	"sources": {
+		"wikipedia": {
+			"title": "PowerBook G4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/PowerBook_G4",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "PowerBook G4 (Aluminium) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerBook6%2C1.json",
+			"checked": "2026-12-23"
+		},
+		"everymac": {
+			"title": "Apple PowerBook G4 867 12-Inch Specs",
+			"publisher": "EveryMac.com",
+			"url": "https://everymac.com/systems/apple/powerbook_g4/specs/powerbook_g4_867_12.html",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2003-01-07",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2003-01-07\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1010"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1010\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2006-05-16",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "May 16, 2006"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1799
+				},
+				"evidence": [
+					{
+						"source": "everymac",
+						"quote": "US$1799"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 2100,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "4.6 lbs (2.1 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 30,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "3.0 x 27.7 x 21.9 cm"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 277,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "3.0 x 27.7 x 21.9 cm"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 219,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "3.0 x 27.7 x 21.9 cm"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, 867 MHz to 1.67 GHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.67 GHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "256 MB or 512 MB at launch",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "256 MB (two 128 MB)"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "40 GB to 120 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "120 GB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "12.1, 15.2 or 17 inches",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1440×900 TFT LCD"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS X 10.2 Jaguar",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Jaguar"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerBook G4 (Aluminium)/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

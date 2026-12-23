@@ -1,0 +1,170 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "ibook-g4",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "iBook G4",
+	"summary": "The white iBook with a G4 processor, made in 12-inch and 14-inch sizes until the MacBook replaced it.",
+	"sources": {
+		"wikipedia": {
+			"title": "IBook",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IBook",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "iBook G4 (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerBook6%2C3-12-inch-800MHz.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2003-10-22",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2003-10-22\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1054",
+				"A1055"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1054\""
+				},
+				{
+					"source": "appledb",
+					"quote": "\"A1055\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2006-05-16",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "May 16, 2006"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 2200,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4.9 lbs / 2.2 kg"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 34,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3.4 x 28.4 x 23.1 cm"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 284,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3.4 x 28.4 x 23.1 cm"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 231,
+			"note": "12-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3.4 x 28.4 x 23.1 cm"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, 800 MHz to 1.42 GHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.42 GHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "256 MB at launch",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "256 MB of 266 MHz PC2100 DDR SDRAM"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "30 GB to 60 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "4200-rpm Ultra/ATA 100"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "12.1-inch or 14.1-inch, 1024 × 768",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1024×768 pixel resolution"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Two USB 2",
+				"FireWire 400",
+				"Ethernet",
+				"Modem",
+				"Audio out",
+				"Mini-VGA"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2x USB 2.0"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1x FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS X 10.3 Panther",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Panther"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/iBook G4/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}
