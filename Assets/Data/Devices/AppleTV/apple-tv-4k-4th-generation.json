@@ -42,6 +42,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-tv/apple-tv-4k",
 			"checked": "2026-12-18"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -97,6 +103,25 @@
 				{
 					"source": "apple-buy-tv",
 					"quote": "Apple TV 4K (4th generation) brings the best of TV"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "tvOS 27",
+			"note": "tvOS 27.2.1 came out the day it went on sale.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27.2.1 Apple TV 4K 2nd generation and later 13 Nov 2026"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 27",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
 				}
 			]
 		},
@@ -280,9 +305,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 22.38, "y": 14.57, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 46.62, "y": 13.64, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 69.46, "y": 14.57, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 22.38,
+			"y": 14.57,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 46.62,
+			"y": 13.64,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 69.46,
+			"y": 14.57,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

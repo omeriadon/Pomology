@@ -174,7 +174,7 @@ struct CompareDevicesIntent: AppIntent {
 @AppIntent(.tool)
 struct CheckOSSupportIntent: AppIntent {
 	static let title: LocalizedStringResource = "Check OS Support"
-	static let description = IntentDescription("Says whether an Apple device can run a version of iOS, iPadOS, macOS, watchOS or visionOS, using the version it launched with and the newest it runs.")
+	static let description = IntentDescription("Says whether an Apple device can run a version of iOS, iPadOS, macOS, watchOS, tvOS or visionOS, using the version it launched with and the newest it runs.")
 
 	@Parameter(title: "Device", description: "The Apple device to check, such as iPhone XR.", requestValueDialog: "Which device?")
 	var device: DeviceEntity

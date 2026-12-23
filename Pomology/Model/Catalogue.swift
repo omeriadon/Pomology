@@ -311,7 +311,7 @@ final nonisolated class Catalogue: Sendable {
 					return system.key.major < 13 || device.deviceCategory != .ipad
 				case .iPadOS:
 					return device.deviceCategory == .ipad
-				case .macOS, .watchOS, .visionOS:
+				case .macOS, .watchOS, .tvOS, .visionOS:
 					return true
 			}
 		}

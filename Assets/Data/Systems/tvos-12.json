@@ -1,0 +1,45 @@
+{
+	"$schema": "../../../Schemas/system.schema.json",
+	"kind": "system",
+	"id": "tvos-12",
+	"platform": "tvOS",
+	"version": 12,
+	"introduced": {
+		"value": "2018-06-05",
+		"note": "The date in Australia. The source gives the US date, 4 June 2018.",
+		"evidence": [
+			{
+				"source": "tvos-history",
+				"quote": "On June 4, 2018, at WWDC 2018, tvOS 12 was announced."
+			}
+		]
+	},
+	"released": {
+		"value": "2018-09-17",
+		"note": "US date, from Apple's list of security updates.",
+		"evidence": [
+			{
+				"source": "security",
+				"quote": "tvOS 12 Apple TV 4K and Apple TV (4th generation) 17 Sep 2018"
+			}
+		]
+	},
+	"icon": {
+		"value": null,
+		"note": "Neither Apple's developer site nor AppleDB has tvOS 12's own icon."
+	},
+	"sources": {
+		"tvos-history": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"security": {
+			"title": "Apple security updates (2018 to 2019)",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103179",
+			"checked": "2026-12-23"
+		}
+	}
+}

@@ -7,7 +7,7 @@ import Foundation
 nonisolated enum RemoteCatalogue {
 	/// The data this build understands. Bump it, here only, when a data change would make older builds misread files,
 	/// such as a new case in an enum. Older builds then keep the data they have and ask to be updated.
-	static let schema = 2
+	static let schema = 3
 	/// The manifest's own layout. Older builds ignore a manifest newer than this.
 	static let format = 2
 

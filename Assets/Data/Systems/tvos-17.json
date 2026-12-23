@@ -1,0 +1,49 @@
+{
+	"$schema": "../../../Schemas/system.schema.json",
+	"kind": "system",
+	"id": "tvos-17",
+	"platform": "tvOS",
+	"version": 17,
+	"introduced": {
+		"value": "2023-06-06",
+		"note": "The date in Australia. The source gives the US date, 5 June 2023.",
+		"evidence": [
+			{
+				"source": "announcement",
+				"quote": "05 June 2023"
+			},
+			{
+				"source": "announcement",
+				"quote": "watchOS 10, tvOS 17, and AirPods"
+			}
+		]
+	},
+	"released": {
+		"value": "2023-09-18",
+		"note": "US date, from Apple's list of security updates.",
+		"evidence": [
+			{
+				"source": "security",
+				"quote": "tvOS 17 Apple TV HD and Apple TV 4K (all models) 18 Sep 2023"
+			}
+		]
+	},
+	"icon": {
+		"asset": "Systems/tvos-17",
+		"note": "AppleDB's copy of Apple's icon."
+	},
+	"sources": {
+		"announcement": {
+			"title": "WWDC23 highlights",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/wwdc23-highlights/",
+			"checked": "2026-12-23"
+		},
+		"security": {
+			"title": "Apple security updates (2022 to 2023)",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121012",
+			"checked": "2026-12-23"
+		}
+	}
+}

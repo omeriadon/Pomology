@@ -729,7 +729,9 @@
 		},
 		{
 			"key": "refreshRate",
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod"
+			],
 			"label": "Max Refresh Rate",
 			"type": "number",
 			"scope": "screen",
@@ -1055,7 +1057,9 @@
 		},
 		{
 			"key": "ram",
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod"
+			],
 			"label": "Memory",
 			"type": "number",
 			"scope": "device",
@@ -2162,7 +2166,9 @@
 		{
 			"key": "videoPlayback",
 			"optional": true,
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod"
+			],
 			"label": "Video Playback",
 			"type": "number",
 			"scope": "device",
@@ -2919,7 +2925,9 @@
 		},
 		{
 			"key": "wifi",
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod"
+			],
 			"label": "Wi-Fi",
 			"type": "choice",
 			"scope": "device",
@@ -3431,7 +3439,10 @@
 		},
 		{
 			"key": "launchOS",
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod",
+				"appletv"
+			],
 			"label": "Launched With",
 			"type": "text",
 			"scope": "device",
@@ -3443,13 +3454,17 @@
 				"mac",
 				"watch",
 				"vision",
+				"appletv",
 				"ipod"
 			],
-			"help": "The version it shipped with, such as iOS 26, iOS 27.1, iPadOS 26, macOS 10.15, watchOS 26 or visionOS 26: the one released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version."
+			"help": "The version it shipped with, such as iOS 26, iOS 27.1, iPadOS 26, macOS 10.15, watchOS 26, tvOS 26 or visionOS 26: the one released the same day as the device, or the last one before it. iPads from before iPadOS 13 give the iOS version. Apple TVs from before tvOS leave it out."
 		},
 		{
 			"key": "latestOS",
-			"ipodOptional": true,
+			"optionalFor": [
+				"ipod",
+				"appletv"
+			],
 			"label": "Latest Supported OS",
 			"type": "text",
 			"scope": "device",
@@ -3461,9 +3476,10 @@
 				"mac",
 				"watch",
 				"vision",
+				"appletv",
 				"ipod"
 			],
-			"help": "Major version only, such as iOS 27, iPadOS 27, watchOS 27 or visionOS 27."
+			"help": "Major version only, such as iOS 27, iPadOS 27, watchOS 27, tvOS 27 or visionOS 27."
 		},
 		{
 			"key": "modelIdentifier",

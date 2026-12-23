@@ -141,7 +141,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (scopes.includes(p.scope) && !p.optional && !(f.category === "ipod" && p.ipodOptional) && !doesNotApply(p) && !(p.key in specs)) {
+				if (scopes.includes(p.scope) && !p.optional && !p.optionalFor?.includes(f.category) && !doesNotApply(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing.${p.nullable ? " Use null with a note if it's unknown" : ""}`);
 				}
 			}
@@ -709,7 +709,7 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 }
 
 /** The platforms the catalogue has operating systems for. A beta timeline on one of them belongs to its system. */
-const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS"];
+const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "tvOS", "visionOS"];
 
 /** Each part on a device's diagrams has a listed source, is there once, and fits on the face it's on. */
 function checkLayout(path: string, f: Json, isLaptop: boolean, errors: string[]) {

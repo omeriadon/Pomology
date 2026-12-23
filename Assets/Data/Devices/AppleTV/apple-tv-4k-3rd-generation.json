@@ -42,6 +42,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-13"
+		},
+		"wikipedia-tvos": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -87,6 +99,24 @@
 				{
 					"source": "apple-announcement",
 					"quote": "availability beginning Friday, 4 November"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "tvOS 16",
+			"evidence": [
+				{
+					"source": "wikipedia-tvos",
+					"quote": "tvOS 16.0 (20J8378) was shipped preinstalled on some launch Apple TV 4K (3rd generation) devices"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 27",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
 				}
 			]
 		},
@@ -301,9 +331,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 22.32, "y": 14.57, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 46.5, "y": 13.64, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 69.28, "y": 14.57, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 22.32,
+			"y": 14.57,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 46.5,
+			"y": 13.64,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 69.28,
+			"y": 14.57,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

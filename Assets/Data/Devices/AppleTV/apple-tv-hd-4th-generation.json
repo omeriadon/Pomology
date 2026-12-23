@@ -48,6 +48,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-17"
+		},
+		"wikipedia-tvos": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -87,6 +99,29 @@
 				{
 					"source": "wikipedia",
 					"quote": "October 30, 2015"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "tvOS 9",
+			"evidence": [
+				{
+					"source": "wikipedia-tvos",
+					"quote": "On October 30, 2015, the fourth-generation Apple TV was released and shipped with tvOS 9.0."
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 26",
+			"note": "Apple's tvOS 27 doesn't support it.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 26.6 Apple TV HD and Apple TV 4K (all models)"
+				},
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
 				}
 			]
 		},
@@ -294,10 +329,46 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 25.97, "y": 23.1, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 49, "y": 23.1, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true },
-		{ "part": "service-port", "face": "back", "x": 49, "y": 28.7, "width": 8.6, "height": 2.8, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 71.25, "y": 20.65, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 25.97,
+			"y": 23.1,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 49,
+			"y": 23.1,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "service-port",
+			"face": "back",
+			"x": 49,
+			"y": 28.7,
+			"width": 8.6,
+			"height": 2.8,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 71.25,
+			"y": 20.65,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -184,6 +184,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `maxResolution`, `hdrFormats` and `hdmiVersion` describe the video output, and `remote` names the Siri Remote in the box.
 - `storage`, `ethernet`, `thread`, `wifi` and `microphones` work as on other devices. `dolbyAtmos` says whether Apple lists Dolby Atmos.
 - Apple sold the 3rd generation with two storage sizes, where only the larger one has Ethernet. Use one file and explain which is which in `note`.
+- `launchOS` and `latestOS` are for models that run tvOS, from Apple TV HD on. Leave both out on the 1st, 2nd and 3rd generation, which run Apple TV Software.
 - An Apple TV with no built-in microphone leaves `microphones` unknown, because the property is a count and `0` needs `allowNone`.
 
 ## AirTags
@@ -231,7 +232,7 @@ Apple Vision Pro devices have `"category": "vision"` and follow `Schemas/vision.
 - `straps` lists every Apple head strap that Apple says fits this device. They are names, not parts, because Apple sells them without a photo the catalogue can copy.
 - Apple publishes no dimensions, so `height`, `width` and `depth` come from Adon, confirmed in `note`. `weight` is the low end of Apple's range, with the rest in `note`.
 - The display has no brightness setting of its own, so `brightnessMinimum` is unknown even though the display has a known range.
-- Apple lists visionOS without a major version, and the catalogue has no visionOS files, so leave `launchOS` and `latestOS` out.
+- `launchOS` and `latestOS` name a visionOS version, such as `visionOS 26`, which has its own file in `Assets/Data/Systems`.
 
 ## Apple Watches
 
@@ -458,7 +459,7 @@ Each update of each platform is one file in `Assets/Data/Betas/`, checked agains
 - Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. Apart from HomePod and HomeView, an update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
 - AppleDB (`https://api.appledb.dev/ios/<osStr>;<build>.json`, publisher `AppleDB`) is trusted for a build Apple has no page for, with the date from Apple's security releases page where it lists one. Where the same version has another build only for particular hardware, the timelines list the main one, except HomePod Software.
 - A point release's `note` starts with its version, such as `27.2.1.`.
-- iOS, iPadOS, macOS, watchOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
+- iOS, iPadOS, macOS, watchOS, tvOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Lifecycle status
 

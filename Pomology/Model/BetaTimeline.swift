@@ -3,7 +3,7 @@ import Foundation
 /// Every beta, release candidate and release of one update of one platform, such as iOS 27.4, from `Data/Betas`.
 /// Each platform has its own timeline, even when Apple ships the same build to several.
 nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
-	/// In the order they're listed. tvOS, HomePod and HomeView have betas, but no systems in the catalogue yet.
+	/// In the order they're listed. HomePod and HomeView have betas, but no systems in the catalogue.
 	enum Platform: String, Decodable, CaseIterable, Identifiable, Sendable {
 		case iOS, iPadOS, macOS, watchOS, tvOS, visionOS
 		case homePod = "HomePod Software"
