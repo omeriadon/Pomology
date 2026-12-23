@@ -283,7 +283,7 @@ private struct SpecRequirementRow: View {
 					Text("Any")
 						.tag("")
 					ForEach(choices, id: \.self) { choice in
-						Text(choice)
+						Text(CatalogueTranslation.text(choice))
 							.tag(choice)
 					}
 				}

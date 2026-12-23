@@ -167,17 +167,17 @@ struct DeviceConnectivityFeatures: View {
 					title: "Infrared",
 					symbol: .system("dot.radiowaves.forward"),
 					isAvailable: true,
-					accessibilityValue: connection
+					accessibilityValue: CatalogueTranslation.text(connection)
 				))
 			} else {
-				let title = connection.replacing(" ", with: "\n")
+				let title = CatalogueTranslation.text(connection).replacing(" ", with: "\n")
 				items.append(Feature(
 					id: "accessoryConnection",
 					keys: ["accessoryConnection"],
 					title: title,
 					symbol: .custom("bluetooth"),
 					isAvailable: true,
-					accessibilityValue: connection
+					accessibilityValue: CatalogueTranslation.text(connection)
 				))
 			}
 		}
@@ -189,7 +189,7 @@ struct DeviceConnectivityFeatures: View {
 				title: "Bluetooth",
 				symbol: .custom("bluetooth"),
 				isAvailable: true,
-				accessibilityValue: bluetooth
+				accessibilityValue: CatalogueTranslation.text(bluetooth)
 			))
 		}
 
@@ -223,7 +223,7 @@ struct DeviceConnectivityFeatures: View {
 		let title = if value == "Wi-Fi 802.11b/g" {
 			"Wi-Fi\n802.11b/g"
 		} else {
-			value ?? "Wi-Fi"
+			value.map(CatalogueTranslation.text) ?? "Wi-Fi"
 		}
 		return Feature(
 			id: "wifi",
@@ -231,7 +231,7 @@ struct DeviceConnectivityFeatures: View {
 			title: title,
 			symbol: .system("wifi"),
 			isAvailable: value != nil,
-			accessibilityValue: value ?? "No"
+			accessibilityValue: value.map(CatalogueTranslation.text) ?? "No"
 		)
 	}
 
@@ -298,7 +298,7 @@ struct DeviceConnectivityFeatures: View {
 			title: title,
 			symbol: .system("cellularbars"),
 			isAvailable: isAvailable,
-			accessibilityValue: isAvailable ? value : "No"
+			accessibilityValue: isAvailable ? value.map(CatalogueTranslation.text) : "No"
 		)
 	}
 
@@ -306,14 +306,14 @@ struct DeviceConnectivityFeatures: View {
 		let sims = specs["sim"]?.value.strings ?? []
 		let isAvailable = !sims.isEmpty
 		let symbol: HardwareSymbol = sims == ["eSIM"] ? .system("esim") : .system("simcard")
-		let title = isAvailable ? sims.joined(separator: "\n") : "SIM"
+		let title = isAvailable ? sims.map(CatalogueTranslation.text).joined(separator: "\n") : "SIM"
 		return Feature(
 			id: "sim",
 			keys: ["sim"],
 			title: title,
 			symbol: symbol,
 			isAvailable: isAvailable,
-			accessibilityValue: isAvailable ? sims.joined(separator: ", ") : "No"
+			accessibilityValue: isAvailable ? sims.map(CatalogueTranslation.text).joined(separator: ", ") : "No"
 		)
 	}
 
@@ -331,7 +331,7 @@ struct DeviceConnectivityFeatures: View {
 			title: title,
 			symbol: .system("globe.asia.australia"),
 			isAvailable: isAvailable,
-			accessibilityValue: isAvailable ? value : "No"
+			accessibilityValue: isAvailable ? value.map(CatalogueTranslation.text) : "No"
 		)
 	}
 
@@ -357,10 +357,10 @@ struct DeviceConnectivityFeatures: View {
 		return Feature(
 			id: "port",
 			keys: ["port"],
-			title: value ?? "Port",
+			title: value.map(CatalogueTranslation.text) ?? "Port",
 			symbol: value.map { Device.portSymbol(for: $0) } ?? .system("cable.connector"),
 			isAvailable: value != nil,
-			accessibilityValue: value ?? "No"
+			accessibilityValue: value.map(CatalogueTranslation.text) ?? "No"
 		)
 	}
 
@@ -375,7 +375,7 @@ struct DeviceConnectivityFeatures: View {
 		}
 		let accessibility = if let count, count > 0 {
 			if let resolution {
-				"\(count), up to \(resolution)"
+				"\(count), up to \(CatalogueTranslation.text(resolution))"
 			} else {
 				"\(count)"
 			}
@@ -386,7 +386,7 @@ struct DeviceConnectivityFeatures: View {
 			id: "externalDisplays",
 			keys: ["externalDisplays", "externalDisplayMax"],
 			title: title,
-			detail: isAvailable ? resolution : nil,
+			detail: isAvailable ? resolution.map(CatalogueTranslation.text) : nil,
 			symbol: .system("display"),
 			isAvailable: isAvailable,
 			accessibilityValue: accessibility

@@ -487,3 +487,7 @@ When you finish, list:
 - any conflicts between sources
 - the values you're least sure about
 - anything the schema couldn't describe
+
+## Translations
+
+`Assets/Data/Translations/translation-fr.json` and `translation-it.json` hold the French and Italian for the catalogue text the app shows, keyed by the whole English string. When you add or reword shown text or a spec value, add its translations in the same change, or it appears in English. Wikipedia text and sources stay in English.

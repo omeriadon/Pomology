@@ -75,10 +75,10 @@ struct SpecFormatter {
 			case .boolean:
 				return [Piece(text: row.value.bool == true ? "Yes" : "No")]
 			case .text, .choice:
-				return [Piece(text: row.value.string ?? "—")]
+				return [Piece(text: row.value.string.map(CatalogueTranslation.text) ?? "—")]
 			case .texts, .choices:
 				let values = row.value.strings
-				return [Piece(text: values.isEmpty ? "None" : values.joined(separator: ", "))]
+				return [Piece(text: values.isEmpty ? "None" : values.map(CatalogueTranslation.text).joined(separator: ", "))]
 			case .date:
 				guard let date = Self.date(row.value.string) else { break }
 				return [Piece(text: date.formatted(Self.dateStyle))]

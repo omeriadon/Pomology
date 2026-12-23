@@ -53,7 +53,7 @@ MANIFEST_FORMAT = 2
 # folder always gets a home. Titles and symbols live here, so a new collection needs no app update.
 COLLECTIONS = [
 	{"id": "core", "title": "Catalogue basics", "group": "Required", "symbol": "square.stack.3d.up", "required": True,
-	 "data": ["properties.json"], "photos": []},
+	 "data": ["properties.json", "Translations"], "photos": []},
 	{"id": "glossary", "title": "Glossary", "group": "Required", "symbol": "character.book.closed", "required": True,
 	 "data": ["Glossary"], "photos": []},
 	{"id": "leadership", "title": "Apple Leadership", "group": "Required", "symbol": "person.3", "required": True,
