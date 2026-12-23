@@ -148,10 +148,10 @@ struct SpecRowView: View {
 				ForEach(links, id: \.route) { link in
 					RouteLink(route: link.route) {
 						HStack(spacing: link.chip == nil ? 4 : 8) {
-							Text(link.name)
 							if let chip = link.chip {
 								ChipBadge(name: chip)
 							}
+							Text(link.name)
 							Image(systemName: "chevron.right").imageScale(.small).foregroundStyle(.tertiary)
 						}
 					}
