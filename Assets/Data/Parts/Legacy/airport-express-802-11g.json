@@ -1,0 +1,78 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "airport-express-802-11g",
+	"type": "legacy",
+	"family": "AirPort",
+	"name": "AirPort Express 802.11g",
+	"summary": "A base station small enough to plug straight into a wall socket, with audio out for speakers.",
+	"sources": {
+		"wikipedia": {
+			"title": "AirPort",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPort",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "AirPort Express 802.11g (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/AirPort4%2C102.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2004-06-07",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2004-06-07\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1084",
+				"A1088"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1084\""
+				},
+				{
+					"source": "appledb",
+					"quote": "\"A1088\""
+				}
+			]
+		},
+		"routerWiFi": {
+			"value": "802.11g",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "802.11g"
+				}
+			]
+		},
+		"routerPorts": {
+			"value": [
+				"Ethernet",
+				"USB",
+				"Audio out"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "a single Ethernet port"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/AirPort Express 802.11g/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

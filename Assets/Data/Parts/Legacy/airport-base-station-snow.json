@@ -1,0 +1,64 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "airport-base-station-snow",
+	"type": "legacy",
+	"family": "AirPort",
+	"name": "AirPort Base Station (Snow)",
+	"summary": "The white version of the first base station, with a second Ethernet port.",
+	"sources": {
+		"wikipedia": {
+			"title": "AirPort",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPort",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "AirPort Base Station (Snow) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/AirPort%20Base%20Station%20%28Dual%20Ethernet%29.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2001-11-13",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2001-11-13\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M8440"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M8440\""
+				}
+			]
+		},
+		"routerPorts": {
+			"value": [
+				"Ethernet",
+				"Ethernet",
+				"Modem"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "a second Ethernet port"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/AirPort Base Station (Snow)/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}
