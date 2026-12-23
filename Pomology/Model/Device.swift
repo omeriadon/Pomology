@@ -179,6 +179,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case (.mac, "mac-mini"): "Mac mini"
 			case (.mac, "mac-studio"): "Mac Studio"
 			case (.mac, "mac-pro"): "Mac Pro"
+			case (.mac, "xserve"): "Xserve"
 			case (.watch, "series"): "Apple Watch Series"
 			case (.watch, "ultra"): "Apple Watch Ultra"
 			case (.watch, "se"): "Apple Watch SE"
@@ -209,7 +210,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 		switch self {
 			case .iphone: ["standard", "mini", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
 			case .ipad: ["pro", "air", "standard", "mini"]
-			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "macbook", "imac", "mac-mini", "mac-studio", "mac-pro"]
+			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "macbook", "imac", "mac-mini", "mac-studio", "mac-pro", "xserve"]
 			case .watch: ["series", "ultra", "se"]
 			case .vision: ["standard"]
 			case .airpods: ["standard", "pro", "max"]
@@ -289,6 +290,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("mac", "imac"): return "desktopcomputer"
 			case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
 			case ("mac", "mac-studio"): return "macstudio"
+			case ("mac", "xserve"): return "server.rack"
 			case ("mac", "mac-pro"):
 				if name.hasPrefix("Mac Pro (Rack") { return "macpro.gen3.server" }
 				switch year ?? 2019 {
