@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are. Each lens opens into its details.
+/// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are. Each camera's name opens into its details.
 struct DeviceCameraVisualiser: View {
 	@Environment(\.catalogue) private var catalogue
 	let device: Device
@@ -31,18 +31,12 @@ struct DeviceCameraVisualiser: View {
 			CalloutDiagram(
 				art: art, callouts: layout.items.compactMap { callout(for: $0, scale: scale) }, showsDiagonal: false,
 				fade: DiagramFade(trailing: isPad), gap: 22
-			) {
-				ZStack {
-					ForEach(layout.items) { item in
-						if let lens = item.kind.lens(in: device.rearCameras), hasDetails(lens) {
-							LensButton(device: device, camera: lens, radius: item.width * scale / 2) {
-								DiagramArtView(art: DeviceDrawing.lens(item, scale: scale), showsDiagonal: false)
-							}
-							.position(x: item.x * scale, y: item.y * scale)
-						}
-					}
+			) { callout, label in
+				if let item = layout.items.first(where: { callout.id == "\($0.id)" }), let lens = item.kind.lens(in: device.rearCameras), hasDetails(lens) {
+					LensButton(device: device, camera: lens) { label }
+				} else {
+					label
 				}
-				.frame(width: art.size.width, height: art.size.height)
 			}
 		}
 	}
@@ -88,33 +82,40 @@ private extension SpecGroup {
 	}
 }
 
-/// Part of a drawing that opens into a camera's details. On iPhone and iPad it lifts into the card with Portal, the way the
-/// status tag does. The Mac shows the card in a popover.
+/// A camera's name, which opens into its details. On iPhone and iPad it lifts into the card with Portal, the way the status
+/// tag does. The Mac shows the card in a popover.
 private struct LensButton<Tag: View>: View {
 	let device: Device
 	let camera: SpecGroup
-	let radius: CGFloat
 	@ViewBuilder let tag: Tag
 	@State private var isShowing = false
+	/// The size the page gives the name, so it keeps its line breaks when it lifts.
+	@State private var size: CGSize?
 
 	var body: some View {
 		#if canImport(UIKit)
-			LiftCard(tagRadius: radius, isHiddenAtRest: true, tagLabel: device.cameraLabel(for: camera)) {
-				tag
-			} card: {
-				card
-			}
+			tag
+				.hidden()
+				.accessibilityHidden(true)
+				.onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
+				.overlay {
+					LiftCard(isPlainAtRest: true) {
+						tag
+							.frame(width: size?.width, height: size?.height)
+							.contentShape(Rectangle().inset(by: -4))
+							.accessibilityHint("Shows its details")
+					} card: {
+						card
+					}
+				}
 		#else
 			Button {
 				isShowing = true
 			} label: {
-				// The drawing underneath already shows it.
-				tag
-					.opacity(0)
-					.contentShape(.rect(cornerRadius: radius, style: .continuous))
+				tag.contentShape(Rectangle().inset(by: -4))
 			}
 			.buttonStyle(.plain)
-			.accessibilityLabel(device.cameraLabel(for: camera))
+			.accessibilityHint("Shows its details")
 			.popover(isPresented: $isShowing, arrowEdge: .bottom) { card }
 		#endif
 	}
@@ -226,18 +227,15 @@ private struct FrontCameraCard: View {
 				VStack(alignment: .leading, spacing: 6) {
 					HStack(spacing: 16) {
 						FrontCameraDrawing(device: device, camera: camera)
-							.overlay {
-								if hasDrawing, hasDetails(camera) {
-									LensButton(device: device, camera: camera, radius: 14) {
-										FrontCameraDrawing(device: device, camera: camera)
-									}
-								}
-							}
 						VStack(alignment: .leading, spacing: 2) {
 							Text(cameras.count > 1 ? camera.name : "Front Camera")
 								.font(.caption)
 								.foregroundStyle(.secondary)
-							LensTitle(device: device, camera: camera)
+							if hasDrawing, hasDetails(camera) {
+								LensButton(device: device, camera: camera) { LensTitle(device: device, camera: camera) }
+							} else {
+								LensTitle(device: device, camera: camera)
+							}
 						}
 						Spacer(minLength: 0)
 					}
