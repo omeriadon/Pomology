@@ -744,7 +744,7 @@ private nonisolated extension ChipSchematic {
 				texts.append("Also on the chip, die not stated: \(unplaced.joined(separator: ", "))")
 			}
 		}
-		texts.append("A schematic, not a photo of the die.")
+		guard !texts.isEmpty else { return y }
 		var y = y + 12
 		let line = noteSize * 1.35
 		for text in texts {

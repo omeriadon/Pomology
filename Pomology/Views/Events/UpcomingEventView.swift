@@ -65,7 +65,7 @@ private struct UpcomingEventHeader: View {
 				Text(event.title)
 					.font(.largeTitle.bold())
 					.accessibilityAddTraits(.isHeader)
-				Label("Apple hasn't announced this.", systemImage: "questionmark.circle")
+				Label("Event details not confirmed", systemImage: "questionmark.circle")
 					.font(.footnote)
 					.foregroundStyle(.secondary)
 			}

@@ -84,9 +84,8 @@ struct DeviceView: View {
 				link: .device(device.id),
 				finishes: device.finishes,
 				initialFinishID: shownFinishID.wrappedValue,
-				showsAppearance: false,
 				artwork: { finish in [ShareCardPhoto.artwork(for: device, finish: finish)].compactMap(\.self) }
-			) { _, finish in
+			) { finish in
 				DeviceShareCard(device: device, finish: finish)
 			}
 		}

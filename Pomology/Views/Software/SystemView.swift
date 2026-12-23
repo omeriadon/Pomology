@@ -80,8 +80,8 @@ struct SystemView: View {
 		}
 		.detailHeaderScroll(isWhite: isWhite)
 		.returnsToTop(for: system.id)
-		.shareCardToolbar(.system(system.id), title: system.title, artwork: SystemShareIcon.artwork(for: system)) {
-			SystemShareCard(system: system)
+		.shareCardToolbar(.system(system.id), title: system.title, artwork: SystemShareIcon.artwork(for: system), SystemShareCard.backdrop(wallpapers.first)) {
+			SystemShareCard(system: system, wallpaper: wallpapers.first)
 		}
 	}
 }

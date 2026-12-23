@@ -33,8 +33,19 @@ nonisolated struct ChipPerformance: Sendable {
 		let chipID: String
 		let name: String
 		let scores: Scores
+		/// The day the first device with the chip was announced, such as "2024-09-09". Empty when it isn't known.
+		let introduced: String
+		/// The chip's place in its family by name, for chips introduced on the same day.
+		let order: [Int]
 
 		var id: String { chipID }
+
+		/// Newest first. Of chips introduced together, the higher one leads, so M4 Max is above M4 Pro.
+		static func isNewer(_ left: Rung, _ right: Rung) -> Bool {
+			if left.introduced != right.introduced { return left.introduced > right.introduced }
+			if left.order != right.order { return right.order.lexicographicallyPrecedes(left.order) }
+			return left.name.localizedStandardCompare(right.name) == .orderedAscending
+		}
 	}
 
 	/// A line of chips within a series, such as the M Pro chips in the M series.
@@ -59,13 +70,20 @@ nonisolated struct ChipPerformance: Sendable {
 	let maxMulti: Double
 	private let entriesByChip: [String: [Entry]]
 	private let scoresByChip: [String: Scores]
+	/// Every family with scores, in the order lists show them.
+	let families: [Family]
 	private let familiesByChip: [String: Family]
 
 	init(devices: [Device], parts: [String: Part]) {
 		var grouped: [String: [Entry]] = [:]
 		var maxSingle = 0.0
 		var maxMulti = 0.0
+		var introduced: [String: String] = [:]
 		for device in devices {
+			// Devices without scores count too, since one of them can be the first with its chip.
+			if let chipID = device.specs["chip"]?.value.string, let day = device.specs["announced"]?.value.string ?? device.released {
+				introduced[chipID] = min(introduced[chipID] ?? day, day)
+			}
 			let single = device.specs["geekbenchSingleCore"]?.value.number
 			let multi = device.specs["geekbenchMultiCore"]?.value.number
 			guard single != nil || multi != nil, let chip = device.specs["chip"], let chipID = chip.value.string else { continue }
@@ -80,13 +98,18 @@ nonisolated struct ChipPerformance: Sendable {
 		entriesByChip = grouped.mapValues { $0.sorted { ($0.multi ?? 0, $0.single ?? 0) > ($1.multi ?? 0, $1.single ?? 0) } }
 		let scores = grouped.mapValues { Self.summary(of: $0) }
 		scoresByChip = scores
-		familiesByChip = Self.families(scores: scores, parts: parts)
+		let families = Self.families(scores: scores, parts: parts, introduced: introduced)
+		self.families = families
+		familiesByChip = Dictionary(
+			families.flatMap { family in family.lines.flatMap(\.rungs).map { ($0.chipID, family) } },
+			uniquingKeysWith: { first, _ in first }
+		)
 	}
 
 	/// Every device with scores that uses this chip, fastest first.
 	func entries(for chipID: String) -> [Entry] { entriesByChip[chipID] ?? [] }
 	func scores(for chipID: String) -> Scores? { scoresByChip[chipID] }
-	/// The family a chip is listed in, if at least two chips in it have scores.
+	/// The family a chip is listed in, if it has scores.
 	func family(for chipID: String) -> Family? { familiesByChip[chipID] }
 
 	private static func summary(of entries: [Entry]) -> Scores {
@@ -119,7 +142,15 @@ nonisolated struct ChipPerformance: Sendable {
 	private static func place(_ name: String) -> Placement? {
 		if name.hasPrefix("Intel Core (") {
 			let generation = Int(name.dropFirst("Intel Core (".count).prefix { $0.isNumber }) ?? 0
-			return Placement(family: "Intel Core", line: "Intel Core", order: [generation, 0, 0])
+			return Placement(family: "Intel", line: "Intel Core", order: [generation, 0, 0])
+		}
+		// Processors from before Core was numbered by generation, such as "Intel Core 2 Duo".
+		if name.hasPrefix("Intel Core") {
+			return Placement(family: "Intel", line: "Intel Core", order: [0, 0, 0])
+		}
+		// Xeon names don't follow an order, so only their dates decide.
+		if name.hasPrefix("Intel Xeon") {
+			return Placement(family: "Intel", line: "Intel Xeon", order: [0, 0, 0])
 		}
 		let words = name.split(separator: " ")
 		guard let first = words.first, let letter = first.first, letter == "A" || letter == "M" else { return nil }
@@ -143,27 +174,25 @@ nonisolated struct ChipPerformance: Sendable {
 		)
 	}
 
-	private static func families(scores: [String: Scores], parts: [String: Part]) -> [String: Family] {
-		var placed: [String: [(part: Part, placement: Placement)]] = [:]
-		for (id, _) in scores {
+	private static func families(scores: [String: Scores], parts: [String: Part], introduced: [String: String]) -> [Family] {
+		var placed: [String: [(rung: Rung, line: String)]] = [:]
+		for (id, chipScores) in scores {
 			guard let part = parts[id], let placement = place(part.name) else { continue }
-			placed[placement.family, default: []].append((part, placement))
+			let rung = Rung(chipID: id, name: part.name, scores: chipScores, introduced: introduced[id] ?? "", order: placement.order)
+			placed[placement.family, default: []].append((rung, placement.line))
 		}
-		var result: [String: Family] = [:]
-		for (title, members) in placed where members.count >= 2 {
-			let lineTitles = Array(Set(members.map(\.placement.line))).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+		let familyOrder = ["A-series", "M-series", "Intel"]
+		return familyOrder.compactMap { title in
+			guard let members = placed[title] else { return nil }
+			let lineTitles = Set(members.map(\.line)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
 			let lines = lineTitles.map { lineTitle in
 				let rungs = members
-					.filter { $0.placement.line == lineTitle }
-					.sorted { $0.placement.order.lexicographicallyPrecedes($1.placement.order) }
-					.compactMap { member in
-						scores[member.part.id].map { Rung(chipID: member.part.id, name: member.part.name, scores: $0) }
-					}
+					.filter { $0.line == lineTitle }
+					.map(\.rung)
+					.sorted(by: Rung.isNewer)
 				return Line(title: lineTitle, rungs: rungs)
 			}
-			let family = Family(title: title, lines: lines)
-			for member in members { result[member.part.id] = family }
+			return Family(title: title, lines: lines)
 		}
-		return result
 	}
 }

@@ -142,10 +142,8 @@ private struct CompareEmptyView: View {
 private struct CompareContentView: View {
 	private struct PreparedData {
 		let saved: [SavedComparison]
-		let hiddenKeys: Set<String>
 		let hiddenList: [Property]
 		let hiddenCount: Int
-		let formatter: SpecFormatter
 		let compareSearch: String
 		let hasSearchTokens: Bool
 		let sections: [(section: PropertySection, lines: [CompareLine])]
@@ -159,7 +157,6 @@ private struct CompareContentView: View {
 	@Default(.units) private var units
 	@SpecVisibilitySetting private var specVisibility
 	@Default(.differencesOnly) private var differencesOnly
-	@State private var isSharing = false
 	let category: DeviceCategory
 	let devices: [Device]
 	/// Every spec the devices have, lined up.
@@ -205,8 +202,7 @@ private struct CompareContentView: View {
 						category: category,
 						devices: devices,
 						namespace: namespace,
-						onOpenSheet: { sheet = $0 },
-						onShareCard: { isSharing = true }
+						onOpenSheet: { sheet = $0 }
 					)
 				}
 			}
@@ -216,21 +212,6 @@ private struct CompareContentView: View {
 			.frame(maxWidth: .infinity)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
-		.sheet(isPresented: $isSharing) {
-			ShareCardSheet(
-				title: devices.map(\.name).joined(separator: " vs "),
-				link: .compare(devices.map(\.id)),
-				artwork: { _ in devices.compactMap { ShareCardPhoto.artwork(for: $0, finish: $0.finishes.first) } }
-			) { style, _ in
-				CompareShareCard(
-					devices: devices,
-					style: style,
-					catalogue: catalogue,
-					formatter: data.formatter,
-					hiddenSpecs: data.hiddenKeys
-				)
-			}
-		}
 	}
 
 	private func preparedData() -> PreparedData {
@@ -258,10 +239,8 @@ private struct CompareContentView: View {
 		}
 		return PreparedData(
 			saved: saved,
-			hiddenKeys: hiddenKeys,
 			hiddenList: hiddenList,
 			hiddenCount: hiddenCount,
-			formatter: formatter,
 			compareSearch: compareSearch,
 			hasSearchTokens: !trimmedSearch.isEmpty,
 			sections: sections
@@ -361,7 +340,6 @@ private struct CompareDeviceHeader: View {
 	let devices: [Device]
 	let namespace: Namespace.ID
 	let onOpenSheet: (CompareSheet) -> Void
-	let onShareCard: () -> Void
 
 	var body: some View {
 		HStack(alignment: .top, spacing: 12) {
@@ -397,20 +375,6 @@ private struct CompareDeviceHeader: View {
 					namespace: namespace,
 					open: onOpenSheet
 				)
-				Button("Share Card", systemImage: "square.and.arrow.up", action: onShareCard)
-					.labelStyle(.iconOnly)
-					.buttonStyle(.plain)
-					.foregroundStyle(.secondary)
-					.help("Share a card of this comparison")
-					.accessibilityLabel("Share a card of this comparison")
-				ShareLink(item: DeepLink.compare(devices.map(\.id)).url) {
-					Label("Share Link", systemImage: "link")
-				}
-				.labelStyle(.iconOnly)
-				.buttonStyle(.plain)
-				.foregroundStyle(.secondary)
-				.help("Share a link to this comparison")
-				.accessibilityLabel("Share a link to this comparison")
 			}
 		}
 		.padding(12)

@@ -6,28 +6,6 @@ import UniformTypeIdentifiers
 // Share cards are drawn in one go by ImageRenderer, so everything on them has to be ready at once:
 // photos come from the asset packs or the photo cache. The share sheet fetches missing ones and draws again.
 
-/// How a share card looks. Picked in the share sheet, apart from the app's own appearance.
-enum ShareCardStyle: String, CaseIterable, Identifiable {
-	case light
-	case dark
-
-	var id: Self { self }
-
-	var title: String {
-		switch self {
-			case .light: String(localized: "Light")
-			case .dark: String(localized: "Dark")
-		}
-	}
-
-	var colorScheme: ColorScheme {
-		switch self {
-			case .light: .light
-			case .dark: .dark
-		}
-	}
-}
-
 /// The size every card is drawn at. 4:5 suits most places people post photos.
 enum ShareCardLayout {
 	static let size = CGSize(width: 400, height: 500)
