@@ -13,10 +13,6 @@ nonisolated extension Defaults.Keys {
 	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
 
 	static let specVisibilityMode = Key<SpecVisibilityMode>("specVisibilityMode", default: .simple, iCloud: true)
-	static let customSpecsBaseAdvanced = Key<Bool>("customSpecsBaseAdvanced", default: true, iCloud: true)
-	static let shownSpecs = Key<Set<String>>("shownSpecs", default: [], iCloud: true)
-	static let hiddenSpecs = Key<Set<String>>("hiddenSpecs", default: [], iCloud: true)
-	static let sectionOrder = Key<[String]>("sectionOrder", default: [], iCloud: true)
 	/// Stored under `Region.key`, which `Region.current` reads without this package, as widgets don't link it.
 	static let region = Key<Region>(Region.key, default: Region.device, iCloud: true)
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)

@@ -144,7 +144,6 @@ private struct CompareContentView: View {
 		let saved: [SavedComparison]
 		let hiddenKeys: Set<String>
 		let hiddenList: [Property]
-		let matchingCount: Int
 		let hiddenCount: Int
 		let formatter: SpecFormatter
 		let compareSearch: String
@@ -199,11 +198,6 @@ private struct CompareContentView: View {
 								specVisibility.mode = .advanced
 							}
 							.frame(maxWidth: .infinity)
-						} else if data.filteredIsEmpty, data.matchingCount > 0, !data.hasSearchTokens {
-							Text("All matching specs are hidden by your custom spec settings.")
-								.font(.subheadline)
-								.foregroundStyle(.secondary)
-								.frame(maxWidth: .infinity)
 						}
 					}
 				} header: {
@@ -244,7 +238,7 @@ private struct CompareContentView: View {
 		let matching = differencesOnly ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { specVisibility.isVisible($0.property) }
 		let hiddenCount = all.filter {
-			$0.isDifferent && !specVisibility.isVisible($0.property) && !specVisibility.isExplicitlyHidden($0.property)
+			$0.isDifferent && !specVisibility.isVisible($0.property)
 		}.count
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
@@ -254,7 +248,7 @@ private struct CompareContentView: View {
 			let values = line.rows.map { formatter.plain($0) }
 			return [line.label, sectionTitles[line.property.section] ?? ""] + values
 		}
-		let sections = specVisibility.orderedSections(from: catalogue.sections).compactMap { section -> (section: PropertySection, lines: [CompareLine])? in
+		let sections = catalogue.sections.compactMap { section -> (section: PropertySection, lines: [CompareLine])? in
 			let sectionLines = filtered.filter { $0.property.section == section.id }
 			return sectionLines.isEmpty ? nil : (section, sectionLines)
 		}
@@ -262,7 +256,6 @@ private struct CompareContentView: View {
 			saved: saved,
 			hiddenKeys: hiddenKeys,
 			hiddenList: hiddenList,
-			matchingCount: matching.count,
 			hiddenCount: hiddenCount,
 			formatter: formatter,
 			compareSearch: compareSearch,

@@ -284,7 +284,8 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	var chipID: String? { specs["chip"]?.value.string }
 	/// Such as iPad Pro (M5), whose larger storage sizes have another CPU core.
 	var chipVersionDependsOnStorage: Bool { Set((specs["ram"]?.byStorage ?? []).compactMap(\.variant)).count > 1 }
-	var supportsAppleIntelligence: Bool { specs["appleIntelligence"]?.value.bool == true }
+	/// `nil` for kinds of device the catalogue doesn't record it for, such as AirPods.
+	var supportsAppleIntelligence: Bool? { specs["appleIntelligence"]?.value.bool }
 	var deviceCategory: DeviceCategory? { DeviceCategory(rawValue: category) }
 	var family: String { line }
 	var imageURL: URL? { images?.first?.value }

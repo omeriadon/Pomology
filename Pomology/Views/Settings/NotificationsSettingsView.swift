@@ -75,7 +75,7 @@ struct NotificationsSettingsView: View {
 				}
 			}
 			#if os(iOS)
-				SettingsToggle("Live Activities", isOn: $liveActivitiesEnabled)
+				SettingsToggle(String(localized: "Live Activities"), isOn: $liveActivitiesEnabled)
 			#endif
 		} header: {
 			Text("Apple Events")
@@ -126,7 +126,7 @@ struct NotificationsSettingsView: View {
 
 	private var leadershipSection: some View {
 		Section {
-			SettingsToggle("Leadership Changes", isOn: $notifyLeadershipChanges)
+			SettingsToggle(String(localized: "Leadership Changes"), isOn: $notifyLeadershipChanges)
 		} header: {
 			Text("Apple Leadership")
 		} footer: {
