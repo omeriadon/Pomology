@@ -8,10 +8,10 @@ nonisolated struct WirelessCharging: Hashable, Sendable {
 
 		var title: String {
 			switch self {
-				case .none: "None"
-				case .qi: "Qi"
+				case .none: String(localized: "None")
+				case .qi: String(localized: "Qi")
 				// MagSafe says enough by itself, whichever Qi it's built on.
-				case .magsafe, .qi2MagSafe: "MagSafe"
+				case .magsafe, .qi2MagSafe: String(localized: "MagSafe")
 			}
 		}
 

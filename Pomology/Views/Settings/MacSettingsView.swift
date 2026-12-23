@@ -55,11 +55,11 @@ import SwiftUI
 		var id: Self { self }
 		var title: String {
 			switch self {
-				case .general: "General"
-				case .notifications: "Notifications"
-				case .downloads: "Downloads"
-				case .visibleSpecs: "Visible Specs"
-				case .lists: "Lists"
+				case .general: String(localized: "General")
+				case .notifications: String(localized: "Notifications")
+				case .downloads: String(localized: "Downloads")
+				case .visibleSpecs: String(localized: "Visible Specs")
+				case .lists: String(localized: "Lists")
 			}
 		}
 

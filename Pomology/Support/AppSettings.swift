@@ -99,9 +99,9 @@ nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Seria
 	var id: Self { self }
 	var title: String {
 		switch self {
-			case .list: "List"
-			case .table: "Table"
-			case .compare: "Compare"
+			case .list: String(localized: "List")
+			case .table: String(localized: "Table")
+			case .compare: String(localized: "Compare")
 		}
 	}
 
@@ -129,8 +129,8 @@ nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Ser
 
 	var title: String {
 		switch self {
-			case .standard: "Standard"
-			case .large: "Large"
+			case .standard: String(localized: "Standard")
+			case .large: String(localized: "Large")
 		}
 	}
 

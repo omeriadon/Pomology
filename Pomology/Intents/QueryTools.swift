@@ -316,9 +316,9 @@ nonisolated enum WatchService: String, AppEnum, CaseIterable {
 
 	var title: String {
 		switch self {
-			case .youtube: "YouTube"
-			case .appleTV: "Apple TV"
-			case .podcasts: "Apple Podcasts"
+			case .youtube: String(localized: "YouTube")
+			case .appleTV: String(localized: "Apple TV")
+			case .podcasts: String(localized: "Apple Podcasts")
 		}
 	}
 }

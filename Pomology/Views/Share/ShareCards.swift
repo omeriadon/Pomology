@@ -15,8 +15,8 @@ enum ShareCardStyle: String, CaseIterable, Identifiable {
 
 	var title: String {
 		switch self {
-			case .light: "Light"
-			case .dark: "Dark"
+			case .light: String(localized: "Light")
+			case .dark: String(localized: "Dark")
 		}
 	}
 

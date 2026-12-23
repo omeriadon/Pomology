@@ -147,16 +147,16 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 
 	var title: String {
 		switch self {
-			case .iphone: "iPhone"
-			case .ipad: "iPad"
-			case .mac: "Mac"
-			case .watch: "Watch"
-			case .vision: "Vision"
-			case .airpods: "AirPods"
-			case .ipod: "iPod"
-			case .homepod: "HomePod"
-			case .appletv: "Apple TV"
-			case .homeview: "HomeView"
+			case .iphone: String(localized: "iPhone")
+			case .ipad: String(localized: "iPad")
+			case .mac: String(localized: "Mac")
+			case .watch: String(localized: "Watch")
+			case .vision: String(localized: "Vision")
+			case .airpods: String(localized: "AirPods")
+			case .ipod: String(localized: "iPod")
+			case .homepod: String(localized: "HomePod")
+			case .appletv: String(localized: "Apple TV")
+			case .homeview: String(localized: "HomeView")
 		}
 	}
 
@@ -455,21 +455,21 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-				case .chip: "Chips"
-				case .modem: "Modems"
-				case .wireless: "Wireless Chips"
-				case .ultraWideband: "Ultra Wideband Chips"
-				case .thermal: "Thermal Management"
-				case .pencil: "Apple Pencils"
-				case .keyboard: "Input Devices"
-				case .band: "Watch Bands"
-				case .accessory: "Magic Accessories"
-				case .airtag: "AirTags"
-				case .display: "Displays"
-				case .remote: "Apple TV Remotes"
-				case .charger: "Chargers & Cables"
-				case .magsafe: "MagSafe Accessories"
-				case .airport: "AirPort"
+				case .chip: String(localized: "Chips")
+				case .modem: String(localized: "Modems")
+				case .wireless: String(localized: "Wireless Chips")
+				case .ultraWideband: String(localized: "Ultra Wideband Chips")
+				case .thermal: String(localized: "Thermal Management")
+				case .pencil: String(localized: "Apple Pencils")
+				case .keyboard: String(localized: "Input Devices")
+				case .band: String(localized: "Watch Bands")
+				case .accessory: String(localized: "Magic Accessories")
+				case .airtag: String(localized: "AirTags")
+				case .display: String(localized: "Displays")
+				case .remote: String(localized: "Apple TV Remotes")
+				case .charger: String(localized: "Chargers & Cables")
+				case .magsafe: String(localized: "MagSafe Accessories")
+				case .airport: String(localized: "AirPort")
 			}
 		}
 

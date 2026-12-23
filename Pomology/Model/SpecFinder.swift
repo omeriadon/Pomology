@@ -9,8 +9,8 @@ nonisolated struct SpecRequirement: Identifiable, Hashable, Sendable {
 
 		var title: String {
 			switch self {
-				case .atLeast: "At least"
-				case .atMost: "At most"
+				case .atLeast: String(localized: "At least")
+				case .atMost: String(localized: "At most")
 			}
 		}
 	}

@@ -9,9 +9,9 @@ nonisolated enum SpecVisibilityMode: String, CaseIterable, Identifiable, Default
 
 	var title: String {
 		switch self {
-			case .simple: "Simple"
-			case .advanced: "Advanced"
-			case .custom: "Custom"
+			case .simple: String(localized: "Simple")
+			case .advanced: String(localized: "Advanced")
+			case .custom: String(localized: "Custom")
 		}
 	}
 }

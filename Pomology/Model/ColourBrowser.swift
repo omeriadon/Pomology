@@ -16,15 +16,15 @@ nonisolated enum ShadeFamily: String, CaseIterable, Identifiable, Hashable, Send
 
 	var title: String {
 		switch self {
-			case .silverAndWhite: "Silver & White"
-			case .blackAndGrey: "Black & Space Grey"
-			case .titaniumAndNatural: "Titanium & Natural"
-			case .goldAndStarlight: "Gold & Starlight"
-			case .redAndPink: "Red & Pink"
-			case .yellowAndOrange: "Yellow & Orange"
-			case .green: "Green"
-			case .blue: "Blue"
-			case .purple: "Purple"
+			case .silverAndWhite: String(localized: "Silver & White")
+			case .blackAndGrey: String(localized: "Black & Space Grey")
+			case .titaniumAndNatural: String(localized: "Titanium & Natural")
+			case .goldAndStarlight: String(localized: "Gold & Starlight")
+			case .redAndPink: String(localized: "Red & Pink")
+			case .yellowAndOrange: String(localized: "Yellow & Orange")
+			case .green: String(localized: "Green")
+			case .blue: String(localized: "Blue")
+			case .purple: String(localized: "Purple")
 		}
 	}
 

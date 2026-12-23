@@ -84,9 +84,9 @@ enum BetaStatus {
 
 	var title: String {
 		switch self {
-			case .upcoming: "Expected"
-			case .inProgress: "In beta"
-			case .released: "Released"
+			case .upcoming: String(localized: "Expected")
+			case .inProgress: String(localized: "In beta")
+			case .released: String(localized: "Released")
 		}
 	}
 

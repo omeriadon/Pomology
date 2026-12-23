@@ -6,7 +6,7 @@ nonisolated enum UnitSystem: String, CaseIterable, Identifiable, Defaults.Serial
 	case metric, imperial
 
 	var id: Self { self }
-	var title: String { self == .metric ? "Metric" : "Imperial" }
+	var title: String { self == .metric ? String(localized: "Metric") : String(localized: "Imperial") }
 
 	func convert(_ value: Double, from unit: String) -> (value: Double, unit: String) {
 		guard self == .imperial else { return (value, unit) }

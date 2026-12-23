@@ -82,9 +82,9 @@ nonisolated struct BetaTimeline: Decodable, Hashable, Identifiable, Sendable {
 				case .publicBeta:
 					"Public Beta \(number ?? 1)"
 				case .releaseCandidate:
-					number.map { "RC \($0)" } ?? "RC"
+					number.map { "RC \($0)" } ?? String(localized: "RC")
 				case .release:
-					"Release"
+					String(localized: "Release")
 			}
 			guard let revision else { return name }
 			return "\(name) (v\(revision))"

@@ -61,5 +61,5 @@ private struct YearSection: Identifiable {
 	var entries: [DeviceEntry]
 
 	var id: Int? { year }
-	var title: String { year.map { String($0) } ?? "Unknown Year" }
+	var title: String { year.map { String($0) } ?? String(localized: "Unknown Year") }
 }
