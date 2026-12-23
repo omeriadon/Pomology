@@ -96,6 +96,7 @@ private nonisolated extension String {
 	var catalogueLocalised: String {
 		Bundle.main.localizedString(forKey: self, value: self, table: nil)
 	}
+}
 
 nonisolated struct PropertyList: Decodable, Sendable {
 	let sections: [PropertySection]
