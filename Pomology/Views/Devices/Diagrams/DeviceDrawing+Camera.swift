@@ -44,6 +44,13 @@ extension DeviceDrawing {
 		return art
 	}
 
+	/// One lens on its own, just as it is on the back.
+	static func lens(_ item: CameraLayout.Item, scale: CGFloat) -> DiagramArt {
+		var art = DiagramArt(width: item.width, height: item.height, scale: scale)
+		draw(CameraLayout.Item(id: item.id, kind: item.kind, x: item.width / 2, y: item.height / 2, width: item.width, height: item.height, label: nil), on: &art)
+		return art
+	}
+
 	private static func draw(_ item: CameraLayout.Item, on art: inout DiagramArt) {
 		let x = item.x, y = item.y
 		let least = item.kind == .microphone ? 2 / art.scale : 0
