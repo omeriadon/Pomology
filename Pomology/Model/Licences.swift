@@ -64,7 +64,7 @@ struct SoftwareLicence: Identifiable {
 		SoftwareLicence(
 			"Haze",
 			source: "https://github.com/mrkai77/Haze",
-			copyright: "mrkai77/Haze",
+			copyright: "By mrkai77",
 			licence: "Apache 2.0",
 			text: LicenceText.apache
 		),
