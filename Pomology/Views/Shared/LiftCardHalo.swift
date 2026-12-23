@@ -6,7 +6,12 @@
 	struct Halo: View, Animatable {
 		/// How far past the glass the blur has faded by half, and how gradual the fade is.
 		static let margin: CGFloat = 32
-		static let feather: CGFloat = 60
+		private var feather: CGFloat { Self.feather(isBacked: isBacked) }
+
+		/// How far past the card the whole effect reaches.
+		static func reach(isBacked: Bool) -> CGFloat { margin + feather(isBacked: isBacked) }
+
+		private static func feather(isBacked: Bool) -> CGFloat { isBacked ? 130 : 60 }
 
 		var progress: CGFloat
 		/// Adds soft white, or black in Dark Mode, that fades out with the blur. For a card with no glass.
@@ -20,7 +25,7 @@
 
 		var body: some View {
 			HazeEffect(
-				maskProvider: RoundedRectangleMaskProvider(cornerRadius: 28 + Self.margin, blurRadius: Self.feather),
+				maskProvider: RoundedRectangleMaskProvider(cornerRadius: 28 + Self.margin, blurRadius: feather),
 				maxBlurRadius: (isBacked ? 3 : 2) * max(0, progress),
 				// It's redrawn as it grows, and it's too soft for the lost detail to show.
 				scale: 0.2
@@ -29,10 +34,10 @@
 				if isBacked {
 					RoundedRectangle(cornerRadius: 28 + Self.margin, style: .continuous)
 						.fill(colorScheme == .dark ? .black : .white)
-						// Blurring spreads it both ways, so it's solid behind the card and gone by the edge of the blur.
-						.padding(Self.feather)
-						.blur(radius: Self.feather / 2)
-						.opacity(0.88 * min(1, max(0, progress)))
+						// Spread so far that it has no visible edge, only a gentle middle that fades away with the blur.
+						.padding(feather)
+						.blur(radius: feather / 2)
+						.opacity(0.6 * min(1, max(0, progress)))
 				}
 			}
 		}

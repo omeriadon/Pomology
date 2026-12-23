@@ -123,7 +123,7 @@ private extension EnvironmentValues {
 
 		var body: some View {
 			let shape = RoundedRectangle(cornerRadius: 14 + 14 * min(1, max(0, glass)), style: .continuous)
-			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel, maxWidth: maxCardWidth) {
+			Morph(isLifted: isLifted, shift: isLifted ? shift : .zero, progress: glass, travel: travel, maxWidth: maxCardWidth, reach: Halo.reach(isBacked: !hasGlass)) {
 				// Only while lifted. Even with no blur it would keep sampling the page as it scrolls.
 				ZStack {
 					if isLifted {
@@ -239,6 +239,8 @@ private extension EnvironmentValues {
 		var progress: CGFloat
 		var travel: CGFloat
 		let maxWidth: CGFloat?
+		/// How far the blur goes past the card.
+		let reach: CGFloat
 
 		var animatableData: AnimatablePair<CGFloat, CGFloat> {
 			get { AnimatablePair(progress, travel) }
@@ -267,7 +269,6 @@ private extension EnvironmentValues {
 			// The viewport is already where the card ends up, so this starts back at the tag.
 			let top = CGPoint(x: bounds.midX - shift.width * (1 - travel), y: bounds.minY - shift.height * (1 - travel))
 
-			let reach = Halo.margin + Halo.feather
 			subviews[0].place(
 				at: CGPoint(x: top.x, y: top.y - reach),
 				anchor: .top,
