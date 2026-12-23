@@ -83,6 +83,12 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-M1-Max-Processor-Benchmarks-and-Specs.579971.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils all-new Mac Studio and Studio Display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/03/apple-unveils-all-new-mac-studio-and-studio-display/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -116,7 +122,16 @@
 					"source": "apple-announcement",
 					"quote": "09 March 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-03-08",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "March 8, 2022"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2022-03-18",
@@ -146,7 +161,18 @@
 					"source": "apple-announcement",
 					"quote": "Mac Studio starts at  A$3,099 RRP inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1999
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Mac Studio starts at $1,999 (US), and $1,799 (US) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -664,7 +690,18 @@
 							"source": "apple-announcement",
 							"quote": "Mac Studio starts at  A$3,099 RRP inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1999
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Mac Studio starts at $1,999 (US), and $1,799 (US) for education."
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "6400MHz LPDDR5",

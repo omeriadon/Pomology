@@ -114,6 +114,12 @@
 			"publisher": "c-gpu",
 			"url": "https://c-gpu.com/gpu/apple-m5-ultra-gpu",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple introduces new Mac Studio with M5 Max and M5 Ultra",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -147,7 +153,16 @@
 					"source": "apple-announcement",
 					"quote": "26 August 2026"
 				}
-			]
+			],
+			"us": {
+				"value": "2026-08-25",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "August 25, 2026"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2026-09-22",
@@ -176,7 +191,18 @@
 					"source": "apple-announcement",
 					"quote": "Mac Studio with M5 Max starts at RRP A$4,299 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 2499
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Mac Studio with M5 Max starts at $2,499 (U.S.) and $2,299 (U.S.) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -705,7 +731,18 @@
 							"source": "apple-announcement",
 							"quote": "Mac Studio with M5 Max starts at RRP A$4,299 inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 2499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Mac Studio with M5 Max starts at $2,499 (U.S.) and $2,299 (U.S.) for education."
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "9600MHz LPDDR5X",

@@ -107,6 +107,18 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20180709163815/https://images.apple.com/v/imac-pro/b/images/specs/dimensions_large_2x.jpg",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "iMac Pro, the most powerful Mac ever, available today",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2017/12/imac-pro-the-most-powerful-mac-ever-available-today/",
+			"checked": "2026-12-23"
+		},
+		"apple-preview-us": {
+			"title": "iMac Pro, the most powerful Mac ever, arrives this December",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2017/06/imac-pro-most-powerful-mac-arrives-december/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -153,7 +165,16 @@
 					"source": "apple-preview",
 					"quote": "06 June 2017"
 				}
-			]
+			],
+			"us": {
+				"value": "2017-06-05",
+				"evidence": [
+					{
+						"source": "apple-preview-us",
+						"quote": "June 5, 2017"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2017-12-14",
@@ -187,7 +208,18 @@
 					"source": "apple-announcement",
 					"quote": "iMac Pro is available from 14 December 2017, starting at RRP A$7,299 inc. GST."
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 4999
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "iMac Pro is available on December 14, starting at an Apple retail price of $4,999 (US)."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "All-in-One",

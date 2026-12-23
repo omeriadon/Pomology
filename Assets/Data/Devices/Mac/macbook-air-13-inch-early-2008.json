@@ -77,6 +77,12 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/MacBook+Air+Models+A1237+and+A1304+Teardown/598",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Introduces MacBook Air—The World’s Thinnest Notebook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -107,7 +113,16 @@
 					"source": "apple-announcement",
 					"quote": "16 January 2008"
 				}
-			]
+			],
+			"us": {
+				"value": "2008-01-15",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "January 15, 2008"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2008-01-30",
@@ -137,7 +152,18 @@
 					"source": "apple-announcement",
 					"quote": "A$2499"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1799
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe new MacBook Air will be shipping in two weeks through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers for a suggested retail price of $1,799 (US), and includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Laptop",
@@ -807,7 +833,18 @@
 							"source": "apple-announcement",
 							"quote": "A$2499"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1799
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Pricing & AvailabilityThe new MacBook Air will be shipping in two weeks through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers for a suggested retail price of $1,799 (US), and includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

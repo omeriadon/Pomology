@@ -83,6 +83,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iMac8,1-20-inch.json",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Updates iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/04/28Apple-Updates-iMac/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -104,7 +110,16 @@
 					"source": "apple-announcement",
 					"quote": "29 April 2008"
 				}
-			]
+			],
+			"us": {
+				"value": "2008-04-28",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "April 28, 2008"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2008-04-29",
@@ -113,7 +128,16 @@
 					"source": "apple-announcement",
 					"quote": "29 April 2008"
 				}
-			]
+			],
+			"us": {
+				"value": "2008-04-28",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "April 28, 2008"
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2009-03-04",
@@ -143,7 +167,18 @@
 					"source": "apple-announcement",
 					"quote": "A$1,599"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1199
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new 20-inch 2.4 GHz iMac, for a suggested retail price of $1,199 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "All-in-One",
@@ -781,7 +816,18 @@
 							"source": "apple-announcement",
 							"quote": "A$1,599"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1199
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new 20-inch 2.4 GHz iMac, for a suggested retail price of $1,199 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [],
@@ -906,7 +952,18 @@
 							"source": "apple-announcement",
 							"quote": "A$1,999"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new 20-inch 2.66 GHz iMac, for a suggested retail price of $1,499 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [],

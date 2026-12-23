@@ -90,6 +90,12 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-M2-Max-30-Core-GPU-Benchmarks-and-Specs.682901.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils new Mac Studio and brings Apple silicon to Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -115,7 +121,16 @@
 					"source": "apple-announcement",
 					"quote": "06 June 2023"
 				}
-			]
+			],
+			"us": {
+				"value": "2023-06-05",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "June 5, 2023"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2023-06-13",
@@ -145,7 +160,18 @@
 					"source": "apple-announcement",
 					"quote": "Mac Studio starts at  RRP A$3,299 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1999
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Mac Studio starts at $1,999 (U.S.) and $1,799 (U.S.) for education."
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -664,7 +690,18 @@
 							"source": "apple-announcement",
 							"quote": "Mac Studio starts at  RRP A$3,299 inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1999
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Mac Studio starts at $1,999 (U.S.) and $1,799 (U.S.) for education."
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "6400MHz LPDDR5",

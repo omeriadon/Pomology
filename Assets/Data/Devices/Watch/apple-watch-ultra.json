@@ -119,6 +119,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/watch/compare/",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Introducing Apple Watch Ultra",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/09/introducing-apple-watch-ultra/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -156,7 +162,16 @@
 					"source": "apple-announcement",
 					"quote": "PRESS RELEASE 08 September 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-09-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 7, 2022"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2022-09-23",
@@ -190,7 +205,18 @@
 					"source": "apple-announcement",
 					"quote": "Apple Watch Ultra is RRP A$1,299 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 799
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Apple Watch Ultra is $799 (US)."
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 49,
@@ -846,7 +872,18 @@
 							"source": "apple-announcement",
 							"quote": "Apple Watch Ultra is RRP A$1,299 inc. GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 799
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "Apple Watch Ultra is $799 (US)."
+							}
+						]
+					}
 				}
 			}
 		}

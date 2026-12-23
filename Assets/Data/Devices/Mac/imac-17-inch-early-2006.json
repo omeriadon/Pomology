@@ -89,6 +89,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iMac4,1-17-inch.json",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Unveils New iMac with Intel Core Duo Processor",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/01/10Apple-Unveils-New-iMac-with-Intel-Core-Duo-Processor/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -119,7 +125,16 @@
 					"source": "apple-announcement",
 					"quote": "10 January 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-01-10",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "January 10, 2006"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2006-01-11",
@@ -129,7 +144,16 @@
 					"source": "apple-announcement",
 					"quote": "10 January 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-01-10",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new iMac is shipping today, and is the first of a new generation of Macs featuring Intel processors that Apple will roll out during 2006."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2006-09-07",
@@ -159,7 +183,18 @@
 					"source": "apple-announcement",
 					"quote": "$1,999"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1299
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new 17-inch 1.83 GHz iMac, for a suggested retail price of $1,299 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "All-in-One",
@@ -712,7 +747,18 @@
 							"source": "apple-announcement",
 							"quote": "$1,999"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1299
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The new 17-inch 1.83 GHz iMac, for a suggested retail price of $1,299 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [],
