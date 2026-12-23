@@ -41,6 +41,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Westmere_(microarchitecture)",
 			"checked": "2026-12-22"
+		},
+		"apple-xserve-2009": {
+			"title": "Xserve (2009) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112625",
+			"checked": "2026-12-23"
+		},
+		"everymac-xserve-2009": {
+			"title": "Apple Xserve Xeon Nehalem 2.26 \"Quad Core\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/xserve/specs/xserve-intel-nehalem-xeon-2.26-2009-quad-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {},
@@ -83,6 +95,39 @@
 						{
 							"source": "wikipedia-nehalem",
 							"quote": "Technology node 45 nm"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-26ghz-quad-core-xeon",
+			"name": "2.26GHz quad-core Intel Xeon",
+			"specs": {
+				"cpuCores": {
+					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-xserve-2009",
+							"quote": "One 2.26GHz Quad-Core Intel Xeon 5500 series processor"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.26,
+					"evidence": [
+						{
+							"source": "apple-xserve-2009",
+							"quote": "One 2.26GHz Quad-Core Intel Xeon 5500 series processor"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.53,
+					"evidence": [
+						{
+							"source": "everymac-xserve-2009",
+							"quote": "2.53 GHz"
 						}
 					]
 				}

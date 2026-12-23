@@ -1,0 +1,663 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "xserve-early-2008",
+	"category": "mac",
+	"name": "Xserve (Early 2008)",
+	"line": "xserve",
+	"predecessor": "xserve-late-2006",
+	"images": [
+		{
+			"finish": "Aluminium",
+			"asset": "Devices/Mac/Xserve (Early 2009)/Aluminium",
+			"note": "Apple's front photo of the Early 2009 model, which has the same front, with a USB port."
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-19"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-19"
+		},
+		"apple-specs": {
+			"title": "Xserve (Early 2008) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/sp10",
+			"checked": "2026-12-23"
+		},
+		"apple-announcement": {
+			"title": "Apple Introduces New Xserve—Most Powerful Apple Server Ever",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2008/01/08Apple-Introduces-New-Xserve-Most-Powerful-Apple-Server-Ever/",
+			"checked": "2026-12-23"
+		},
+		"everymac": {
+			"title": "Xserve Xeon 2.8 \"Quad Core\" (Early 2008) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/xserve/specs/xserve-intel-xeon-2.8-quad-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-specs-2009": {
+			"title": "Xserve (2009) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112625",
+			"checked": "2026-12-23"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "cpu",
+			"text": "Up to eight processor cores"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "Faster 800MHz memory"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "A USB port on the front"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2008-01-09",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "SYDNEY, Australia—9 January 2008"
+				}
+			]
+		},
+		"released": {
+			"value": "2008-01-09",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "The new Xserve is shipping today"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2009-04-08",
+			"note": "Australian date, when the Early 2009 model arrived.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: April 7, 2009"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "Xserve (Early 2008)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 4499
+			},
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "with a recommended retail price of A$4,499 inc GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "Desktop",
+			"note": "A 1U rack server.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Xserve"
+				}
+			]
+		},
+		"height": {
+			"value": 44,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 1.73 inches (4.4 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 447,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 17.6 inches (44.7 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 762,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 30 inches (76.2 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 14400,
+			"note": "Base configuration.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "31.7 pounds (14.4 kg) base configuration"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"note": "Apple's figure for the Early 2009 model, which has the same case.",
+			"evidence": [
+				{
+					"source": "apple-specs-2009",
+					"quote": "Highly recyclable aluminum and stainless steel enclosure"
+				}
+			]
+		},
+		"chip": {
+			"value": "xeon-5400",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One 2.8GHz Quad-Core Intel Xeon 5400 series processor"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "A rack server, with no keyboard or Touch ID.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Xserve2,1"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this server.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Only the MacBook Air from M1 on is fanless.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple lists no wireless networking.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two independent 10/100/1000BASE-T (Gigabit) RJ-45 Ethernet interfaces"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Apple lists no headphone output.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of ports has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"note": "Apple's list of ports has no SD card slot.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no USB-C.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 5423,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "5423"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1535,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1535"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5357,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "5357"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1831,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1831"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 4671,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "4671"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 417,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "417"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1280,
+			"note": "EveryMac's average of results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1280"
+				}
+			]
+		},
+		"speakers": {
+			"value": null,
+			"note": "A rack server, and Apple lists no speaker."
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"note": "USB 2.0.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "one USB 2.0 port on front panel"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 3,
+			"note": "Two on the back and one on the front.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "one USB 2.0 port on front panel"
+				}
+			]
+		},
+		"wifi": {
+			"value": "None",
+			"note": "No AirPort card.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Standard AirPort: None"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"note": "With the built-in or standard graphics.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Single display supported in default configuration"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "1920 by 1200",
+			"note": "The 23-inch Cinema Display's resolution.",
+			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "drive up to a 23-inch Apple Cinema Display"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "Apple's list of ports has no Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"note": "Apple's list of ports has no Thunderbolt.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "Apple's list of ports has no HDMI port.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"note": "Two Gigabit Ethernet ports.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two independent 10/100/1000BASE-T (Gigabit) RJ-45 Ethernet interfaces"
+				}
+			]
+		},
+		"pcieSlots": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two open PCI Express 2.0 expansion slots"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.5",
+			"note": "Mac OS X Server.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mac OS X Server v10.5 Leopard"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.7",
+			"note": "Mac OS X Server.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "X Server 10.7.5"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "Xserve2,1",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Xserve2,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1246"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A1246"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8x double-layer SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two FireWire 800 ports on back panel"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "single-link mini-DVI port"
+				}
+			]
+		}
+	},
+	"screens": [],
+	"cameras": [],
+	"configurations": [
+		{
+			"id": "2-8ghz-quad-core-xeon",
+			"name": "2.8GHz quad-core Intel Xeon",
+			"specs": {
+				"memory": {
+					"value": [
+						2
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2GB (2x1GB) 800MHz DDR2 ECC fully buffered DIMMs"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						4,
+						8,
+						16,
+						32
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32GB (8x4GB) 800MHz DDR2 ECC fully buffered DIMMs"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						80
+					],
+					"note": "A hard drive.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB 7200-rpm SATA Apple Drive Module with 8MB cache"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						300,
+						1024
+					],
+					"note": "Per drive bay. There are three bays.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "300GB 15,000-rpm SAS Apple Drive Module"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 4499
+					},
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "with a recommended retail price of A$4,499 inc GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "800MHz DDR2 ECC FB-DIMM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "800MHz DDR2 ECC fully buffered DIMM (FB-DIMM) memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB 7200-rpm SATA Apple Drive Module with 8MB cache"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon X1300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in ATI Radeon X1300 PCI Express graphics board with 64MB of GDDR3 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "64MB of GDDR3 memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Built-in ATI Radeon X1300 PCI Express graphics board with 64MB of GDDR3 memory"
+						}
+					]
+				}
+			}
+		}
+	],
+	"finishes": [
+		{
+			"id": "aluminium",
+			"name": "Aluminium",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"appearance": {
+				"colour": "#CBD0D3",
+				"highlight": "#E7E9EA",
+				"shadow": "#ABB5BB",
+				"material": "aluminium",
+				"treatment": "anodised"
+			},
+			"evidence": [
+				{
+					"source": "apple-specs-2009",
+					"quote": "aluminum and stainless steel enclosure"
+				}
+			]
+		}
+	],
+	"notes": "Configure-to-order processors: two 2.8GHz or 3.0GHz Quad-Core Intel Xeon 5400 series."
+}
