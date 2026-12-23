@@ -52,44 +52,60 @@
 			"publisher": "Electronics360",
 			"url": "https://electronics360.globalspec.com/article/2188/apple-ipod-shuffle-3rd-generation-4gb-teardown",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "VoiceOver speaks song names"
+			"symbol": "mic",
+			"text": "VoiceOver speaks song, artist and playlist names"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Controls on the earphone cord"
+			"symbol": "headphones",
+			"text": "Controls move to the earphone cord"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Smaller than an AA battery"
+			"symbol": "ruler",
+			"text": "Far smaller than an AA battery"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "4GB, holding up to 1,000 songs"
+		},
+		{
+			"symbol": "music.note.list",
+			"text": "Playlists for the first time on iPod shuffle"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2009-03-11",
+			"value": "2009-03-12",
+			"note": "The date on Apple's Australian release. The page's heading gives the US date, 11 March 2009.",
 			"evidence": [
 				{
 					"source": "apple-shuffle3",
-					"quote": "11 March 2009"
+					"quote": "12 March 2009"
 				}
 			]
 		},
 		"released": {
-			"value": "2009-03-11",
+			"value": "2009-03-12",
 			"evidence": [
 				{
 					"source": "apple-shuffle3",
 					"quote": "now shipping and comes in silver or black"
 				}
-			]
+			],
+			"note": "The date on Apple's Australian release. The page's heading gives the US date, 11 March 2009."
 		},
 		"discontinued": {
-			"value": "2010-09-01",
-			"note": "The date Apple announced its replacement.",
+			"value": "2010-09-02",
+			"note": "The day Apple announced its replacement, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-shuffle4",
@@ -263,6 +279,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "iFixit only works a figure out from watt-hours, which doesn't count."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112497",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod shuffle (3rd generation)"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -302,5 +336,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Shuffle (stylized and marketed as iPod shuffle) is a discontinued digital audio player designed and formerly marketed by Apple. It was the smallest model in Apple's iPod family, and was the first to use flash memory. The first model was announced at the Macworld Conference & Expo on January 11, 2005; the fourth- and final-generation models were introduced on September 1, 2010. The iPod Shuffle was discontinued by Apple on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Shuffle",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387454793"
+	}
 }

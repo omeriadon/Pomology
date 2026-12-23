@@ -1,0 +1,97 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2012-06-12",
+	"name": {
+		"value": "WWDC 2012",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2012: iOS 6 and MacBook Pro with Retina display",
+	"format": "keynote",
+	"date": {
+		"value": "2012-06-12",
+		"note": "It was 11 June 2012 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-all-new-macbook-pro-with-retina",
+				"quote": "June 11, 2012"
+			}
+		]
+	},
+	"summary": "Apple introduced a MacBook Pro with Retina display, updated MacBook Air and MacBook Pro, and previewed iOS 6.",
+	"devices": [
+		"mac-pro-mid-2012",
+		"macbook-air-11-inch-mid-2012",
+		"macbook-air-13-inch-mid-2012",
+		"macbook-pro-13-inch-mid-2012",
+		"macbook-pro-15-inch-mid-2012",
+		"macbook-pro-15-inch-retina-mid-2012"
+	],
+	"systems": [
+		"ios-6"
+	],
+	"highlights": [
+		{
+			"title": "Apple Maps and Passbook",
+			"description": "Apple’s own Maps app and a home for passes and tickets.",
+			"symbol": "map",
+			"evidence": [
+				{
+					"source": "apple-previews-ios-6-with-all-new-maps-siri-feat",
+					"quote": "Apple® today previewed iOS 6, introducing over 200 new features to the world’s most advanced mobile operating system, and"
+				}
+			]
+		},
+		{
+			"title": "Mountain Lion timing",
+			"description": "OS X Mountain Lion was set for July on the Mac App Store.",
+			"symbol": "calendar",
+			"evidence": [
+				{
+					"source": "mountain-lion-available-in-july-from-mac-app-sto",
+					"quote": "Apple® today announced that OS X® Mountain Lion, the ninth major release of the world’s most advanced desktop operating system"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2012-06-12"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2012-06-12"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc12-keynote/id1473854035?i=1000756355506"
+	},
+	"sources": {
+		"apple-previews-ios-6-with-all-new-maps-siri-feat": {
+			"title": "Apple Previews iOS 6 With All New Maps, Siri Features, Facebook Integration, Shared Photo Streams & New Passbook App",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/06/11Apple-Previews-iOS-6-With-All-New-Maps-Siri-Features-Facebook-Integration-Shared-Photo-Streams-New-Passbook-App/",
+			"checked": "2026-12-22"
+		},
+		"mountain-lion-available-in-july-from-mac-app-sto": {
+			"title": "Mountain Lion Available in July From Mac App Store",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/06/11Mountain-Lion-Available-in-July-From-Mac-App-Store/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-all-new-macbook-pro-with-retina": {
+			"title": "Apple Introduces All New MacBook Pro with Retina Display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/06/11Apple-Introduces-All-New-MacBook-Pro-with-Retina-Display/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2012: iOS 6, OS X Mountain Lion, MacBook Pro with Retina display",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc12/",
+			"checked": "2026-12-22"
+		}
+	}
+}

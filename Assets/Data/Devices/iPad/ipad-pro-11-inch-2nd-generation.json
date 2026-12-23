@@ -106,12 +106,6 @@
 			"url": "https://en.wikipedia.org/wiki/IPad_Pro_(4th_generation)",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
 			"publisher": "The Apple Wiki",
@@ -153,24 +147,30 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_ipad_pro_11_(2020)-10137.php",
 			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
+			"symbol": "cube.transparent",
+			"text": "LiDAR Scanner for AR"
+		},
+		{
 			"symbol": "camera",
-			"text": "A LiDAR Scanner and an Ultra Wide rear camera"
-		},
-		{
-			"symbol": "cpu",
-			"text": "A12Z Bionic chip adds a GPU core to the A12X"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6 replaces Wi-Fi 5"
+			"text": "A second rear camera: 10MP Ultra Wide"
 		},
 		{
 			"symbol": "internaldrive",
 			"text": "Storage starts at 128GB instead of 64GB"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A12Z Bionic chip with 6GB of memory"
 		}
 	],
 	"specs": {
@@ -194,8 +194,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2021-04-20",
-			"note": "EveryMac gives the date the M1 iPad Pro replaced it.",
+			"value": "2021-04-21",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 20 April 2021.",
 			"evidence": [
 				{
 					"source": "everymac",
@@ -551,11 +551,10 @@
 		},
 		"proRes": {
 			"value": false,
-			"note": "iPad Pro 12.9-inch (6th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
@@ -682,13 +681,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -790,13 +789,13 @@
 		},
 		"launchOS": {
 			"value": "iPadOS 13",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-announcement",
+					"quote": "iPadOS 13.4"
 				}
-			]
+			],
+			"note": "It shipped with iPadOS 13.4."
 		},
 		"latestOS": {
 			"value": "iPadOS 27",
@@ -838,6 +837,71 @@
 					"quote": "A2068, A2230 on the iPad Pro Wi-Fi + Cellular"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -877,11 +941,10 @@
 				},
 				"refreshRate": {
 					"value": 120,
-					"note": "Apple lists ProMotion, which runs at up to 120Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "ProMotion technology"
 						}
 					]
 				},
@@ -950,11 +1013,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -975,6 +1037,26 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 18 pt for this model, read from the Xcode Simulator. Its screen is 1668 px and 834 pt wide, so 2 px per pt, and Apple gives 264 ppi, so 18 × 2 ÷ 264 × 25.4 = 3.46 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelBottom": {
+					"value": 8.7,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "2X 8.70"
+						}
+					],
+					"note": "The drawing prints 8.7 mm for this side. Drawing 40.38, iPad Pro (11-inch) 2nd Generation, on page 198 of the guidelines."
+				},
+				"bezelTop": {
+					"value": 8.69,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "2X 8.70"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 247.64 mm, less the active area's 230.25 mm and the opposite side's 8.70 mm, all from the same drawing. Drawing 40.38, iPad Pro (11-inch) 2nd Generation, on page 198 of the guidelines."
 				}
 			}
 		}
@@ -1001,6 +1083,65 @@
 							"quote": "Wide: 12MP"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide: 12MP, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five‑element lens (Wide and Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels (Wide)"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps (Wide); 240 fps (Ultra Wide)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 30 fps, or 60 fps (Wide); 60 fps (Ultra Wide)"
+						}
+					]
 				}
 			}
 		},
@@ -1025,6 +1166,65 @@
 							"quote": "Ultra Wide: 10MP"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 125,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five‑element lens (Wide and Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple names Focus Pixels only for the Wide camera."
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps (Wide); 240 fps (Ultra Wide)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 30 fps, or 60 fps (Wide); 60 fps (Ultra Wide)"
+						}
+					]
 				}
 			}
 		},
@@ -1047,6 +1247,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "7MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of features for the front camera has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1115,7 +1365,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The fourth-gen iPad Pro is a line of tablet computers developed and marketed by Apple Inc. Two models, with an 11-inch or 12.9 inch screen, were both announced on March 18, 2020, and released on March 25, 2020. The iPad Pro features a similar design, and the same screen sizes, as the previous gen, but has an upgraded camera module with LiDAR capabilities and an updated A12Z Bionic processor.",
+		"text": "The fourth-generation iPad Pro is a line of tablet computers developed and marketed by Apple Inc. Two models, with an 11-inch or 12.9 inch screen, were both announced on March 18, 2020, and released on March 25, 2020. The iPad Pro features a similar design, and the same screen sizes, as the previous generation, but has an upgraded camera module with LiDAR capabilities and an updated A12Z Bionic processor with one additional GPU core.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(4th_generation)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1380435033"
 	}

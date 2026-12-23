@@ -42,31 +42,60 @@
 			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/11x%20-%2010.7.x/11G1120.json",
 			"checked": "2026-12-22"
 		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
-			"checked": "2026-12-22"
-		},
 		"notebookcheck-air13-08": {
 			"title": "Review Apple MacBook Air Subnotebook",
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Air-Subnotebook.7979.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"appledb-device": {
+			"title": "MacBook Air (Early 2008) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookAir1%2C1.json",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook Air (Early 2008) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-core-2-duo-1.6-13-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wikipedia-camera": {
+			"title": "MacBook Air (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"ifixit-air-teardown": {
+			"title": "MacBook Air Models A1237 and A1304 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+Models+A1237+and+A1304+Teardown/598",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "scalemass",
-			"text": "First MacBook Air, 4mm at its thinnest"
+			"symbol": "laptopcomputer",
+			"text": "The first MacBook Air, the world's thinnest notebook",
+			"breakthrough": true
 		},
 		{
-			"symbol": "cable.connector",
+			"symbol": "rectangle.and.hand.point.up.left",
+			"text": "Multi-Touch trackpad gestures"
+		},
+		{
+			"symbol": "opticaldiscdrive",
 			"text": "No built-in optical drive"
 		},
 		{
-			"symbol": "hand.point.up.left",
-			"text": "Multi-Touch trackpad"
+			"symbol": "memorychip",
+			"text": "A solid-state drive option"
 		}
 	],
 	"specs": {
@@ -84,16 +113,17 @@
 			"value": "2008-01-30",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2008-01-30"
 				}
 			]
 		},
 		"discontinued": {
-			"value": "2008-10-14",
+			"value": "2008-10-15",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 14 October 2008.",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2008-10-14"
 				}
 			]
@@ -165,11 +195,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s tech specs list no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Solid-state trackpad with multi-touch gesture support for precise cursor control; supports two-finger scrolling, pinch, rotate, swipe, tap,"
 				}
 			]
 		},
@@ -184,11 +214,11 @@
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists this trackpad, with no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Solid-state trackpad with multi-touch gesture support for precise cursor control; supports two-finger scrolling, pinch, rotate, swipe, tap,"
 				}
 			]
 		},
@@ -232,51 +262,96 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1115,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 1115"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 1663,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 1663"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 899,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 899"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 1413,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 1413"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2044,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 2044"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in AirPort Extreme Wi-Fi wireless networking (based on IEEE 802.11n draft specification); IEEE 802.11a/b/g compatible"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Analog audio output/headphone out (minijack)"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
@@ -433,6 +508,25 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "No built-in drive. An external USB SuperDrive was optional.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Optional external USB MacBook Air SuperDrive"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Micro-DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "micro-DVI"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [],
 			"note": "Apple lists the ports and no Ethernet port.",
@@ -445,11 +539,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.5",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version Apple’s tech specs list with this Mac.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X v10.5 Leopard"
 				}
 			]
 		},
@@ -563,11 +657,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) glossy widescreen TFT LED backlit display with support for millions of colors"
 						}
 					]
 				},
@@ -599,25 +693,20 @@
 				},
 				"megapixels": {
 					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
+					"note": "640 × 480 pixels is 0.3 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480)"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "480p",
-					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
+							"source": "wikipedia-camera",
+							"quote": "(640 × 480)"
 						}
 					]
 				}
@@ -649,6 +738,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "667MHz DDR2 SDRAM onboard"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						80
@@ -666,6 +764,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "80GB 4200-rpm Parallel ATA hard disk drive2"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel GMA X3100"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA X3100 graphics processor with 144MB of DDR2 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "144MB of DDR2 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA X3100 graphics processor with 144MB of DDR2 SDRAM shared with main memory"
 						}
 					]
 				},
@@ -703,6 +832,12 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 29.6, "height": 14, "source": "ifixit-air-teardown", "estimated": true, "note": "MagSafe and the port door were measured from the hinge edge on iFixit’s photo of the open case, scaled by the published depth." },
+		{ "part": "port", "face": "right", "y": 38, "height": 8, "label": "Micro-DVI", "source": "ifixit-air-teardown", "estimated": true, "note": "The three ports’ places inside the port door were estimated from iFixit’s photos." },
+		{ "part": "usb-a-port", "face": "right", "y": 52, "height": 13, "source": "ifixit-air-teardown", "estimated": true },
+		{ "part": "headphone-jack", "face": "right", "y": 66, "height": 5, "source": "ifixit-air-teardown", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -711,16 +846,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E3E3E5",
+				"highlight": "#E6E6E8",
+				"shadow": "#D6D6D8",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Air is a discontinued line of notebook computers developed and manufactured by Apple from 2008 to 2020. The Air was originally positioned above the previous MacBook line as a premium ultraportable. Since then, the original MacBook's discontinuation in 2012 and lowered prices on subsequent iterations made the Air Apple's entry-level notebook.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392408053"
+	},
 	"images": [
 		{
 			"finish": "Silver",

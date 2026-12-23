@@ -22,12 +22,6 @@
 		}
 	],
 	"sources": {
-		"geekbench7-search": {
-			"title": "Geekbench 7 CPU search results for Mac14,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v7/cpu/search?q=Mac14,5",
-			"checked": "2026-12-21"
-		},
 		"geekbench7-single": {
 			"title": "Geekbench 7 result 1137737",
 			"publisher": "Geekbench",
@@ -106,12 +100,6 @@
 			"url": "https://www.apple.com/105/media/us/macbook-pro-14-and-16/2021/a1c5d17e-d8e4-4fa8-b70a-bc61bd266412/ar/macbook_pro_14_silver.usdz",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for Mac14,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=Mac14,5",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19488189",
 			"publisher": "Geekbench",
@@ -129,28 +117,46 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-macbook-pro-14-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"nc-m2max": {
+			"title": "Apple M2 Max processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Max-Processor-Benchmarks-and-Specs.682771.0.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M2 Max replaces M1 Max, with up to a 38-core GPU"
+			"text": "M2 Max, with up to a 38-core GPU"
 		},
 		{
 			"symbol": "memorychip",
 			"text": "Up to 96GB of memory"
 		},
 		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
+			"symbol": "display.2",
+			"text": "HDMI drives up to an 8K display"
 		},
 		{
-			"symbol": "rectangle.connected.to.line.below",
-			"text": "HDMI drives up to 8K at 60Hz or 4K at 240Hz"
+			"symbol": "wifi",
+			"text": "Wi-Fi 6E"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 18 hours of battery life"
+			"text": "An extra hour of battery life"
 		}
 	],
 	"specs": {
@@ -314,11 +320,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "From the fan count in Wikipedia's specification table for this generation.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-mbp-as",
+					"quote": "Number of fan(s) 2"
 				}
 			]
 		},
@@ -413,21 +419,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -523,11 +529,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -842,21 +848,21 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -986,6 +992,30 @@
 							"quote": "96W USB-C Power Adapter (included with M2 Pro with 12‑core CPU or M2 Max, configurable with M2 Pro with 10‑core CPU)"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "nc-m2max",
+							"quote": "32, 64, or 96 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -1078,6 +1108,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "96W USB-C Power Adapter (included with M2 Pro with 12‑core CPU or M2 Max, configurable with M2 Pro with 10‑core CPU)"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "nc-m2max",
+							"quote": "32, 64, or 96 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
 						}
 					]
 				}

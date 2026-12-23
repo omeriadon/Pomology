@@ -1,0 +1,101 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-45w-magsafe-power-adapter",
+	"type": "charger",
+	"name": "Apple 45W MagSafe Power Adapter",
+	"summary": "The adaptor with an L-shaped MagSafe connector for MacBook Air.",
+	"sources": {
+		"appledb": {
+			"title": "45W MagSafe Power Adapter with \"L\" style connector (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/45W%20MagSafe%20Power%20Adapter%20with%20%27L%27%20style%20connector.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 45W MagSafe Power Adapter for MacBook Air (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20160302063539/http://www.apple.com:80/au/shop/product/MC747X/A/apple-45w-magsafe-power-adapter-for-macbook-air?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2010-10-20",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2010-10-20\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 129
+			},
+			"note": "Price on Apple's Australian store in March 2016, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 45W MagSafe Power Adapter for MacBook Air A$129.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1374"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1374\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 45,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "45W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 45W MagSafe Power Adapter/Product"
+		}
+	]
+}

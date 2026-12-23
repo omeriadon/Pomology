@@ -1,0 +1,79 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2001-05-22",
+	"name": {
+		"value": "WWDC 2001",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2001",
+	"format": "keynote",
+	"date": {
+		"value": "2001-05-22",
+		"note": "It was 21 May 2001 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-to-pre-install-mac-os-x-ahead-of-schedule",
+				"quote": "May 21, 2001"
+			}
+		]
+	},
+	"summary": "Apple said Mac OS X would be preinstalled on Macs, introduced Mac OS X Server and moved to flat-panel displays only.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Flat-panel displays only",
+			"description": "Apple dropped CRT displays from its display range.",
+			"symbol": "display",
+			"evidence": [
+				{
+					"source": "apple-first-to-offer-all-lcd-flat-panel-display",
+					"quote": "Apple® today announced that it will become the first in the industry to move to an all LCD flat panel display pro lineup"
+				}
+			]
+		},
+		{
+			"title": "Mac OS X Server",
+			"description": "The server version of Mac OS X.",
+			"symbol": "server.rack",
+			"evidence": [
+				{
+					"source": "apple-introduces-mac-os-x-server",
+					"quote": "Apple® today introduced the all new, industrial-strength, Mac® OS X Server operating system along with new Macintosh® Server G4"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-first-to-offer-all-lcd-flat-panel-display": {
+			"title": "Apple First to Offer All LCD Flat Panel Display Lineup",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2001/05/21Apple-First-to-Offer-All-LCD-Flat-Panel-Display-Lineup/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-mac-os-x-server": {
+			"title": "Apple Introduces Mac OS X Server",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2001/05/21Apple-Introduces-Mac-OS-X-Server/",
+			"checked": "2026-12-22"
+		},
+		"apple-to-pre-install-mac-os-x-ahead-of-schedule": {
+			"title": "Apple to Pre-Install Mac OS X Ahead of Schedule",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2001/05/21Apple-to-Pre-Install-Mac-OS-X-Ahead-of-Schedule/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2001: 17-inch Apple Studio Display, Mac OS X pre-installed",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc01/",
+			"checked": "2026-12-22"
+		}
+	}
+}

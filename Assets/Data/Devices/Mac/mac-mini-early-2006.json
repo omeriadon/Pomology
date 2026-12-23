@@ -59,20 +59,50 @@
 			"publisher": "AppleDB",
 			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/10x%20-%2010.6.x/10K1128.json",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All Mac mini Benchmarks (2005-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-mini-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"everymac-discontinued": {
+			"title": "Apple Mac mini specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac_mini_cs_1.5.html",
+			"checked": "2026-12-23"
+		},
+		"appledb-device": {
+			"title": "Mac mini (Early 2006) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macmini1%2C1-Early-2006.json",
+			"checked": "2026-12-23"
+		},
+		"apple-mini-2006-image": {
+			"title": "Mac mini (2006) port diagram (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20060308002206/http://images.apple.com/macmini/images/indexports20060229.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "First Mac mini with Intel processors"
+			"text": "The first Mac mini with Intel processors"
 		},
 		{
 			"symbol": "wifi",
 			"text": "Wi-Fi and Bluetooth built in"
 		},
 		{
-			"symbol": "cable.connector",
-			"text": "Gigabit Ethernet and four USB 2.0 ports"
+			"symbol": "network",
+			"text": "Gigabit Ethernet"
 		}
 	],
 	"specs": {
@@ -96,11 +126,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2006-09-06",
+			"value": "2006-09-07",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 6 September 2006.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2006-09-06"
+					"source": "everymac-discontinued",
+					"quote": "Discontinued Date: September 6, 2006"
 				}
 			]
 		},
@@ -181,11 +212,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple includes no keyboard with Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "In the Box"
 				}
 			]
 		},
@@ -220,31 +251,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "; built-in Bluetooth 2.0+EDR (Enhanced Data Rate) module."
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in speakers, combined optical digital audio input/audio line in, combined optical digital audio output/headphone out"
 				}
 			]
 		},
@@ -294,11 +325,11 @@
 			]
 		},
 		"externalDisplayMax": {
-			"value": "2560 × 1600",
+			"value": "1920 × 1200",
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "DVI video output to support digital resolutions up to 1920 by 1200 pixels; supports 20-inch Apple Cinema Display and 23-inch Apple Cinema HD Display; supports coherent digital displays up to 154MHz; supports noncoherent digital displays up to 135MHz"
+					"quote": "DVI video output to support digital resolutions up to 1920 by 1200 pixels"
 				}
 			]
 		},
@@ -332,11 +363,11 @@
 			]
 		},
 		"usbAPorts": {
-			"value": 2,
+			"value": 4,
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "USB 2.0 ports (up to 480 Mbps); DVI output; VGA output (using included adapter); S-video and composite video output4"
+					"quote": "Four USB 2.0 ports (up to 480 Mbps)"
 				}
 			]
 		},
@@ -392,11 +423,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.4",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "Shipped with Mac OS X Tiger, version 10.4.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X v10.4 Tiger (includes Spotlight, Dashboard, Mail, iChat AV, Safari, Address Book, QuickTime, iCal, DVD Player, Xcode Developer Tools)"
 				}
 			]
 		},
@@ -427,6 +458,50 @@
 				{
 					"source": "appledb",
 					"quote": "A1176"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "Combo drive or SuperDrive",
+			"note": "The cheaper processor comes with the Combo drive and the faster one with the SuperDrive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading Combo drive (DVD-ROM/CD-RW)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading SuperDrive with double-layer support"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 400"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 400 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "DVI output"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 1387,
+			"note": "EveryMac's average of Geekbench 2 32-bit, all cores submitted to Primate Labs, for the base configuration. 1.66GHz: 2153.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 1387"
 				}
 			]
 		}
@@ -503,6 +578,46 @@
 							"quote": "A$999"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "667MHz DDR2 SDRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "60GB 5400-rpm Serial ATA"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel GMA950"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA950 graphics processor with 64MB of DDR2 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "64MB of DDR2 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA950 graphics processor with 64MB of DDR2 SDRAM shared with main memory"
+						}
+					]
 				}
 			}
 		},
@@ -570,9 +685,62 @@
 							"quote": "A$1299"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "667MHz DDR2 SDRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512MB of 667MHz DDR2 SDRAM (PC2-5300), supports up to 2GB"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "80GB 5400-rpm Serial ATA"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel GMA950"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA950 graphics processor with 64MB of DDR2 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "64MB of DDR2 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel GMA950 graphics processor with 64MB of DDR2 SDRAM shared with main memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 22.8, "y": 17.4, "width": 9.8, "height": 9.8, "source": "apple-mini-2006-image", "estimated": true, "note": "Measured on Apple's view of the back, which also shows a little of the top, scaled by the published width." },
+		{ "part": "power-port", "face": "back", "x": 23.2, "y": 37.6, "width": 5.9, "height": 12.4, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 38.0, "y": 38.0, "width": 14.4, "height": 11.7, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 54.2, "y": 38.2, "width": 7.8, "height": 12.4, "label": "FireWire 400", "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 82.9, "y": 38.9, "width": 39.8, "height": 11.1, "label": "DVI", "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 110.9, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.4, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.8, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.3, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 130.8, "y": 17.4, "width": 4.2, "height": 4.2, "label": "Audio line in", "source": "apple-mini-2006-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 143.2, "y": 17.4, "width": 4.2, "height": 4.2, "source": "apple-mini-2006-image", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -582,14 +750,26 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs-mini-2009",
 					"quote": "aluminum and polycarbonate enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#B4B5B9",
+				"highlight": "#DADBDE",
+				"shadow": "#A5A6AA",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio. From its launch, the device has been sold without a display, keyboard, or mouse, and was originally marketed with the slogan \"BYODKM\" (Bring Your Own Display, Keyboard, and Mouse). This strategic pitch targeted current owners of Windows desktop computers; by leveraging peripherals users likely already owned, the computer offered a cost-effective way to switch to a Mac.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	}
 }

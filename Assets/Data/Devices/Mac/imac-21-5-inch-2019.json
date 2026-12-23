@@ -71,20 +71,44 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/differences-between-imac-2019-2020-27-inch-5k.html",
 			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-21-5-quick-start": {
+			"title": "iMac (21.5-inch, late 2015) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201121091104/https://manuals.info.apple.com/MANUALS/1000/MA1728/en_US/imac-21-late2015-quickstart.pdf",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-4k-2017-quick-start": {
+			"title": "iMac (Retina 4K, 21.5-inch, 2017) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200927080223/https://manuals.info.apple.com/MANUALS/1000/MA1788/en_US/imac-4k-mid2017-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "6-core 8th-generation Intel Core processors for the first time in the 21.5-inch iMac"
+			"text": "6-core 8th-generation Intel processors, a first for the 21.5-inch"
 		},
 		{
 			"symbol": "speedometer",
-			"text": "Up to 60 percent faster than before"
+			"text": "Up to 60 per cent faster than before"
 		},
 		{
 			"symbol": "sparkles",
-			"text": "Radeon Pro Vega graphics as an option for the first time"
+			"text": "Radeon Pro Vega graphics as an option"
 		}
 	],
 	"specs": {
@@ -235,11 +259,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "iMac (24-inch, M1, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
@@ -341,21 +365,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
@@ -369,18 +393,8 @@
 			]
 		},
 		"microphones": {
-			"value": 2,
-			"note": "Apple's tech specs say only Microphone. EveryMac says the iMacs before the 2020 27-inch model have dual microphones.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Microphone"
-				},
-				{
-					"source": "everymac-diff",
-					"quote": "instead of dual microphones"
-				}
-			]
+			"value": null,
+			"note": "Sources disagree: Apple says only Microphone, EveryMac’s page for this model says 1, and its 2019 and 2020 comparison says the earlier iMacs of this design have dual microphones."
 		},
 		"usbSpeed": {
 			"value": 40,
@@ -411,11 +425,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
 				}
 			]
 		},
@@ -505,11 +519,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -561,6 +575,16 @@
 				{
 					"source": "everymac",
 					"quote": "A2116 (EMC 3195)"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB-A ports"
 				}
 			]
 		}
@@ -626,11 +650,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "yes, some also have nantexture"
+							"source": "everymac-diff",
+							"quote": "All of these models have a basic anti-glare coating by default"
 						}
 					]
 				},
@@ -674,11 +697,11 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the frame above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "FaceTime HD camera"
 						}
 					]
 				}
@@ -701,15 +724,11 @@
 				},
 				"megapixels": {
 					"value": 0.9,
-					"note": "Apple doesn't give the resolution. EveryMac says iMacs before the 2020 27-inch model have a 720p camera; 1280 × 720 pixels is 0.9 megapixels.",
+					"note": "720p is 1280 × 720 pixels, or 0.9 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
-						},
-						{
-							"source": "everymac-diff",
-							"quote": "earlier models are 720p"
+							"source": "wikipedia-imac",
+							"quote": "720p FaceTime HD camera"
 						}
 					]
 				},
@@ -717,12 +736,8 @@
 					"value": "720p",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
-						},
-						{
-							"source": "everymac-diff",
-							"quote": "earlier models are 720p"
+							"source": "wikipedia-imac",
+							"quote": "720p FaceTime HD camera"
 						}
 					]
 				}
@@ -812,6 +827,46 @@
 						{
 							"source": "apple-specs",
 							"quote": "Power cord"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "2400MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 2400MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro 555X"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 555X with 2GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "2GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 555X with 2GB of GDDR5 memory"
 						}
 					]
 				}
@@ -905,9 +960,63 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 2666MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro 560X"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 560X with 4GB of GDDR5 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR5",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro 560X with 4GB of GDDR5 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Placed on Apple’s drawing of the back of the late 2015 21.5-inch iMac, which has the same body, scaled by the published width." },
+		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 167.0, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true, "note": "Thunderbolt 3 and Ethernet are placed by their spacing from the USB ports on Apple’s drawing of the 2017 4K 21.5-inch iMac. That drawing is not to scale across the body, so only the spacing is used." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 177.5, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 192.7, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -934,5 +1043,11 @@
 			]
 		}
 	],
-	"notes": "Configure-to-order processor: 3.2GHz 6-core Intel Core i7. Graphics: Radeon Pro 555X (2GB) or 560X (4GB), with Radeon Pro Vega 20 (4GB) as an option on the 3.0GHz model."
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
+	"notes": "Configure-to-order processor: 3.2GHz 6-core Intel Core i7. Graphics: Radeon Pro 555X (2GB) or 560X (4GB), with Radeon Pro Vega 20 (4GB) as an option on the 3.0GHz model.",
+	"predecessor": "imac-21-5-inch-retina-4k-2017"
 }

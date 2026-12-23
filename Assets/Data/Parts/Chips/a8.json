@@ -4,6 +4,7 @@
 	"id": "a8",
 	"type": "chip",
 	"name": "A8",
+	"predecessor": "a7",
 	"summary": "Apple's 64-bit chip with the M8 motion coprocessor, used in iPad mini 4.",
 	"sources": {
 		"apple-specs": {
@@ -41,6 +42,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2014/09/09Apple-Announces-iPhone-6-iPhone-6-Plus-The-Biggest-Advancements-in-iPhone-History",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Mini 4 A1538 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-mini-4-a1538-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -75,11 +88,11 @@
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -114,6 +127,30 @@
 				{
 					"source": "apple-news-6",
 					"quote": "The A8 chip also includes a new, powerful Apple-designed image signal processor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 1.5,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.5 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 1.5 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 12.8,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "12.8 GB/s"
 				}
 			]
 		}

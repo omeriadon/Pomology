@@ -1,0 +1,84 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2003-01-08",
+	"name": {
+		"value": "Macworld 2003",
+		"evidence": [
+			{
+				"source": "apple-unveils-safari",
+				"quote": "Macworld"
+			}
+		]
+	},
+	"title": "Macworld 2003: 12-inch and 17-inch PowerBooks",
+	"format": "keynote",
+	"date": {
+		"value": "2003-01-08",
+		"note": "It was 7 January 2003 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-unveils-safari",
+				"quote": "January 7, 2003"
+			}
+		]
+	},
+	"summary": "Apple introduced 12-inch and 17-inch PowerBook G4s, AirPort Extreme, Safari and Keynote.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Safari",
+			"description": "Apple’s own web browser for the Mac.",
+			"symbol": "safari",
+			"evidence": [
+				{
+					"source": "apple-unveils-safari",
+					"quote": "Apple® today unveiled Safari™, the fastest and easiest to use web browser ever created for the Mac®"
+				}
+			]
+		},
+		{
+			"title": "Keynote",
+			"description": "Presentation software.",
+			"symbol": "play.rectangle",
+			"evidence": [
+				{
+					"source": "apple-unveils-keynote",
+					"quote": "Apple® today unveiled Keynote™, a new generation of presentation software that brings the ability to create stunning"
+				}
+			]
+		},
+		{
+			"title": "AirPort Extreme",
+			"description": "802.11g wireless networking.",
+			"symbol": "wifi",
+			"evidence": [
+				{
+					"source": "apple-sells-over-150-000-airport-extreme-product",
+					"quote": "Apple® today announced that more than 150,000 AirPort® Extreme wireless networking products have been sold this past quarter"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-unveils-safari": {
+			"title": "Apple Unveils Safari",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2003/01/07Apple-Unveils-Safari/",
+			"checked": "2026-12-22"
+		},
+		"apple-unveils-keynote": {
+			"title": "Apple Unveils Keynote",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2003/01/07Apple-Unveils-Keynote/",
+			"checked": "2026-12-22"
+		},
+		"apple-sells-over-150-000-airport-extreme-product": {
+			"title": "Apple Sells Over 150,000 AirPort Extreme Products",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2003/04/15Apple-Sells-Over-150-000-AirPort-Extreme-Products/",
+			"checked": "2026-12-22"
+		}
+	}
+}

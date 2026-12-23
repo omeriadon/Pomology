@@ -8,6 +8,8 @@ Things to add to Pomology later. Not urgent, not in any order.
    - Make sure every device has its photo, added as an imageset (see Images in `Docs/collecting-data.md` for which catalogue).
    - Use the same angle, background and lighting for every device so the catalogue looks consistent.
    - Check for missing or mismatched images with a script, not by eye.
+2. **Macs from before 2006**
+   - More than 130 models, so it needs its own plan for where the specs and photos come from before any are added.
 
 ## Ideas
 

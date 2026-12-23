@@ -4,6 +4,7 @@
 	"id": "core-4th-generation",
 	"type": "chip",
 	"name": "Intel Core (4th gen)",
+	"predecessor": "core-3rd-generation",
 	"summary": "Intel's fourth-gen Core processors.",
 	"sources": {
 		"apple-mac-mini-late-2014": {
@@ -59,9 +60,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112434",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Haswell (microarchitecture)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Haswell_(microarchitecture)",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "22 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node 22 nm"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "1-4ghz-dual-core-i5",
@@ -73,6 +90,24 @@
 						{
 							"source": "apple-mac-mini-late-2014",
 							"quote": "1.4GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.4,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "1.4GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.7,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "1.4GHz dual-core Intel Core i5 (Turbo Boost up to 2.7GHz) with 3MB on-chip shared L3 cache"
 						}
 					]
 				}
@@ -90,6 +125,24 @@
 							"quote": "2.6GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.6,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.6GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2013",
+							"quote": "Configurable to 2.6GHz dual-core Intel Core i5 (Turbo Boost up to 3.1GHz) with 3MB shared L3 cache or 2.8GHz dual-core Intel Core i7 (Turbo Boost up to 3.3GHz) with 4MB shared L3 cache."
+						}
+					]
 				}
 			}
 		},
@@ -103,6 +156,24 @@
 						{
 							"source": "apple-mac-mini-late-2014",
 							"quote": "2.8GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.8GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.3,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2014",
+							"quote": "2.8GHz dual-core Intel Core i5 (Turbo Boost up to 3.3GHz) with 3MB on-chip shared L3 cache"
 						}
 					]
 				}
@@ -120,6 +191,24 @@
 							"quote": "1.3GHz dual-core Intel Core i5"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-mid-2013",
+							"quote": "1.3GHz dual-core Intel Core i5"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.6,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-mid-2013",
+							"quote": "Processor 1.3GHz dual-core Intel Core i5 (Turbo Boost up to 2.6GHz) with 3MB shared L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -133,6 +222,24 @@
 						{
 							"source": "apple-macbook-pro-15-inch-mid-2015",
 							"quote": "2.2GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "2.2GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "2.2GHz quad-core Intel Core i7 processor (Turbo Boost up to 3.4GHz) with 6MB shared L3 cache"
 						}
 					]
 				}
@@ -150,6 +257,24 @@
 							"quote": "2.5GHz quad-core Intel Core i7 (Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "2.5GHz quad-core Intel Core i7 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.7,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2015",
+							"quote": "Configurable to 2.5GHz quad-core Intel Core i7 (Turbo Boost up to 3.7GHz) with 6MB shared L3 cache or 2.8GHz quad-core Intel Core i7 (Turbo Boost up to 4.0GHz) with 6MB shared L3 cache."
+						}
+					]
 				}
 			}
 		},
@@ -163,6 +288,24 @@
 						{
 							"source": "apple-macbook-pro-15-inch-late-2013",
 							"quote": "2.0GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "2.0GHz quad-core Intel Core i7 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "2.0GHz quad-core Intel Core i7 processor (Turbo Boost up to 3.2GHz) with 6MB shared L3 cache"
 						}
 					]
 				}
@@ -180,6 +323,24 @@
 							"quote": "2.3GHz quad-core Intel Core i7 (Turbo B"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.3,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "2.3GHz quad-core Intel Core i7 (Turbo B"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2013",
+							"quote": "Configurable to 2.3GHz quad-core Intel Core i7 (Turbo Boost up to 3.5GHz) with 6MB shared L3 cache or 2.6GHz quad-core Intel Core i7 (Turbo Boost up to 3.8GHz) with 6MB shared L3 cache."
+						}
+					]
 				}
 			}
 		},
@@ -193,6 +354,24 @@
 						{
 							"source": "apple-macbook-pro-13-inch-late-2013",
 							"quote": "2.4GHz dual-core Intel Core i5 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2013",
+							"quote": "2.4GHz dual-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.9,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-13-inch-late-2013",
+							"quote": "2.4GHz dual-core Intel Core i5 processor (Turbo Boost up to 2.9GHz) with 3MB shared L3 cache"
 						}
 					]
 				}
@@ -210,6 +389,24 @@
 							"quote": "2.7GHz quad-core Intel Core i5 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.7,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.7GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.7GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.2GHz) with 4MB L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -223,6 +420,24 @@
 						{
 							"source": "apple-imac-21-5-inch-late-2013",
 							"quote": "2.9GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.9,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.9GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.6,
+					"evidence": [
+						{
+							"source": "apple-imac-21-5-inch-late-2013",
+							"quote": "2.9GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.6GHz) with 6MB L3 cache"
 						}
 					]
 				}
@@ -240,6 +455,24 @@
 							"quote": "3.2GHz quad-core Intel Core i5 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.2GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.2GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.6GHz) with 6MB L3 cache"
+						}
+					]
 				}
 			}
 		},
@@ -253,6 +486,24 @@
 						{
 							"source": "apple-imac-27-inch-late-2013",
 							"quote": "3.4GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.4,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.4GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.8,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-late-2013",
+							"quote": "3.4GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.8GHz) with 6MB L3 cache"
 						}
 					]
 				}
@@ -270,6 +521,24 @@
 							"quote": "3.5GHz quad-core Intel Core i5 processo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.5,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-late-2014",
+							"quote": "3.5GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.9,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-late-2014",
+							"quote": "Processor 3.5GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.9GHz)"
+						}
+					]
 				}
 			}
 		},
@@ -283,6 +552,24 @@
 						{
 							"source": "apple-imac-27-inch-retina-5k-mid-2015",
 							"quote": "3.3GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.3,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-mid-2015",
+							"quote": "3.3GHz quad-core Intel Core i5 processo"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.7,
+					"evidence": [
+						{
+							"source": "apple-imac-27-inch-retina-5k-mid-2015",
+							"quote": "Processor 3.3GHz quad-core Intel Core i5 processor (Turbo Boost up to 3.7GHz)"
 						}
 					]
 				}

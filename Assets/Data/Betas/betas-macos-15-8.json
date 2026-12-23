@@ -91,6 +91,18 @@
 					"source": "security-releases",
 					"quote": "14 Sep 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Bluetooth flaw that could let a remote attacker run code",
+					"symbol": "wave.3.right",
+					"source": "sec-149043"
+				},
+				{
+					"text": "Fixes a CUPS flaw that could let a remote user run code",
+					"symbol": "printer",
+					"source": "sec-149043"
+				}
 			]
 		},
 		{
@@ -144,6 +156,13 @@
 				{
 					"source": "security-releases",
 					"quote": "28 Sep 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a possibly exploited CoreGraphics flaw triggered by crafted files",
+					"symbol": "doc",
+					"source": "sec-149229"
 				}
 			]
 		},
@@ -212,6 +231,18 @@
 					"source": "wf",
 					"quote": "26 October 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that let attackers break out of the web content sandbox",
+					"symbol": "globe",
+					"source": "sec-149523"
+				},
+				{
+					"text": "Fixes a Mail flaw that allowed remote denial of service",
+					"symbol": "envelope",
+					"source": "sec-149523"
+				}
 			]
 		},
 		{
@@ -243,6 +274,18 @@
 				{
 					"source": "wf",
 					"quote": "9 November 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that let a remote attacker join an iMessage group chat",
+					"symbol": "message",
+					"source": "sec-149720"
+				},
+				{
+					"text": "Fixes Bluetooth attackers getting around AirPlay pairing code limits",
+					"symbol": "airplayvideo",
+					"source": "sec-149720"
 				}
 			]
 		},
@@ -310,6 +353,18 @@
 				{
 					"source": "wf",
 					"quote": "14 December 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a CUPS flaw that could let a remote user run code",
+					"symbol": "printer",
+					"source": "sec-150145"
+				},
+				{
+					"text": "Fixes an Xsan flaw that could crash the Mac remotely",
+					"symbol": "externaldrive",
+					"source": "sec-150145"
 				}
 			]
 		},
@@ -419,6 +474,36 @@
 			"title": "macOS 15.8.1",
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/ios/macOS;24H32.json",
+			"checked": "2026-12-22"
+		},
+		"sec-149043": {
+			"title": "About the security content of macOS Sequoia 15.8",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149043",
+			"checked": "2026-12-22"
+		},
+		"sec-149229": {
+			"title": "About the security content of macOS Sequoia 15.8.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149229",
+			"checked": "2026-12-22"
+		},
+		"sec-149523": {
+			"title": "About the security content of macOS Sequoia 15.8.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149523",
+			"checked": "2026-12-22"
+		},
+		"sec-149720": {
+			"title": "About the security content of macOS Sequoia 15.8.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149720",
+			"checked": "2026-12-22"
+		},
+		"sec-150145": {
+			"title": "About the security content of macOS Sequoia 15.8.4",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/150145",
 			"checked": "2026-12-22"
 		}
 	}

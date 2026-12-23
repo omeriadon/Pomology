@@ -40,6 +40,18 @@
 					"source": "security-releases",
 					"quote": "16 Sep 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes VPN traffic leaking outside the tunnel",
+					"symbol": "network",
+					"source": "sec-121246"
+				},
+				{
+					"text": "Fixes Siri reading contact numbers from the Lock Screen",
+					"symbol": "lock.open",
+					"source": "sec-121246"
+				}
 			]
 		},
 		{
@@ -72,6 +84,18 @@
 					"source": "wf",
 					"quote": "28 October 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes Siri reaching contacts from the Lock Screen",
+					"symbol": "lock.open",
+					"source": "sec-121567"
+				},
+				{
+					"text": "Fixes a flaw where an image could disclose memory",
+					"symbol": "photo",
+					"source": "sec-121567"
+				}
 			]
 		},
 		{
@@ -87,6 +111,13 @@
 				{
 					"source": "wf",
 					"quote": "19 November 2024"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes exploited JavaScriptCore and WebKit flaws",
+					"symbol": "safari",
+					"source": "sec-121754"
 				}
 			]
 		}
@@ -120,6 +151,24 @@
 			"title": "Apple security releases",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-22"
+		},
+		"sec-121246": {
+			"title": "About the security content of iOS 17.7 and iPadOS 17.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121246",
+			"checked": "2026-12-22"
+		},
+		"sec-121567": {
+			"title": "About the security content of iOS 17.7.1 and iPadOS 17.7.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121567",
+			"checked": "2026-12-22"
+		},
+		"sec-121754": {
+			"title": "About the security content of iOS17.7.2 and iPadOS 17.7.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121754",
 			"checked": "2026-12-22"
 		}
 	}

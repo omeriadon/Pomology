@@ -42,28 +42,44 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-13"
+		},
+		"wikipedia-tvos": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A15 Bionic chip for faster performance"
+			"symbol": "dollarsign.circle",
+			"text": "A lower starting price"
 		},
 		{
 			"symbol": "tv",
-			"text": "HDR10+ joins Dolby Vision and HDR10"
-		},
-		{
-			"symbol": "cable.connector",
-			"text": "Siri Remote now charges over USB-C"
-		},
-		{
-			"symbol": "ruler",
-			"text": "Smaller and lighter than the model before it"
+			"text": "HDR10+ support"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "Twice the storage at the entry level"
+			"text": "Twice the storage"
+		},
+		{
+			"symbol": "ruler",
+			"text": "Smaller and half the weight"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "Siri Remote charges over USB-C"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A15 Bionic chip"
 		}
 	],
 	"notes": "Apple sells two versions of this model: a 64GB Wi-Fi version and a 128GB Wi-Fi + Ethernet version with Thread. Apple replaced it with the fourth-gen model.",
@@ -86,9 +102,27 @@
 				}
 			]
 		},
+		"launchOS": {
+			"value": "tvOS 16",
+			"evidence": [
+				{
+					"source": "wikipedia-tvos",
+					"quote": "tvOS 16.0 (20J8378) was shipped preinstalled on some launch Apple TV 4K (3rd generation) devices"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 27",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
+				}
+			]
+		},
 		"discontinued": {
-			"value": "2026-10-13",
-			"note": "Apple replaced it when the fourth-gen model was announced, which was 14 October in Australia. RefurbMe gives 13 November 2026, the day the new model went on sale, so the trackers disagree by a month.",
+			"value": "2026-10-14",
+			"note": "The day Apple announced its replacement, in Australia. RefurbMe gives 13 November 2026, the day the new model went on sale.",
 			"evidence": [
 				{
 					"source": "macrumors",
@@ -161,7 +195,7 @@
 			"evidence": [
 				{
 					"source": "macrumors",
-					"quote": "No built-in microphone array in the box; microphone only in the Siri Remote."
+					"quote": "No built-in microphone array in the box; microphone only in the ‌Siri‌ Remote"
 				}
 			]
 		},
@@ -297,9 +331,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 22.32, "y": 14.57, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 46.5, "y": 13.64, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 69.28, "y": 14.57, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 22.32,
+			"y": 14.57,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 46.5,
+			"y": 13.64,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 69.28,
+			"y": 14.57,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

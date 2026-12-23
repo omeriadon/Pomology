@@ -69,25 +69,32 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_classic",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Small anodised aluminium body"
+			"symbol": "ipod",
+			"text": "A much smaller iPod that holds 1,000 songs"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Introduced the Click Wheel"
+			"symbol": "circle.circle",
+			"text": "Introduces the Click Wheel"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Five colours"
+			"symbol": "paintpalette",
+			"text": "Anodised aluminium in five colours"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2004-01-06",
+			"value": "2004-01-07",
+			"note": "The source gives the US date, 6 January 2004, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-mini1",
@@ -106,8 +113,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2005-02-23",
-			"note": "The date Apple announced its replacement.",
+			"value": "2005-02-24",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 23 February 2005.",
 			"evidence": [
 				{
 					"source": "apple-mini2",
@@ -146,16 +153,17 @@
 			]
 		},
 		"depth": {
-			"value": 12.7,
+			"value": 13,
 			"evidence": [
 				{
 					"source": "apple-specs-112317",
-					"quote": "3.6 x 2.0 x .54 inches (9.1 x 5.1 x 1.3 cm)"
+					"quote": "9.1 x 5.1 x 1.3 cm"
 				}
 			]
 		},
 		"weight": {
-			"value": 104,
+			"value": 102,
+			"note": "Apple's page says 3.6 oz (158 g). 3.6 oz is 102 g.",
 			"evidence": [
 				{
 					"source": "apple-specs-112317",
@@ -286,6 +294,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112317",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod mini"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -414,5 +440,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Mini (stylized and marketed as the iPod mini) is a digital audio player that was designed and marketed by Apple Computer. It was positioned as a smaller, midrange model in Apple's iPod product line to complement the iPod Classic. The device was announced on January 6, 2004, and released on February 20 of the same year. A second generation version with enhanced battery life and increased storage was released on February 23, 2005. While it was in production, it was one of the most popular electronic products on the market, with consumers often unable to find a retailer with the product in stock.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389811670"
+	}
 }

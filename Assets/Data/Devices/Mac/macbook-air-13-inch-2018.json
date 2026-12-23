@@ -21,11 +21,11 @@
 		}
 	],
 	"sources": {
-		"geekbench7-search": {
-			"title": "Geekbench 7 CPU search results for MacBookAir8,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v7/cpu/search?q=MacBookAir8,1",
-			"checked": "2026-12-21"
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
 		},
 		"geekbench7-single": {
 			"title": "Geekbench 7 result 1098981",
@@ -111,12 +111,6 @@
 			"url": "https://www.apple.com/105/media/us/macbook-air-m1/2022/648bb92f-0bb4-452c-bfbc-2898641b22f5/ar/macbook_air_m1_chip_silver_ios15.usdz",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for MacBookAir8,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=MacBookAir8,1",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19407020",
 			"publisher": "Geekbench",
@@ -134,27 +128,52 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-intel-macbook-air-13-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "display",
-			"text": "13.3-inch Retina display arrives on MacBook Air"
+			"text": "A Retina display comes to MacBook Air"
 		},
 		{
-			"symbol": "cpu",
-			"text": "Eighth-gen Intel Core i5, with up to 16GB of memory"
+			"symbol": "touchid",
+			"text": "Touch ID"
 		},
 		{
-			"symbol": "bolt.fill",
-			"text": "Two Thunderbolt 3 ports in place of the older ports"
+			"symbol": "laptopcomputer",
+			"text": "A smaller, lighter redesign"
 		},
 		{
-			"symbol": "battery.100percent",
-			"text": "Up to 12 hours of wireless web and 13 hours of movie playback"
+			"symbol": "bolt.horizontal",
+			"text": "Two Thunderbolt 3 (USB-C) ports replace the older ports"
+		},
+		{
+			"symbol": "rectangle.and.hand.point.up.left",
+			"text": "A larger Force Touch trackpad"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "introduced in 2018 to 2020, excluding MacBook Air (M1, 2020)"
+				}
+			]
+		},
 		"announced": {
 			"value": "2018-10-31",
 			"evidence": [
@@ -223,7 +242,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 14.18, 0.02, 12.79, 0.07, 11.38, 0.17, 9.93, 0.37, 8.46, 0.72, 6.99, 1.3, 5.57, 2.09, 4.26, 3.09, 3.09, 4.26, 2.09, 5.57, 1.3, 6.99, 0.72, 8.46, 0.37, 9.93, 0.17, 11.38, 0.07, 12.79, 0.02, 14.18, 0.0],
+			"value": [
+				0.0,
+				14.18,
+				0.02,
+				12.79,
+				0.07,
+				11.38,
+				0.17,
+				9.93,
+				0.37,
+				8.46,
+				0.72,
+				6.99,
+				1.3,
+				5.57,
+				2.09,
+				4.26,
+				3.09,
+				3.09,
+				4.26,
+				2.09,
+				5.57,
+				1.3,
+				6.99,
+				0.72,
+				8.46,
+				0.37,
+				9.93,
+				0.17,
+				11.38,
+				0.07,
+				12.79,
+				0.02,
+				14.18,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -326,31 +380,31 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
@@ -542,11 +596,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking; IEEE 802.11a/b/g/n compatible"
 				}
 			]
 		},
@@ -647,13 +701,23 @@
 				}
 			]
 		},
-		"highImpedanceHeadphones": {
-			"value": false,
-			"note": "MacBook Air (13-inch, M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 3 (USB-C) ports with support for:"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "Apple lists the headphone output with no high-impedance support.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -669,11 +733,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.14",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
+			"note": "The version Apple’s tech specs list with this Mac.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "macOS Mojave"
 				}
 			]
 		},
@@ -794,11 +858,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch with support for"
 						}
 					]
 				},
@@ -823,11 +887,11 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "MacBook Air (Retina, 13-inch, 2019) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s tech specs list no True Tone.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 native resolution at 227 pixels per inch with support for"
 						}
 					]
 				},
@@ -906,6 +970,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "2133MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2133MHz LPDDR3 onboard memory"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						128,
@@ -932,6 +1005,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 512GB or 1.5TB SSD"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel UHD Graphics 617"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel UHD Graphics 617"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using Intel UHD Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -1052,5 +1156,6 @@
 		"text": "The MacBook Air is a line of consumer-oriented high-end notebook computers in the Mac series developed and manufactured by Apple since 2008. It features a thin, light structure in a machined aluminum case and either a 13 or 15 in (330 or 380 mm) screen.",
 		"url": "https://en.wikipedia.org/wiki/MacBook_Air",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1387300966"
-	}
+	},
+	"predecessor": "macbook-air-13-inch-2017"
 }

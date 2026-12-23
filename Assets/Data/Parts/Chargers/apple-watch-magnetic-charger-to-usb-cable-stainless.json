@@ -1,0 +1,76 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charger-to-usb-cable-stainless",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charger to USB Cable (stainless steel back)",
+	"summary": "The later USB-A charger with a stainless steel back, sold in 0.3, 1 and 2-metre lengths.",
+	"sources": {
+		"apple-support": {
+			"title": "Identify authentic and certified Apple Watch chargers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118474",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magnetic Charger to USB Cable (1m) [Stainless, Short] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charger%20to%20USB%20Cable%20%281m%29%20%5BStainless%2C%20Short%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "Apple Watch Magnetic Charging Cable (0.3 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20181019075529/https://www.apple.com/shop/product/MU9J2AM/A/apple-watch-magnetic-charging-cable-03m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Looked for launch news by model number; nothing found."
+		},
+		"productPrice": {
+			"value": {
+				"USD": 29
+			},
+			"note": "US price on Apple's store in October 2018, from an archived copy; no Australian price found. It is for the 0.3 m length.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "Apple Watch Magnetic Charging Cable (0.3m) $29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1923",
+				"A2255"
+			],
+			"evidence": [
+				{
+					"source": "apple-support",
+					"quote": "A1923"
+				},
+				{
+					"source": "apple-support",
+					"quote": "A2255"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB Cable"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charger to USB Cable (stainless steel back)/Product"
+		}
+	]
+}

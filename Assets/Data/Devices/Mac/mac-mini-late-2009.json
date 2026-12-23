@@ -53,12 +53,42 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Mac-mini.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All Mac mini Benchmarks (2005-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-mini-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"everymac-discontinued": {
+			"title": "Apple Mac mini specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-core-2-duo-2.26-late-2009-specs.html",
+			"checked": "2026-12-23"
+		},
+		"appledb-device": {
+			"title": "Mac mini (Late 2009) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macmini3%2C1-Late-2009.json",
+			"checked": "2026-12-23"
+		},
+		"apple-mini-2009-image": {
+			"title": "Mac mini (2009) port diagram (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20100520001258/http://images.apple.com/macmini/images/features_portdiagram_20091020.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Faster 2.26GHz and 2.53GHz Core 2 Duo processors"
+			"text": "Faster Core 2 Duo processors"
 		},
 		{
 			"symbol": "memorychip",
@@ -67,6 +97,10 @@
 		{
 			"symbol": "internaldrive",
 			"text": "Larger hard drives, up to 500GB"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A lower starting price of A$849"
 		}
 	],
 	"specs": {
@@ -91,11 +125,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2010-06-15",
+			"value": "2010-06-16",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 15 June 2010.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2010-06-15"
+					"source": "everymac-discontinued",
+					"quote": "Discontinued Date: June 15, 2010"
 				}
 			]
 		},
@@ -175,11 +210,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple includes no keyboard with Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "In the box"
 				}
 			]
 		},
@@ -214,31 +249,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac mini (M1) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in Bluetooth 2.1 + EDR (Enhanced Data Rate)"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac mini (M2) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Combined optical digital audio output/headphone out (minijack)"
 				}
 			]
 		},
@@ -421,6 +456,129 @@
 					"quote": "A1283"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading 8x SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 800 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI and Mini DisplayPort",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini-DVI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Mini DisplayPort output"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 3205,
+			"note": "EveryMac's average of Geekbench 2 32-bit, all cores submitted to Primate Labs, for the base configuration. 2.53GHz: 3526.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 3205"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1353,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.53GHz: 1481.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 1353"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2390,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.53GHz: 2596.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 2390"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1481,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.53GHz: 1603.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 1481"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2451,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.53GHz: 2595.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 2451"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 311,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.53GHz: 334.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 311"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 554,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.53GHz: 592.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 554"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 280,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.53GHz: 312.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 280"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 455,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.53GHz: 522.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 455"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -472,6 +630,10 @@
 						{
 							"source": "apple-specs",
 							"quote": "500GB 5400-rpm hard drive"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "160GB, 320GB, or 500GB Serial ATA hard disk drive"
 						}
 					]
 				},
@@ -483,6 +645,46 @@
 						{
 							"source": "apple-announcement",
 							"quote": "Starting at RRP A$849 inc GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "1066MHz DDR3 SDRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2GB of 1066MHz DDR3 SDRAM; supports up to 4GB"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "160GB, 320GB, or 500GB Serial ATA hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of DDR3 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
 						}
 					]
 				}
@@ -544,9 +746,64 @@
 							"quote": "RRP A$1099 inc GST Mac mini features a 2.53 GHz"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1066MHz DDR3 SDRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2GB of 1066MHz DDR3 SDRAM; supports up to 4GB"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "160GB, 320GB, or 500GB Serial ATA hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of DDR3 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 23.0, "y": 17.1, "width": 9.5, "height": 9.5, "source": "apple-mini-2009-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width." },
+		{ "part": "power-port", "face": "back", "x": 23.1, "y": 37.6, "width": 5.3, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 38.1, "y": 38.1, "width": 13.7, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 54.9, "y": 38.1, "width": 8.4, "height": 10.1, "label": "FireWire 800", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 71.5, "y": 38.1, "width": 11.8, "height": 10.1, "label": "Mini-DVI", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 88.3, "y": 38.1, "width": 9.0, "height": 6.2, "label": "Mini DisplayPort", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 101.3, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 111.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.7, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.5, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 141.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 129.5, "y": 17.7, "width": 5.0, "height": 5.0, "label": "Audio line in", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 142.4, "y": 17.7, "width": 5.0, "height": 5.0, "source": "apple-mini-2009-image", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -556,16 +813,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum and polycarbonate enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#B4B5B9",
+				"highlight": "#DADBDE",
+				"shadow": "#A5A6AA",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio. From its launch, the device has been sold without a display, keyboard, or mouse, and was originally marketed with the slogan \"BYODKM\" (Bring Your Own Display, Keyboard, and Mouse). This strategic pitch targeted current owners of Windows desktop computers; by leveraging peripherals users likely already owned, the computer offered a cost-effective way to switch to a Mac.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	},
 	"notes": "Configure-to-order processor: 2.66GHz Intel Core 2 Duo. Graphics: NVIDIA GeForce 9400M. Also sold with Mac OS X Snow Leopard Server.",
 	"predecessor": "mac-mini-early-2009"
 }

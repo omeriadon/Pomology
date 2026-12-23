@@ -54,6 +54,13 @@
 					"source": "wf",
 					"quote": "16 September 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes Automator Quick Actions bypassing Gatekeeper",
+					"symbol": "shield",
+					"source": "sec-121247"
+				}
 			]
 		},
 		{
@@ -137,6 +144,18 @@
 				{
 					"source": "wf",
 					"quote": "28 October 2024"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a CUPS flaw that could leak data over the network",
+					"symbol": "printer",
+					"source": "sec-121570"
+				},
+				{
+					"text": "Fixes sharing items from the lock screen with Screen Capture",
+					"symbol": "lock",
+					"source": "sec-121570"
 				}
 			]
 		},
@@ -222,6 +241,18 @@
 					"source": "wf",
 					"quote": "11 December 2024"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes apps capturing keystrokes from the lock screen",
+					"symbol": "keyboard",
+					"source": "sec-121840"
+				},
+				{
+					"text": "Fixes a mount command running code unexpectedly",
+					"symbol": "terminal",
+					"source": "sec-121840"
+				}
 			]
 		},
 		{
@@ -306,6 +337,18 @@
 					"source": "wf",
 					"quote": "27 January 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Kernel flaw that let apps run code with kernel privileges",
+					"symbol": "cpu",
+					"source": "sec-122069"
+				},
+				{
+					"text": "Fixes an SMB flaw that could corrupt kernel memory",
+					"symbol": "network",
+					"source": "sec-122069"
+				}
 			]
 		},
 		{
@@ -321,6 +364,13 @@
 				{
 					"source": "wf",
 					"quote": "10 February 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a possibly exploited Messages flaw involving iCloud Link photos and videos",
+					"symbol": "message",
+					"source": "sec-122901"
 				}
 			]
 		},
@@ -514,6 +564,13 @@
 					"source": "wf",
 					"quote": "12 May 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes malicious AFP servers corrupting kernel memory",
+					"symbol": "network",
+					"source": "sec-122717"
+				}
 			]
 		},
 		{
@@ -598,6 +655,18 @@
 					"source": "wf",
 					"quote": "29 July 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an hdiutil command running code unexpectedly",
+					"symbol": "terminal",
+					"source": "sec-124150"
+				},
+				{
+					"text": "Fixes sensitive data showing on a locked Mac",
+					"symbol": "lock",
+					"source": "sec-124150"
+				}
 			]
 		},
 		{
@@ -647,6 +716,48 @@
 			"title": "About the security content of macOS Sonoma 14.7.8",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/124928",
+			"checked": "2026-12-22"
+		},
+		"sec-121247": {
+			"title": "About the security content of macOS Sonoma 14.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121247",
+			"checked": "2026-12-22"
+		},
+		"sec-121570": {
+			"title": "About the security content of macOS Sonoma 14.7.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121570",
+			"checked": "2026-12-22"
+		},
+		"sec-121840": {
+			"title": "About the security content of macOS Sonoma 14.7.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121840",
+			"checked": "2026-12-22"
+		},
+		"sec-122069": {
+			"title": "About the security content of macOS Sonoma 14.7.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122069",
+			"checked": "2026-12-22"
+		},
+		"sec-122901": {
+			"title": "About the security content of macOS Sonoma 14.7.4",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122901",
+			"checked": "2026-12-22"
+		},
+		"sec-122717": {
+			"title": "About the security content of macOS Sonoma 14.7.6",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/122717",
+			"checked": "2026-12-22"
+		},
+		"sec-124150": {
+			"title": "About the security content of macOS Sonoma 14.7.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/124150",
 			"checked": "2026-12-22"
 		}
 	}

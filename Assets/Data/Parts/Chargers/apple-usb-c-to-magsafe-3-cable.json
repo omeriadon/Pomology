@@ -1,0 +1,88 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-usb-c-to-magsafe-3-cable",
+	"type": "charger",
+	"name": "USB-C to MagSafe 3 Cable (2 m)",
+	"summary": "The woven MagSafe 3 charging cable for MacBook Air and MacBook Pro. Sold in colours to match the Mac; the photo shows silver.",
+	"sources": {
+		"apple-store": {
+			"title": "USB-C to MagSafe 3 Cable (2 m) - Silver",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mw613fe/a/usb-c-to-magsafe-3-cable-2-m-silver",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "USB-C to MagSafe 3 Cable (2m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/USB-C%20to%20MagSafe%203%20Cable%20%282m%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "USB-C to MagSafe 3 Cable (2 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20211019064932/https://www.apple.com/au/shop/product/MLYV3FE/A/usb-c-to-magsafe-3-cable-2-m?fnode=01318b4586a9f55fb07148dd4329c9b6ad6a8a4bdc88c634d655358b3a9839dcdcf855715efd20fc03d3cd982eb68dd8aca6e389db9c20c27baa81775573f6759ac214bd3fc89582c1c23e3d7c21975ae49ef8c97269bcb868efd64796eddacb13b8f0838a8e70386d68b672ff4718ba",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2021-10-18",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":[\"2021-10-18\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"note": "Price on Apple's Australian store in October 2021, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB-C to MagSafe 3 Cable (2 m) A$69.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2363",
+				"A3285",
+				"A3680"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2363\",\"A3285\",\"A3680\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C to MagSafe 3",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C to MagSafe 3"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(2m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/USB-C to MagSafe 3 Cable (2 m)/Product"
+		}
+	]
+}

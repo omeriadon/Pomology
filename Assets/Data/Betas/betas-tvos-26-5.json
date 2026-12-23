@@ -108,6 +108,18 @@
 					"source": "apple-security",
 					"quote": "11 May 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an mDNSResponder flaw that let a remote attacker crash the system",
+					"symbol": "network",
+					"source": "apple-security-tvos-26-5"
+				},
+				{
+					"text": "Fixes an App Intents flaw that let a malicious app escape its sandbox",
+					"symbol": "app.badge",
+					"source": "apple-security-tvos-26-5"
+				}
 			]
 		}
 	],
@@ -129,6 +141,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-us/100100",
 			"checked": "2026-12-17"
+		},
+		"apple-security-tvos-26-5": {
+			"title": "About the security content of tvOS 26.5",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/127118",
+			"checked": "2026-12-23"
 		}
 	}
 }

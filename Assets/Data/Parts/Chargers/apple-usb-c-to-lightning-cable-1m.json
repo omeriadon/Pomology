@@ -1,0 +1,96 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-usb-c-to-lightning-cable-1m",
+	"type": "charger",
+	"name": "USB-C to Lightning Cable (1 m)",
+	"summary": "A one-metre cable for fast charging Lightning devices from a USB-C adaptor.",
+	"sources": {
+		"appledb": {
+			"title": "USB-C to Lightning Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/USB-C%20to%20Lightning%20Cable%20%281m%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "USB-C to Lightning Cable (1m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20160505063128/http://www.apple.com:80/au/shop/product/MK0X2AM/A/usb-c-to-lightning-cable-1m?fnode=8b",
+			"checked": "2026-12-23"
+		},
+		"9to5mac-usbc-lightning": {
+			"title": "Apple launches Lightning to USB-C cable for faster iPad Pro charging",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2016/03/21/apple-launches-lightning-to-usb-c-cable-for-faster-ipad-pro-charging/",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2016-03-21",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "9to5mac-usbc-lightning",
+					"quote": "Apple today launched a new Lightning to USB-C cable"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2016-03-21",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "9to5mac-usbc-lightning",
+					"quote": "Apple today launched a new Lightning to USB-C cable"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 35
+			},
+			"note": "Price on Apple's Australian store in May 2016, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB-C to Lightning Cable (1m) A$35.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1656"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1656\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C to Lightning",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C to Lightning"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/USB-C to Lightning Cable (1 m)/Product"
+		}
+	]
+}

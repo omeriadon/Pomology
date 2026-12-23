@@ -5,7 +5,7 @@
 	"category": "watch",
 	"name": "Apple Watch SE (2nd gen) (40mm)",
 	"line": "se",
-	"predecessor": "apple-watch-se-44mm",
+	"predecessor": "apple-watch-se-40mm",
 	"variantGroup": {
 		"id": "apple-watch-se-2nd-generation",
 		"name": "Apple Watch SE (2nd gen)",
@@ -54,24 +54,6 @@
 			"title": "Apple security releases",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
-			"checked": "2026-12-13"
-		},
-		"toms-guide": {
-			"title": "Apple Watch SE (2022) review",
-			"publisher": "Tom's Guide",
-			"url": "https://www.tomsguide.com/reviews/apple-watch-se-2022",
-			"checked": "2026-12-13"
-		},
-		"reviews-org": {
-			"title": "Apple Watch SE review: A perfect fit for the wearable wary",
-			"publisher": "Reviews.org",
-			"url": "https://www.reviews.org/au/technology/apple-watch-se-2022-review/",
-			"checked": "2026-12-13"
-		},
-		"techradar-deal-se": {
-			"title": "Apple Watch SE hits record-low price of just AU$350 in early Black Friday deal",
-			"publisher": "TechRadar",
-			"url": "https://www.techradar.com/health-fitness/smartwatches/heres-how-to-snap-up-an-apple-watch-for-under-audollar350-during-black-friday",
 			"checked": "2026-12-13"
 		},
 		"apple-se3-announcement": {
@@ -133,16 +115,26 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2022/09/13/apple-watch-battery-mah-lte/",
 			"checked": "2026-12-22"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "S8 SiP, 20 per cent faster than the previous gen"
+			"symbol": "car.side.rear.and.collision.and.car.side.front",
+			"text": "Crash Detection"
 		},
 		{
-			"symbol": "car.fill",
-			"text": "Crash Detection"
+			"symbol": "cpu",
+			"text": "S8 chip, 20 per cent faster than the previous gen"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A lower price than the first SE"
 		},
 		{
 			"symbol": "leaf",
@@ -352,11 +344,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -410,11 +402,10 @@
 		},
 		"temperatureSensor": {
 			"value": false,
-			"note": "Apple Watch SE 3 (44mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Temperature sensor"
 				}
 			]
 		},
@@ -606,6 +597,33 @@
 					"quote": "Apple Watch SE 40mm: 245 mAh"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -674,11 +692,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Retina LTPO OLED display"
 						}
 					]
 				},
@@ -699,6 +717,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.55,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.55,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2023",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

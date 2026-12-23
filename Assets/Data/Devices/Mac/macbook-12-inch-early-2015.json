@@ -79,26 +79,72 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/Retina+MacBook+2015+Teardown/39841",
 			"checked": "2026-12-22"
+		},
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-newsroom-macbook": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-22"
+		},
+		"appledb-device": {
+			"title": "MacBook (Retina, 12-inch, Early 2015) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBook8%2C1.json",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook (Retina, 12-inch, Early 2015) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook/specs/macbook-core-m-1.1-12-early-2015-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-macbook-left-image": {
+			"title": "MacBook USB-C port, left side (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150309215435/http://images.apple.com/v/macbook/a/specs/images/expansion_port_large.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-right-image": {
+			"title": "MacBook headphone port, right side (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150524164320/http://images.apple.com/v/macbook/c/specs/images/audio_port_large_2x.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "display",
-			"text": "12-inch Retina display"
+			"text": "A new 12-inch Retina MacBook"
+		},
+		{
+			"symbol": "ruler",
+			"text": "Just 920g, with no fan"
 		},
 		{
 			"symbol": "cable.connector",
-			"text": "A single USB-C port"
+			"text": "A single USB-C port for charging and everything else"
 		},
 		{
-			"symbol": "scalemass",
-			"text": "Just 920g and fanless"
+			"symbol": "paintpalette",
+			"text": "Gold, silver and space grey finishes"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2015-03-09",
-			"note": "Australian date.",
+			"value": "2015-03-10",
+			"note": "The source gives the US date, 9 March 2015, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -107,11 +153,11 @@
 			]
 		},
 		"released": {
-			"value": "2015-03-09",
+			"value": "2015-04-10",
 			"evidence": [
 				{
 					"source": "apple-announcement",
-					"quote": "09 March 2015"
+					"quote": "The all-new MacBook will begin shipping Friday, 10 April"
 				}
 			]
 		},
@@ -119,7 +165,7 @@
 			"value": "2016-04-19",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2016-04-19"
 				}
 			]
@@ -200,11 +246,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s tech specs list no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Force Touch trackpad for precise cursor control and pressure-sensing capabilities; enables Force clicks, accelerators, pressure-sensitive"
 				}
 			]
 		},
@@ -213,7 +259,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "12-inch (diagonal) LED-backlit display with IPS technology"
+					"quote": "individual LED backlit keys"
 				}
 			]
 		},
@@ -256,61 +302,150 @@
 		},
 		"fanless": {
 			"value": true,
-			"note": "The 12-inch MacBook is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 654,
+			"note": "Base configuration. 1.2GHz: 733.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 654"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1209,
+			"note": "Base configuration. 1.2GHz: 1341.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 1209"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 532,
+			"note": "Base configuration. 1.2GHz: 566.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 532"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1041,
+			"note": "Base configuration. 1.2GHz: 1138.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 1041"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 2471,
+			"note": "Base configuration. 1.2GHz: 2724.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 2471"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 4402,
+			"note": "Base configuration. 1.2GHz: 5155.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 4402"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2341,
+			"note": "Base configuration. 1.2GHz: 2415.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2341"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 4507,
+			"note": "Base configuration. 1.2GHz: 4991.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 4507"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 5615,
+			"note": "Base configuration. 1.2GHz: 6350.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 5615"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking;"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "480p FaceTime camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "480p FaceTime camera"
 				}
 			]
 		},
@@ -397,13 +532,14 @@
 			]
 		},
 		"externalDisplayMax": {
-			"value": "4K at 30 Hz",
+			"value": "3840 × 2160",
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Dual display and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 3840 by 2160 pixels on an external display, both at millions of colors"
+					"quote": "up to 3840 by 2160 pixels on an external display"
 				}
-			]
+			],
+			"note": "Apple gives no refresh rate."
 		},
 		"thunderboltPorts": {
 			"value": 0,
@@ -481,6 +617,16 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB-C port with support for:"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [],
 			"note": "Apple lists the ports and no Ethernet port.",
@@ -493,11 +639,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.10",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version Apple said new Macs came with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-newsroom-macbook",
+					"quote": "Every new Mac comes with OS X Yosemite"
 				}
 			]
 		},
@@ -511,7 +657,7 @@
 			]
 		},
 		"modelIdentifier": {
-			"value": " MacBook8,1",
+			"value": "MacBook8,1",
 			"evidence": [
 				{
 					"source": "apple-identify",
@@ -610,11 +756,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "12-inch (diagonal) LED-backlit display with IPS technology"
 						}
 					]
 				},
@@ -700,6 +846,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz LPDDR3 onboard memory"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						256
@@ -717,6 +872,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "256GB PCIe-based onboard flash storage1"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Flash Storage"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based onboard flash storage"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 5300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 5300"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using newer Intel HD Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -777,6 +963,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz LPDDR3 onboard memory"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						512
@@ -794,6 +989,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "256GB PCIe-based onboard flash storage1"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Flash Storage"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "PCIe-based onboard flash storage"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 5300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 5300"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using newer Intel HD Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -831,6 +1057,12 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "usb-c-port", "face": "left", "y": 12.7, "height": 8.4, "source": "apple-macbook-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
+		{ "part": "headphone-jack", "face": "right", "y": 10.3, "height": 4, "source": "apple-macbook-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
+		{ "part": "microphone", "face": "right", "y": 23.3, "height": 1, "source": "apple-macbook-right-image", "estimated": true },
+		{ "part": "microphone", "face": "right", "y": 37.5, "height": 1, "source": "apple-macbook-right-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "gold",
@@ -839,14 +1071,20 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Gold"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#BEB4A5",
+				"shadow": "#A69B88",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		},
 		{
 			"id": "silver",
@@ -855,14 +1093,21 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#C4C5C8",
+				"highlight": "#F9F9F9",
+				"shadow": "#898A8E",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		},
 		{
 			"id": "space-grey",
@@ -871,14 +1116,26 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Space Gray"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#6F7377",
+				"highlight": "#8A8E91",
+				"shadow": "#5C5F65",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The 12-inch MacBook (also called the Retina MacBook, officially marketed as the new MacBook) is a discontinued Mac laptop made by Apple between 2015 and 2019. It sat between the MacBook Air and MacBook Pro in Apple's laptop lineup. It shares the same name as its predecessor that was discontinued three years prior to its release.",
+		"url": "https://en.wikipedia.org/wiki/12-inch_MacBook",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1386625563"
+	}
 }

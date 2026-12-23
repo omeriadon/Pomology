@@ -1,0 +1,753 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-17-inch-mid-2006",
+	"category": "mac",
+	"name": "iMac (17-inch, Mid 2006)",
+	"line": "imac",
+	"images": [
+		{
+			"finish": "White",
+			"asset": "Devices/Mac/iMac (17-inch, Mid 2006)/White"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"announce": {
+			"title": "Apple Introduces Education Configuration for 17-inch iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2006/07/05Apple-Introduces-899-Education-Configuration-for-17-inch-iMac/",
+			"checked": "2026-12-23"
+		},
+		"everymac": {
+			"title": "iMac (17-inch, Mid 2006) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac_cd_1.83_17_ig.html",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Device Selection (iMac)",
+			"publisher": "AppleDB",
+			"url": "https://appledb.dev/device-selection/iMac.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-2006-guide": {
+			"title": "iMac User’s Guide (early 2006) (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20131101122034/https://manuals.info.apple.com/MANUALS/0/MA137/en_US/iMac_Early2006_UG.pdf",
+			"checked": "2026-12-23"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "dollarsign.circle",
+			"text": "Cheaper model made only for education"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Integrated Intel GMA 950 graphics instead of a graphics card"
+		},
+		{
+			"symbol": "opticaldisc",
+			"text": "Combo drive instead of a SuperDrive"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Smaller 80GB hard drive"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2006-07-06",
+			"note": "Australian date.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "6 July 2006"
+				}
+			]
+		},
+		"released": {
+			"value": "2006-07-06",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "6 July 2006"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2006-09-07",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 6 September 2006.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: September 6, 2006"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iMac (17-inch, Mid 2006)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"AUD": 1428
+			},
+			"note": "Education price including GST; this Mac was sold only to education.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "$1,428 Education Recommended Price inc GST"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "all-in-one enclosure"
+				}
+			]
+		},
+		"height": {
+			"value": 430.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(43.0 cm, 42.6 cm, 17.3 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 426.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(43.0 cm, 42.6 cm, 17.3 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 173.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(43.0 cm, 42.6 cm, 17.3 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 7000,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Avg. Weight: 15.5 lbs. (7 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": null,
+			"note": "The sources call the enclosure “ice white” but don't name the material."
+		},
+		"touchID": {
+			"value": false,
+			"note": "Apple lists no Touch ID on the Mac or its keyboard.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "Mighty Mouse and Apple Keyboard"
+				}
+			]
+		},
+		"microphones": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in stereo speakers and microphone"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-duo",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "1.83 GHz Intel Core Duo processor"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
+			"evidence": [
+				{
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2327,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 2 (32): 2327"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "Apple lists no Thread.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in AirPort Extreme wireless networking"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "No high-impedance headphone support is listed.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Single shared \"headphone/optical digital audio output\""
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "The camera has no Centre Stage.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in iSight video camera"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "The camera has no Desk View.",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in iSight video camera"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in stereo speakers and microphone"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 0.48,
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "a total of five USB ports (three USB 2.0) and two FireWire® 400 ports"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 802.11b/g",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "built-in AirPort® Extreme 802.11g WiFi"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "supports an external display in \"extended desktop\" mode"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "1920 × 1200",
+			"note": "EveryMac notes Apple doesn't state this; it comes from the later education iMac with the same graphics.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "1920x1200*"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 0,
+			"note": "The listed ports include no Thunderbolt.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Three USB 2.0 ports (480 Mbit/s), two Firewire \"400\" ports"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Three USB 2.0 ports (480 Mbit/s), two Firewire \"400\" ports"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "The listed ports include no USB-C.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Three USB 2.0 ports (480 Mbit/s), two Firewire \"400\" ports"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 3,
+			"note": "The keyboard has two more USB 1.1 ports.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "USB Ports: 3 (2.0)"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "The listed ports include no HDMI.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Three USB 2.0 ports (480 Mbit/s), two Firewire \"400\" ports"
+				}
+			]
+		},
+		"sdCard": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Expansion Slots: None"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Single shared \"headphone/optical digital audio output\""
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "10/100/1000 BASE-T Gigabit Ethernet"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.4",
+			"note": "Shipped with Mac OS X 10.4.7.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Pre-Installed MacOS: X 10.4.7"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.6",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Maximum MacOS: X 10.6.8"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iMac4,2",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "iMac4,2"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1195"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "A1195"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "24x Combo Drive",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "24x Combo drive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 400"
+			],
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "a total of five USB ports (three USB 2.0) and two FireWire® 400 ports"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI",
+			"evidence": [
+				{
+					"source": "announce",
+					"quote": "mini-DVI out"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 17,
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "17-inch widescreen LCD display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						1440,
+						900
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Native Resolution: 1440x900"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 100,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Native Resolution: 1440x900"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": 250,
+					"note": "EveryMac quotes Apple's figure.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "\"typical\" brightness of 250 cd/m2"
+						}
+					]
+				},
+				"antireflective": {
+					"value": true,
+					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "all macboos have antiref"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "Apple’s description of the display has no nano-texture option.",
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "17-inch widescreen LCD display"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "built-in iSight video camera"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "built-in iSight video camera"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "The sources give no camera resolution."
+				},
+				"cameraVideo": {
+					"value": null,
+					"note": "The sources give no video resolution."
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "1-83ghz-core-duo",
+			"name": "1.83GHz Intel Core Duo",
+			"specs": {
+				"memory": {
+					"value": [
+						0.5
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "512MB of 667 MHz DDR2 SDRAM expandable to 2GB"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						2
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "512MB of 667 MHz DDR2 SDRAM expandable to 2GB"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "667 MHz DDR2 SDRAM"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						80
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "80GB Serial ATA hard drive running at 7200 rpm"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [
+						160
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "160GB Serial ATA hard drive"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "Serial ATA hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel GMA 950"
+					],
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "Intel GMA 950 graphics"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "64MB of DDR2 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "64 MB of DDR2 SDRAM shared with main memory"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"AUD": 1428
+					},
+					"note": "Education price including GST.",
+					"evidence": [
+						{
+							"source": "announce",
+							"quote": "$1,428 Education Recommended Price inc GST"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Power Adapter: None"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Power Adapter: None"
+						}
+					]
+				}
+			}
+		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 38.9, "y": 325.1, "width": 6, "height": 6, "source": "apple-imac-2006-guide", "estimated": true, "note": "Measured on the drawing of the back of the 17-inch iMac in Apple’s early 2006 guide, scaled by the published width." },
+		{ "part": "audio-port", "face": "back", "x": 51.8, "y": 325.1, "width": 6, "height": 6, "label": "Audio in", "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 64.3, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 76.2, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 88.0, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 100.2, "y": 325.1, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 113.4, "y": 325.1, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 130.9, "y": 325.1, "width": 15, "height": 12, "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 147.4, "y": 325.1, "width": 13, "height": 9, "label": "Mini-DVI", "source": "apple-imac-2006-guide", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 383.8, "y": 325.1, "width": 14.8, "height": 14.8, "source": "apple-imac-2006-guide", "estimated": true }
+	],
+	"finishes": [
+		{
+			"id": "white",
+			"name": "White",
+			"frame": "Polycarbonate",
+			"back": "Polycarbonate",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "All-in-one \"ice white\" enclosure"
+				}
+			],
+			"appearance": {
+				"colour": "#F3F2F7",
+				"highlight": "#F6F6F8",
+				"shadow": "#ECEBF1",
+				"material": "plastic",
+				"treatment": "glossy"
+			}
+		}
+	],
+	"predecessor": "imac-17-inch-early-2006",
+	"notes": "Sold only to education customers. It replaced the eMac."
+}

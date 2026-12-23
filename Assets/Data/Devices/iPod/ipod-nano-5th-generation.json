@@ -86,25 +86,46 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_classic",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"appleinsider-review": {
+			"title": "Review: Apple's fifth-generation iPod nano (2009)",
+			"publisher": "AppleInsider",
+			"url": "https://web.archive.org/web/2010/http://forums.appleinsider.com/discussion/102893",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Video camera"
+			"symbol": "video",
+			"text": "A built-in video camera"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Larger 2.2-inch screen"
+			"symbol": "radio",
+			"text": "FM radio with live pause"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "FM radio"
+			"symbol": "display",
+			"text": "A larger 2.2-inch screen"
+		},
+		{
+			"symbol": "figure.walk",
+			"text": "A built-in pedometer"
+		},
+		{
+			"symbol": "speaker.wave.2",
+			"text": "A built-in speaker"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2009-09-09",
+			"value": "2009-09-10",
+			"note": "The source gives the US date, 9 September 2009, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano5",
@@ -113,7 +134,8 @@
 			]
 		},
 		"released": {
-			"value": "2009-09-09",
+			"value": "2009-09-10",
+			"note": "The source gives the US date, 9 September 2009, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano5",
@@ -122,8 +144,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2010-09-01",
-			"note": "The date Apple announced its replacement.",
+			"value": "2010-09-02",
+			"note": "The day Apple announced its replacement, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano6",
@@ -312,6 +334,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112495",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod nano (5th generation) 8 GB, 16 GB"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -373,6 +413,52 @@
 						{
 							"source": "apple-specs-112495",
 							"quote": "640 by 480"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112495",
+							"quote": "H.264 VGA video, 640 by 480 pixels, up to 30 frames per second with AAC audio"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "appleinsider-review",
+							"quote": "the nano has a wider angle, fixed focus lens"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112495",
+							"quote": "H.264 VGA video, 640 by 480 pixels, up to 30 frames per second with AAC audio"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "480p",
+					"evidence": [
+						{
+							"source": "apple-specs-112495",
+							"quote": "H.264 VGA video, 640 by 480 pixels, up to 30 frames per second with AAC audio"
 						}
 					]
 				}
@@ -532,7 +618,20 @@
 					"source": "apple-identify",
 					"quote": "Navigation: Multi-Touch display"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#616162",
+				"highlight": "#959497",
+				"shadow": "#2A2A2B",
+				"material": "aluminium",
+				"treatment": "polished",
+				"roughness": 0.2
+			}
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Nano (stylized and marketed as iPod nano) is a discontinued portable media player designed and formerly marketed by Apple. The first-generation model was introduced on September 7, 2005, as a replacement for the iPod Mini, using flash memory for storage. The iPod Nano went through several models, or generations, after its introduction. Apple discontinued the iPod Nano on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Nano",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390061502"
+	}
 }

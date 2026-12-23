@@ -1,0 +1,74 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2008-09-10",
+	"name": {
+		"value": "Let’s Rock",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Let’s Rock"
+			}
+		]
+	},
+	"title": "Let’s Rock: new iPods and iTunes 8",
+	"format": "keynote",
+	"date": {
+		"value": "2008-09-10",
+		"note": "It was 9 September 2008 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-new-ipod-nano",
+				"quote": "September 9, 2008"
+			}
+		]
+	},
+	"summary": "Apple introduced new iPod nano and iPod touch models and iTunes 8 with Genius.",
+	"devices": [
+		"ipod-nano-4th-generation",
+		"ipod-touch-2nd-generation"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Genius playlists",
+			"description": "iTunes 8 built playlists from songs that go well together.",
+			"symbol": "sparkles",
+			"evidence": [
+				{
+					"source": "apple-announces-itunes-8",
+					"quote": "9, 2008 Apple Announces iTunes 8 Features Apple’s New Breakthrough Genius Technology SAN FRANCISCO—September 9, 2008—Apple® today announced"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2008-09-10"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2008-09-10"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-september-2008/id1473854035?i=1000756340486"
+	},
+	"sources": {
+		"apple-announces-itunes-8": {
+			"title": "Apple Announces iTunes 8",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/09/09Apple-Announces-iTunes-8/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-new-ipod-nano": {
+			"title": "Apple Introduces New iPod nano",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/09/09Apple-Introduces-New-iPod-nano/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Let’s Rock · Apple Event September 2008: iPod touch, iPod nano",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2008-09-lets-rock/",
+			"checked": "2026-12-22"
+		}
+	}
+}

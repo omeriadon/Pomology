@@ -125,6 +125,18 @@
 					"source": "security-releases",
 					"quote": "15 Sep 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes FaceTime calls appearing or being answered on a locked Mac",
+					"symbol": "video",
+					"source": "sec-125112"
+				},
+				{
+					"text": "Fixes PackageKit and StorageKit flaws that gave apps root access",
+					"symbol": "person.badge.key",
+					"source": "sec-125112"
+				}
 			]
 		},
 		{
@@ -161,6 +173,13 @@
 				{
 					"source": "security-releases",
 					"quote": "29 Sep 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a malicious font crashing apps or corrupting memory",
+					"symbol": "textformat",
+					"source": "sec-125330"
 				}
 			]
 		},
@@ -246,6 +265,18 @@
 					"source": "wf",
 					"quote": "3 November 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes deleted notes being viewable by someone with the Mac in hand",
+					"symbol": "note.text",
+					"source": "sec-125636"
+				},
+				{
+					"text": "Fixes contacts being reachable from the lock screen",
+					"symbol": "lock",
+					"source": "sec-125636"
+				}
 			]
 		},
 		{
@@ -329,6 +360,13 @@
 				{
 					"source": "wf",
 					"quote": "12 December 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Kernel flaw that let apps gain root access",
+					"symbol": "cpu",
+					"source": "sec-125888"
 				}
 			]
 		},
@@ -414,6 +452,18 @@
 					"source": "wf",
 					"quote": "11 February 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes remote users writing files through CFNetwork",
+					"symbol": "network",
+					"source": "sec-126350"
+				},
+				{
+					"text": "Fixes network attackers intercepting traffic",
+					"symbol": "wifi",
+					"source": "sec-126350"
+				}
 			]
 		},
 		{
@@ -497,6 +547,18 @@
 				{
 					"source": "wf",
 					"quote": "24 March 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an 802.1X flaw that let network attackers intercept traffic",
+					"symbol": "wifi",
+					"source": "sec-126796"
+				},
+				{
+					"text": "Fixes a CUPS flaw that gave apps root access",
+					"symbol": "printer",
+					"source": "sec-126796"
 				}
 			]
 		},
@@ -598,6 +660,18 @@
 				{
 					"source": "wf",
 					"quote": "11 May 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an mDNSResponder flaw that could crash the Mac remotely",
+					"symbol": "network",
+					"source": "sec-127117"
+				},
+				{
+					"text": "Fixes crafted Wi-Fi packets causing denial of service",
+					"symbol": "wifi",
+					"source": "sec-127117"
 				}
 			]
 		},
@@ -734,6 +808,13 @@
 					"source": "wf",
 					"quote": "27 July 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes network file system flaws that could crash the Mac remotely",
+					"symbol": "externaldrive",
+					"source": "sec-128072"
+				}
 			]
 		},
 		{
@@ -749,6 +830,13 @@
 				{
 					"source": "wf",
 					"quote": "6 August 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a flaw that let attackers sign in to Screen Sharing without a password",
+					"symbol": "display",
+					"source": "sec-148172"
 				}
 			]
 		},
@@ -853,6 +941,60 @@
 			"title": "macOS 14.8.1",
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/ios/macOS;23J30.json",
+			"checked": "2026-12-22"
+		},
+		"sec-125112": {
+			"title": "About the security content of macOS Sonoma 14.8",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125112",
+			"checked": "2026-12-22"
+		},
+		"sec-125330": {
+			"title": "About the security content of macOS Sonoma 14.8.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125330",
+			"checked": "2026-12-22"
+		},
+		"sec-125636": {
+			"title": "About the security content of macOS Sonoma 14.8.2",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125636",
+			"checked": "2026-12-22"
+		},
+		"sec-125888": {
+			"title": "About the security content of macOS Sonoma 14.8.3",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125888",
+			"checked": "2026-12-22"
+		},
+		"sec-126350": {
+			"title": "About the security content of macOS Sonoma 14.8.4",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126350",
+			"checked": "2026-12-22"
+		},
+		"sec-126796": {
+			"title": "About the security content of macOS Sonoma 14.8.5",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126796",
+			"checked": "2026-12-22"
+		},
+		"sec-127117": {
+			"title": "About the security content of macOS Sonoma 14.8.7",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127117",
+			"checked": "2026-12-22"
+		},
+		"sec-128072": {
+			"title": "About the security content of macOS Sonoma 14.8.8",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/128072",
+			"checked": "2026-12-22"
+		},
+		"sec-148172": {
+			"title": "About the security content of macOS Sonoma 14.8.9",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148172",
 			"checked": "2026-12-22"
 		}
 	}

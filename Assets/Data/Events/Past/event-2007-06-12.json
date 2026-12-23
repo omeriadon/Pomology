@@ -1,0 +1,73 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2007-06-12",
+	"name": {
+		"value": "WWDC 2007",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2007: Leopard and Safari for Windows",
+	"format": "keynote",
+	"date": {
+		"value": "2007-06-12",
+		"note": "It was 11 June 2007 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-safari-for-windows",
+				"quote": "June 11, 2007"
+			}
+		]
+	},
+	"summary": "Apple showed a near-final Mac OS X Leopard, released Safari for Windows and said iPhone would run web apps.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Safari for Windows",
+			"description": "A public beta of Apple’s browser for Windows.",
+			"symbol": "safari",
+			"evidence": [
+				{
+					"source": "apple-introduces-safari-for-windows",
+					"quote": "Apple® today introduced Safari™ 3, the world’s fastest and easiest-to-use web browser for Windows PCs and Macs"
+				}
+			]
+		},
+		{
+			"title": "Web apps on iPhone",
+			"description": "Outside developers could make apps for iPhone using web standards.",
+			"symbol": "globe",
+			"evidence": [
+				{
+					"source": "iphone-to-support-third-party-web-2-0-applicatio",
+					"quote": "Apple® today announced that its revolutionary iPhone™ will run applications created with Web 2.0 Internet standards when it"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-introduces-safari-for-windows": {
+			"title": "Apple Introduces Safari for Windows",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/06/11Apple-Introduces-Safari-for-Windows/",
+			"checked": "2026-12-22"
+		},
+		"iphone-to-support-third-party-web-2-0-applicatio": {
+			"title": "iPhone to Support Third-Party Web 2.0 Applications",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/06/11iPhone-to-Support-Third-Party-Web-2-0-Applications/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Expand your universe · WWDC 2007: Mac OS X Leopard",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc07/",
+			"checked": "2026-12-22"
+		}
+	}
+}

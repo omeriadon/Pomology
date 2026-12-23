@@ -23,7 +23,32 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-17"
+		},
+		"wikipedia-yonah": {
+			"title": "Yonah (microprocessor)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Yonah_(microprocessor)",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"process": {
+			"value": "90 nm",
+			"note": "Apple only says Intel processor. EveryMac and others identify a Dothan Pentium M.",
+			"evidence": [
+				{
+					"source": "wikipedia-yonah",
+					"quote": "Dothan (90 nm)"
+				},
+				{
+					"source": "everymac",
+					"quote": "a 1 GHz \"Dothan\" Pentium M"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": null,
+			"note": "Apple gives no speed. EveryMac reports 1GHz from teardowns, but no second independent source was found."
+		}
+	}
 }

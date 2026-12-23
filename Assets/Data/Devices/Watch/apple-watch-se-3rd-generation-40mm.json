@@ -52,12 +52,6 @@
 			"url": "https://www.apple.com/au/os/watchos/",
 			"checked": "2026-12-13"
 		},
-		"techradar-se3": {
-			"title": "Apple Watch SE 3 review: The best Apple Watch for most people",
-			"publisher": "TechRadar",
-			"url": "https://www.techradar.com/health-fitness/smartwatches/apple-watch-se-3-review",
-			"checked": "2026-12-13"
-		},
 		"everymac": {
 			"title": "All Apple Watch released in 2025",
 			"publisher": "EveryMac",
@@ -126,19 +120,23 @@
 		},
 		{
 			"symbol": "bolt.fill",
-			"text": "Charges up to 2x faster than the previous gen"
-		},
-		{
-			"symbol": "cpu",
-			"text": "S10 chip, replacing the S8"
+			"text": "Charges up to twice as fast"
 		},
 		{
 			"symbol": "thermometer.medium",
 			"text": "Wrist temperature sensing"
 		},
 		{
+			"symbol": "cpu",
+			"text": "S10 chip"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "64GB of storage, double the previous gen"
+		},
+		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "5G RedCap cellular in the GPS + Cellular model"
+			"text": "5G in cellular models"
 		}
 	],
 	"specs": {
@@ -366,7 +364,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -606,6 +604,33 @@
 					"quote": "263 mAh, 3.866 V"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -682,11 +707,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Wide-angle OLED arrived with the Series 10 and hasn't reached the SE line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina display with OLED and LTPO"
 						}
 					]
 				},
@@ -717,6 +742,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 28 pt for this model, read from the Xcode Simulator. Its screen is 324 px and 162 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 28 × 2 ÷ 326 × 25.4 = 4.36 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.55,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.55,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 4.57,
+					"note": "Worked out from Apple's drawing: the case outline is 34.41 × 39.82 mm and the display active area 25.27 × 30.73 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

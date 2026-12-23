@@ -255,7 +255,10 @@ private struct DevicePageSection: View {
 			case "whatChanged":
 				titled {
 					VStack(alignment: .leading, spacing: 14) {
-						ForEach(shown.whatChanged, id: \.self) { change in
+						ForEach(shown.whatChanged.filter(\.isBreakthrough), id: \.self) { change in
+							BreakthroughCard(change: change)
+						}
+						ForEach(shown.whatChanged.filter { !$0.isBreakthrough }, id: \.self) { change in
 							Label {
 								Text(change.text)
 							} icon: {

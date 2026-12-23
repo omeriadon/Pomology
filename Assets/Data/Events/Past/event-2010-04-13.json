@@ -1,0 +1,50 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2010-04-13",
+	"title": "MacBook Pro update",
+	"format": "release",
+	"date": {
+		"value": "2010-04-13",
+		"evidence": [
+			{
+				"source": "apple-updates-macbook-pro-line-2",
+				"quote": "13 April 2010"
+			}
+		]
+	},
+	"summary": "A press release updated the MacBook Pro line with faster processors and longer battery life.",
+	"devices": [
+		"macbook-pro-13-inch-mid-2010",
+		"macbook-pro-15-inch-mid-2010",
+		"macbook-pro-17-inch-mid-2010"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Longer battery life",
+			"description": "New processors and graphics with up to 10 hours of battery life.",
+			"symbol": "battery.100",
+			"evidence": [
+				{
+					"source": "apple-updates-macbook-pro-line",
+					"quote": "Apple® today updated the MacBook® Pro line with faster processors, powerful next-generation NVIDIA graphics and even longer"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-macbook-pro-line": {
+			"title": "Apple Updates MacBook Pro Line",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/04/13Apple-Updates-MacBook-Pro-Line/",
+			"checked": "2026-12-22"
+		},
+		"apple-updates-macbook-pro-line-2": {
+			"title": "Apple Updates MacBook Pro Line",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2010/04/13Apple-Updates-MacBook-Pro-Line/",
+			"checked": "2026-12-22"
+		}
+	}
+}

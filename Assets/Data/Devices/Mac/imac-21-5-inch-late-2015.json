@@ -60,20 +60,50 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"tomsguide-imac-2014": {
-			"title": "Apple iMac 21.5-inch Review (2014)",
-			"publisher": "Tom's Guide",
-			"url": "https://www.tomsguide.com/us/apple-imac-21-5-inch-2014,review-2239.html",
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-23"
+		},
+		"everymac-specs": {
+			"title": "iMac (21.5-inch, Late 2015) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-1.6-21-inch-aluminum-late-2015-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-21-5-quick-start": {
+			"title": "iMac (21.5-inch, late 2015) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201121091104/https://manuals.info.apple.com/MANUALS/1000/MA1728/en_US/imac-21-late2015-quickstart.pdf",
+			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (21.5-inch, Late 2015)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac16,1.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Fifth-gen Intel Core processors"
+			"text": "Fifth-generation Intel Core processors"
 		},
 		{
-			"symbol": "bolt",
+			"symbol": "bolt.horizontal",
 			"text": "Thunderbolt 2"
 		}
 	],
@@ -98,11 +128,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2017-06-05",
+			"value": "2017-06-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2017.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2017-06-05"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2017-06-05\""
 				}
 			]
 		},
@@ -182,11 +213,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists no Touch ID, on the Mac or its keyboard.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Magic Keyboard"
 				}
 			]
 		},
@@ -230,51 +261,51 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime HD camera"
 				}
 			]
 		},
@@ -319,16 +350,16 @@
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Simultaneously supports full native resolution on the built-in display and up to 3840 by 2160 pixels on an external display"
+					"quote": "up to 3840 by 2160 pixels on an external display"
 				}
 			]
 		},
 		"externalDisplayMax": {
-			"value": "4K at 30 Hz",
+			"value": "3840 × 2160",
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Simultaneously supports full native resolution on the built-in display and up to 3840 by 2160 pixels on an external display"
+					"quote": "up to 3840 by 2160 pixels on an external display"
 				}
 			]
 		},
@@ -413,8 +444,8 @@
 			"note": "The macOS release current when this Mac went on sale.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-announcement",
+					"quote": "Every new Mac comes with OS X El Capitan"
 				}
 			]
 		},
@@ -444,6 +475,106 @@
 				{
 					"source": "appledb",
 					"quote": "A1418"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB 3 ports"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 6862,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 9972.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 6862"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2950,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 3517.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 2950"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5861,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 11807.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 5861"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3196,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 4033.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 3196"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 5758,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 11826.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 5758"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 633,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 844.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 633"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1315,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 2903.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 1315"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 819,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 1080.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 819"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1563,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.8 GHz Core i5: 3225.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 1563"
 				}
 			]
 		}
@@ -495,32 +626,25 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": 424,
-					"note": "Apple publishes no figure. This is Tom's Guide's measured average for the 2014 model, which has the same body.",
-					"evidence": [
-						{
-							"source": "tomsguide-imac-2014",
-							"quote": "with an average brightness of 424 nits"
-						}
-					]
+					"value": null,
+					"note": "Apple publishes no figure for this model, and no measurement of this model was found."
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-specs",
+							"quote": "fully laminated glass cover and an anti-reflective coating"
 						}
 					]
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "21.5-inch (diagonal) LED-backlit display with IPS technology"
 						}
 					]
 				},
@@ -530,6 +654,16 @@
 						{
 							"source": "apple-specs",
 							"quote": "FaceTime HD camera"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple’s description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "21.5-inch (diagonal) LED-backlit display with IPS technology"
 						}
 					]
 				}
@@ -552,21 +686,19 @@
 				},
 				"megapixels": {
 					"value": 0.9,
-					"note": "Apple’s name for its 720p cameras; 1280 × 720 pixels is 0.9 megapixels.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
 						}
 					]
 				},
 				"cameraVideo": {
 					"value": "720p",
-					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "FaceTime HD camera"
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
 						}
 					]
 				}
@@ -649,6 +781,41 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1867MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 1867MHz LPDDR3 onboard memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 6000"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 6000"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": null,
+					"note": "Apple's page gives no graphics memory for this integrated graphics."
 				}
 			}
 		},
@@ -729,9 +896,58 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1867MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of 1867MHz LPDDR3 onboard memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB (5400-rpm) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Pro Graphics 6200"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Pro Graphics 6200"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": null,
+					"note": "Apple's page gives no graphics memory for this integrated graphics."
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the late 2015 21.5-inch iMac, which has the same body and row of ports, scaled by the published width." },
+		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 168.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 181.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 197.3, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -741,15 +957,27 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",
 					"quote": "aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#B0B1B5",
+				"highlight": "#BCBCC0",
+				"shadow": "#A8A9AD",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"predecessor": "imac-21-5-inch-mid-2014"
 }

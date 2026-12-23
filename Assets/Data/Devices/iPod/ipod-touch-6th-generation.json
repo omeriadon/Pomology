@@ -69,20 +69,36 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPod+Touch+6th+Generation+Teardown/44378",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (6th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-6th-gen-2015-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "A8 chip"
+			"symbol": "cpu",
+			"text": "A8 chip, with 10 times faster graphics"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "8 MP camera"
+			"symbol": "camera",
+			"text": "8MP camera with slo-mo and burst mode"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "First 128GB iPod touch"
+			"symbol": "internaldrive",
+			"text": "A new 128GB model"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "New colours, including space grey and gold"
 		}
 	],
 	"specs": {
@@ -213,7 +229,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112023",
-					"quote": "128GB"
+					"quote": "16GB 32GB 64GB 128GB"
 				}
 			]
 		},
@@ -289,6 +305,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "1 GB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 1 GB"
 				}
 			]
 		},
@@ -335,6 +355,24 @@
 				{
 					"source": "ifixit-touch6",
 					"quote": "with a rating of 1043 mAh"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112023",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Vintage",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod touch (6th generation)"
 				}
 			]
 		}
@@ -409,6 +447,61 @@
 							"quote": "8MP camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "Slo-mo video (120 fps)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "1080p HD video recording (30 fps)"
+						}
+					]
 				}
 			}
 		},
@@ -431,6 +524,52 @@
 						{
 							"source": "apple-specs-112023",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs-112023",
+							"quote": "720p HD video recording"
 						}
 					]
 				}
@@ -523,5 +662,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The sixth generation iPod Touch (marketed as the iPod touch) is a discontinued mobile device designed and marketed by Apple Inc. with a touchscreen-based user interface. It is the successor to the iPod Touch (5th generation), becoming the first major update to the iPod lineup in more than two and a half years. It was released on the online Apple Store on July 15, 2015, along with minor upgrades to the iPod Nano and iPod Shuffle. This generation of iPod Touch was officially discontinued by Apple on May 28, 2019, with the release of its next-generation successor. It supports up to iOS 12.5.8, released on January 26, 2026.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(6th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382860464"
+	}
 }

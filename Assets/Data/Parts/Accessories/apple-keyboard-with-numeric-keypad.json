@@ -1,0 +1,116 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-keyboard-with-numeric-keypad",
+	"type": "accessory",
+	"name": "Apple Keyboard with Numeric Keypad",
+	"summary": "The wired aluminium Apple keyboard with a number pad and two USB ports.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple Keyboard",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Keyboard",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Apple Keyboard (5th generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Apple%20Keyboard%20%285th%20generation%29.json",
+			"checked": "2026-12-23"
+		},
+		"wiki-magic-keyboard": {
+			"title": "Magic Keyboard (Mac)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Keyboard_(Mac)",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Keyboard with Numeric Keypad - English (USA) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150720203540/http://www.apple.com:80/au/shop/product/MB110LL/B/apple-keyboard-with-numeric-keypad-english-usa?fnode=56",
+			"checked": "2026-12-23"
+		},
+		"apple-news-imac-2007": {
+			"title": "Apple unveils new iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/08/07Apple-Unveils-New-iMac/",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2007-08-08",
+			"evidence": [
+				{
+					"source": "apple-news-imac-2007",
+					"quote": "ultra-thin aluminium Apple Keyboard"
+				},
+				{
+					"source": "apple-news-imac-2007",
+					"quote": "8 August 2007"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2007-08-08",
+			"note": "Came with the iMac released that day.",
+			"evidence": [
+				{
+					"source": "apple-news-imac-2007",
+					"quote": "8 August 2007"
+				},
+				{
+					"source": "apple-news-imac-2007",
+					"quote": "The new iMac line is available immediately"
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2017-06-05",
+			"evidence": [
+				{
+					"source": "wiki-magic-keyboard",
+					"quote": "On June 5, 2017, Apple released the Magic Keyboard with Numeric Keypad (A1843) to replace the wired Apple Keyboard which was discontinued that day"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 69
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Keyboard with Numeric Keypad - English (USA) A$69.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1243"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1243\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB",
+			"note": "A wired USB keyboard.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "two down-stream USB ports"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Apple Keyboard with Numeric Keypad/Product"
+		}
+	]
+}

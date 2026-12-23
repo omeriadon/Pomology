@@ -43,12 +43,6 @@
 			"url": "https://support.apple.com/en-au/148299",
 			"checked": "2026-12-13"
 		},
-		"apple-specs-m4": {
-			"title": "iMac (24-inch, 2024, Four ports) - Tech specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/121557",
-			"checked": "2026-12-13"
-		},
 		"apple-announcement": {
 			"title": "Apple unveils new iMac with M6, delivering a major boost in performance and AI capabilities",
 			"publisher": "Apple",
@@ -126,28 +120,36 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/specs/imac-m6-12-core-cpu-12-core-gpu-four-ports-24-inch-2026-specs.html",
 			"checked": "2026-12-23"
+		},
+		"notebookcheck-m6": {
+			"title": "Apple M6 Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M6-Processor-Benchmarks-and-Specs.1400249.0.html",
+			"checked": "2026-12-22"
+		},
+		"macworld-m6": {
+			"title": "M6 deep dive: Brilliant 2nm design, but short on bandwidth",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/3252009/m6-deep-dive-a-brilliant-2nm-design-held-back-by-bandwidth.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "12-core CPU, two more cores than the M4 model"
-		},
-		{
-			"symbol": "sparkles",
-			"text": "12-core GPU, two more cores, with Neural Accelerators in each core"
+			"text": "M6 chip, with a 12-core CPU and 12-core GPU"
 		},
 		{
 			"symbol": "brain",
-			"text": "Dual 16-core Neural Engine, up to 2x faster AI compute than the previous gen"
+			"text": "Dual 16-core Neural Engine, up to 2x faster AI"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+			"text": "Wi-Fi 7"
 		},
 		{
 			"symbol": "network",
-			"text": "2.5Gb Ethernet, up to 2.5x faster wired connectivity than the previous gen"
+			"text": "2.5Gb Ethernet"
 		}
 	],
 	"specs": {
@@ -643,11 +645,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple's compare page lists no ProMotion for this iMac.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology with adaptive refresh rates up to 120Hz"
 						}
 					]
 				},
@@ -862,6 +864,31 @@
 						{
 							"source": "apple-specs",
 							"quote": "143W power adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources. Speed is left out: it is reported as 9600 MT/s with 16GB and 10,667 MT/s with more.",
+					"evidence": [
+						{
+							"source": "notebookcheck-m6",
+							"quote": "16, 24, or 32 GB of 128-bit LPDDR5X memory"
+						},
+						{
+							"source": "macworld-m6",
+							"quote": "LPDDR 5x RAM at 10,667 MT/sec"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}

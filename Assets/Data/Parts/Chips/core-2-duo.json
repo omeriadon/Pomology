@@ -4,6 +4,7 @@
 	"id": "core-2-duo",
 	"type": "chip",
 	"name": "Intel Core 2 Duo",
+	"predecessor": "core-duo",
 	"summary": "Intel's Core 2 Duo dual-core processors.",
 	"sources": {
 		"apple-mac-mini-early-2009": {
@@ -95,6 +96,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112489",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-core": {
+			"title": "Core (microarchitecture)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Core_(microarchitecture)",
+			"checked": "2026-12-22"
+		},
+		"apple-macbook-pro-early-2008": {
+			"title": "MacBook Pro technical specifications",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20080401000000id_/http://www.apple.com/macbookpro/specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {},
@@ -105,6 +118,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-early-2009",
+							"quote": "2.0GHz or 2.26GHz Intel Core 2 Duo processor"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
 					"evidence": [
 						{
 							"source": "apple-mac-mini-early-2009",
@@ -126,6 +148,25 @@
 							"quote": "2.26GHz Intel Core 2 Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.26,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.26GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -141,6 +182,25 @@
 							"quote": "2.53GHz Intel Core 2 Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.53,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-late-2009",
+							"quote": "2.53GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -150,6 +210,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2010",
+							"quote": "2.4GHz or 2.66GHz Intel Core 2 Duo processor"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
 					"evidence": [
 						{
 							"source": "apple-mac-mini-mid-2010",
@@ -171,6 +240,25 @@
 							"quote": "1.4GHz Intel Core 2 Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 1.4,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-11-inch-late-2010",
+							"quote": "1.4GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -184,6 +272,25 @@
 						{
 							"source": "apple-macbook-air-13-inch-late-2010",
 							"quote": "1.86GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.86,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-late-2010",
+							"quote": "1.86GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
 						}
 					]
 				}
@@ -201,6 +308,25 @@
 							"quote": "2.66GHz Intel Core 2 Duo proce"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.66,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-17-inch-early-2009",
+							"quote": "2.66GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -214,6 +340,25 @@
 						{
 							"source": "apple-macbook-pro-15-inch-mid-2009",
 							"quote": "2.8GHz or 3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2009",
+							"quote": "2.8GHz or 3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
 						}
 					]
 				}
@@ -231,6 +376,25 @@
 							"quote": "2.93GHz, or 3.06GHz Intel Core 2 Duo proce"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.93,
+					"evidence": [
+						{
+							"source": "apple-imac-24-inch-early-2009",
+							"quote": "2.93GHz, or 3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -244,6 +408,25 @@
 						{
 							"source": "apple-imac-24-inch-early-2009",
 							"quote": "3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.06,
+					"evidence": [
+						{
+							"source": "apple-imac-24-inch-early-2009",
+							"quote": "3.06GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
 						}
 					]
 				}
@@ -261,6 +444,25 @@
 							"quote": "2.13GHz Intel Core 2 Duo proce"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.13,
+					"evidence": [
+						{
+							"source": "apple-macbook-13-inch-mid-2009",
+							"quote": "2.13GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -274,6 +476,25 @@
 						{
 							"source": "apple-mac-mini-mid-2007",
 							"quote": "1.83GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.83,
+					"evidence": [
+						{
+							"source": "apple-mac-mini-mid-2007",
+							"quote": "1.83GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "65 nm",
+					"note": "The Macs with this speed list 2MB or 4MB of L2 cache, which is Intel's Merom design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Conroe/Merom (65 nm)"
 						}
 					]
 				}
@@ -291,6 +512,25 @@
 							"quote": "2.16GHz Intel Core 2 Duo"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.16,
+					"evidence": [
+						{
+							"source": "apple-imac-20-inch-late-2006",
+							"quote": "2.16GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "65 nm",
+					"note": "The Macs with this speed list 2MB or 4MB of L2 cache, which is Intel's Merom design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Conroe/Merom (65 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -304,6 +544,25 @@
 						{
 							"source": "apple-macbook-pro-15-inch-mid-2007",
 							"quote": "2.2GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-mid-2007",
+							"quote": "2.2GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "65 nm",
+					"note": "The Macs with this speed list 2MB or 4MB of L2 cache, which is Intel's Merom design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Conroe/Merom (65 nm)"
 						}
 					]
 				}
@@ -321,6 +580,25 @@
 							"quote": "2.1GHz or 2.4GHz Intel Core 2 Duo proce"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.1,
+					"evidence": [
+						{
+							"source": "apple-macbook-13-inch-early-2008",
+							"quote": "2.1GHz or 2.4GHz Intel Core 2 Duo proce"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "The Macs with this speed list 3MB or 6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
+						}
+					]
 				}
 			}
 		},
@@ -330,6 +608,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-air-13-inch-early-2008",
+							"quote": "Standard 1.6 GHz"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 1.6,
 					"evidence": [
 						{
 							"source": "apple-macbook-air-13-inch-early-2008",
@@ -349,6 +636,63 @@
 						{
 							"source": "apple-macbook-pro-15-inch-late-2006",
 							"quote": "2.33GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.33,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-15-inch-late-2006",
+							"quote": "2.33GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "65 nm",
+					"note": "The Macs with this speed list 2MB or 4MB of L2 cache, which is Intel's Merom design.",
+					"evidence": [
+						{
+							"source": "wikipedia-core",
+							"quote": "Conroe/Merom (65 nm)"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2-5ghz-dual-core-2-duo",
+			"name": "2.5GHz Intel Core 2 Duo",
+			"specs": {
+				"cpuCores": {
+					"value": 2,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-early-2008",
+							"quote": "2.5GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.5,
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-early-2008",
+							"quote": "2.5GHz Intel Core 2 Duo"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "6MB of L2 cache, which is Intel's Penryn design.",
+					"evidence": [
+						{
+							"source": "apple-macbook-pro-early-2008",
+							"quote": "2.5GHz or 2.6GHz Intel Core 2 Duo processor with 6MB on-chip shared L2 cache"
+						},
+						{
+							"source": "wikipedia-core",
+							"quote": "Penryn/Wolfdale (45 nm)"
 						}
 					]
 				}

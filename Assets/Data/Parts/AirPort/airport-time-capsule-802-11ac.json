@@ -1,0 +1,189 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "airport-time-capsule-802-11ac",
+	"type": "airport",
+	"name": "AirPort Time Capsule 802.11ac",
+	"summary": "An 802.11ac base station with a built-in 2TB or 3TB drive for Time Machine backups.",
+	"sources": {
+		"apple-specs": {
+			"title": "AirPort Time Capsule 802.11ac - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112420",
+			"checked": "2026-12-23"
+		},
+		"wikipedia": {
+			"title": "AirPort Time Capsule",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPort_Time_Capsule",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "AirPort Time Capsule (5th generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/TimeCapsule8%2C119.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "AirPort Time Capsule - 2TB (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150719104138/http://www.apple.com:80/au/shop/product/ME177X/A/airport-time-capsule-2tb",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2013-06-10",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2013-06-10\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2018-04-26",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "April 26, 2018"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 419
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "AirPort Time Capsule - 2TB A$419.00"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 1480,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 3.26 pounds (1.48 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 168,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 6.6 inches (168 mm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 6.6 inches (168 mm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 6.6 inches (168 mm)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1470"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1470\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Wi-Fi and Ethernet",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "IEEE 802.11a/b/g/n/ac"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet WAN port"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100-240V AC"
+				}
+			]
+		},
+		"routerWiFi": {
+			"value": "802.11ac",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "IEEE 802.11a/b/g/n/ac"
+				}
+			]
+		},
+		"routerPorts": {
+			"value": [
+				"Gigabit Ethernet WAN",
+				"Gigabit Ethernet LAN",
+				"Gigabit Ethernet LAN",
+				"Gigabit Ethernet LAN",
+				"USB 2"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gigabit Ethernet WAN port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Three Gigabit Ethernet LAN ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "USB 2 port"
+				}
+			]
+		},
+		"routerStorage": {
+			"value": [
+				2048,
+				3072
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "2TB hard drive"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3TB hard drive"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/AirPort/AirPort Time Capsule 802.11ac/Product"
+		}
+	]
+}

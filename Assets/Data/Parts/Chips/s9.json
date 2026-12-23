@@ -4,6 +4,7 @@
 	"id": "s9",
 	"type": "chip",
 	"name": "S9",
+	"predecessor": "s8",
 	"summary": "Apple's chip for Apple Watch Series 9, with a 64-bit dual-core processor and a 4-core Neural Engine.",
 	"sources": {
 		"apple-specs": {
@@ -23,6 +24,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
 			"checked": "2026-12-15"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -41,7 +48,7 @@
 			"evidence": [
 				{
 					"source": "wiki-silicon",
-					"quote": "The dual-cores in the S9 are based on the A16 Bionic's energy efficient 'little' Sawtooth cores"
+					"quote": "Dual-core Sawtooth"
 				}
 			]
 		},
@@ -70,6 +77,30 @@
 				{
 					"source": "owner",
 					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": null,
+			"note": "Neither Apple, Wikipedia nor EveryMac gives a speed."
+		},
+		"process": {
+			"value": "4 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4 nm (TSMC N4)"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
 				}
 			]
 		}

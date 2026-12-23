@@ -23,6 +23,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2005/04/27Apple-Reduces-Prices-on-Cinema-Displays",
 			"checked": "2026-12-22"
+		},
+		"macrumors-shipping": {
+			"title": "20\" & 23\" Aluminum Displays Now Shipping",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2004/07/13/20-and-23-aluminum-displays-now-shipping/",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -37,8 +43,18 @@
 			]
 		},
 		"productReleased": {
-			"value": null,
-			"note": "Apple's release day isn't confirmed."
+			"value": "2004-07-13",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "macrumors-shipping",
+					"quote": "Tuesday July 13, 2004"
+				},
+				{
+					"source": "macrumors-shipping",
+					"quote": "have begun shipping today"
+				}
+			]
 		},
 		"productDiscontinued": {
 			"value": "2008-11-17",
@@ -142,11 +158,16 @@
 			]
 		},
 		"displayPixelDensity": {
-			"value": 100,
+			"value": 98,
+			"note": "Worked out from the resolution and the 23-inch diagonal. EveryMac rounds it to 100.",
 			"evidence": [
 				{
-					"source": "everymac-specs",
-					"quote": "100"
+					"source": "apple-specs",
+					"quote": "23 inches (viewable)"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "1920 x 1200 pixels (optimum resolution)"
 				}
 			]
 		},
@@ -161,11 +182,11 @@
 		},
 		"displayColourGamut": {
 			"value": null,
-			"note": "Apple published no colour gamut."
+			"note": "Looked in Apple's specs, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
 			"value": null,
-			"note": "Apple's page gives no refresh rate."
+			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -214,6 +235,23 @@
 				{
 					"source": "apple-specs",
 					"quote": "400:1"
+				}
+			]
+		},
+		"displayStands": {
+			"value": [
+				"Tilt-adjustable stand",
+				"VESA mount adapter"
+			],
+			"note": "The VESA mount adapter was sold separately.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "suspended by an aluminum stand with an adjustable hinge"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Cinema Display VESA Mount Adapter"
 				}
 			]
 		}

@@ -11,7 +11,52 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2014/09/09Apple-Unveils-Apple-Watch-Apples-Most-Personal-Device-Ever/",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Watch Regular Steel 38Mm Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/apple-watch/specs/apple-watch-regular-steel-38mm.html",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": 0.52,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "520 MHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 520 MHz"
+				}
+			]
+		},
+		"process": {
+			"value": "28 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "28 nm"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "520 MHz single-core Cortex-A7"
+				}
+			]
+		}
+	}
 }

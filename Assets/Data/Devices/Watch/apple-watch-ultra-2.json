@@ -116,24 +116,24 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "The S9 SiP, with a faster 4-core Neural Engine"
-		},
-		{
-			"symbol": "display",
-			"text": "A 3,000-nit display, 50 per cent brighter than the first Ultra"
+			"symbol": "sun.max",
+			"text": "A 3000-nit display, 50 per cent brighter"
 		},
 		{
 			"symbol": "hand.tap",
-			"text": "The double tap gesture"
+			"text": "Double tap gesture"
+		},
+		{
+			"symbol": "cpu",
+			"text": "S9 chip"
 		},
 		{
 			"symbol": "location",
 			"text": "Precision Finding for iPhone"
 		},
 		{
-			"symbol": "leaf",
-			"text": "Carbon-neutral options with a Trail Loop or Alpine Loop"
+			"symbol": "paintpalette",
+			"text": "A new black titanium finish"
 		}
 	],
 	"specs": {
@@ -367,7 +367,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -511,11 +511,14 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
@@ -602,6 +605,33 @@
 					"quote": "Apple Watch Ultra 2 is equipped with a 564 mAh battery"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -678,11 +708,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Ultra 3 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always-On Retina LTPO2 OLED display"
 						}
 					]
 				},
@@ -713,6 +743,26 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 54 pt for this model, read from the Xcode Simulator. Its screen is 410 px and 205 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 54 × 2 ÷ 326 × 25.4 = 8.41 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 4.99,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 39.16 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 4.99,
+					"note": "Worked out from Apple's drawing: the case is 49.14 mm high and the display active area 39.16 mm, centred. Left and right are left out, because the crown guard and Action button make the case's edges uneven.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

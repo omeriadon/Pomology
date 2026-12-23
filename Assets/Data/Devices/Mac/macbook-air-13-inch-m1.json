@@ -105,25 +105,58 @@
 			"url": "https://support.apple.com/en-au/102397",
 			"checked": "2026-12-22"
 		},
-		"notebookcheck": {
-			"title": "Apple MacBook Air 2020 M1 Entry",
+		"wiki-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-22"
+		},
+		"dvhardware": {
+			"title": "Apple MacBook Air M1 review",
+			"publisher": "DV Hardware",
+			"url": "https://www.dvhardware.net/review217_apple_macbook_air_m1.html",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Air (M1, 2020)",
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-2020-M1-Entry.508257.0.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-m1-7": {
+			"title": "MacBook Air \"M1\" 8 CPU/7 GPU 13\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m1-8-core-7-core-gpu-13-retina-display-2020-specs.html",
+			"checked": "2026-12-23"
+		},
+		"everymac-m1-8": {
+			"title": "MacBook Air \"M1\" 8 CPU/8 GPU 13\" Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m1-8-core-8-core-gpu-13-retina-display-2020-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M1 with an 8-core CPU and 7-core or 8-core GPU"
+			"text": "One of the first Macs with Apple silicon, the M1 chip",
+			"breakthrough": true
 		},
 		{
-			"symbol": "display",
-			"text": "13.3-inch Retina display with 2560-by-1600 resolution"
+			"symbol": "speedometer",
+			"text": "Dramatically faster than the Intel model"
+		},
+		{
+			"symbol": "wind",
+			"text": "No fan, so it runs silently"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 18 hours of Apple TV app movie playback"
+			"text": "Up to 18 hours of video playback, up from 12"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6"
 		}
 	],
 	"specs": {
@@ -146,7 +179,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2024-03-04",
+			"value": "2024-03-05",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 4 March 2024.",
 			"evidence": [
 				{
 					"source": "nine-to-five-mac",
@@ -287,21 +321,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -346,7 +380,7 @@
 			"note": "From Notebookcheck alone; Apple publishes no figure.",
 			"evidence": [
 				{
-					"source": "notebookcheck",
+					"source": "notebookcheck-display",
 					"quote": "49.9 Wh, 4380 mAh"
 				}
 			]
@@ -484,11 +518,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists a headphone jack with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -531,11 +565,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (13-inch, M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ax Wi-Fi 6 wireless networking"
 				}
 			]
 		},
@@ -735,11 +769,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2560 x 1600 pixel 227 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -755,11 +789,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "Apple has never offered a nano-texture display on MacBook Air. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wikipedia",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				}
@@ -831,18 +865,19 @@
 				},
 				"storageOptions": {
 					"value": [
-						256,
-						512
+						256
 					],
+					"note": "A 128GB model was sold to education customers only.",
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "256GB SSD, 512GB SSD, 1TB, or 2TB"
+							"source": "everymac-m1-7",
+							"quote": "a 256 GB onboard SSD (a 128 GB education-only model also was available)"
 						}
 					]
 				},
 				"storageToOrder": {
 					"value": [
+						512,
 						1024,
 						2048
 					],
@@ -883,6 +918,30 @@
 							"quote": "30W USB-C Power Adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR4X-4266",
+					"evidence": [
+						{
+							"source": "wiki-m1",
+							"quote": "M1: 8 or 16 GB (LPDDR4X, 4266 MT/s)"
+						},
+						{
+							"source": "dvhardware",
+							"quote": "unified memory configuration with LPDDR4X-4266"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD, 512GB SSD, 1TB, or 2TB"
+						}
+					]
 				}
 			}
 		},
@@ -914,13 +973,12 @@
 				},
 				"storageOptions": {
 					"value": [
-						256,
 						512
 					],
 					"evidence": [
 						{
-							"source": "apple-specs",
-							"quote": "256GB SSD, 512GB SSD, 1TB, or 2TB"
+							"source": "everymac-m1-8",
+							"quote": "8 GB of onboard RAM, and a 512 GB onboard SSD"
 						}
 					]
 				},
@@ -969,6 +1027,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "30W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR4X-4266",
+					"evidence": [
+						{
+							"source": "wiki-m1",
+							"quote": "M1: 8 or 16 GB (LPDDR4X, 4266 MT/s)"
+						},
+						{
+							"source": "dvhardware",
+							"quote": "unified memory configuration with LPDDR4X-4266"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD, 512GB SSD, 1TB, or 2TB"
 						}
 					]
 				}

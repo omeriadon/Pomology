@@ -1,0 +1,93 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charging-cable-stainless-steel",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charging Cable (stainless steel)",
+	"summary": "The original Apple Watch cable with a stainless steel puck, sold in several lengths under one model number.",
+	"sources": {
+		"apple-support": {
+			"title": "Identify authentic and certified Apple Watch chargers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118474",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magnetic Charging Cable (1m) [Stainless] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charging%20Cable%20%281m%29%20%5BStainless%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store-us": {
+			"title": "Apple Watch Magnetic Charging Cable (2 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150718054831/http://www.apple.com:80/shop/product/MJVX2AM/A/apple-watch-magnetic-charging-cable-2m?",
+			"checked": "2026-12-23"
+		},
+		"apple-news-watch-2015": {
+			"title": "Apple Watch available in nine countries on April 24",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/",
+			"checked": "2026-12-23"
+		},
+		"apple-specs-watch-1": {
+			"title": "Apple Watch (1st generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112009",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2015-04-24",
+			"note": "The 2 m cable came in the box with the first Apple Watch from the day it went on sale.",
+			"evidence": [
+				{
+					"source": "apple-news-watch-2015",
+					"quote": "will be available on Friday, 24 April to customers in Australia"
+				},
+				{
+					"source": "apple-specs-watch-1",
+					"quote": "Magnetic charging cable (2 m)"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"USD": 39
+			},
+			"note": "US price on Apple's store in July 2015, from an archived copy; it is for the 2 m length. No archived Australian listing of that length found.",
+			"evidence": [
+				{
+					"source": "archive-store-us",
+					"quote": "Apple Watch Magnetic Charging Cable (2 m) $39.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1570"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1570\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Magnetic Charging Cable"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charging Cable (stainless steel)/Product"
+		}
+	]
+}

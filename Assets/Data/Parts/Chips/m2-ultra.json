@@ -35,6 +35,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Mac Studio M2 Ultra 24 Core Cpu 60 Core Gpu 2023 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac-studio/specs/mac-studio-m2-ultra-24-core-cpu-60-core-gpu-2023-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-news-m3": {
+			"title": "Apple unveils M3, M3 Pro, and M3 Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -49,11 +67,11 @@
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Apple first brought hardware-accelerated ray tracing to the Mac with M3, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-news-m3",
+					"quote": "hardware-accelerated ray tracing comes to the Mac for the first time"
 				}
 			]
 		},
@@ -161,6 +179,20 @@
 				{
 					"source": "apple-news-m2u",
 					"quote": "The display engine supports up to six Pro Display XDRs"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 3.7,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.70 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 3.68 GHz"
 				}
 			]
 		}

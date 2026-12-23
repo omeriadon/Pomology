@@ -1,0 +1,84 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2011-10-05",
+	"name": {
+		"value": "Let’s talk iPhone",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Let’s talk iPhone"
+			}
+		]
+	},
+	"title": "iPhone 4S, iOS 5 and iCloud",
+	"format": "keynote",
+	"date": {
+		"value": "2011-10-05",
+		"note": "It was 4 October 2011 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-launches-iphone-4s-ios-5-icloud",
+				"quote": "October 4, 2011"
+			}
+		]
+	},
+	"summary": "Apple launched iPhone 4S with Siri, gave release dates for iOS 5 and iCloud, and updated iPod touch and iPod nano.",
+	"devices": [
+		"iphone-4s"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Siri",
+			"description": "A voice assistant built into iPhone 4S.",
+			"symbol": "waveform",
+			"evidence": [
+				{
+					"source": "apple-launches-iphone-4s-ios-5-icloud",
+					"quote": "A5 Chip, All New Camera, Full 1080p HD Video Recording & Introduces Siri CUPERTINO, California—October 4, 2011—Apple® today announced iPhone®"
+				}
+			]
+		},
+		{
+			"title": "iCloud launch date",
+			"description": "iCloud was set to launch on 12 October.",
+			"symbol": "icloud",
+			"evidence": [
+				{
+					"source": "apple-to-launch-icloud-on-october-12",
+					"quote": "Apple® today announced that iCloud®, a breakthrough set of free cloud services, including iTunes® in the Cloud, Photo Stream and"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2011-10-05"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2011-10-05"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-october-2011/id1473854035?i=1000756354081"
+	},
+	"sources": {
+		"apple-launches-iphone-4s-ios-5-icloud": {
+			"title": "Apple Launches iPhone 4S, iOS 5 & iCloud",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/",
+			"checked": "2026-12-22"
+		},
+		"apple-to-launch-icloud-on-october-12": {
+			"title": "Apple to Launch iCloud on October 12",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2011/10/04Apple-to-Launch-iCloud-on-October-12/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Let’s talk iPhone · Apple Event October 2011: iPhone 4S, iCloud",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2011-10-lets-talk-iphone/",
+			"checked": "2026-12-22"
+		}
+	}
+}

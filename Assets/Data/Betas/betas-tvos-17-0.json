@@ -260,6 +260,18 @@
 					"source": "wf",
 					"quote": "18 September 2023"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a WebKit flaw where malicious web content could run code",
+					"symbol": "safari",
+					"source": "apple-security-tvos-17"
+				},
+				{
+					"text": "Fixes a Neural Engine flaw that let an app run code with kernel privileges",
+					"symbol": "cpu",
+					"source": "apple-security-tvos-17"
+				}
 			]
 		}
 	],
@@ -293,6 +305,12 @@
 			"publisher": "9to5Mac",
 			"url": "https://9to5mac.com/2023/06/09/tvos-17-apple-tv-vpn/",
 			"checked": "2026-12-22"
+		},
+		"apple-security-tvos-17": {
+			"title": "About the security content of tvOS 17",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT213936",
+			"checked": "2026-12-23"
 		}
 	}
 }

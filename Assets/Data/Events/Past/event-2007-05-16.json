@@ -1,0 +1,49 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2007-05-16",
+	"title": "MacBook update",
+	"format": "release",
+	"date": {
+		"value": "2007-05-16",
+		"note": "The date on Apple’s Australian release. It was 15 May 2007 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-updates-popular-macbook-2",
+				"quote": "16 May 2007"
+			}
+		]
+	},
+	"summary": "A press release updated MacBook with faster processors.",
+	"devices": [
+		"macbook-13-inch-mid-2007"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Faster MacBook",
+			"description": "Faster processors, more memory and bigger hard drives.",
+			"symbol": "laptopcomputer",
+			"evidence": [
+				{
+					"source": "apple-updates-popular-macbook",
+					"quote": "Apple® today updated its MacBook® consumer notebooks with faster Intel Core 2 Duo processors, 1GB of memory and larger hard"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-popular-macbook": {
+			"title": "Apple Updates Popular MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/05/15Apple-Updates-Popular-MacBook/",
+			"checked": "2026-12-22"
+		},
+		"apple-updates-popular-macbook-2": {
+			"title": "Apple Updates Popular MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2007/05/15Apple-Updates-Popular-MacBook/",
+			"checked": "2026-12-22"
+		}
+	}
+}

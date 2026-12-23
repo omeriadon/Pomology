@@ -61,6 +61,10 @@ nonisolated struct SpecGroup: Decodable, Hashable, Identifiable, Sendable {
 nonisolated struct Change: Decodable, Hashable, Sendable {
 	let symbol: String
 	let text: String
+	/// Set on a landmark, such as the first iPad without a Home button. Missing on everything else.
+	let breakthrough: Bool?
+
+	var isBreakthrough: Bool { breakthrough == true }
 }
 
 nonisolated struct Finish: Decodable, Hashable, Identifiable, Sendable {
@@ -418,10 +422,10 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 
 nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	nonisolated enum Kind: String, Codable, CaseIterable, Identifiable {
-		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory, airtag, display, remote
+		case chip, modem, wireless, ultraWideband, thermal, pencil, keyboard, band, accessory, airtag, display, remote, charger, magsafe, airport
 
 		static let chipKinds: [Kind] = [.chip, .modem, .wireless, .ultraWideband]
-		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .airtag, .display, .remote]
+		static let accessoryKinds: [Kind] = [.keyboard, .pencil, .band, .airtag, .display, .remote, .charger, .magsafe, .airport]
 		static let defaultAccessoryKinds: [Kind] = [.keyboard, .pencil, .band]
 
 		var id: Self { self }
@@ -443,6 +447,9 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .airtag: "AirTags"
 				case .display: "Displays"
 				case .remote: "Apple TV Remotes"
+				case .charger: "Chargers & Cables"
+				case .magsafe: "MagSafe Accessories"
+				case .airport: "AirPort"
 			}
 		}
 
@@ -460,6 +467,9 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .airtag: "airtag"
 				case .display: "display"
 				case .remote: "av.remote"
+				case .charger: "powerplug"
+				case .magsafe: "magsafe.batterypack"
+				case .airport: "wifi.router"
 			}
 		}
 	}

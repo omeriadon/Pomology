@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2007-01-10",
+	"name": {
+		"value": "Macworld 2007",
+		"evidence": [
+			{
+				"source": "apple-reinvents-the-phone-with-iphone",
+				"quote": "Macworld"
+			}
+		]
+	},
+	"title": "Macworld 2007: the first iPhone",
+	"format": "keynote",
+	"date": {
+		"value": "2007-01-10",
+		"note": "It was 9 January 2007 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-reinvents-the-phone-with-iphone",
+				"quote": "January 9, 2007"
+			}
+		]
+	},
+	"summary": "Apple introduced iPhone, gave details of Apple TV and introduced an 802.11n AirPort Extreme. Apple Computer also became Apple Inc.",
+	"devices": [
+		"apple-tv-1st-generation",
+		"iphone-1st-generation"
+	],
+	"systems": [
+		"ios-1"
+	],
+	"highlights": [
+		{
+			"title": "Multi-Touch",
+			"description": "A phone controlled by touching its screen with fingers.",
+			"symbol": "hand.tap",
+			"evidence": [
+				{
+					"source": "apple-reinvents-the-phone-with-iphone",
+					"quote": "Apple® today introduced iPhone, combining three products—a revolutionary mobile phone, a widescreen iPod® with touch controls"
+				}
+			]
+		},
+		{
+			"title": "AirPort Extreme 802.11n",
+			"description": "A faster Wi-Fi base station.",
+			"symbol": "wifi.router",
+			"evidence": [
+				{
+					"source": "apple-introduces-new-airport-extreme-with-802-11",
+					"quote": "Apple® today introduced the new AirPort Extreme®, a simple and elegant wireless networking solution delivering up to five times"
+				}
+			]
+		}
+	],
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/macworld-san-francisco-2007-keynote-address/id1473854035?i=1000756334348"
+	},
+	"sources": {
+		"apple-reinvents-the-phone-with-iphone": {
+			"title": "Apple Reinvents the Phone with iPhone",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-new-airport-extreme-with-802-11": {
+			"title": "Apple Introduces New AirPort Extreme with 802.11n",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2007/01/09Apple-Introduces-New-AirPort-Extreme-with-802-11n/",
+			"checked": "2026-12-22"
+		}
+	}
+}

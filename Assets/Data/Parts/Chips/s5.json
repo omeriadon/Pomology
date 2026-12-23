@@ -4,6 +4,7 @@
 	"id": "s5",
 	"type": "chip",
 	"name": "S5",
+	"predecessor": "s4",
 	"summary": "Apple's system-in-package for HomePod mini, which runs its computational audio.",
 	"sources": {
 		"apple-announcement": {
@@ -11,7 +12,62 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2020/10/apple-introduces-homepod-mini-a-powerful-smart-speaker-with-amazing-sound/",
 			"checked": "2026-12-13"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": null,
+			"note": "Only Wikipedia gives a speed (1.59GHz); no second source was found."
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "7 nm (TSMC N7)"
+				}
+			]
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Apple Watch models starting with Apple Watch Series 1 or later"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.59 GHz Dual-core Tempest"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 efficiency",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.59 GHz Dual-core Tempest"
+				}
+			]
+		}
+	}
 }

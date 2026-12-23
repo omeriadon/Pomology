@@ -1,0 +1,86 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2012-09-13",
+	"name": {
+		"value": "It’s almost here",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "It’s almost here"
+			}
+		]
+	},
+	"title": "iPhone 5 and new iPods",
+	"format": "keynote",
+	"date": {
+		"value": "2012-09-13",
+		"note": "It was 12 September 2012 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-introduces-iphone-5",
+				"quote": "September 12, 2012"
+			}
+		]
+	},
+	"summary": "Apple introduced iPhone 5, a fifth-generation iPod touch and a seventh-generation iPod nano, and showed a redesigned iTunes.",
+	"devices": [
+		"iphone-5",
+		"ipod-nano-7th-generation",
+		"ipod-touch-5th-generation"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Redesigned iTunes",
+			"description": "A new iTunes with a simpler library and iCloud features.",
+			"symbol": "music.note.list",
+			"evidence": [
+				{
+					"source": "apple-unveils-new-itunes",
+					"quote": "Apple® today announced the new iTunes® for Mac® and PC featuring a completely redesigned player, seamless integration with"
+				}
+			]
+		},
+		{
+			"title": "Lightning and EarPods",
+			"description": "A smaller reversible connector and redesigned earphones.",
+			"symbol": "cable.connector",
+			"evidence": [
+				{
+					"source": "apple-introduces-iphone-5",
+					"quote": "iPhone 5 features the new Lightning™ connector that is smaller, smarter and more durable than the"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2012-09-13"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2012-09-13"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-september-2012/id1473854035?i=1000756356471"
+	},
+	"sources": {
+		"apple-unveils-new-itunes": {
+			"title": "Apple Unveils New iTunes",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/09/12Apple-Unveils-New-iTunes/",
+			"checked": "2026-12-22"
+		},
+		"apple-introduces-iphone-5": {
+			"title": "Apple Introduces iPhone 5",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2012/09/12Apple-Introduces-iPhone-5/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "It’s almost here · Apple Event September 2012: iPhone 5, iPod touch",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2012-09-its-almost-here/",
+			"checked": "2026-12-22"
+		}
+	}
+}

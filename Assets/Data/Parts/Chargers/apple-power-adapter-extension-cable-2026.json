@@ -1,0 +1,77 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-power-adapter-extension-cable-2026",
+	"type": "charger",
+	"name": "Apple Power Adapter Extension Cable (AC Connector 2)",
+	"summary": "The extension cable for adaptors with the newer AC connector. The photo shows the US plug.",
+	"sources": {
+		"apple-store": {
+			"title": "Power Adapter Extension Cable (AC Connector 2)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mkfr4x/a/power-adapter-extension-cable-ac-connector-2",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Power Adapter Extension Cable (AC Connector 2) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Power%20Adapter%20Extension%20Cable%20%28AC%20Connector%202%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Power Adapter Extension Cable (AC Connector 2) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20261028234534/https://www.apple.com/au/shop/product/mkfr4x/a/power-adapter-extension-cable-ac-connector-2",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2026-10-30",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2026-10-30\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in October 2026, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Power Adapter Extension Cable (AC Connector 2) A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3645"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3645\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Mains power",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "AC Connector 2"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Power Adapter Extension Cable (AC Connector 2)/Product"
+		}
+	]
+}

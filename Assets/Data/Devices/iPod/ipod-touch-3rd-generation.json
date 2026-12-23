@@ -42,25 +42,38 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (3rd generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-3g-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Faster graphics"
+			"symbol": "internaldrive",
+			"text": "Up to 64GB, twice as much as before"
 		},
 		{
-			"symbol": "sparkles",
+			"symbol": "speedometer",
+			"text": "A much faster chip on the 32GB and 64GB models"
+		},
+		{
+			"symbol": "mic",
 			"text": "Voice Control"
-		},
-		{
-			"symbol": "sparkles",
-			"text": "Up to 64GB"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2009-09-09",
+			"value": "2009-09-10",
+			"note": "The source gives the US date, 9 September 2009, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-set2009",
@@ -69,7 +82,8 @@
 			]
 		},
 		"released": {
-			"value": "2009-09-09",
+			"value": "2009-09-10",
+			"note": "The source gives the US date, 9 September 2009, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-set2009",
@@ -78,8 +92,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2010-09-01",
-			"note": "The date Apple announced its replacement.",
+			"value": "2010-09-02",
+			"note": "The day Apple announced its replacement, in Australia.",
 			"evidence": [
 				{
 					"source": "apple-touch4",
@@ -259,6 +273,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "256 MB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 256 MB"
 				}
 			]
 		},
@@ -301,6 +319,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "iFixit only works a figure out from watt-hours, which doesn't count."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112461",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod touch (3rd generation) 32 GB, 64 GB"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -371,5 +407,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The third generation iPod Touch (marketed as \"the new iPod Touch\" and commonly referred to as the iPod Touch 3G, iPod Touch 3, or iPod 3) is a multi-touch mobile device developed and sold by Apple Inc. It features a touchscreen-based user interface, and serves as the direct successor to the second-generation iPod Touch.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(3rd_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392688834"
+	}
 }

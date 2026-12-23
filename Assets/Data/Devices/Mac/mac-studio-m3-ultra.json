@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac15,14",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,14",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 18804092",
 			"publisher": "Geekbench",
@@ -101,7 +95,7 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-16"
+			"checked": "2026-12-22"
 		},
 		"apple-3d-model": {
 			"title": "Mac Studio 3D model",
@@ -114,24 +108,34 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m3": {
+			"title": "Apple M3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M3",
+			"checked": "2026-12-22"
+		},
+		"cputronic-m3-ultra": {
+			"title": "Apple M3 Ultra specifications",
+			"publisher": "CpuTronic",
+			"url": "https://cputronic.com/cpu/apple-m3-ultra",
+			"checked": "2026-12-22"
+		},
+		"apple-refurb-mac": {
+			"title": "Certified Refurbished Mac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/refurbished/mac",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Up to a 32-core CPU with 24 performance cores, the most CPU cores in a Mac"
+			"text": "M3 Ultra, with up to a 32-core CPU and 80-core GPU"
 		},
 		{
-			"symbol": "cube",
-			"text": "Up to an 80-core GPU with Dynamic Caching, mesh shading and ray tracing"
-		},
-		{
-			"symbol": "bolt",
-			"text": "Six Thunderbolt 5 ports, up to 120Gb/s, including two on the front"
-		},
-		{
-			"symbol": "display.2",
-			"text": "Drives up to eight Pro Display XDRs at full 6K resolution"
+			"symbol": "bolt.horizontal",
+			"text": "Thunderbolt 5 ports, up to 120Gb/s"
 		},
 		{
 			"symbol": "memorychip",
@@ -203,7 +207,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"value": [
+				0.0,
+				46.56,
+				0.02,
+				41.98,
+				0.08,
+				37.32,
+				0.22,
+				32.51,
+				0.62,
+				27.53,
+				1.5,
+				22.48,
+				3.1,
+				17.52,
+				5.55,
+				12.91,
+				8.86,
+				8.86,
+				12.91,
+				5.55,
+				17.52,
+				3.1,
+				22.48,
+				1.5,
+				27.53,
+				0.62,
+				32.51,
+				0.22,
+				37.32,
+				0.08,
+				41.98,
+				0.02,
+				46.56,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -321,30 +360,30 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 2925,
+			"value": 2924,
 			"note": "For 28-core CPU. 32-core CPU: 2920.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (28 CPU cores, 60 GPU cores)\", \"samples\": 142, \"score\": 2925, \"multicore_score\": 35414"
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (28 CPU cores, 60 GPU cores)\", \"samples\": 140, \"score\": 2924, \"multicore_score\": 35393"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (32 CPU cores, 80 GPU cores)\", \"samples\": 68, \"score\": 2920, \"multicore_score\": 39160"
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (32 CPU cores, 80 GPU cores)\", \"samples\": 65, \"score\": 2920, \"multicore_score\": 39243"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 35414,
-			"note": "For 28-core CPU. 32-core CPU: 39160.",
+			"value": 35393,
+			"note": "For 28-core CPU. 32-core CPU: 39243.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (28 CPU cores, 60 GPU cores)\", \"samples\": 142, \"score\": 2925, \"multicore_score\": 35414"
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (28 CPU cores, 60 GPU cores)\", \"samples\": 140, \"score\": 2924, \"multicore_score\": 35393"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (32 CPU cores, 80 GPU cores)\", \"samples\": 68, \"score\": 2920, \"multicore_score\": 39160"
+					"quote": "\"name\": \"Mac Studio (2025)\", \"description\": \"Apple M3 Ultra @ 4.0 GHz (32 CPU cores, 80 GPU cores)\", \"samples\": 65, \"score\": 2920, \"multicore_score\": 39243"
 				}
 			]
 		},
@@ -543,11 +582,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -615,6 +654,15 @@
 				{
 					"source": "appledb-macs",
 					"quote": "A3389"
+				}
+			]
+		},
+		"store": {
+			"value": "Refurbished",
+			"evidence": [
+				{
+					"source": "apple-refurb-mac",
+					"quote": "Refurbished Mac Studio Apple M3 Ultra chip with 28‑Core CPU and 60‑Core GPU"
 				}
 			]
 		}
@@ -692,6 +740,31 @@
 						{
 							"source": "apple-store-archive",
 							"quote": "A$6,999.00"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "cputronic-m3-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
 						}
 					]
 				}
@@ -772,9 +845,51 @@
 							"quote": "A$9249"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "cputronic-m3-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "thunderbolt-port", "face": "front", "x": 33.49, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 197 mm × 197 mm × 95 mm enclosure and port arrangement as the M4 Max Mac Studio, whose Apple 3D model was measured. The Ultra's two front ports are Thunderbolt." },
+		{ "part": "thunderbolt-port", "face": "front", "x": 47.87, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "sd-card-slot", "face": "front", "x": 74.47, "y": 70.78, "width": 26, "height": 3, "source": "apple-3d-model", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 163.51, "y": 70.78, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 31.52, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 41.37, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 51.22, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 61.07, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 75.84, "y": 69.83, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 98.5, "y": 70.78, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 119.19, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.99, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 147.75, "y": 70.78, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 165.48, "y": 70.78, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 178.28, "y": 70.78, "width": 9, "height": 9, "source": "apple-3d-model", "estimated": true }
 	],
 	"finishes": [
 		{

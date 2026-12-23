@@ -60,25 +60,46 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod (3rd generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod_3rdgen.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Dock connector"
+			"symbol": "ruler",
+			"text": "A thinner, lighter new design"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "All-touch wheel and buttons"
+			"symbol": "hand.tap",
+			"text": "All-touch wheel and buttons with no moving parts, and backlit"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Up to 30GB at launch"
+			"symbol": "cable.connector",
+			"text": "A 30-pin dock connector"
+		},
+		{
+			"symbol": "internaldrive",
+			"text": "Up to 30GB, for 7,500 songs"
+		},
+		{
+			"symbol": "music.note",
+			"text": "Plays AAC, and music bought from the iTunes Music Store"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2003-04-28",
+			"value": "2003-04-29",
+			"note": "The source gives the US date, 28 April 2003, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-ipod3",
@@ -273,6 +294,10 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "32 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 32 MB"
 				}
 			]
 		},
@@ -288,6 +313,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112515",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod (Dock Connector)"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -348,5 +391,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

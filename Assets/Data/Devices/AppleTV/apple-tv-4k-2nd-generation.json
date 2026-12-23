@@ -42,24 +42,26 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_TV_(device)",
 			"checked": "2026-12-17"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A12 Bionic chip for faster graphics and video decoding"
+			"symbol": "av.remote",
+			"text": "All-new Siri Remote with a clickpad"
 		},
 		{
 			"symbol": "sparkles.tv",
-			"text": "High frame rate HDR at 60 fps, with Dolby Vision"
+			"text": "High frame rate HDR at 60 fps"
 		},
 		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6 and Thread networking"
-		},
-		{
-			"symbol": "hand.tap",
-			"text": "All-new Siri Remote with a clickpad control"
+			"symbol": "cpu",
+			"text": "A12 Bionic chip"
 		}
 	],
 	"specs": {
@@ -82,9 +84,27 @@
 				}
 			]
 		},
+		"launchOS": {
+			"value": "tvOS 14",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "It supports tvOS 14.5 and later versions"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 27",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
+				}
+			]
+		},
 		"discontinued": {
-			"value": "2022-10-18",
-			"note": "EveryMac's date, the day Apple announced the third gen in the US.",
+			"value": "2022-10-19",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 18 October 2022.",
 			"evidence": [
 				{
 					"source": "everymac-specs",
@@ -277,9 +297,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 25.97, "y": 23.1, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 49, "y": 23.1, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 71.25, "y": 20.65, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 25.97,
+			"y": 23.1,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 49,
+			"y": 23.1,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 71.25,
+			"y": 20.65,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

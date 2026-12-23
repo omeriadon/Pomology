@@ -22,22 +22,10 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,13",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,13",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24896123",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24896123",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,13",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,13",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -75,12 +63,6 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"everymac-proled": {
 			"title": "Differences Between MacBook Pro 14-Inch, 16-Inch M5 Pro, M5 Max PROLED XDR Display (2026)",
@@ -123,16 +105,35 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Amazing-OLED-panel-Apple-MacBook-Pro-14-PROLED-XDR-Review.1438048.0.html",
 			"checked": "2026-12-22"
+		},
+		"wiki-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"nc-m5pro": {
+			"title": "Apple M5 Pro and M5 Max CPU analysis",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M5-Pro-M5-Max-CPU-Analysis-M5-Max-is-not-much-faster-than-the-M4-Max.1246054.0.html",
+			"checked": "2026-12-22"
+		},
+		"ifixit-proled": {
+			"title": "MacBook PROLED XDR teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/120152/we-tore-down-the-macbook-proled-xdr-and-found-the-secret-of-the-glowing-apple",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "display",
-			"text": "Tandem OLED PROLED XDR display, up to 2,000 nits for both SDR and HDR"
+			"symbol": "hand.tap",
+			"text": "The first Mac with a touchscreen",
+			"breakthrough": true
 		},
 		{
-			"symbol": "hand.tap",
-			"text": "First Mac with a touchscreen"
+			"symbol": "display",
+			"text": "Tandem OLED PROLED XDR display, up to 2000 nits"
 		},
 		{
 			"symbol": "capsule",
@@ -140,7 +141,11 @@
 		},
 		{
 			"symbol": "ruler",
-			"text": "Thinner and lighter, with a slightly larger display"
+			"text": "Thinner and much lighter, at 1.38kg"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A much higher price"
 		}
 	],
 	"specs": {
@@ -298,11 +303,10 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-proled",
+					"quote": "Two fans, with board, speakers, and trackpad all in the same spot."
 				}
 			]
 		},
@@ -992,8 +996,32 @@
 					],
 					"evidence": [
 						{
-							"source": "apple-specs",
+							"source": "apple-compare",
 							"quote": "96W USB-C Power Adapter (included with M5 Pro with 18-core CPU, configurable with M5 Pro with 15-core CPU)"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "nc-m5pro",
+							"quote": "(64 GB LPDDR5x-9600 RAM)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD"
 						}
 					]
 				}
@@ -1005,15 +1033,20 @@
 			"specs": {
 				"memory": {
 					"value": [
+						24,
 						48
 					],
+					"note": "Apple’s store prices this chip from 24GB and also sells a ready-made 48GB model.",
 					"evidence": [
 						{
+							"source": "apple-specs",
+							"quote": "24GB, 48GB or 64GB unified memory"
+						},
+						{
 							"source": "apple-store",
-							"quote": "MacBook Pro with PROLED XDR Display, 14-inch, M5 Pro Chip, 18-core CPU, 20-core GPU, Space Black, Standard display, 48GB memory, 1TB storage"
+							"quote": "14-inch, M5 Pro Chip, 18-core CPU, 20-core GPU, Silver, Standard display, 48GB memory, 1TB storage"
 						}
-					],
-					"note": "Apple's store builds it from 48GB. The tech specs page also lists 24GB for this chip."
+					]
 				},
 				"memoryToOrder": {
 					"value": [
@@ -1027,18 +1060,18 @@
 					]
 				},
 				"storageOptions": {
-					"value": [],
-					"note": "Apple's store sells this chip version only as a build-to-order upgrade, starting with 48GB of memory and 1TB.",
+					"value": [
+						1024
+					],
 					"evidence": [
 						{
 							"source": "apple-store",
-							"quote": "14inch-silver-standard-m5pro-18-20"
+							"quote": "14-inch, M5 Pro Chip, 18-core CPU, 20-core GPU, Silver, Standard display, 48GB memory, 1TB storage"
 						}
 					]
 				},
 				"storageToOrder": {
 					"value": [
-						1024,
 						2048,
 						4096
 					],
@@ -1070,7 +1103,7 @@
 					],
 					"evidence": [
 						{
-							"source": "apple-specs",
+							"source": "apple-compare",
 							"quote": "96W USB-C Power Adapter (included with M5 Pro with 18-core CPU, configurable with M5 Pro with 15-core CPU)"
 						}
 					]
@@ -1079,8 +1112,32 @@
 					"value": [],
 					"evidence": [
 						{
-							"source": "apple-specs",
+							"source": "apple-compare",
 							"quote": "96W USB-C Power Adapter (included with M5 Pro with 18-core CPU, configurable with M5 Pro with 15-core CPU)"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "nc-m5pro",
+							"quote": "(64 GB LPDDR5x-9600 RAM)"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB, 2TB or 4TB SSD"
 						}
 					]
 				}

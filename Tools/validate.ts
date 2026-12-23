@@ -141,7 +141,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			}
 			if (!needsAll) return;
 			for (const p of properties.values()) {
-				if (scopes.includes(p.scope) && !p.optional && !(f.category === "ipod" && p.ipodOptional) && !doesNotApply(p) && !(p.key in specs)) {
+				if (scopes.includes(p.scope) && !p.optional && !p.optionalFor?.includes(f.category) && !doesNotApply(p) && !(p.key in specs)) {
 					errors.push(`${where}: "${p.key}" is missing.${p.nullable ? " Use null with a note if it's unknown" : ""}`);
 				}
 			}
@@ -188,12 +188,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			checkImages(path, f, errors);
 			checkAssets(path, (f.images ?? []).map((i: Json) => i.asset).filter(Boolean), errors);
 			// Apple Pencils, keyboards and every other stand-alone accessory are products, so each one has a photo.
-			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote"].includes(f.type) && !f.images?.length) {
+			if (["pencil", "keyboard", "accessory", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type) && !f.images?.length) {
 				errors.push(`${path}: no photo. An Apple Pencil, keyboard or other accessory needs one`);
 			}
 			if (f.type === "band") checkChart(path, f, errors, warnings);
 			// Not an error, so Pencils, keyboards and bands can be added before every feature is known.
-			if (["pencil", "keyboard", "band", "airtag", "display", "remote"].includes(f.type)) {
+			if (["pencil", "keyboard", "band", "airtag", "display", "remote", "charger", "magsafe", "airport"].includes(f.type)) {
 				const missing = [...properties.values()].filter((p) => scopes.includes(p.scope) && !p.optional && !(p.key in f.specs)).map((p) => p.key);
 				// Families that only the chart knows have no store page to quote.
 				const chartOnly = f.chart && Object.keys(f.sources).join() === "bandbreite";
@@ -331,6 +331,9 @@ const partScopes: Record<string, string[]> = {
 	airtag: ["airtag", "product"],
 	display: ["display", "product"],
 	remote: ["remote", "accessory", "product"],
+	charger: ["accessory", "product"],
+	magsafe: ["accessory", "product"],
+	airport: ["accessory", "product"],
 };
 
 /** The extra schema each kind of part has, beyond the part schema. */
@@ -351,6 +354,10 @@ function checkProduct(path: string, f: Json, errors: string[]) {
 		airtag: [5, 50],
 		remote: [20, 200],
 		display: [3000, 20000],
+		accessory: [40, 1000],
+		charger: [5, 1000],
+		magsafe: [5, 500],
+		airport: [100, 2000],
 	};
 	const [lightest, heaviest] = ranges[f.type] ?? [100, 1000];
 	if (value("productWeight") < lightest || value("productWeight") > heaviest) fail(`a weight of ${value("productWeight")} g isn't believable`);
@@ -598,6 +605,10 @@ function checkSense(path: string, f: Json, errors: string[]) {
 	const value = (key: string) => f.specs[key]?.value ?? undefined;
 	const fail = (message: string) => errors.push(`${path}: ${message}`);
 
+	const landmarks = (f.whatChanged ?? []).map((c: Json) => c.breakthrough === true);
+	if (landmarks.filter(Boolean).length > 2) fail("more than two breakthroughs in whatChanged");
+	if (landmarks.lastIndexOf(true) >= landmarks.filter(Boolean).length) fail("breakthroughs go first in whatChanged");
+
 	if (value("announced") > value("released")) fail("released before it was announced");
 	if (value("released") > value("discontinued")) fail("discontinued before it was released");
 	// A device can't be sold new once it has a discontinued date, and Apple's vintage and obsolete lists only hold products it has stopped selling.
@@ -698,7 +709,7 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 }
 
 /** The platforms the catalogue has operating systems for. A beta timeline on one of them belongs to its system. */
-const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS"];
+const systemPlatforms = ["iOS", "iPadOS", "macOS", "watchOS", "tvOS", "visionOS"];
 
 /** Each part on a device's diagrams has a listed source, is there once, and fits on the face it's on. */
 function checkLayout(path: string, f: Json, isLaptop: boolean, errors: string[]) {

@@ -1,0 +1,104 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-thunderbolt-4-pro-cable-1m",
+	"type": "charger",
+	"name": "Thunderbolt 4 Pro Cable (1 m)",
+	"summary": "The one-metre braided Thunderbolt 4 cable.",
+	"sources": {
+		"appledb": {
+			"title": "Thunderbolt 4 Pro Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Thunderbolt%204%20Pro%20Cable%20%281m%29.json",
+			"checked": "2026-12-23"
+		},
+		"apple-thunderbolt-pro": {
+			"title": "About the Apple Thunderbolt Pro Cables",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118204",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Thunderbolt 4 (USB-C) Pro Cable (1 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20240105090306/https://www.apple.com/au/shop/product/MU883FE/A/thunderbolt-4-usb%E2%80%91c-pro-cable-1-m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2022-03-18",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2022-03-18\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 115
+			},
+			"note": "Price on Apple's Australian store in January 2024, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Thunderbolt 4 (USB‑C) Pro Cable (1 m) A$115.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2804"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2804\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Thunderbolt 4",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Thunderbolt 4"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 100,
+			"evidence": [
+				{
+					"source": "apple-thunderbolt-pro",
+					"quote": "delivers a maximum of 100W power to any connected device"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "Thunderbolt 4 (40 Gbps)",
+			"evidence": [
+				{
+					"source": "apple-thunderbolt-pro",
+					"quote": "supports Thunderbolt 4, Thunderbolt 3 and USB 4 data-transfer speeds up to 40Gbps"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Thunderbolt 4 Pro Cable (1 m)/Product"
+		}
+	]
+}

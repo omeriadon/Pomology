@@ -108,28 +108,48 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"notebookcheck-m6": {
+			"title": "Apple M6 Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M6-Processor-Benchmarks-and-Specs.1400249.0.html",
+			"checked": "2026-12-22"
+		},
+		"macworld-m6": {
+			"title": "M6 deep dive: Brilliant 2nm design, but short on bandwidth",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/3252009/m6-deep-dive-a-brilliant-2nm-design-held-back-by-bandwidth.html",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-24-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-24-two-port-guide": {
+			"title": "iMac (24-inch, M1, two ports) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20230313192118/https://manuals.info.apple.com/MANUALS/2000/MA2003/en_US/imac-24inch-M1-2ports-2021-03404541-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "10-core CPU, two more cores than the M4 model"
-		},
-		{
-			"symbol": "sparkles",
-			"text": "10-core GPU, two more cores, with Neural Accelerators in each core"
+			"text": "M6 chip, with a 10-core CPU and 10-core GPU"
 		},
 		{
 			"symbol": "brain",
-			"text": "Dual 16-core Neural Engine, up to 5x faster AI performance than M4"
+			"text": "Dual 16-core Neural Engine, up to 5x faster AI than M4"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+			"text": "Wi-Fi 7"
 		},
 		{
-			"symbol": "network",
-			"text": "Configurable with 2.5Gb Ethernet, up from Gigabit Ethernet"
+			"symbol": "dollarsign.circle",
+			"text": "A higher starting price of A$2,399"
 		}
 	],
 	"specs": {
@@ -191,7 +211,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"value": [
+				0.0,
+				11.15,
+				0.01,
+				10.06,
+				0.05,
+				8.95,
+				0.16,
+				7.82,
+				0.38,
+				6.69,
+				0.72,
+				5.58,
+				1.21,
+				4.51,
+				1.85,
+				3.52,
+				2.62,
+				2.62,
+				3.52,
+				1.85,
+				4.51,
+				1.21,
+				5.58,
+				0.72,
+				6.69,
+				0.38,
+				7.82,
+				0.16,
+				8.95,
+				0.05,
+				10.06,
+				0.01,
+				11.15,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -633,11 +688,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple's compare page lists no ProMotion for this iMac.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology with adaptive refresh rates up to 120Hz"
 						}
 					]
 				},
@@ -825,9 +880,41 @@
 							"quote": "143W power adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources. Speed is left out: it is reported as 9600 MT/s with 16GB and 10,667 MT/s with more.",
+					"evidence": [
+						{
+							"source": "notebookcheck-m6",
+							"quote": "16, 24, or 32 GB of 128-bit LPDDR5X memory"
+						},
+						{
+							"source": "macworld-m6",
+							"quote": "LPDDR 5x RAM at 10,667 MT/sec"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 273.5, "y": 159.7, "width": 520.2, "height": 292.6, "source": "apple-imac-24-3d-model", "estimated": true, "note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body." },
+		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 352.7, "height": 4.5, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 96.8, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true, "note": "Checked against Apple’s drawing of the back of the two-port M1 iMac, which has the same body." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 111.6, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true }
 	],
 	"finishes": [
 		{

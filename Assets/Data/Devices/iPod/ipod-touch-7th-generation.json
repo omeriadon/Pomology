@@ -68,20 +68,26 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
 			"checked": "2026-12-22"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (7th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-7th-gen-a2178-2019-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "A10 Fusion chip"
+			"symbol": "cpu",
+			"text": "A10 Fusion chip, twice as fast"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Group FaceTime and AR"
+			"symbol": "video",
+			"text": "Group FaceTime and augmented reality"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "New 256GB option"
+			"symbol": "internaldrive",
+			"text": "A new 256GB model"
 		}
 	],
 	"specs": {
@@ -211,7 +217,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-111961",
-					"quote": "256GB"
+					"quote": "32GB 128GB 256GB"
 				}
 			]
 		},
@@ -287,6 +293,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "2 GB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 2 GB"
 				}
 			]
 		},
@@ -329,6 +339,15 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-111961",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -401,6 +420,61 @@
 							"quote": "8MP camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "Slo-mo video (120 fps)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "1080p HD video recording at 25 fps, 30 fps, or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -423,6 +497,52 @@
 						{
 							"source": "apple-specs-111961",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs-111961",
+							"quote": "720p HD video recording"
 						}
 					]
 				}
@@ -532,5 +652,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The seventh generation iPod Touch (marketed as the iPod touch and colloquially known as the iPod touch (2019) or iPod touch 7) is a discontinued mobile device designed and marketed by Apple Inc. with a touchscreen-based user interface. It is the successor to the 6th-generation iPod Touch, the first major update to the line since 2015. It was released on May 28, 2019, and discontinued on May 10, 2022. It was the final product in Apple's iPod product line.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(7th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391299936"
+	}
 }

@@ -48,24 +48,26 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102772",
 			"checked": "2026-12-18"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A10X Fusion chip in place of the A8"
+			"symbol": "4k.tv",
+			"text": "4K video with HDR10 and Dolby Vision"
 		},
 		{
-			"symbol": "tv",
-			"text": "4K and HDR video, with Dolby Vision and HDR10"
+			"symbol": "cpu",
+			"text": "A10X Fusion chip"
 		},
 		{
 			"symbol": "network",
-			"text": "Gigabit Ethernet in place of 10/100 Ethernet"
-		},
-		{
-			"symbol": "av.remote",
-			"text": "Siri Remote with a white circle around the menu button"
+			"text": "Gigabit Ethernet"
 		}
 	],
 	"specs": {
@@ -87,9 +89,32 @@
 				}
 			]
 		},
+		"launchOS": {
+			"value": "tvOS 11",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "tvOS 11 (15J381)"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 26",
+			"note": "Apple's tvOS 27 doesn't support it.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 26.6 Apple TV HD and Apple TV 4K (all models)"
+				},
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
+				}
+			]
+		},
 		"discontinued": {
-			"value": "2021-04-20",
-			"note": "EveryMac's date, the day Apple announced the second gen in the US.",
+			"value": "2021-04-21",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 20 April 2021.",
 			"evidence": [
 				{
 					"source": "everymac-specs",
@@ -294,9 +319,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 25.97, "y": 23.1, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 49, "y": 23.1, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 71.25, "y": 20.65, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 25.97,
+			"y": 23.1,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 49,
+			"y": 23.1,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 71.25,
+			"y": 20.65,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

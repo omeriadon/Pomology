@@ -1,0 +1,96 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-12w-usb-power-adapter",
+	"type": "charger",
+	"name": "Apple 12W USB Power Adapter",
+	"summary": "A USB-A adaptor for iPad and iPhone, first supplied with larger iPads.",
+	"sources": {
+		"appledb": {
+			"title": "12W USB Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/12W%20USB%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 12W USB Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150726205015/http://www.apple.com:80/au/shop/product/MD836X/A/apple-12w-usb-power-adapter?fnode=48",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Looked for launch news and in-box lists; Apple's iPad (4th generation) page gives no wattage."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 12W USB Power Adapter A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1401"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1401\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "12W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-A"
+			],
+			"note": "Apple calls its USB-A port USB.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 12W USB Power Adapter/Product"
+		}
+	]
+}

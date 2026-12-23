@@ -82,20 +82,34 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-M5-2025-review-The-fastest-single-core-performance-in-the-world.1144391.0.html",
 			"checked": "2026-12-22"
+		},
+		"wiki-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"techdrifting": {
+			"title": "M5 MacBook Air (2026) review",
+			"publisher": "Tech Drifting",
+			"url": "https://techdrifting.com/articles/m5-macbook-air-2026-review",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M5 replaces M4, with a Neural Accelerator in every GPU core"
-		},
-		{
-			"symbol": "memorychip",
-			"text": "Memory bandwidth rises to 153GB/s, with up to 32GB as standard"
+			"text": "M5 chip with a Neural Accelerator in every GPU core"
 		},
 		{
 			"symbol": "internaldrive",
-			"text": "Up to 4TB of storage, with faster read and write speeds"
+			"text": "Faster storage, up to 4TB"
 		}
 	],
 	"specs": {
@@ -250,11 +264,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "From the fan count in Wikipedia's specification table for this generation.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-mbp-as",
+					"quote": "Number of fan(s) 1"
 				}
 			]
 		},
@@ -456,11 +470,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -798,11 +812,11 @@
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -926,6 +940,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "96W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5X-9600",
+					"evidence": [
+						{
+							"source": "wiki-m5",
+							"quote": "All M5 chips use a unified memory architecture, where CPU, GPU, and Neural Engine share the same single pool of LPDDR5X memory."
+						},
+						{
+							"source": "techdrifting",
+							"quote": "using LPDDR5X-9600 unified memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB or 1TB SSD"
 						}
 					]
 				}

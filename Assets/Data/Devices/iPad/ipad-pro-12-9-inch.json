@@ -110,12 +110,6 @@
 			"url": "https://www.cnet.com/reviews/apple-ipad-pro-preview",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"wikipedia-list": {
 			"title": "List of iPad models",
 			"publisher": "Wikipedia",
@@ -146,12 +140,6 @@
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
 		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for iPad6,7",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad6,7",
-			"checked": "2026-12-20"
-		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 17540381",
 			"publisher": "Geekbench",
@@ -175,28 +163,41 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPad+Pro+12.9-Inch+Teardown/52599",
 			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-23"
+		},
+		"apple-au-256gb": {
+			"title": "Apple Introduces 9.7-inch iPad Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/03/21Apple-Introduces-9-7-inch-iPad-Pro",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
+			"symbol": "pencil",
+			"text": "The first iPad Pro, and the debut of Apple Pencil",
+			"breakthrough": true
+		},
+		{
 			"symbol": "ipad",
-			"text": "Apple's first iPad Pro, with a 12.9-inch Retina display"
+			"text": "A huge 12.9-inch Retina display"
+		},
+		{
+			"symbol": "keyboard",
+			"text": "A Smart Keyboard that connects through the new Smart Connector"
 		},
 		{
 			"symbol": "cpu",
-			"text": "A9X chip, which Apple says beats most portable PCs"
-		},
-		{
-			"symbol": "pencil",
-			"text": "Works with the new Apple Pencil and Smart Keyboard"
+			"text": "A9X chip, faster than most portable PCs"
 		},
 		{
 			"symbol": "speaker.wave.2",
-			"text": "A four-speaker audio design for stereo sound"
-		},
-		{
-			"symbol": "battery.100",
-			"text": "All-day 10-hour battery life"
+			"text": "Four speakers"
 		}
 	],
 	"specs": {
@@ -225,7 +226,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2017-06-05",
+			"value": "2017-06-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2017.",
 			"evidence": [
 				{
 					"source": "appledb",
@@ -432,9 +434,9 @@
 		"storage": {
 			"value": [
 				32,
-				128,
-				256
+				128
 			],
+			"note": "Apple added a 256GB size in March 2016.",
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -445,8 +447,8 @@
 					"quote": "128GB"
 				},
 				{
-					"source": "apple-specs",
-					"quote": "256GB"
+					"source": "apple-au-256gb",
+					"quote": "Both iPad Pro sizes are available in offerings of 32GB, 128GB and a new 256GB capacity"
 				}
 			]
 		},
@@ -566,21 +568,19 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "iPad Pro 11-inch (2nd gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "iPad Pro 12.9-inch (6th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
@@ -708,13 +708,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -803,13 +803,13 @@
 		},
 		"launchOS": {
 			"value": "iOS 9",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "wikipedia",
+					"quote": "iOS 9.1"
 				}
-			]
+			],
+			"note": "It shipped with iOS 9.1."
 		},
 		"latestOS": {
 			"value": "iPadOS 16",
@@ -848,6 +848,90 @@
 				{
 					"source": "apple-identify",
 					"quote": "A1652 on the iPad Pro Wi-Fi + Cellular"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‐axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3160,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 3160"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5411,
+			"note": "EveryMac's average of 64-bit Geekbench 3 results submitted to Primate Labs.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 5411"
 				}
 			]
 		}
@@ -889,21 +973,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
 				"brightnessTypical": {
 					"value": 400,
-					"note": "Apple's page gives no figure. Wikipedia's list of iPad models is the only source found.",
 					"evidence": [
 						{
-							"source": "wikipedia-list",
-							"quote": "400"
+							"source": "apple-compare",
+							"quote": "SDR brightness: 400 nits max"
 						}
 					]
 				},
@@ -927,21 +1009,19 @@
 				},
 				"wideColour": {
 					"value": "sRGB",
-					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "Full sRGB standard"
 						}
 					]
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad Pro 9.7-inch was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) True Tone display"
 						}
 					]
 				},
@@ -965,11 +1045,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -1016,6 +1095,65 @@
 							"quote": "8-megapixel camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "720p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 720p at 120 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 30 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1038,6 +1176,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "1.2-megapixel photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
 						}
 					]
 				}
@@ -1124,5 +1312,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The first-generation iPad Pro is a line of iPad and a tablet computer developed and marketed by Apple. The iPad Pro was released in 2015 alongside the Apple Pencil, and was the first iPad to use the Pencil as an input device.",
+		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(1st_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1381854700"
+	}
 }

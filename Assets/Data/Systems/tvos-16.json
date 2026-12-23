@@ -1,0 +1,45 @@
+{
+	"$schema": "../../../Schemas/system.schema.json",
+	"kind": "system",
+	"id": "tvos-16",
+	"platform": "tvOS",
+	"version": 16,
+	"introduced": {
+		"value": "2022-06-07",
+		"note": "The date in Australia. The source gives the US date, 6 June 2022.",
+		"evidence": [
+			{
+				"source": "tvos-history",
+				"quote": "On June 6, 2022, at WWDC 2022, tvOS 16 was announced."
+			}
+		]
+	},
+	"released": {
+		"value": "2022-09-12",
+		"note": "US date, from Apple's list of security updates.",
+		"evidence": [
+			{
+				"source": "security",
+				"quote": "tvOS 16 Apple TV 4K, Apple TV 4K (2nd generation), and Apple TV HD 12 Sep 2022"
+			}
+		]
+	},
+	"icon": {
+		"asset": "Systems/tvos-16",
+		"note": "AppleDB's copy of Apple's icon."
+	},
+	"sources": {
+		"tvos-history": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"security": {
+			"title": "Apple security updates (2022 to 2023)",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121012",
+			"checked": "2026-12-23"
+		}
+	}
+}

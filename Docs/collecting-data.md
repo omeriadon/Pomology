@@ -52,6 +52,20 @@ Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Sy
 - `cutout` says what the display gives up at the top. iPhones: `Square Display` (Home button below the display, no cutout), `Notch` (iPhone X to 12), `Smaller Notch` (iPhone 13 and later notched phones), `Dynamic Island`, `Smaller Dynamic Island` (iPhone 18 Pro), `Side Dynamic Island` (iPhone Duo's outer display) and `Under Display` (iPhone Duo's inner display). iPads: `Home Button` or `No Home Button`. Macs: `None`, `Notch` or `Dynamic Island`.
 - `threeDTouch` is the pressure-sensitive display on iPhone 6s to iPhone XS. iPhone XR and every iPhone since use Haptic Touch, a long press, so they're `false`.
 
+## Cameras, sensors and Mac hardware
+
+These fields are filled in from Apple's tech specs page first.
+
+- Each entry in `cameras` is one lens, with its own `aperture`, `focalLength`, `fieldOfView`, `pixelSize`, `lensElements`, `stabilisation`, `cameraAutofocus`, `slowMotion` and `cameraVideo`.
+- When Apple lists a feature for the phone and not for a lens, only record it on the lens Apple names. Otherwise use `null` with a note.
+- `null` is only for a value you looked for and couldn't find. The note says what was missing, such as "Apple gives no focal length."
+- `stabilisation` is `None` and `slowMotion` is `None` only when Apple's list of camera features is there and doesn't have it. Quote the list.
+- `gyroscope`, `accelerometer`, `barometer`, `compass`, `proximitySensor` and `ambientLightSensor` come from the Sensors list. A sensor missing from a complete list is `false`, quoting a line of the list, with a note.
+- `nfc` is `Reader Mode` when Apple lists NFC with reader mode, and `Apple Pay Only` when NFC only pays.
+- Mac `configurations` hold `memoryType`, `storageKind`, `graphics` and `graphicsMemory`, because they change with the processor. The last two are for Intel Macs only.
+- `opticalDrive`, `fireWire` and `displayOutput` go on the Mac.
+- `clockSpeed` and `turboSpeed` go on the chip, or on each of its variants. Apple gives them for Intel Macs. It doesn't for its own chips, so those need two independent sources that agree.
+
 ## iPads
 
 Most iPads since iPad Air (M1) share the same kinds of facts, so the rules above all apply. These are the differences.
@@ -170,6 +184,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - `maxResolution`, `hdrFormats` and `hdmiVersion` describe the video output, and `remote` names the Siri Remote in the box.
 - `storage`, `ethernet`, `thread`, `wifi` and `microphones` work as on other devices. `dolbyAtmos` says whether Apple lists Dolby Atmos.
 - Apple sold the 3rd generation with two storage sizes, where only the larger one has Ethernet. Use one file and explain which is which in `note`.
+- `launchOS` and `latestOS` are for models that run tvOS, from Apple TV HD on. Leave both out on the 1st, 2nd and 3rd generation, which run Apple TV Software.
 - An Apple TV with no built-in microphone leaves `microphones` unknown, because the property is a count and `0` needs `allowNone`.
 
 ## AirTags
@@ -217,7 +232,7 @@ Apple Vision Pro devices have `"category": "vision"` and follow `Schemas/vision.
 - `straps` lists every Apple head strap that Apple says fits this device. They are names, not parts, because Apple sells them without a photo the catalogue can copy.
 - Apple publishes no dimensions, so `height`, `width` and `depth` come from Adon, confirmed in `note`. `weight` is the low end of Apple's range, with the rest in `note`.
 - The display has no brightness setting of its own, so `brightnessMinimum` is unknown even though the display has a known range.
-- Apple lists visionOS without a major version, and the catalogue has no visionOS files, so leave `launchOS` and `latestOS` out.
+- `launchOS` and `latestOS` name a visionOS version, such as `visionOS 26`, which has its own file in `Assets/Data/Systems`.
 
 ## Apple Watches
 
@@ -275,13 +290,22 @@ In a part:
 - `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design.
 - A family that only the chart knows has `bandbreite` as its only source and no `specs`.
 
-## Magic accessories
+## Accessories
 
-Magic Keyboards for a Mac, and the Magic Mouse and Magic Trackpad, are parts with `"type": "accessory"`.
+Accessories sold on their own are parts, and each `type` has its own list in the app:
 
-- They take the `product` facts, and the accessory's `accessoryConnection` and `accessoryCharging`.
-- Apple's tech specs page gives the year only, so dates stay `null` with a note.
-- A colour, such as white or black keys, has nowhere to go yet, so it goes in the summary.
+| Kind | `type` | Folder in `Parts/` and `Photos/Devices/` |
+|---|---|---|
+| Mac keyboards, mice and trackpads | `accessory` | `Accessories/` |
+| Power adapters and charging cables | `charger` | `Chargers/` |
+| MagSafe chargers, battery packs, wallets and stands | `magsafe` | `MagSafe/` |
+| AirPort base stations and Time Capsules | `airport` | `AirPort/` |
+
+- They take the `product` facts and any `accessory` ones that apply, such as `chargerOutput` or `routerWiFi`. Leave out the ones that don't.
+- Cover everything Apple sold in 2015 or later, even if it came out earlier.
+- One file for each version Apple gives its own model number, unless only the colour or the plug differs.
+- Each one needs a photo (see Images). One sold in several colours can have `finishes`, with a photo for each.
+- Older tech specs pages give the year only. Leave a date `null` with a note when no source gives the day.
 
 ## Layout
 
@@ -366,7 +390,7 @@ Each major version of each platform has one file in `Assets/Data/Systems/`, such
 - `version` is the major number. Before macOS 11 the second number was the major one, so Mac OS X 10.0 to macOS 10.15 have `"version": 10` and `minor`, such as `macos-10-14` with `"minor": 14`, and devices name them as `macOS 10.14`. `name` is only for versions Apple names, such as Sequoia.
 - `introduced` is the date Apple announced it, in Australia. Its year groups the app's list and decides which versions are equivalent, so each platform has one version a year and the date can't be unknown.
 - `released` is when everyone could get it.
-- Use Apple Newsroom (`apple.com/au/newsroom`) for both dates. Versions from before iOS 13 and macOS 11 can use Wikipedia's version histories, with the US date and a note saying so.
+- Use Apple Newsroom (`apple.com/au/newsroom`) for both dates. Versions from before iOS 13 and macOS 11 can use Wikipedia's version histories. `introduced` is the date in Australia, the same as the event that lists the system, so when the source gives the US date, use the event's date and say in the note what the US date was. `released` can keep the US date, with a note saying so.
 - `icon` names a copy in `Assets/Photos/Systems`, as `"asset": "Systems/ios-18"` for `Assets/Photos/Systems/ios-18.png`, with a dark version as `ios-18~dark.png` when there is one. Make it from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. Apple's iOS 26 and iPadOS 26 files say the platform's name instead, so those two use AppleDB's numbered `ios26` and `ipados26`. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
 - Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Save it beside the light one as `<id>~dark.png`, and set `"darkVariant": true` in `icon`, as `ios-27` does. The app puts every other icon on white. Where there's none, the icon looks the same in dark mode. macOS has had dark mode since 10.14, so every version from then on needs one. Where AppleDB has none, put that release's dark wallpaper inside the light icon's ring, cropped the same way, from `https://512pixels.net/projects/default-mac-wallpapers-in-5k/`.
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
@@ -435,7 +459,7 @@ Each update of each platform is one file in `Assets/Data/Betas/`, checked agains
 - Timelines start at 26.0. Apple's releases site only lists betas back to 26.6, so older builds and their US dates come from The Apple Wiki's Beta Firmware and Firmware pages, and release dates from Apple's security releases page. Apart from HomePod and HomeView, an update with no betas, such as iOS 27.1, which only shipped on iPhone Duo, gets no timeline.
 - AppleDB (`https://api.appledb.dev/ios/<osStr>;<build>.json`, publisher `AppleDB`) is trusted for a build Apple has no page for, with the date from Apple's security releases page where it lists one. Where the same version has another build only for particular hardware, the timelines list the main one, except HomePod Software.
 - A point release's `note` starts with its version, such as `27.2.1.`.
-- iOS, iPadOS, macOS, watchOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
+- iOS, iPadOS, macOS, watchOS, tvOS and visionOS timelines that have a real build need their system, such as `ios-27`, in the catalogue.
 
 ## Lifecycle status
 
@@ -446,7 +470,8 @@ The app works out each device's status (Coming Soon, On Sale, Refurbished by App
 
 ## Writing
 
-- `whatChanged`: up to 5 bullets comparing the device with its predecessor, each with a fitting SF Symbol. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.
+- `whatChanged`: what someone would care about compared with its predecessor, each with a fitting SF Symbol. There's no set length: a small update may have one or two bullets, and a big one as many as it needs. Leave out minor things, such as a slightly newer Bluetooth version or a few grams. Put the most important first. Check the symbols exist with `swift Tools/check_symbols.swift`. Every bullet must be supported by the file's sources. With no predecessor, describe what's new.
+- `"breakthrough": true` on a `whatChanged` bullet marks a landmark, which the app puts at the top with a bright gradient. Most devices have none. Use one, or two at most, for something people still remember the device for, such as the first iPad without a Home button or the first M1 Macs.
 - `finishes`: Apple's exact colour names plus the frame and back materials. `appearance` is measured from the photo (see Finish appearance).
 - `wikipedia`: one short paragraph copied exactly from the article's introduction, with the article link and a permanent `oldid` link. If the model has no article of its own, use its product line's.
 - Use Australian spelling, except inside quotes.

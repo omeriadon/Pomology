@@ -64,26 +64,43 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod (5th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod_5thgen.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
+			"symbol": "play.rectangle",
 			"text": "Plays video"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "2.5-inch colour screen"
+			"symbol": "display",
+			"text": "A larger 2.5-inch colour screen"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Much thinner case"
+			"symbol": "ruler",
+			"text": "30 per cent thinner"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "White or black"
 		}
 	],
 	"notes": "Weight, depth and battery times are the 30GB model's, from the late 2006 update. The 80GB model is thicker.",
 	"specs": {
 		"announced": {
-			"value": "2005-10-12",
+			"value": "2005-10-13",
+			"note": "The source gives the US date, 12 October 2005, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-ipod5",
@@ -102,8 +119,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2007-09-05",
-			"note": "The date Apple announced its replacement.",
+			"value": "2007-09-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 September 2007.",
 			"evidence": [
 				{
 					"source": "apple-classic",
@@ -286,8 +303,13 @@
 				{
 					"source": "applewiki-ipods",
 					"quote": "32 MiB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 32 MB, 64 MB"
 				}
-			]
+			],
+			"note": "For the 30 GB model. EveryMac says the 60 GB model has 64 MB."
 		},
 		"firmwareVersion": {
 			"value": "1.3",
@@ -301,6 +323,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112454",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod (5th generation)"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -378,5 +418,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Classic (stylized and marketed as iPod classic and originally simply iPod) is a discontinued portable media player created and marketed by Apple.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Classic",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390545235"
+	}
 }

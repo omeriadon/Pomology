@@ -42,22 +42,10 @@
 			"url": "https://appledb.dev/device-selection/MacBook-Pro.html",
 			"checked": "2026-12-22"
 		},
-		"apple-specs-sibling": {
-			"title": "iMac (Retina 4K, 21.5-inch, 2017) - Technical Specifications",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112026",
-			"checked": "2026-12-22"
-		},
 		"appledb-os": {
 			"title": "macOS 10.11.6",
 			"publisher": "AppleDB",
 			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/15x%20-%2010.11.x/15G1212.json",
-			"checked": "2026-12-22"
-		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
 			"checked": "2026-12-22"
 		},
 		"notebookcheck-mbp15-07": {
@@ -65,16 +53,52 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Notebook-Santa-Rosa.4227.0.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook Pro (15-inch, Mid 2007) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-2-duo-2.2-15-santa-rosa-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp15-2006-left-image": {
+			"title": "Apple image of the left side of the 15-inch MacBook Pro (late 2006)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20080215083943/http://images.apple.com/macbookpro/images/design_topleft20061024.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mbp15-2006-right-image": {
+			"title": "Apple image of the right side of the 15-inch MacBook Pro (late 2006)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20080215083929/http://images.apple.com/macbookpro/images/design_topright20061024.jpg",
+			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (15-inch, Mid 2007)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro3,1-15-inch-Mid-2007.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "Faster Core 2 Duo processors and NVIDIA GeForce 8600M GT graphics"
+			"symbol": "display",
+			"text": "LED-backlit display"
 		},
 		{
-			"symbol": "display",
-			"text": "LED-backlit 15-inch display"
+			"symbol": "cpu",
+			"text": "Faster processors and NVIDIA GeForce 8600M GT graphics"
 		},
 		{
 			"symbol": "memorychip",
@@ -105,8 +129,17 @@
 			"value": "2007-11-01",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2007-11-01"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2007-11-01\""
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "MacBook Pro (15-inch, 2.4/2.2GHz)"
 				}
 			]
 		},
@@ -171,18 +204,18 @@
 			"note": "This page doesn’t name the enclosure; the 4K model of the same design does.",
 			"evidence": [
 				{
-					"source": "apple-specs-sibling",
-					"quote": "aluminum enclosure"
+					"source": "apple-announcement",
+					"quote": "aluminium enclosure"
 				}
 			]
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the keyboard and trackpad has no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Remote; full-size, illuminated keyboard with ambient light sensor; scrolling trackpad"
 				}
 			]
 		},
@@ -197,11 +230,11 @@
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the trackpad has no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Remote; full-size, illuminated keyboard with ambient light sensor; scrolling trackpad"
 				}
 			]
 		},
@@ -245,51 +278,101 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1349,
+			"note": "Base configuration. 2.4GHz: 1267.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 1349"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 1959,
+			"note": "Base configuration. 2.4GHz: 2139.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 1959"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1213,
+			"note": "Base configuration. 2.4GHz: 1307.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 1213"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2054,
+			"note": "Base configuration. 2.4GHz: 2225.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2054"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2901,
+			"note": "Base configuration. 2.4GHz: 3100.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 2901"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.0+EDR"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "headphone out, stereo speakers, microph"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
@@ -301,19 +384,6 @@
 					"quote": "stereo speakers, microphone"
 				}
 			]
-		},
-		"wirelessWeb": {
-			"value": 6,
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "up to 6 hours"
-				}
-			]
-		},
-		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
 		},
 		"batteryEnergy": {
 			"value": 60.0,
@@ -445,6 +515,40 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8x slot-loading SuperDrive (DVD±R DL/DVD±RW/CD-RW)"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 400",
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 400 port at up to 400 Mbps"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 800 port at up to 800 Mbps"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "DVI output port"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [
 				"Gigabit Ethernet"
@@ -458,11 +562,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.4",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.4.9"
 				}
 			]
 		},
@@ -506,6 +610,14 @@
 					"quote": "MagSafe power adapter port"
 				}
 			]
+		},
+		"wirelessWeb": {
+			"value": null,
+			"note": "Apple published only a general battery life figure for this model, up to 6 hours, not a wireless web result."
+		},
+		"batteryCapacity": {
+			"value": null,
+			"note": "No teardown, filing or review found that gives the rated mAh."
 		}
 	},
 	"screens": [
@@ -576,11 +688,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "15.4-inch"
 						}
 					]
 				},
@@ -611,18 +723,8 @@
 					]
 				},
 				"megapixels": {
-					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
-					"evidence": [
-						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
-						}
-					]
+					"value": null,
+					"note": "Apple gives no resolution for this model’s iSight camera. The 640 × 480 figure found is for the MacBook, a different model."
 				},
 				"cameraVideo": {
 					"value": "480p",
@@ -664,6 +766,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "667MHz"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						120
@@ -688,6 +799,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "120GB or 160GB 5400-rpm Serial ATA hard drive; optional 160GB 7200-rpm or 200GB 4200-rpm drive1"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 8600M GT"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128MB of GDDR3 SDRAM on 2.2GHz configuration; 256MB of GDDR3 SDRAM on 2.4GHz"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "128MB of GDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128MB of GDDR3 SDRAM on 2.2GHz configuration; 256MB of GDDR3 SDRAM on 2.4GHz"
 						}
 					]
 				},
@@ -750,6 +892,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "667MHz"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						160
@@ -769,6 +920,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "120GB or 160GB 5400-rpm Serial ATA hard drive; optional 160GB 7200-rpm or 200GB 4200-rpm drive1"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 8600M GT"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128MB of GDDR3 SDRAM on 2.2GHz configuration; 256MB of GDDR3 SDRAM on 2.4GHz"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of GDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "128MB of GDDR3 SDRAM on 2.2GHz configuration; 256MB of GDDR3 SDRAM on 2.4GHz"
 						}
 					]
 				},
@@ -806,6 +988,18 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 28.2, "height": 14, "source": "apple-mbp15-2006-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports." },
+		{ "part": "usb-a-port", "face": "left", "y": 48.1, "height": 13.9, "source": "apple-mbp15-2006-left-image", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 63.7, "height": 5, "label": "Audio in", "source": "apple-mbp15-2006-left-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 76.8, "height": 5, "source": "apple-mbp15-2006-left-image", "estimated": true },
+		{ "part": "port", "face": "left", "y": 104.2, "height": 38.6, "label": "ExpressCard/34", "source": "apple-mbp15-2006-left-image", "estimated": true },
+		{ "part": "port", "face": "right", "y": 32.3, "height": 25.8, "label": "DVI", "source": "apple-mbp15-2006-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports." },
+		{ "part": "ethernet-port", "face": "right", "y": 63.0, "height": 13.5, "source": "apple-mbp15-2006-right-image", "estimated": true },
+		{ "part": "port", "face": "right", "y": 82.5, "height": 11.9, "label": "FireWire 800", "source": "apple-mbp15-2006-right-image", "estimated": true },
+		{ "part": "port", "face": "right", "y": 100.0, "height": 11.9, "label": "FireWire 400", "source": "apple-mbp15-2006-right-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "right", "y": 118.8, "height": 13.9, "source": "apple-mbp15-2006-right-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -814,15 +1008,27 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
-					"source": "apple-specs-sibling",
-					"quote": "aluminum enclosure"
+					"source": "apple-announcement",
+					"quote": "aluminium enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E3E7EC",
+				"highlight": "#EAEEF2",
+				"shadow": "#C5CCD2",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Pro is a discontinued line of notebook computers in the Mac series sold by Apple from 2006 to 2021. It was the higher-end model of the MacBook family, sitting above the low-end plastic MacBook and the ultra-portable MacBook Air, and was sold with 13-inch (330 mm) to 17-inch (430 mm) screens.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388964381"
+	},
 	"predecessor": "macbook-pro-15-inch-late-2006"
 }

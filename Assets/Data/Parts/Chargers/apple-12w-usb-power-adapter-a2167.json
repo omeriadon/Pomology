@@ -1,0 +1,96 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-12w-usb-power-adapter-a2167",
+	"type": "charger",
+	"name": "Apple 12W USB Power Adapter (A2167)",
+	"summary": "A revised 12W USB-A adaptor. The photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "12W USB Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/12W%20USB%20Power%20Adapter-2.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 12W USB Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200815205131/https://www.apple.com/au/shop/product/MGN03X/A/apple-12w-usb-power-adapter",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Looked for news of this revised model; only teardowns and listings, with no day."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in August 2020, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 12W USB Power Adapter A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2167"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2167\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 12,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "12W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-A"
+			],
+			"note": "Apple calls its USB-A port USB.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 12W USB Power Adapter (A2167)/Product"
+		}
+	]
+}

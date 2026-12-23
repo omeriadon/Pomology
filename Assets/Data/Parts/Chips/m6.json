@@ -30,6 +30,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Mac Mini M6 12 Core Cpu 12 Core Gpu 2026 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_mini/specs/mac-mini-m6-12-core-cpu-12-core-gpu-2026-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -132,6 +144,20 @@
 				{
 					"source": "apple-news-m6",
 					"quote": "12-core GPU with Neural Accelerators"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 4.79,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4.79 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 4.8 GHz"
 				}
 			]
 		}

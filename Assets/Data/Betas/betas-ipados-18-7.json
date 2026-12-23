@@ -40,6 +40,18 @@
 					"source": "security-releases",
 					"quote": "15 Sep 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes websites reading sensor data without consent",
+					"symbol": "sensor",
+					"source": "apple-security-125109"
+				},
+				{
+					"text": "Fixes a flaw exposing an image in a locked note",
+					"symbol": "note.text",
+					"source": "apple-security-125109"
+				}
 			]
 		},
 		{
@@ -59,6 +71,13 @@
 				{
 					"source": "security-releases",
 					"quote": "29 Sep 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a font flaw that could corrupt memory",
+					"symbol": "textformat",
+					"source": "apple-security-125327"
 				}
 			]
 		},
@@ -96,6 +115,18 @@
 					"source": "security-releases",
 					"quote": "05 Nov 2025"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes remote images loading in Mail when turned off",
+					"symbol": "envelope",
+					"source": "apple-security-125633"
+				},
+				{
+					"text": "Fixes address bar spoofing in Safari",
+					"symbol": "safari",
+					"source": "apple-security-125633"
+				}
 			]
 		},
 		{
@@ -131,6 +162,13 @@
 				{
 					"source": "security-releases",
 					"quote": "12 Dec 2025"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes two exploited WebKit flaws",
+					"symbol": "safari",
+					"source": "apple-security-125885"
 				}
 			]
 		},
@@ -188,6 +226,18 @@
 					"source": "security-releases",
 					"quote": "11 Feb 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Mail setting not blocking all remote content in previews",
+					"symbol": "envelope",
+					"source": "apple-security-126347"
+				},
+				{
+					"text": "Fixes a flaw exposing Safari history to apps",
+					"symbol": "clock.arrow.circlepath",
+					"source": "apple-security-126347"
+				}
 			]
 		},
 		{
@@ -224,6 +274,18 @@
 					"source": "security-releases",
 					"quote": "01 Apr 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes local access to Keychain items",
+					"symbol": "key",
+					"source": "apple-security-126793"
+				},
+				{
+					"text": "Fixes Private Relay leaking DNS queries",
+					"symbol": "network",
+					"source": "apple-security-126793"
+				}
 			]
 		},
 		{
@@ -243,6 +305,13 @@
 				{
 					"source": "security-releases",
 					"quote": "22 Apr 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes deleted notifications being kept on the device",
+					"symbol": "bell",
+					"source": "apple-security-127003"
 				}
 			]
 		},
@@ -276,6 +345,18 @@
 					"source": "devreleases",
 					"quote": "May 11, 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes disk images bypassing Gatekeeper checks",
+					"symbol": "externaldrive",
+					"source": "apple-security-127111"
+				},
+				{
+					"text": "Fixes apps being able to gain root privileges",
+					"symbol": "lock.shield",
+					"source": "apple-security-127111"
+				}
 			]
 		},
 		{
@@ -308,6 +389,13 @@
 					"source": "devreleases",
 					"quote": "August 17, 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an ImageIO flaw where an image could run code",
+					"symbol": "photo",
+					"source": "apple-security-148287"
+				}
 			]
 		},
 		{
@@ -324,6 +412,18 @@
 					"source": "devreleases",
 					"quote": "October 26, 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes an exploited CoreGraphics flaw where a file could run code",
+					"symbol": "doc",
+					"source": "apple-security-149225"
+				},
+				{
+					"text": "Fixes apps using the camera without permission",
+					"symbol": "camera",
+					"source": "apple-security-149225"
+				}
 			]
 		},
 		{
@@ -339,6 +439,13 @@
 				{
 					"source": "devreleases",
 					"quote": "November 9, 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes unlimited AirPlay pairing code attempts over Bluetooth",
+					"symbol": "airplay.video",
+					"source": "apple-security-149717"
 				}
 			]
 		},
@@ -480,6 +587,72 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/ios/iPadOS;22H373.json",
 			"checked": "2026-12-22"
+		},
+		"apple-security-125109": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125109",
+			"checked": "2026-12-23"
+		},
+		"apple-security-125327": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125327",
+			"checked": "2026-12-23"
+		},
+		"apple-security-125633": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125633",
+			"checked": "2026-12-23"
+		},
+		"apple-security-125885": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125885",
+			"checked": "2026-12-23"
+		},
+		"apple-security-126347": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126347",
+			"checked": "2026-12-23"
+		},
+		"apple-security-126793": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/126793",
+			"checked": "2026-12-23"
+		},
+		"apple-security-127003": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127003",
+			"checked": "2026-12-23"
+		},
+		"apple-security-127111": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127111",
+			"checked": "2026-12-23"
+		},
+		"apple-security-148287": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/148287",
+			"checked": "2026-12-23"
+		},
+		"apple-security-149225": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149225",
+			"checked": "2026-12-23"
+		},
+		"apple-security-149717": {
+			"title": "﻿",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/149717",
+			"checked": "2026-12-23"
 		}
 	}
 }

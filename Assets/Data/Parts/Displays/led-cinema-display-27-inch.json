@@ -30,6 +30,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/monitors/apple/studio_cinema/index-cinema-displays.html",
 			"checked": "2026-12-22"
+		},
+		"apple-manual": {
+			"title": "Apple LED Cinema Display User's Guide",
+			"publisher": "Apple",
+			"url": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1554_led_cinema_display_27-inch_ug.pdf",
+			"checked": "2026-12-23"
+		},
+		"archive-store-au": {
+			"title": "Apple LED Cinema Display (archived Apple Store Australia page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20100928051500/http://store.apple.com/au/product/MC007X/A",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -63,8 +75,16 @@
 			]
 		},
 		"productPrice": {
-			"value": null,
-			"note": "Apple's Australian announcement gave no price."
+			"value": {
+				"AUD": 1299
+			},
+			"note": "Australian Apple Store price in an archived copy of 28 September 2010, 11 days after release.",
+			"evidence": [
+				{
+					"source": "archive-store-au",
+					"quote": "Purchase Information A$ 1,299.00"
+				}
+			]
 		},
 		"productWeight": {
 			"value": 10700,
@@ -166,11 +186,16 @@
 		},
 		"displayColourGamut": {
 			"value": null,
-			"note": "Apple published no colour gamut."
+			"note": "Apple published none. Third-party figures are colorimeter measurements that disagree."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Apple's page gives no refresh rate."
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-manual",
+					"quote": "2560 x 1440 @ 60 Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -249,6 +274,23 @@
 				{
 					"source": "apple-specs",
 					"quote": "Built-in iSight with microphone"
+				}
+			]
+		},
+		"displayStands": {
+			"value": [
+				"Tilt-adjustable stand",
+				"VESA mount adapter"
+			],
+			"note": "The VESA mount adapter kit was sold separately.",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "on an aluminium stand with an adjustable hinge"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "VESA Mount Adapter Kit"
 				}
 			]
 		}

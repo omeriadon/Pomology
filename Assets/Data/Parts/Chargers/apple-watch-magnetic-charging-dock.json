@@ -1,0 +1,117 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charging-dock",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charging Dock",
+	"summary": "A round stand that charges an Apple Watch lying flat or propped up.",
+	"sources": {
+		"appledb": {
+			"title": "Apple Watch Magnetic Charging Dock (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Apple%20Watch%20Magnetic%20Charging%20Dock.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Watch Magnetic Charging Dock (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20181116003643/https://www.apple.com/au/shop/product/MU9F2AM/A/apple-watch-magnetic-charging-dock",
+			"checked": "2026-12-23"
+		},
+		"macrumors-dock": {
+			"title": "Apple launches magnetic Apple Watch dock",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2015/11/18/apple-launching-apple-watch-dock/",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2015-11-18",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-dock",
+					"quote": "has launched an official Apple Watch magnetic charging dock today"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2015-11-18",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-dock",
+					"quote": "has launched an official Apple Watch magnetic charging dock today"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 129
+			},
+			"note": "Price on Apple's Australian store in November 2018, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Watch Magnetic Charging Dock A$129.00"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 12.7,
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Height: 1.27 cm/0.5 in."
+				}
+			]
+		},
+		"productWidth": {
+			"value": 104,
+			"note": "The dock is round; this is its diameter.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Diameter: 10.4 cm/4.1 in."
+				}
+			]
+		},
+		"productDepth": {
+			"value": 104,
+			"note": "The dock is round; this is its diameter.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Diameter: 10.4 cm/4.1 in."
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1714",
+				"A2086"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1714\",\"A2086\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Magnetic Charging Dock"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charging Dock/Product"
+		}
+	]
+}

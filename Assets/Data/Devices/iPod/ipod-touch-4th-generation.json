@@ -17,6 +17,12 @@
 	],
 	"predecessor": "ipod-touch-3rd-generation",
 	"sources": {
+		"macrumors-ipods-2010": {
+			"title": "iPod Nano and Touch In Stores Tomorrow, Early Reviews",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2010/09/07/ipod-nano-and-touch-in-stores-tomorrow-early-reviews/",
+			"checked": "2026-12-23"
+		},
 		"apple-identify": {
 			"title": "Identify your iPod model",
 			"publisher": "Apple",
@@ -52,25 +58,50 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPod+Touch+5th+Generation+Teardown/10803",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (4th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-4th-gen-4g-facetime-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Retina display"
+			"symbol": "display",
+			"text": "Retina display, with four times as many pixels"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "A4 chip"
+			"symbol": "video",
+			"text": "FaceTime with a new front camera"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "FaceTime and HD video"
+			"symbol": "camera",
+			"text": "HD video recording with a rear camera"
+		},
+		{
+			"symbol": "ruler",
+			"text": "The thinnest and lightest iPod touch yet"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Apple A4 chip"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new white model"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2010-09-01",
+			"value": "2010-09-02",
+			"note": "Australian date. Apple announced it in the US on 1 September.",
 			"evidence": [
 				{
 					"source": "apple-touch4",
@@ -79,11 +110,12 @@
 			]
 		},
 		"released": {
-			"value": "2010-09-01",
+			"value": "2010-09-08",
+			"note": "The day it reached Apple’s US stores. Apple only said “next week” for Australia, and no Australian date was found.",
 			"evidence": [
 				{
-					"source": "apple-touch4",
-					"quote": "02 September 2010"
+					"source": "macrumors-ipods-2010",
+					"quote": "the new iPod nano and iPod Touch will be arriving in Apple retail stores tomorrow"
 				}
 			]
 		},
@@ -195,7 +227,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112431",
-					"quote": "64GB"
+					"quote": "8GB 32GB 64GB"
 				}
 			]
 		},
@@ -271,6 +303,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "256 MB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 256 MB"
 				}
 			]
 		},
@@ -319,6 +355,25 @@
 					"quote": "previous model's 930 mAh"
 				}
 			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112431",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod touch (4th generation)"
+				}
+			],
+			"note": "Apple's page lists it as both vintage and obsolete. It was discontinued more than 7 years ago."
 		}
 	},
 	"screens": [
@@ -392,6 +447,52 @@
 							"quote": "960 by 720"
 						}
 					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "Video recording, HD (720p) up to 30 frames per second with audio; still photos (960 by 720) with back camera"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "everymac-model",
+							"quote": "It does not have a flash or autofocus support."
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "Video recording, HD (720p) up to 30 frames per second with audio; still photos (960 by 720) with back camera"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "Video recording, HD (720p) up to 30 frames per second with audio; still photos (960 by 720) with back camera"
+						}
+					]
 				}
 			}
 		},
@@ -414,6 +515,47 @@
 						{
 							"source": "apple-specs-112431",
 							"quote": "VGA-quality photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "VGA-quality photos and video up to 30 frames per second with front camera"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "VGA-quality photos and video up to 30 frames per second with front camera"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "480p",
+					"evidence": [
+						{
+							"source": "apple-specs-112431",
+							"quote": "VGA-quality photos and video up to 30 frames per second with front camera"
 						}
 					]
 				}
@@ -455,5 +597,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The fourth generation iPod Touch (marketed as \"the new iPod touch\", and colloquially known as the iPod Touch 4G, iPod Touch 4, or iPod 4) is a multi-touch mobile device designed and marketed by Apple Inc. with a touchscreen-based user interface. The successor to the 3rd-generation iPod Touch, it was unveiled at Apple's media event on September 1, 2010, and was released on September 12, 2010. It is compatible with up to iOS 6.1.6, which was released on February 21, 2014.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(4th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392688657"
+	}
 }

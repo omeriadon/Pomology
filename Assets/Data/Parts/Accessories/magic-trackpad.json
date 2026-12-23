@@ -1,0 +1,122 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-trackpad",
+	"type": "accessory",
+	"name": "Magic Trackpad",
+	"summary": "Apple's first separate trackpad, powered by two AA batteries.",
+	"sources": {
+		"wikipedia": {
+			"title": "Magic Trackpad",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Trackpad",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magic Trackpad (1st generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magic%20Trackpad%20%281st%20generation%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Magic Trackpad (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20151004224444/http://www.apple.com:80/au/shop/product/MC380/magic-trackpad?",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2010-07-27",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2010-07-27\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2015-10-13",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Discontinued 1st gen.: October 13, 2015"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 99
+			},
+			"note": "Price on Apple's Australian store in October 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Magic Trackpad A$99.00"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 140,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1st gen.: 0.31 lb (0.14 kg)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 130,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "130 × 130 mm"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 130,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "130 × 130 mm"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1339"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1339\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1st gen.: Bluetooth 2.0"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "AA Batteries",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Power 1st gen.: Two AA batteries"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Trackpad/Product"
+		}
+	]
+}

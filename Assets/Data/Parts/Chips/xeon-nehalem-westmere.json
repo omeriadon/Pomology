@@ -23,6 +23,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/118464",
 			"checked": "2026-12-19"
+		},
+		"wikipedia-nehalem": {
+			"title": "Nehalem (microarchitecture)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Nehalem_(microarchitecture)",
+			"checked": "2026-12-22"
+		},
+		"wikipedia-westmere": {
+			"title": "Westmere (microarchitecture)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Westmere_(microarchitecture)",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {},
@@ -37,6 +49,29 @@
 						{
 							"source": "apple-mac-pro-2009",
 							"quote": "2.66GHz Quad-Core Intel Xeon"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.66,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2009",
+							"quote": "2.66GHz Quad-Core Intel Xeon"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Apple only gives a Turbo Boost ceiling for the fastest Mac Pro processors of 2009, not this one."
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "Intel's Nehalem design.",
+					"evidence": [
+						{
+							"source": "wikipedia-nehalem",
+							"quote": "Technology node 45 nm"
 						}
 					]
 				}
@@ -54,6 +89,29 @@
 							"quote": "Two 2.26GHz Quad-Core Intel Xeon"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.26,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2009",
+							"quote": "Two 2.26GHz Quad-Core Intel Xeon"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": null,
+					"note": "Apple only gives a Turbo Boost ceiling for the fastest Mac Pro processors of 2009, not this one."
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "Intel's Nehalem design.",
+					"evidence": [
+						{
+							"source": "wikipedia-nehalem",
+							"quote": "Technology node 45 nm"
+						}
+					]
 				}
 			}
 		},
@@ -67,6 +125,34 @@
 						{
 							"source": "apple-mac-pro-2010",
 							"quote": "One 2.8GHz Quad-Core Intel Xeon W3530"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.8,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "One 2.8GHz Quad-Core Intel Xeon W3530"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.06,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "Turbo Boost dynamic performance up to 3.06GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "Intel's Nehalem design.",
+					"evidence": [
+						{
+							"source": "wikipedia-nehalem",
+							"quote": "Technology node 45 nm"
 						}
 					]
 				}
@@ -84,6 +170,34 @@
 							"quote": "Two 2.4GHz Quad-Core Intel Xeon E5620"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "Two 2.4GHz Quad-Core Intel Xeon E5620"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.66,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2010",
+							"quote": "Turbo Boost dynamic performance up to 2.66GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Westmere design.",
+					"evidence": [
+						{
+							"source": "wikipedia-westmere",
+							"quote": "382M to 2600M 32nm"
+						}
+					]
 				}
 			}
 		},
@@ -99,6 +213,34 @@
 							"quote": "One 3.2GHz Quad-Core Intel Xeon W3565 processor"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.2,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "One 3.2GHz Quad-Core Intel Xeon W3565 processor"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 3.46,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "Turbo Boost dynamic performance up to 3.46GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "45 nm",
+					"note": "Intel's Nehalem design.",
+					"evidence": [
+						{
+							"source": "wikipedia-nehalem",
+							"quote": "Technology node 45 nm"
+						}
+					]
 				}
 			}
 		},
@@ -112,6 +254,34 @@
 						{
 							"source": "apple-mac-pro-2012",
 							"quote": "Two 2.4GHz 6-Core Intel Xeon E5645 processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "Two 2.4GHz 6-Core Intel Xeon E5645 processors"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 2.67,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2012",
+							"quote": "Turbo Boost dynamic performance up to 2.67GHz"
+						}
+					]
+				},
+				"process": {
+					"value": "32 nm",
+					"note": "Intel's Westmere design.",
+					"evidence": [
+						{
+							"source": "wikipedia-westmere",
+							"quote": "382M to 2600M 32nm"
 						}
 					]
 				}

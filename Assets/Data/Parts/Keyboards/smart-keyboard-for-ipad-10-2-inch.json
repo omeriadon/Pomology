@@ -36,17 +36,23 @@
 			"url": "https://www.apple.com/au/newsroom/2015/09/09Apple-Introduces-iPad-Pro-Featuring-Epic-12-9-inch-Retina-Display/",
 			"checked": "2026-12-15"
 		},
-		"appledb-keyboards": {
-			"title": "Device Selection (Keyboard)",
-			"publisher": "AppleDB",
-			"url": "https://appledb.dev/device-selection/Keyboard.html",
-			"checked": "2026-12-15"
-		},
 		"digitec-weight": {
 			"title": "Can anyone tell me how heavy this keyboard is?",
 			"publisher": "Digitec",
 			"url": "https://www.digitec.ch/en/s1/questionandanswer/can-anyone-tell-me-how-heavy-this-keyboard-is-72894",
 			"checked": "2026-12-15"
+		},
+		"macworld-compare": {
+			"title": "Magic Keyboard vs. Smart Keyboard",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/234079/ipad-pro-magic-keyboard-vs-smart-keyboard-folio.html",
+			"checked": "2026-12-23"
+		},
+		"appledb-api": {
+			"title": "Smart Keyboard (10.5-10.2-inch)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Smart%20Keyboard%20%2810.5-10.2-inch%29.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -55,8 +61,8 @@
 			"note": "Apple's first iPad keyboard with a trackpad is the Magic Keyboard for iPad Pro (2020), so this one has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "macworld-compare",
+					"quote": "As for the Smart Keyboard and Smarty Keyboard Folio, they have no trackpad or backlighting."
 				}
 			]
 		},
@@ -65,8 +71,8 @@
 			"note": "It has no trackpad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "macworld-compare",
+					"quote": "As for the Smart Keyboard and Smarty Keyboard Folio, they have no trackpad or backlighting."
 				}
 			]
 		},
@@ -85,8 +91,8 @@
 			"note": "Apple's first iPad keyboard with backlit keys is the Magic Keyboard for iPad Pro (2020), so this one has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "macworld-compare",
+					"quote": "As for the Smart Keyboard and Smarty Keyboard Folio, they have no trackpad or backlighting."
 				}
 			]
 		},
@@ -200,8 +206,8 @@
 					"quote": "240g"
 				},
 				{
-					"source": "appledb-keyboards",
-					"quote": "Smart Keyboard (10.5/10.2-inch): A1829"
+					"source": "appledb-api",
+					"quote": "\"model\":[\"A1829\"]"
 				}
 			]
 		},
@@ -212,8 +218,8 @@
 			"note": "Same model as the 10.5-inch Smart Keyboard, sold under a new part number.",
 			"evidence": [
 				{
-					"source": "appledb-keyboards",
-					"quote": "Smart Keyboard (10.5/10.2-inch): A1829"
+					"source": "appledb-api",
+					"quote": "\"model\":[\"A1829\"]"
 				}
 			]
 		}

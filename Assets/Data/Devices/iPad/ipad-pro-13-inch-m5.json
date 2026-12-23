@@ -24,12 +24,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for iPad17,3",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPad17,3",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24869968",
 			"publisher": "Geekbench",
@@ -42,12 +36,6 @@
 			"url": "https://browser.geekbench.com/v5/cpu/24852389",
 			"checked": "2026-12-21"
 		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for iPad17,3",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad17,3",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19927629",
 			"publisher": "Geekbench",
@@ -58,12 +46,6 @@
 			"title": "Geekbench 4 result 19920983",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v4/cpu/19920983",
-			"checked": "2026-12-21"
-		},
-		"geekbench6-search": {
-			"title": "Geekbench 6 CPU search results for iPad17,3",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v6/cpu/search?q=iPad17,3",
 			"checked": "2026-12-21"
 		},
 		"geekbench6-single": {
@@ -102,12 +84,6 @@
 			"url": "https://support.apple.com/en-au/108043",
 			"checked": "2026-12-13"
 		},
-		"apple-ipados-26": {
-			"title": "iPadOS 26 introduces powerful new features that push iPad even further",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2025/06/ipados-26-introduces-powerful-new-features-that-push-ipad-even-further/",
-			"checked": "2026-12-13"
-		},
 		"apple-ipados": {
 			"title": "iPad models compatible with iPadOS 27",
 			"publisher": "Apple",
@@ -118,12 +94,6 @@
 			"title": "Models that support extended displays",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/ipad/aside/ipad3de50547/27/ipados/27",
-			"checked": "2026-12-13"
-		},
-		"apple-pencils": {
-			"title": "Apple Pencil compatibility",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/108937",
 			"checked": "2026-12-13"
 		},
 		"apple-keyboard-specs": {
@@ -155,12 +125,6 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=1390958244",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-15"
 		},
 		"geekbench": {
 			"title": "iOS Benchmarks — Geekbench 7",
@@ -202,23 +166,23 @@
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M5 replaces M4, with 12GB of memory instead of 8GB on 256GB and 512GB"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Apple's N1 chip adds Wi-Fi 7, Bluetooth 6 and Thread"
-		},
-		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "Apple's C1X modem in cellular models"
+			"text": "M5 chip, with 12GB of memory on 256GB and 512GB models, up from 8GB"
 		},
 		{
 			"symbol": "bolt",
 			"text": "Fast charging to 50% in about 30 minutes"
 		},
 		{
+			"symbol": "wifi",
+			"text": "Apple's N1 chip adds Wi-Fi 7, and cellular models get the C1X modem"
+		},
+		{
 			"symbol": "internaldrive",
 			"text": "Storage reads and writes up to twice as fast"
+		},
+		{
+			"symbol": "display",
+			"text": "Drives external displays at up to 120Hz"
 		}
 	],
 	"specs": {
@@ -904,6 +868,71 @@
 				}
 			],
 			"note": "From the drawing's PROFILE ALL FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensors"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 6"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt/USB 4"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -1081,6 +1110,65 @@
 							"quote": "12MP Wide camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1103,6 +1191,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "Landscape 12MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.0",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.0 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1171,7 +1309,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The eighth-gen iPad Pro, marketed as the iPad Pro (M5), is a line of tablet computers developed and marketed by Apple as part of their iPad brand. They were announced on October 15, 2025, and released on October 22.",
+		"text": "The eighth-generation iPad Pro, marketed as the iPad Pro (M5), is a line of tablet computers developed and marketed by Apple as part of their iPad brand. They were announced on October 15, 2025, and released on October 22.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(M5)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390958244"
 	}

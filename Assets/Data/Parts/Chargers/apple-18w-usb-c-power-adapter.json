@@ -1,0 +1,117 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-18w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 18W USB-C Power Adapter",
+	"summary": "The first small USB-C adaptor, supplied with iPad Pro from 2018 and iPhone 11 Pro. The model number is the Australian one; the photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "18W USB-C Power Adapter (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/18W%20USB-C%20Power%20Adapter%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		},
+		"apple-news-ipad-pro-2018": {
+			"title": "New iPad Pro with all-screen design",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2018/10/new-ipad-pro-with-all-screen-design-is-most-advanced-powerful-ipad-ever/",
+			"checked": "2026-12-23"
+		},
+		"macrumors-18w-box": {
+			"title": "Apple's new iPad Pro models ship with 18W USB-C power adapter",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2018/10/30/new-ipad-pro-18w-charger-usb-c/",
+			"checked": "2026-12-23"
+		},
+		"archive-store-au": {
+			"title": "Power & Cables, iPad Accessories (archived Apple Australia page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20190116013037/https://www.apple.com/au/shop/ipad/ipad-accessories/power-cables",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2018-11-07",
+			"note": "Came in the box with the 2018 iPad Pro from the day it went on sale. It was sold by itself from 5 December 2018.",
+			"evidence": [
+				{
+					"source": "apple-news-ipad-pro-2018",
+					"quote": "with availability starting Wednesday, 7 November"
+				},
+				{
+					"source": "macrumors-18w-box",
+					"quote": "iPad Pro models that Apple debuted today will ship with an 18W USB-C power adapter"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 49
+			},
+			"note": "Australian Apple Store price in an archived copy of 16 January 2019, six weeks after it was first sold by itself.",
+			"evidence": [
+				{
+					"source": "archive-store-au",
+					"quote": "18W USB-C Power Adapter New A$49.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1693"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1693\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 18,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "18W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 18W USB-C Power Adapter/Product"
+		}
+	]
+}

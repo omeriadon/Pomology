@@ -69,26 +69,51 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPod+Touch+5th+Generation+Teardown/10803",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (5th generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-5th-gen-colors-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "4-inch Retina display"
+			"symbol": "iphone",
+			"text": "A taller 4-inch Retina display"
 		},
 		{
-			"symbol": "sparkles",
+			"symbol": "paintpalette",
+			"text": "Five colours, in an anodised aluminium body"
+		},
+		{
+			"symbol": "camera",
+			"text": "5MP camera with 1080p video and LED flash"
+		},
+		{
+			"symbol": "mic",
+			"text": "Siri, for the first time on iPod touch"
+		},
+		{
+			"symbol": "cpu",
 			"text": "A5 chip"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "5 MP camera and Siri"
+			"symbol": "cable.connector",
+			"text": "Lightning connector"
 		}
 	],
 	"notes": "A 16GB model without a rear camera came out in 2013, and Apple added it to the colour line-up in 2014.",
 	"specs": {
 		"announced": {
-			"value": "2012-09-12",
+			"value": "2012-09-13",
+			"note": "Australian date. Apple announced it in the US on 12 September.",
 			"evidence": [
 				{
 					"source": "apple-set2012",
@@ -214,7 +239,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112021",
-					"quote": "64GB"
+					"quote": "32GB 64GB"
 				}
 			]
 		},
@@ -295,6 +320,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "512 MB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 512 MB"
 				}
 			]
 		},
@@ -341,6 +370,24 @@
 				{
 					"source": "ifixit-touch5",
 					"quote": "for a rating of 1030 mAh"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112021",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod touch (5th generation)"
 				}
 			]
 		}
@@ -416,6 +463,62 @@
 							"quote": "5-megapixel iSight camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "Video stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "HD video recording (1080p) up to 30 frames per second with audio"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "HD video recording (1080p) up to 30 frames per second with audio"
+						}
+					]
 				}
 			}
 		},
@@ -438,6 +541,47 @@
 						{
 							"source": "apple-specs-112021",
 							"quote": "1.2MP photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "FaceTime HD camera with 1.2MP photos and HD video (720p) up to 30 frames per second"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "FaceTime HD camera with 1.2MP photos and HD video (720p) up to 30 frames per second"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs-112021",
+							"quote": "FaceTime HD camera with 1.2MP photos and HD video (720p) up to 30 frames per second"
 						}
 					]
 				}
@@ -530,5 +674,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The fifth generation iPod Touch (stylized and marketed as the iPod touch, and colloquially known as the iPod Touch 5G or iPod Touch 5) is a mobile device designed and marketed by Apple Inc. with a touchscreen-based user interface. The successor to the 4th-generation iPod Touch, it was unveiled at Apple's media event alongside the iPhone 5 on September 12, 2012, and was released on October 11, 2012. It is compatible with up to iOS 9.3.5, which was released on August 25, 2016.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(5th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392688613"
+	}
 }

@@ -12,6 +12,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -77,31 +83,68 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-pro-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
+			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-pro-connectivity": {
+			"title": "iMac Pro tech specs: photo of the ports (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20180709163737/https://images.apple.com/v/imac-pro/b/images/specs/connectivity_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-pro-dimensions": {
+			"title": "iMac Pro tech specs: back view used for dimensions (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20180709163815/https://images.apple.com/v/imac-pro/b/images/specs/dimensions_large_2x.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
+			"symbol": "desktopcomputer",
+			"text": "A new pro iMac in space grey"
+		},
+		{
 			"symbol": "cpu",
-			"text": "Intel Xeon W processors with up to 18 cores, a first for iMac"
+			"text": "Intel Xeon W processors with up to 18 cores"
 		},
 		{
 			"symbol": "sparkles",
-			"text": "Radeon Pro Vega graphics with up to 22 teraflops of half-precision compute"
-		},
-		{
-			"symbol": "paintpalette",
-			"text": "A new space grey finish with matching accessories"
+			"text": "Radeon Pro Vega graphics"
 		},
 		{
 			"symbol": "lock.shield",
-			"text": "The T2 chip, with a secure enclave and encrypted storage"
+			"text": "The T2 chip encrypts your storage"
 		},
 		{
 			"symbol": "camera",
 			"text": "1080p FaceTime HD camera and four microphones"
+		},
+		{
+			"symbol": "network",
+			"text": "10Gb Ethernet and four Thunderbolt 3 ports"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "(Retina 5K, 27-inch, 2020) and iMac Pro"
+				}
+			]
+		},
 		"announced": {
 			"value": "2017-06-06",
 			"note": "Australian date. Apple previewed it at WWDC and shipped it in December.",
@@ -243,11 +286,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "iMac (24-inch, M1, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
@@ -357,21 +400,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -422,11 +465,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
 				}
 			]
 		},
@@ -516,11 +559,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -573,6 +616,46 @@
 				{
 					"source": "everymac",
 					"quote": "A1862 (EMC 3144)"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB-A ports"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 24745,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 3.0 GHz 10-Core Xeon W-2150B*: 29880.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 24745"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 4488,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 3.0 GHz 10-Core Xeon W-2150B*: 4753.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 4488"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 33866,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 3.0 GHz 10-Core Xeon W-2150B*: 40594.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 33866"
 				}
 			]
 		}
@@ -686,11 +769,11 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the frame above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
 						}
 					]
 				}
@@ -830,6 +913,54 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro Vega 56"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro Vega 56 graphics processor"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "with 8GB of HBM2 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "8GB of HBM2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro Vega 56 graphics processor"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "with 8GB of HBM2 memory"
+						}
+					]
 				}
 			}
 		},
@@ -938,9 +1069,71 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "32GB of 2666MHz DDR4 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Radeon Pro Vega 56"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro Vega 56 graphics processor"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "with 8GB of HBM2 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "8GB of HBM2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Radeon Pro Vega 56 graphics processor"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "with 8GB of HBM2 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 70.8, "y": 396.3, "width": 6, "height": 6, "source": "apple-imac-pro-connectivity", "estimated": true, "note": "Measured on Apple’s straight-on picture of the ports, scaled by the published width. The distance down from the top is measured on Apple’s back view." },
+		{ "part": "sd-card-slot", "face": "back", "x": 93.7, "y": 396.3, "width": 26, "height": 3, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 117.1, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.8, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 155.0, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 166.5, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 176.8, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 187.1, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 197.4, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 212.6, "y": 396.3, "width": 13, "height": 11, "source": "apple-imac-pro-connectivity", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 599.8, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-pro-dimensions", "estimated": true, "note": "Measured on Apple’s back view, scaled by the published width." }
 	],
 	"finishes": [
 		{
@@ -967,5 +1160,10 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac Pro is an all-in-one personal computer and workstation sold by Apple from 2017 to 2021. At its release, it was one of four desktop computers in the Macintosh lineup, sitting above the consumer range Mac Mini and iMac, and serving as an all-in-one alternative to the Mac Pro. After the cylindrical Mac Pro redesign went years without any update, Apple hosted a roundtable with journalists promising a redesign and commitment to professional Mac computers; the iMac Pro was introduced in the interim before the revised Mac Pro shipped in 2019.",
+		"url": "https://en.wikipedia.org/wiki/IMac_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1385985175"
+	},
 	"notes": "Configure-to-order processors: 2.5GHz 14-core and 2.3GHz 18-core Intel Xeon W. Graphics: Radeon Pro Vega 56 (8GB), with Vega 64 (16GB) and Vega 64X (16GB) as options."
 }

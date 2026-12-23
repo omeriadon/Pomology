@@ -1,0 +1,45 @@
+{
+	"$schema": "../../../Schemas/system.schema.json",
+	"kind": "system",
+	"id": "tvos-10",
+	"platform": "tvOS",
+	"version": 10,
+	"introduced": {
+		"value": "2016-06-14",
+		"note": "The date in Australia. The source gives the US date, 13 June 2016.",
+		"evidence": [
+			{
+				"source": "tvos-history",
+				"quote": "On June 13, 2016, at WWDC 2016, tvOS 10 was announced."
+			}
+		]
+	},
+	"released": {
+		"value": "2016-09-13",
+		"note": "US date, from Apple's list of security updates.",
+		"evidence": [
+			{
+				"source": "security",
+				"quote": "tvOS 10 Apple TV (4th generation) 13 Sep 2016"
+			}
+		]
+	},
+	"icon": {
+		"value": null,
+		"note": "Neither Apple's developer site nor AppleDB has tvOS 10's own icon."
+	},
+	"sources": {
+		"tvos-history": {
+			"title": "tvOS",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/TvOS",
+			"checked": "2026-12-23"
+		},
+		"security": {
+			"title": "Apple security updates (2016 to 2017)",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103178",
+			"checked": "2026-12-23"
+		}
+	}
+}

@@ -11,9 +11,25 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112520",
 			"checked": "2026-12-19"
+		},
+		"wikipedia-process": {
+			"title": "Xeon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Xeon",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "65 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "\"Woodcrest\" (65 nm)"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "2-0ghz-quad-core-xeon",
@@ -21,6 +37,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.0GHz, 2.66GHz, or 3.0GHz Dual-Core Intel Xeon processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 2.0,
 					"evidence": [
 						{
 							"source": "apple-mac-pro-2006",
@@ -42,6 +67,15 @@
 							"quote": "Two 2.66GHz Dual-Core Intel Xeon processors"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 2.66,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.66GHz Dual-Core Intel Xeon processors"
+						}
+					]
 				}
 			}
 		},
@@ -51,6 +85,15 @@
 			"specs": {
 				"cpuCores": {
 					"value": 4,
+					"evidence": [
+						{
+							"source": "apple-mac-pro-2006",
+							"quote": "Two 2.0GHz, 2.66GHz, or 3.0GHz Dual-Core Intel Xeon processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.0,
 					"evidence": [
 						{
 							"source": "apple-mac-pro-2006",

@@ -1,0 +1,102 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-40w-dynamic-power-adapter",
+	"type": "charger",
+	"name": "Apple 40W Dynamic Power Adapter with 60W Max",
+	"summary": "A compact USB-C adaptor that gives 40W and briefly up to 60W. The model number is the Australian one.",
+	"sources": {
+		"apple-store": {
+			"title": "40W Dynamic Power Adapter with 60W Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mgtw4x/a/40w-dynamic-power-adapter-with-60w-max",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "40W Dynamic Power Adapter with 60W Max (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/40W%20Dynamic%20Power%20Adapter%20with%2060W%20Max%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2026-09-11",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2026-09-11\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 65
+			},
+			"note": "Price in Apple's Australian store in December 2026.",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "A$65.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3366"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3366\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "USB-C–enabled devices"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 60,
+			"note": "40W, rising to 60W for a time.",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "dynamically deliver up to 60W of output"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "USB-C–enabled devices"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 40W Dynamic Power Adapter with 60W Max/Product"
+		}
+	]
+}

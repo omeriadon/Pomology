@@ -1,0 +1,176 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "airport-express-802-11n-2nd-generation",
+	"type": "airport",
+	"name": "AirPort Express 802.11n (2nd Generation)",
+	"summary": "Apple's small base station with AirPlay audio output.",
+	"sources": {
+		"apple-specs": {
+			"title": "AirPort Express 802.11n (2nd Generation) - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112421",
+			"checked": "2026-12-23"
+		},
+		"macrumors": {
+			"title": "Apple Officially Discontinues AirPort Wireless Router Lineup",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2018/04/26/apple-officially-discontinues-airport-wireless-router-lineup/",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "AirPort Express 802.11n (2nd generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/AirPort10%2C115.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "AirPort Express (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150722025930/http://www.apple.com:80/au/shop/product/MC414X/A/airport-express?fnode=4d",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2012-06-11",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2012-06-11\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2018-04-26",
+			"evidence": [
+				{
+					"source": "macrumors",
+					"quote": "April 26, 2018"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 149
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "AirPort Express A$149.00"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 240,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 8.5 ounces (240 grams)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 23,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 0.9 inch (23 mm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 0.9 inch (23 mm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 98,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Dimensions: 3.85 inches (98 mm) by 3.85 inches (98 mm) by 0.9 inch (23 mm)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1392"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1392\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Wi-Fi and Ethernet",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "IEEE 802.11a/b/g/n"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet WAN port"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "100-240V AC"
+				}
+			]
+		},
+		"routerWiFi": {
+			"value": "802.11n",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "IEEE 802.11a/b/g/n"
+				}
+			]
+		},
+		"routerPorts": {
+			"value": [
+				"Ethernet WAN",
+				"Ethernet LAN",
+				"USB 2",
+				"3.5 mm audio"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet WAN port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "10/100BASE-T Ethernet LAN port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "USB 2 port for connecting a USB printer"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm audio minijack"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/AirPort/AirPort Express 802.11n (2nd Generation)/Product"
+		}
+	]
+}

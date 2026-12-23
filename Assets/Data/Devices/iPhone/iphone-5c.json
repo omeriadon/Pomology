@@ -47,12 +47,6 @@
 			"url": "https://www.apple.com/au/newsroom/2013/09/10Apple-Introduces-iPhone-5c-The-Most-Colorful-iPhone-Yet/",
 			"checked": "2026-12-17"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -124,25 +118,82 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108044",
 			"checked": "2026-12-22"
+		},
+		"ann-magsafe": {
+			"title": "Apple announces iPhone 12 and iPhone 12 mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/",
+			"checked": "2026-12-22"
+		},
+		"ann-15pro": {
+			"title": "Apple unveils iPhone 15 Pro and iPhone 15 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
+			"checked": "2026-12-22"
+		},
+		"ann-14pro": {
+			"title": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+			"checked": "2026-12-22"
+		},
+		"apple-ai": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"ann-u1": {
+			"title": "iPhone 11 Pro and iPhone 11 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/",
+			"checked": "2026-12-22"
+		},
+		"wiki-lightning": {
+			"title": "Lightning (connector)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Lightning_(connector)",
+			"checked": "2026-12-23"
+		},
+		"apple-iphone14": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-23"
+		},
+		"sspai-sensors": {
+			"title": "iPhone image sensors by model, 2007 to 2022 (in Chinese)",
+			"publisher": "sspai",
+			"url": "https://sspai.com/post/76639",
+			"checked": "2026-12-23"
+		},
+		"macreports-mics": {
+			"title": "Where Are Your iPhone’s Microphones Located?",
+			"publisher": "macReports",
+			"url": "https://macreports.com/where-are-your-iphones-microphones-located-all-models-explained/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena": {
+			"title": "iPhone 5c full specifications",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2023id_/https://www.gsmarena.com/apple_iphone_5c-5690.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "paintpalette",
-			"text": "Polycarbonate body in five colours"
+			"text": "A polycarbonate body in five bright colours"
 		},
 		{
-			"symbol": "cpu",
-			"text": "Apple-designed A6 chip"
-		},
-		{
-			"symbol": "camera",
-			"text": "FaceTime HD camera"
+			"symbol": "dollarsign.circle",
+			"text": "A lower-priced iPhone, with iPhone 5's A6 chip"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2013-09-10",
+			"value": "2013-09-11",
+			"note": "The source gives the US date, 10 September 2013, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -160,8 +211,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2015-09-09",
-			"note": "The US date. The Australian date isn't confirmed.",
+			"value": "2015-09-10",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 9 September 2015.",
 			"evidence": [
 				{
 					"source": "wiki-iphone-5c",
@@ -291,12 +342,15 @@
 		},
 		"storage": {
 			"value": [
-				8,
 				16,
 				32
 			],
-			"note": "Every capacity Apple's identify page lists. The 8GB model came after launch.",
+			"note": "Apple's identify page also lists an 8GB size, which came after launch.",
 			"evidence": [
+				{
+					"source": "apple-announcement",
+					"quote": "RRP A$739 inc GST for the 16GB model and RRP A$869 inc GST for the 32GB model"
+				},
 				{
 					"source": "apple-identify",
 					"quote": "Capacity: 8 GB, 16 GB, 32 GB Colours: White, blue, pink, green, yellow Model number on the back cover: A1456"
@@ -422,181 +476,181 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "LiDAR arrived with iPhone 12 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"macro": {
 			"value": false,
-			"note": "Macro photography arrived with iPhone 13 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "ProRes arrived with iPhone 13 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"proRAW": {
 			"value": false,
-			"note": "Apple ProRAW arrived with iPhone 12 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"spatialVideo": {
 			"value": false,
-			"note": "Spatial video arrived with iPhone 15 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"cinematicVideo": {
 			"value": false,
-			"note": "Cinematic mode arrived with iPhone 13.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "Cinematic mode arrived with iPhone 13"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"variableAperture": {
 			"value": false,
-			"note": "Variable aperture arrived with iPhone 18 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"photographicStyles": {
 			"value": "None",
-			"note": "Photographic Styles arrived with iPhone 13.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"nightMode": {
 			"value": false,
-			"note": "Night mode arrived with iPhone 11.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"actionMode": {
 			"value": false,
-			"note": "Action mode arrived with iPhone 14.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"spatialPhotos": {
 			"value": false,
-			"note": "Spatial photos arrived with iPhone 16.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"dualCapture": {
 			"value": false,
-			"note": "Dual Capture arrived with iPhone 17.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"audioMix": {
 			"value": false,
-			"note": "Audio Mix arrived with iPhone 16.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"appleLog": {
 			"value": "None",
-			"note": "Apple Log arrived with iPhone 15 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"proResRAW": {
 			"value": false,
-			"note": "ProRes RAW arrived with iPhone 17 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"genlock": {
 			"value": false,
-			"note": "Genlock support arrived with iPhone 17 Pro.",
+			"note": "Apple's camera feature list for this phone doesn't include it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "8 megapixels"
 				}
 			]
 		},
 		"magSafe": {
 			"value": false,
-			"note": "MagSafe arrived with iPhone 12.",
+			"note": "MagSafe arrived with iPhone 12, after this phone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-magsafe",
+					"quote": "iPhone 12 models also introduce MagSafe"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "Thread arrived with iPhone 15 Pro.",
+			"note": "The first iPhones with Thread were the iPhone 15 Pro and Pro Max.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-15pro",
+					"quote": "introduce the first Thread-enabled smartphones"
 				}
 			]
 		},
@@ -605,18 +659,18 @@
 			"note": "Crash Detection arrived with iPhone 14.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-14pro",
+					"quote": "The entire iPhone 14 line-up introduces groundbreaking"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Intelligence needs iPhone 15 Pro or later.",
+			"note": "Not on Apple's list of models with Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-ai",
+					"quote": "iPhone 16 models or later, iPhone 15 Pro, iPhone 15 Pro Max"
 				}
 			]
 		},
@@ -625,8 +679,8 @@
 			"note": "The U1 chip arrived with iPhone 11 in 2019, after this phone.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-u1",
+					"quote": "The new Apple-designed U1 chip uses Ultra Wideband technology, the first ever in a smartphone"
 				}
 			]
 		},
@@ -642,11 +696,11 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "Emergency SOS via satellite arrived with iPhone 14.",
+			"note": "Satellite features arrived with iPhone 14.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ann-14pro",
+					"quote": "The iPhone 14 lineup also introduces Emergency SOS via satellite"
 				}
 			]
 		},
@@ -758,11 +812,11 @@
 		},
 		"usbSpeed": {
 			"value": 0.48,
-			"note": "The cable in the box runs at USB 2 speed.",
+			"note": "Most Lightning devices run at USB 2 speed; only some iPad Pro models are faster.",
 			"evidence": [
 				{
-					"source": "apple-specs",
-					"quote": "Lightning to USB Cable"
+					"source": "wiki-lightning",
+					"quote": "Most Lightning devices only support USB 2.0"
 				}
 			]
 		},
@@ -772,6 +826,113 @@
 				{
 					"source": "wiki-ios",
 					"quote": "dropped support for the 32-bit iPhone 5 , iPhone 5C"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "Centre Stage came to the iPhone after this phone.",
+			"evidence": [
+				{
+					"source": "apple-n1",
+					"quote": "Centre Stage for photos uses AI to automatically expand the field of view"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Built-In Speaker",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": 3,
+			"note": "Not from Apple.",
+			"evidence": [
+				{
+					"source": "macreports-mics",
+					"quote": "Phone 5, 5c, 5s, SE, 6 and 6+ microphones"
+				},
+				{
+					"source": "macreports-mics",
+					"quote": "These models have 3 microphones"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"note": "Not in Apple's list of sensors and features for this phone.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"note": "Apple's wireless list for this phone doesn't include NFC.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm stereo headphone minijack"
 				}
 			]
 		}
@@ -850,41 +1011,41 @@
 				},
 				"alwaysOn": {
 					"value": false,
-					"note": "Always-On arrived with iPhone 14 Pro.",
+					"note": "Apple's display features for this phone don't include Always-On.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "4-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 Pro was the first iPhone with it.",
+					"note": "Apple's display features for this phone don't include an anti-reflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "4-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
 				"threeDTouch": {
 					"value": false,
-					"note": "3D Touch isn't on this phone. Haptic Touch replaced it from iPhone XR.",
+					"note": "Apple's display features for this phone don't include 3D Touch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "4-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
 				"trueTone": {
 					"value": false,
-					"note": "True Tone arrived with iPhone 8 and iPhone X.",
+					"note": "Apple's display features for this phone don't include True Tone.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "4-inch (diagonal) widescreen Multi-Touch display"
 						}
 					]
 				},
@@ -932,6 +1093,86 @@
 							"quote": "iSight Camera 8 megapixels"
 						}
 					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"note": "Apple's camera list for this phone has no slo-mo.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera. Any steadying is done in software.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8 megapixels"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": 1.4,
+					"note": "Not from Apple.",
+					"evidence": [
+						{
+							"source": "sspai-sensors",
+							"quote": "主摄：Sony IMX145 8M 1/3.2 1.4um 背照式 CMOS"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 33,
+					"note": "From GSMArena.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "8 MP, f/2.4, 33mm (standard)"
+						}
+					]
 				}
 			}
 		},
@@ -956,6 +1197,71 @@
 							"quote": "1.2MP photos (1280 by 960)"
 						}
 					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"note": "Apple lists no slo-mo for the front camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the front camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"note": "Worked out from Apple saying iPhone 14's TrueDepth camera was using autofocus for the first time.",
+					"evidence": [
+						{
+							"source": "apple-iphone14",
+							"quote": "Using autofocus for the first time"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "No reliable source for this camera's aperture was found."
+				},
+				"pixelSize": {
+					"value": 1.9,
+					"note": "Not from Apple. Some teardown readings give 1.75 µm.",
+					"evidence": [
+						{
+							"source": "sspai-sensors",
+							"quote": "前摄：OmniVision OV2E0BNN 1.2M 1.9um 背照式 CMOS"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"focalLength": {
+					"value": null,
+					"note": "No 35 mm equivalent for this camera was found from Apple or a reputable review."
 				}
 			}
 		}
@@ -1089,5 +1395,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPhone 5c is a smartphone that was developed and marketed by Apple. It is part of the sixth generation of the iPhone. The device was unveiled on September 10, 2013, and released on September 20, 2013, along with its higher-end counterpart, the iPhone 5s. The \"c\" in the iPhone 5c's name stands for \"color\".",
+		"url": "https://en.wikipedia.org/wiki/IPhone_5c",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390076489"
+	}
 }

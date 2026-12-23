@@ -17,9 +17,25 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2019/03/imac-gets-a-2x-performance-boost/",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-process": {
+			"title": "Coffee Lake",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Coffee_Lake",
+			"checked": "2026-12-22"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"process": {
+			"value": "14 nm",
+			"evidence": [
+				{
+					"source": "wikipedia-process",
+					"quote": "Technology node Intel 14 nm++"
+				}
+			]
+		}
+	},
 	"variants": [
 		{
 			"id": "3-0ghz-six-core-i5",
@@ -35,6 +51,24 @@
 						{
 							"source": "apple-imac-2019-announcement",
 							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.0,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.0GHz 6‑core Intel Core i5 (Turbo Boost up to 4.1GHz)"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.1,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.0GHz 6‑core Intel Core i5 (Turbo Boost up to 4.1GHz)"
 						}
 					]
 				}
@@ -56,6 +90,24 @@
 							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
 						}
 					]
+				},
+				"clockSpeed": {
+					"value": 3.1,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.1GHz 6‑core Intel Core i5 (Turbo Boost up to 4.3GHz)"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.3,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.1GHz 6‑core Intel Core i5 (Turbo Boost up to 4.3GHz)"
+						}
+					]
 				}
 			}
 		},
@@ -73,6 +125,24 @@
 						{
 							"source": "apple-imac-2019-announcement",
 							"quote": "The 27-inch iMac now for the first time features up to 9th-generation 6-core and 8-core processors"
+						}
+					]
+				},
+				"clockSpeed": {
+					"value": 3.7,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.7GHz 6‑core Intel Core i5 (Turbo Boost up to 4.6GHz)"
+						}
+					]
+				},
+				"turboSpeed": {
+					"value": 4.6,
+					"evidence": [
+						{
+							"source": "apple-imac-27-2019",
+							"quote": "3.7GHz 6‑core Intel Core i5 (Turbo Boost up to 4.6GHz)"
 						}
 					]
 				}

@@ -4,6 +4,7 @@
 	"id": "a10x-fusion",
 	"type": "chip",
 	"name": "A10X Fusion",
+	"predecessor": "a9x",
 	"summary": "Apple's 64-bit chip with the M10 motion coprocessor, used in iPad Pro (10.5-inch) and iPad Pro 12.9-inch (2nd gen).",
 	"sources": {
 		"apple-specs": {
@@ -35,16 +36,33 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Pro 10 5 Inch Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-pro-10-5-inch-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a10x": {
+			"title": "Apple A10X",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A10X",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
 		"cpuCores": {
 			"value": 6,
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "6"
+					"source": "wiki-apple-a10x",
+					"quote": "ARMv8-A six-core CPU"
 				}
 			]
 		},
@@ -53,28 +71,27 @@
 			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "3 performance, 3 efficiency"
+					"source": "wiki-apple-a10x",
+					"quote": "three high-performance Hurricane cores and three energy-efficient Zephyr cores"
 				}
 			]
 		},
 		"gpuCores": {
 			"value": 12,
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "12"
+					"source": "wiki-apple-a10x",
+					"quote": "a twelve-core graphics processing unit (GPU)"
 				}
 			]
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -100,6 +117,30 @@
 				{
 					"source": "apple-specs",
 					"quote": "Embedded M10 coprocessor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.38,
+			"note": "Apple doesn't publish this. Wikipedia gives 2.38GHz and EveryMac rounds its measurement to about 2.3GHz.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.38 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.3 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 51.2,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "51.2 GB/s"
 				}
 			]
 		}

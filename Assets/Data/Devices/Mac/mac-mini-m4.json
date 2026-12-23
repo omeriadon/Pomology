@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac16,10",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac16,10",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 19923043",
 			"publisher": "Geekbench",
@@ -126,20 +120,40 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m4": {
+			"title": "Apple M4 (10 cores) Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M4-10-cores-Processor-Benchmarks-and-Specs.835975.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "ruler",
-			"text": "Less than half the footprint of the previous design, at 5 by 5 inches"
+			"symbol": "macmini",
+			"text": "A much smaller design, just 5 by 5 inches"
 		},
 		{
 			"symbol": "memorychip",
-			"text": "Starts with 16GB of unified memory"
+			"text": "16GB of memory as standard"
 		},
 		{
-			"symbol": "bolt",
-			"text": "Three Thunderbolt 4 ports on the back and two USB-C ports on the front"
+			"symbol": "cable.connector",
+			"text": "Ports on the front, including two USB-C, and no more USB-A"
+		},
+		{
+			"symbol": "cpu",
+			"text": "M4 chip"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Up to three displays"
 		},
 		{
 			"symbol": "leaf",
@@ -219,7 +233,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 35.78, 0.02, 32.26, 0.08, 28.68, 0.24, 25.0, 0.64, 21.23, 1.46, 17.44, 2.83, 13.76, 4.8, 10.36, 7.33, 7.33, 10.36, 4.8, 13.76, 2.83, 17.44, 1.46, 21.23, 0.64, 25.0, 0.24, 28.68, 0.08, 32.26, 0.02, 35.78, 0.0],
+			"value": [
+				0.0,
+				35.78,
+				0.02,
+				32.26,
+				0.08,
+				28.68,
+				0.24,
+				25.0,
+				0.64,
+				21.23,
+				1.46,
+				17.44,
+				2.83,
+				13.76,
+				4.8,
+				10.36,
+				7.33,
+				7.33,
+				10.36,
+				4.8,
+				13.76,
+				2.83,
+				17.44,
+				1.46,
+				21.23,
+				0.64,
+				25.0,
+				0.24,
+				28.68,
+				0.08,
+				32.26,
+				0.02,
+				35.78,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -437,11 +486,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -707,6 +756,31 @@
 						{
 							"source": "apple-announcement",
 							"quote": "Mac mini with M4 starts at RRP A$999 inc. GST"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "7500MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "M4: 8, 12, 16, 24, or 32 GB (LPDDR5X, 7500 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4",
+							"quote": "Unified Memory LPDDR5X-7500"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}

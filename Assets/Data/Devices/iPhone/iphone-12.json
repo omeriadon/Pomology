@@ -122,12 +122,6 @@
 			"url": "https://www.cnet.com/tech/mobile/iphone-12-vs-iphone-11-all-the-differences/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"gsmarena-x55": {
 			"title": "iPhone 12 teardown reveals Qualcomm X55 5G modem and 2,815 mAh battery",
 			"publisher": "GSMArena",
@@ -169,28 +163,50 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-14-announcement": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-archive": {
+			"title": "iPhone 12 and 12 mini - Technical Specifications (archived)",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/2020/https://www.apple.com/iphone-12/specs/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 12 Pro Max review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_12_pro_max-review-2200p6.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "5G technology arrives on iPhone"
+			"text": "5G arrives on iPhone"
 		},
 		{
-			"symbol": "cpu",
-			"text": "A14 Bionic chip, Apple's first built on a 5nm process"
-		},
-		{
-			"symbol": "shield.lefthalf.filled",
-			"text": "Ceramic Shield front cover for a bigger jump in durability"
-		},
-		{
-			"symbol": "bolt.circle",
-			"text": "MagSafe charging and a new ecosystem of magnetic accessories"
+			"symbol": "iphone",
+			"text": "A new flat-edged design, thinner and much lighter"
 		},
 		{
 			"symbol": "display",
-			"text": "Super Retina XDR OLED display replaces the Liquid Retina HD LCD"
+			"text": "OLED Super Retina XDR display replaces the LCD"
+		},
+		{
+			"symbol": "bolt.circle",
+			"text": "MagSafe charging and magnetic accessories"
+		},
+		{
+			"symbol": "shield.lefthalf.filled",
+			"text": "Ceramic Shield front cover for much better drop protection"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A14 Bionic chip"
 		}
 	],
 	"notes": "Apple added purple on 21 April 2021. The other five colours were available at launch.",
@@ -214,8 +230,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2023-09-12",
-			"note": "US date. Apple announced the iPhone 15 line-up on 13 September in Australia and stopped selling the iPhone 12 then.",
+			"value": "2023-09-13",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 12 September 2023.",
 			"evidence": [
 				{
 					"source": "wikipedia",
@@ -901,6 +917,92 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in stereo speaker"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple lists built-in microphones but gives no number."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‑axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -990,11 +1092,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1127,6 +1229,86 @@
 							"quote": "12MP Main"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Main: ƒ/1.6 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.6, 26mm (wide), 1.4µm, dual pixel PDAF, OIS"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.4,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.6, 26mm (wide), 1.4µm, dual pixel PDAF, OIS"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Optical",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Optical image stabilization (Wide)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "100% Focus Pixels (Wide)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1151,6 +1333,84 @@
 							"quote": "12MP Ultra Wide"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.4, 13mm, 120˚ (ultrawide), 1/3.6\""
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": null,
+					"note": "Apple gives no pixel size, and no other figure was found."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Optical image stabilization (Main)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The focus is fixed, and there is no stabilization whatsoever."
+						},
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "it is the same cam across all four iPhone 12 devices."
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1173,6 +1433,81 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"note": "Apple says iPhone 14 was the first with autofocus on the front camera.",
+					"evidence": [
+						{
+							"source": "apple-14-announcement",
+							"quote": "Using autofocus for the first time"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1335,7 +1670,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 12 and iPhone 12 Mini (stylized and marketed as iPhone 12 mini) are smartphones that were developed and marketed by Apple. They are the fourteenth-gen iPhones, succeeding the iPhone 11. They were unveiled at a virtually held Apple Special Event at Apple Park in Cupertino, California, on October 13, 2020, alongside the \"premium flagship\" iPhone 12 Pro and iPhone 12 Pro Max and HomePod Mini. Pre-orders for the iPhone 12 started on October 16, 2020, and the phone was released in most countries on October 23, 2020, alongside the iPhone 12 Pro and fourth-gen iPad Air. Pre-orders for the iPhone 12 Mini began on November 6, 2020, and the phone was released on November 13, 2020, alongside the iPhone 12 Pro Max. Both the iPhone 12 and 12 mini are the tenth iPhones to have a release date outside September.",
+		"text": "The iPhone 12 and iPhone 12 Mini (stylized and marketed as iPhone 12 mini) are smartphones that were developed and marketed by Apple. They are the fourteenth-generation iPhones, succeeding the iPhone 11. They were unveiled at a virtually held Apple Special Event at Apple Park in Cupertino, California, on October 13, 2020, alongside the \"premium flagship\" iPhone 12 Pro and iPhone 12 Pro Max and HomePod Mini. Pre-orders for the iPhone 12 started on October 16, 2020, and the phone was released in most countries on October 23, 2020, alongside the iPhone 12 Pro and fourth-generation iPad Air. Pre-orders for the iPhone 12 Mini began on November 6, 2020, and the phone was released on November 13, 2020, alongside the iPhone 12 Pro Max. Both the iPhone 12 and 12 mini are the tenth iPhones to have a release date outside September.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_12",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390195157"
 	}

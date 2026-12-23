@@ -93,24 +93,42 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-macbook-pro-16-inch-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wiki-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"nc-m2pro": {
+			"title": "Apple M2 Pro processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Pro-Processor-Benchmarks-and-Specs.682450.0.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M2 Pro replaces M1 Pro, with up to a 12-core CPU and 19-core GPU"
+			"text": "M2 Pro, with up to a 12-core CPU and 19-core GPU"
+		},
+		{
+			"symbol": "display.2",
+			"text": "HDMI drives up to an 8K display"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
-		},
-		{
-			"symbol": "rectangle.connected.to.line.below",
-			"text": "HDMI drives up to 8K at 60Hz or 4K at 240Hz"
+			"text": "Wi-Fi 6E"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 22 hours of battery life"
+			"text": "An extra hour of battery life"
 		}
 	],
 	"specs": {
@@ -269,11 +287,11 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "From the fan count in Wikipedia's specification table for this generation.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-mbp-as",
+					"quote": "Number of fan(s) 2"
 				}
 			]
 		},
@@ -366,21 +384,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -476,11 +494,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Wi-Fi 6E (802.11ax)"
 				}
 			]
 		},
@@ -795,21 +813,21 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
 				"cutout": {
 					"value": "Notch",
-					"note": "The camera sits in a notch, as on every MacBook Air and MacBook Pro since the 2021 MacBook Pro.",
+					"note": "Wikipedia's specification table gives the display's aspect ratio without the notch.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "16:10 without notch"
 						}
 					]
 				}
@@ -933,6 +951,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "140W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR5-6400",
+					"evidence": [
+						{
+							"source": "wiki-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "nc-m2pro",
+							"quote": "16 or 32 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
 						}
 					]
 				}

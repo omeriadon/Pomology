@@ -107,16 +107,23 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/apple-benchmarks/all-regular-full-size-ipad-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "ipad",
-			"text": "Apple's first iPad, with a 9.7-inch Multi-Touch display"
+			"text": "The first iPad, with a 9.7-inch Multi-Touch display",
+			"breakthrough": true
 		},
 		{
 			"symbol": "cpu",
-			"text": "Apple's own A4 chip, running at 1GHz"
+			"text": "Apple's own A4 chip"
 		},
 		{
 			"symbol": "battery.100percent",
@@ -124,7 +131,7 @@
 		},
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "A Wi-Fi + 3G model for mobile data"
+			"text": "A Wi-Fi + 3G model"
 		}
 	],
 	"specs": {
@@ -149,8 +156,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2011-03-02",
-			"note": "US date, when iPad 2 was announced.",
+			"value": "2011-03-03",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 2 March 2011.",
 			"evidence": [
 				{
 					"source": "wikipedia-list",
@@ -336,13 +343,13 @@
 		},
 		"wirelessChip": {
 			"value": "none",
-			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
-			]
+			],
+			"note": "N1 arrived in September 2025, after this iPad."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -376,13 +383,13 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer"
 				}
-			]
+			],
+			"note": "Apple's Sensors list doesn't include a LiDAR Scanner."
 		},
 		"proRes": {
 			"value": false,
@@ -506,13 +513,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.1 + EDR technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -568,13 +575,13 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "iPad (7th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Dock connector port"
 				}
-			]
+			],
+			"note": "Apple's list of connectors has no Smart Connector."
 		},
 		"launchOS": {
 			"value": "iPhone OS 3",
@@ -628,6 +635,72 @@
 					"quote": "A1337 on the iPad (Wi-Fi + 3G)"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			],
+			"note": "Apple's Sensors list doesn't include a gyroscope."
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			],
+			"note": "Apple's Sensors list doesn't include a barometer."
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 2.1 + EDR technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -645,7 +718,10 @@
 					]
 				},
 				"resolution": {
-					"value": [768, 1024],
+					"value": [
+						768,
+						1024
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -684,13 +760,13 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include an antireflective coating."
 				},
 				"wideColour": {
 					"value": "sRGB",
@@ -704,43 +780,43 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad (9th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include True Tone."
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad (10th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Home"
 						}
-					]
+					],
+					"note": "Apple lists a Home button among the external buttons."
 				},
 				"fullyLaminated": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include full lamination."
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include nano-texture glass."
 				}
 			}
 		}
@@ -775,5 +851,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The first-generation iPad (/ˈaɪpæd/; EYE-pad; retrospectively referred to unofficially as the iPad 1 or original iPad) is a tablet computer designed and marketed by Apple as the first device in the iPad lineup of tablet computers. It features an Apple A4 SoC, a 9.7 in (250 mm) touchscreen display, and, on certain variants, the capability of accessing cellular networks. Using the iOS operating system, the iPad can play music, send and receive emails and browse the web. Other functions, which include the ability to play games and access references, GPS navigation software and social network services, can be enabled by downloading apps.",
+		"url": "https://en.wikipedia.org/wiki/IPad_(1st_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389023821"
+	}
 }

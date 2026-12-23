@@ -165,24 +165,20 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "battery.100",
-			"text": "Longer battery life, up to 24 hours"
+			"symbol": "battery.100percent",
+			"text": "Battery life up from 18 hours to 24"
 		},
 		{
 			"symbol": "shield",
-			"text": "Aluminium models get Ion-X glass with 2x more scratch resistance"
+			"text": "Aluminium models get glass with twice the scratch resistance"
+		},
+		{
+			"symbol": "antenna.radiowaves.left.and.right",
+			"text": "5G cellular, with a redesigned antenna"
 		},
 		{
 			"symbol": "paintpalette",
 			"text": "A new space grey aluminium finish"
-		},
-		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "A redesigned cellular antenna that covers more bands"
-		},
-		{
-			"symbol": "cube",
-			"text": "Titanium cases are 3D printed, using half the raw material of previous gens"
 		}
 	],
 	"specs": {
@@ -436,7 +432,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -683,6 +679,33 @@
 					"quote": "363 mA·h, 3.865 V"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High‑g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -794,6 +817,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 50 pt for this model, read from the Xcode Simulator. Its screen is 416 px and 208 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 50 × 2 ÷ 326 × 25.4 = 7.79 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.66,
+					"note": "Worked out from Apple's drawing: the case outline is 39.76 × 46.00 mm and the display active area 32.45 × 38.69 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.66,
+					"note": "Worked out from Apple's drawing: the case outline is 39.76 × 46.00 mm and the display active area 32.45 × 38.69 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.66,
+					"note": "Worked out from Apple's drawing: the case outline is 39.76 × 46.00 mm and the display active area 32.45 × 38.69 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.66,
+					"note": "Worked out from Apple's drawing: the case outline is 39.76 × 46.00 mm and the display active area 32.45 × 38.69 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

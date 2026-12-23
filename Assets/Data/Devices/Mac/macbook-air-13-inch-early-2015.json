@@ -71,22 +71,64 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Early+2015+Teardown/38266",
 			"checked": "2026-12-22"
+		},
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"appledb-device": {
+			"title": "MacBook Air (13-inch, Early 2015) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookAir7%2C2-2015.json",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook Air (13-inch, Early 2015) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-core-i5-1.6-13-early-2015-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-air-left-image": {
+			"title": "MacBook Air ports, left side (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20130611122724/http://images.apple.com/macbook-air/images/features_ports_left_2x.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-air-right-image": {
+			"title": "MacBook Air ports, right side (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20140508231712/http://images.apple.com/macbook-air/images/features_ports_right_2x.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-air-front-image": {
+			"title": "MacBook Air display, front (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20130611122724/http://images.apple.com/macbook-air/images/features_display_main_2x.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Fifth-gen Intel Core processors"
+			"text": "Fifth-generation Intel processors"
 		},
 		{
-			"symbol": "bolt",
+			"symbol": "bolt.horizontal",
 			"text": "Thunderbolt 2"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2015-03-09",
-			"note": "Australian date.",
+			"value": "2015-03-10",
+			"note": "The source gives the US date, 9 March 2015, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -95,7 +137,8 @@
 			]
 		},
 		"released": {
-			"value": "2015-03-09",
+			"value": "2015-03-10",
+			"note": "The source gives the US date, 9 March 2015, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-announcement",
@@ -104,10 +147,11 @@
 			]
 		},
 		"discontinued": {
-			"value": "2017-06-05",
+			"value": "2017-06-06",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 5 June 2017.",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2017-06-05"
 				}
 			]
@@ -189,11 +233,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s tech specs list no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Multi-Touch trackpad for precise cursor control; supports inertial scrolling, pinch, rotate, swipe, three‑finger swipe, four-finger swipe,"
 				}
 			]
 		},
@@ -208,11 +252,11 @@
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived with the 2015 MacBook and 13-inch MacBook Pro; no MacBook Air before 2018 has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists this trackpad, with no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Multi-Touch trackpad for precise cursor control; supports inertial scrolling, pinch, rotate, swipe, three‑finger swipe, four-finger swipe,"
 				}
 			]
 		},
@@ -247,51 +291,132 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "MacBook Air (M1) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 784,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 784"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1516,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 1516"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 611,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 611"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1258,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 1258"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3049,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 3049"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 5556,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 5556"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2835,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2835"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5721,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 5721"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 6802,
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 6802"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Air (M5) era feature; earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking; IEEE 802.11a/b/g/n compatible"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Air (M2) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Air (M4) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Air (M4) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -469,6 +594,16 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt 2 port (up to 20 Gbps)"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [],
 			"note": "Apple lists the ports and no Ethernet port.",
@@ -597,11 +732,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Air (M4) era option; earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit glossy widescreen display with support for millions of colors"
 						}
 					]
 				},
@@ -679,6 +814,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz LPDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz LPDDR3 onboard memory"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						128,
@@ -688,6 +832,10 @@
 						{
 							"source": "apple-specs",
 							"quote": "128GB PCIe-based flash storage"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "256GB PCIe-based flash storage"
 						}
 					]
 				},
@@ -699,6 +847,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 512GB flash storage"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Flash Storage"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "flash storage"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 6000"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel HD Graphics 6000"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using newer Intel HD Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -736,6 +915,18 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 162.5, "y": 104.92, "width": 286.47, "height": 179.04, "source": "apple-air-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
+		{ "part": "front-camera", "face": "front", "x": 162.5, "y": 9.3, "width": 2.6, "height": 2.6, "source": "apple-air-front-image", "estimated": true },
+		{ "part": "magsafe-port", "face": "left", "y": 21.6, "height": 16, "source": "apple-air-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
+		{ "part": "usb-a-port", "face": "left", "y": 41.3, "height": 12.5, "source": "apple-air-left-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 59.4, "height": 4.5, "source": "apple-air-left-image", "estimated": true },
+		{ "part": "microphone", "face": "left", "y": 77.9, "height": 1, "source": "apple-air-left-image", "estimated": true },
+		{ "part": "microphone", "face": "left", "y": 96.5, "height": 1, "source": "apple-air-left-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "right", "y": 17.4, "height": 8, "source": "apple-air-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
+		{ "part": "usb-a-port", "face": "right", "y": 32.5, "height": 12.5, "source": "apple-air-right-image", "estimated": true },
+		{ "part": "sd-card-slot", "face": "right", "y": 56.1, "height": 25, "source": "apple-air-right-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -744,16 +935,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E1E1E1",
+				"highlight": "#E4E4E4",
+				"shadow": "#D5D5D5",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Air is a discontinued line of notebook computers developed and manufactured by Apple from 2008 to 2020. The Air was originally positioned above the previous MacBook line as a premium ultraportable. Since then, the original MacBook's discontinuation in 2012 and lowered prices on subsequent iterations made the Air Apple's entry-level notebook.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392408053"
+	},
 	"notes": "Configure-to-order: 2.2GHz dual-core Core i7, more memory and 512GB of flash storage.",
 	"predecessor": "macbook-air-13-inch-early-2014"
 }

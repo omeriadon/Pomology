@@ -4,6 +4,7 @@
 	"id": "a12z-bionic",
 	"type": "chip",
 	"name": "A12Z Bionic",
+	"predecessor": "a12x-bionic",
 	"summary": "The version of A12X with more graphics cores, used in iPad Pro 11-inch (2nd gen) and iPad Pro 12.9-inch (4th gen).",
 	"sources": {
 		"apple-specs": {
@@ -47,6 +48,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad Pro 11 Inch 2Nd Gen A2228 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-pro-11-inch-2nd-gen-a2228-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -95,11 +108,11 @@
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -111,6 +124,39 @@
 				{
 					"source": "apple-security",
 					"quote": "All iPad models starting with iPad Air or later"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.49,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.49 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.5 GHz*"
+				}
+			]
+		},
+		"process": {
+			"value": "7 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "7 nm (N7)"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 68.2,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "68.2 GB/s"
 				}
 			]
 		}

@@ -42,22 +42,10 @@
 			"url": "https://support.apple.com/en-au/guide/watch/apd8b5deac7b/5.0/watchos/5.0",
 			"checked": "2026-12-17"
 		},
-		"apple-heart": {
-			"title": "Monitor your heart rate with Apple Watch",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/120277",
-			"checked": "2026-12-17"
-		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-17"
-		},
-		"everymac-prices": {
-			"title": "Original Prices for All Apple Watch in Australia (2015-Current)",
-			"publisher": "EveryMac",
-			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
 			"checked": "2026-12-17"
 		},
 		"everymac-s3-38": {
@@ -95,24 +83,38 @@
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/News/apple-watch-series-3-adds-4g",
 			"checked": "2026-12-20"
+		},
+		"apple-compare": {
+			"title": "Compare Apple Watch models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/watch/compare/",
+			"checked": "2026-12-22"
+		},
+		"apple-watchos": {
+			"title": "watchOS",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/os/watchos/",
+			"checked": "2026-12-22"
+		},
+		"apple-crash": {
+			"title": "Use Crash Detection on iPhone or Apple Watch to call for help in an accident",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/104959",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "Built-in cellular, so you can take calls without your iPhone nearby"
+			"text": "A cellular model, for calls without your iPhone nearby"
 		},
 		{
 			"symbol": "cpu",
-			"text": "The S3 chip, with a dual-core processor up to 70 per cent faster"
-		},
-		{
-			"symbol": "dot.radiowaves.left.and.right",
-			"text": "The new W2 wireless chip, making Wi-Fi 85 per cent faster"
+			"text": "S3 chip, up to 70 per cent faster"
 		},
 		{
 			"symbol": "mountain.2",
-			"text": "A barometric altimeter that measures relative elevation"
+			"text": "Barometric altimeter that measures elevation"
 		}
 	],
 	"specs": {
@@ -136,8 +138,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2022-09-07",
-			"note": "The US date. The Australian date isn't confirmed.",
+			"value": "2022-09-08",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 7 September 2022.",
 			"evidence": [
 				{
 					"source": "wiki-apple-watch",
@@ -235,21 +237,19 @@
 		},
 		"dustResistant": {
 			"value": false,
-			"note": "Apple Watch Series 7 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Certified IP6X dust-resistant"
 				}
 			]
 		},
 		"diveCertified": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) EN13319 certification"
 				}
 			]
 		},
@@ -321,21 +321,21 @@
 		},
 		"ultraWidebandChip": {
 			"value": "none",
-			"note": "Ultra Wideband arrived on Apple Watch with Series 6, so earlier watches don't have it.",
+			"note": "Apple's list of wireless connections has no Ultra Wideband chip.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11b/g/n 2.4GHz"
 				}
 			]
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Apple Watch Series 9 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list. Apple's compare page marks Apple Intelligence on some older watches, which its watchOS page contradicts.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-watchos",
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -359,61 +359,57 @@
 		},
 		"heartSensorElectrical": {
 			"value": false,
-			"note": "Apple Watch Series 4 (40mm) was the first in its line with the electrical heart sensor, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of sensors has no electrical heart sensor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Optical heart sensor"
 				}
 			]
 		},
 		"bloodOxygenSensor": {
 			"value": false,
-			"note": "Apple Watch Series 6 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of sensors has no blood oxygen sensor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Optical heart sensor"
 				}
 			]
 		},
 		"temperatureSensor": {
 			"value": false,
-			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Temperature sensor"
 				}
 			]
 		},
 		"depthGauge": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Depth gauge to 6 m"
 				}
 			]
 		},
 		"waterTemperatureSensor": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Water temperature sensor"
 				}
 			]
 		},
 		"compass": {
 			"value": false,
-			"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Compass"
 				}
 			]
 		},
@@ -428,11 +424,10 @@
 		},
 		"siren": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Siren"
 				}
 			]
 		},
@@ -469,11 +464,11 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "apple-announcement",
+					"quote": "introducing a built-in eSIM"
 				}
 			]
 		},
@@ -489,21 +484,24 @@
 		},
 		"satellite": {
 			"value": [],
-			"note": "This watch has no satellite features. They arrived with the Ultra 3 and Series 11.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Emergency SOS via satellite"
+				},
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Find My via satellite"
 				}
 			]
 		},
 		"crashDetection": {
 			"value": false,
-			"note": "Apple Watch Series 8 (41mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This watch isn't in Apple's list.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-crash",
+					"quote": "Apple Watch Series 8 or later, Apple Watch SE (2nd generation), and Apple Watch Ultra or later with watchOS 9 or later"
 				}
 			]
 		},
@@ -567,6 +565,33 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "Only third-party replacement ratings were found, and they differ between the GPS and cellular models."
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -624,11 +649,11 @@
 				},
 				"alwaysOn": {
 					"value": false,
-					"note": "Apple Watch Series 5 (40mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display doesn't say it's always on.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Retina OLED display"
 						}
 					]
 				},
@@ -643,11 +668,51 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Retina OLED display"
+						}
+					]
+				},
+				"bezelTop": {
+					"value": 5.62,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 33.27 × 38.56 mm and the display active area 22.02 × 27.32 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 5.62,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 33.27 × 38.56 mm and the display active area 22.02 × 27.32 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 5.63,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 33.27 × 38.56 mm and the display active area 22.02 × 27.32 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 5.63,
+					"note": "Worked out from the drawing in Apple's Accessory Design Guidelines: the case outline is 33.27 × 38.56 mm and the display active area 22.02 × 27.32 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "DISPLAY ACTIVE AREA"
 						}
 					]
 				}
@@ -1080,6 +1145,11 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The Apple Watch (stylized as WATCH) is a line of smartwatches developed and marketed by Apple. It has fitness tracking, health-oriented capabilities, and wireless telecommunication, integrating with watchOS and other Apple products and services. The first Apple Watch was released in April 2015, and quickly became the world's best-selling wearable device. 4.2 million were sold in the second quarter of fiscal 2015, and more than 115 million people were estimated to use an Apple Watch as of December 2022. Apple has introduced a new generation of the Apple Watch with improved internal components each September – each labeled by Apple as a 'Series', with certain exceptions.",
+		"url": "https://en.wikipedia.org/wiki/Apple_Watch",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391535009"
+	},
 	"images": [
 		{
 			"finish": "Gold",

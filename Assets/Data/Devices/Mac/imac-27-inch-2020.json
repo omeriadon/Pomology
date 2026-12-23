@@ -13,6 +13,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -60,31 +66,58 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/global-mac-prices/all-msrp-imac-prices-in-australia.html",
 			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
+			"checked": "2026-12-22"
+		},
+		"everymac-diff": {
+			"title": "Differences between the 2019 and 2020 27-inch iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/differences-between-imac-2019-2020-27-inch-5k.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-27-quick-start": {
+			"title": "iMac (Retina 5K, 27-inch, 2019) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20210128153843/https://manuals.info.apple.com/MANUALS/1000/MA1855/en_US/imac-5k-27inch-2019-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "10th-generation Intel processors, with a 10-core Core i9 option for the first time"
-		},
-		{
 			"symbol": "internaldrive",
-			"text": "SSDs across the line, up to 8TB"
-		},
-		{
-			"symbol": "display",
-			"text": "True Tone, and a nano-texture glass option"
+			"text": "SSDs across the range, up to 8TB"
 		},
 		{
 			"symbol": "camera",
 			"text": "1080p FaceTime HD camera"
 		},
 		{
+			"symbol": "cpu",
+			"text": "10th-generation Intel processors, with a 10-core Core i9 option"
+		},
+		{
+			"symbol": "display",
+			"text": "True Tone, and a nano-texture glass option"
+		},
+		{
 			"symbol": "mic",
-			"text": "Studio-quality three-mic array and higher fidelity speakers"
+			"text": "Studio-quality three-mic array and better speakers"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "(Retina 5K, 27-inch, 2020) and iMac Pro"
+				}
+			]
+		},
 		"announced": {
 			"value": "2020-08-05",
 			"note": "Australian date.",
@@ -223,11 +256,11 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "iMac (24-inch, M1, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
@@ -337,21 +370,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -402,11 +435,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ac Wi-Fi wireless networking"
 				}
 			]
 		},
@@ -496,11 +529,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "iMac (24-inch, M3) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -562,6 +595,16 @@
 				{
 					"source": "everymac",
 					"quote": "A2115 (EMC 3442)"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Four USB-A ports"
 				}
 			]
 		}
@@ -627,11 +670,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "yes, some also have nantexture"
+							"source": "everymac-diff",
+							"quote": "All of these models have a basic anti-glare coating by default"
 						}
 					]
 				},
@@ -674,11 +716,11 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the frame above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
 						}
 					]
 				}
@@ -805,6 +847,46 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2666MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"AMD Radeon Pro 5300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300 with 4GB of GDDR6 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300 with 4GB of GDDR6 memory"
+						}
+					]
 				}
 			}
 		},
@@ -891,6 +973,46 @@
 						{
 							"source": "apple-specs",
 							"quote": "Power cord"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2666MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"AMD Radeon Pro 5300"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300 with 4GB of GDDR6 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "4GB of GDDR6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5300 with 4GB of GDDR6 memory"
 						}
 					]
 				}
@@ -983,9 +1105,63 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB (two 4GB) of 2666MHz DDR4 memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"AMD Radeon Pro 5500 XT"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5500 XT with 8GB of GDDR6 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "8GB of GDDR6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 5500 XT with 8GB of GDDR6 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 71.6, "y": 396.8, "width": 6, "height": 6, "source": "apple-imac-27-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the 2019 27-inch iMac, scaled by the published width. This model has the same body and row of ports." },
+		{ "part": "sd-card-slot", "face": "back", "x": 95.0, "y": 396.8, "width": 26, "height": 3, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 118.4, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 144.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 156.5, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 168.3, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 178.7, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 193.4, "y": 396.8, "width": 12, "height": 11, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 600.2, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 325.0, "y": 194.6, "width": 595.6, "height": 334.8, "source": "apple-imac-27-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 325.0, "y": 10.7, "width": 4, "height": 4, "source": "apple-imac-27-quick-start", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -1008,5 +1184,10 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"notes": "Configure-to-order processor: 3.6GHz 10-core Intel Core i9 on the 3.3GHz and 3.8GHz models. Graphics: Radeon Pro 5300 (4GB) or 5500 XT (8GB), with Radeon Pro 5700 (8GB) or 5700 XT (16GB) as options on the 3.8GHz model."
 }

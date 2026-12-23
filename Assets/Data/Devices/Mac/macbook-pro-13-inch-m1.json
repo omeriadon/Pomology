@@ -101,16 +101,45 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/News/54122/macbook-pro-2021-teardown",
 			"checked": "2026-12-22"
+		},
+		"wiki-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-22"
+		},
+		"dvhardware": {
+			"title": "Apple MacBook Air M1 review",
+			"publisher": "DV Hardware",
+			"url": "https://www.dvhardware.net/review217_apple_macbook_air_m1.html",
+			"checked": "2026-12-22"
+		},
+		"wiki-mbp-as": {
+			"title": "MacBook Pro (Apple silicon)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-display": {
+			"title": "MacBook Pro 13 (M1)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-13-Late-2020-M1-Entry-8-256-GB.508281.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M1 replaces Intel Core, with an 8-core CPU and 8-core GPU"
+			"text": "One of the first Macs with Apple silicon, the M1 chip",
+			"breakthrough": true
+		},
+		{
+			"symbol": "speedometer",
+			"text": "Dramatically faster than the Intel model"
 		},
 		{
 			"symbol": "battery.100percent",
-			"text": "Up to 20 hours of battery life"
+			"text": "Up to 20 hours of battery life, double before"
 		},
 		{
 			"symbol": "wifi",
@@ -118,7 +147,7 @@
 		},
 		{
 			"symbol": "display.2",
-			"text": "One external display up to 6K, down from two"
+			"text": "Only one external display, down from two"
 		}
 	],
 	"specs": {
@@ -274,11 +303,10 @@
 		},
 		"fanless": {
 			"value": false,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "paired with the MacBook Pro’s active cooling system"
 				}
 			]
 		},
@@ -371,21 +399,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list for this model has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -473,11 +501,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M5 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's wireless list for this model has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "802.11ax Wi-Fi 6 wireless networking"
 				}
 			]
 		},
@@ -578,11 +606,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists a headphone jack with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -692,11 +720,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "No ProMotion.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-display",
+							"quote": "2560 x 1600 pixel 227 PPI, IPS, glossy: yes, 60 Hz"
 						}
 					]
 				},
@@ -721,11 +749,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Wikipedia's specification table for this generation lists no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mbp-as",
+							"quote": "Nano-texture configuration No"
 						}
 					]
 				},
@@ -884,6 +912,30 @@
 						{
 							"source": "apple-specs",
 							"quote": "61W USB-C Power Adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "LPDDR4X-4266",
+					"evidence": [
+						{
+							"source": "wiki-m1",
+							"quote": "M1: 8 or 16 GB (LPDDR4X, 4266 MT/s)"
+						},
+						{
+							"source": "dvhardware",
+							"quote": "unified memory configuration with LPDDR4X-4266"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}

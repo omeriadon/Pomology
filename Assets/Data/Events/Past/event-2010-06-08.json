@@ -1,0 +1,84 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2010-06-08",
+	"name": {
+		"value": "WWDC 2010",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2010: iPhone 4",
+	"format": "keynote",
+	"date": {
+		"value": "2010-06-08",
+		"note": "It was 7 June 2010 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-presents-iphone-4",
+				"quote": "June 7, 2010"
+			}
+		]
+	},
+	"summary": "Apple presented iPhone 4 with the Retina display and FaceTime, and announced iAds.",
+	"devices": [
+		"iphone-4"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Retina display and FaceTime",
+			"description": "A far sharper screen and video calling arrived with iPhone 4.",
+			"symbol": "faceid",
+			"evidence": [
+				{
+					"source": "apple-presents-iphone-4",
+					"quote": "Apple® today presented the new iPhone® 4 featuring FaceTime, which makes the dream of video calling a reality, and Apple’s"
+				}
+			]
+		},
+		{
+			"title": "iAd",
+			"description": "Apple’s mobile advertising network, set to start on 1 July.",
+			"symbol": "megaphone",
+			"evidence": [
+				{
+					"source": "apple-to-debut-iads-on-july-1",
+					"quote": "Apple® today announced it will debut its iAd mobile advertising network on July 1 on iPhone® and iPod touch® devices running its"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2010-06-08"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2010-06-08"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc10-keynote/id1473854035?i=1000756343547"
+	},
+	"sources": {
+		"apple-presents-iphone-4": {
+			"title": "Apple Presents iPhone 4",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/",
+			"checked": "2026-12-22"
+		},
+		"apple-to-debut-iads-on-july-1": {
+			"title": "Apple to Debut iAds on July 1",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/06/07Apple-to-Debut-iAds-on-July-1/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2010: iPhone 4",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc10/",
+			"checked": "2026-12-22"
+		}
+	}
+}

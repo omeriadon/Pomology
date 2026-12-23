@@ -71,12 +71,6 @@
 			"url": "https://www.macrumors.com/guide/airpods-max-1-vs-max-2/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-specs-page": {
 			"title": "AirPods Max - Technical Specifications",
 			"publisher": "Apple",
@@ -88,16 +82,22 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/AirPods",
 			"checked": "2026-12-22"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "battery.100",
-			"text": "Charges over USB-C, with a USB-C Charge Cable in the box"
+			"symbol": "cable.connector",
+			"text": "USB-C replaces Lightning"
 		},
 		{
 			"symbol": "paintpalette",
-			"text": "Five new colours: Midnight, Starlight, Blue, Purple and Orange"
+			"text": "New colours: midnight, starlight, blue, purple and orange"
 		},
 		{
 			"symbol": "waveform",
@@ -390,11 +390,11 @@
 		},
 		"skinDetectSensor": {
 			"value": true,
-			"note": "Apple's optical and position sensors detect when they're being worn.",
+			"note": "Apple calls it an optical sensor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Optical sensor (each ear cup)"
 				}
 			]
 		},
@@ -410,11 +410,11 @@
 		},
 		"speechAccelerometer": {
 			"value": false,
-			"note": "Apple lists only optical, position and case-detect sensors on AirPods Max.",
+			"note": "Apple's list of sensors has no speech-detecting accelerometer.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer (each ear cup)"
 				}
 			]
 		},
@@ -447,11 +447,10 @@
 		},
 		"findMyNetwork": {
 			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},

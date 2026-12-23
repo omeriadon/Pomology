@@ -78,12 +78,24 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"cputronic-m2-ultra": {
+			"title": "Apple M2 Ultra specifications",
+			"publisher": "CpuTronic",
+			"url": "https://cputronic.com/cpu/apple-m2-ultra",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M2 Ultra chip, with a 24-core CPU and up to a 76-core GPU"
+			"text": "M2 Ultra chip with up to a 76-core GPU"
 		},
 		{
 			"symbol": "memorychip",
@@ -91,11 +103,7 @@
 		},
 		{
 			"symbol": "display.2",
-			"text": "Support for up to eight displays"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
+			"text": "Up to eight displays"
 		}
 	],
 	"specs": {
@@ -163,7 +171,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"value": [
+				0.0,
+				46.56,
+				0.02,
+				41.98,
+				0.08,
+				37.32,
+				0.22,
+				32.51,
+				0.62,
+				27.53,
+				1.5,
+				22.48,
+				3.1,
+				17.52,
+				5.55,
+				12.91,
+				8.86,
+				8.86,
+				12.91,
+				5.55,
+				17.52,
+				3.1,
+				22.48,
+				1.5,
+				27.53,
+				0.62,
+				32.51,
+				0.22,
+				37.32,
+				0.08,
+				41.98,
+				0.02,
+				46.56,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -497,11 +540,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac Studio (M5 Max) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -639,6 +682,31 @@
 							"quote": "A$6599"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "cputronic-m2-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -716,9 +784,51 @@
 							"quote": "A$8099"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "cputronic-m2-ultra",
+							"quote": "Unified LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "thunderbolt-port", "face": "front", "x": 33.49, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 197 mm × 197 mm × 95 mm enclosure and port arrangement as the M4 Max Mac Studio, whose Apple 3D model was measured. The Ultra's two front ports are Thunderbolt." },
+		{ "part": "thunderbolt-port", "face": "front", "x": 47.87, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "sd-card-slot", "face": "front", "x": 74.47, "y": 70.78, "width": 26, "height": 3, "source": "apple-3d-model", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 163.51, "y": 70.78, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 31.52, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 41.37, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 51.22, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 61.07, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 75.84, "y": 69.83, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 98.5, "y": 70.78, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 119.19, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.99, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 147.75, "y": 70.78, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 165.48, "y": 70.78, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 178.28, "y": 70.78, "width": 9, "height": 9, "source": "apple-3d-model", "estimated": true }
 	],
 	"finishes": [
 		{

@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2004-06-29",
+	"name": {
+		"value": "WWDC 2004",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2004: Tiger preview and Cinema Displays",
+	"format": "keynote",
+	"date": {
+		"value": "2004-06-29",
+		"note": "It was 28 June 2004 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-previews-mac-os-x-tiger",
+				"quote": "June 28, 2004"
+			}
+		]
+	},
+	"summary": "Apple previewed Mac OS X Tiger and unveiled a 30-inch Cinema HD Display.",
+	"devices": [],
+	"systems": [
+		"macos-10-4"
+	],
+	"highlights": [
+		{
+			"title": "Spotlight and Dashboard",
+			"description": "System-wide search and widgets.",
+			"symbol": "magnifyingglass",
+			"evidence": [
+				{
+					"source": "apple-previews-mac-os-x-tiger",
+					"quote": "of innovation with more than 150 breakthrough new features including Spotlight, a revolutionary way to instantly find any file, document or"
+				}
+			]
+		},
+		{
+			"title": "30-inch Cinema Display",
+			"description": "An aluminium 30-inch display.",
+			"symbol": "display",
+			"evidence": [
+				{
+					"source": "apple-unveils-30-cinema-hd-flat-display",
+					"quote": "Apple® today unveiled a new family of widescreen flat panel displays featuring the 30-inch Apple Cinema HD display, a"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-previews-mac-os-x-tiger": {
+			"title": "Apple Previews Mac OS X “Tiger”",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/06/28Apple-Previews-Mac-OS-X-Tiger/",
+			"checked": "2026-12-22"
+		},
+		"apple-unveils-30-cinema-hd-flat-display": {
+			"title": "Apple Unveils 30” Cinema HD Flat Display",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2004/06/28Apple-Unveils-30-Cinema-HD-Flat-Display/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2004: Mac OS X Tiger, Mac OS X Server Tiger",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc04/",
+			"checked": "2026-12-22"
+		}
+	}
+}

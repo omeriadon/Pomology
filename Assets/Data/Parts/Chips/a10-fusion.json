@@ -4,6 +4,7 @@
 	"id": "a10-fusion",
 	"type": "chip",
 	"name": "A10 Fusion",
+	"predecessor": "a9",
 	"summary": "Apple's 64-bit chip with the M10 motion coprocessor, used in iPad (6th and 7th gen).",
 	"sources": {
 		"apple-specs": {
@@ -35,6 +36,24 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"everymac-clock": {
+			"title": "Apple Ipad 10 2 Inch 7Th Gen 2019 A2197 Wi Fi Only Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-2-inch-7th-gen-2019-a2197-wi-fi-only-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a10": {
+			"title": "Apple A10",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A10",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -58,21 +77,20 @@
 		},
 		"gpuCores": {
 			"value": 6,
-			"note": "From Wikipedia's Apple silicon spec table.",
 			"evidence": [
 				{
-					"source": "wiki-silicon",
-					"quote": "6"
+					"source": "wiki-apple-a10",
+					"quote": "The new 6-core @ 900 MHz GPU"
 				}
 			]
 		},
 		"rayTracing": {
 			"value": false,
-			"note": "Apple first lists hardware-accelerated ray tracing with the A17 Pro and M3, so this chip has none.",
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
 				}
 			]
 		},
@@ -107,6 +125,30 @@
 				{
 					"source": "apple-specs",
 					"quote": "Embedded M10 coprocessor"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 2.34,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "2.34 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 2.33 GHz*"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 25.6,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "25.6 GB/s"
 				}
 			]
 		}

@@ -64,25 +64,36 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Flash storage"
+			"symbol": "ipod",
+			"text": "Replaces iPod mini with a player thinner than a pencil"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Colour screen"
+			"symbol": "memorychip",
+			"text": "Flash storage instead of a hard drive"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Replaced iPod mini"
+			"symbol": "display",
+			"text": "A colour screen that shows photos"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "White or black"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2005-09-07",
+			"value": "2005-09-08",
+			"note": "The source gives the US date, 7 September 2005, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano1",
@@ -91,7 +102,8 @@
 			]
 		},
 		"released": {
-			"value": "2005-09-07",
+			"value": "2005-09-08",
+			"note": "The source gives the US date, 7 September 2005, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-nano1",
@@ -100,8 +112,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2006-09-12",
-			"note": "The date Apple announced its replacement.",
+			"value": "2006-09-13",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 12 September 2006.",
 			"evidence": [
 				{
 					"source": "apple-nano2",
@@ -209,7 +221,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs-112507",
-					"quote": "MA005LL/A (4GB white)"
+					"quote": "1GB, 2GB or 4GB flash drive"
 				}
 			]
 		},
@@ -281,6 +293,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112507",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod nano"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -349,7 +379,18 @@
 					"source": "apple-identify",
 					"quote": "Navigation: Multi-Touch display"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#121212",
+				"highlight": "#56626E",
+				"material": "plastic",
+				"treatment": "glossy"
+			}
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Nano (stylized and marketed as iPod nano) is a discontinued portable media player designed and formerly marketed by Apple. The first-generation model was introduced on September 7, 2005, as a replacement for the iPod Mini, using flash memory for storage. The iPod Nano went through several models, or generations, after its introduction. Apple discontinued the iPod Nano on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Nano",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390061502"
+	}
 }

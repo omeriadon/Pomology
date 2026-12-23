@@ -170,16 +170,16 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "The new S9 SiP"
-		},
-		{
 			"symbol": "hand.tap",
-			"text": "A new double tap gesture"
+			"text": "Double tap gesture to control the watch with one hand"
 		},
 		{
 			"symbol": "sun.max",
-			"text": "A brighter display"
+			"text": "Display twice as bright, at up to 2000 nits"
+		},
+		{
+			"symbol": "cpu",
+			"text": "New S9 chip"
 		},
 		{
 			"symbol": "location",
@@ -187,7 +187,7 @@
 		},
 		{
 			"symbol": "leaf",
-			"text": "A carbon neutral option, a first for Apple Watch"
+			"text": "Apple's first carbon neutral options"
 		}
 	],
 	"specs": {
@@ -416,7 +416,7 @@
 			"evidence": [
 				{
 					"source": "apple-fastcharge",
-					"quote": "A comparable third-party USB-C power adapter that supports USB Power Delivery (USB-PD) of 5W or greater"
+					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
 				}
 			]
 		},
@@ -663,6 +663,33 @@
 					"quote": "41mm Series 9's battery capacity is 282 mAh"
 				}
 			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High‑g accelerometer"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "High-dynamic-range gyroscope"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -742,11 +769,11 @@
 				},
 				"wideAngleOLED": {
 					"value": false,
-					"note": "Apple Watch Series 10 (46mm) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's description of the display names no wide-angle OLED.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Always‑On Retina LTPO OLED display"
 						}
 					]
 				},
@@ -777,6 +804,46 @@
 						}
 					],
 					"note": "Not from Apple. The dataset reports a UIScreen corner radius of 38.5 pt for this model, read from the Xcode Simulator. Its screen is 352 px and 176 pt wide, so 2 px per pt, and Apple gives 326 ppi, so 38.5 × 2 ÷ 326 × 25.4 = 6.0 mm. Approximate: iOS and watchOS display corners are continuous curves rather than circular arcs."
+				},
+				"bezelTop": {
+					"value": 3.5,
+					"note": "Worked out from Apple's drawing: the case outline is 34.77 × 40.85 mm and the display active area 27.78 × 33.86 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelBottom": {
+					"value": 3.5,
+					"note": "Worked out from Apple's drawing: the case outline is 34.77 × 40.85 mm and the display active area 27.78 × 33.86 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelLeft": {
+					"value": 3.5,
+					"note": "Worked out from Apple's drawing: the case outline is 34.77 × 40.85 mm and the display active area 27.78 × 33.86 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
+				},
+				"bezelRight": {
+					"value": 3.5,
+					"note": "Worked out from Apple's drawing: the case outline is 34.77 × 40.85 mm and the display active area 27.78 × 33.86 mm, centred.",
+					"evidence": [
+						{
+							"source": "apple-drawing",
+							"quote": "DISPLAY ACTIVE AREA"
+						}
+					]
 				}
 			}
 		}

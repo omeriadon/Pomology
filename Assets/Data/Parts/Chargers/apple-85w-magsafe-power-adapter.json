@@ -1,0 +1,101 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-85w-magsafe-power-adapter",
+	"type": "charger",
+	"name": "Apple 85W MagSafe Power Adapter",
+	"summary": "The adaptor with an L-shaped MagSafe connector for 15 and 17-inch MacBook Pro.",
+	"sources": {
+		"appledb": {
+			"title": "85W MagSafe Power Adapter with \"L\" style connector (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/85W%20MagSafe%20Power%20Adapter%20with%20%27L%27%20style%20connector.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple 85W MagSafe Power Adapter (for 15- and 17-inch MacBook Pro) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150801204941/http://www.apple.com:80/au/shop/product/MC556X/B/apple-85w-magsafe-power-adapter-for-15-and-17-inch-macbook-pro?fnode=80f7ce9529cc3818e686c9083a1a8eb4a2a53830986d2d19de1c9a70a7219e11503bbfe281937cf9b3647c68e4fb9dfa0b7e411bfb61be4e60664b959c3989cb0d8277ffa2652ffcc118638a1283a377beb7c2fb87b0ca032d69b2a330e9c1f30c3e27f17f129d771576194c9b0834bf",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2010-04-13",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2010-04-13\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 119
+			},
+			"note": "Price on Apple's Australian store in August 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple 85W MagSafe Power Adapter (for 15- and 17-inch MacBook Pro) A$119.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1343"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1343\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 85,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "85W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"MagSafe"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "MagSafe"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 85W MagSafe Power Adapter/Product"
+		}
+	]
+}

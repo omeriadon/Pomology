@@ -63,6 +63,11 @@ struct DeviceCameraVisualiser: View {
 	}
 }
 
+private extension SpecGroup {
+	/// Wide unless its field of view says otherwise, because few cameras have a published figure.
+	var isUltraWide: Bool { (specs["fieldOfView"]?.value.number ?? 0) >= 100 }
+}
+
 private struct FrontCameraCard: View {
 	let device: Device
 	let cameras: [SpecGroup]
@@ -77,7 +82,7 @@ private struct FrontCameraCard: View {
 							.font(.caption)
 							.foregroundStyle(.secondary)
 						HStack(spacing: 5) {
-							Image(systemName: "field.of.view.wide")
+							Image(systemName: camera.isUltraWide ? "field.of.view.ultrawide" : "field.of.view.wide")
 								.imageScale(.small)
 								.foregroundStyle(.secondary)
 							Text(device.cameraLabel(for: camera))

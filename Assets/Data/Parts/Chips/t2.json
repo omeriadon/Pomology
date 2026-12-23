@@ -1,0 +1,74 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "t2",
+	"type": "chip",
+	"name": "T2",
+	"predecessor": "t1",
+	"summary": "Apple's second security chip for Intel Macs, based on the A10 Fusion. It secures storage and startup, and handles audio and camera processing.",
+	"sources": {
+		"wiki-t2": {
+			"title": "Apple T2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_T2",
+			"checked": "2026-12-23"
+		},
+		"apple-security": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"cpuCores": {
+			"value": 4,
+			"note": "From die analysis.",
+			"evidence": [
+				{
+					"source": "wiki-t2",
+					"quote": "reveals a four core design for its main application processor"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "2 performance, 2 efficiency",
+			"note": "From die analysis.",
+			"evidence": [
+				{
+					"source": "wiki-t2",
+					"quote": "two large high performance cores, \"Hurricane\", and two smaller efficiency cores, \"Zephyr\""
+				}
+			]
+		},
+		"process": {
+			"value": "16 nm",
+			"evidence": [
+				{
+					"source": "wiki-t2",
+					"quote": "It is manufactured by TSMC on their 16 nm process"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": null,
+			"note": "Apple gives no speed, and no two sources were found."
+		},
+		"chipBlocks": {
+			"value": [
+				"Secure Enclave",
+				"Image coprocessor"
+			],
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "All Intel-based Mac computers that contain the Apple T2 Security Chip"
+				},
+				{
+					"source": "wiki-t2",
+					"quote": "Image coprocessor enabling accelerated image processing"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,85 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2016-03-22",
+	"name": {
+		"value": "Let us loop you in",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Let us loop you in"
+			}
+		]
+	},
+	"title": "iPhone SE and 9.7-inch iPad Pro",
+	"format": "keynote",
+	"date": {
+		"value": "2016-03-22",
+		"note": "It was 21 March 2016 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-advances-health-apps-with-carekit",
+				"quote": "March 21, 2016"
+			}
+		]
+	},
+	"summary": "Apple introduced the four-inch iPhone SE and a 9.7-inch iPad Pro, and announced CareKit and ResearchKit advances.",
+	"devices": [
+		"ipad-pro-9-7-inch",
+		"iphone-se-1st-generation"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "CareKit",
+			"description": "An open framework for apps that help people manage medical conditions.",
+			"symbol": "heart.text.square",
+			"evidence": [
+				{
+					"source": "apple-advances-health-apps-with-carekit",
+					"quote": "Apple® today announced CareKit™, a new software framework designed to help developers enable people to actively manage their own"
+				}
+			]
+		},
+		{
+			"title": "ResearchKit advances",
+			"description": "ResearchKit added genetic data and more medical tests.",
+			"symbol": "stethoscope",
+			"evidence": [
+				{
+					"source": "apple-announces-advancements-to-researchkit",
+					"quote": "Apple® today announced advancements to the open source ResearchKit™ framework that bring genetic data and a series of medical"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2016-03-22"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2016-03-22"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/apple-event-march-2016/id1473854035?i=1000756361666"
+	},
+	"sources": {
+		"apple-advances-health-apps-with-carekit": {
+			"title": "Apple Advances Health Apps with CareKit",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2016/03/21Apple-Advances-Health-Apps-with-CareKit/",
+			"checked": "2026-12-22"
+		},
+		"apple-announces-advancements-to-researchkit": {
+			"title": "Apple Announces Advancements to ResearchKit",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2016/03/21Apple-Announces-Advancements-to-ResearchKit/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Let us loop you in · Apple Event March 2016: iPad Pro (9.7-inch)",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2016-03-let-us-loop-you-in/",
+			"checked": "2026-12-22"
+		}
+	}
+}

@@ -53,20 +53,44 @@
 			"publisher": "AppleDB",
 			"url": "https://appledb.dev/device-selection/Mac-mini.html",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All Mac mini Benchmarks (2005-Current)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-mac-mini-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"appledb-device": {
+			"title": "Mac mini (Early 2009) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macmini3%2C1-Early-2009.json",
+			"checked": "2026-12-23"
+		},
+		"apple-mini-2009-image": {
+			"title": "Mac mini (2009) port diagram (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20100520001258/http://images.apple.com/macmini/images/features_portdiagram_20091020.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "NVIDIA GeForce 9400M graphics, up to five times faster than before"
+			"text": "NVIDIA GeForce 9400M graphics, up to five times faster"
 		},
 		{
-			"symbol": "display",
-			"text": "Two displays through Mini DisplayPort and Mini-DVI"
+			"symbol": "display.2",
+			"text": "Runs two displays"
 		},
 		{
 			"symbol": "cable.connector",
-			"text": "FireWire 800 and five USB 2.0 ports"
+			"text": "FireWire 800 and five USB ports"
 		}
 	],
 	"specs": {
@@ -91,10 +115,11 @@
 			]
 		},
 		"discontinued": {
-			"value": "2009-10-20",
+			"value": "2009-10-21",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 20 October 2009.",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2009-10-20"
 				}
 			]
@@ -175,11 +200,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple includes no keyboard with Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "In the box"
 				}
 			]
 		},
@@ -214,31 +239,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac mini (M1) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in Bluetooth 2.1 + EDR (Enhanced Data Rate)"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac mini (M2) was the first in its line with it, so earlier ones don’t have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Combined optical digital audio output/headphone out (minijack)"
 				}
 			]
 		},
@@ -421,6 +446,129 @@
 					"quote": "A1283"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading 8x SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 800 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI and Mini DisplayPort",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini-DVI port"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Mini DisplayPort output"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2815,
+			"note": "EveryMac's average of Geekbench 2 32-bit, all cores submitted to Primate Labs, for the base configuration. 2.26GHz: 3098.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 2815"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1205,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.26GHz: 1248.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 1205"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2106,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.26GHz: 1832.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 2106"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1355,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.26GHz: 1486.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 1355"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2225,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.26GHz: 2481.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 2225"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 275,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.26GHz: 295.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (One CPU Core) 275"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 494,
+			"note": "EveryMac's average of Geekbench 5 results submitted to Primate Labs, for the base configuration. 2.26GHz: 504.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 5 (All CPU Cores) 494"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 260,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.26GHz: 285.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (One CPU Core) 260"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 413,
+			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration. 2.26GHz: 468.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 6 (All CPU Cores) 413"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -486,9 +634,65 @@
 							"quote": "Starting at RRP A$1,049 inc GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "1066MHz DDR3 SDRAM",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB of 1066MHz DDR3 SDRAM; supports up to 4GB"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "120GB, 250GB, or 320GB 5400-rpm Serial ATA hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 128MB or 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "128MB or 256MB of DDR3 SDRAM shared with main memory",
+					"note": "128MB with 1GB of memory and 256MB with 2GB.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 128MB or 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 23.0, "y": 17.1, "width": 9.5, "height": 9.5, "source": "apple-mini-2009-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width. The image shows the Late 2009 model, which has the same enclosure and ports." },
+		{ "part": "power-port", "face": "back", "x": 23.1, "y": 37.6, "width": 5.3, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 38.1, "y": 38.1, "width": 13.7, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 54.9, "y": 38.1, "width": 8.4, "height": 10.1, "label": "FireWire 800", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 71.5, "y": 38.1, "width": 11.8, "height": 10.1, "label": "Mini-DVI", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "port", "face": "back", "x": 88.3, "y": 38.1, "width": 9.0, "height": 6.2, "label": "Mini DisplayPort", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 101.3, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 111.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.7, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.5, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 141.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "audio-port", "face": "back", "x": 129.5, "y": 17.7, "width": 5.0, "height": 5.0, "label": "Audio line in", "source": "apple-mini-2009-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 142.4, "y": 17.7, "width": 5.0, "height": 5.0, "source": "apple-mini-2009-image", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -498,15 +702,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum and polycarbonate enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#B4B5B9",
+				"highlight": "#DADBDE",
+				"shadow": "#A5A6AA",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
-	"notes": "Configure-to-order processor: 2.26GHz Intel Core 2 Duo. Graphics: NVIDIA GeForce 9400M."
+	"wikipedia": {
+		"text": "The Mac Mini (stylized as Mac mini) is a small-form-factor desktop computer developed and marketed by Apple. It is one of the company's three current Mac desktop computers, positioned as the entry-level consumer product, below the professional Mac Studio. From its launch, the device has been sold without a display, keyboard, or mouse, and was originally marketed with the slogan \"BYODKM\" (Bring Your Own Display, Keyboard, and Mouse). This strategic pitch targeted current owners of Windows desktop computers; by leveraging peripherals users likely already owned, the computer offered a cost-effective way to switch to a Mac.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Mini",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390912206"
+	},
+	"notes": "Configure-to-order processor: 2.26GHz Intel Core 2 Duo. Graphics: NVIDIA GeForce 9400M.",
+	"predecessor": "mac-mini-mid-2007"
 }

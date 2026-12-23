@@ -13,6 +13,12 @@
 		}
 	],
 	"sources": {
+		"apple-t2": {
+			"title": "Mac computers with the Apple T2 Security Chip",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103265",
+			"checked": "2026-12-23"
+		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
@@ -65,16 +71,38 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-19"
+			"checked": "2026-12-23"
 		},
 		"everymac-benchmarks": {
 			"title": "Mac Pro \"Eight Core\" 3.5 (2019) Specs",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-eight-core-3.5-xeon-w-silver-tower-workstation-2019-specs.html",
 			"checked": "2026-12-21"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-23"
+		},
+		"apple-mac-pro-2019-io": {
+			"title": "Mac Pro (2019) overview: straight-on picture of the back (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200302234400/https://www.apple.com/v/mac-pro/f/images/overview/connections_tiles_modular__29mxokah9jme_large_2x.jpg",
+			"checked": "2026-12-23"
+		},
+		"apple-mac-pro-2019-top": {
+			"title": "Mac Pro (2019) overview: picture of the ports on top (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20200302234400/https://www.apple.com/v/mac-pro/f/images/overview/connections_tiles_top_ports__vb0u9kgbb7ma_large_2x.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
+		{
+			"symbol": "macpro.gen3",
+			"text": "A new stainless steel tower that can be expanded again"
+		},
 		{
 			"symbol": "cpu",
 			"text": "Intel Xeon W processors with up to 28 cores"
@@ -85,18 +113,27 @@
 		},
 		{
 			"symbol": "rectangle.connected.to.line.below",
-			"text": "Eight PCI Express slots, twice the previous Mac Pro tower"
+			"text": "Eight PCI Express slots"
 		},
 		{
 			"symbol": "sparkles",
-			"text": "Apple Afterburner accelerator card for ProRes RAW"
+			"text": "Afterburner accelerator card for ProRes video"
 		},
 		{
-			"symbol": "cube",
-			"text": "A stainless-steel frame with a lift-off aluminium housing"
+			"symbol": "dollarsign.circle",
+			"text": "A much higher starting price of A$9,999"
 		}
 	],
 	"specs": {
+		"coProcessor": {
+			"value": "t2",
+			"evidence": [
+				{
+					"source": "apple-t2",
+					"quote": "Mac Pro introduced in 2019"
+				}
+			]
+		},
 		"announced": {
 			"value": "2019-06-04",
 			"note": "Australian date.",
@@ -162,21 +199,22 @@
 			]
 		},
 		"width": {
-			"value": 450,
-			"note": "Apple's page gives the 45 cm side as the width. The Mac Pro (2023) page gives it as the depth.",
-			"evidence": [
-				{
-					"source": "apple-specs",
-					"quote": "Width: 17.7 inches (45.0 cm)"
-				}
-			]
-		},
-		"depth": {
 			"value": 218,
+			"note": "Apple's page swaps width and depth. This follows the Mac Pro (2023), which has the same enclosure.",
 			"evidence": [
 				{
 					"source": "apple-specs",
 					"quote": "Depth: 8.58 inches (21.8 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 450,
+			"note": "Apple's page calls this side the width.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 17.7 inches (45.0 cm)"
 				}
 			]
 		},
@@ -210,11 +248,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Apple has never put Touch ID in a Mac Pro or its keyboard in the box before the Mac Pro (2023), which comes with the Magic Keyboard with Touch ID. Adon's rule: a feature carries to every later device in its line.",
+			"note": "The keyboard Apple includes has no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Magic Keyboard with Numeric Keypad (silver and black)"
 				}
 			]
 		},
@@ -240,31 +278,31 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs a Mac with Apple silicon, and this one has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Mac Pro has Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists Wi-Fi and Bluetooth, and no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac Pro (2023) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack with headset support"
 				}
 			]
 		},
@@ -333,22 +371,22 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 1225,
+			"value": 1223,
 			"note": "For the standard 8-core.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 47, \"score\": 1225, \"multicore_score\": 7666"
+					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 45, \"score\": 1223, \"multicore_score\": 7645"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 7666,
+			"value": 7645,
 			"note": "For the standard 8-core.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 47, \"score\": 1225, \"multicore_score\": 7666"
+					"quote": "\"name\": \"Mac Pro (Late 2019)\", \"description\": \"Intel Xeon W-3223 @ 3.5 GHz (8 cores)\", \"samples\": 45, \"score\": 1223, \"multicore_score\": 7645"
 				}
 			]
 		},
@@ -445,6 +483,10 @@
 				{
 					"source": "apple-specs",
 					"quote": "Support for up to six 4K displays, two 5K displays, or two Pro Display XDRs"
+				},
+				{
+					"source": "apple-announcement",
+					"quote": "Pro Display XDR features a massive 32-inch Retina 6K display"
 				}
 			]
 		},
@@ -579,6 +621,16 @@
 					"quote": "A1991"
 				}
 			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple's tech specs list no optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Eight PCI Express expansion slots"
+				}
+			]
 		}
 	},
 	"screens": [],
@@ -648,6 +700,18 @@
 						{
 							"source": "apple-specs",
 							"quote": "Two 4TB modules"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "2TB SSD"
+						},
+						{
+							"source": "apple-specs",
+							"quote": "Configure up to 8TB of SSD storage"
 						}
 					]
 				},
@@ -665,9 +729,68 @@
 							"quote": "A$9999"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "2666MHz DDR4 ECC",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8-core processor operates memory at 2666MHz."
+						},
+						{
+							"source": "apple-specs",
+							"quote": "of DDR4 ECC memory"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"AMD Radeon Pro 580X"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "AMD Radeon Pro 580X"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "8GB of GDDR5 memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "8GB of GDDR5 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 68.3, "y": 203.1, "width": 5, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true, "note": "Measured on Apple’s straight-on picture of the end with the ports, scaled by the published 21.8 cm across it and measured down from the top of the handles. Ports on add-in graphics modules are left out." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 84.5, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 100.7, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 121.2, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 141.6, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 446.7, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 462.4, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 108.8, "y": 453.9, "width": 38, "height": 28, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "status-light", "face": "back", "x": 72.1, "y": 454.5, "width": 3, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
+		{ "part": "status-light", "face": "top", "x": 75.1, "y": 349.9, "width": 3, "height": 3, "source": "apple-mac-pro-2019-top", "estimated": true, "note": "Measured on Apple’s straight-on picture of the top, scaled by the published 21.8 cm across it. The end with the buttons is the front, shown at the bottom." },
+		{ "part": "power-button", "face": "top", "x": 109, "y": 349.9, "width": 15, "height": 15, "source": "apple-mac-pro-2019-top", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "top", "x": 142.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "top", "x": 157.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -689,5 +812,10 @@
 			]
 		}
 	],
+	"wikipedia": {
+		"text": "The Mac Pro is a discontinued series of workstation computer and servers made by Apple from 2006 to 2026. The Mac Pro served as the high-end personal computer in Apple's lineup. Introduced in August 2006, the Mac Pro is the successor of the Power Mac line, using Intel Xeon rather than PowerPC processors. It shipped in a tower case carried over from the Power Mac G5. Updates added faster processors, memory, and graphics, alongside changed I/O and built-to-order options. In 2013, Apple released a significant revision to the Mac Pro, housing the computer components in a smaller, cylindrical design that eschewed internal expansion. Limitations of the cylindrical design prevented Apple from upgrading the cylindrical Mac Pro with more powerful hardware. The 2019 Mac Pro returned to a tower form factor reminiscent of the first-generation model.",
+		"url": "https://en.wikipedia.org/wiki/Mac_Pro",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390671352"
+	},
 	"notes": "Configure-to-order processors: 3.3GHz 12-core, 3.2GHz 16-core, 2.7GHz 24-core and 2.5GHz 28-core Intel Xeon W. Graphics: two MPX Modules with up to four GPUs, from the standard Radeon Pro 580X."
 }

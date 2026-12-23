@@ -59,24 +59,30 @@
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "ear",
-			"text": "Open-ear design with a brand-new fit"
+			"symbol": "airpods.gen4",
+			"text": "A redesigned open-ear fit"
+		},
+		{
+			"symbol": "cable.connector",
+			"text": "The charging case moves to USB-C"
 		},
 		{
 			"symbol": "cpu",
-			"text": "H2 chip for Voice Isolation and Siri Interactions"
+			"text": "H2 chip, with Voice Isolation for clearer calls"
 		},
 		{
 			"symbol": "drop",
 			"text": "IP54 dust, sweat and water resistance"
-		},
-		{
-			"symbol": "bolt",
-			"text": "Charging case now uses USB-C"
 		}
 	],
 	"specs": {
@@ -413,12 +419,12 @@
 			]
 		},
 		"findMyNetwork": {
-			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
+			"value": false,
+			"note": "Apple's list of AirPods that work with the Find My network leaves this model out. The Find My app only shows where it was last connected.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},
@@ -498,11 +504,11 @@
 				},
 				"chargingCaseLanyardLoop": {
 					"value": false,
-					"note": "Only the AirPods Pro cases have a lanyard loop.",
+					"note": "Apple names a lanyard loop only on AirPods Pro cases, and not in its description of this case.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "Charging Case (USB‑C)"
 						}
 					]
 				},

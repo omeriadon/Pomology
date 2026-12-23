@@ -1,0 +1,69 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "iphone-leather-wallet-with-magsafe-find-my",
+	"type": "magsafe",
+	"name": "iPhone Leather Wallet with MagSafe (2021)",
+	"summary": "The leather MagSafe wallet with Find My support. The photo shows midnight.",
+	"sources": {
+		"apple-news-21": {
+			"title": "Apple introduces iPhone 13 and iPhone 13 mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "iPhone Leather Wallet with MagSafe — Midnight (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20211023024355/https://www.apple.com/au/shop/product/MM0Y3FE/A/iphone-leather-wallet-with-magsafe-midnight",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2021-09-15",
+			"evidence": [
+				{
+					"source": "apple-news-21",
+					"quote": "15 September 2021"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2021-09-15",
+			"note": "The day orders opened, in Australia.",
+			"evidence": [
+				{
+					"source": "apple-news-21",
+					"quote": "that are available to order today."
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 95
+			},
+			"note": "Price on Apple's Australian store in October 2021, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "iPhone Leather Wallet with MagSafe — Midnight A$95.00"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "MagSafe",
+			"evidence": [
+				{
+					"source": "apple-news-21",
+					"quote": "The new iPhone Leather Wallet with MagSafe supports Find My"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/MagSafe/iPhone Leather Wallet with MagSafe (2021)/Product"
+		}
+	]
+}

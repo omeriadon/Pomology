@@ -17,7 +17,102 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/apple-tv/specs/apple-tv-2nd-generation-black-specs.html",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 4 Specs",
+			"publisher": "EveryMac",
+			"url": "https://www.everymac.com/systems/apple/iphone/specs/apple-iphone-4-specs.html",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a4": {
+			"title": "Apple A4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A4",
+			"checked": "2026-12-23"
+		},
+		"wiki-apple-a17": {
+			"title": "Apple A17",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_A17",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": 1.0,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "1.0 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 1.0 GHz*"
+				}
+			]
+		},
+		"process": {
+			"value": "45 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "45 nm"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 3.2,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "3.2 GB/s"
+				}
+			]
+		},
+		"gpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-apple-a4",
+					"quote": "single-core PowerVR SGX535"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Single-core"
+				}
+			]
+		},
+		"cpuLayout": {
+			"value": "1 performance",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Single-core"
+				}
+			]
+		},
+		"rayTracing": {
+			"value": false,
+			"note": "Hardware-accelerated ray tracing first arrived with the A17 Pro, so this chip has none.",
+			"evidence": [
+				{
+					"source": "wiki-apple-a17",
+					"quote": "with added hardware accelerated ray tracing"
+				}
+			]
+		}
+	}
 }

@@ -1,0 +1,80 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-usb-c-to-lightning-cable-1m-2019",
+	"type": "charger",
+	"name": "USB-C to Lightning Cable (1 m, A2561)",
+	"summary": "A revised one-metre USB-C to Lightning cable.",
+	"sources": {
+		"apple-store": {
+			"title": "USB-C to Lightning Cable (1m)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/muq93fe/a/usb-c-to-lightning-cable-1m",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "USB-C to Lightning Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/USB-C%20to%20Lightning%20Cable%20%281m%29-4.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "USB-C to Lightning Cable (1m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20211019101154/https://www.apple.com/au/shop/product/MM0A3FE/A/usb-c-to-lightning-cable-1m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Looked for news of this revised model and Apple's support page; neither gives a day."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in October 2021, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB-C to Lightning Cable (1m) A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2561"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2561\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C to Lightning",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C to Lightning"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/USB-C to Lightning Cable (1 m, A2561)/Product"
+		}
+	]
+}

@@ -54,31 +54,53 @@
 			"url": "https://everymac.com/systems/apple/macbook/macbook-unibody-faq/macbook-unibody-battery-life.html",
 			"checked": "2026-12-22"
 		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
-			"checked": "2026-12-22"
-		},
 		"notebookcheck-mb-al": {
 			"title": "Review Apple MacBook Aluminum 2 0 GHz Unibody 13 9400M P7350",
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Aluminum-2-0-GHz-Unibody-13-9400M-P7350.16177.0.html",
 			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"appledb-device": {
+			"title": "MacBook (13-inch, Aluminium, Late 2008) (device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBook5%2C1.json",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook (13-inch, Aluminium, Late 2008) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook/specs/macbook-core-2-duo-2.0-aluminum-13-late-2008-unibody-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-macbook-aluminium-side-image": {
+			"title": "Apple image of the aluminium MacBook’s port side (2008)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20081215213307/http://images.apple.com/macbook/images/features-portdiagram20081014.jpg",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "paintpalette",
-			"text": "Aluminium unibody"
+			"symbol": "laptopcomputer",
+			"text": "A new aluminium unibody design"
 		},
 		{
 			"symbol": "display",
-			"text": "LED-backlit display and Mini DisplayPort"
+			"text": "LED-backlit display"
 		},
 		{
 			"symbol": "cpu",
-			"text": "NVIDIA GeForce 9400M graphics"
+			"text": "Much faster NVIDIA GeForce 9400M graphics"
+		},
+		{
+			"symbol": "rectangle.and.hand.point.up.left",
+			"text": "A glass trackpad area with a backlit keyboard option"
 		}
 	],
 	"specs": {
@@ -102,10 +124,11 @@
 			]
 		},
 		"discontinued": {
-			"value": "2009-06-08",
+			"value": "2009-06-09",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 8 June 2009.",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "2009-06-08"
 				}
 			]
@@ -186,30 +209,31 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s tech specs list no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Multi-Touch trackpad for precise cursor control; supports two-finger scrolling, pinch, rotate, three-finger swipe, four-finger swipe, tap,"
 				}
 			]
 		},
 		"backlitKeyboard": {
-			"value": true,
+			"value": false,
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Mercury-free LED-backlit display"
+					"quote": "Built-in full-size keyboard with 78 (U.S.) or 79 (ISO) keys"
 				}
-			]
+			],
+			"note": "The base 2.0GHz model’s keyboard. The 2.4GHz model has an illuminated keyboard."
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists this trackpad, with no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Multi-Touch trackpad for precise cursor control; supports two-finger scrolling, pinch, rotate, three-finger swipe, four-finger swipe, tap,"
 				}
 			]
 		},
@@ -253,51 +277,141 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 236,
+			"note": "Base configuration. 2.4GHz: 265.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 236"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 382,
+			"note": "Base configuration. 2.4GHz: 414.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 382"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 270,
+			"note": "Base configuration. 2.4GHz: 312.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 270"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 469,
+			"note": "Base configuration. 2.4GHz: 544.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 469"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1338,
+			"note": "Base configuration. 2.4GHz: 1522.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 1338"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2190,
+			"note": "Base configuration. 2.4GHz: 2515.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 2190"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1196,
+			"note": "Base configuration. 2.4GHz: 1408.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 1196"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 2050,
+			"note": "Base configuration. 2.4GHz: 2443.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 2050"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2804,
+			"note": "Base configuration. 2.4GHz: 3276.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 2804"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in AirPort Extreme Wi-Fi wireless networking"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists the headphone output with no high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Combined optical digital input/analog line in (minijack)"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "No Intel MacBook has it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
@@ -454,6 +568,24 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "8x slot-loading SuperDrive"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini DisplayPort",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini DisplayPort"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [
 				"Gigabit Ethernet"
@@ -467,11 +599,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.5",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version Apple’s tech specs list with this Mac.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X v10.5 Leopard"
 				}
 			]
 		},
@@ -585,11 +717,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists this display with no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal) LED-backlit glossy widescreen display with support for millions of colors"
 						}
 					]
 				},
@@ -620,28 +752,12 @@
 					]
 				},
 				"megapixels": {
-					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
-					"evidence": [
-						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
-						}
-					]
+					"value": null,
+					"note": "Apple gives no resolution for this model’s iSight camera, and the Wikipedia tables found cover the polycarbonate MacBooks only."
 				},
 				"cameraVideo": {
-					"value": "480p",
-					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
-					"evidence": [
-						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight camera"
-						}
-					]
+					"value": null,
+					"note": "Apple and EveryMac give no video resolution for this model’s iSight camera."
 				}
 			}
 		}
@@ -673,6 +789,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1066MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1066MHz DDR3 SDRAM"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						160
@@ -693,6 +818,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Optional 250GB or 320GB 5400-rpm hard drive or 128GB solid-state drive4"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of DDR3 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
 						}
 					]
 				},
@@ -755,6 +911,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1066MHz DDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1066MHz DDR3 SDRAM"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						250
@@ -774,6 +939,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Optional 250GB or 320GB 5400-rpm hard drive or 128GB solid-state drive4"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "hard disk drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"NVIDIA GeForce 9400M"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of DDR3 SDRAM shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "NVIDIA GeForce 9400M graphics processor with 256MB of DDR3 SDRAM shared with main memory"
 						}
 					]
 				},
@@ -811,6 +1007,15 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "magsafe-port", "face": "left", "y": 19.9, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth." },
+		{ "part": "ethernet-port", "face": "left", "y": 37.1, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 54.5, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 71.9, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
+		{ "part": "port", "face": "left", "y": 86.7, "height": 8, "label": "Mini DisplayPort", "source": "apple-macbook-aluminium-side-image", "estimated": true },
+		{ "part": "audio-port", "face": "left", "y": 102.7, "height": 4.5, "label": "Audio in", "source": "apple-macbook-aluminium-side-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 116.0, "height": 4.5, "source": "apple-macbook-aluminium-side-image", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -819,16 +1024,28 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
+					"source": "appledb-device",
 					"quote": "Silver"
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum and glass enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#E4E5E7",
+				"highlight": "#EEEFF0",
+				"shadow": "#CACBCC",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The MacBook is a line of Mac laptops sold by Apple between May 2006 and February 2012. It replaced the iBook series of notebooks as a part of Apple's transition from PowerPC to Intel processors. Positioned as the low end of the MacBook family, below the premium ultra-portable MacBook Air and the performance-oriented MacBook Pro, the MacBook was aimed at the consumer and education markets. It became the best-selling Mac in Apple's history. For five months in 2008, it was the best-selling laptop of any brand in US retail stores.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_(2006–2012)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1391485820"
+	},
 	"predecessor": "macbook-13-inch-early-2008",
 	"images": [
 		{

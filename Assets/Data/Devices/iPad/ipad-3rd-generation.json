@@ -17,6 +17,12 @@
 		}
 	],
 	"sources": {
+		"apple-au-apple-tv-2012": {
+			"title": "Apple Brings 1080p High Definition to New Apple TV",
+			"publisher": "Apple",
+			"url": "https://apple.com/au/newsroom/2012/03/07Apple-Brings-1080p-High-Definition-to-New-Apple-TV",
+			"checked": "2026-12-23"
+		},
 		"apple-guidelines-2015": {
 			"title": "Case Design Guidelines for Apple Devices, 10 September 2015 (from Apple)",
 			"publisher": "Internet Archive",
@@ -112,12 +118,25 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_ipad_3_wi_fi-4621.php",
 			"checked": "2026-12-22"
+		},
+		"apple-n1": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-23"
+		},
+		"apple-features-2012": {
+			"title": "Apple - iPad - Features (archived 2012)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20120701000000/http://www.apple.com/ipad/features/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "sparkles",
-			"text": "Retina display, with 2048 by 1536 pixels at 264 ppi"
+			"text": "The first Retina display on iPad, with 2048 by 1536 pixels",
+			"breakthrough": true
 		},
 		{
 			"symbol": "cpu",
@@ -125,7 +144,7 @@
 		},
 		{
 			"symbol": "camera",
-			"text": "5MP iSight camera with 1080p video, up from 720p"
+			"text": "5MP iSight camera with 1080p video"
 		},
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
@@ -134,12 +153,16 @@
 	],
 	"specs": {
 		"announced": {
-			"value": "2012-03-07",
-			"note": "US date. Apple's Australian announcement for this model is no longer online.",
+			"value": "2012-03-08",
+			"note": "It was 7 March 2012 in the US, which is 8 March in Australia.",
 			"evidence": [
 				{
 					"source": "wikipedia-list",
 					"quote": "March 7, 2012"
+				},
+				{
+					"source": "apple-au-apple-tv-2012",
+					"quote": "SYDNEY, Australia - 8 March, 2012"
 				}
 			]
 		},
@@ -154,8 +177,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2012-10-23",
-			"note": "US date, when iPad (4th generation) was announced.",
+			"value": "2012-10-24",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 23 October 2012.",
 			"evidence": [
 				{
 					"source": "wikipedia-list",
@@ -350,13 +373,13 @@
 		},
 		"wirelessChip": {
 			"value": "none",
-			"note": "Apple's wireless chips began with N1 in September 2025, after this iPad.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-n1",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
 				}
-			]
+			],
+			"note": "N1 arrived in September 2025, after this iPad."
 		},
 		"appleIntelligence": {
 			"value": false,
@@ -412,33 +435,33 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer"
 				}
-			]
+			],
+			"note": "Apple's Sensors list doesn't include a LiDAR Scanner."
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Video recording, HD (1080p) up to 30 frames per second with audio"
 				}
-			]
+			],
+			"note": "Apple's list of video features doesn't include ProRes."
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "The front camera sits on the short edge. The landscape camera arrived with iPad (10th gen).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "FaceTime camera with VGA-quality photos and video at up to 30 frames per second"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"speakers": {
 			"value": "Built-In Speaker",
@@ -548,13 +571,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -610,13 +633,13 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "iPad (7th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "30-pin dock connector port"
 				}
-			]
+			],
+			"note": "Apple's list of connectors has no Smart Connector."
 		},
 		"keyboards": {
 			"value": [],
@@ -686,6 +709,71 @@
 					"quote": "A1403 on the iPad (3rd generation) Wi-Fi + Cellular (VZ)"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Gyroscope"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			],
+			"note": "Apple's Sensors list doesn't include a barometer."
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5-mm stereo headphone minijack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -703,7 +791,10 @@
 					]
 				},
 				"resolution": {
-					"value": [1536, 2048],
+					"value": [
+						1536,
+						2048
+					],
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -742,13 +833,13 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include an antireflective coating."
 				},
 				"displayName": {
 					"value": "Retina",
@@ -771,43 +862,43 @@
 				},
 				"trueTone": {
 					"value": false,
-					"note": "iPad (9th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include True Tone."
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad (10th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Home"
 						}
-					]
+					],
+					"note": "Apple lists a Home button among the external buttons."
 				},
 				"fullyLaminated": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include full lamination."
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
-					]
+					],
+					"note": "Apple's list of display features doesn't include nano-texture glass."
 				}
 			}
 		}
@@ -834,6 +925,66 @@
 							"quote": "5-megapixel iSight camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-features-2012",
+							"quote": "With an ƒ/2.4 aperture and a five-element lens"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-features-2012",
+							"quote": "With an ƒ/2.4 aperture and a five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Video stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Cameras, Photos, and Video Recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Video recording, HD (1080p) up to 30 frames per second with audio"
+						}
+					]
 				}
 			}
 		},
@@ -853,6 +1004,51 @@
 				"megapixels": {
 					"value": 0.3,
 					"note": "VGA is 640 by 480 pixels, about 0.3MP.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime camera with VGA-quality photos and video at up to 30 frames per second"
+						}
+					]
+				},
+				"aperture": {
+					"value": null,
+					"note": "Apple's tech specs give no aperture for this camera."
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime camera with VGA-quality photos and video at up to 30 frames per second"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "FaceTime camera with VGA-quality photos and video at up to 30 frames per second"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "480p",
 					"evidence": [
 						{
 							"source": "apple-specs",
@@ -915,5 +1111,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPad (3rd generation) (marketed as the new iPad, colloquially referred to as the iPad 3) is a tablet computer developed and marketed by Apple. It is the third device in the iPad line of tablets. It added a Retina display, the new Apple A5X chip with a quad-core graphics processor, a 5-megapixel camera, HD 1080p video recording, voice dictation, and support for LTE networks in North America. It shipped with iOS 5, which provides a platform for audio-visual media, including electronic books, periodicals, films, music, computer games, presentations and web browsing.",
+		"url": "https://en.wikipedia.org/wiki/IPad_(3rd_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389024112"
+	}
 }

@@ -1,0 +1,49 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2013-09-24",
+	"title": "iMac update",
+	"format": "release",
+	"date": {
+		"value": "2013-09-24",
+		"evidence": [
+			{
+				"source": "apple-updates-imac-2",
+				"quote": "24 September 2013"
+			}
+		]
+	},
+	"summary": "A press release updated iMac with fourth-generation Intel processors and faster flash storage.",
+	"devices": [
+		"imac-21-5-inch-late-2013",
+		"imac-27-inch-late-2013"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Faster iMac",
+			"description": "Quad-core Haswell processors, new graphics and 802.11ac Wi-Fi.",
+			"symbol": "desktopcomputer",
+			"evidence": [
+				{
+					"source": "apple-updates-imac",
+					"quote": "Apple® today updated iMac® with fourth generation Intel quad-core processors, new graphics, next generation Wi-Fi and faster PCIe"
+				}
+			]
+		}
+	],
+	"sources": {
+		"apple-updates-imac": {
+			"title": "Apple Updates iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/09/24Apple-Updates-iMac/",
+			"checked": "2026-12-22"
+		},
+		"apple-updates-imac-2": {
+			"title": "Apple Updates iMac",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2013/09/24Apple-Updates-iMac/",
+			"checked": "2026-12-22"
+		}
+	}
+}

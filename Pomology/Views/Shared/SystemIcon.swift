@@ -23,8 +23,8 @@ struct SystemIcon: View {
 	}
 
 	private var placeholder: some View {
-		// Apple draws iPhone and iPad icons as rounded squares, and Mac and Watch ones as circles.
-		let shape = system.platform == .iOS || system.platform == .iPadOS
+		// Apple draws iPhone, iPad and Apple TV icons as rounded squares, and Mac and Watch ones as circles.
+		let shape = [.iOS, .iPadOS, .tvOS].contains(system.platform)
 			? AnyShape(.rect(cornerRadius: size * 0.22, style: .continuous))
 			: AnyShape(.circle)
 		return shape

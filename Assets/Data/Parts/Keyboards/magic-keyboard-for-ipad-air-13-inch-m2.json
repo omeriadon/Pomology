@@ -36,11 +36,17 @@
 			"url": "https://www.apple.com/au/ipad/compare/",
 			"checked": "2026-12-13"
 		},
-		"appledb-keyboards": {
-			"title": "Device Selection (Keyboard)",
+		"wiki-magic-keyboard": {
+			"title": "Magic Keyboard for iPad",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Keyboard_for_iPad",
+			"checked": "2026-12-23"
+		},
+		"appledb-api": {
+			"title": "Magic Keyboard for iPad Air 13-inch (M3)",
 			"publisher": "AppleDB",
-			"url": "https://appledb.dev/device-selection/Keyboard.html",
-			"checked": "2026-12-15"
+			"url": "https://api.appledb.dev/device/Magic%20Keyboard%20for%20iPad%20Air%2013-inch%20%28M3%29.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -55,11 +61,11 @@
 		},
 		"trackpadHaptics": {
 			"value": false,
-			"note": "Apple names haptic feedback only for the Magic Keyboard for iPad Pro (M4).",
+			"note": "It has a trackpad without haptic feedback.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-magic-keyboard",
+					"quote": "without trackpad haptic feedback"
 				}
 			]
 		},
@@ -205,8 +211,8 @@
 			"note": "Only AppleDB lists it; Apple's pages don't give it.",
 			"evidence": [
 				{
-					"source": "appledb-keyboards",
-					"quote": "Magic Keyboard for iPad Air 13-inch (M3): A3340"
+					"source": "appledb-api",
+					"quote": "\"model\":[\"A3340\"]"
 				}
 			]
 		}

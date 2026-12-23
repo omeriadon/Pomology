@@ -17,12 +17,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for iPad19,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=iPad19,1",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24928690",
 			"publisher": "Geekbench",
@@ -33,12 +27,6 @@
 			"title": "Geekbench 5 result 24905626",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24905626",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for iPad19,1",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=iPad19,1",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -82,12 +70,6 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/108937",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-15"
 		},
 		"applewiki": {
 			"title": "iPad mini (A20 Pro)",
@@ -140,24 +122,32 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles.rectangle.stack",
-			"text": "8.5-inch OLED display, with peak brightness more than 2x the previous iPad mini"
+			"symbol": "display",
+			"text": "8.5-inch OLED display, more than twice as bright at its peak"
 		},
 		{
 			"symbol": "drop",
 			"text": "IP67 water and dust resistance"
 		},
 		{
+			"symbol": "ruler",
+			"text": "Thinner and lighter, at 5.4mm and 255g"
+		},
+		{
+			"symbol": "video",
+			"text": "Centre Stage camera moves to the landscape edge"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A20 Pro chip with 12GB of memory"
+		},
+		{
 			"symbol": "wifi",
-			"text": "N1 wireless chip adds Wi-Fi 7, Bluetooth 6 and Thread"
+			"text": "Apple's N1 chip adds Wi-Fi 7, and a faster C2 cellular modem"
 		},
 		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "C2 cellular modem, up to 50 per cent faster cellular data"
-		},
-		{
-			"symbol": "camera",
-			"text": "12MP Centre Stage camera moves to the landscape edge"
+			"symbol": "sun.max",
+			"text": "A nano-texture glass option"
 		}
 	],
 	"specs": {
@@ -830,6 +820,71 @@
 				}
 			],
 			"note": "From the drawing's PROFILE ALL FOUR CORNERS detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth® 6"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "USB‑C connector"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -914,11 +969,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -1038,6 +1092,65 @@
 							"quote": "12MP Wide camera, ƒ/1.8 aperture"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Wide camera, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo-mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1060,6 +1173,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "Landscape 12MP Center Stage camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.0",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.0 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps or 60 fps"
 						}
 					]
 				}
@@ -1125,7 +1288,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The eighth-gen iPad Mini, stylized and marketed as the iPad mini (A20 Pro), is a tablet computer in the iPad Mini line, part of the larger iPad line developed and marketed by Apple. It was announced on October 26, 2026, the same day its predecessor, the seventh-gen iPad Mini, was discontinued, and it was released on November 6, 2026.",
+		"text": "The eighth-generation iPad Mini, stylized and marketed as the iPad mini (A20 Pro), is a tablet computer in the iPad Mini line, part of the larger iPad line developed and marketed by Apple. It was announced on October 26, 2026, the same day its predecessor, the seventh-generation iPad Mini, was discontinued, and it was released on November 6, 2026.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Mini_(A20_Pro)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389796805"
 	}

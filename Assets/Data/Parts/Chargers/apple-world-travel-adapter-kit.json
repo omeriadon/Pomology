@@ -1,0 +1,66 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-world-travel-adapter-kit",
+	"type": "charger",
+	"name": "Apple World Travel Adapter Kit",
+	"summary": "A set of swappable plugs that fit Apple power adaptors for use overseas.",
+	"sources": {
+		"appledb": {
+			"title": "Apple World Travel Adapter Kit (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Apple%20World%20Travel%20Adapter%20Kit%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple World Travel Adapter Kit (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150719104134/http://www.apple.com:80/au/shop/product/MD837AM/A/apple-world-travel-adapter-kit",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "One news report says only that the first kit dates from the early 2000s."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 45
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple World Travel Adapter Kit A$45.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1560",
+				"A3528"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1560\",\"A3528\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Mains power",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "World Travel Adapter Kit"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple World Travel Adapter Kit/Product"
+		}
+	]
+}

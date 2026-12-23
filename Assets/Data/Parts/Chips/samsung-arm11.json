@@ -23,7 +23,56 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPhone+Teardown/599",
 			"checked": "2026-12-17"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 3G Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-3g-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
-	"specs": {}
+	"specs": {
+		"clockSpeed": {
+			"value": 0.412,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "412 MHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 412 MHz"
+				}
+			]
+		},
+		"process": {
+			"value": "90 nm",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "90 nm"
+				}
+			]
+		},
+		"cpuCores": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "ARM11"
+				},
+				{
+					"source": "wiki-silicon",
+					"quote": "Single-core"
+				}
+			]
+		}
+	}
 }

@@ -1,0 +1,123 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-20w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 20W USB-C Power Adapter",
+	"summary": "A small USB-C adaptor for fast charging iPhone and charging iPad. The model number is the Australian one.",
+	"sources": {
+		"apple-store": {
+			"title": "20W USB-C Power Adapter",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mwvt3x/a/20w-usb-c-power-adapter",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "20W USB-C Power Adapter (AUS) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/20W%20USB-C%20Power%20Adapter%20%28AUS%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Buy 20W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20240308213049/https://www.apple.com/au/shop/product/MWVT3X/A/20w-usb-c-power-adapter?fnode=6d715bcf690d45bc91550823c5a91c403851c6e6bf0ae1eece3a2c2c8a3e4aa0aaf20399a244829e205a7f3d692cb1b8a8ee109c9a1b2c79d82563c5fe22480a589aa5d1cde33220028b02673b1064132adadbdfdc1bd42e2c244e63faefd37f",
+			"checked": "2026-12-23"
+		},
+		"macrumors-20w": {
+			"title": "Apple now selling 20W USB-C power adapter",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2020/10/13/apple-selling-20w-usb-c-power-adapter/",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2020-10-13",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-20w",
+					"quote": "Apple Now Selling 20W USB-C Power Adapter for $19"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2020-10-13",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-20w",
+					"quote": "Apple Now Selling 20W USB-C Power Adapter for $19"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in March 2024, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "20W USB-C Power Adapter A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2247"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2247\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 20,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "20W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 20W USB-C Power Adapter/Product"
+		}
+	]
+}

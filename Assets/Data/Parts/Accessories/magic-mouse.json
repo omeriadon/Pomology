@@ -1,0 +1,132 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "magic-mouse",
+	"type": "accessory",
+	"name": "Magic Mouse",
+	"summary": "The first Magic Mouse, a wireless Multi-Touch mouse powered by two AA batteries.",
+	"sources": {
+		"wikipedia": {
+			"title": "Magic Mouse",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Magic_Mouse",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Magic Mouse (1st generation) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magic%20Mouse%20%281st%20generation%29.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Magic Mouse (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20150723030149/http://www.apple.com:80/au/shop/product/MB829/apple-magic-mouse",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2009-10-20",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2009-10-20\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2015-10-13",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Discontinued 1st gen: October 13, 2015"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 99
+			},
+			"note": "Price on Apple's Australian store in July 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Magic Mouse A$99.00"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 105,
+			"note": "With batteries.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1st gen: 0.23 lb (105 g; including batteries)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 21.6,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.16 cm × 5.71 cm × 11.35 cm"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 57.1,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.16 cm × 5.71 cm × 11.35 cm"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 113.5,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.16 cm × 5.71 cm × 11.35 cm"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1296"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1296\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Bluetooth",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "It connects wirelessly to a Mac computer via Bluetooth"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "AA Batteries",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "It is powered by two AA batteries"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Accessories/Magic Mouse/Product"
+		}
+	]
+}

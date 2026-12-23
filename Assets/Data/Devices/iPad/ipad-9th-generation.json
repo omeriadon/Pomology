@@ -89,12 +89,6 @@
 			"url": "https://everymac.com/systems/apple/ipad/specs/apple-ipad-10-2-inch-9th-gen-2021-a2602-wi-fi-only-specs.html",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"9to5mac-ram": {
 			"title": "How much RAM does my iPad have?",
 			"publisher": "9to5Mac",
@@ -146,24 +140,20 @@
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A13 Bionic chip with a Neural Engine"
-		},
-		{
 			"symbol": "video",
-			"text": "A 12MP Ultra Wide front camera with Centre Stage"
+			"text": "12MP Ultra Wide front camera with Centre Stage"
 		},
 		{
 			"symbol": "internaldrive",
 			"text": "Twice the storage, starting at 64GB"
 		},
 		{
-			"symbol": "display",
-			"text": "A 10.2-inch Retina display with True Tone"
+			"symbol": "sun.max",
+			"text": "True Tone display"
 		},
 		{
-			"symbol": "dollarsign.circle",
-			"text": "Starts at RRP A$499 in Australia"
+			"symbol": "cpu",
+			"text": "A13 Bionic chip"
 		}
 	],
 	"specs": {
@@ -187,7 +177,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2024-05-07",
+			"value": "2024-05-08",
+			"note": "The day Apple stopped selling it, in Australia. The source gives the US date, 7 May 2024.",
 			"evidence": [
 				{
 					"source": "everymac",
@@ -474,21 +465,19 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
@@ -615,13 +604,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -762,7 +751,22 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0, 15.61, 0.02, 11.44, 0.56, 6.92, 2.87, 2.87, 6.91, 0.55, 11.43, 0.02, 15.61, 0],
+			"value": [
+				0,
+				15.61,
+				0.02,
+				11.44,
+				0.56,
+				6.92,
+				2.87,
+				2.87,
+				6.91,
+				0.55,
+				11.43,
+				0.02,
+				15.61,
+				0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -770,6 +774,70 @@
 				}
 			],
 			"note": "From the drawing's PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. Its heights are measured from where the curve ends, so they're taken from 15.61 here. It says the profile applies to all four corners."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‐axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Headphone jack"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -809,11 +877,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -864,11 +931,10 @@
 				},
 				"cutout": {
 					"value": "Home Button",
-					"note": "iPad (10th gen) was the first in its line without a Home button, so earlier ones have one.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "Fingerprint identity sensor built into the Home button"
 						}
 					]
 				},
@@ -883,11 +949,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -954,6 +1019,65 @@
 							"quote": "8MP Wide camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Continuous autofocus video"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "720p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 720p at 120 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps and 30 fps"
+						}
+					]
 				}
 			}
 		},
@@ -976,6 +1100,61 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 122,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps, or 60 fps"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps, or 60 fps"
 						}
 					]
 				}
@@ -1039,5 +1218,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The ninth-generation iPad (also referred to as the iPad 10.2-inch) is a tablet computer developed and marketed by Apple as the successor to the eighth-generation iPad. It was announced on September 14, 2021, and released on September 24. The ninth-generation iPad was discontinued on May 7, 2024, with the announcement of the iPad Air (6th generation) and the iPad Pro (7th generation). It is the last iPad model to feature a home button, a Lightning port, and a standard 3.5 mm stereo headphone jack. The iPad (9th generation) was replaced with the 10th generation in October 2022 after the release of the iPhone 14.",
+		"url": "https://en.wikipedia.org/wiki/IPad_(9th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382944368"
+	}
 }

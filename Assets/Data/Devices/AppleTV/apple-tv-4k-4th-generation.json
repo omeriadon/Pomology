@@ -42,28 +42,38 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/buy-tv/apple-tv-4k",
 			"checked": "2026-12-18"
+		},
+		"apple-security": {
+			"title": "Apple security releases",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/100100",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "microphone",
-			"text": "Three far-field microphones for hands-free Siri"
+			"symbol": "mic",
+			"text": "Built-in microphones for hands-free Siri"
 		},
 		{
-			"symbol": "cpu",
-			"text": "A19 chip with a dedicated AV1 decoder"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 7, Bluetooth 6, Thread and Gigabit Ethernet"
+			"symbol": "dollarsign.circle",
+			"text": "A much higher price of A$449"
 		},
 		{
 			"symbol": "location.magnifyingglass",
-			"text": "Find My with Precision Finding on the remote"
+			"text": "Precision Finding for the remote in Find My"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A19 chip with AV1 decoding"
 		},
 		{
 			"symbol": "hifispeaker.2",
 			"text": "Four-speaker surround with HomePod mini 2"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 7"
 		}
 	],
 	"notes": "Apple sells one version: 128GB, with Wi-Fi 7, Gigabit Ethernet and Thread.",
@@ -93,6 +103,25 @@
 				{
 					"source": "apple-buy-tv",
 					"quote": "Apple TV 4K (4th generation) brings the best of TV"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "tvOS 27",
+			"note": "tvOS 27.2.1 came out the day it went on sale.",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27.2.1 Apple TV 4K 2nd generation and later 13 Nov 2026"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "tvOS 27",
+			"evidence": [
+				{
+					"source": "apple-security",
+					"quote": "tvOS 27 Apple TV 4K 2nd generation and later"
 				}
 			]
 		},
@@ -276,9 +305,36 @@
 	"screens": [],
 	"cameras": [],
 	"layout": [
-		{ "part": "power-port", "face": "back", "x": 22.38, "y": 14.57, "width": 15.4, "height": 7.4, "source": "apple-identify", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 46.62, "y": 13.64, "width": 13.2, "height": 11.2, "source": "apple-identify", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 69.46, "y": 14.57, "width": 15, "height": 5.5, "source": "apple-identify", "estimated": true }
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 22.38,
+			"y": 14.57,
+			"width": 15.4,
+			"height": 7.4,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 46.62,
+			"y": 13.64,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 69.46,
+			"y": 14.57,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -1,0 +1,832 @@
+{
+	"$schema": "../../../../Schemas/device.schema.json",
+	"kind": "device",
+	"id": "imac-21-5-inch-early-2013",
+	"category": "mac",
+	"name": "iMac (21.5-inch, Early 2013)",
+	"line": "imac",
+	"images": [
+		{
+			"finish": "Silver",
+			"asset": "Devices/Mac/iMac (21.5-inch, Early 2013)/Silver"
+		}
+	],
+	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
+		"apple-iphone-17": {
+			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+			"checked": "2026-12-13"
+		},
+		"apple-service": {
+			"title": "Getting service for your Apple product after its warranty has expired",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-22"
+		},
+		"everymac": {
+			"title": "iMac (21.5-inch, Early 2013) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i3-3.3-21-inch-aluminum-early-2013-education-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-intelligence-imac": {
+			"title": "Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-intelligence/",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-21-5-quick-start": {
+			"title": "iMac (21.5-inch, late 2015) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20201121091104/https://manuals.info.apple.com/MANUALS/1000/MA1728/en_US/imac-21-late2015-quickstart.pdf",
+			"checked": "2026-12-23"
+		}
+	},
+	"whatChanged": [
+		{
+			"symbol": "dollarsign.circle",
+			"text": "Cheaper model made only for education"
+		},
+		{
+			"symbol": "cpu",
+			"text": "Dual-core Core i3 instead of a quad-core processor"
+		},
+		{
+			"symbol": "memorychip",
+			"text": "4GB of memory and a 500GB hard drive as standard"
+		}
+	],
+	"specs": {
+		"announced": {
+			"value": "2013-03-05",
+			"note": "US date. Apple made no announcement.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Introduction Date: March 5, 2013"
+				}
+			]
+		},
+		"released": {
+			"value": "2013-03-05",
+			"note": "US date.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Introduction Date: March 5, 2013"
+				}
+			]
+		},
+		"discontinued": {
+			"value": "2014-06-18",
+			"note": "US date.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Discontinued Date: June 18, 2014"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iMac (21.5-inch, Early 2013)"
+				}
+			]
+		},
+		"launchPrice": {
+			"value": {
+				"USD": 1099
+			},
+			"note": "No Australian price is published. US education price.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Original Price (US): US$1099"
+				}
+			]
+		},
+		"formFactor": {
+			"value": "All-in-One",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "all aluminum design"
+				}
+			]
+		},
+		"height": {
+			"value": 450.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(45.0 cm, 52.8 cm, 17.5 cm)"
+				}
+			]
+		},
+		"width": {
+			"value": 528.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(45.0 cm, 52.8 cm, 17.5 cm)"
+				}
+			]
+		},
+		"depth": {
+			"value": 175.0,
+			"note": "Stand depth.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "(45.0 cm, 52.8 cm, 17.5 cm)"
+				}
+			]
+		},
+		"weight": {
+			"value": 5680,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Avg. Weight: 12.5 lbs. (5.68 kg)"
+				}
+			]
+		},
+		"frameMaterial": {
+			"value": "Aluminium",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "same all aluminum design"
+				}
+			]
+		},
+		"touchID": {
+			"value": false,
+			"note": "The keyboard has no Touch ID.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Apple keyboard with numeric keypad"
+				}
+			]
+		},
+		"microphones": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Microphone: 2 (Built-in)"
+				}
+			]
+		},
+		"chip": {
+			"value": "core-3rd-generation",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Dual Core 3.3 GHz Intel \"Core i3\" I3-3225"
+				}
+			]
+		},
+		"wirelessChip": {
+			"value": "none",
+			"note": "N1 arrived in September 2025, long after this Mac.",
+			"evidence": [
+				{
+					"source": "apple-iphone-17",
+					"quote": "The iPhone 17 line-up also introduces N1, a new Apple-designed wireless networking chip"
+				}
+			]
+		},
+		"fanless": {
+			"value": false,
+			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"evidence": [
+				{
+					"source": "owner",
+					"quote": "released on one device and ALL devices after"
+				}
+			]
+		},
+		"appleIntelligence": {
+			"value": false,
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
+			"evidence": [
+				{
+					"source": "apple-intelligence-imac",
+					"quote": "iMac (M1 and later)"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 619,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 6 (SC): 619"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1126,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 6 (MC): 1126"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 658,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 5 (SC): 658"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1427,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 5 (MC): 1427"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3064,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 4 (SC): 3064"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 5903,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 4 (MC): 5903"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 2708,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 2708"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 5911,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 3 (64): 5911"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 7588,
+			"note": "EveryMac's average for the base configuration.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Geekbench 2 (32): 7588"
+				}
+			]
+		},
+		"thread": {
+			"value": false,
+			"note": "The wireless list has no Thread.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "802.11n, and Bluetooth 4.0"
+				}
+			]
+		},
+		"highImpedanceHeadphones": {
+			"value": false,
+			"note": "No high-impedance headphone support is listed.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Single \"headphone/optical digital audio output (minijack).\""
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"note": "The camera has no Centre Stage.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+				}
+			]
+		},
+		"deskView": {
+			"value": false,
+			"note": "The camera has no Desk View.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+				}
+			]
+		},
+		"speakers": {
+			"value": "Stereo",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+				}
+			]
+		},
+		"usbSpeed": {
+			"value": 5,
+			"note": "USB 3.0.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "USB Ports: 4 (3.0)"
+				}
+			]
+		},
+		"wifi": {
+			"value": "Wi-Fi 4",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "802.11a/b/g/n"
+				}
+			]
+		},
+		"bluetooth": {
+			"value": 4.0,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Bluetooth: 4.0"
+				}
+			]
+		},
+		"externalDisplays": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "simultaneously support two external displays up to 2560x1600 via Thunderbolt"
+				}
+			]
+		},
+		"externalDisplayMax": {
+			"value": "2560 × 1600",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "simultaneously support two external displays up to 2560x1600 via Thunderbolt"
+				}
+			]
+		},
+		"thunderboltPorts": {
+			"value": 2,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"thunderboltVersion": {
+			"value": "Thunderbolt",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"usbCPorts": {
+			"value": 0,
+			"note": "The listed ports include no USB-C.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"usbAPorts": {
+			"value": 4,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"hdmi": {
+			"value": false,
+			"note": "The listed ports include no HDMI.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"sdCard": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "SDXC SD Card"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Single \"headphone/optical digital audio output (minijack).\""
+				}
+			]
+		},
+		"ethernet": {
+			"value": [
+				"Gigabit Ethernet"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "connectivity includes four USB 3.0 ports, dual Thunderbolt ports, Gigabit Ethernet"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "lacks an optical drive"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Thunderbolt",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "2 (Thunderbolt)"
+				}
+			]
+		},
+		"launchOS": {
+			"value": "macOS 10.8",
+			"note": "Shipped with OS X 10.8.2.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Pre-Installed MacOS: X 10.8.2"
+				}
+			]
+		},
+		"latestOS": {
+			"value": "macOS 10.15",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "Maximum MacOS: X 10.15"
+				}
+			]
+		},
+		"modelIdentifier": {
+			"value": "iMac13,1",
+			"note": "AppleDB lists iMac13,3 for this model; Apple's identify page doesn't list it.",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "iMac13,1"
+				}
+			]
+		},
+		"modelNumbers": {
+			"value": [
+				"A1418"
+			],
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "A1418"
+				}
+			]
+		}
+	},
+	"screens": [
+		{
+			"id": "main",
+			"name": "Display",
+			"specs": {
+				"screenSize": {
+					"value": 21.5,
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "21.5\" 1920x1080 LED-backlit 16:9 widescreen IPS display"
+						}
+					]
+				},
+				"resolution": {
+					"value": [
+						1920,
+						1080
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "1920x1080 LED-backlit"
+						}
+					]
+				},
+				"pixelDensity": {
+					"value": 102,
+					"note": "Calculated from the resolution and screen size.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "1920x1080 LED-backlit"
+						}
+					]
+				},
+				"refreshRate": {
+					"value": 60,
+					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"evidence": [
+						{
+							"source": "owner",
+							"quote": "released on one device and ALL devices after"
+						}
+					]
+				},
+				"brightnessTypical": {
+					"value": null,
+					"note": "Apple publishes no figure, and no measurement of this model was found."
+				},
+				"antireflective": {
+					"value": true,
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "anti-reflective coating"
+						}
+					]
+				},
+				"nanoTexture": {
+					"value": false,
+					"note": "Apple’s description of the display has no nano-texture option.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "21.5\" 1920x1080 LED-backlit 16:9 widescreen IPS display"
+						}
+					]
+				},
+				"cutout": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "The description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "21.5\" 1920x1080 LED-backlit 16:9 widescreen IPS display"
+						}
+					]
+				}
+			}
+		}
+	],
+	"cameras": [
+		{
+			"id": "front",
+			"name": "Front",
+			"specs": {
+				"cameraPosition": {
+					"value": "Front",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+						}
+					]
+				},
+				"megapixels": {
+					"value": null,
+					"note": "The source gives no camera resolution."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"note": "Apple’s name for its 720p cameras is FaceTime HD.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "built-in \"FaceTime HD\" webcam and stereo speakers"
+						}
+					]
+				}
+			}
+		}
+	],
+	"configurations": [
+		{
+			"id": "3-3ghz-dual-core-i3",
+			"name": "3.3GHz dual-core Intel Core i3",
+			"specs": {
+				"memory": {
+					"value": [
+						4
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "4 GB of 1600 MHz DDR3 SDRAM"
+						}
+					]
+				},
+				"memoryToOrder": {
+					"value": [
+						8,
+						16
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "can be upgraded at the time of purchase to 8 GB or 16 GB"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "1600MHz DDR3",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "1600 MHz DDR3 SDRAM"
+						}
+					]
+				},
+				"storageOptions": {
+					"value": [
+						500
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "500 GB (5400 RPM) hard drive"
+						}
+					]
+				},
+				"storageToOrder": {
+					"value": [],
+					"note": "A Fusion Drive was an option; no capacity is given.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Other storage options also were available, including the \"Fusion Drive\""
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "(5400 RPM) hard drive"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel HD Graphics 4000"
+					],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Intel HD Graphics 4000"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "512MB shared with main memory",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Standard VRAM: 512 MB"
+						}
+					]
+				},
+				"startingPrice": {
+					"value": {
+						"USD": 1099
+					},
+					"note": "US price; no Australian price is published.",
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Original Price (US): US$1099"
+						}
+					]
+				},
+				"powerAdapter": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Power: 1 Power Adapter: None"
+						}
+					]
+				},
+				"powerAdapterToOrder": {
+					"value": [],
+					"evidence": [
+						{
+							"source": "everymac",
+							"quote": "Power: 1 Power Adapter: None"
+						}
+					]
+				}
+			}
+		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the late 2015 21.5-inch iMac, which has the same body and row of ports, scaled by the published width." },
+		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 168.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 181.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 197.3, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
+		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
+	],
+	"finishes": [
+		{
+			"id": "silver",
+			"name": "Silver",
+			"frame": "Aluminium",
+			"back": "Aluminium",
+			"evidence": [
+				{
+					"source": "everymac",
+					"quote": "same all aluminum design"
+				}
+			],
+			"appearance": {
+				"colour": "#AFB0B4",
+				"highlight": "#BBBCC0",
+				"shadow": "#A7A8AC",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
+		}
+	],
+	"predecessor": "imac-21-5-inch-late-2012",
+	"notes": "Sold at first only to education customers."
+}

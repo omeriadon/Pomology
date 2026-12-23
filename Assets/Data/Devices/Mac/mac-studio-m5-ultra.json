@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,15",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,15",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24771901",
 			"publisher": "Geekbench",
@@ -29,12 +23,6 @@
 			"title": "Geekbench 5 result 24922929",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24922929",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,15",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,15",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -89,7 +77,7 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-16"
+			"checked": "2026-12-22"
 		},
 		"apple-buy-mac-studio": {
 			"title": "Buy Mac Studio",
@@ -108,28 +96,40 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-mac-studio-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"c-gpu-m5-ultra": {
+			"title": "Apple M5 Ultra GPU (80-core) specs",
+			"publisher": "c-gpu",
+			"url": "https://c-gpu.com/gpu/apple-m5-ultra-gpu",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Up to a 36-core CPU with 12 super cores, up to 1.3x faster multithreaded than M3 Ultra"
+			"text": "M5 Ultra, with up to a 36-core CPU"
 		},
 		{
 			"symbol": "sparkles",
-			"text": "Neural Accelerators in each GPU core, up to 4.3x the peak AI compute of M3 Ultra"
+			"text": "Up to 4.3x the peak AI compute of M3 Ultra"
 		},
 		{
 			"symbol": "memorychip",
-			"text": "1.2TB/s of memory bandwidth, 50 per cent higher than before"
+			"text": "1.2TB/s of memory bandwidth, 50 per cent higher"
 		},
 		{
-			"symbol": "cube",
-			"text": "Up to 1.8x faster graphics than the prior generation"
+			"symbol": "dollarsign.circle",
+			"text": "A much higher starting price of A$9,499"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 7 and Bluetooth 6, with the N1 wireless chip"
+			"text": "Wi-Fi 7"
 		}
 	],
 	"specs": {
@@ -191,7 +191,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 46.56, 0.02, 41.98, 0.08, 37.32, 0.22, 32.51, 0.62, 27.53, 1.5, 22.48, 3.1, 17.52, 5.55, 12.91, 8.86, 8.86, 12.91, 5.55, 17.52, 3.1, 22.48, 1.5, 27.53, 0.62, 32.51, 0.22, 37.32, 0.08, 41.98, 0.02, 46.56, 0.0],
+			"value": [
+				0.0,
+				46.56,
+				0.02,
+				41.98,
+				0.08,
+				37.32,
+				0.22,
+				32.51,
+				0.62,
+				27.53,
+				1.5,
+				22.48,
+				3.1,
+				17.52,
+				5.55,
+				12.91,
+				8.86,
+				8.86,
+				12.91,
+				5.55,
+				17.52,
+				3.1,
+				22.48,
+				1.5,
+				27.53,
+				0.62,
+				32.51,
+				0.22,
+				37.32,
+				0.08,
+				41.98,
+				0.02,
+				46.56,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -308,30 +343,30 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 3708,
-			"note": "For 30-core CPU. 36-core CPU: 3728.",
+			"value": 3707,
+			"note": "For 30-core CPU. 36-core CPU: 3727.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (30 CPU cores, 64 GPU cores)\", \"samples\": 377, \"score\": 3708, \"multicore_score\": 47087"
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (30 CPU cores, 64 GPU cores)\", \"samples\": 367, \"score\": 3707, \"multicore_score\": 47073"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (36 CPU cores, 80 GPU cores)\", \"samples\": 265, \"score\": 3728, \"multicore_score\": 51809"
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (36 CPU cores, 80 GPU cores)\", \"samples\": 260, \"score\": 3727, \"multicore_score\": 51805"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 47087,
-			"note": "For 30-core CPU. 36-core CPU: 51809.",
+			"value": 47073,
+			"note": "For 30-core CPU. 36-core CPU: 51805.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (30 CPU cores, 64 GPU cores)\", \"samples\": 377, \"score\": 3708, \"multicore_score\": 47087"
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (30 CPU cores, 64 GPU cores)\", \"samples\": 367, \"score\": 3707, \"multicore_score\": 47073"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (36 CPU cores, 80 GPU cores)\", \"samples\": 265, \"score\": 3728, \"multicore_score\": 51809"
+					"quote": "\"name\": \"Mac Studio (2026)\", \"description\": \"Apple M5 Ultra @ 4.6 GHz (36 CPU cores, 80 GPU cores)\", \"samples\": 260, \"score\": 3727, \"multicore_score\": 51805"
 				}
 			]
 		},
@@ -447,11 +482,15 @@
 		},
 		"hdmiMax": {
 			"value": "8K at 60 Hz or 4K at 240 Hz",
-			"note": "Adon confirmed the port is HDMI 2.1. The figure is what Apple lists for HDMI 2.1 on the M4 Mac mini and Mac Studio.",
+			"note": "Apple gives this for displays over any combination of Thunderbolt and HDMI ports.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "2.1"
+					"source": "apple-specs",
+					"quote": "Supports up to five external displays over any combination of Thunderbolt and HDMI ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Up to three displays: Two displays up to a native resolution of 8K at 60Hz or 5K at 120Hz or 4K at 240Hz, plus a third display with up to 5K at 60Hz over HDMI"
 				}
 			]
 		},
@@ -669,6 +708,31 @@
 							"quote": "Mac Studio with M5 Ultra starts at RRP A$9,499 inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "9600MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m5",
+							"quote": "M5: 12, 16, 24 or 32 GB Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB Ultra: 96, 256 or 512 GB (LPDDR5X, 9600 MT/s)"
+						},
+						{
+							"source": "c-gpu-m5-ultra",
+							"quote": "Memory type LPDDR5X-9600"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1TB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -688,11 +752,16 @@
 				},
 				"memoryToOrder": {
 					"value": [
+						96,
 						256,
 						512
 					],
 					"note": "Apple said 512GB would come in late October 2026.",
 					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "96GB unified memory"
+						},
 						{
 							"source": "apple-specs",
 							"quote": "256GB or 512GB (M5 Ultra with 36-core CPU and 80-core GPU)"
@@ -743,9 +812,52 @@
 							"quote": "A$11,449"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "9600MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m5",
+							"quote": "M5: 12, 16, 24 or 32 GB Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB Ultra: 96, 256 or 512 GB (LPDDR5X, 9600 MT/s)"
+						},
+						{
+							"source": "c-gpu-m5-ultra",
+							"quote": "Memory type LPDDR5X-9600"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "2TB, 4TB, 8TB or 16TB SSD"
+						}
+					],
+					"note": "Sold configure-to-order; every size Apple lists is SSD."
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "thunderbolt-port", "face": "front", "x": 33.49, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 197 mm × 197 mm × 95 mm enclosure and port arrangement as the M4 Max Mac Studio, whose Apple 3D model was measured. The Ultra's two front ports are Thunderbolt." },
+		{ "part": "thunderbolt-port", "face": "front", "x": 47.87, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "sd-card-slot", "face": "front", "x": 74.47, "y": 70.78, "width": 26, "height": 3, "source": "apple-3d-model", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 163.51, "y": 70.78, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 31.52, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 41.37, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 51.22, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 61.07, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 75.84, "y": 69.83, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 98.5, "y": 70.78, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 119.19, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 131.99, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 147.75, "y": 70.78, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 165.48, "y": 70.78, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 178.28, "y": 70.78, "width": 9, "height": 9, "source": "apple-3d-model", "estimated": true }
 	],
 	"finishes": [
 		{

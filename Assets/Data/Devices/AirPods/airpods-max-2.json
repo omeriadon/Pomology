@@ -63,12 +63,6 @@
 			"url": "https://support.apple.com/en-au/109525",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"macrumors-max2": {
 			"title": "AirPods Max 2 Now Available at Apple Stores",
 			"publisher": "MacRumors",
@@ -86,28 +80,30 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/AirPods",
 			"checked": "2026-12-22"
+		},
+		"apple-find-my": {
+			"title": "How to turn on Find My on your iPhone, iPad or Mac",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102648",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "ear",
-			"text": "Up to 1.5x more effective ANC than the previous gen"
+			"text": "Up to 1.5x more effective Active Noise Cancellation"
 		},
 		{
 			"symbol": "cpu",
-			"text": "H2 brings Adaptive Audio, Conversation Awareness, Voice Isolation and Live Translation"
-		},
-		{
-			"symbol": "dot.radiowaves.left.and.right",
-			"text": "Bluetooth 5.3, up from 5.0"
-		},
-		{
-			"symbol": "paintpalette",
-			"text": "New (RED) edition, silver with red accents"
+			"text": "H2 chip brings Adaptive Audio, Conversation Awareness and Live Translation"
 		},
 		{
 			"symbol": "mic",
 			"text": "Studio-quality audio recording"
+		},
+		{
+			"symbol": "paintpalette",
+			"text": "A new (RED) edition"
 		}
 	],
 	"specs": {
@@ -390,11 +386,11 @@
 		},
 		"skinDetectSensor": {
 			"value": true,
-			"note": "Apple's optical and position sensors detect when they're being worn.",
+			"note": "Apple calls it an optical sensor.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Optical sensor (each ear cup)"
 				}
 			]
 		},
@@ -410,11 +406,11 @@
 		},
 		"speechAccelerometer": {
 			"value": false,
-			"note": "Apple lists only optical, position and case-detect sensors on AirPods Max.",
+			"note": "Apple's list of sensors has no speech-detecting accelerometer.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Accelerometer (each ear cup)"
 				}
 			]
 		},
@@ -447,11 +443,10 @@
 		},
 		"findMyNetwork": {
 			"value": true,
-			"note": "Adon confirmed every AirPods model works with the Find My network.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "ok then fill it out"
+					"source": "apple-find-my",
+					"quote": "You can add these AirPods models to the Find My network: AirPods 3, AirPods 4 with Active Noise Cancellation (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro (all models) and AirPods Max."
 				}
 			]
 		},

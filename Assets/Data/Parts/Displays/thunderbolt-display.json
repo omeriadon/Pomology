@@ -24,6 +24,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2011/07/20Apple-Introduces-Worlds-First-Thunderbolt-Display/",
 			"checked": "2026-12-22"
+		},
+		"macrumors-shipping": {
+			"title": "Thunderbolt Displays Shipping to Customers",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2011/09/15/thunderbolt-displays-shipping-to-customers/",
+			"checked": "2026-12-22"
+		},
+		"apple-manual": {
+			"title": "Apple Thunderbolt Display Getting Started",
+			"publisher": "Apple",
+			"url": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma1594_thunderbolt_display_getting_started.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -37,8 +49,18 @@
 			]
 		},
 		"productReleased": {
-			"value": null,
-			"note": "Apple said within 60 days, with no day."
+			"value": "2011-09-15",
+			"note": "The US date orders began shipping.",
+			"evidence": [
+				{
+					"source": "macrumors-shipping",
+					"quote": "Thursday September 15, 2011"
+				},
+				{
+					"source": "macrumors-shipping",
+					"quote": "individuals have started receiving ship notices for their Thunderbolt Displays"
+				}
+			]
 		},
 		"productDiscontinued": {
 			"value": "2016-06-23",
@@ -160,11 +182,16 @@
 		},
 		"displayColourGamut": {
 			"value": null,
-			"note": "Apple published no colour gamut."
+			"note": "Apple published none. Third-party figures are colorimeter measurements that disagree."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Apple's page gives no refresh rate."
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-manual",
+					"quote": "2560 x 1440 @ 60 Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -252,6 +279,23 @@
 				{
 					"source": "apple-specs",
 					"quote": "Built-in FaceTime HD camera with microphone"
+				}
+			]
+		},
+		"displayStands": {
+			"value": [
+				"Built-in stand",
+				"VESA mount adapter"
+			],
+			"note": "The VESA mount adapter kit was sold separately.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth (with stand):"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "VESA Mount Adapter Kit"
 				}
 			]
 		}

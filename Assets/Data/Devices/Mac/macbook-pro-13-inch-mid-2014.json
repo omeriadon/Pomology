@@ -60,11 +60,47 @@
 			"url": "https://everymac.com/global-mac-prices/all-msrp-macbook-pro-prices-in-australia.html",
 			"checked": "2026-12-22"
 		},
-		"apple-mbp-2016": {
-			"title": "Apple unveils groundbreaking new MacBook Pro",
+		"apple-graphics": {
+			"title": "About integrated video on Intel-based Mac computers",
 			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
+			"url": "https://support.apple.com/kb/HT204349?locale=en_AU",
 			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "MacBook Pro (Retina, 13-inch, Mid 2014) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i5-2.6-13-mid-2014-retina-display-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-intelligence": {
+			"title": "How to get Apple Intelligence",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/121115",
+			"checked": "2026-12-22"
+		},
+		"apple-rmbp13-front-image": {
+			"title": "13-inch MacBook Pro with Retina display, front (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20130213155912/http://images.apple.com/macbook-pro/specs-retina/images/display_mbp_13_2x.jpg",
+			"checked": "2026-12-22"
+		},
+		"apple-mbp13-retina-quick-start": {
+			"title": "MacBook Pro (Retina, 13-inch, late 2013) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20190320164131/https://manuals.info.apple.com/MANUALS/1000/MA1663/en_US/macbook_pro_retina-13-inch-late-2013_qs.pdf",
+			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "MacBook Pro (Retina, 13-inch, Mid 2014)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/MacBookPro11,1-Mid-2014.json",
+			"checked": "2026-12-23"
+		},
+		"macworld-mbp13-mid-2014": {
+			"title": "13in Retina MacBook Pro review, 2.6GHz, 2014",
+			"publisher": "Macworld",
+			"url": "https://www.macworld.com/article/667265/retina-macbook-pro-review-13in-2-6ghz-2014.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -98,11 +134,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2015-03-09",
+			"value": "2015-03-10",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 9 March 2015.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2015-03-09"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2015-03-09\""
 				}
 			]
 		},
@@ -182,11 +219,11 @@
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the keyboard and trackpad has no Touch ID.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Keyboard and Trackpad"
 				}
 			]
 		},
@@ -201,11 +238,11 @@
 		},
 		"forceTouchTrackpad": {
 			"value": false,
-			"note": "Force Touch arrived in 2015. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the trackpad has no Force Touch.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Keyboard and Trackpad"
 				}
 			]
 		},
@@ -249,51 +286,141 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This Mac has an Intel processor, and only Macs with M1 or later have Apple Intelligence.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "Mac with M1 or later"
+				}
+			]
+		},
+		"geekbenchSingleCore": {
+			"value": 867,
+			"note": "Base configuration. 2.8GHz dual-core: 935.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (SC): 867"
+				}
+			]
+		},
+		"geekbenchMultiCore": {
+			"value": 1717,
+			"note": "Base configuration. 2.8GHz dual-core: 1842.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 6 (MC): 1717"
+				}
+			]
+		},
+		"geekbench5SingleCore": {
+			"value": 694,
+			"note": "Base configuration. 2.8GHz dual-core: 729.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (SC): 694"
+				}
+			]
+		},
+		"geekbench5MultiCore": {
+			"value": 1494,
+			"note": "Base configuration. 2.8GHz dual-core: 1547.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 5 (MC): 1494"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 3354,
+			"note": "Base configuration. 2.8GHz dual-core: 3553.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (SC): 3354"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 6451,
+			"note": "Base configuration. 2.8GHz dual-core: 6820.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 4 (MC): 6451"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 3127,
+			"note": "Base configuration. 2.8GHz dual-core: 3282.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 3127"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 6602,
+			"note": "Base configuration. 2.8GHz dual-core: 6916.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 3 (64): 6602"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 7621,
+			"note": "Base configuration. 2.8GHz dual-core: 8072.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "Geekbench 2 (32): 7621"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.0 wireless technology"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the audio has no support for high-impedance headphones.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Headphone port"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s camera description has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "720p FaceTime HD camera"
 				}
 			]
 		},
@@ -369,7 +496,7 @@
 			"evidence": [
 				{
 					"source": "apple-specs",
-					"quote": "Retina display: 13.3-inch (diagonal) LED-backlit display with IPS technology; 2560-by-1600 resolution at 227 pixels per inch with support for millions of colors"
+					"quote": "Dual display and video mirroring: Simultaneously supports full native resolution on the built-in display and up to 2560 by 1600 pixels on up to two external displays, both at millions of colors"
 				}
 			]
 		},
@@ -464,6 +591,16 @@
 				}
 			]
 		},
+		"opticalDrive": {
+			"value": "None",
+			"note": "Apple’s list of ports and drives has no built-in optical drive.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Two Thunderbolt 2 ports (up to 20 Gbps)"
+				}
+			]
+		},
 		"ethernet": {
 			"value": [],
 			"note": "Apple lists the ports and no Ethernet port.",
@@ -476,11 +613,11 @@
 		},
 		"launchOS": {
 			"value": "macOS 10.9",
-			"note": "The macOS release current when this Mac went on sale.",
+			"note": "The version it shipped with.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "everymac-specs",
+					"quote": "Pre-Installed MacOS: X 10.9.4"
 				}
 			]
 		},
@@ -572,12 +709,12 @@
 					]
 				},
 				"brightnessTypical": {
-					"value": 300,
-					"note": "Worked out from Apple’s 2016 figure: 500 nits, 67 per cent brighter than the Retina displays before.",
+					"value": 322,
+					"note": "Apple publishes no figure. Macworld measured this at full brightness.",
 					"evidence": [
 						{
-							"source": "apple-mbp-2016",
-							"quote": "is an amazing 67 per cent brighter than the previous generation"
+							"source": "macworld-mbp13-mid-2014",
+							"quote": "870:1 when set to full brightness of 322 cd/m^2"
 						}
 					]
 				},
@@ -593,11 +730,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple’s description of the display has no nano-texture option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "13.3-inch (diagonal)"
 						}
 					]
 				},
@@ -685,6 +822,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz DDR3L",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz DDR3L"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						128,
@@ -709,6 +855,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB flash storage."
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Flash Storage"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "flash storage"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Graphics"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Graphics"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using Intel Iris Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -771,6 +948,15 @@
 						}
 					]
 				},
+				"memoryType": {
+					"value": "1600MHz DDR3L",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1600MHz DDR3L"
+						}
+					]
+				},
 				"storageOptions": {
 					"value": [
 						512
@@ -790,6 +976,37 @@
 						{
 							"source": "apple-specs",
 							"quote": "Configurable to 1TB flash storage."
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Flash Storage"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "flash storage"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"Intel Iris Graphics"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Intel Iris Graphics"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "Shared with main memory",
+					"evidence": [
+						{
+							"source": "apple-graphics",
+							"quote": "Mac computers using Intel Iris Graphics as the primary GPU dynamically allocate memory depending on the task."
 						}
 					]
 				},
@@ -827,6 +1044,18 @@
 			}
 		}
 	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 157.0, "y": 104.72, "width": 286.47, "height": 179.04, "source": "apple-rmbp13-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
+		{ "part": "front-camera", "face": "front", "x": 157.0, "y": 8.4, "width": 2.6, "height": 2.6, "source": "apple-rmbp13-front-image", "estimated": true },
+		{ "part": "magsafe-port", "face": "left", "y": 22.8, "height": 16.3, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
+		{ "part": "thunderbolt-port", "face": "left", "y": 41.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "left", "y": 55.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "left", "y": 71.7, "height": 12.8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 87.5, "height": 4.7, "source": "apple-mbp13-retina-quick-start", "estimated": true },
+		{ "part": "usb-a-port", "face": "right", "y": 21.0, "height": 12.5, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
+		{ "part": "hdmi-port", "face": "right", "y": 40.6, "height": 14.5, "source": "apple-mbp13-retina-quick-start", "estimated": true },
+		{ "part": "sd-card-slot", "face": "right", "y": 67.2, "height": 26.4, "source": "apple-mbp13-retina-quick-start", "estimated": true }
+	],
 	"finishes": [
 		{
 			"id": "silver",
@@ -835,15 +1064,27 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
 					"source": "apple-specs",
 					"quote": "Highly recyclable aluminum enclosure"
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#EBECED",
+				"highlight": "#F9F9FA",
+				"shadow": "#8B8C90",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The Intel-based MacBook Pro is a discontinued line of notebook computers in the Mac series sold by Apple from 2006 to 2021. It was the higher-end model of the MacBook family, sitting above the low-end plastic MacBook and the ultra-portable MacBook Air, and was sold with 13-inch (330 mm) to 17-inch (430 mm) screens.",
+		"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388964381"
+	},
 	"predecessor": "macbook-pro-13-inch-late-2013"
 }

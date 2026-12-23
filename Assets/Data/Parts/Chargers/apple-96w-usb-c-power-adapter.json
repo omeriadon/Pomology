@@ -1,0 +1,117 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-96w-usb-c-power-adapter",
+	"type": "charger",
+	"name": "Apple 96W USB-C Power Adapter",
+	"summary": "The USB-C adaptor supplied with the 16-inch MacBook Pro from 2019.",
+	"sources": {
+		"appledb": {
+			"title": "96W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/96W%20USB-C%20Power%20Adapter.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "96W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20191219033941/https://www.apple.com/au/shop/product/MX0J2X/A/96w-usb-c-power-adapter",
+			"checked": "2026-12-23"
+		},
+		"macrumors-96w": {
+			"title": "16-inch MacBook Pro includes 96W USB-C power adapter in box",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2019/11/13/16-inch-macbook-pro-96w-usb-c-power-adapter/",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2019-11-13",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-96w",
+					"quote": "The new 96W USB-C Power Adapter is also sold separately on Apple.com"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "2019-11-13",
+			"note": "The date of the article, which gives the US date; no Australian date was found.",
+			"evidence": [
+				{
+					"source": "macrumors-96w",
+					"quote": "The new 96W USB-C Power Adapter is also sold separately on Apple.com"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 119
+			},
+			"note": "Price on Apple's Australian store in December 2019, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "96W USB-C Power Adapter A$119.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2166"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2166\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 96,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "96W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 96W USB-C Power Adapter/Product"
+		}
+	]
+}

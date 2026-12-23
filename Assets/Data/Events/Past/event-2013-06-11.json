@@ -1,0 +1,95 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2013-06-11",
+	"name": {
+		"value": "WWDC 2013",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"title": "WWDC 2013: iOS 7, OS X Mavericks and Mac Pro preview",
+	"format": "keynote",
+	"date": {
+		"value": "2013-06-11",
+		"note": "It was 10 June 2013 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-unveils-ios-7",
+				"quote": "June 10, 2013"
+			}
+		]
+	},
+	"summary": "Apple unveiled iOS 7 and OS X Mavericks, updated MacBook Air, previewed a new Mac Pro and announced iTunes Radio.",
+	"devices": [
+		"mac-pro-late-2013",
+		"macbook-air-11-inch-mid-2013",
+		"macbook-air-13-inch-mid-2013"
+	],
+	"systems": [
+		"ios-7",
+		"macos-10-9"
+	],
+	"highlights": [
+		{
+			"title": "iTunes Radio",
+			"description": "A free internet radio service built into iTunes and iOS.",
+			"symbol": "radio",
+			"evidence": [
+				{
+					"source": "apple-announces-itunes-radio",
+					"quote": "Apple® today announced iTunes Radio™, a free Internet radio service featuring over 200 stations and an incredible catalog of"
+				}
+			]
+		},
+		{
+			"title": "Mac Pro preview",
+			"description": "A first look at a radically redesigned cylindrical Mac Pro.",
+			"symbol": "macpro.gen2",
+			"evidence": [
+				{
+					"source": "apple-gives-sneak-peek-into-the-future-of-the-pr",
+					"quote": "Apple® today showed a sneak peek into the future of the pro desktop with a first look at the next generation Mac Pro®"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2013-06-11"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2013-06-11"
+	},
+	"watch": {
+		"podcasts": "https://podcasts.apple.com/us/podcast/wwdc13-keynote/id1473854035?i=1000756357292"
+	},
+	"sources": {
+		"apple-announces-itunes-radio": {
+			"title": "Apple Announces iTunes Radio",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/06/10Apple-Announces-iTunes-Radio/",
+			"checked": "2026-12-22"
+		},
+		"apple-gives-sneak-peek-into-the-future-of-the-pr": {
+			"title": "Apple Gives Sneak Peek Into the Future of the Pro Desktop",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/06/10Apple-Gives-Sneak-Peek-Into-the-Future-of-the-Pro-Desktop/",
+			"checked": "2026-12-22"
+		},
+		"apple-unveils-ios-7": {
+			"title": "Apple Unveils iOS 7",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2013/06/10Apple-Unveils-iOS-7/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "WWDC 2013: iOS 7, iTunes Radio, OS X Mavericks, MacBook Air (2013)",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/wwdc13/",
+			"checked": "2026-12-22"
+		}
+	}
+}

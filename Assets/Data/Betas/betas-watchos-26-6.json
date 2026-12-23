@@ -121,6 +121,18 @@
 					"source": "release",
 					"quote": "July 27, 2026"
 				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a MediaRemote flaw that let an app gain root privileges",
+					"symbol": "lock.shield",
+					"source": "apple-security-watchos-26-6"
+				},
+				{
+					"text": "Fixes a video encoder flaw that let an app run code with kernel privileges",
+					"symbol": "cpu",
+					"source": "apple-security-watchos-26-6"
+				}
 			]
 		},
 		{
@@ -140,6 +152,18 @@
 				{
 					"source": "security-releases",
 					"quote": "09 Nov 2026"
+				}
+			],
+			"changes": [
+				{
+					"text": "Fixes a Bluetooth flaw that let a device pair without user approval",
+					"symbol": "dot.radiowaves.left.and.right",
+					"source": "apple-security-watchos-26-6-1"
+				},
+				{
+					"text": "Fixes a flaw that let a nearby attacker corrupt memory over Bluetooth",
+					"symbol": "dot.radiowaves.left.and.right",
+					"source": "apple-security-watchos-26-6-1"
 				}
 			]
 		},
@@ -233,6 +257,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/100100",
 			"checked": "2026-12-22"
+		},
+		"apple-security-watchos-26-6-1": {
+			"title": "About the security content of watchOS 26.6.1",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/149723",
+			"checked": "2026-12-23"
+		},
+		"apple-security-watchos-26-6": {
+			"title": "About the security content of watchOS 26.6",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/128068",
+			"checked": "2026-12-23"
 		}
 	}
 }

@@ -76,12 +76,6 @@
 			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/ipados",
 			"checked": "2026-12-14"
 		},
-		"apple-ipados-26": {
-			"title": "iPad models compatible with iPadOS 26",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/guide/ipad/ipad213a25b2/26/ipados/26",
-			"checked": "2026-12-13"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -99,12 +93,6 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iPad13,8.json",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"applewiki-baseband": {
 			"title": "Baseband Device",
@@ -147,6 +135,12 @@
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2021/06/04/ifixit-m1-ipad-pro-teardown/",
 			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare iPad models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/ipad/compare/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -156,19 +150,23 @@
 		},
 		{
 			"symbol": "cpu",
-			"text": "M1 replaces A12Z, with an 8-core CPU and an 8-core GPU"
+			"text": "M1, the chip from the Mac"
 		},
 		{
 			"symbol": "antenna.radiowaves.left.and.right",
 			"text": "5G on cellular models"
 		},
 		{
+			"symbol": "video",
+			"text": "12MP Ultra Wide front camera with Centre Stage"
+		},
+		{
 			"symbol": "bolt.horizontal",
 			"text": "Thunderbolt / USB 4 port, up to 40Gbps"
 		},
 		{
-			"symbol": "camera",
-			"text": "12MP Ultra Wide front camera adds Centre Stage"
+			"symbol": "internaldrive",
+			"text": "A new 2TB model"
 		}
 	],
 	"specs": {
@@ -223,7 +221,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.04, 0.07, 11.76, 0.25, 10.5, 0.53, 9.25, 0.92, 8.02, 1.44, 6.84, 2.08, 5.72, 2.85, 4.68, 3.74, 3.74, 4.68, 2.85, 5.72, 2.08, 6.84, 1.44, 8.02, 0.92, 9.25, 0.53, 10.5, 0.25, 11.76, 0.07, 13.04, 0.0],
+			"value": [
+				0.0,
+				13.04,
+				0.07,
+				11.76,
+				0.25,
+				10.5,
+				0.53,
+				9.25,
+				0.92,
+				8.02,
+				1.44,
+				6.84,
+				2.08,
+				5.72,
+				2.85,
+				4.68,
+				3.74,
+				3.74,
+				4.68,
+				2.85,
+				5.72,
+				2.08,
+				6.84,
+				1.44,
+				8.02,
+				0.92,
+				9.25,
+				0.53,
+				10.5,
+				0.25,
+				11.76,
+				0.07,
+				13.04,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -522,23 +555,22 @@
 		},
 		"proRes": {
 			"value": false,
-			"note": "iPad Pro 12.9-inch (6th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
 		"landscapeFrontCamera": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "12MP Ultra Wide front camera"
 				}
-			]
+			],
+			"note": "Apple doesn't describe the front camera as on the landscape edge."
 		},
 		"centreStage": {
 			"value": true,
@@ -646,13 +678,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iPad Pro 11-inch (M5) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -836,6 +868,71 @@
 					"quote": "Volume up/down"
 				}
 			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Thunderbolt/USB 4"
+				}
+			],
+			"note": "Apple's list of ports and connectors has no headphone jack."
 		}
 	},
 	"screens": [
@@ -956,11 +1053,10 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iPad Pro 11-inch (M4) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
 				},
@@ -1047,6 +1143,66 @@
 							"quote": "Wide: 12MP, ƒ/1.8 aperture"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.8",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Wide: 12MP, ƒ/1.8 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five‑element lens (Wide and Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus with Focus Pixels (Wide)"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists this for the iPad without naming a rear camera. It's recorded here for the main Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo video support for 1080p at 120 fps or 240 fps"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps, or 60 fps (Wide)"
+						}
+					]
 				}
 			}
 		},
@@ -1071,6 +1227,55 @@
 							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 125,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: 10MP, ƒ/2.4 aperture, and 125° field of view"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five‑element lens (Wide and Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple names Focus Pixels only for the Wide camera."
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the iPad without saying which rear camera records it."
+				},
+				"cameraVideo": {
+					"value": null,
+					"note": "Apple names only the Wide camera for 4K and doesn't say what the Ultra Wide camera records."
 				}
 			}
 		},
@@ -1093,6 +1298,61 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 122,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "12MP Ultra Wide camera, 122° field of view"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps, or 60 fps"
+						}
+					],
+					"note": "Apple's list of features for the front camera has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording at 25 fps, 30 fps, or 60 fps"
 						}
 					]
 				}
@@ -1161,7 +1421,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The fifth-gen iPad Pro, colloquially known as the M1 iPad Pro, is a line of tablet computers developed and marketed by Apple as part of their iPad brand. It was announced on April 20, 2021, and was available in 11-inch (28 cm) and 12.9-inch (33 cm) screen size options, which are the same as its predecessor, the iPad Pro (4th gen). Preorders began on April 30, 2021, and the product was released worldwide on May 21, 2021. It comes in two colors: Silver and Space Gray.",
+		"text": "The fifth-generation iPad Pro, colloquially known as the M1 iPad Pro, is a line of tablet computers developed and marketed by Apple as part of their iPad brand. It was announced on April 20, 2021, and was available in 11-inch (28 cm) and 12.9-inch (33 cm) screen size options, which are the same as its predecessor, the iPad Pro (4th generation). Preorders began on April 30, 2021, and the product was released worldwide on May 21, 2021. It comes in two colors: Silver and Space Gray.",
 		"url": "https://en.wikipedia.org/wiki/IPad_Pro_(5th_generation)",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1382732158"
 	}

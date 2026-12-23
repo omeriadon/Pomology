@@ -1,0 +1,111 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-60w-usb-c-charge-cable-1m",
+	"type": "charger",
+	"name": "60W USB-C Charge Cable (1 m)",
+	"summary": "A woven one-metre USB-C charge cable for up to 60W.",
+	"sources": {
+		"apple-store": {
+			"title": "60W USB-C Charge Cable (1 m)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mw493fe/a/60w-usb-c-charge-cable-1-m",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "USB-C Charge Cable (1m) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/USB-C%20Charge%20Cable%20%281m%29.json",
+			"checked": "2026-12-23"
+		},
+		"apple-thunderbolt-pro": {
+			"title": "About the Apple Thunderbolt Pro Cables",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118204",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "USB-C Charge Cable (1 m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20221021030019/https://www.apple.com/au/shop/product/MQKJ3FE/A/usb-c-charge-cable-1-m",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2022-10-18",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2022-10-18\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in October 2022, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "USB-C Charge Cable (1 m) A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A2795"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A2795\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 60,
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "60W USB"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		},
+		"cableData": {
+			"value": "USB 2 (480 Mbps)",
+			"note": "Apple's figure for its USB-C Charge Cable.",
+			"evidence": [
+				{
+					"source": "apple-thunderbolt-pro",
+					"quote": "The Apple USB-C Charge Cable also supports charging, but data-transfer speed is limited to 480Mbps (USB 2.0)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/60W USB-C Charge Cable (1 m)/Product"
+		}
+	]
+}

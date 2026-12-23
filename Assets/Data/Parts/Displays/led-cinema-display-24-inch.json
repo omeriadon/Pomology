@@ -24,6 +24,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2008/10/14Apple-Unveils-24-inch-LED-Cinema-Display-for-New-MacBook-Family",
 			"checked": "2026-12-22"
+		},
+		"macrumors-arrive": {
+			"title": "First 24\" LED Cinema Displays Arrive",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2008/11/26/first-24-led-cinema-displays-arrive/",
+			"checked": "2026-12-22"
+		},
+		"wiki-cinema": {
+			"title": "Apple Cinema Display",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_Cinema_Display",
+			"checked": "2026-12-22"
 		}
 	},
 	"specs": {
@@ -37,8 +49,18 @@
 			]
 		},
 		"productReleased": {
-			"value": null,
-			"note": "Apple named only a month, with no day."
+			"value": "2008-11-26",
+			"note": "The US date the first deliveries arrived. Orders opened on 18 November.",
+			"evidence": [
+				{
+					"source": "macrumors-arrive",
+					"quote": "Wednesday November 26, 2008"
+				},
+				{
+					"source": "macrumors-arrive",
+					"quote": "actual delivery of the new monitors have only just begun"
+				}
+			]
 		},
 		"productDiscontinued": {
 			"value": "2010-07-27",
@@ -161,11 +183,11 @@
 		},
 		"displayColourGamut": {
 			"value": null,
-			"note": "Apple published no colour gamut."
+			"note": "Looked in Apple's specs, Apple Newsroom, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
 			"value": null,
-			"note": "Apple's page gives no refresh rate."
+			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
 		},
 		"displayNanoTexture": {
 			"value": false,
@@ -194,8 +216,14 @@
 			]
 		},
 		"displayHostCharging": {
-			"value": null,
-			"note": "Apple gives the built-in MagSafe charger no wattage."
+			"value": 85,
+			"note": "Apple's page gives the built-in MagSafe charger no wattage.",
+			"evidence": [
+				{
+					"source": "wiki-cinema",
+					"quote": "provides 85W of charging for MacBooks"
+				}
+			]
 		},
 		"displayType": {
 			"value": "LED-backlit LCD",
@@ -239,6 +267,23 @@
 				{
 					"source": "apple-specs",
 					"quote": "Built-in iSight camera with microphone"
+				}
+			]
+		},
+		"displayStands": {
+			"value": [
+				"Tilt-adjustable stand",
+				"VESA mount adapter"
+			],
+			"note": "The VESA mount adapter kit was sold separately.",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "Suspended by an aluminium stand with an adjustable hinge"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "VESA Mount Adapter Kit"
 				}
 			]
 		}

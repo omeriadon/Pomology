@@ -47,25 +47,38 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IPod_Touch",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
+		},
+		"everymac-model": {
+			"title": "EveryMac iPod touch (1st generation) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/ipod/specs/ipod-touch-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "Multi-Touch screen"
+			"symbol": "hand.tap",
+			"text": "The first touchscreen iPod, with a 3.5-inch Multi-Touch display"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Wi-Fi and Safari"
+			"symbol": "wifi",
+			"text": "The first Wi-Fi on any iPod, with Safari and YouTube"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "First touchscreen iPod"
+			"symbol": "music.note",
+			"text": "Buy music over Wi-Fi from the iTunes Store"
 		}
 	],
 	"specs": {
 		"announced": {
-			"value": "2007-09-05",
+			"value": "2007-09-06",
+			"note": "The source gives the US date, 5 September 2007, which was already the next day in Australia.",
 			"evidence": [
 				{
 					"source": "apple-touch1",
@@ -84,8 +97,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2008-09-09",
-			"note": "The date Apple announced its replacement.",
+			"value": "2008-09-10",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 9 September 2008.",
 			"evidence": [
 				{
 					"source": "apple-set2008",
@@ -264,6 +277,10 @@
 				{
 					"source": "wiki-touch",
 					"quote": "128 MB"
+				},
+				{
+					"source": "everymac-model",
+					"quote": "Onboard RAM: 128 MB"
 				}
 			]
 		},
@@ -297,6 +314,24 @@
 		"batteryCapacity": {
 			"value": null,
 			"note": "No primary source found for the capacity."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112319",
+					"quote": "3.5-mm stereo headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod touch"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -367,5 +402,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The first-generation iPod Touch, (colloquially known as the iPod Touch 1G, iPod Touch 1, or original iPod Touch) is a multi-touch mobile device designed and marketed by Apple Inc. with a touchscreen-based user interface. The first device of the iPod Touch series, it was unveiled and released at Apple's media event on September 5, 2007. It is compatible with up to iPhone OS 3.1.3 which was released on February 2, 2010.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Touch_(1st_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1392688939"
+	}
 }

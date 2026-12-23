@@ -64,35 +64,45 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-19"
+			"checked": "2026-12-22"
 		},
 		"everymac-benchmarks": {
 			"title": "Mac mini Benchmarks (Apple Silicon)",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m2": {
+			"title": "Apple M2",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M2",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m2-pro": {
+			"title": "Apple M2 Pro Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M2-Pro-Processor-Benchmarks-and-Specs.682450.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-mini-m2-pro-image": {
+			"title": "Mac mini (M2 Pro) ports, back (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20231101045604/http://images.apple.com/v/mac-mini/t/images/overview/connectivity_m2_pro__gnn7r2xro62q_large.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M2 Pro brings pro-level performance to Mac mini for the first time"
+			"text": "M2 Pro brings pro performance to Mac mini"
 		},
 		{
-			"symbol": "bolt",
-			"text": "Four Thunderbolt 4 ports and support for up to three displays"
+			"symbol": "bolt.horizontal",
+			"text": "Four Thunderbolt 4 ports"
 		},
 		{
-			"symbol": "display",
-			"text": "Support for one 8K display, a first for the Mac"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
-		},
-		{
-			"symbol": "headphones",
-			"text": "Headphone jack with support for high-impedance headphones"
+			"symbol": "display.2",
+			"text": "Up to three displays, including an 8K display"
 		}
 	],
 	"specs": {
@@ -263,22 +273,22 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 2425,
-			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,424 single-core and 16,660 multi-core.",
+			"value": 2424,
+			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,423 single-core and 16,627 multi-core.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 430, \"score\": 2425, \"multicore_score\": 13974"
+					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 423, \"score\": 2424, \"multicore_score\": 13965"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 13974,
-			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,424 single-core and 16,660 multi-core.",
+			"value": 13965,
+			"note": "For the standard 10-core CPU. Geekbench gives the 12-core CPU, 19-core GPU version 2,423 single-core and 16,627 multi-core.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 430, \"score\": 2425, \"multicore_score\": 13974"
+					"quote": "\"name\": \"Mac mini (2023)\", \"description\": \"Apple M2 Pro @ 3.5 GHz (10 CPU cores, 16 GPU cores)\", \"samples\": 423, \"score\": 2424, \"multicore_score\": 13965"
 				}
 			]
 		},
@@ -360,11 +370,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -614,6 +624,31 @@
 							"quote": "Mac mini with M2 Pro starts at  A$1,999  inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "notebookcheck-m2-pro",
+							"quote": "16 or 32 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -691,9 +726,47 @@
 							"quote": "A$2449"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m2",
+							"quote": "6400 MT/s LPDDR5 memory"
+						},
+						{
+							"source": "notebookcheck-m2-pro",
+							"quote": "16 or 32 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 9.5, "y": 11.3, "width": 7.0, "height": 7.0, "source": "apple-mini-m2-pro-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width." },
+		{ "part": "power-port", "face": "back", "x": 27.8, "y": 11.3, "width": 16.1, "height": 7.2, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 47.2, "y": 11.3, "width": 12.7, "height": 10.9, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 64.8, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 80.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 95.6, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 111.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 129.6, "y": 11.3, "width": 14.9, "height": 5.0, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 150.3, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 168.4, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 159.4, "y": 22.1, "width": 4.0, "height": 4.0, "source": "apple-mini-m2-pro-image", "estimated": true }
 	],
 	"finishes": [
 		{

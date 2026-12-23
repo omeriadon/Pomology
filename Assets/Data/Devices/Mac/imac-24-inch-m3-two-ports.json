@@ -25,12 +25,6 @@
 	],
 	"predecessor": "imac-24-inch-m1-two-ports",
 	"sources": {
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac15,4",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac15,4",
-			"checked": "2026-12-21"
-		},
 		"geekbench4-single": {
 			"title": "Geekbench 4 result 17620445",
 			"publisher": "Geekbench",
@@ -101,7 +95,7 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-19"
+			"checked": "2026-12-22"
 		},
 		"pickr-review": {
 			"title": "Apple M3 iMac reviewed: delightfully minimalist",
@@ -114,6 +108,36 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m3": {
+			"title": "Apple M3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M3",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m3": {
+			"title": "Apple M3 10-Core GPU",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M3-10-Core-GPU-Benchmarks-and-Specs.765636.0.html",
+			"checked": "2026-12-22"
+		},
+		"apple-compare": {
+			"title": "Compare Mac models",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/mac/compare/",
+			"checked": "2026-12-22"
+		},
+		"apple-imac-24-3d-model": {
+			"title": "iMac 3D model",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/105/media/us/imac/2026/0911ce49-99a8-4b75-a2da-ef3de434e5f9/ar/imac-with-accessories-silver.usdz",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-24-two-port-guide": {
+			"title": "iMac (24-inch, M1, two ports) Quick Start Guide (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20230313192118/https://manuals.info.apple.com/MANUALS/2000/MA2003/en_US/imac-24inch-M1-2ports-2021-03404541-qsg.pdf",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -122,16 +146,16 @@
 			"text": "M3 chip, up to 2x faster than the M1 iMac"
 		},
 		{
+			"symbol": "sparkles",
+			"text": "Hardware-accelerated ray tracing"
+		},
+		{
 			"symbol": "memorychip",
-			"text": "Configurable with up to 24GB of unified memory"
+			"text": "Up to 24GB of unified memory"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 6E and Bluetooth 5.3"
-		},
-		{
-			"symbol": "sparkles",
-			"text": "Hardware-accelerated ray tracing and AV1 decode"
+			"text": "Faster Wi-Fi 6E"
 		}
 	],
 	"specs": {
@@ -194,7 +218,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"value": [
+				0.0,
+				11.15,
+				0.01,
+				10.06,
+				0.05,
+				8.95,
+				0.16,
+				7.82,
+				0.38,
+				6.69,
+				0.72,
+				5.58,
+				1.21,
+				4.51,
+				1.85,
+				3.52,
+				2.62,
+				2.62,
+				3.52,
+				1.85,
+				4.51,
+				1.21,
+				5.58,
+				0.72,
+				6.69,
+				0.38,
+				7.82,
+				0.16,
+				8.95,
+				0.05,
+				10.06,
+				0.01,
+				11.15,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -310,20 +369,20 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 2753,
+			"value": 2754,
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"iMac (24-inch, 2023)\", \"description\": \"Apple M3 @ 4.1 GHz (8 CPU cores, 8 GPU cores)\", \"samples\": 121, \"score\": 2753, \"multicore_score\": 11663"
+					"quote": "\"name\": \"iMac (24-inch, 2023)\", \"description\": \"Apple M3 @ 4.1 GHz (8 CPU cores, 8 GPU cores)\", \"samples\": 119, \"score\": 2754, \"multicore_score\": 11667"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 11663,
+			"value": 11667,
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"iMac (24-inch, 2023)\", \"description\": \"Apple M3 @ 4.1 GHz (8 CPU cores, 8 GPU cores)\", \"samples\": 121, \"score\": 2753, \"multicore_score\": 11663"
+					"quote": "\"name\": \"iMac (24-inch, 2023)\", \"description\": \"Apple M3 @ 4.1 GHz (8 CPU cores, 8 GPU cores)\", \"samples\": 119, \"score\": 2754, \"multicore_score\": 11667"
 				}
 			]
 		},
@@ -369,21 +428,21 @@
 		},
 		"centreStage": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's camera list has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "1080p FaceTime HD camera"
 				}
 			]
 		},
@@ -434,11 +493,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -656,11 +715,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple's compare page lists no ProMotion for this iMac.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology with adaptive refresh rates up to 120Hz"
 						}
 					]
 				},
@@ -712,11 +771,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "iMac (24-inch, M4, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's display list has no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "True Tone technology"
 						}
 					]
 				},
@@ -851,9 +910,41 @@
 							"quote": "143W power adapter"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "6400MHz LPDDR5",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m3",
+							"quote": "M3 SoCs use 6,400 MT/s LPDDR5 SDRAM"
+						},
+						{
+							"source": "notebookcheck-m3",
+							"quote": "up to 24 GB LPDDR5-6400"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "display", "face": "front", "x": 273.5, "y": 159.7, "width": 520.2, "height": 292.6, "source": "apple-imac-24-3d-model", "estimated": true, "note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body." },
+		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "left", "y": 352.7, "height": 4.5, "source": "apple-imac-24-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 96.8, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true, "note": "Checked against Apple’s drawing of the back of the two-port M1 iMac, which has the same body." },
+		{ "part": "thunderbolt-port", "face": "back", "x": 111.6, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true }
 	],
 	"finishes": [
 		{

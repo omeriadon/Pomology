@@ -1,0 +1,107 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-70w-usb-c-power-adapter-2026",
+	"type": "charger",
+	"name": "Apple 70W USB-C Power Adapter (2026)",
+	"summary": "The 70W USB-C adaptor released in October 2026.",
+	"sources": {
+		"apple-store": {
+			"title": "70W USB-C Power Adapter",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mkfp4x/a/70w-power-adapter",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "70W USB-C Power Adapter (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/70W%20USB-C%20Power%20Adapter-2.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "70W Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20261028234509/https://www.apple.com/au/shop/product/mkfp4x/a/70w-power-adapter",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2026-10-30",
+			"note": "From AppleDB only; Apple gives no date.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2026-10-30\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 89
+			},
+			"note": "Price on Apple's Australian store in October 2026, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "70W Power Adapter A$89.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A3543"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A3543\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "USB-C",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		},
+		"accessoryCharging": {
+			"value": "Mains Power",
+			"note": "A power adaptor plugs into the wall.",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter"
+				}
+			]
+		},
+		"chargerOutput": {
+			"value": 70,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "70W"
+				}
+			]
+		},
+		"chargerPorts": {
+			"value": [
+				"USB-C"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "USB-C"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple 70W USB-C Power Adapter (2026)/Product"
+		}
+	]
+}

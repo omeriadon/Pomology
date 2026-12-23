@@ -6,6 +6,9 @@
 	"name": "A18",
 	"summary": "Apple's iPhone chip with a 6-core CPU and 16-core Neural Engine. It ships with either a 4-core or 5-core GPU.",
 	"predecessor": "a16-bionic",
+	"siblings": [
+		"a18-pro"
+	],
 	"sources": {
 		"apple-specs": {
 			"title": "iPhone 16 - Tech Specs",
@@ -30,6 +33,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-22"
+		},
+		"wiki-silicon": {
+			"title": "Apple silicon",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_silicon",
+			"checked": "2026-12-23"
+		},
+		"everymac-clock": {
+			"title": "Apple Iphone 16 Global A3287 Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/iphone/specs/apple-iphone-16-global-a3287-specs.html",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -87,6 +102,30 @@
 				{
 					"source": "apple-security",
 					"quote": "All iPhone models starting with iPhone 5s or later"
+				}
+			]
+		},
+		"clockSpeed": {
+			"value": 4.05,
+			"note": "Apple doesn't publish this. Wikipedia and EveryMac's software measurements agree.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "4.05 GHz"
+				},
+				{
+					"source": "everymac-clock",
+					"quote": "Processor Speed: 4.0 GHz"
+				}
+			]
+		},
+		"memoryBandwidth": {
+			"value": 60.0,
+			"note": "Theoretical figure from Wikipedia's table. Apple doesn't publish it.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "60.0 GB/s"
 				}
 			]
 		}

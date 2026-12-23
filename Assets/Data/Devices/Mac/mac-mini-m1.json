@@ -59,31 +59,50 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-19"
+			"checked": "2026-12-22"
 		},
 		"everymac-benchmarks": {
 			"title": "Mac mini Benchmarks (Apple Silicon)",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m1": {
+			"title": "Apple M1",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M1",
+			"checked": "2026-12-22"
+		},
+		"cputronic-m1": {
+			"title": "Apple M1 specifications",
+			"publisher": "CpuTronic",
+			"url": "https://cputronic.com/cpu/apple-m1",
+			"checked": "2026-12-22"
+		},
+		"apple-mini-m1-image": {
+			"title": "Mac mini ports, back (archived Apple image)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20210521171441/http://images.apple.com/v/mac-mini/l/images/overview/connectivity__bufz2owyv2gi_large.jpg",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "The first Mac mini with Apple silicon, the M1 chip"
-		},
-		{
-			"symbol": "display.2",
-			"text": "Up to two displays, including Pro Display XDR in full 6K"
-		},
-		{
-			"symbol": "wifi",
-			"text": "Wi-Fi 6 for faster wireless performance"
+			"text": "One of the first Macs with Apple silicon, the M1 chip",
+			"breakthrough": true
 		},
 		{
 			"symbol": "dollarsign.circle",
-			"text": "A$1,099, A$200 less than the previous quad-core model"
+			"text": "A$1,099, A$150 less than before"
+		},
+		{
+			"symbol": "display.2",
+			"text": "Up to two displays, including Pro Display XDR at 6K"
+		},
+		{
+			"symbol": "wifi",
+			"text": "Wi-Fi 6"
 		}
 	],
 	"specs": {
@@ -259,16 +278,16 @@
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 695, \"score\": 2191, \"multicore_score\": 8550"
+					"quote": "\"name\": \"Mac mini (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 677, \"score\": 2191, \"multicore_score\": 8544"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 8550,
+			"value": 8544,
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 695, \"score\": 2191, \"multicore_score\": 8550"
+					"quote": "\"name\": \"Mac mini (Late 2020)\", \"description\": \"Apple M1 @ 3.2 GHz (8 cores)\", \"samples\": 677, \"score\": 2191, \"multicore_score\": 8544"
 				}
 			]
 		},
@@ -350,11 +369,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "Mac mini (M6) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.0 wireless technology"
 				}
 			]
 		},
@@ -462,11 +481,11 @@
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "Mac mini (M2) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists a headphone jack without high-impedance support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		},
@@ -605,9 +624,45 @@
 							"quote": "the new Mac mini starts at  RRP A$1,099 inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "4266MHz LPDDR4X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m1",
+							"quote": "M1: 8 or 16 GB (LPDDR4X, 4266 MT/s)"
+						},
+						{
+							"source": "cputronic-m1",
+							"quote": "Unified LPDDR4X-4266"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "power-button", "face": "back", "x": 9.6, "y": 11.5, "width": 7.0, "height": 7.0, "source": "apple-mini-m1-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width." },
+		{ "part": "power-port", "face": "back", "x": 27.4, "y": 11.5, "width": 16.7, "height": 7.2, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 47.1, "y": 11.5, "width": 12.7, "height": 10.9, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 80.0, "y": 11.5, "width": 8.8, "height": 3.0, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 95.5, "y": 11.5, "width": 8.8, "height": 3.0, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 114.0, "y": 11.3, "width": 14.9, "height": 5.0, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 150.2, "y": 11.5, "width": 13.3, "height": 5.4, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 168.3, "y": 11.5, "width": 13.3, "height": 5.4, "source": "apple-mini-m1-image", "estimated": true },
+		{ "part": "headphone-jack", "face": "back", "x": 159.4, "y": 22.3, "width": 4.0, "height": 4.0, "source": "apple-mini-m1-image", "estimated": true }
 	],
 	"finishes": [
 		{

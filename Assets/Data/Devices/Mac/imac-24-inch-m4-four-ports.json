@@ -126,28 +126,40 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-imac-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m4": {
+			"title": "Apple M4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M4",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m4": {
+			"title": "Apple M4 (10 cores) Processor",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M4-10-cores-Processor-Benchmarks-and-Specs.835975.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "M4 chip, up to 1.7x faster than the M1 iMac"
+			"text": "M4 chip"
 		},
 		{
 			"symbol": "memorychip",
-			"text": "16GB unified memory as standard, configurable up to 32GB"
-		},
-		{
-			"symbol": "sun.max",
-			"text": "Nano-texture glass option that reduces glare"
+			"text": "16GB of memory as standard, up to 32GB"
 		},
 		{
 			"symbol": "camera",
 			"text": "12MP Center Stage camera with Desk View"
 		},
 		{
+			"symbol": "sun.max",
+			"text": "A nano-texture glass option"
+		},
+		{
 			"symbol": "cable.connector",
-			"text": "Thunderbolt 4 on all four USB-C ports"
+			"text": "Thunderbolt 4 on all four ports, for up to two external displays"
 		}
 	],
 	"specs": {
@@ -214,7 +226,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"value": [
+				0.0,
+				11.15,
+				0.01,
+				10.06,
+				0.05,
+				8.95,
+				0.16,
+				7.82,
+				0.38,
+				6.69,
+				0.72,
+				5.58,
+				1.21,
+				4.51,
+				1.85,
+				3.52,
+				2.62,
+				2.62,
+				3.52,
+				1.85,
+				4.51,
+				1.21,
+				5.58,
+				0.72,
+				6.69,
+				0.38,
+				7.82,
+				0.16,
+				8.95,
+				0.05,
+				10.06,
+				0.01,
+				11.15,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -451,11 +498,11 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "iMac (24-inch, M6, Four ports) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's list of wireless technologies has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 5.3"
 				}
 			]
 		},
@@ -694,11 +741,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple's compare page lists no ProMotion for this iMac.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology with adaptive refresh rates up to 120Hz"
 						}
 					]
 				},
@@ -913,6 +960,31 @@
 						{
 							"source": "apple-specs",
 							"quote": "143W power adapter"
+						}
+					]
+				},
+				"memoryType": {
+					"value": "7500MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m4",
+							"quote": "M4: 8, 12, 16, 24, or 32 GB (LPDDR5X, 7500 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m4",
+							"quote": "Unified Memory LPDDR5X-7500"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "256GB SSD"
 						}
 					]
 				}

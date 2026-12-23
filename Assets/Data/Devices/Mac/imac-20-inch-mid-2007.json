@@ -48,29 +48,47 @@
 			"url": "https://appledb.dev/device-selection/iMac.html",
 			"checked": "2026-12-22"
 		},
-		"apple-specs-sibling": {
-			"title": "iMac (Retina 4K, 21.5-inch, 2017) - Technical Specifications",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112026",
-			"checked": "2026-12-22"
-		},
 		"appledb-os": {
 			"title": "macOS 10.11.6",
 			"publisher": "AppleDB",
 			"url": "https://github.com/littlebyteorg/appledb/blob/main/osFiles/macOS/15x%20-%2010.11.x/15G1212.json",
 			"checked": "2026-12-22"
 		},
-		"apple-isight": {
-			"title": "MacBook - Tech Specs",
+		"apple-intelligence": {
+			"title": "Apple Intelligence",
 			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/112511",
+			"url": "https://www.apple.com/au/apple-intelligence/",
 			"checked": "2026-12-22"
+		},
+		"everymac-benchmarks": {
+			"title": "All iMac Benchmarks (Intel)",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/mac-benchmarks/all-intel-imac-benchmarks.html",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "iMac (20-inch, Mid 2007) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-2-duo-2.0-20-inch-aluminum-specs.html",
+			"checked": "2026-12-23"
+		},
+		"apple-imac-2007-guide": {
+			"title": "iMac User’s Guide (mid 2007) (archived Apple PDF)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20140308141416/https://manuals.info.apple.com/MANUALS/0/MA273/en_US/iMac_Intel-based_Mid2007_UserGuide.pdf",
+			"checked": "2026-12-23"
+		},
+		"appledb-data": {
+			"title": "iMac (20-inch, Mid 2007)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/iMac7,1-20-inch.json",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "paintpalette",
-			"text": "New aluminium and glass design"
+			"symbol": "desktopcomputer",
+			"text": "A new aluminium and glass design"
 		},
 		{
 			"symbol": "display",
@@ -78,7 +96,11 @@
 		},
 		{
 			"symbol": "keyboard",
-			"text": "Slim aluminium keyboard"
+			"text": "A slim aluminium keyboard"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A much lower starting price of A$1,698"
 		}
 	],
 	"specs": {
@@ -102,11 +124,12 @@
 			]
 		},
 		"discontinued": {
-			"value": "2008-04-28",
+			"value": "2008-04-29",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 28 April 2008.",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "2008-04-28"
+					"source": "appledb-data",
+					"quote": "\"discontinued\":\"2008-04-28\""
 				}
 			]
 		},
@@ -177,21 +200,20 @@
 		},
 		"frameMaterial": {
 			"value": "Aluminium",
-			"note": "This page doesn’t name the enclosure; the 4K model of the same design does.",
 			"evidence": [
 				{
-					"source": "apple-specs-sibling",
-					"quote": "aluminum enclosure"
+					"source": "everymac-specs",
+					"quote": "All-in-one \"aluminum and glass\" enclosure on an aluminum stand."
 				}
 			]
 		},
 		"touchID": {
 			"value": false,
-			"note": "Touch ID reached Macs in 2016. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple lists no Touch ID, on the Mac or its keyboard.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Apple Keyboard"
 				}
 			]
 		},
@@ -235,51 +257,51 @@
 		},
 		"appleIntelligence": {
 			"value": false,
-			"note": "Only Apple silicon Macs have Apple Intelligence. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple Intelligence needs an iMac with M1 or later.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-intelligence",
+					"quote": "iMac (M1 and later)"
 				}
 			]
 		},
 		"thread": {
 			"value": false,
-			"note": "A much later MacBook Pro was the first with Thread. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s list of wireless networking has no Thread.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in AirPort Extreme (802.11n)"
 				}
 			]
 		},
 		"highImpedanceHeadphones": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M1 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s audio list has no high-impedance headphone support.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Headphone/optical digital audio output (minijack)"
 				}
 			]
 		},
 		"centreStage": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Centre Stage.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
 		"deskView": {
 			"value": false,
-			"note": "MacBook Pro (14-inch, M4 Pro) was the first in its line with it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple’s description of the camera has no Desk View.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera"
 				}
 			]
 		},
@@ -329,7 +351,8 @@
 			]
 		},
 		"externalDisplayMax": {
-			"value": "2560 × 1600",
+			"value": "1920 × 1200",
+			"note": "The digital maximum. Analogue output goes higher.",
 			"evidence": [
 				{
 					"source": "apple-specs",
@@ -420,8 +443,8 @@
 			"note": "The macOS release current when this Mac went on sale.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "apple-specs",
+					"quote": "Mac OS X v10.4.10 Tiger"
 				}
 			]
 		},
@@ -452,6 +475,86 @@
 				{
 					"source": "appledb",
 					"quote": "A1224"
+				}
+			]
+		},
+		"opticalDrive": {
+			"value": "8x SuperDrive",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Slot-loading 8x SuperDrive"
+				}
+			]
+		},
+		"fireWire": {
+			"value": [
+				"FireWire 400",
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "One FireWire 400 and one FireWire 800 port"
+				}
+			]
+		},
+		"displayOutput": {
+			"value": "Mini-DVI",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Mini-DVI output port"
+				}
+			]
+		},
+		"geekbench2": {
+			"value": 2731,
+			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.4 GHz Core 2 Duo: 3216.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 2 (32-Bit) 2731"
+				}
+			]
+		},
+		"geekbench3SingleCore": {
+			"value": 1134,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.4 GHz Core 2 Duo: 1382.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit One Core) 1134"
+				}
+			]
+		},
+		"geekbench3MultiCore": {
+			"value": 1948,
+			"note": "EveryMac's average of Geekbench 3 64-bit results submitted to Primate Labs, for the base configuration. 2.4 GHz Core 2 Duo: 2457.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 3 (64-Bit All Cores) 1948"
+				}
+			]
+		},
+		"geekbench4SingleCore": {
+			"value": 1303,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.4 GHz Core 2 Duo: 1486.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (One CPU Core) 1303"
+				}
+			]
+		},
+		"geekbench4MultiCore": {
+			"value": 2176,
+			"note": "EveryMac's average of Geekbench 4 results submitted to Primate Labs, for the base configuration. 2.4 GHz Core 2 Duo: 2474.",
+			"evidence": [
+				{
+					"source": "everymac-benchmarks",
+					"quote": "Geekbench 4 (All CPU Cores) 2176"
 				}
 			]
 		}
@@ -507,7 +610,7 @@
 					"evidence": [
 						{
 							"source": "apple-specs",
-							"quote": "290 nits (20-inch models); 3"
+							"quote": "290 nits (20-inch models)"
 						}
 					]
 				},
@@ -523,11 +626,11 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A much later Mac was the first with the option. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple lists no nano-texture glass option.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "20-inch (viewable) glossy widescreen TFT active-matrix LCD, 1680 by 1050 pixels, millions of colors"
 						}
 					]
 				},
@@ -537,6 +640,16 @@
 						{
 							"source": "apple-specs",
 							"quote": "Built-in iSight"
+						}
+					]
+				},
+				"trueTone": {
+					"value": false,
+					"note": "Apple’s description of the display has no True Tone.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "20-inch (viewable) glossy widescreen TFT active-matrix LCD, 1680 by 1050 pixels, millions of colors"
 						}
 					]
 				}
@@ -558,28 +671,12 @@
 					]
 				},
 				"megapixels": {
-					"value": 0.3,
-					"note": "Worked out: Apple’s built-in cameras before FaceTime HD were 640 × 480, which is 0.3 megapixels.",
-					"evidence": [
-						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight"
-						},
-						{
-							"source": "apple-isight",
-							"quote": "Built-in iSight camera with 640-by-480-pixel resolution"
-						}
-					]
+					"value": null,
+					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
 				},
 				"cameraVideo": {
-					"value": "480p",
-					"note": "Apple's 0.3 MP cameras of this time record at 640 × 480.",
-					"evidence": [
-						{
-							"source": "apple-specs",
-							"quote": "Built-in iSight"
-						}
-					]
+					"value": null,
+					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
 				}
 			}
 		}
@@ -672,6 +769,46 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB (one SO-DIMM) 667MHz DDR2 SDRAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "250GB Serial ATA"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon HD 2400 XT"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2400 XT with 128MB of GDDR3 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "128MB of GDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2400 XT with 128MB of GDDR3 memory"
+						}
+					]
 				}
 			}
 		},
@@ -762,9 +899,61 @@
 							"quote": "Power cord"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "667MHz DDR2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1GB (one SO-DIMM) 667MHz DDR2 SDRAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"Hard Drive"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "320GB Serial ATA"
+						}
+					]
+				},
+				"graphics": {
+					"value": [
+						"ATI Radeon HD 2600 PRO"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2600 PRO with 256MB of GDDR3 memory"
+						}
+					]
+				},
+				"graphicsMemory": {
+					"value": "256MB of GDDR3",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ATI Radeon HD 2600 PRO with 256MB of GDDR3 memory"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "headphone-jack", "face": "back", "x": 53.1, "y": 358.6, "width": 7, "height": 7, "source": "apple-imac-2007-guide", "estimated": true, "note": "Measured on the drawing of the back of the 20-inch iMac in Apple’s mid 2007 guide, scaled by the published width." },
+		{ "part": "audio-port", "face": "back", "x": 66.5, "y": 358.6, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 79.2, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 91.2, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "usb-a-port", "face": "back", "x": 103.1, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 116.1, "y": 358.6, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 130.6, "y": 358.6, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 148.2, "y": 358.6, "width": 16, "height": 12, "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "port", "face": "back", "x": 165.8, "y": 358.6, "width": 9, "height": 11, "label": "Mini-DVI", "source": "apple-imac-2007-guide", "estimated": true },
+		{ "part": "power-button", "face": "back", "x": 443.8, "y": 357.6, "width": 15, "height": 15, "source": "apple-imac-2007-guide", "estimated": true }
 	],
 	"finishes": [
 		{
@@ -774,15 +963,27 @@
 			"back": "Aluminium",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "Silver"
+					"source": "appledb-data",
+					"quote": "\"name\":\"Silver\""
 				},
 				{
-					"source": "apple-specs-sibling",
-					"quote": "aluminum enclosure"
+					"source": "everymac-specs",
+					"quote": "All-in-one \"aluminum and glass\" enclosure on an aluminum stand."
 				}
-			]
+			],
+			"appearance": {
+				"colour": "#A9ABAE",
+				"highlight": "#BCBEC1",
+				"shadow": "#97999C",
+				"material": "aluminium",
+				"treatment": "anodised"
+			}
 		}
 	],
+	"wikipedia": {
+		"text": "The iMac is a series of all-in-one desktop computers designed, manufactured, and sold by Apple Inc. Between 2006 and 2022, the iMac series used chipsets based on Intel architecture. While sold, it was one of three desktop computers in the Mac lineup, serving as an all-in-one alternative to the Mac Mini, and sat below the performance range Mac Pro. It was sold alongside a higher-end, Xeon-based iMac Pro from 2017 to 2021.",
+		"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389222272"
+	},
 	"predecessor": "imac-20-inch-late-2006"
 }

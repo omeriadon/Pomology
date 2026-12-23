@@ -116,12 +116,6 @@
 			"url": "https://www.macworld.com/article/544579/iphone-13-review.html",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"gsmarena-x60": {
 			"title": "iPhone 13 Pro teardown reveals 3,095mAh battery and Qualcomm X60 5G modem",
 			"publisher": "GSMArena",
@@ -169,28 +163,50 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-14-announcement": {
+			"title": "Apple introduces iPhone 14 and iPhone 14 Plus",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+			"checked": "2026-12-22"
+		},
+		"apple-specs-archive": {
+			"title": "iPhone 13 and 13 mini - Technical Specifications (archived)",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/2022/https://www.apple.com/iphone-13/specs/",
+			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone 13 review: Camera (archived)",
+			"publisher": "GSMArena (Internet Archive)",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_13-review-2325p5.php",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A15 Bionic chip with a 6-core CPU"
+			"symbol": "battery.100percent",
+			"text": "Up to 2 hours more video playback"
 		},
 		{
-			"symbol": "battery.100percent",
-			"text": "Up to 19 hours of video playback, up from 17"
+			"symbol": "video",
+			"text": "Cinematic mode records video with a shallow depth of field"
 		},
 		{
 			"symbol": "camera",
-			"text": "Cinematic mode records 1080p video with shallow depth of field"
+			"text": "Sensor-shift stabilisation on the Main camera"
 		},
 		{
-			"symbol": "camera.metering.center.weighted",
-			"text": "Sensor-shift optical image stabilisation on the Main camera"
+			"symbol": "internaldrive",
+			"text": "Storage now starts at 128GB"
 		},
 		{
-			"symbol": "externaldrive",
-			"text": "Twice the entry-level storage, starting at 128GB"
+			"symbol": "sun.max",
+			"text": "A brighter display with a smaller notch"
+		},
+		{
+			"symbol": "cpu",
+			"text": "A15 Bionic chip"
 		}
 	],
 	"notes": "Green was added on 18 March 2022. The other five colours were available at launch.",
@@ -399,7 +415,7 @@
 				},
 				{
 					"source": "aphnetworks-x60",
-					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem."
+					"quote": "iFixit's teardown of the iPhone 13 Pro shows that the iPhone 13 line has Qualcomm's X60 modem"
 				}
 			]
 		},
@@ -896,6 +912,102 @@
 				}
 			],
 			"note": "From the drawing's CORNER PROFILE (ALL FOUR CORNERS) detail, for one corner seen from the front. Each pair is the distance from the body's left edge, then from its top edge, in mm, running from the left edge to the top edge. The drawing prints the distances along the edge and down the side as two separate rows, which are matched in order along the curve. It says the profile applies to all four corners."
+		},
+		"speakers": {
+			"value": "Stereo",
+			"note": "Apple's tech specs page doesn't mention speakers.",
+			"evidence": [
+				{
+					"source": "gsmarena",
+					"quote": "Yes, with stereo speakers"
+				}
+			]
+		},
+		"microphones": {
+			"value": null,
+			"note": "Apple lists built-in microphones but gives no number."
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three‑axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"proximitySensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Proximity sensor"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "Reader Mode",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "NFC with reader mode"
+				}
+			]
+		},
+		"headphoneJack": {
+			"value": false,
+			"note": "Apple's list of connectors has no headphone jack.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Lightning connector"
+				}
+			]
+		},
+		"centreStage": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-compare",
+					"quote": "(blank) Centre Stage for photos"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -985,11 +1097,11 @@
 				},
 				"antireflective": {
 					"value": false,
-					"note": "iPhone 17 was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple's list of display features has no antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "Fingerprint-resistant oleophobic coating"
 						}
 					]
 				},
@@ -1119,6 +1231,85 @@
 							"quote": "Dual 12MP camera system: Main and Ultra Wide cameras"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/1.6",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Main: ƒ/1.6 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 26,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/1.6, 26mm (wide), 1/1.9\", 1.7µm, dual pixel PDAF, sensor-shift OIS"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.7,
+					"evidence": [
+						{
+							"source": "apple-announcement",
+							"quote": "The new Wide camera, with 1.7 µm pixels"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 7,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "Sensor-Shift Optical",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Sensor‑shift optical image stabilization (Main)"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "100% Focus Pixels",
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "100% Focus Pixels (Main)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 240 fps",
+					"note": "Apple lists slo-mo without naming lenses, so it's recorded on the Main camera only.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow‑motion video support for 1080p at 120 fps or 240 fps"
+						}
+					]
 				}
 			}
 		},
@@ -1143,6 +1334,86 @@
 							"quote": "Dual 12MP camera system: Main and Ultra Wide cameras"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 13,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.4, 120˚, 13mm (ultrawide), 1/3.4\", 1.0µm"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": 120,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.4, 120˚, 13mm (ultrawide), 1/3.4\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs-archive",
+							"quote": "Seven‑element lens (Main); five‑element lens (Ultra Wide)"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for the Ultra Wide camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Ultra Wide: ƒ/2.4 aperture and 120° field of view"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "for ultrawide photos. The focus is fixed, and there is no stabilization."
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"note": "Apple says the iPhone records in 4K without naming lenses.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": null,
+					"note": "Apple lists slo-mo for the rear camera system without naming this lens."
 				}
 			}
 		},
@@ -1165,6 +1436,81 @@
 						{
 							"source": "apple-specs",
 							"quote": "12MP camera"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"focalLength": {
+					"value": 23,
+					"note": "Not Apple's figure: Apple gives no focal length for this camera. This is GSMArena's 35 mm equivalent.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"pixelSize": {
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure.",
+					"evidence": [
+						{
+							"source": "gsmarena",
+							"quote": "12 MP, f/2.2, 23mm (wide), 1/3.6\", 1.0µm"
+						}
+					]
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple gives no element count for this camera."
+				},
+				"stabilisation": {
+					"value": "None",
+					"note": "Apple lists no optical stabilisation for this camera.",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilisation"
+						}
+					]
+				},
+				"cameraAutofocus": {
+					"value": "Fixed Focus",
+					"note": "Apple says iPhone 14 was the first with autofocus on the front camera.",
+					"evidence": [
+						{
+							"source": "apple-14-announcement",
+							"quote": "Using autofocus for the first time"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "4K",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "4K video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "1080p at 120 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slow-motion video support for 1080p at 120 fps"
 						}
 					]
 				}
@@ -1306,7 +1652,7 @@
 		}
 	],
 	"wikipedia": {
-		"text": "The iPhone 13 and iPhone 13 Mini (stylized as iPhone 13 mini) are smartphones that were developed and marketed by Apple. They are the fifteenth gen of iPhones, succeeding the iPhone 12 and 12 Mini. They were unveiled at an Apple Event in Apple Park in Cupertino, California, on September 14, 2021, alongside the higher-priced iPhone 13 Pro and iPhone 13 Pro Max flagships. They were later released on September 24, 2021.",
+		"text": "The iPhone 13 and iPhone 13 Mini (stylized as iPhone 13 mini) are smartphones that were developed and marketed by Apple. They are the fifteenth generation of iPhones, succeeding the iPhone 12 and 12 Mini. They were unveiled at an Apple Event in Apple Park in Cupertino, California, on September 14, 2021, alongside the higher-priced iPhone 13 Pro and iPhone 13 Pro Max flagships. They were later released on September 24, 2021.",
 		"url": "https://en.wikipedia.org/wiki/IPhone_13",
 		"revision": "https://en.wikipedia.org/w/index.php?oldid=1388874261"
 	}

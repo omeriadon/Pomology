@@ -111,18 +111,6 @@
 			"url": "https://theapplewiki.com/wiki/Baseband_Device",
 			"checked": "2026-12-15"
 		},
-		"apple-announcement-au": {
-			"title": "Apple introduces new 9.7-inch iPad with Apple Pencil support",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2018/03/apple-introduces-new-9-7-inch-ipad-with-apple-pencil-support",
-			"checked": "2026-12-15"
-		},
-		"everymac-au-prices": {
-			"title": "All MSRP Regular Full-Size iPad Prices in Australia",
-			"publisher": "EveryMac",
-			"url": "https://everymac.com/devices/global-prices/all-msrp-regular-full-size-ipad-prices-in-australia.html",
-			"checked": "2026-12-15"
-		},
 		"apple-service": {
 			"title": "Getting service for your Apple product after its warranty has expired",
 			"publisher": "Apple",
@@ -134,12 +122,6 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20201101063012/https://developer.apple.com/accessories/Accessory-Design-Guidelines.pdf",
 			"checked": "2026-12-19"
-		},
-		"geekbench-search": {
-			"title": "Geekbench 6 CPU search results for iPad7,5",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/search?k=v6_cpu&q=iPad7,5",
-			"checked": "2026-12-20"
 		},
 		"geekbench-single": {
 			"title": "Geekbench 6 result 19441237",
@@ -164,28 +146,22 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_ipad_9_7_(2018)-9142.php",
 			"checked": "2026-12-22"
+		},
+		"wikipedia-6th": {
+			"title": "iPad (6th generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_(6th_generation)",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "cpu",
-			"text": "A10 Fusion chip with 64-bit architecture"
-		},
-		{
 			"symbol": "pencil.tip",
-			"text": "Support for Apple Pencil (1st gen)"
+			"text": "Apple Pencil support comes to the standard iPad"
 		},
 		{
-			"symbol": "slowmo",
-			"text": "Slo-mo video at 240 fps"
-		},
-		{
-			"symbol": "memorychip",
-			"text": "An embedded M10 coprocessor"
-		},
-		{
-			"symbol": "antenna.radiowaves.left.and.right",
-			"text": "LTE on the Wi-Fi + Cellular model"
+			"symbol": "cpu",
+			"text": "A10 Fusion chip"
 		}
 	],
 	"specs": {
@@ -210,7 +186,8 @@
 			]
 		},
 		"discontinued": {
-			"value": "2019-09-10",
+			"value": "2019-09-11",
+			"note": "The day Apple announced its replacement, in Australia. The source gives the US date, 10 September 2019.",
 			"evidence": [
 				{
 					"source": "everymac",
@@ -557,21 +534,19 @@
 		},
 		"lidar": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) LiDAR Scanner"
 				}
 			]
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) ProRes video recording"
 				}
 			]
 		},
@@ -605,11 +580,11 @@
 			]
 		},
 		"microphones": {
-			"value": 1,
+			"value": 2,
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "1 each"
+					"source": "apple-compare",
+					"quote": "Two microphones"
 				}
 			]
 		},
@@ -699,13 +674,13 @@
 		},
 		"thread": {
 			"value": false,
-			"note": "No standard iPad has Thread, so none carries it forward.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
 				}
-			]
+			],
+			"note": "Apple's list of wireless features doesn't include Thread."
 		},
 		"sim": {
 			"value": [
@@ -773,11 +748,10 @@
 		},
 		"smartConnector": {
 			"value": false,
-			"note": "iPad (7th gen) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-compare",
+					"quote": "(blank) Smart Connector"
 				}
 			]
 		},
@@ -793,13 +767,13 @@
 		},
 		"launchOS": {
 			"value": "iOS 11",
-			"note": "Adon's rule: the version released on the same day as the device, or the last one before it.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on the same day as the devices release or the one taht came right before it"
+					"source": "wikipedia-6th",
+					"quote": "iOS 11.3"
 				}
-			]
+			],
+			"note": "It shipped with iOS 11.3."
 		},
 		"latestOS": {
 			"value": "iPadOS 17",
@@ -834,6 +808,70 @@
 				{
 					"source": "everymac-cellular",
 					"quote": "Apple Model No: A1954"
+				}
+			]
+		},
+		"compass": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Digital compass"
+				}
+			]
+		},
+		"gyroscope": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three-axis gyro"
+				}
+			]
+		},
+		"accelerometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Accelerometer"
+				}
+			]
+		},
+		"barometer": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Barometer"
+				}
+			]
+		},
+		"ambientLightSensor": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Ambient light sensor"
+				}
+			]
+		},
+		"nfc": {
+			"value": "None",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Bluetooth 4.2 technology"
+				}
+			],
+			"note": "Apple's list of wireless features doesn't include NFC."
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "3.5 mm headphone jack"
 				}
 			]
 		}
@@ -885,11 +923,10 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no maximum. This iPad has no ProMotion, so it refreshes at 60Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) ProMotion technology"
 						}
 					]
 				},
@@ -961,13 +998,32 @@
 				},
 				"nanoTexture": {
 					"value": false,
-					"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-compare",
+							"quote": "(blank) Nano-texture glass"
 						}
 					]
+				},
+				"bezelRight": {
+					"value": 11.07,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "11.07 ACTIVE AREA"
+						}
+					],
+					"note": "The drawing prints 11.07 mm for this side. Drawing 40.72, iPad (5th and 6th generation) with Wi-Fi + Cellular, on page 232 of the guidelines."
+				},
+				"bezelLeft": {
+					"value": 11.01,
+					"evidence": [
+						{
+							"source": "apple-guidelines-2020",
+							"quote": "11.07 ACTIVE AREA"
+						}
+					],
+					"note": "Not printed for this side. It's the body's 169.47 mm, less the active area's 147.39 mm and the opposite side's 11.07 mm, all from the same drawing. Drawing 40.72, iPad (5th and 6th generation) with Wi-Fi + Cellular, on page 232 of the guidelines."
 				}
 			}
 		}
@@ -994,6 +1050,65 @@
 							"quote": "8-megapixel camera"
 						}
 					]
+				},
+				"aperture": {
+					"value": "ƒ/2.4",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.4 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": 5,
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Five-element lens"
+						}
+					]
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Auto image stabilization"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": "Autofocus",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Autofocus"
+						}
+					]
+				},
+				"slowMotion": {
+					"value": "240 fps",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "Slo‑mo (240 fps)"
+						}
+					]
+				},
+				"cameraVideo": {
+					"value": "1080p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "1080p HD video recording"
+						}
+					]
 				}
 			}
 		},
@@ -1016,6 +1131,56 @@
 						{
 							"source": "apple-specs",
 							"quote": "1.2-megapixel photos"
+						}
+					]
+				},
+				"aperture": {
+					"value": "ƒ/2.2",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "ƒ/2.2 aperture"
+						}
+					]
+				},
+				"fieldOfView": {
+					"value": null,
+					"note": "Apple gives no field of view for this camera."
+				},
+				"lensElements": {
+					"value": null,
+					"note": "Apple doesn't say how many elements this lens has."
+				},
+				"stabilisation": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no optical stabilisation."
+				},
+				"cameraAutofocus": {
+					"value": null,
+					"note": "Apple doesn't say whether this camera can focus."
+				},
+				"slowMotion": {
+					"value": "None",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
+						}
+					],
+					"note": "Apple's list of camera features has no slo-mo."
+				},
+				"cameraVideo": {
+					"value": "720p",
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "720p HD video recording"
 						}
 					]
 				}
@@ -1102,5 +1267,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The sixth-generation iPad (also referred to as the iPad 9.7-inch) is a tablet computer developed and marketed by Apple. It was announced and released in March 2018 and succeeded the fifth-generation iPad, upgraded with the Apple A10 Fusion processor and support for styluses including the Apple Pencil. The iPad was marketed towards educators and schools.",
+		"url": "https://en.wikipedia.org/wiki/IPad_(6th_generation)",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1389040282"
+	}
 }

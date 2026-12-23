@@ -1,0 +1,65 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-power-adapter-extension-cable",
+	"type": "charger",
+	"name": "Apple Power Adapter Extension Cable",
+	"summary": "A longer mains lead that replaces a Mac or iPad adaptor's plug. The photo shows the US plug.",
+	"sources": {
+		"appledb": {
+			"title": "Power Adapter Extension Cable (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Power%20Adapter%20Extension%20Cable.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Power Adapter Extension Cable (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20151222021826/http://www.apple.com:80/au/shop/product/MK122X/A/power-adapter-extension-cable?fnode=8b",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Looked for news of it first being sold by itself; nothing dated."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 29
+			},
+			"note": "Price on Apple's Australian store in December 2015, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Power Adapter Extension Cable A$29.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1689"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1689\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Mains power",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Power Adapter Extension Cable"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Power Adapter Extension Cable/Product"
+		}
+	]
+}

@@ -85,26 +85,41 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/iPod+Nano+7th+Generation+Teardown/10826",
 			"checked": "2026-12-22"
+		},
+		"apple-service": {
+			"title": "Obtaining service for your Apple product after an expired warranty",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102772",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
 		{
-			"symbol": "sparkles",
-			"text": "2.5-inch Multi-Touch screen"
+			"symbol": "display",
+			"text": "A much larger 2.5-inch Multi-Touch screen"
 		},
 		{
-			"symbol": "sparkles",
+			"symbol": "play.rectangle",
+			"text": "Video playback returns"
+		},
+		{
+			"symbol": "cable.connector",
 			"text": "Lightning connector"
 		},
 		{
-			"symbol": "sparkles",
-			"text": "Bluetooth"
+			"symbol": "dot.radiowaves.left.and.right",
+			"text": "Bluetooth for wireless headphones"
+		},
+		{
+			"symbol": "ruler",
+			"text": "The thinnest iPod yet, at 5.4mm"
 		}
 	],
 	"notes": "Apple refreshed the colours in July 2015.",
 	"specs": {
 		"announced": {
-			"value": "2012-09-12",
+			"value": "2012-09-13",
+			"note": "Australian date. Apple announced it in the US on 12 September.",
 			"evidence": [
 				{
 					"source": "apple-set2012",
@@ -324,6 +339,24 @@
 					"quote": "220 mAh battery"
 				}
 			]
+		},
+		"headphoneJack": {
+			"value": true,
+			"evidence": [
+				{
+					"source": "apple-specs-112039",
+					"quote": "3.5 mm headphone jack"
+				}
+			]
+		},
+		"serviceStatus": {
+			"value": "Obsolete",
+			"evidence": [
+				{
+					"source": "apple-service",
+					"quote": "iPod nano (7th generation)"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -486,5 +519,10 @@
 				}
 			]
 		}
-	]
+	],
+	"wikipedia": {
+		"text": "The iPod Nano (stylized and marketed as iPod nano) is a discontinued portable media player designed and formerly marketed by Apple. The first-generation model was introduced on September 7, 2005, as a replacement for the iPod Mini, using flash memory for storage. The iPod Nano went through several models, or generations, after its introduction. Apple discontinued the iPod Nano on July 27, 2017.",
+		"url": "https://en.wikipedia.org/wiki/IPod_Nano",
+		"revision": "https://en.wikipedia.org/w/index.php?oldid=1390061502"
+	}
 }

@@ -13,12 +13,6 @@
 		}
 	],
 	"sources": {
-		"geekbench5-search": {
-			"title": "Geekbench 5 CPU search results for Mac17,16",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v5/cpu/search?q=Mac17,16",
-			"checked": "2026-12-21"
-		},
 		"geekbench5-single": {
 			"title": "Geekbench 5 result 24896677",
 			"publisher": "Geekbench",
@@ -29,12 +23,6 @@
 			"title": "Geekbench 5 result 24790059",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/v5/cpu/24790059",
-			"checked": "2026-12-21"
-		},
-		"geekbench4-search": {
-			"title": "Geekbench 4 CPU search results for Mac17,16",
-			"publisher": "Geekbench",
-			"url": "https://browser.geekbench.com/v4/cpu/search?q=Mac17,16",
 			"checked": "2026-12-21"
 		},
 		"geekbench4-single": {
@@ -95,7 +83,7 @@
 			"title": "Mac Benchmarks — Geekbench 7",
 			"publisher": "Geekbench",
 			"url": "https://browser.geekbench.com/mac-benchmarks.json",
-			"checked": "2026-12-16"
+			"checked": "2026-12-22"
 		},
 		"apple-buy-mac-mini": {
 			"title": "Buy Mac mini",
@@ -120,28 +108,40 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/mac-benchmarks/all-apple-silicon-mac-mini-benchmarks.html",
 			"checked": "2026-12-21"
+		},
+		"wikipedia-m5": {
+			"title": "Apple M5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_M5",
+			"checked": "2026-12-22"
+		},
+		"notebookcheck-m5-gpu": {
+			"title": "Apple M5 Pro & M5 Max GPU Analysis",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-M5-Pro-M5-Max-GPU-Analysis-M5-Max-GPU-on-par-with-the-GeForce-RTX-5070-and-faster-than-Strix-Halo.1246060.0.html",
+			"checked": "2026-12-22"
 		}
 	},
 	"whatChanged": [
 		{
 			"symbol": "cpu",
-			"text": "Up to an 18-core CPU, up from 14 cores"
+			"text": "M5 Pro with up to an 18-core CPU, up from 14"
 		},
 		{
 			"symbol": "sparkles",
-			"text": "Up to a 20-core GPU with Neural Accelerators in each core"
-		},
-		{
-			"symbol": "memorychip",
-			"text": "Memory bandwidth of 307GB/s, up from 273GB/s"
+			"text": "Neural Accelerators in each GPU core"
 		},
 		{
 			"symbol": "wifi",
-			"text": "Wi-Fi 7 and Bluetooth 6, up from Wi-Fi 6E and Bluetooth 5.3"
+			"text": "Wi-Fi 7"
 		},
 		{
 			"symbol": "network",
-			"text": "2.5Gb Ethernet as standard, up from Gigabit Ethernet"
+			"text": "2.5Gb Ethernet as standard"
+		},
+		{
+			"symbol": "dollarsign.circle",
+			"text": "A higher starting price of A$2,699"
 		}
 	],
 	"specs": {
@@ -203,7 +203,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 35.78, 0.02, 32.26, 0.08, 28.68, 0.24, 25.0, 0.64, 21.23, 1.46, 17.44, 2.83, 13.76, 4.8, 10.36, 7.33, 7.33, 10.36, 4.8, 13.76, 2.83, 17.44, 1.46, 21.23, 0.64, 25.0, 0.24, 28.68, 0.08, 32.26, 0.02, 35.78, 0.0],
+			"value": [
+				0.0,
+				35.78,
+				0.02,
+				32.26,
+				0.08,
+				28.68,
+				0.24,
+				25.0,
+				0.64,
+				21.23,
+				1.46,
+				17.44,
+				2.83,
+				13.76,
+				4.8,
+				10.36,
+				7.33,
+				7.33,
+				10.36,
+				4.8,
+				13.76,
+				2.83,
+				17.44,
+				1.46,
+				21.23,
+				0.64,
+				25.0,
+				0.24,
+				28.68,
+				0.08,
+				32.26,
+				0.02,
+				35.78,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -324,30 +359,30 @@
 			]
 		},
 		"geekbench7SingleCore": {
-			"value": 3680,
-			"note": "For 15-core CPU. 18-core CPU: 3666.",
+			"value": 3678,
+			"note": "For 15-core CPU. 18-core CPU: 3665.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 434, \"score\": 3680, \"multicore_score\": 29692"
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 420, \"score\": 3678, \"multicore_score\": 29670"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 294, \"score\": 3666, \"multicore_score\": 33461"
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 291, \"score\": 3665, \"multicore_score\": 33453"
 				}
 			]
 		},
 		"geekbench7MultiCore": {
-			"value": 29692,
-			"note": "For 15-core CPU. 18-core CPU: 33461.",
+			"value": 29670,
+			"note": "For 15-core CPU. 18-core CPU: 33453.",
 			"evidence": [
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 434, \"score\": 3680, \"multicore_score\": 29692"
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (15 CPU cores, 16 GPU cores)\", \"samples\": 420, \"score\": 3678, \"multicore_score\": 29670"
 				},
 				{
 					"source": "geekbench",
-					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 294, \"score\": 3666, \"multicore_score\": 33461"
+					"quote": "\"name\": \"Mac mini (2026)\", \"description\": \"Apple M5 Pro @ 4.6 GHz (18 CPU cores, 20 GPU cores)\", \"samples\": 291, \"score\": 3665, \"multicore_score\": 33453"
 				}
 			]
 		},
@@ -513,11 +548,15 @@
 		},
 		"hdmiMax": {
 			"value": "8K at 60 Hz or 4K at 240 Hz",
-			"note": "Adon confirmed the port is HDMI 2.1. The figure is what Apple lists for HDMI 2.1 on the M4 Mac mini and Mac Studio.",
+			"note": "Apple gives this for displays over any combination of Thunderbolt and HDMI ports.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "2.1"
+					"source": "apple-specs",
+					"quote": "Supports up to three external displays over any combination of Thunderbolt and HDMI ports:"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "Up to two displays: One display up to a native resolution of 8K at 60Hz or 5K at 120Hz or 4K at 240Hz, plus a second display up to 5K at 60Hz over Thunderbolt or 4K at 60Hz over HDMI"
 				}
 			]
 		},
@@ -703,6 +742,31 @@
 							"quote": "Mac mini with M5 Pro starts at RRP A$2,699 inc. GST"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "9600MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m5",
+							"quote": "M5: 12, 16, 24 or 32 GB Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB Ultra: 96, 256 or 512 GB (LPDDR5X, 9600 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m5-gpu",
+							"quote": "64 GB LPDDR5x-9600 RAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		},
@@ -781,9 +845,46 @@
 							"quote": "A$2999"
 						}
 					]
+				},
+				"memoryType": {
+					"value": "9600MHz LPDDR5X",
+					"note": "Apple lists only unified memory; the type comes from two independent sources.",
+					"evidence": [
+						{
+							"source": "wikipedia-m5",
+							"quote": "M5: 12, 16, 24 or 32 GB Pro: 24, 48 or 64 GB Max: 36, 48, 64 or 128 GB Ultra: 96, 256 or 512 GB (LPDDR5X, 9600 MT/s)"
+						},
+						{
+							"source": "notebookcheck-m5-gpu",
+							"quote": "64 GB LPDDR5x-9600 RAM"
+						}
+					]
+				},
+				"storageKind": {
+					"value": [
+						"SSD"
+					],
+					"evidence": [
+						{
+							"source": "apple-specs",
+							"quote": "512GB SSD"
+						}
+					]
 				}
 			}
 		}
+	],
+	"layout": [
+		{ "part": "usb-c-port", "face": "front", "x": 27.05, "y": 27.5, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 127 mm × 127 mm × 50 mm enclosure and port arrangement as the M4 Mac mini, whose Apple 3D model was measured." },
+		{ "part": "usb-c-port", "face": "front", "x": 41.66, "y": 27.5, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "status-light", "face": "front", "x": 87.63, "y": 27.5, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "headphone-jack", "face": "front", "x": 99.06, "y": 27.5, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "power-port", "face": "back", "x": 31.75, "y": 29, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
+		{ "part": "ethernet-port", "face": "back", "x": 53.34, "y": 28, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
+		{ "part": "hdmi-port", "face": "back", "x": 72.39, "y": 29, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 86.36, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 95.25, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
+		{ "part": "thunderbolt-port", "face": "back", "x": 104.14, "y": 29, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true }
 	],
 	"finishes": [
 		{

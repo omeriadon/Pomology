@@ -92,7 +92,7 @@ struct OperatingSystemEntity: IndexedEntity {
 	@EntityProperty(title: "Name", description: "The system's name and major version, such as iOS 27 or macOS 15 Sequoia.")
 	var name: String
 
-	@EntityProperty(title: "Platform", description: "Which Apple platform it runs on: iOS, iPadOS, macOS, watchOS or visionOS.")
+	@EntityProperty(title: "Platform", description: "Which Apple platform it runs on: iOS, iPadOS, macOS, watchOS, tvOS or visionOS.")
 	var platform: String
 
 	@EntityProperty(title: "Version", description: "The major version number, such as 27, without any point release.")

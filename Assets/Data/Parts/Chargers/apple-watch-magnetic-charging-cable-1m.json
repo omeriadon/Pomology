@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-watch-magnetic-charging-cable-1m",
+	"type": "charger",
+	"name": "Apple Watch Magnetic Charging Cable (1 m)",
+	"summary": "The one-metre Apple Watch charging cable with a plastic puck and USB-A plug.",
+	"sources": {
+		"appledb": {
+			"title": "Magnetic Charging Cable (1m) [Plastic] (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Magnetic%20Charging%20Cable%20%281m%29%20%5BPlastic%5D.json",
+			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "Apple Watch Magnetic Charging Cable (1m) (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20191021044500/https://www.apple.com/au/shop/product/MX2E2AM/A/apple-watch-magnetic-charging-cable-1m?fnode=5c011f9f3dc80defe1bc30950f5fef77680c134ca2edbdc25964a2e1c8bb93d3e07478fe68f57fa381abe1b96b3441e4c4c576e85ae700cf7f748f991bb1ee34ecf6aff7afaf5a6d8b5d8397d49de7f4a5665b073eba0f166ed7c3fc2371f0b7",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "Its price was announced in March 2015, but no source found giving the day this cable first shipped."
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 45
+			},
+			"note": "Price on Apple's Australian store in October 2019, from an archived copy.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "Apple Watch Magnetic Charging Cable (1 m) A$45.00"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1598",
+				"A1768"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"model\":[\"A1598\",\"A1768\"]"
+				}
+			]
+		},
+		"accessoryConnection": {
+			"value": "Magnetic charger to USB-A",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "Magnetic Charging Cable"
+				}
+			]
+		},
+		"cableLength": {
+			"value": 1,
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "(1m)"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Chargers/Apple Watch Magnetic Charging Cable (1 m)/Product"
+		}
+	]
+}

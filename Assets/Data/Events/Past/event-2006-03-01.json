@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2006-03-01",
+	"name": {
+		"value": "Come see some fun new products from Apple",
+		"evidence": [
+			{
+				"source": "apple-invite-archive",
+				"quote": "Come see some fun new products from Apple"
+			}
+		]
+	},
+	"title": "Mac mini with Intel and iPod Hi-Fi",
+	"format": "keynote",
+	"date": {
+		"value": "2006-03-01",
+		"note": "It was 28 February 2006 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "apple-unveils-mac-mini-with-intel-core-duo",
+				"quote": "February 28, 2006"
+			}
+		]
+	},
+	"summary": "Apple unveiled a Mac mini with Intel processors and announced the iPod Hi-Fi speaker.",
+	"devices": [
+		"mac-mini-early-2006"
+	],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "iPod Hi-Fi",
+			"description": "A home speaker system for iPod.",
+			"symbol": "hifispeaker",
+			"evidence": [
+				{
+					"source": "apple-announces-ipod-hi-fi",
+					"quote": "Apple® today announced iPod® Hi-Fi, an all-new high-fidelity speaker system that works seamlessly with the iPod to redefine the"
+				}
+			]
+		}
+	],
+	"invite": {
+		"asset": "Events/event-2006-03-01"
+	},
+	"icon": {
+		"asset": "Events/Icons/event-2006-03-01"
+	},
+	"sources": {
+		"apple-announces-ipod-hi-fi": {
+			"title": "Apple Announces iPod Hi-Fi",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/02/28Apple-Announces-iPod-Hi-Fi/",
+			"checked": "2026-12-22"
+		},
+		"apple-unveils-mac-mini-with-intel-core-duo": {
+			"title": "Apple Unveils Mac mini with Intel Core Duo",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/02/28Apple-Unveils-Mac-mini-with-Intel-Core-Duo/",
+			"checked": "2026-12-22"
+		},
+		"apple-invite-archive": {
+			"title": "Apple Event February 2006: Mac mini, iPod Hi-Fi",
+			"publisher": "Apple Invite Archive",
+			"url": "https://appleinvitearchive.com/event/2006-02-come-see-some-fun-new-products-from-apple/",
+			"checked": "2026-12-22"
+		}
+	}
+}
