@@ -12,6 +12,7 @@ import SwiftUI
 /// - `pomology://compare` opens Compare. `pomology://compare/<id>/<id>` also puts those devices side by side.
 /// - `pomology://events`, `pomology://event/<id>`, `pomology://betas` and `pomology://beta/<id>` open those pages.
 /// - `pomology://glossary` and `pomology://glossary/<id>` open the glossary and one of its terms.
+/// - `pomology://services` and `pomology://services/<id>` open the subscriptions and one of them.
 /// - `pomology://wallpapers`, `pomology://utilities` and `pomology://utility/<kind>` open those pages. `pomology://identify` opens Identify.
 nonisolated enum DeepLink: Equatable {
 	/// Search with nothing typed, which shows the hub.
@@ -36,6 +37,8 @@ nonisolated enum DeepLink: Equatable {
 	case glossaryTerm(String)
 	case leadership
 	case leader(String)
+	case services
+	case service(String)
 	case wallpapers
 	case utilities
 	case utility(UtilityKind)
@@ -69,6 +72,8 @@ nonisolated enum DeepLink: Equatable {
 			case let ("glossary", id?): self = .glossaryTerm(id)
 			case ("leadership", nil): self = .leadership
 			case let ("leadership", id?): self = .leader(id)
+			case ("services", nil): self = .services
+			case let ("services", id?): self = .service(id)
 			case ("wallpapers", _): self = .wallpapers
 			case ("utilities", _): self = .utilities
 			case ("identify", _): self = .utility(.identify)
@@ -100,6 +105,8 @@ nonisolated enum DeepLink: Equatable {
 			case let .glossaryTerm(id): ("glossary", [id])
 			case .leadership: ("leadership", [])
 			case let .leader(id): ("leadership", [id])
+			case .services: ("services", [])
+			case let .service(id): ("services", [id])
 			case .wallpapers: ("wallpapers", [])
 			case .utilities: ("utilities", [])
 			case let .utility(kind): ("utility", [kind.rawValue])
@@ -196,6 +203,14 @@ extension Browser {
 				if catalogue.leader(id) != nil {
 					path(for: .leadership).wrappedValue = [.leader(id)]
 					open(Route.leader(id), in: catalogue)
+				}
+			case .services:
+				reveal(.services)
+			case let .service(id):
+				reveal(.services)
+				if catalogue.service(id) != nil {
+					path(for: .services).wrappedValue = [.service(id)]
+					open(Route.service(id), in: catalogue)
 				}
 			case .wallpapers:
 				reveal(.wallpapers)

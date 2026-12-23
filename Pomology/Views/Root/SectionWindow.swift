@@ -37,7 +37,7 @@
 
 		/// Events, Beta Timelines and the Glossary are one page each.
 		private var fillsWindow: Bool {
-			destination == .events || destination == .betas || destination == .glossary || destination == .leadership || destination == .wallpapers || destination == .search
+			destination == .events || destination == .betas || destination == .glossary || destination == .leadership || destination == .services || destination == .wallpapers || destination == .search
 		}
 
 		@ViewBuilder private var page: some View {
@@ -45,6 +45,7 @@
 				case .betas: BetasView()
 				case .glossary: GlossaryView()
 				case .leadership: LeadershipView()
+				case .services: ServicesView()
 				case .wallpapers: WallpapersView()
 				case .search: SearchView()
 				default: EventsView()
@@ -64,7 +65,7 @@
 				case let .collection(section):
 					CollectionView(selection: $selection)
 						.toolbarTitleView(section.title)
-				case .more, .events, .betas, .glossary, .leadership, .wallpapers, .search:
+				case .more, .events, .betas, .glossary, .leadership, .services, .wallpapers, .search:
 					MoreView(selection: $selection)
 			}
 		}

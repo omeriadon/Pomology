@@ -18,6 +18,7 @@ Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Wat
 	- HomeView: `HomeView/apple-homeview.json`
 	- Apple Vision Pro: `Vision/apple-vision-pro-m5.json`, with `m5` and `r1` in `Parts/Chips/`
 - `Assets/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
+- `Assets/Data/Services/` holds Apple's subscriptions, one file each, with their icons in `Assets/Photos/Services/`. See `Services`.
 - `Schemas/` holds the JSON Schemas.
 
 Check your work with `scripts/check.sh`. It must finish with "All checks passed". It runs `bun run validate`, which can tell whether a value makes sense but not whether it's true, and `Tools/check_catalogue.sh`, which reads every file with the app's own decoding code, as the app does at launch, and catches a value the schema allows but the app can't read, such as an unknown scope.
@@ -475,6 +476,14 @@ The app works out each device's status (Coming Soon, On Sale, Refurbished by App
 
 - `store` is `New` or `Refurbished`, and is left out when Apple's Australian store sold the device neither way. Quote the model's name from the buy page, such as `https://www.apple.com/au/shop/buy-iphone`, or from the refurbished page, such as `https://www.apple.com/au/shop/refurbished/mac`. Match the chip and size. When Apple stops selling a device, add its `discontinued` date and change or remove `store`. The app only trusts `Refurbished` for 90 days after `checked`.
 - `serviceStatus` is `Vintage` or `Obsolete`, copied from Apple's lists at `https://support.apple.com/en-au/102772`, and is left out when the device is on neither. Quote the list entry exactly.
+
+## Services
+
+One file per subscription, `Assets/Data/Services/service-<name>.json`, following `Schemas/service.schema.json`. Values are Australian; a feature's `us` holds what differs in the United States, and a price has both currencies in `amounts`. Leave a currency out when the plan isn't sold there, and use `null` with a `note` when it's unknown. Every feature answers for every plan.
+
+Prices come from Apple's own pages first (`apple.com/au` and `apple.com`, then Apple Support), with a quote that includes the amount. To refresh them, run `python3 Tools/check_service_prices.py`: it downloads each price's page afresh and lists quotes that have gone. Update the amount, quote and the source's `checked` date, then set `pricesChecked` once every price in the file has been checked. A page it can't read has to be checked by hand.
+
+`icon`, on a service or a feature, is an asset name such as `Services/Apple Music`, saved as `Assets/Photos/Services/Apple Music.heic` or `.png`, with an optional `~dark` version. It's shown instead of `symbol`, and keeps its own shape and colours. `symbol` is optional, and Adon picks every one, so don't add any.
 
 ## Writing
 

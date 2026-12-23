@@ -19,6 +19,7 @@ swiftc -parse-as-library -o "$build/check-catalogue" \
 	Pomology/Model/Glossary.swift \
 	Pomology/Model/Wallpaper.swift \
 	Pomology/Model/Leadership.swift \
+	Pomology/Model/Service.swift \
 	Pomology/Model/LifecycleStatus.swift \
 	Pomology/Model/CatalogueRecord.swift \
 	Pomology/Model/CatalogueContents.swift \

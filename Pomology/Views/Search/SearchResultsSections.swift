@@ -26,6 +26,8 @@ struct SearchResultsSections: View {
 				betasSection
 			case .terms:
 				termsSection
+			case .services:
+				servicesSection
 		}
 	}
 
@@ -58,6 +60,8 @@ struct SearchResultsSections: View {
 				betaRow(timeline)
 			case let .term(term):
 				termRow(term)
+			case let .service(service):
+				serviceRow(service)
 		}
 	}
 
@@ -107,6 +111,24 @@ struct SearchResultsSections: View {
 				ForEach(results.terms) { term in
 					termRow(term)
 				}
+			}
+		}
+	}
+
+	@ViewBuilder private var servicesSection: some View {
+		if !results.services.isEmpty {
+			Section("Services") {
+				ForEach(results.services) { service in
+					serviceRow(service)
+				}
+			}
+		}
+	}
+
+	private func serviceRow(_ service: Service) -> some View {
+		RouteLink(route: .service(service.id)) {
+			HubRow(title: service.name, detail: service.tagline, roundsArt: false) { side in
+				ServiceMark(icon: service.icon, symbol: service.symbol, size: side)
 			}
 		}
 	}

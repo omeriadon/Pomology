@@ -33,7 +33,7 @@ nonisolated struct SearchEvent: Identifiable, Hashable, Sendable {
 
 /// The typed sections in global search, ordered dynamically by relevance (continuous h-index).
 nonisolated enum SearchSection: String, CaseIterable, Identifiable, Hashable, Sendable {
-	case devices, parts, systems, events, betas, terms
+	case devices, parts, systems, events, betas, terms, services
 
 	var id: Self { self }
 }
@@ -46,6 +46,7 @@ nonisolated enum TopSearchItem: Hashable, Sendable {
 	case event(SearchEvent)
 	case beta(BetaTimeline)
 	case term(GlossaryTerm)
+	case service(Service)
 
 	var id: String {
 		switch self {
@@ -55,6 +56,7 @@ nonisolated enum TopSearchItem: Hashable, Sendable {
 			case let .event(event): "top.event.\(event.id)"
 			case let .beta(timeline): "top.beta.\(timeline.id)"
 			case let .term(term): "top.term.\(term.id)"
+			case let .service(service): "top.service.\(service.id)"
 		}
 	}
 }
@@ -80,12 +82,13 @@ nonisolated struct SearchResults: Hashable, Sendable {
 	var events: [SearchEvent] = []
 	var betas: [BetaTimeline] = []
 	var terms: [GlossaryTerm] = []
+	var services: [Service] = []
 	var topResults: [TopSearchResult] = []
 	/// Populated sections ordered by relevance (highest first) using a continuous h-index.
 	var sectionOrder: [SearchSection] = []
 
 	var isEmpty: Bool {
-		devices.isEmpty && parts.isEmpty && systems.isEmpty && events.isEmpty && betas.isEmpty && terms.isEmpty
+		devices.isEmpty && parts.isEmpty && systems.isEmpty && events.isEmpty && betas.isEmpty && terms.isEmpty && services.isEmpty
 	}
 
 	var populatedSectionCount: Int {
@@ -96,11 +99,12 @@ nonisolated struct SearchResults: Hashable, Sendable {
 			!events.isEmpty,
 			!betas.isEmpty,
 			!terms.isEmpty,
+			!services.isEmpty,
 		].count(where: { $0 })
 	}
 
 	var totalCount: Int {
-		devices.count + parts.count + systems.count + events.count + betas.count + terms.count
+		devices.count + parts.count + systems.count + events.count + betas.count + terms.count + services.count
 	}
 
 	var showsTopResults: Bool {
@@ -244,6 +248,7 @@ nonisolated enum GlobalSearch {
 						+ catalogue.upcomingEvents.map { .upcoming($0) }
 				let betas = catalogue.betaTimelines
 				let terms = catalogue.glossary.flatMap(\.terms)
+				let services = catalogue.services
 
 				let tokenCount = plan.tokens.count
 				var deviceProgress = devices.map { _ in ItemProgress(tokenCount: tokenCount) }
@@ -252,6 +257,7 @@ nonisolated enum GlobalSearch {
 				var eventProgress = eventSources.map { _ in ItemProgress(tokenCount: tokenCount) }
 				var betaProgress = betas.map { _ in ItemProgress(tokenCount: tokenCount) }
 				var termProgress = terms.map { _ in ItemProgress(tokenCount: tokenCount) }
+				var serviceProgress = services.map { _ in ItemProgress(tokenCount: tokenCount) }
 
 				var lastSnapshot: SearchResults?
 
@@ -263,6 +269,7 @@ nonisolated enum GlobalSearch {
 						events: eventSources, eventProgress: eventProgress,
 						betas: betas, betaProgress: betaProgress,
 						terms: terms, termProgress: termProgress,
+						services: services, serviceProgress: serviceProgress,
 						limit: limit
 					)
 					if snapshot != lastSnapshot {
@@ -297,6 +304,10 @@ nonisolated enum GlobalSearch {
 					if Task.isCancelled { continuation.finish(); return }
 					termProgress[index].absorb(fields: termPrimaryFields(terms[index]), plan: plan, buffers: &buffers)
 				}
+				for index in services.indices {
+					if Task.isCancelled { continuation.finish(); return }
+					serviceProgress[index].absorb(fields: servicePrimaryFields(services[index]), plan: plan, buffers: &buffers)
+				}
 
 				emitIfChanged()
 				await Task.yield()
@@ -327,6 +338,10 @@ nonisolated enum GlobalSearch {
 				for index in terms.indices {
 					if Task.isCancelled { continuation.finish(); return }
 					termProgress[index].absorb(fields: termSecondaryFields(terms[index]), plan: plan, buffers: &buffers)
+				}
+				for index in services.indices {
+					if Task.isCancelled { continuation.finish(); return }
+					serviceProgress[index].absorb(fields: serviceSecondaryFields(services[index]), plan: plan, buffers: &buffers)
 				}
 
 				emitIfChanged()
@@ -412,6 +427,7 @@ nonisolated enum GlobalSearch {
 					events: eventSources, eventProgress: eventProgress,
 					betas: betas, betaProgress: betaProgress,
 					terms: terms, termProgress: termProgress,
+					services: services, serviceProgress: serviceProgress,
 					limit: limit
 				)
 				if finalSnapshot != lastSnapshot {
@@ -435,6 +451,7 @@ nonisolated enum GlobalSearch {
 		events: [EventSource], eventProgress: [ItemProgress],
 		betas: [BetaTimeline], betaProgress: [ItemProgress],
 		terms: [GlossaryTerm], termProgress: [ItemProgress],
+		services: [Service], serviceProgress: [ItemProgress],
 		limit: Int
 	) -> SearchResults {
 		func ranked<Item>(_ items: [Item], progress: [ItemProgress]) -> [(item: Item, score: Double)] {
@@ -452,6 +469,7 @@ nonisolated enum GlobalSearch {
 		let rankedEvents = Array(ranked(events, progress: eventProgress).prefix(limit))
 		let rankedBetas = Array(ranked(betas, progress: betaProgress).prefix(limit))
 		let rankedTerms = Array(ranked(terms, progress: termProgress).prefix(limit))
+		let rankedServices = Array(ranked(services, progress: serviceProgress).prefix(limit))
 
 		let sectionScores: [(section: SearchSection, relevance: Double)] = [
 			(.devices, sectionRelevance(scores: rankedDevices.map(\.score))),
@@ -460,6 +478,7 @@ nonisolated enum GlobalSearch {
 			(.events, sectionRelevance(scores: rankedEvents.map(\.score))),
 			(.betas, sectionRelevance(scores: rankedBetas.map(\.score))),
 			(.terms, sectionRelevance(scores: rankedTerms.map(\.score))),
+			(.services, sectionRelevance(scores: rankedServices.map(\.score))),
 		]
 		let sectionOrder = sectionScores
 			.filter { $0.relevance > 0 }
@@ -473,6 +492,7 @@ nonisolated enum GlobalSearch {
 			events: rankedEvents.map(\.item.searchEvent),
 			betas: rankedBetas.map(\.item),
 			terms: rankedTerms.map(\.item),
+			services: rankedServices.map(\.item),
 			topResults: [],
 			sectionOrder: sectionOrder
 		)
@@ -498,6 +518,9 @@ nonisolated enum GlobalSearch {
 			})
 			candidates.append(contentsOf: rankedTerms.prefix(SearchResults.topResultsLimit).map {
 				TopSearchResult(item: .term($0.item), score: $0.score)
+			})
+			candidates.append(contentsOf: rankedServices.prefix(SearchResults.topResultsLimit).map {
+				TopSearchResult(item: .service($0.item), score: $0.score)
 			})
 			result.topResults = Array(
 				candidates
@@ -923,6 +946,17 @@ nonisolated enum GlobalSearch {
 
 	private static func termSecondaryFields(_ term: GlossaryTerm) -> [Field] {
 		[Field(value: term.definition, weight: 0.78, kind: .prose)]
+	}
+
+	// MARK: - Service Fields
+
+	private static func servicePrimaryFields(_ service: Service) -> [Field] {
+		[Field(value: service.name, weight: 0.96)] + service.plans.map { Field(value: "\(service.name) \($0.name)", weight: 0.85) }
+	}
+
+	private static func serviceSecondaryFields(_ service: Service) -> [Field] {
+		[Field(value: service.tagline, weight: 0.8, kind: .prose), Field(value: service.summary, weight: 0.72, kind: .prose)]
+			+ service.groups.flatMap(\.features).map { Field(value: $0.label, weight: 0.7) }
 	}
 
 	// MARK: - Spec Text Helpers

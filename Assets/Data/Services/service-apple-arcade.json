@@ -1,0 +1,241 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-arcade",
+	"name": "Apple Arcade",
+	"icon": "Services/Apple Arcade",
+	"category": "entertainment",
+	"order": 2,
+	"tagline": "Games with no ads or in-app purchases",
+	"summary": "A game subscription with hundreds of games for Apple devices, without ads or in-app purchases.",
+	"launched": "2019-09-19",
+	"trial": "Three months free with an eligible new Apple device.",
+	"notes": [],
+	"plans": [
+		{
+			"id": "arcade",
+			"name": "Apple Arcade",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 9.99,
+						"USD": 6.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$9.99 per month or A$79.99 per year."
+						},
+						{
+							"source": "us",
+							"quote": "$6.99 per month or $49.99 per year."
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 79.99,
+						"USD": 49.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$9.99 per month or A$79.99 per year."
+						},
+						{
+							"source": "us",
+							"quote": "$6.99 per month or $49.99 per year."
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "games",
+			"title": "Games",
+			"features": [
+				{
+					"id": "library",
+					"label": "Games",
+					"values": {
+						"arcade": "200+"
+					},
+					"note": "Not every game runs on every device.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Game availability for the 200+ titles across devices varies based on hardware and software compatibility."
+						}
+					]
+				},
+				{
+					"id": "ad-free",
+					"label": "No Ads",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "all without ads or in-app purchases."
+						}
+					]
+				},
+				{
+					"id": "no-purchases",
+					"label": "No In-App Purchases",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "all without ads or in-app purchases."
+						}
+					]
+				},
+				{
+					"id": "offline",
+					"label": "Offline Play",
+					"detail": "Many games play without a connection.",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Play online or offline"
+						}
+					]
+				},
+				{
+					"id": "originals",
+					"label": "Arcade Originals",
+					"detail": "Games made for Apple Arcade.",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Arcade Originals are playable across iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro."
+						}
+					]
+				},
+				{
+					"id": "classics",
+					"label": "App Store Greats",
+					"detail": "Older App Store favourites, on iPhone, iPad and Apple Vision Pro.",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "App Store Greats are available on iPhone, iPad and Apple Vision Pro."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "playing",
+			"title": "Playing",
+			"features": [
+				{
+					"id": "family",
+					"label": "Family Sharing",
+					"values": {
+						"arcade": "Up to 6 people"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "you can share your subscription with up to five family members."
+						}
+					]
+				},
+				{
+					"id": "devices",
+					"label": "Devices",
+					"values": {
+						"arcade": "iPhone, iPad, Mac, Apple TV 4K, Vision Pro"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can play Apple Arcade games on iPhone, iPad, Mac, Apple TV 4K and Apple Vision Pro."
+						}
+					]
+				},
+				{
+					"id": "controllers",
+					"label": "Game Controller Support",
+					"values": {
+						"arcade": "Many games"
+					},
+					"note": "Some games on Apple TV 4K need a controller. Controllers are sold separately.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can use a game controller to play many games in Apple Arcade."
+						}
+					]
+				},
+				{
+					"id": "saved-progress",
+					"label": "Progress Kept With iCloud",
+					"detail": "Progress is still there after resubscribing.",
+					"values": {
+						"arcade": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "if you have iCloud enabled, your game progress will be available if you resubscribe."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "launch",
+			"quote": "Apple Arcade will be available on September 19 with iOS 13"
+		},
+		{
+			"source": "au",
+			"quote": "a game subscription service that offers unlimited access to hundreds of premium games"
+		},
+		{
+			"source": "au",
+			"quote": "You could also get 3 months of Apple Arcade free when you buy an eligible Apple device."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au": {
+			"title": "Apple Arcade - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-arcade/",
+			"checked": "2026-12-23"
+		},
+		"us": {
+			"title": "Apple Arcade - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-arcade/",
+			"checked": "2026-12-23"
+		},
+		"launch": {
+			"title": "Apple Arcade invites you to play something extraordinary",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2019/09/apple-arcade-invites-you-to-play-something-extraordinary/",
+			"checked": "2026-12-23"
+		}
+	}
+}

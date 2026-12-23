@@ -90,6 +90,7 @@ private struct SidebarMoreSection: View {
 				SidebarItem(title: "Beta Timelines", destination: .betas) { Image(systemName: AppTab.betasSymbol) }
 				SidebarItem(title: "Glossary", destination: .glossary) { Image(systemName: "character.book.closed") }
 				SidebarItem(title: "Apple Leadership", destination: .leadership) { Image(systemName: "person.3") }
+				SidebarItem(title: "Services", destination: .services) { Image(systemName: AppTab.servicesSymbol) }
 				SidebarItem(title: "Wallpapers", destination: .wallpapers) { Image(systemName: "photo.on.rectangle.angled") }
 				// Utilities live in a window of their own, not in this one.
 				Button {

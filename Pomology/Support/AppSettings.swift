@@ -18,6 +18,8 @@ nonisolated extension Defaults.Keys {
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
 	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)
+	/// The same for a subscription's plans, which start with everything.
+	static let serviceDifferencesOnly = Key<Bool>("serviceDifferencesOnly", default: false, iCloud: true)
 	static let highlightsBetter = Key<Bool>("highlightsBetter", default: true, iCloud: true)
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
 	/// Whether band grids show the larger of their two column counts. The stored name is from when that was three.

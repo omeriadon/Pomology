@@ -202,6 +202,7 @@ struct AppCommands: Commands {
 			go("Beta Timelines", Image(systemName: AppTab.betasSymbol), to: .betas)
 			go("Glossary", Image(systemName: "character.book.closed"), to: .glossary)
 			go("Apple Leadership", Image(systemName: "person.3"), to: .leadership)
+			go("Services", Image(systemName: AppTab.servicesSymbol), to: .services)
 			go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
 			Menu("Utilities", systemImage: "wrench.and.screwdriver") {
 				ForEach(UtilityKind.allCases) { kind in

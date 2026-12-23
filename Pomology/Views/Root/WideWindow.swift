@@ -17,7 +17,7 @@ struct WideWindow: View {
 	private var fillsWindow: Bool {
 		switch destination {
 			case .category: mode != .list
-			case .events, .betas, .glossary, .leadership, .wallpapers, .search: true
+			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .search: true
 			default: false
 		}
 	}

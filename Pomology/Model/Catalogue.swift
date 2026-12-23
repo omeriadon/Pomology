@@ -60,6 +60,8 @@ final nonisolated class Catalogue: Sendable {
 	let wallpapers: [Wallpaper]
 	/// Apple's executive team and Board of Directors, in display order.
 	let leaders: [Leader]
+	/// Apple's subscriptions, by category and then their order in it.
+	let services: [Service]
 	/// Geekbench 6 scores by chip, and the highest score for each bar's scale.
 	let performance: ChipPerformance
 	private let systemsByID: [String: OperatingSystem]
@@ -144,6 +146,10 @@ final nonisolated class Catalogue: Sendable {
 		wallpapersByGroup = Dictionary(uniqueKeysWithValues: wallpaperCollections.map { ($0.group, $0.wallpapers) })
 		leaders = contents.leadership.flatMap(\.leaders)
 		leadersByID = Dictionary(uniqueKeysWithValues: leaders.map { ($0.id, $0) })
+		let headings = Service.Category.allCases
+		services = contents.services.sorted {
+			(headings.firstIndex(of: $0.category)!, $0.order, $0.name) < (headings.firstIndex(of: $1.category)!, $1.order, $1.name)
+		}
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		performance = ChipPerformance(devices: devices, parts: contents.parts)
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
@@ -242,6 +248,7 @@ final nonisolated class Catalogue: Sendable {
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
 	func glossaryTerm(_ id: String) -> GlossaryTerm? { glossary.lazy.flatMap(\.terms).first { $0.id == id } }
 	func leader(_ id: String) -> Leader? { leadersByID[id] }
+	func service(_ id: String) -> Service? { services.first { $0.id == id } }
 
 	var executives: [Leader] { leaders.filter(\.isExecutive) }
 	var boardOfDirectors: [Leader] { leaders.filter(\.isOnBoard) }

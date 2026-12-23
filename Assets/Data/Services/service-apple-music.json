@@ -1,0 +1,644 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-music",
+	"name": "Apple Music",
+	"icon": "Services/Apple Music",
+	"category": "entertainment",
+	"order": 0,
+	"tagline": "Music streaming",
+	"summary": "Apple's music streaming service, with over 100 million songs. It's sold as Student, Individual and Family plans.",
+	"launched": "2015-06-30",
+	"trial": "Three months free on Individual and Family for new subscribers until 6 January 2027, otherwise one month. One month on Student.",
+	"notes": [
+		"The Voice plan, a cheaper Siri-only tier, was discontinued in November 2023.",
+		"New subscribers can also get three months free with an eligible new device.",
+		"Prices rose in July 2026.",
+		"In the United States only, Playlist Playground is in beta."
+	],
+	"plans": [
+		{
+			"id": "student",
+			"name": "Student",
+			"summary": "For verified university or college students.",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 7.99,
+						"USD": 6.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$7.99 per month"
+						},
+						{
+							"source": "us",
+							"quote": "$6.99/month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "individual",
+			"name": "Individual",
+			"summary": "For one person.",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 14.99,
+						"USD": 11.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$14.99 per month."
+						},
+						{
+							"source": "us",
+							"quote": "$11.99/month"
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": null,
+						"USD": 119
+					},
+					"note": "The US price is from a TidBITS editor's comment under its article, dated 20 July 2026. Apple's web pages don't list an annual plan, and no current Australian figure was found.",
+					"evidence": [
+						{
+							"source": "tidbits",
+							"quote": "Apple hides the annual Individual plan"
+						},
+						{
+							"source": "tidbits",
+							"quote": "I can confirm that it’s $119 there."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "family",
+			"name": "Family",
+			"summary": "Up to six people through Family Sharing.",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 23.99,
+						"USD": 19.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$23.99 per month."
+						},
+						{
+							"source": "us",
+							"quote": "$19.99/month"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "sharing",
+			"title": "People and Devices",
+			"features": [
+				{
+					"id": "people",
+					"label": "People",
+					"values": {
+						"student": "1 person",
+						"individual": "1 person",
+						"family": "Up to 6 people"
+					},
+					"evidence": [
+						{
+							"source": "family",
+							"quote": "up to six people can enjoy unlimited access to Apple Music"
+						},
+						{
+							"source": "au",
+							"quote": "Share with up to five people via Family Sharing"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						}
+					]
+				},
+				{
+					"id": "family-sharing",
+					"label": "Family Sharing",
+					"detail": "Shares the subscription with a Family Sharing group.",
+					"values": {
+						"student": false,
+						"individual": false,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Share with up to five people via Family Sharing"
+						},
+						{
+							"source": "terms",
+							"quote": "An Individual Apple Music membership allows you to stream on a single device at a time"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						}
+					]
+				},
+				{
+					"id": "simultaneous-streams",
+					"label": "Devices Streaming at Once",
+					"values": {
+						"student": "1 device",
+						"individual": "1 device",
+						"family": "Up to 6 devices"
+					},
+					"note": "The terms name only Individual and Family. Apple says students get the same features as individual members.",
+					"evidence": [
+						{
+							"source": "terms",
+							"quote": "An Individual Apple Music membership allows you to stream on a single device at a time; a Family membership allows you or your Family members to stream on up to six (6) devices at a time."
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						}
+					]
+				},
+				{
+					"id": "libraries",
+					"label": "Separate Libraries",
+					"detail": "Each person's own library, recommendations and playlists.",
+					"values": {
+						"student": "1 library",
+						"individual": "1 library",
+						"family": "1 per person"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Each person gets their own library, recommendations and playlists"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "eligibility",
+			"title": "Eligibility and Offers",
+			"features": [
+				{
+					"id": "student-verification",
+					"label": "Student Verification",
+					"detail": "Proof of study at a college or university is needed, and is checked again each year.",
+					"values": {
+						"student": true,
+						"individual": false,
+						"family": false
+					},
+					"note": "Only the Student plan asks for verification.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Special pricing for verified students"
+						},
+						{
+							"source": "student",
+							"quote": "You must be a student studying an associate degree, bachelor’s degree, post-graduate degree or equivalent higher education course at a college or university."
+						}
+					]
+				},
+				{
+					"id": "student-limit",
+					"label": "Student Price Limit",
+					"detail": "After the limit, or if not re-verified, it renews as Individual.",
+					"values": {
+						"student": "Up to 48 months",
+						"individual": "Not a student plan",
+						"family": "Not a student plan"
+					},
+					"evidence": [
+						{
+							"source": "student",
+							"quote": "you can subscribe to Apple Music at a discounted monthly rate for up to 48 months"
+						},
+						{
+							"source": "student",
+							"quote": "Your student subscription will automatically renew as an Apple Music individual subscription."
+						}
+					]
+				},
+				{
+					"id": "free-trial",
+					"label": "Free Trial",
+					"detail": "Free period for new subscribers.",
+					"values": {
+						"student": "1 month",
+						"individual": "3 months until 6 Jan 2027, then 1 month",
+						"family": "3 months until 6 Jan 2027, then 1 month"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Offer valid 7 December 2026 to 6 January 2027. Other new subscribers receive one month free."
+						},
+						{
+							"source": "au",
+							"quote": "first month free for new subscribers"
+						}
+					]
+				},
+				{
+					"id": "apple-tv",
+					"label": "Apple TV Included",
+					"values": {
+						"student": true,
+						"individual": false,
+						"family": false
+					},
+					"note": "A limited-time offer that Apple can end. It can't be shared with Family Sharing.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Comes with Apple TV at no extra cost"
+						},
+						{
+							"source": "student",
+							"quote": "For a limited time, you also get access to Apple TV content at no extra cost."
+						}
+					]
+				},
+				{
+					"id": "apple-tv-streams",
+					"label": "Apple TV Streams at Once",
+					"values": {
+						"student": "1 device",
+						"individual": "Not included",
+						"family": "Not included"
+					},
+					"evidence": [
+						{
+							"source": "tvstream",
+							"quote": "Apple Music student subscription with Apple TV access: One subscription allows you to stream Apple TV on one device at a time."
+						},
+						{
+							"source": "au",
+							"quote": "Comes with Apple TV at no extra cost"
+						}
+					]
+				},
+				{
+					"id": "apple-one",
+					"label": "Included in Apple One",
+					"values": {
+						"student": null,
+						"individual": true,
+						"family": true
+					},
+					"note": "Apple names only the Individual and Family plans, and doesn't say outright whether a Student plan can be part of Apple One.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Apple Music Individual Plan and the Apple Music Family Plan are also included in"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "listening",
+			"title": "Listening",
+			"features": [
+				{
+					"id": "catalogue",
+					"label": "Over 100 Million Songs",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Over 100 million songs, ad‑free and available to download for offline listening"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "ad-free",
+					"label": "No Ads",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Apple Music has zero ads."
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "downloads",
+					"label": "Offline Downloads",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Over 100 million songs, ad‑free and available to download for offline listening"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "lossless",
+					"label": "Lossless Audio",
+					"detail": "Up to 24-bit/192 kHz.",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Spatial Audio and lossless audio quality"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "spatial-audio",
+					"label": "Spatial Audio",
+					"detail": "Spatial Audio with Dolby Atmos on selected songs.",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Spatial Audio and lossless audio quality"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "classical",
+					"label": "Apple Music Classical",
+					"icon": "Services/Apple Music Classical",
+					"detail": "A separate classical music app.",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Apple Music Classical is included with Apple Music Student, Individual and Family Plans."
+						}
+					]
+				},
+				{
+					"id": "playlists",
+					"label": "Curated Playlists",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Exclusive artist access and curated playlists"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "sing",
+					"label": "Apple Music Sing",
+					"detail": "Sing along with real-time lyrics and adjustable vocals.",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "With Apple Music Sing, you and your friends can sing along to millions of songs."
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				},
+				{
+					"id": "siri",
+					"label": "Siri",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "With a Siri-enabled device and any Apple Music plan, you can enjoy all the features of Apple Music and Siri."
+						}
+					]
+				},
+				{
+					"id": "other-platforms",
+					"label": "Android, Windows and TVs",
+					"values": {
+						"student": true,
+						"individual": true,
+						"family": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Works on iOS, Android, Windows, Sonos, smart TVs and more"
+						},
+						{
+							"source": "au",
+							"quote": "Students get the same Apple Music features and benefits as individual members."
+						},
+						{
+							"source": "au",
+							"quote": "Access to everything in the Individual Plan"
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "launch",
+			"quote": "Apple Music will be available starting on June 30 in over 100 countries."
+		},
+		{
+			"source": "au",
+			"quote": "Apple Music is a streaming service that allows you to listen to over 100 million songs."
+		},
+		{
+			"source": "au",
+			"quote": "Offer valid 7 December 2026 to 6 January 2027. Other new subscribers receive one month free."
+		},
+		{
+			"source": "au",
+			"quote": "first month free for new subscribers"
+		},
+		{
+			"source": "au",
+			"quote": "New subscribers get 3 months free with an eligible device."
+		},
+		{
+			"source": "voice",
+			"quote": "Beginning in November, Apple will discontinue the Apple Music Voice plan"
+		},
+		{
+			"source": "tidbits",
+			"quote": "Starting today, Apple Music’s Individual plan now costs $11.99 per month, up from $10.99."
+		},
+		{
+			"source": "us",
+			"quote": "Playlist Playground is available in beta in the U.S. in English only."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au": {
+			"title": "Apple Music - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-music/",
+			"checked": "2026-12-23"
+		},
+		"us": {
+			"title": "Apple Music - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-music/",
+			"checked": "2026-12-23"
+		},
+		"student": {
+			"title": "Get an Apple Music student subscription",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/106008",
+			"checked": "2026-12-23"
+		},
+		"family": {
+			"title": "Get an Apple Music family subscription",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109339",
+			"checked": "2026-12-23"
+		},
+		"terms": {
+			"title": "Apple Media Services Terms and Conditions (Australia)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/legal/internet-services/itunes/au/terms.html",
+			"checked": "2026-12-23"
+		},
+		"tvstream": {
+			"title": "Download and stream from your Apple TV subscription",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118239",
+			"checked": "2026-12-23"
+		},
+		"tidbits": {
+			"title": "Apple Increases Apple Music, Apple One, and AppleCare+ Prices",
+			"publisher": "TidBITS",
+			"url": "https://tidbits.com/2026/07/20/apple-increases-apple-music-apple-one-and-applecare-prices/",
+			"checked": "2026-12-23"
+		},
+		"voice": {
+			"title": "Apple Music's Lower-Priced Voice Plan Being Discontinued",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/11/01/apple-music-voice-plan-no-longer-available/",
+			"checked": "2026-12-23"
+		},
+		"launch": {
+			"title": "Introducing Apple Music",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2015/06/08Introducing-Apple-Music-All-The-Ways-You-Love-Music-All-in-One-Place-/",
+			"checked": "2026-12-23"
+		}
+	}
+}

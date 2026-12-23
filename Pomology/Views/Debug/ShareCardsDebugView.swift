@@ -84,6 +84,14 @@
 				ShareCardSampleGroup(title: "Glossary", samples: glossaryPicks.map { term in
 					ShareCardSample(term.id) { GlossaryShareCard(term: term) }
 				}),
+				// Every one, as their icons and plans differ.
+				ShareCardSampleGroup(title: "Services", samples: (catalogue.services.isEmpty ? [] : [
+					ShareCardSample("services") { ServicesShareCard(services: catalogue.services) },
+				]) + catalogue.services.map { service in
+					ShareCardSample(service.id, artwork: [ShareCardArtwork(asset: service.icon)]) {
+						ServiceShareCard(service: service, region: .current)
+					}
+				}),
 				ShareCardSampleGroup(title: "Utilities", samples: UtilityKind.allCases.map { kind in
 					ShareCardSample(kind.rawValue) { UtilityShareCard(kind: kind) }
 				}),

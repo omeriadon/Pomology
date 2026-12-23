@@ -82,6 +82,7 @@ private struct NavigationKeeper: View {
 			case .betas: browser.reveal(.betas)
 			case .glossary: browser.reveal(.glossary)
 			case .leadership: browser.reveal(.leadership)
+			case .services: browser.reveal(.services)
 			case .wallpapers: browser.reveal(.wallpapers)
 			case .search: browser.reveal(.search)
 			case .more:
@@ -90,6 +91,7 @@ private struct NavigationKeeper: View {
 					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
 					case .glossary?, .glossaryTerm(_)?: browser.reveal(.glossary)
 					case .leadership?, .leader(_)?: browser.reveal(.leadership)
+					case .services?, .service(_)?: browser.reveal(.services)
 					case .wallpapers?: browser.reveal(.wallpapers)
 					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
@@ -138,6 +140,12 @@ private struct NavigationKeeper: View {
 				#else
 					destination = .more
 				#endif
+			case .services:
+				#if os(macOS)
+					destination = .services
+				#else
+					destination = .more
+				#endif
 			case .wallpapers:
 				#if os(macOS)
 					destination = .wallpapers
@@ -170,7 +178,7 @@ private struct NavigationKeeper: View {
 		}
 		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
 		// is read as the place being revealed, and it's picked as the recent tab.
-		if tab == .settings || tab == .about || tab == .glossary || tab == .leadership || tab == .wallpapers || tab == .utilities, destination == .more {
+		if tab == .settings || tab == .about || tab == .glossary || tab == .leadership || tab == .services || tab == .wallpapers || tab == .utilities, destination == .more {
 			switch tab {
 				case .about: browser.detailSelection = .about
 				case .glossary: browser.detailSelection = .glossary
@@ -178,6 +186,11 @@ private struct NavigationKeeper: View {
 					switch browser.detailSelection {
 						case .leadership?, .leader(_)?: break
 						default: browser.detailSelection = .leadership
+					}
+				case .services:
+					switch browser.detailSelection {
+						case .services?, .service(_)?: break
+						default: browser.detailSelection = .services
 					}
 				case .wallpapers: browser.detailSelection = .wallpapers
 				case .utilities: browser.detailSelection = .utilities

@@ -36,6 +36,7 @@ struct CheckCatalogue {
 		errors += duplicates(in: contents.betaTimelines, id: \.id, name: \.title)
 		errors += duplicates(in: contents.glossary, id: \.id, name: \.letter)
 		errors += duplicates(in: contents.leadership.flatMap(\.leaders), id: \.id, name: \.name)
+		errors += duplicates(in: contents.services, id: \.id, name: \.name)
 		var seenTerms: [String: String] = [:]
 		for page in contents.glossary {
 			for term in page.terms {
@@ -58,7 +59,7 @@ struct CheckCatalogue {
 		for device in contents.devices { statuses[LifecycleStatus.of(device, newestOS: newest), default: 0] += 1 }
 		print("Lifecycle: " + LifecycleStatus.allCases.map { "\($0.title) \(statuses[$0] ?? 0)" }.joined(separator: ", "))
 		print("\(files.count) files checked, 0 errors")
-		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.confirmedEvents.count) confirmed events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.glossary.reduce(0) { $0 + $1.terms.count }) glossary terms, \(contents.leadership.reduce(0) { $0 + $1.leaders.count }) leaders, \(contents.list.properties.count) properties")
+		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.services.count) services, \(contents.events.count) events, \(contents.confirmedEvents.count) confirmed events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.glossary.reduce(0) { $0 + $1.terms.count }) glossary terms, \(contents.leadership.reduce(0) { $0 + $1.leaders.count }) leaders, \(contents.list.properties.count) properties")
 	}
 }
 

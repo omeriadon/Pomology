@@ -58,6 +58,8 @@ COLLECTIONS = [
 	 "data": ["Glossary"], "photos": []},
 	{"id": "leadership", "title": "Apple Leadership", "group": "Required", "symbol": "person.3", "required": True,
 	 "data": ["Leadership"], "photos": ["Leadership"]},
+	{"id": "services", "title": "Services", "group": "Required", "symbol": "circle.dashed", "required": True,
+	 "data": ["Services"], "photos": ["Services"]},
 	{"id": "events", "title": "Apple Events", "group": "Required", "symbol": "calendar", "required": True,
 	 "data": ["Events"], "photos": ["Events"]},
 	{"id": "devices", "title": "Hardware", "group": "Primary", "symbol": "laptopcomputer.and.iphone",

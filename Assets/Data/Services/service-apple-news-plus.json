@@ -1,0 +1,249 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-news-plus",
+	"name": "Apple News+",
+	"icon": "Services/Apple News+",
+	"category": "entertainment",
+	"order": 3,
+	"tagline": "Magazines and newspapers",
+	"summary": "A subscription inside Apple News with hundreds of magazines and leading newspapers.",
+	"launched": "2019-03-25",
+	"trial": "One month free for new subscribers. Three months with an eligible new Apple device.",
+	"notes": [
+		"Apple News itself is free. It started in the United States and Canada, and reached Australia on 30 September 2019."
+	],
+	"plans": [
+		{
+			"id": "news-plus",
+			"name": "Apple News+",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 19.99,
+						"USD": 12.99
+					},
+					"note": "Apple's pages give only a monthly price.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$19.99 per month after a free trial."
+						},
+						{
+							"source": "us",
+							"quote": "$12.99 per month after a free trial."
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "reading",
+			"title": "Reading",
+			"features": [
+				{
+					"id": "publications",
+					"label": "Magazines and Newspapers",
+					"detail": "Hundreds of titles, including leading newspapers.",
+					"values": {
+						"news-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "hundreds of the world’s best magazines and newspapers."
+						}
+					]
+				},
+				{
+					"id": "magazine-issues",
+					"label": "Full Magazine Issues",
+					"detail": "Cover-to-cover issues.",
+					"values": {
+						"news-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "cover‑to‑cover magazine issues you can read online or off."
+						}
+					]
+				},
+				{
+					"id": "sport",
+					"label": "Premium Sports Coverage",
+					"values": {
+						"news-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Sports coverage from local and premium publications"
+						}
+					]
+				},
+				{
+					"id": "audio-stories",
+					"label": "Audio Stories",
+					"detail": "Articles read aloud.",
+					"values": {
+						"news-plus": null
+					},
+					"note": "Apple's Australian page doesn't list this, so it's unknown for Australia.",
+					"us": {
+						"values": {
+							"news-plus": true
+						},
+						"evidence": [
+							{
+								"source": "us",
+								"quote": "Apple News+ audio stories"
+							}
+						]
+					}
+				},
+				{
+					"id": "local-news",
+					"label": "Local News",
+					"detail": "Stories from regional publications.",
+					"values": {
+						"news-plus": null
+					},
+					"note": "Apple's Australian page doesn't list this, so it's unknown for Australia.",
+					"us": {
+						"values": {
+							"news-plus": true
+						},
+						"evidence": [
+							{
+								"source": "us",
+								"quote": "Local news from top regional sources"
+							}
+						]
+					}
+				},
+				{
+					"id": "puzzles",
+					"label": "Daily Puzzles",
+					"detail": "Puzzles for subscribers.",
+					"values": {
+						"news-plus": null
+					},
+					"note": "Apple's Australian page doesn't list this, so it's unknown for Australia.",
+					"us": {
+						"values": {
+							"news-plus": true
+						},
+						"evidence": [
+							{
+								"source": "us",
+								"quote": "Exclusive daily puzzles"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "access",
+			"title": "Access",
+			"features": [
+				{
+					"id": "offline",
+					"label": "Offline Reading",
+					"values": {
+						"news-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can download full issues of your favourite magazines to your Apple devices and access them anywhere"
+						}
+					]
+				},
+				{
+					"id": "family",
+					"label": "Family Sharing",
+					"values": {
+						"news-plus": "Up to 6 people"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can share your Apple News+ subscription with up to five other family members."
+						}
+					]
+				},
+				{
+					"id": "devices",
+					"label": "Works on iPhone, iPad and Mac",
+					"values": {
+						"news-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Apple News+ is available on iOS 12.2 or later, iPadOS 13 or later, and macOS Mojave 10.14.4 or later."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "launch",
+			"quote": "March 25, 2019"
+		},
+		{
+			"source": "launch",
+			"quote": "Available in the US and Canada"
+		},
+		{
+			"source": "au",
+			"quote": "New subscribers get one month of Apple News+ free"
+		},
+		{
+			"source": "au",
+			"quote": "New subscribers get three months of Apple News+ with the purchase of an eligible device."
+		},
+		{
+			"source": "aulaunch",
+			"quote": "30 September 2019"
+		},
+		{
+			"source": "aulaunch",
+			"quote": "is now available to Australian readers."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au": {
+			"title": "Apple News+ - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-news/",
+			"checked": "2026-12-23"
+		},
+		"us": {
+			"title": "Apple News+ - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-news/",
+			"checked": "2026-12-23"
+		},
+		"launch": {
+			"title": "Apple launches Apple News+",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2019/03/apple-launches-apple-news-plus-an-immersive-magazine-and-news-reading-experience/",
+			"checked": "2026-12-23"
+		},
+		"aulaunch": {
+			"title": "Apple launches Apple News+ in Australia",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/apple-launches-apple-news-plus-in-australia/",
+			"checked": "2026-12-23"
+		}
+	}
+}

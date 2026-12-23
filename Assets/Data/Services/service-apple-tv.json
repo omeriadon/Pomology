@@ -1,0 +1,324 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-tv",
+	"name": "Apple TV",
+	"icon": "Services/Apple TV",
+	"category": "entertainment",
+	"order": 1,
+	"tagline": "Original shows, films and live sport",
+	"summary": "Apple's streaming service for its own shows and films, with some live sport. It was called Apple TV+ at launch.",
+	"launched": "2019-11-01",
+	"trial": "Seven days free for new subscribers. Three months with an eligible new Apple device.",
+	"notes": [
+		"Apple Music Student includes Apple TV for a limited time.",
+		"In the United States, Apple also sells an Apple TV and Peacock bundle for US$17.99 a month.",
+		"The United States price rose on 28 August 2026, from $12.99 to $14.99 a month and from $99 to $119 a year."
+	],
+	"plans": [
+		{
+			"id": "apple-tv",
+			"name": "Apple TV",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 15.99,
+						"USD": 14.99
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "A$15.99 per month"
+						},
+						{
+							"source": "us",
+							"quote": "$14.99 per month after a free 7-day trial."
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 159.99,
+						"USD": 119
+					},
+					"note": "Apple's web pages don't list the annual price. The Australian figure is from Tom's Guide, updated 7 December 2026.",
+					"evidence": [
+						{
+							"source": "tg",
+							"quote": "Annual plan | AU$159.99"
+						},
+						{
+							"source": "rise",
+							"quote": "Apple TV (annual): $119 (up from $99)"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "watching",
+			"title": "What You Watch",
+			"features": [
+				{
+					"id": "originals",
+					"label": "Apple Originals",
+					"detail": "Apple's own shows and films, with new releases weekly.",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Hundreds of exclusive shows and movies, with new releases weekly."
+						}
+					]
+				},
+				{
+					"id": "ad-free",
+					"label": "No Ads",
+					"detail": "Apple Originals have no ads.",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Apple Originals are always commercial-free."
+						}
+					]
+				},
+				{
+					"id": "friday-baseball",
+					"label": "Friday Night Baseball",
+					"detail": "Two live Major League Baseball games each week in season.",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "mlb",
+							"quote": "Apple TV subscribers across 60 countries and regions can enjoy two marquee match-ups each week"
+						}
+					]
+				},
+				{
+					"id": "mls",
+					"label": "Major League Soccer",
+					"detail": "Every MLS match, from 2026.",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "mls",
+							"quote": "all MLS matches will be available to stream for Apple TV subscribers at no additional cost."
+						}
+					]
+				},
+				{
+					"id": "formula-1",
+					"label": "Formula 1",
+					"detail": "Every Grand Prix, live.",
+					"values": {
+						"apple-tv": false
+					},
+					"note": "Apple offers Formula 1 in the United States only.",
+					"us": {
+						"values": {
+							"apple-tv": true
+						},
+						"evidence": [
+							{
+								"source": "us",
+								"quote": "Apple TV is the new U.S. home of F1®. Get complete, all-access coverage of every Grand Prix™"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "us",
+							"quote": "Apple TV is the new U.S. home of F1®."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sharing",
+			"title": "Sharing and Playback",
+			"features": [
+				{
+					"id": "family",
+					"label": "Family Sharing",
+					"values": {
+						"apple-tv": "Up to 6 people"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "With Family Sharing, one subscription works for up to six people."
+						}
+					]
+				},
+				{
+					"id": "streams",
+					"label": "Devices Streaming at Once",
+					"values": {
+						"apple-tv": "Up to 6 devices"
+					},
+					"note": "Some titles can be streamed on fewer devices at once.",
+					"evidence": [
+						{
+							"source": "stream",
+							"quote": "Apple TV subscription: For most content, one subscription allows you to enjoy six simultaneous streams."
+						}
+					]
+				},
+				{
+					"id": "downloads",
+					"label": "Offline Downloads",
+					"detail": "On Apple devices.",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Download your favourite Apple Originals to your Apple device and watch them anywhere"
+						}
+					]
+				},
+				{
+					"id": "4k-hdr",
+					"label": "4K HDR",
+					"values": {
+						"apple-tv": true
+					},
+					"note": "Not every title is in 4K or HDR.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "4K HDR and Dolby Atmos sound"
+						}
+					]
+				},
+				{
+					"id": "dolby-atmos",
+					"label": "Dolby Atmos",
+					"values": {
+						"apple-tv": true
+					},
+					"note": "Needs equipment that supports Dolby Atmos.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "4K HDR and Dolby Atmos sound"
+						}
+					]
+				},
+				{
+					"id": "other-platforms",
+					"label": "Android, Smart TVs and Sticks",
+					"values": {
+						"apple-tv": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "app on Apple and Android devices, smart TVs and sticks."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "launch",
+			"quote": "Apple TV+ will be available on the Apple TV app in over 100 countries and regions on November 1."
+		},
+		{
+			"source": "au",
+			"quote": "Seven-day free trial for new subscribers only."
+		},
+		{
+			"source": "au",
+			"quote": "Apple TV may be included for three months when you purchase an eligible Apple device"
+		},
+		{
+			"source": "au",
+			"quote": "Students get one month"
+		},
+		{
+			"source": "us",
+			"quote": "Apple TV and Peacock"
+		},
+		{
+			"source": "us",
+			"quote": "$17.99 per month."
+		},
+		{
+			"source": "rise",
+			"quote": "$14.99 (up from $12.99)"
+		},
+		{
+			"source": "rise",
+			"quote": "$119 (up from $99)"
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au": {
+			"title": "Apple TV - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-tv/",
+			"checked": "2026-12-23"
+		},
+		"us": {
+			"title": "Apple TV - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-tv/",
+			"checked": "2026-12-23"
+		},
+		"stream": {
+			"title": "Download and stream from your Apple TV subscription",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118239",
+			"checked": "2026-12-23"
+		},
+		"mlb": {
+			"title": "Apple and MLB announce August Friday Night Baseball schedule",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/07/apple-and-major-league-baseball-announce-august-friday-night-baseball-schedule/",
+			"checked": "2026-12-23"
+		},
+		"mls": {
+			"title": "Major League Soccer is coming to Apple TV starting in 2026",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/11/major-league-soccer-is-coming-to-apple-tv-starting-in-2026/",
+			"checked": "2026-12-23"
+		},
+		"tg": {
+			"title": "Apple TV prices in Australia: monthly plans, bundles and more in 2026",
+			"publisher": "Tom's Guide",
+			"url": "https://www.tomsguide.com/reference/apple-tv-plus-price-australia",
+			"checked": "2026-12-23"
+		},
+		"rise": {
+			"title": "Apple announces price increase for Apple TV and Apple One subscriptions",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/08/28/apple-announces-price-increase-for-apple-tv-and-apple-one-subscriptions/",
+			"checked": "2026-12-23"
+		},
+		"launch": {
+			"title": "Apple TV+ launches 2 November",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2019/09/apple-tv-launches-november-1-featuring-originals-from-the-worlds-greatest-storytellers/",
+			"checked": "2026-12-23"
+		}
+	}
+}
