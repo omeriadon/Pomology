@@ -1,0 +1,163 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powerbook-g3-firewire",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "PowerBook G3 (FireWire)",
+	"summary": "The last PowerBook G3, from 2000, which swapped SCSI for FireWire.",
+	"sources": {
+		"wikipedia": {
+			"title": "PowerBook G3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/PowerBook_G3",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "PowerBook G3 (FireWire) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerBook3%2C1.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2000-02-16",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2000-02-16\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2001-01-09",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"2001-01-09\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M7572"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M7572\""
+				}
+			]
+		},
+		"productWeight": {
+			"value": 2800,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "6.1 lb (2.8 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 43,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.7 × 12.7 × 10.4 in (43 × 323 × 264 mm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 323,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.7 × 12.7 × 10.4 in (43 × 323 × 264 mm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 264,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.7 × 12.7 × 10.4 in (43 × 323 × 264 mm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G3 (750), 400 or 500 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "CPU speeds of 400 MHz or 500 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "64 MB or 128 MB, up to 1 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "64 or 128 MB of PC100 SDRAM"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "14.1-inch colour LCD, 1024 × 768",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "14.1 in (360 mm)"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1024 × 768"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Two USB",
+				"Two FireWire 400",
+				"PC Card slot",
+				"Audio out"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2× USB 1.1"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "2× FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 9.0.2",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 9.0.2"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Pismo",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Pismo"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerBook G3 (FireWire)/Product",
+			"note": "Photo: Wikimedia Commons, File:PowerBook G3.JPG, CC0."
+		}
+	]
+}
