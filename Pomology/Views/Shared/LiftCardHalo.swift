@@ -37,7 +37,8 @@
 						// Spread so far that it has no visible edge, only a gentle middle that fades away with the blur.
 						.padding(feather)
 						.blur(radius: feather / 2)
-						.opacity(0.6 * min(1, max(0, progress)))
+						// Black looks heavier than white at the same strength.
+						.opacity((colorScheme == .dark ? 0.35 : 0.6) * min(1, max(0, progress)))
 				}
 			}
 		}
