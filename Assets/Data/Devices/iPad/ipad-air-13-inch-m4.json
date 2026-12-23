@@ -165,6 +165,12 @@
 			"publisher": "Apple",
 			"url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3461_V1/A3461/A3461_Product_Information_Sheet_EU_English.pdf",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple introduces the new iPad Air, powered by M4",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-ipad-air-powered-by-m4/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -190,7 +196,16 @@
 					"source": "apple-announcement",
 					"quote": "03 March 2026"
 				}
-			]
+			],
+			"us": {
+				"value": "2026-03-02",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "March 2, 2026"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2026-03-11",
@@ -220,7 +235,18 @@
 					"source": "apple-announcement",
 					"quote": "RRP A$1,349 inc. GST for the 13-inch model"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 799
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 13-inch iPad Air starts at $799 (U.S.) for the Wi-Fi model, and $949 (U.S.) for the Wi-Fi + Cellular model."
+					}
+				]
+			}
 		},
 		"launchPriceCellular": {
 			"value": {
@@ -231,7 +257,18 @@
 					"source": "apple-announcement",
 					"quote": "RRP A$1,599 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 949
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 13-inch iPad Air starts at $799 (U.S.) for the Wi-Fi model, and $949 (U.S.) for the Wi-Fi + Cellular model."
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 280.6,

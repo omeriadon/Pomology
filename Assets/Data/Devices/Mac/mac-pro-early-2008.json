@@ -97,6 +97,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080319092102/http://images.apple.com/macpro/images/design_io_hero20080108.png",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Introduces New Mac Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/01/08Apple-Introduces-New-Mac-Pro/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -122,7 +128,16 @@
 					"source": "apple-announcement",
 					"quote": "SYDNEY, Australia—9 January 2008"
 				}
-			]
+			],
+			"us": {
+				"value": "2008-01-08",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "January 8, 2008"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2008-01-09",
@@ -131,7 +146,16 @@
 					"source": "apple-announcement",
 					"quote": "The new Mac Pro is shipping today"
 				}
-			]
+			],
+			"us": {
+				"value": "2008-01-08",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe new Mac Pro is shipping today and will be available through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2009-03-04",
@@ -161,7 +185,18 @@
 					"source": "apple-announcement",
 					"quote": "The standard 8-core configuration starts at just A$3,999 RRP inc GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 2799
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The standard 8-core Mac Pro, with a suggested retail price of $2,799 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -759,7 +794,18 @@
 							"source": "apple-announcement",
 							"quote": "The standard 8-core configuration starts at just A$3,999 RRP inc GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 2799
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The standard 8-core Mac Pro, with a suggested retail price of $2,799 (US), includes:"
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "800MHz DDR2 ECC FB-DIMM",

@@ -106,7 +106,7 @@ private struct ListsSettingsView: View {
 
 		var body: some View {
 			Section("Feel") {
-				SettingsToggle("Haptics", isOn: $haptics)
+				SettingsToggle(String(localized: "Haptics"), isOn: $haptics)
 			}
 		}
 	}

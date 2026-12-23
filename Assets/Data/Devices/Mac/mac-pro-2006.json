@@ -101,6 +101,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20080319092102/http://images.apple.com/macpro/images/design_io_hero20080108.png",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Unveils New Mac Pro Featuring Quad 64-bit Xeon Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/08/07Apple-Unveils-New-Mac-Pro-Featuring-Quad-64-bit-Xeon-Processors/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -130,7 +136,16 @@
 					"source": "apple-announcement",
 					"quote": "SYDNEY, Australia—8 August 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-08-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "August 7, 2006"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2006-08-08",
@@ -139,7 +154,16 @@
 					"source": "apple-announcement",
 					"quote": "The Mac Pro is shipping today with the standard prebuilt configuration"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-08-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe Mac Pro is shipping today with the standard prebuilt configuration, including two 2.66 GHz Dual-Core Intel Xeon processors and priced at $2,499 (US), through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2008-01-09",
@@ -169,7 +193,18 @@
 					"source": "apple-announcement",
 					"quote": "priced at $3,999 RRP inc GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 2499
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The Mac Pro, with a suggested retail price of $2,499 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Desktop",
@@ -744,7 +779,18 @@
 							"source": "apple-announcement",
 							"quote": "priced at $3,999 RRP inc GST"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 2499
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The Mac Pro, with a suggested retail price of $2,499 (US), includes:"
+							}
+						]
+					}
 				},
 				"memoryType": {
 					"value": "667MHz DDR2 ECC FB-DIMM",

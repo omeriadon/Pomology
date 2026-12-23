@@ -10,8 +10,8 @@ nonisolated struct Leader: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-				case .executive: "Executive Team"
-				case .board: "Board of Directors"
+				case .executive: String(localized: "Executive Team")
+				case .board: String(localized: "Board of Directors")
 			}
 		}
 	}
@@ -28,14 +28,14 @@ nonisolated struct Leader: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-				case .ceo: "Chief Executive Officer"
-				case .cSuite: "C-Suite"
-				case .svp: "Senior Vice Presidents"
-				case .vp: "Vice Presidents"
-				case .fellow: "Apple Fellow"
-				case .chair: "Executive Chair"
-				case .leadDirector: "Lead Independent Director"
-				case .director: "Independent Directors"
+				case .ceo: String(localized: "Chief Executive Officer")
+				case .cSuite: String(localized: "C-Suite")
+				case .svp: String(localized: "Senior Vice Presidents")
+				case .vp: String(localized: "Vice Presidents")
+				case .fellow: String(localized: "Apple Fellow")
+				case .chair: String(localized: "Executive Chair")
+				case .leadDirector: String(localized: "Lead Independent Director")
+				case .director: String(localized: "Independent Directors")
 			}
 		}
 

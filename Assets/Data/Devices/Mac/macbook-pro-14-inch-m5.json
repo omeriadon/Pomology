@@ -100,6 +100,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
 			"checked": "2026-12-22"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils new 14‑inch MacBook Pro powered by the M5 chip",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -120,7 +126,16 @@
 					"source": "apple-announcement",
 					"quote": "16 October 2025"
 				}
-			]
+			],
+			"us": {
+				"value": "2025-10-15",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "October 15, 2025"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2025-10-22",
@@ -140,7 +155,18 @@
 					"source": "apple-announcement",
 					"quote": "The 14-inch MacBook Pro with M5 starts at RRP A$2,499 inc"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1599
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 14-inch MacBook Pro with M5 starts at $1,599 (U.S.) and $1,499 (U.S.) with education savings, and is available in space black and silver."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2026-10-28",
@@ -919,7 +945,18 @@
 							"source": "apple-announcement",
 							"quote": "The 14-inch MacBook Pro with M5 starts at RRP A$2,499 inc"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1599
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 14-inch MacBook Pro with M5 starts at $1,599 (U.S.) and $1,499 (U.S.) with education savings, and is available in space black and silver."
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

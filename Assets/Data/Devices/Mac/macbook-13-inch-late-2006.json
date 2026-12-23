@@ -93,6 +93,12 @@
 			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20060614100022/http://images.apple.com/macbook/images/designports20060516.jpg",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple Unveils New MacBook With Intel Core 2 Duo Processors",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2006/11/08Apple-Unveils-New-MacBook-With-Intel-Core-2-Duo-Processors/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -114,7 +120,16 @@
 					"source": "apple-announcement",
 					"quote": "9 November 2006"
 				}
-			]
+			],
+			"us": {
+				"value": "2006-11-08",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "November 8, 2006"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2006-11-09",
@@ -124,7 +139,16 @@
 					"quote": "9 November 2006"
 				}
 			],
-			"note": "The date on Apple's Australian release. The page's heading gives the US date, 8 November 2006."
+			"note": "The date on Apple's Australian release. The page's heading gives the US date, 8 November 2006.",
+			"us": {
+				"value": "2006-11-08",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "Pricing & AvailabilityThe new MacBook is available immediately through the Apple Store® (www.apple.com), Apple’s retail stores and Apple Authorized Resellers."
+					}
+				]
+			}
 		},
 		"discontinued": {
 			"value": "2007-05-16",
@@ -154,7 +178,18 @@
 					"source": "apple-announcement",
 					"quote": "A$1749"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1099
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The 1.83 GHz, 13-inch white MacBook, for a suggested retail price of $1,099 (US), includes:"
+					}
+				]
+			}
 		},
 		"formFactor": {
 			"value": "Laptop",
@@ -820,7 +855,18 @@
 							"source": "apple-announcement",
 							"quote": "A$1749"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1099
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 1.83 GHz, 13-inch white MacBook, for a suggested retail price of $1,099 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [
@@ -951,7 +997,18 @@
 							"source": "apple-announcement",
 							"quote": "A$2099"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 1299
+						},
+						"evidence": [
+							{
+								"source": "apple-announcement-us",
+								"quote": "The 2.0 GHz, 13-inch white MacBook, for a suggested retail price of $1,299 (US), includes:"
+							}
+						]
+					}
 				},
 				"powerAdapter": {
 					"value": [

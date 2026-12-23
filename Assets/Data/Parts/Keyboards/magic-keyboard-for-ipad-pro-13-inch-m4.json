@@ -41,6 +41,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/Magic%20Keyboard%20for%20iPad%20Pro%2013-inch%20%28M4%29.json",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils stunning new iPad Pro with M4 chip and Apple Pencil Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -165,7 +171,16 @@
 					"source": "apple-announcement",
 					"quote": "08 May 2024"
 				}
-			]
+			],
+			"us": {
+				"value": "2024-05-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "May 7, 2024"
+					}
+				]
+			}
 		},
 		"productReleased": {
 			"value": "2024-05-15",
@@ -190,7 +205,18 @@
 					"source": "apple-announcement",
 					"quote": "RRP A$579 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 349
+				},
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "The new 11-inch Magic Keyboard is available for $299 (U.S.) and the new 13-inch Magic Keyboard is available for $349 (U.S.), with layouts for over 30 languages."
+					}
+				]
+			}
 		},
 		"productWeight": {
 			"value": 667,

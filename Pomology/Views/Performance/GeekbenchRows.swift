@@ -218,8 +218,8 @@ private struct GeekbenchCard: View {
 	private func spoken(_ result: GeekbenchResult) -> String {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		return [
-			result.single.map { "Single-core \(formatter.plain($0))" },
-			result.multi.map { "Multi-core \(formatter.plain($0))" },
+			result.single.map { String(localized: "Single-core \(formatter.plain($0))") },
+			result.multi.map { String(localized: "Multi-core \(formatter.plain($0))") },
 		].compactMap(\.self).joined(separator: ", ")
 	}
 }

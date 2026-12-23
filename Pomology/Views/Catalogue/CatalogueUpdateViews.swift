@@ -135,18 +135,18 @@ extension CatalogueStore.Phase {
 
 	var title: String {
 		switch self {
-			case .idle, .checking: "Checking for updates"
+			case .idle, .checking: String(localized: "Checking for updates")
 			case let .working(progress):
 				switch progress.stage {
-					case .downloading: "Downloading"
-					case .extracting: "Extracting"
-					case .checking: "Checking the new data"
-					case .photos: "Downloading content"
-					case .models: "Downloading 3D models"
+					case .downloading: String(localized: "Downloading")
+					case .extracting: String(localized: "Extracting")
+					case .checking: String(localized: "Checking the new data")
+					case .photos: String(localized: "Downloading content")
+					case .models: String(localized: "Downloading 3D models")
 				}
-			case .finished: "Download complete"
-			case .failed: "Couldn't update the catalogue"
-			case .needsNewerApp: "Update Pomology"
+			case .finished: String(localized: "Download complete")
+			case .failed: String(localized: "Couldn't update the catalogue")
+			case .needsNewerApp: String(localized: "Update Pomology")
 		}
 	}
 

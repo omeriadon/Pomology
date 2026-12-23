@@ -21,8 +21,16 @@ nonisolated struct MemoryByStorage: Decodable, Hashable, Sendable {
 	let variant: String?
 }
 
+/// A value that differs in one region, and where it came from.
+nonisolated struct RegionalValue: Decodable, Hashable, Sendable {
+	let value: JSONValue
+	let note: String?
+	let evidence: [Evidence]?
+}
+
 /// One value and where it came from. A `null` value means unknown, never "no".
 nonisolated struct Spec: Decodable, Hashable, Sendable {
+	/// Already the one for the region picked when the file was read, so changing region reads the catalogue again.
 	let value: JSONValue
 	let variant: String?
 	let note: String?
@@ -32,6 +40,7 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 
 	private enum CodingKeys: String, CodingKey {
 		case value, variant, note, evidence, byStorage
+		case unitedStates = "us"
 	}
 
 	init(value: JSONValue, variant: String? = nil, note: String? = nil, evidence: [Evidence]? = nil) {
@@ -43,10 +52,21 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 
 	init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
-		value = try container.decodeIfPresent(JSONValue.self, forKey: .value) ?? .null
 		variant = try container.decodeIfPresent(String.self, forKey: .variant)
-		note = try container.decodeIfPresent(String.self, forKey: .note)
-		evidence = try container.decodeIfPresent([Evidence].self, forKey: .evidence)
+		let region = Region.current
+		let regional = region == .unitedStates ? try container.decodeIfPresent(RegionalValue.self, forKey: .unitedStates) : nil
+		if let regional {
+			value = regional.value
+			note = regional.note
+			evidence = regional.evidence
+		} else {
+			let australian = try container.decodeIfPresent(JSONValue.self, forKey: .value) ?? .null
+			// A price has no stand-in, so it's unknown where the region's own isn't recorded.
+			let isAustralianPrice = if case let .object(prices) = australian { prices[Region.australia.currencyCode] != nil } else { false }
+			value = region != .australia && isAustralianPrice ? .null : australian
+			note = try container.decodeIfPresent(String.self, forKey: .note)
+			evidence = try container.decodeIfPresent([Evidence].self, forKey: .evidence)
+		}
 		byStorage = try container.decodeIfPresent([MemoryByStorage].self, forKey: .byStorage)
 	}
 }
@@ -127,16 +147,16 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 
 	var title: String {
 		switch self {
-			case .iphone: "iPhone"
-			case .ipad: "iPad"
-			case .mac: "Mac"
-			case .watch: "Watch"
-			case .vision: "Vision"
-			case .airpods: "AirPods"
-			case .ipod: "iPod"
-			case .homepod: "HomePod"
-			case .appletv: "Apple TV"
-			case .homeview: "HomeView"
+			case .iphone: String(localized: "iPhone")
+			case .ipad: String(localized: "iPad")
+			case .mac: String(localized: "Mac")
+			case .watch: String(localized: "Watch")
+			case .vision: String(localized: "Vision")
+			case .airpods: String(localized: "AirPods")
+			case .ipod: String(localized: "iPod")
+			case .homepod: String(localized: "HomePod")
+			case .appletv: String(localized: "Apple TV")
+			case .homeview: String(localized: "HomeView")
 		}
 	}
 
@@ -179,6 +199,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 			case (.mac, "mac-mini"): "Mac mini"
 			case (.mac, "mac-studio"): "Mac Studio"
 			case (.mac, "mac-pro"): "Mac Pro"
+			case (.mac, "xserve"): "Xserve"
 			case (.watch, "series"): "Apple Watch Series"
 			case (.watch, "ultra"): "Apple Watch Ultra"
 			case (.watch, "se"): "Apple Watch SE"
@@ -209,7 +230,7 @@ nonisolated enum DeviceCategory: String, CaseIterable, Identifiable, Hashable, C
 		switch self {
 			case .iphone: ["standard", "mini", "plus", "pro", "pro-max", "air", "duo", "e", "se"]
 			case .ipad: ["pro", "air", "standard", "mini"]
-			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "macbook", "imac", "mac-mini", "mac-studio", "mac-pro"]
+			case .mac: ["macbook-air", "macbook-pro", "macbook-neo", "macbook", "imac", "mac-mini", "mac-studio", "mac-pro", "xserve"]
 			case .watch: ["series", "ultra", "se"]
 			case .vision: ["standard"]
 			case .airpods: ["standard", "pro", "max"]
@@ -289,6 +310,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 			case ("mac", "imac"): return "desktopcomputer"
 			case ("mac", "mac-mini"): return (year ?? 2024) >= 2024 ? "macmini.gen3" : "macmini.gen2"
 			case ("mac", "mac-studio"): return "macstudio"
+			case ("mac", "xserve"): return "server.rack"
 			case ("mac", "mac-pro"):
 				if name.hasPrefix("Mac Pro (Rack") { return "macpro.gen3.server" }
 				switch year ?? 2019 {
@@ -436,21 +458,21 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 
 		var title: String {
 			switch self {
-				case .chip: "Chips"
-				case .modem: "Modems"
-				case .wireless: "Wireless Chips"
-				case .ultraWideband: "Ultra Wideband Chips"
-				case .thermal: "Thermal Management"
-				case .pencil: "Apple Pencils"
-				case .keyboard: "Input Devices"
-				case .band: "Watch Bands"
-				case .accessory: "Magic Accessories"
-				case .airtag: "AirTags"
-				case .display: "Displays"
-				case .remote: "Apple TV Remotes"
-				case .charger: "Chargers & Cables"
-				case .magsafe: "MagSafe Accessories"
-				case .airport: "AirPort"
+				case .chip: String(localized: "Chips")
+				case .modem: String(localized: "Modems")
+				case .wireless: String(localized: "Wireless Chips")
+				case .ultraWideband: String(localized: "Ultra Wideband Chips")
+				case .thermal: String(localized: "Thermal Management")
+				case .pencil: String(localized: "Apple Pencils")
+				case .keyboard: String(localized: "Input Devices")
+				case .band: String(localized: "Watch Bands")
+				case .accessory: String(localized: "Magic Accessories")
+				case .airtag: String(localized: "AirTags")
+				case .display: String(localized: "Displays")
+				case .remote: String(localized: "Apple TV Remotes")
+				case .charger: String(localized: "Chargers & Cables")
+				case .magsafe: String(localized: "MagSafe Accessories")
+				case .airport: String(localized: "AirPort")
 			}
 		}
 

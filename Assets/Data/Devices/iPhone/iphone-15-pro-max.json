@@ -161,6 +161,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2024/https://www.gsmarena.com/apple_iphone_15_pro_max-12548.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple unveils iPhone 15 Pro and iPhone 15 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -202,7 +214,16 @@
 					"source": "apple-announcement",
 					"quote": "13 September 2023"
 				}
-			]
+			],
+			"us": {
+				"value": "2023-09-12",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 12, 2023"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2023-09-22",
@@ -236,7 +257,18 @@
 					"source": "apple-announcement",
 					"quote": "RRP A$2,199 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1199
+				},
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 (128GB) / $899 (128GB) / $999 (128GB) / $1,199 (256GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 159.9,

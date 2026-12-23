@@ -5,6 +5,7 @@ import SwiftUI
 #endif
 
 nonisolated extension DeviceCategory: Defaults.Serializable {}
+nonisolated extension Region: Defaults.Serializable {}
 
 /// Everything Pomology remembers. Settings sync through iCloud; what's being looked at stays on each device.
 nonisolated extension Defaults.Keys {
@@ -12,6 +13,8 @@ nonisolated extension Defaults.Keys {
 	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
 
 	static let specVisibilityMode = Key<SpecVisibilityMode>("specVisibilityMode", default: .simple, iCloud: true)
+	/// Stored under `Region.key`, which `Region.current` reads without this package, as widgets don't link it.
+	static let region = Key<Region>(Region.key, default: Region.device, iCloud: true)
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
 	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)
@@ -92,9 +95,9 @@ nonisolated enum DevicesMode: String, CaseIterable, Identifiable, Defaults.Seria
 	var id: Self { self }
 	var title: String {
 		switch self {
-			case .list: "List"
-			case .table: "Table"
-			case .compare: "Compare"
+			case .list: String(localized: "List")
+			case .table: String(localized: "Table")
+			case .compare: String(localized: "Compare")
 		}
 	}
 
@@ -122,8 +125,8 @@ nonisolated enum ListImageSize: String, CaseIterable, Identifiable, Defaults.Ser
 
 	var title: String {
 		switch self {
-			case .standard: "Standard"
-			case .large: "Large"
+			case .standard: String(localized: "Standard")
+			case .large: String(localized: "Large")
 		}
 	}
 

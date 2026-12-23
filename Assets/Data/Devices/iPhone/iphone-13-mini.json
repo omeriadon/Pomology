@@ -181,6 +181,18 @@
 			"publisher": "GSMArena (Internet Archive)",
 			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_13_mini-review-2333p5.php",
 			"checked": "2026-12-23"
+		},
+		"apple-announcement-us": {
+			"title": "Apple introduces iPhone 13 and iPhone 13 mini",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -219,7 +231,16 @@
 					"source": "apple-announcement",
 					"quote": "15 September 2021"
 				}
-			]
+			],
+			"us": {
+				"value": "2021-09-14",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 14, 2021"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2021-09-24",
@@ -253,7 +274,19 @@
 					"source": "apple-announcement",
 					"quote": "iPhone 13 mini starting at RRP A$1,199 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 699
+				},
+				"note": "Apple's announced price, which includes a US$30 carrier discount.",
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 / $699 / $999 / $1,099 (128GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 131.5,

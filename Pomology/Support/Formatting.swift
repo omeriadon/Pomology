@@ -6,7 +6,7 @@ nonisolated enum UnitSystem: String, CaseIterable, Identifiable, Defaults.Serial
 	case metric, imperial
 
 	var id: Self { self }
-	var title: String { self == .metric ? "Metric" : "Imperial" }
+	var title: String { self == .metric ? String(localized: "Metric") : String(localized: "Imperial") }
 
 	func convert(_ value: Double, from unit: String) -> (value: Double, unit: String) {
 		guard self == .imperial else { return (value, unit) }
@@ -75,16 +75,16 @@ struct SpecFormatter {
 			case .boolean:
 				return [Piece(text: row.value.bool == true ? "Yes" : "No")]
 			case .text, .choice:
-				return [Piece(text: row.value.string ?? "—")]
+				return [Piece(text: row.value.string.map(CatalogueTranslation.text) ?? "—")]
 			case .texts, .choices:
 				let values = row.value.strings
-				return [Piece(text: values.isEmpty ? "None" : values.joined(separator: ", "))]
+				return [Piece(text: values.isEmpty ? "None" : values.map(CatalogueTranslation.text).joined(separator: ", "))]
 			case .date:
 				guard let date = Self.date(row.value.string) else { break }
 				return [Piece(text: date.formatted(Self.dateStyle))]
 			case .money:
-				guard case let .object(prices) = row.value, let amount = prices["AUD"]?.number else { break }
-				return [Piece(text: "A$" + amount.formatted(.number.precision(.fractionLength(0 ... 2))))]
+				guard let amount = row.value.price else { break }
+				return [Piece(text: Region.current.currencyPrefix + amount.formatted(.number.precision(.fractionLength(0 ... 2))))]
 			case .resolution:
 				let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never))) }
 				return Array(sides.map { [$0] }.joined(separator: [Piece(text: " × ")]))
@@ -139,8 +139,7 @@ extension SpecRow {
 			case .numbers: value.numbers.max()
 			case .boolean: value.bool.map { $0 ? 1 : 0 }
 			case .choice: value.string.flatMap { property.options?.firstIndex(of: $0) }.map(Double.init)
-			case .money:
-				if case let .object(prices) = value { prices["AUD"]?.number } else { nil }
+			case .money: value.price
 			case .resolution: value.numbers.isEmpty ? nil : value.numbers.reduce(1, *)
 			case .wirelessCharging: WirelessCharging(value).map { $0.speed ?? 0 }
 			case .choices, .texts, .links: isKnown ? Double(value.strings.count) : nil

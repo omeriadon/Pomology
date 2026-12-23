@@ -34,7 +34,7 @@ Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Sy
 - `false` means a source shows the device doesn't have the feature. There's one shortcut: if a yes/no feature has its own row on Apple's compare page and this device's cell is blank, use `false` and quote it as `(blank) LiDAR Scanner`. A blank cell for anything other than a yes/no feature is unknown.
 - For links, `"none"` means a source shows the device doesn't have that part. Otherwise use `null`.
 - Each model and size is its own file, and its own row, page and Compare entry in the app. There is no `sizeGroup` and no picker. Pro and Pro Max are separate even where Apple describes them on one page, as are iPhone 15 and 15 Plus, each iPad size (iPad Pro 11-inch (M5) and 13-inch (M5)), each MacBook size and each Apple Watch case size.
-- Use Australian models, prices and dates. If something differs by region, say so in `note`.
+- Use Australian models, prices and dates in `value`. Where the United States differs, add `us` to the spec, with its own `value` and `evidence`, such as `"us": { "value": { "USD": 1099 }, "evidence": [...] }`. Every price needs one if the device was sold there, because the app shows no price for the US without it. A date needs one only when it differs, and `announced` usually does. US prices are Apple's list price before tax. If something differs by another region, say so in `note`.
 - `1TB` is `1024` GB. "USB 2" is `0.48` Gbps and "USB 3 (up to 10 Gbps)" is `10`.
 - If the same chip ships with different CPU or GPU core counts, give it `variants` and name the right one in the device's `chip` value (Macs name it in `configurations` instead). Otherwise put the counts in the chip's own `specs`. Variant ids are `<n>-core-gpu` when only the GPU differs, and `<n>-core-cpu-<n>-core-gpu` otherwise, and always for M-series chips. Check the variants a part already has before adding one. If Apple names the chip but not which version a device has, link the chip without a `variant` and say so in `note`.
 - "Doesn't have it" still needs evidence. For a port or slot that isn't there, use `false`, `0` or `[]` and quote Apple's list of the ports it does have, with a `note`.
@@ -487,3 +487,7 @@ When you finish, list:
 - any conflicts between sources
 - the values you're least sure about
 - anything the schema couldn't describe
+
+## Translations
+
+`Assets/Data/Translations/translation-fr.json` and `translation-it.json` hold the French and Italian for the catalogue text the app shows, keyed by the whole English string. When you add or reword shown text or a spec value, add its translations in the same change, or it appears in English. Wikipedia text and sources stay in English.

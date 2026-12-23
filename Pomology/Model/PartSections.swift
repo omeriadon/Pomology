@@ -17,9 +17,9 @@ extension Part {
 
 		var title: String {
 			switch self {
-				case .keyboard: "Keyboards"
-				case .mouse: "Mice"
-				case .trackpad: "Trackpads"
+				case .keyboard: String(localized: "Keyboards")
+				case .mouse: String(localized: "Mice")
+				case .trackpad: String(localized: "Trackpads")
 			}
 		}
 	}

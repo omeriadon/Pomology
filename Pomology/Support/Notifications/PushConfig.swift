@@ -20,18 +20,18 @@ nonisolated enum EventReminderOffset: String, CaseIterable, Identifiable, Codabl
 
 	var title: String {
 		switch self {
-			case .twoWeeks: "2 weeks before"
-			case .oneWeek: "1 week before"
-			case .twoDays: "2 days before"
-			case .oneDay: "1 day before"
-			case .fiveHours: "5 hours before"
-			case .twoHours: "2 hours before"
-			case .oneHour: "1 hour before"
-			case .thirtyMinutes: "30 minutes before"
-			case .fifteenMinutes: "15 minutes before"
-			case .tenMinutes: "10 minutes before"
-			case .fiveMinutes: "5 minutes before"
-			case .atStart: "At start"
+			case .twoWeeks: String(localized: "2 weeks before")
+			case .oneWeek: String(localized: "1 week before")
+			case .twoDays: String(localized: "2 days before")
+			case .oneDay: String(localized: "1 day before")
+			case .fiveHours: String(localized: "5 hours before")
+			case .twoHours: String(localized: "2 hours before")
+			case .oneHour: String(localized: "1 hour before")
+			case .thirtyMinutes: String(localized: "30 minutes before")
+			case .fifteenMinutes: String(localized: "15 minutes before")
+			case .tenMinutes: String(localized: "10 minutes before")
+			case .fiveMinutes: String(localized: "5 minutes before")
+			case .atStart: String(localized: "At start")
 		}
 	}
 
@@ -62,8 +62,8 @@ nonisolated enum ReleaseReminderOffset: String, CaseIterable, Identifiable, Coda
 
 	var title: String {
 		switch self {
-			case .oneDay: "1 day before"
-			case .now: "Now"
+			case .oneDay: String(localized: "1 day before")
+			case .now: String(localized: "Now")
 		}
 	}
 }
@@ -78,9 +78,9 @@ nonisolated enum OSNotificationLevel: String, CaseIterable, Identifiable, Codabl
 
 	var title: String {
 		switch self {
-			case .publicOnly: "Public Releases"
-			case .publicBeta: "Public + Public Betas"
-			case .developerBeta: "Public + All Betas"
+			case .publicOnly: String(localized: "Public Releases")
+			case .publicBeta: String(localized: "Public + Public Betas")
+			case .developerBeta: String(localized: "Public + All Betas")
 		}
 	}
 }

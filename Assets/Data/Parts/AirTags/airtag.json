@@ -29,6 +29,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/AirTag",
 			"checked": "2026-12-22"
+		},
+		"apple-newsroom-us": {
+			"title": "Apple introduces AirTag",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/04/apple-introduces-airtag/",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -39,7 +45,16 @@
 					"source": "apple-newsroom",
 					"quote": "PRESS RELEASE 21 April 2021"
 				}
-			]
+			],
+			"us": {
+				"value": "2021-04-20",
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "April 20, 2021"
+					}
+				]
+			}
 		},
 		"productReleased": {
 			"value": "2021-04-30",
@@ -59,7 +74,18 @@
 					"source": "apple-newsroom",
 					"quote": "RRP A$45 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 29
+				},
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "AirTag will be available in one and four packs for $29 (US) and $99 (US), respectively, from apple.com, in the Apple Store app, at Apple Store locations, and through Apple Authorized Resellers and select carriers (prices may vary) beginning Friday, April 30."
+					}
+				]
+			}
 		},
 		"productWeight": {
 			"value": 11,

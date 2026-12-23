@@ -15,20 +15,20 @@ extension AppTab {
 	/// The name under the tab, and in All.
 	var title: String {
 		switch self {
-			case .devices: "Devices"
-			case .software: "Software"
-			case .chips: "Chips"
+			case .devices: String(localized: "Devices")
+			case .software: String(localized: "Software")
+			case .chips: String(localized: "Chips")
 			case let .accessory(kind): kind.title
-			case .collection: "Collection"
-			case .events: "Apple Events"
-			case .betas: "Beta Timelines"
-			case .settings: "Settings"
-			case .about: "About"
-			case .glossary: "Glossary"
-			case .leadership: "Apple Leadership"
-			case .wallpapers: "Wallpapers"
-			case .utilities: "Utilities"
-			case .search: "Search"
+			case .collection: String(localized: "Collection")
+			case .events: String(localized: "Apple Events")
+			case .betas: String(localized: "Beta Timelines")
+			case .settings: String(localized: "Settings")
+			case .about: String(localized: "About")
+			case .glossary: String(localized: "Glossary")
+			case .leadership: String(localized: "Apple Leadership")
+			case .wallpapers: String(localized: "Wallpapers")
+			case .utilities: String(localized: "Utilities")
+			case .search: String(localized: "Search")
 		}
 	}
 

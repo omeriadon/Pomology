@@ -49,6 +49,26 @@ nonisolated struct Property: Decodable, Hashable, Identifiable, Sendable {
 
 	var id: String { key }
 
+	private enum CodingKeys: String, CodingKey {
+		case key, label, type, scope, section, level, better, unit, options, help, categories, formFactors
+	}
+
+	init(from decoder: any Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		key = try container.decode(String.self, forKey: .key)
+		label = try container.decode(String.self, forKey: .label).catalogueLocalised
+		type = try container.decode(Kind.self, forKey: .type)
+		scope = try container.decode(Scope.self, forKey: .scope)
+		section = try container.decode(String.self, forKey: .section)
+		level = try container.decode(Level.self, forKey: .level)
+		better = try container.decodeIfPresent(Better.self, forKey: .better)
+		unit = try container.decodeIfPresent(String.self, forKey: .unit)
+		options = try container.decodeIfPresent([String].self, forKey: .options)
+		help = try container.decodeIfPresent(String.self, forKey: .help)
+		categories = try container.decodeIfPresent([String].self, forKey: .categories)
+		formFactors = try container.decodeIfPresent([String].self, forKey: .formFactors)
+	}
+
 	func applies(to category: String) -> Bool {
 		categories?.contains(category) ?? true
 	}
@@ -59,9 +79,27 @@ nonisolated struct PropertySection: Decodable, Hashable, Identifiable, Sendable 
 	let title: String
 	let symbol: String
 
+	private enum CodingKeys: String, CodingKey {
+		case id, title, symbol
+	}
+
+	init(from decoder: any Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		id = try container.decode(String.self, forKey: .id)
+		title = try container.decode(String.self, forKey: .title).catalogueLocalised
+		symbol = try container.decode(String.self, forKey: .symbol)
+	}
+
 	/// The heading over these specs for some devices. iPhones have sensors here but no health features.
 	func title(for devices: [Device]) -> String {
-		id == "health" && !devices.isEmpty && devices.allSatisfy { $0.category == "iphone" } ? "Sensors" : title
+		id == "health" && !devices.isEmpty && devices.allSatisfy { $0.category == "iphone" } ? String(localized: "Sensors") : title
+	}
+}
+
+private nonisolated extension String {
+	/// A label from `properties.json` in the app's language. One with no translation stays as it is.
+	var catalogueLocalised: String {
+		Bundle.main.localizedString(forKey: self, value: self, table: nil)
 	}
 }
 

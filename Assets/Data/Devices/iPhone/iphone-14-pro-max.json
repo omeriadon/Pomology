@@ -155,6 +155,18 @@
 			"publisher": "iOS Resolution (not Apple)",
 			"url": "https://www.ios-resolution.com/",
 			"checked": "2026-12-18"
+		},
+		"apple-announcement-us": {
+			"title": "Apple debuts iPhone 14 Pro and iPhone 14 Pro Max",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
+			"checked": "2026-12-23"
+		},
+		"ecoatm-prices": {
+			"title": "iPhone Price History: Launch Prices From 2007 to 2026",
+			"publisher": "ecoATM",
+			"url": "https://blog.ecoatm.com/iphone-price-history/",
+			"checked": "2026-12-23"
 		}
 	},
 	"whatChanged": [
@@ -196,7 +208,16 @@
 					"source": "apple-announcement",
 					"quote": "08 September 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-09-07",
+				"evidence": [
+					{
+						"source": "apple-announcement-us",
+						"quote": "September 7, 2022"
+					}
+				]
+			}
 		},
 		"released": {
 			"value": "2022-09-16",
@@ -230,7 +251,18 @@
 					"source": "apple-announcement",
 					"quote": "iPhone 14 Pro Max starting at RRP A$1,899 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 1099
+				},
+				"evidence": [
+					{
+						"source": "ecoatm-prices",
+						"quote": "$799 / $899 / $999 / $1,099 (128GB)"
+					}
+				]
+			}
 		},
 		"height": {
 			"value": 160.7,

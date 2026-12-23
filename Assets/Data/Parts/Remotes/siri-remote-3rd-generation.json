@@ -48,6 +48,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/ATVRemote1,4.json",
 			"checked": "2026-12-22"
+		},
+		"apple-newsroom-us": {
+			"title": "Apple introduces the powerful next-generation Apple TV 4K",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/10/apple-introduces-the-powerful-next-generation-apple-tv-4k/",
+			"checked": "2026-12-23"
 		}
 	},
 	"specs": {
@@ -58,7 +64,16 @@
 					"source": "apple-newsroom",
 					"quote": "PRESS RELEASE 19 October 2022"
 				}
-			]
+			],
+			"us": {
+				"value": "2022-10-18",
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "October 18, 2022"
+					}
+				]
+			}
 		},
 		"productReleased": {
 			"value": "2022-11-04",
@@ -92,7 +107,18 @@
 					"source": "apple-newsroom",
 					"quote": "can be purchased separately for RRP A$89 inc. GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 59
+				},
+				"evidence": [
+					{
+						"source": "apple-newsroom-us",
+						"quote": "It is included with the new Apple TV 4K, or can be purchased separately for $59 (US) starting today, and is compatible with all generations of Apple TV 4K and Apple TV HD."
+					}
+				]
+			}
 		},
 		"productWeight": {
 			"value": 66,

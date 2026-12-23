@@ -9,8 +9,8 @@ nonisolated struct SpecRequirement: Identifiable, Hashable, Sendable {
 
 		var title: String {
 			switch self {
-				case .atLeast: "At least"
-				case .atMost: "At most"
+				case .atLeast: String(localized: "At least")
+				case .atMost: String(localized: "At most")
 			}
 		}
 	}
@@ -117,7 +117,7 @@ nonisolated struct SpecFinderIndex: Sendable {
 	/// The unit a number is typed in, such as g or oz, following the units setting.
 	static func unit(for property: Property, units: UnitSystem) -> String? {
 		guard let unit = property.unit else {
-			return property.type == .money ? "A$" : nil
+			return property.type == .money ? Region.current.currencyPrefix : nil
 		}
 		return units.convert(1, from: unit).unit
 	}
@@ -154,11 +154,7 @@ nonisolated struct SpecFinderIndex: Sendable {
 			case .number, .numbers:
 				row.numbers
 			case .money:
-				if case let .object(prices) = row.value, let aud = prices["AUD"]?.number {
-					[aud]
-				} else {
-					[]
-				}
+				row.value.price.map { [$0] } ?? []
 			case .date:
 				row.value.string.flatMap { Double($0.prefix(4)) }.map { [$0] } ?? []
 			default:
