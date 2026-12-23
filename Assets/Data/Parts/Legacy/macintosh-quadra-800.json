@@ -1,0 +1,138 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-quadra-800",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh Quadra 800",
+	"summary": "A mid-sized tower Mac of 1993, with a 68040 processor and room for more drives.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh Quadra 800",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_Quadra_800",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh Quadra 800 (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20Quadra%20800.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1993-02-09",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1993-02-09\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M1206"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M1206\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1994-03-14",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "March 14, 1994"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 4679
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$4,679"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 11000,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "24 pounds (11 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 360,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 14 inches (36 cm) Width: 7.7 inches (20 cm) Depth: 15.75 inches (40.0 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 200,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 14 inches (36 cm) Width: 7.7 inches (20 cm) Depth: 15.75 inches (40.0 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 400,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 14 inches (36 cm) Width: 7.7 inches (20 cm) Depth: 15.75 inches (40.0 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68040, 33 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68040 @ 33 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "8 MB, up to 136 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "8 MB, expandable to 136 MB"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 7.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 7.1"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh Quadra 800/Product",
+			"note": "Photo: Wikimedia Commons, File:Q8002.jpg, by GeneralFreddy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), background removed."
+		}
+	]
+}

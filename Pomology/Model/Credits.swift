@@ -138,5 +138,59 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by/2.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"Macintosh LC 630",
+			file: "630f3.jpg",
+			author: "GeneralFreddy",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:630f3.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 800",
+			file: "Q8002.jpg",
+			author: "GeneralFreddy",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Q8002.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 840AV",
+			file: "Q84001.jpg",
+			author: "GeneralFreddy",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Q84001.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 900",
+			file: "Macintosh Quadra 900.jpg",
+			author: "Dusza Artysty",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Quadra_900.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Quadra 950",
+			file: "Quadra 950 hero.jpg",
+			author: "Danamania",
+			licence: "CC BY-SA 2.5",
+			source: "https://commons.wikimedia.org/wiki/File:Quadra_950_hero.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.5/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Power Macintosh 9600",
+			file: "Power Macintosh 9600 350.jpg",
+			author: "Gona.eu",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Power_Macintosh_9600_350.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
 	]
 }
