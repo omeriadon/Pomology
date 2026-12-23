@@ -133,7 +133,7 @@ struct DeviceView: View {
 		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
 		let hasPortsVisual = hasDedicatedPortsSection && !shown.portItems.isEmpty
 		let hasBatteryVisual = DeviceBatteryDiagram(device: shown).hasItems
-		for section in specVisibility.orderedSections(from: catalogue.sections) where section.id != "overview" && section.id != "more" {
+		for section in catalogue.sections where section.id != "overview" && section.id != "more" {
 			let hasVisual = switch section.id {
 				case "design": hasDesignVisual
 				case "cameras": hasCameraVisual
@@ -393,7 +393,7 @@ private struct DevicePageSection: View {
 			default:
 				titled {
 					SpecRows(rows: catalogue.rows(for: shown).filter {
-						// The header says so when it's supported.
+						// The header says whether it's supported.
 						$0.property.section == section.id && $0.property.key != "appleIntelligence"
 					})
 				}
@@ -443,8 +443,8 @@ private struct DevicePageHeader: View {
 					.accessibilityAction { if hasChoice { picksFinish.toggle() } }
 			} subtitle: {
 				VStack(spacing: 16) {
-					if shown.supportsAppleIntelligence {
-						AppleIntelligenceLabel()
+					if let isSupported = shown.supportsAppleIntelligence {
+						AppleIntelligenceLabel(isSupported: isSupported)
 					}
 					StatusHistoryButton(device: shown)
 					if let previous = shown.predecessor.flatMap(catalogue.device) {

@@ -3,7 +3,6 @@ import SwiftUI
 /// A device's cameras on a drawing of its back, with everything else in the camera labelled, and where its front cameras are. Each lens opens into its details.
 struct DeviceCameraVisualiser: View {
 	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 
 	var body: some View {
@@ -22,7 +21,7 @@ struct DeviceCameraVisualiser: View {
 	}
 
 	private func hasDetails(_ camera: SpecGroup) -> Bool {
-		!LensRows.rows(for: camera, of: device, in: catalogue, visibility: specVisibility).isEmpty
+		!LensRows.rows(for: camera, of: device, in: catalogue).isEmpty
 	}
 
 	@ViewBuilder private func rear(_ layout: CameraLayout, width: Double, zoom: CGFloat) -> some View {
@@ -184,12 +183,11 @@ private struct LensTitle: View {
 /// What's known about one lens. Its resolution is already in its title, and anything unknown is left out.
 private struct LensRows: View {
 	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 	let camera: SpecGroup
 
 	var body: some View {
-		let rows = Self.rows(for: camera, of: device, in: catalogue, visibility: specVisibility)
+		let rows = Self.rows(for: camera, of: device, in: catalogue)
 		if !rows.isEmpty {
 			VStack(spacing: 0) {
 				ForEach(rows) { row in
@@ -202,11 +200,10 @@ private struct LensRows: View {
 		}
 	}
 
-	/// Like the drawings, these show in Simple too, unless they've been hidden one by one.
-	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue, visibility: SpecVisibility) -> [SpecRow] {
+	/// Like the drawings, these show in Simple too.
+	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue) -> [SpecRow] {
 		catalogue.properties.compactMap { property in
 			guard property.scope == .camera, !["cameraPosition", "megapixels"].contains(property.key),
-			      !visibility.isExplicitlyHidden(property),
 			      let spec = camera.specs[property.key], spec.value != .null
 			else { return nil }
 			return SpecRow(
@@ -219,7 +216,6 @@ private struct LensRows: View {
 
 private struct FrontCameraCard: View {
 	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 	let cameras: [SpecGroup]
 
@@ -257,7 +253,7 @@ private struct FrontCameraCard: View {
 	}
 
 	private func hasDetails(_ camera: SpecGroup) -> Bool {
-		!LensRows.rows(for: camera, of: device, in: catalogue, visibility: specVisibility).isEmpty
+		!LensRows.rows(for: camera, of: device, in: catalogue).isEmpty
 	}
 }
 

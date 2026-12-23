@@ -42,6 +42,8 @@ private extension EnvironmentValues {
 		var isHiddenAtRest = false
 		/// What VoiceOver calls the tag, when it can't read it from the tag itself.
 		var tagLabel: String?
+		/// How much the tag squashes and swells in flight, where 1 suits a small tag. A wide one needs less, or it leaves the window.
+		var pop: CGFloat = 1
 		@ViewBuilder let tag: Tag
 		@ViewBuilder let card: Card
 		@Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -57,7 +59,7 @@ private extension EnvironmentValues {
 		var body: some View {
 			// Portal closes the lift by setting this to false, so the card shrinks first.
 			Lift(isPresented: Binding { isLifted } set: { if !$0 { close() } }) {
-				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, tagRadius: tagRadius, isTagHidden: isHiddenAtRest && !isLifted, tagLabel: tagLabel, open: open, tag: tag, card: card)
+				LiftStage(isLifted: isLifted, isOpen: isOpen, shift: shift, tagRadius: tagRadius, isTagHidden: isHiddenAtRest && !isLifted, tagLabel: tagLabel, pop: pop, open: open, tag: tag, card: card)
 			}
 			.liftPlacement(.source(anchor: .top, offset: shift))
 			// `shift` already keeps the card in the window. If Portal moved it as well, the tag would jump by the difference.
@@ -102,6 +104,7 @@ private extension EnvironmentValues {
 		let tagRadius: CGFloat
 		let isTagHidden: Bool
 		let tagLabel: String?
+		let pop: CGFloat
 		let open: (CGSize) -> Void
 		let tag: Tag
 		let card: Card
@@ -159,7 +162,7 @@ private extension EnvironmentValues {
 				.allowsHitTesting(!isOpen)
 				// A card with no row for it has nowhere to put it.
 				.opacity(slot == nil ? 1 - min(1, max(0, glass)) : 1)
-				.modifier(Pop(trigger: isOpen, isEnabled: !reduceMotion))
+				.modifier(Pop(trigger: isOpen, strength: pop, isEnabled: !reduceMotion))
 				.offset(x: ((slot?.midX ?? cardSize.width / 2) - cardSize.width / 2) * across, y: (slot?.minY ?? 0) * down)
 				// Hidden copies, only there to be measured.
 				tag.fixedSize().hidden().accessibilityHidden(true)
@@ -210,6 +213,7 @@ private extension EnvironmentValues {
 	/// Squashes the tag as it takes off, swells it in flight, and squashes it again as it lands.
 	private struct Pop: ViewModifier {
 		let trigger: Bool
+		let strength: CGFloat
 		let isEnabled: Bool
 
 		func body(content: Content) -> some View {
@@ -218,14 +222,14 @@ private extension EnvironmentValues {
 					view.scaleEffect(scale)
 				} keyframes: { _ in
 					KeyframeTrack(\.width) {
-						CubicKeyframe(1.3, duration: 0.16)
-						CubicKeyframe(0.9, duration: 0.15)
+						CubicKeyframe(1 + 0.3 * strength, duration: 0.16)
+						CubicKeyframe(1 - 0.1 * strength, duration: 0.15)
 						SpringKeyframe(1, duration: 0.5, spring: Spring(response: 0.28, dampingRatio: 0.4))
 					}
 					KeyframeTrack(\.height) {
-						CubicKeyframe(0.85, duration: 0.07)
-						CubicKeyframe(1.35, duration: 0.14)
-						CubicKeyframe(0.88, duration: 0.12)
+						CubicKeyframe(1 - 0.15 * strength, duration: 0.07)
+						CubicKeyframe(1 + 0.35 * strength, duration: 0.14)
+						CubicKeyframe(1 - 0.12 * strength, duration: 0.12)
 						SpringKeyframe(1, duration: 0.5, spring: Spring(response: 0.28, dampingRatio: 0.4))
 					}
 				}

@@ -12,10 +12,6 @@ nonisolated extension Defaults.Keys {
 	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
 
 	static let specVisibilityMode = Key<SpecVisibilityMode>("specVisibilityMode", default: .simple, iCloud: true)
-	static let customSpecsBaseAdvanced = Key<Bool>("customSpecsBaseAdvanced", default: true, iCloud: true)
-	static let shownSpecs = Key<Set<String>>("shownSpecs", default: [], iCloud: true)
-	static let hiddenSpecs = Key<Set<String>>("hiddenSpecs", default: [], iCloud: true)
-	static let sectionOrder = Key<[String]>("sectionOrder", default: [], iCloud: true)
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
 	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)

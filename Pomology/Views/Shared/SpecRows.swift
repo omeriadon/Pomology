@@ -7,9 +7,9 @@ struct SpecRows: View {
 	@Default(.units) private var units
 	@SpecVisibilitySetting private var specVisibility
 	let rows: [SpecRow]
-	/// Filters rows by the user's spec visibility setting.
+	/// Leaves out advanced specs unless they're turned on.
 	var filtersByVisibility = true
-	/// Shows non-hidden rows when none are visible by default.
+	/// Shows the advanced specs when there are no simple ones.
 	var fallsBackWhenAllHidden = false
 
 	private var shownRows: [SpecRow] {
@@ -19,8 +19,8 @@ struct SpecRows: View {
 		if !preferred.isEmpty || !fallsBackWhenAllHidden {
 			return preferred
 		}
-		// Parts pages often have only advanced specs, so keep non-hidden ones shown rather than opening empty.
-		return eligible.filter { !specVisibility.isExplicitlyHidden($0.property) }
+		// Parts pages often have only advanced specs, so show those rather than opening empty.
+		return eligible
 	}
 
 	var body: some View {
@@ -37,13 +37,18 @@ struct SpecRows: View {
 						let linksMemory = everyRow.contains { $0.spec?.byStorage != nil }
 						// The memory row already gives the storage sizes when the two are linked.
 						let groupRows = linksMemory ? everyRow.filter { !MemoryStorageRow.absorbedKeys.contains($0.property.key) } : everyRow
-						ForEach(groupRows) { row in
-							if let sizes = row.spec?.byStorage {
+						// Geekbench scores share one place, where the first of them would be.
+						let benchmarks = groupRows.filter { GeekbenchRows.includes($0) }
+						let listedRows = groupRows.filter { !GeekbenchRows.includes($0) || $0.id == benchmarks.first?.id }
+						ForEach(listedRows) { row in
+							if GeekbenchRows.includes(row) {
+								GeekbenchRows(rows: benchmarks, units: units)
+							} else if let sizes = row.spec?.byStorage {
 								MemoryStorageRow(row: row, groups: sizes, toOrder: rows.filter { $0.group == group && $0.property.key.hasSuffix("ToOrder") })
 							} else {
 								SpecRowView(row: row, units: units)
 							}
-							if row.id != groupRows.last?.id { Divider() }
+							if row.id != listedRows.last?.id { Divider() }
 						}
 					}
 				}
