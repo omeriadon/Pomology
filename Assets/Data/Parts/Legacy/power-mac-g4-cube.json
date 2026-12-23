@@ -1,0 +1,159 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "power-mac-g4-cube",
+	"type": "legacy",
+	"family": "Power Macintosh",
+	"name": "Power Mac G4 Cube",
+	"summary": "A G4 computer in a clear-walled cube, sold for one year from 2000.",
+	"sources": {
+		"wikipedia": {
+			"title": "Power Mac G4 Cube",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Power_Mac_G4_Cube",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Power Mac G4 Cube (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac5%2C1.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2000-07-19",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2000-07-19\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2001-07-03",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"2001-07-03\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M7886"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M7886\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1799
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "$1,799"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 6400,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "14 lb (6.4 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 250,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 9.8 inches (25 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 200,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Width: 7.7 inches (20 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 200,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Depth: 7.7 inches (20 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, 450 or 500 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "450 MHz or 500 MHz PowerPC G4"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "128 MB, up to 1.5 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "128 MB up to 1.5 GB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "20 GB, 40 GB or 60 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "20 GB, 40 GB, or 60 GB"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Two USB",
+				"Two FireWire 400"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2× USB 1.1 2× FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 9",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 9"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Power Mac G4 Cube/Product",
+			"note": "Photo: Wikimedia Commons, File:PowerMac G4 Cube.jpg. Licence not yet checked."
+		}
+	]
+}

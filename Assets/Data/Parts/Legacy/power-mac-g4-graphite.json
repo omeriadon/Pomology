@@ -1,0 +1,145 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "power-mac-g4-graphite",
+	"type": "legacy",
+	"family": "Power Macintosh",
+	"name": "Power Mac G4 (Graphite)",
+	"summary": "The first Power Mac G4 tower, in graphite, from 1999.",
+	"sources": {
+		"wikipedia": {
+			"title": "Power Mac G4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Power_Mac_G4",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Power Mac G4 (Graphite) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac3%2C1.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1999-08-31",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1999-08-31\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2000-07-19",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"2000-07-19\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M5183"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M5183\""
+				}
+			]
+		},
+		"productHeight": {
+			"value": 432,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "17 in (43.2 cm) height x 8.9 in (22.6 cm) width x 18.4 in (46.7 cm) depth"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 226,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "17 in (43.2 cm) height x 8.9 in (22.6 cm) width x 18.4 in (46.7 cm) depth"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 467,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "17 in (43.2 cm) height x 8.9 in (22.6 cm) width x 18.4 in (46.7 cm) depth"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 13600,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "30 lb (13.6 kg)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, 350 to 500 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "500 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "64 MB to 256 MB, up to 2 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Up to 2 GB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "10 GB to 40 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "10 GB 5400 rpm"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Two USB",
+				"Two FireWire 400",
+				"Audio in and out"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2× USB 1.1 2× FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 8.6",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 8.6"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Power Mac G4 (Graphite)/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

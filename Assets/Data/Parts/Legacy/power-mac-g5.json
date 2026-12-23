@@ -1,0 +1,143 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "power-mac-g5",
+	"type": "legacy",
+	"family": "Power Macintosh",
+	"name": "Power Mac G5",
+	"summary": "Apple’s first 64-bit tower, in an aluminium case full of holes for air.",
+	"sources": {
+		"wikipedia": {
+			"title": "Power Mac G5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Power_Mac_G5",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Power Mac G5 (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac7%2C2-2003.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2003-06-23",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2003-06-23\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1047"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1047\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2006-08-07",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "August 7, 2006"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1999
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$1,999"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 17800,
+			"note": "Original model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "39.2 lb (17.8 kg)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G5, 1.6 to 2.7 GHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.6 – 2.7 GHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "Up to 4 GB, 8 GB or 16 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Expandable to 8 GB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "80 GB to 250 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "80 GB Serial ATA"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Three USB 2",
+				"Two FireWire 400",
+				"FireWire 800"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "3x USB 2.0 2x FireWire 400 1x FireWire 800"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS X 10.2.7 Jaguar",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "10.2.7"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Omega",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Omega, Q37"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Power Mac G5/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}
