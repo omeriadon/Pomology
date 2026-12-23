@@ -3,7 +3,6 @@ import SwiftUI
 import UserNotifications
 
 struct SettingsView: View {
-	@Default(.specVisibilityMode) private var specVisibilityMode
 	private var push: PushManager { PushManager.shared }
 
 	var body: some View {
@@ -22,16 +21,6 @@ struct SettingsView: View {
 				}
 
 				CatalogueDownloadsLink()
-
-				NavigationLink {
-					SpecVisibilityView()
-				} label: {
-					SettingsLinkRow(
-						title: "Customise Visible Specs",
-						symbol: "eye.fill",
-						detail: specVisibilityMode.title
-					)
-				}
 
 				NavigationLink {
 					ListsSettingsView()

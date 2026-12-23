@@ -23,8 +23,6 @@ import SwiftUI
 						NotificationsSettingsView()
 				case .downloads:
 						CatalogueDownloadsView()
-				case .visibleSpecs:
-						SpecVisibilityView()
 				case .lists:
 						Form {
 							ListsSettingsSection()
@@ -50,7 +48,7 @@ import SwiftUI
 	}
 
 	private enum SettingsTab: CaseIterable, Identifiable {
-		case general, notifications, downloads, visibleSpecs, lists
+		case general, notifications, downloads, lists
 
 		var id: Self { self }
 		var title: String {
@@ -58,7 +56,6 @@ import SwiftUI
 				case .general: "General"
 				case .notifications: "Notifications"
 				case .downloads: "Downloads"
-				case .visibleSpecs: "Visible Specs"
 				case .lists: "Lists"
 			}
 		}
@@ -68,7 +65,6 @@ import SwiftUI
 				case .general: "gearshape"
 				case .notifications: "bell"
 				case .downloads: "square.and.arrow.down"
-				case .visibleSpecs: "eye"
 				case .lists: "list.bullet"
 			}
 		}

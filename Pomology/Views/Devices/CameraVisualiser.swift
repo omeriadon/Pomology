@@ -73,11 +73,10 @@ private extension SpecGroup {
 /// A card for each lens on the back, side by side where there's room.
 private struct RearLensCards: View {
 	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 
 	var body: some View {
-		let lenses = device.rearCameras.filter { !LensRows.rows(for: $0, of: device, in: catalogue, visibility: specVisibility).isEmpty }
+		let lenses = device.rearCameras.filter { !LensRows.rows(for: $0, of: device, in: catalogue).isEmpty }
 		if !lenses.isEmpty {
 			let column = lenses.count > 1 ? GridItem(.adaptive(minimum: 260), spacing: 14, alignment: .top) : GridItem(.flexible())
 			LazyVGrid(columns: [column], spacing: 14) {
@@ -122,12 +121,11 @@ private struct LensTitle: View {
 /// What's known about one lens. Its resolution is already in its title, and anything unknown is left out.
 private struct LensRows: View {
 	@Environment(\.catalogue) private var catalogue
-	@SpecVisibilitySetting private var specVisibility
 	let device: Device
 	let camera: SpecGroup
 
 	var body: some View {
-		let rows = Self.rows(for: camera, of: device, in: catalogue, visibility: specVisibility)
+		let rows = Self.rows(for: camera, of: device, in: catalogue)
 		if !rows.isEmpty {
 			VStack(spacing: 0) {
 				ForEach(rows) { row in
@@ -140,11 +138,10 @@ private struct LensRows: View {
 		}
 	}
 
-	/// Like the drawings, these show in Simple too, unless they've been hidden one by one.
-	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue, visibility: SpecVisibility) -> [SpecRow] {
+	/// Like the drawings, these show in Simple too.
+	static func rows(for camera: SpecGroup, of device: Device, in catalogue: Catalogue) -> [SpecRow] {
 		catalogue.properties.compactMap { property in
 			guard property.scope == .camera, !["cameraPosition", "megapixels"].contains(property.key),
-			      !visibility.isExplicitlyHidden(property),
 			      let spec = camera.specs[property.key], spec.value != .null
 			else { return nil }
 			return SpecRow(

@@ -118,13 +118,9 @@ struct AppCommands: Commands {
 			modeToggle(.table, key: "2")
 			modeToggle(.compare, key: "3")
 			Divider()
-			Toggle("Show Advanced Specs", isOn: Binding {
-				specVisibilityMode == .advanced
-			} set: { isOn in
-				specVisibilityMode = isOn ? .advanced : .simple
-			})
-			.keyboardShortcut("a", modifiers: [.shift, .command])
-			.disabled(showsDevices == nil && device == nil)
+			Toggle("Show Advanced Specs", isOn: $specVisibilityMode.isAdvanced)
+				.keyboardShortcut("a", modifiers: [.shift, .command])
+				.disabled(showsDevices == nil && device == nil)
 			Toggle("Only Show Differences", isOn: $differencesOnly)
 				.keyboardShortcut("d", modifiers: [.shift, .command])
 				.disabled(showsDevices == nil || mode != .compare)

@@ -11,11 +11,7 @@ struct CompareOptionsMenu: View {
 	var body: some View {
 		Menu("Options", systemImage: "ellipsis") {
 			Toggle("Only Show Differences", isOn: $differencesOnly)
-			Toggle("Show Advanced Specs", isOn: Binding {
-				specVisibilityMode == .advanced
-			} set: { isOn in
-				specVisibilityMode = isOn ? .advanced : .simple
-			})
+			Toggle("Show Advanced Specs", isOn: $specVisibilityMode.isAdvanced)
 			Toggle("Highlight Better Values", isOn: $highlightsBetter)
 			if !browser.comparedIDs(for: category).isEmpty {
 				Divider()
