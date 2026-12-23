@@ -115,6 +115,12 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 				if (!scopes.includes(property.scope)) errors.push(`${at}: belongs on a ${property.scope}, not a ${scopes[0]}`);
 				const reason = doesNotApply(property);
 				if (reason) errors.push(`${at}: ${reason}`);
+				if (spec.us) {
+					checkEvidence(`${at}.us`, spec.us.evidence);
+					const usProblem = typeProblem(property, spec.us.value);
+					if (usProblem) errors.push(`${at}.us: ${usProblem}`);
+					if (property.type === "money" && !spec.us.value?.USD) errors.push(`${at}.us: a US price is in USD`);
+				}
 				if (spec.value === null) {
 					if (!property.nullable) errors.push(`${at}: can't be unknown. Find the value, or mark "${key}" nullable in properties.json if Apple doesn't publish it for every device`);
 					continue;

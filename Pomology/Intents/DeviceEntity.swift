@@ -43,8 +43,8 @@ struct DeviceEntity: IndexedEntity {
 	@EntityProperty(title: "Release Date", description: "The day it went on sale in Australia. Empty when the catalogue doesn't know.")
 	var releaseDate: Date?
 
-	@EntityProperty(title: "Launch Price", description: "The starting price when it launched, in Australian dollars (A$), for the smallest storage size. Empty when the catalogue doesn't know.")
-	var launchPriceAUD: Double?
+	@EntityProperty(title: "Launch Price", description: "The starting price when it launched, in the currency of the region picked in Settings, for the smallest storage size. Empty when the catalogue doesn't know.")
+	var launchPrice: Double?
 
 	@EntityProperty(title: "Chip", description: "The name of its main chip, such as A18 Pro or M5. Empty when it has none or the catalogue doesn't know.")
 	var chipName: String?
@@ -76,15 +76,15 @@ struct DeviceEntity: IndexedEntity {
 		kind = DeviceKind(rawValue: device.category)
 		family = device.deviceCategory?.familyTitle(device.line) ?? device.line
 		releaseDate = CatalogueDates.date(device.released)
-		launchPriceAUD = DeviceEntity.price(of: device)
+		launchPrice = DeviceEntity.price(of: device)
 		chipName = chip
 		modelNumbers = device.specs["modelNumbers"]?.value.strings ?? []
 		modelIdentifier = device.specs["modelIdentifier"]?.value.string
 	}
 
-	/// The launch price in Australian dollars, or nil when it isn't known.
+	/// The launch price in the current region's currency, or nil when it isn't known.
 	static func price(of device: Device) -> Double? {
-		if case let .object(prices)? = device.specs["launchPrice"]?.value { prices["AUD"]?.number } else { nil }
+		device.specs["launchPrice"]?.value.price
 	}
 
 	var attributeSet: CSSearchableItemAttributeSet {

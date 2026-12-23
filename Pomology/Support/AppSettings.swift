@@ -5,6 +5,7 @@ import SwiftUI
 #endif
 
 nonisolated extension DeviceCategory: Defaults.Serializable {}
+nonisolated extension Region: Defaults.Serializable {}
 
 /// Everything Pomology remembers. Settings sync through iCloud; what's being looked at stays on each device.
 nonisolated extension Defaults.Keys {
@@ -16,6 +17,8 @@ nonisolated extension Defaults.Keys {
 	static let shownSpecs = Key<Set<String>>("shownSpecs", default: [], iCloud: true)
 	static let hiddenSpecs = Key<Set<String>>("hiddenSpecs", default: [], iCloud: true)
 	static let sectionOrder = Key<[String]>("sectionOrder", default: [], iCloud: true)
+	/// Stored under `Region.key`, which `Region.current` reads without this package, as widgets don't link it.
+	static let region = Key<Region>(Region.key, default: Region.device, iCloud: true)
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
 	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)

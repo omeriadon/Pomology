@@ -127,6 +127,16 @@ import WidgetKit
 		}
 	}
 
+	/// Reads the downloaded files again, as the region's prices and dates are picked while they're read.
+	func reloadForRegion() async {
+		let files = (state?.files ?? []) + onlineFiles
+		guard let urls = CatalogueFiles.resolve(files) else { return }
+		let reloaded = await Task.detached(priority: .userInitiated) {
+			Catalogue(contents: CatalogueContents(files: urls))
+		}.value
+		apply(reloaded)
+	}
+
 	/// Expands merged collection IDs (e.g. `devices` -> `accessories`, `components`, `bands`) when the manifest still lists them separately.
 	private func expanded(_ ids: Set<String>) -> Set<String> {
 		let listed = manifest.map { Set($0.collections.map(\.id)) }

@@ -83,8 +83,8 @@ struct SpecFormatter {
 				guard let date = Self.date(row.value.string) else { break }
 				return [Piece(text: date.formatted(Self.dateStyle))]
 			case .money:
-				guard case let .object(prices) = row.value, let amount = prices["AUD"]?.number else { break }
-				return [Piece(text: "A$" + amount.formatted(.number.precision(.fractionLength(0 ... 2))))]
+				guard let amount = row.value.price else { break }
+				return [Piece(text: Region.current.currencyPrefix + amount.formatted(.number.precision(.fractionLength(0 ... 2))))]
 			case .resolution:
 				let sides = row.value.numbers.map { Piece(text: $0.formatted(.number.grouping(.never))) }
 				return Array(sides.map { [$0] }.joined(separator: [Piece(text: " × ")]))
@@ -139,8 +139,7 @@ extension SpecRow {
 			case .numbers: value.numbers.max()
 			case .boolean: value.bool.map { $0 ? 1 : 0 }
 			case .choice: value.string.flatMap { property.options?.firstIndex(of: $0) }.map(Double.init)
-			case .money:
-				if case let .object(prices) = value { prices["AUD"]?.number } else { nil }
+			case .money: value.price
 			case .resolution: value.numbers.isEmpty ? nil : value.numbers.reduce(1, *)
 			case .wirelessCharging: WirelessCharging(value).map { $0.speed ?? 0 }
 			case .choices, .texts, .links: isKnown ? Double(value.strings.count) : nil

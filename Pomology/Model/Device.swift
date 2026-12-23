@@ -21,8 +21,16 @@ nonisolated struct MemoryByStorage: Decodable, Hashable, Sendable {
 	let variant: String?
 }
 
+/// A value that differs in one region, and where it came from.
+nonisolated struct RegionalValue: Decodable, Hashable, Sendable {
+	let value: JSONValue
+	let note: String?
+	let evidence: [Evidence]?
+}
+
 /// One value and where it came from. A `null` value means unknown, never "no".
 nonisolated struct Spec: Decodable, Hashable, Sendable {
+	/// Already the one for the region picked when the file was read, so changing region reads the catalogue again.
 	let value: JSONValue
 	let variant: String?
 	let note: String?
@@ -32,6 +40,7 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 
 	private enum CodingKeys: String, CodingKey {
 		case value, variant, note, evidence, byStorage
+		case unitedStates = "us"
 	}
 
 	init(value: JSONValue, variant: String? = nil, note: String? = nil, evidence: [Evidence]? = nil) {
@@ -43,10 +52,21 @@ nonisolated struct Spec: Decodable, Hashable, Sendable {
 
 	init(from decoder: any Decoder) throws {
 		let container = try decoder.container(keyedBy: CodingKeys.self)
-		value = try container.decodeIfPresent(JSONValue.self, forKey: .value) ?? .null
 		variant = try container.decodeIfPresent(String.self, forKey: .variant)
-		note = try container.decodeIfPresent(String.self, forKey: .note)
-		evidence = try container.decodeIfPresent([Evidence].self, forKey: .evidence)
+		let region = Region.current
+		let regional = region == .unitedStates ? try container.decodeIfPresent(RegionalValue.self, forKey: .unitedStates) : nil
+		if let regional {
+			value = regional.value
+			note = regional.note
+			evidence = regional.evidence
+		} else {
+			let australian = try container.decodeIfPresent(JSONValue.self, forKey: .value) ?? .null
+			// A price has no stand-in, so it's unknown where the region's own isn't recorded.
+			let isAustralianPrice = if case let .object(prices) = australian { prices[Region.australia.currencyCode] != nil } else { false }
+			value = region != .australia && isAustralianPrice ? .null : australian
+			note = try container.decodeIfPresent(String.self, forKey: .note)
+			evidence = try container.decodeIfPresent([Evidence].self, forKey: .evidence)
+		}
 		byStorage = try container.decodeIfPresent([MemoryByStorage].self, forKey: .byStorage)
 	}
 }
