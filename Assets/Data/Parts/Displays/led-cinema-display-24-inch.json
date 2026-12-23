@@ -1,0 +1,251 @@
+{
+	"$schema": "../../../../Schemas/display.schema.json",
+	"kind": "part",
+	"id": "led-cinema-display-24-inch",
+	"type": "display",
+	"name": "LED Cinema Display 24-inch",
+	"summary": "A 24-inch LED-backlit display with an iSight camera, speakers and a MagSafe charger.",
+	"predecessor": "cinema-hd-display-23-inch",
+	"sources": {
+		"apple-specs": {
+			"title": "LED Cinema Display - Tech Specs",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/112472",
+			"checked": "2026-12-22"
+		},
+		"everymac-specs": {
+			"title": "Apple LED Cinema Display (24-Inch) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/monitors/apple/studio_cinema/specs/apple-led-cinema-display-24-inch-specs.html",
+			"checked": "2026-12-22"
+		},
+		"apple-newsroom": {
+			"title": "Apple Unveils 24-inch LED Cinema Display for New MacBook Family",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2008/10/14Apple-Unveils-24-inch-LED-Cinema-Display-for-New-MacBook-Family",
+			"checked": "2026-12-22"
+		}
+	},
+	"specs": {
+		"productAnnounced": {
+			"value": "2008-10-15",
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "15 October 2008"
+				}
+			]
+		},
+		"productReleased": {
+			"value": null,
+			"note": "Apple named only a month, with no day."
+		},
+		"productDiscontinued": {
+			"value": "2010-07-27",
+			"note": "The US date.",
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "July 27, 2010"
+				}
+			]
+		},
+		"productPrice": {
+			"value": {
+				"AUD": 1499
+			},
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "recommended retail price of A$1,499 inc GST"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 9500,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Weight: 21 pounds (9.5 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 478,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Height: 18.84 inches (47.84 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 573,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Width: 22.57 inches (57.32 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 197,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Depth: 7.76 inches (19.71 cm)"
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1267"
+			],
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "A1267"
+				}
+			]
+		},
+		"productPartNumbers": {
+			"value": [
+				"MB382LL/A"
+			],
+			"evidence": [
+				{
+					"source": "everymac-specs",
+					"quote": "MB382LL/A"
+				}
+			]
+		},
+		"displaySize": {
+			"value": 24,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "24-inch (viewable) LED-backlit"
+				}
+			]
+		},
+		"displayResolution": {
+			"value": [
+				1920,
+				1200
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1920 by 1200 pixels"
+				}
+			]
+		},
+		"displayPixelDensity": {
+			"value": 94,
+			"note": "Worked out from the resolution and the 24-inch diagonal.",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "1920 by 1200 pixels"
+				}
+			]
+		},
+		"displayBrightness": {
+			"value": 330,
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "330 cd/m"
+				}
+			]
+		},
+		"displayColourGamut": {
+			"value": null,
+			"note": "Apple published no colour gamut."
+		},
+		"displayRefreshRate": {
+			"value": null,
+			"note": "Apple's page gives no refresh rate."
+		},
+		"displayNanoTexture": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-newsroom",
+					"quote": "glossy, widescreen display"
+				}
+			]
+		},
+		"displayPorts": {
+			"value": [
+				"Mini DisplayPort",
+				"MagSafe",
+				"USB 2.0 ×3"
+			],
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Three self-powered USB 2.0 ports"
+				},
+				{
+					"source": "apple-specs",
+					"quote": "One cable with three connectors: Mini DisplayPort"
+				}
+			]
+		},
+		"displayHostCharging": {
+			"value": null,
+			"note": "Apple gives the built-in MagSafe charger no wattage."
+		},
+		"displayType": {
+			"value": "LED-backlit LCD",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "24-inch (viewable) LED-backlit"
+				}
+			]
+		},
+		"displayContrast": {
+			"value": "1000:1",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Contrast ratio (typical) : 1000:1"
+				}
+			]
+		},
+		"displayCamera": {
+			"value": "Built-in iSight camera",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera with microphone"
+				}
+			]
+		},
+		"displayAudio": {
+			"value": "Built-in 2.1 speaker system",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in 2.1 speaker system"
+				}
+			]
+		},
+		"displayMicrophones": {
+			"value": "Built-in microphone",
+			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Built-in iSight camera with microphone"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Displays/LED Cinema Display 24-inch/Product"
+		}
+	]
+}

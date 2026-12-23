@@ -3671,6 +3671,7 @@
 		},
 		{
 			"key": "productReleased",
+			"nullable": true,
 			"label": "Released",
 			"type": "date",
 			"scope": "product",
@@ -3689,6 +3690,7 @@
 		},
 		{
 			"key": "productPrice",
+			"nullable": true,
 			"label": "Launch Price",
 			"type": "money",
 			"scope": "product",
@@ -3924,6 +3926,7 @@
 		},
 		{
 			"key": "displayColourGamut",
+			"nullable": true,
 			"label": "Colour",
 			"type": "text",
 			"scope": "display",
@@ -3932,6 +3935,7 @@
 		},
 		{
 			"key": "displayRefreshRate",
+			"nullable": true,
 			"label": "Max Refresh Rate",
 			"type": "number",
 			"scope": "display",
@@ -3995,13 +3999,16 @@
 		},
 		{
 			"key": "displayHostCharging",
+			"nullable": true,
 			"label": "Host Charging",
 			"type": "number",
 			"scope": "display",
 			"section": "battery",
 			"level": "advanced",
 			"better": "higher",
-			"unit": "W"
+			"unit": "W",
+			"allowNone": true,
+			"help": "The watts it gives the Mac. 0 on a display that doesn't charge one."
 		},
 		{
 			"key": "displayStands",
