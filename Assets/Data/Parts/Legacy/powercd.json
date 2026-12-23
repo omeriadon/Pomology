@@ -1,0 +1,66 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powercd",
+	"type": "legacy",
+	"family": "Other",
+	"name": "PowerCD",
+	"summary": "A portable CD player of 1993 that was also a CD-ROM drive and Photo CD player.",
+	"sources": {
+		"wikipedia": {
+			"title": "PowerCD",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/PowerCD",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "1993; no day given."
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 500
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$500"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 1400,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.4 kg"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"SCSI",
+				"Stereo audio line output",
+				"Headphone jack"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "a stereo audio line output, and a headphone jack"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerCD/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple PowerCD.jpg, by Hellisp, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), background removed."
+		}
+	]
+}

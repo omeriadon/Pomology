@@ -237,5 +237,77 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"AppleCD 600e",
+			file: "AppleCD 600e front.png",
+			author: "Sleeps-Darkly",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:AppleCD_600e_front.png",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"ImageWriter II",
+			file: "Apple ImageWriter II.jpg",
+			author: "Blake Patterson",
+			licence: "CC BY 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_ImageWriter_II.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/2.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Newton MessagePad 100",
+			file: "Apple Newton MessagePad 100.jpg",
+			author: "Felix Winkelnkemper",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Newton_MessagePad_100.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Newton MessagePad 120",
+			file: "Newton MessagePad 120 (52397269255).jpg",
+			author: "Karl Baron",
+			licence: "CC BY 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Newton_MessagePad_120_(52397269255).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/2.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Newton MessagePad 130",
+			file: "Newton MessagePad 130 (516591533).jpg",
+			author: "Thomas Conté",
+			licence: "CC BY-SA 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Newton_MessagePad_130_(516591533).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Newton MessagePad 2000",
+			file: "Apple Newton MessagePad 2000.jpg",
+			author: "Federigo Federighi",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Newton_MessagePad_2000.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Newton MessagePad 2100",
+			file: "Apple Newton 2100 (cropped).jpg",
+			author: "Blake Patterson",
+			licence: "CC BY 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Newton_2100_(cropped).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/2.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"PowerCD",
+			file: "Apple PowerCD.jpg",
+			author: "Hellisp",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_PowerCD.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
 	]
 }
