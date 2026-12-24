@@ -1,7 +1,7 @@
 #if DEBUG
 	import SwiftUI
 
-	/// Every internal debug/testing view reachable from the `#if DEBUG` section at the top of `AllPanel` and `MoreView`.
+	/// Every internal debug/testing view reachable from `DebugListView`.
 	/// Add a case here and handle it in `DebugDestinationView` to expose a new debug screen.
 	nonisolated enum DebugScreen: String, CaseIterable, Identifiable, Codable, Hashable {
 		case dimensionDiagrams

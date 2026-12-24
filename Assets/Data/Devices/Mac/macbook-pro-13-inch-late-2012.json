@@ -107,6 +107,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2012/10/23Apple-Introduces-13-inch-MacBook-Pro-with-Retina-Display/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Pro 13\" Retina (Late 2012-Early 2013) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/products/macbook-pro-13-retina-late-2012-early-2013-battery",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -313,11 +325,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -330,6 +342,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 2140,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 548,
@@ -471,8 +487,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 6600,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A1437"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "74 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "6600 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 74.0,
@@ -740,11 +769,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "apple-announcement",
+							"quote": "has 75 per cent less reflection"
 						}
 					]
 				},
@@ -943,16 +971,93 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 157.0, "y": 104.72, "width": 286.47, "height": 179.04, "source": "apple-rmbp13-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 157.0, "y": 8.4, "width": 2.6, "height": 2.6, "source": "apple-rmbp13-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 22.8, "height": 16.3, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 41.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 55.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 71.7, "height": 12.8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 87.5, "height": 4.7, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "right", "y": 21.0, "height": 12.5, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
-		{ "part": "hdmi-port", "face": "right", "y": 40.6, "height": 14.5, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 67.2, "height": 26.4, "source": "apple-mbp13-retina-quick-start", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 157.0,
+			"y": 104.72,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-rmbp13-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 157.0,
+			"y": 8.4,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-rmbp13-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 22.8,
+			"height": 16.3,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 41.1,
+			"height": 8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 55.1,
+			"height": 8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 71.7,
+			"height": 12.8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 87.5,
+			"height": 4.7,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 21.0,
+			"height": 12.5,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports."
+		},
+		{
+			"part": "hdmi-port",
+			"face": "right",
+			"y": 40.6,
+			"height": 14.5,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 67.2,
+			"height": 26.4,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

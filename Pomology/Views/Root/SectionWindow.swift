@@ -35,9 +35,9 @@
 			}
 		}
 
-		/// Events, Beta Timelines and the Glossary are one page each.
+		/// Some sections, such as Events and the Glossary, are one page each.
 		private var fillsWindow: Bool {
-			destination == .events || destination == .betas || destination == .glossary || destination == .leadership || destination == .services || destination == .wallpapers || destination == .environments || destination == .search
+			destination == .events || destination == .betas || destination == .glossary || destination == .leadership || destination == .services || destination == .wallpapers || destination == .environments || destination == .search || destination == .settings || destination == .about
 		}
 
 		@ViewBuilder private var page: some View {
@@ -49,6 +49,8 @@
 				case .wallpapers: WallpapersView()
 				case .environments: EnvironmentsView()
 				case .search: SearchView()
+				case .settings: SettingsView()
+				case .about: AboutView()
 				default: EventsView()
 			}
 		}
@@ -66,8 +68,15 @@
 				case let .collection(section):
 					CollectionView(selection: $selection)
 						.toolbarTitleView(section.title)
-				case .more, .events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .search:
-					MoreView(selection: $selection)
+				case .utilities:
+					UtilitiesView(selection: $selection)
+				#if DEBUG
+					case .debug:
+						DebugListView(selection: $selection)
+				#endif
+			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .search, .settings, .about:
+					// These fill the window.
+					EmptyView()
 			}
 		}
 	}

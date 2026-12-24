@@ -92,7 +92,7 @@ nonisolated struct EventSummary: Hashable, Identifiable, Sendable {
 	let symbol: String
 	let products: [Product]
 
-	private static let defaultSymbol = "applelogo"
+	private static let defaultSymbol = "calendar"
 
 	init(placeholder title: String, date: EventDate) {
 		id = "placeholder"

@@ -19,12 +19,6 @@
 			"url": "https://browser.geekbench.com/v7/cpu/789252",
 			"checked": "2026-12-21"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -108,6 +102,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2013/12/18All-New-Mac-Pro-Available-Starting-Tomorrow/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "Mac Pro power consumption and thermal output (BTU/h) information",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102839",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -282,11 +282,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -363,6 +362,10 @@
 					"quote": "HDMI 1.4 Ultra HD"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 4071,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 795,
@@ -1018,23 +1021,178 @@
 		}
 	],
 	"layout": [
-		{ "part": "audio-port", "face": "back", "x": 71.6, "y": 87.7, "width": 6, "height": 6, "label": "Audio out", "source": "apple-mac-pro-2013-ports", "estimated": true, "note": "Measured on Apple’s straight-on picture of the ports, enlarged three times and scaled by the published width of the cylinder. The curve of the case makes distances down it less precise than those across." },
-		{ "part": "headphone-jack", "face": "back", "x": 95.2, "y": 87.7, "width": 6, "height": 6, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 71.9, "y": 102.3, "width": 13, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 95.2, "y": 102.3, "width": 13, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 71.9, "y": 113.7, "width": 13, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 95.2, "y": 113.7, "width": 13, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 71.9, "y": 128.2, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 95.2, "y": 128.2, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 71.9, "y": 138.9, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 95.2, "y": 138.9, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 71.9, "y": 149.8, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 95.2, "y": 149.8, "width": 8, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 71.9, "y": 167.0, "width": 13, "height": 11, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 95.2, "y": 167.0, "width": 13, "height": 11, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 72.0, "y": 184.4, "width": 15, "height": 5, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 95.4, "y": 184.8, "width": 12, "height": 12, "source": "apple-mac-pro-2013-ports", "estimated": true },
-		{ "part": "power-port", "face": "back", "x": 83.7, "y": 209.4, "width": 28, "height": 19, "source": "apple-mac-pro-2013-ports", "estimated": true }
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 71.6,
+			"y": 87.7,
+			"width": 6,
+			"height": 6,
+			"label": "Audio out",
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the ports, enlarged three times and scaled by the published width of the cylinder. The curve of the case makes distances down it less precise than those across."
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 95.2,
+			"y": 87.7,
+			"width": 6,
+			"height": 6,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 102.3,
+			"width": 13,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 102.3,
+			"width": 13,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 113.7,
+			"width": 13,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 113.7,
+			"width": 13,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 128.2,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 128.2,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 138.9,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 138.9,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 149.8,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 149.8,
+			"width": 8,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 71.9,
+			"y": 167.0,
+			"width": 13,
+			"height": 11,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 95.2,
+			"y": 167.0,
+			"width": 13,
+			"height": 11,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 72.0,
+			"y": 184.4,
+			"width": 15,
+			"height": 5,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 95.4,
+			"y": 184.8,
+			"width": 12,
+			"height": 12,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 83.7,
+			"y": 209.4,
+			"width": 28,
+			"height": 19,
+			"source": "apple-mac-pro-2013-ports",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

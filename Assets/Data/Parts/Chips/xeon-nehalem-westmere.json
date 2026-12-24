@@ -12,6 +12,12 @@
 			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-quad-core-2.66-early-2009-nehalem-specs.html",
 			"checked": "2026-12-23"
 		},
+		"everymac-mac-pro-early-2009-2-26": {
+			"title": "Mac Pro \"Eight Core\" 2.26 (Early 2009/Nehalem) Specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/mac_pro/specs/mac-pro-eight-core-2.26-early-2009-nehalem-specs.html",
+			"checked": "2026-12-24"
+		},
 		"apple-mac-pro-2009": {
 			"title": "Mac Pro (Early 2009) - Technical Specifications",
 			"publisher": "Apple",
@@ -156,8 +162,13 @@
 					]
 				},
 				"turboSpeed": {
-					"value": null,
-					"note": "Apple only gives a Turbo Boost ceiling for the fastest Mac Pro processors of 2009, not this one."
+					"value": 2.53,
+					"evidence": [
+						{
+							"source": "everymac-mac-pro-early-2009-2-26",
+							"quote": "Turbo Boost: 2.53 GHz"
+						}
+					]
 				},
 				"process": {
 					"value": "45 nm",

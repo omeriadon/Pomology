@@ -83,6 +83,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro8,3-Late-2011.json",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"applefixpros-battery": {
+			"title": "Battery A1383,661-5960",
+			"publisher": "Apple Fix Pros",
+			"url": "https://www.applefixpros.com/product/battery-a1383/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -254,11 +266,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -271,6 +283,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 3137,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 635,
@@ -412,8 +428,17 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 8676,
+			"evidence": [
+				{
+					"source": "applefixpros-battery",
+					"quote": "A1297 2011 - 17\""
+				},
+				{
+					"source": "applefixpros-battery",
+					"quote": "8676 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 95.0,
@@ -878,16 +903,90 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 20.1, "height": 13, "source": "apple-mbp17-2011-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth." },
-		{ "part": "ethernet-port", "face": "left", "y": 37.0, "height": 12.7, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 52.7, "height": 10.8, "label": "FireWire 800", "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 65.8, "height": 8, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 80.2, "height": 13.1, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 97.3, "height": 13.1, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 114.3, "height": 13.1, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 128.8, "height": 4.5, "label": "Audio in", "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 141.3, "height": 4.5, "source": "apple-mbp17-2011-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 167.1, "height": 36, "label": "ExpressCard/34", "source": "apple-mbp17-2011-side-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 20.1,
+			"height": 13,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 37.0,
+			"height": 12.7,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 52.7,
+			"height": 10.8,
+			"label": "FireWire 800",
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 65.8,
+			"height": 8,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 80.2,
+			"height": 13.1,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 97.3,
+			"height": 13.1,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 114.3,
+			"height": 13.1,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 128.8,
+			"height": 4.5,
+			"label": "Audio in",
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 141.3,
+			"height": 4.5,
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 167.1,
+			"height": 36,
+			"label": "ExpressCard/34",
+			"source": "apple-mbp17-2011-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

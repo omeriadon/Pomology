@@ -95,6 +95,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/iMac16,2-4K.json",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"everymac-display": {
+			"title": "Aluminum 2012-2020 iMac Display, VESA Mount Details",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/imac-aluminum-tapered-edge-display-vesa-details.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -251,11 +263,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -488,6 +499,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 4370,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 10555,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
@@ -637,11 +652,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-display",
+							"quote": "Apple reports that the \"cover glass is fully laminated to the LCD and an anti-reflective coating is applied\" for all of these models, too."
 						}
 					]
 				},
@@ -849,18 +863,127 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the late 2015 21.5-inch iMac, which has the same body and row of ports, scaled by the published width." },
-		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 168.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 181.2, "y": 328.5, "width": 5, "height": 9, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 197.3, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 69.9,
+			"y": 328.5,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true,
+			"note": "Measured on the drawing of the back in Apple’s guide for the late 2015 21.5-inch iMac, which has the same body and row of ports, scaled by the published width."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 93.0,
+			"y": 328.5,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 117.0,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 129.7,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 142.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 155.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 168.2,
+			"y": 328.5,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 181.2,
+			"y": 328.5,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 197.3,
+			"y": 328.5,
+			"width": 15,
+			"height": 12,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 478.3,
+			"y": 329.2,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "display",
+			"face": "front",
+			"x": 264.0,
+			"y": 160.7,
+			"width": 476.1,
+			"height": 267.9,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 263.4,
+			"y": 11.1,
+			"width": 4,
+			"height": 4,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

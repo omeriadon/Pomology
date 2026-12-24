@@ -101,6 +101,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2006/09/06Apple-iMac-Line-Now-Features-Intel-Core-2-Duo-Processors-In-Every-Model/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "iMac Intel 17\" CPU Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iMac+Intel+17-Inch+CPU+Fan+Replacement/899",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Glossy displays of the aluminium iMac compared with the white iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -286,11 +298,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "iMac Intel 17\" CPU Fan"
 				}
 			]
 		},
@@ -551,6 +562,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 665,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 2423,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.0 GHz Core 2 Duo: 2657.",
@@ -618,12 +633,12 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "The white iMac's screen is matte, which cuts glare but isn't an antireflective coating on glass.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "the Aluminum models have displays with a \"glossy\" finish rather than a \"matte\" one"
 						}
 					]
 				},
@@ -970,16 +985,111 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 38.9, "y": 325.1, "width": 6, "height": 6, "source": "apple-imac-2006-guide", "estimated": true, "note": "Measured on the drawing of the back of the 17-inch iMac in Apple’s early 2006 guide, scaled by the published width." },
-		{ "part": "audio-port", "face": "back", "x": 51.8, "y": 325.1, "width": 6, "height": 6, "label": "Audio in", "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 64.3, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 76.2, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 88.0, "y": 325.1, "width": 6, "height": 13, "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 100.2, "y": 325.1, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 113.4, "y": 325.1, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 130.9, "y": 325.1, "width": 15, "height": 12, "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 147.4, "y": 325.1, "width": 13, "height": 9, "label": "Mini-DVI", "source": "apple-imac-2006-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 383.8, "y": 325.1, "width": 14.8, "height": 14.8, "source": "apple-imac-2006-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 38.9,
+			"y": 325.1,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-2006-guide",
+			"estimated": true,
+			"note": "Measured on the drawing of the back of the 17-inch iMac in Apple’s early 2006 guide, scaled by the published width."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 51.8,
+			"y": 325.1,
+			"width": 6,
+			"height": 6,
+			"label": "Audio in",
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 64.3,
+			"y": 325.1,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 76.2,
+			"y": 325.1,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 88.0,
+			"y": 325.1,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 100.2,
+			"y": 325.1,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 113.4,
+			"y": 325.1,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 130.9,
+			"y": 325.1,
+			"width": 15,
+			"height": 12,
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 147.4,
+			"y": 325.1,
+			"width": 13,
+			"height": 9,
+			"label": "Mini-DVI",
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 383.8,
+			"y": 325.1,
+			"width": 14.8,
+			"height": 14.8,
+			"source": "apple-imac-2006-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

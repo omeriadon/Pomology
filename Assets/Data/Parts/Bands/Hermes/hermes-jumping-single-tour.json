@@ -6,6 +6,12 @@
 	"name": "Jumping Single Tour",
 	"summary": "The band is crafted from a new textile woven with a vibrant design that seems to leap off the wrist.",
 	"sources": {
+		"apple-store-2023": {
+			"title": "Buy Apple Watch Bands (Wayback Machine archive, March 2023)",
+			"publisher": "Apple (via Wayback Machine)",
+			"url": "https://web.archive.org/web/20230307171214/https://www.apple.com/shop/watch/bands/woven-nylon",
+			"checked": "2026-12-24"
+		},
 		"bandbreite": {
 			"title": "Bandbreite — Every Apple Watch Band",
 			"publisher": "Filip Chudzinski",
@@ -13,7 +19,17 @@
 			"checked": "2026-12-14"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandMaterial": {
+			"value": "Woven textile",
+			"evidence": [
+				{
+					"source": "apple-store-2023",
+					"quote": "The Jumping Single Tour features bands crafted from a woven textile with a vibrant design that seems to leap off the wrist."
+				}
+			]
+		}
+	},
 	"chart": {
 		"source": "bandbreite",
 		"order": 16,

@@ -101,6 +101,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2015/03/09Apple-Updates-13-inch-MacBook-Pro-with-Retina-Display-MacBook-Air/",
 			"checked": "2026-12-23"
+		},
+		"macrumors-ar-coating": {
+			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown": {
+			"title": "MacBook Pro 13\" Retina Display Early 2015 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Pro+13-Inch+Retina+Display+Early+2015+Teardown/38300",
+			"checked": "2026-12-24"
+		},
+		"applefixpros-battery": {
+			"title": "Battery A1582, 613-00564-B, 661-02361",
+			"publisher": "Apple Fix Pros",
+			"url": "https://www.applefixpros.com/product/battery-a1582/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -302,11 +320,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-teardown",
+					"quote": "inherited the single fan gene"
 				}
 			]
 		},
@@ -319,6 +336,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 2815,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 922,
@@ -478,8 +499,17 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 6559,
+			"evidence": [
+				{
+					"source": "applefixpros-battery",
+					"quote": "A1502 2015 – 13”"
+				},
+				{
+					"source": "applefixpros-battery",
+					"quote": "6559 mAh/74.9Wh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 74.9,
@@ -745,11 +775,14 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-coating",
+							"quote": "anti-reflective coating issues"
+						},
+						{
+							"source": "macrumors-ar-coating",
+							"quote": "MacBook Pro (13-inch, Early 2015)"
 						}
 					]
 				},
@@ -1079,16 +1112,93 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 157.0, "y": 104.72, "width": 286.47, "height": 179.04, "source": "apple-rmbp13-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 157.0, "y": 8.4, "width": 2.6, "height": 2.6, "source": "apple-rmbp13-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 22.8, "height": 16.3, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 41.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 55.1, "height": 8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 71.7, "height": 12.8, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 87.5, "height": 4.7, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "right", "y": 21.0, "height": 12.5, "source": "apple-mbp13-retina-quick-start", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports." },
-		{ "part": "hdmi-port", "face": "right", "y": 40.6, "height": 14.5, "source": "apple-mbp13-retina-quick-start", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 67.2, "height": 26.4, "source": "apple-mbp13-retina-quick-start", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 157.0,
+			"y": 104.72,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-rmbp13-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 157.0,
+			"y": 8.4,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-rmbp13-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 22.8,
+			"height": 16.3,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 41.1,
+			"height": 8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 55.1,
+			"height": 8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 71.7,
+			"height": 12.8,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 87.5,
+			"height": 4.7,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 21.0,
+			"height": 12.5,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view of the late 2013 model, scaled by the published depth. This model has the same enclosure and row of ports."
+		},
+		{
+			"part": "hdmi-port",
+			"face": "right",
+			"y": 40.6,
+			"height": 14.5,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 67.2,
+			"height": 26.4,
+			"source": "apple-mbp13-retina-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

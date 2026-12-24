@@ -1,31 +1,31 @@
 import Foundation
 
-/// Geekbench 6 scores gathered by chip, worked out once for the whole catalogue.
+/// Benchmark scores gathered by chip, worked out once for the whole catalogue.
 ///
 /// Scores belong to devices, since the same chip can score differently in a fanless MacBook Air and a
 /// MacBook Pro. A chip's performance is therefore the set of its devices' scores.
 nonisolated struct ChipPerformance: Sendable {
-	/// One device's scores. A score the catalogue doesn't have is `nil`, and never counted.
+	/// One device's Pomology Score.
 	nonisolated struct Entry: Identifiable, Hashable, Sendable {
 		let deviceID: String
 		let deviceName: String
 		let chipID: String
 		/// The chip version this device has, such as "9-core CPU, 10-core GPU".
 		let variantName: String?
-		let single: Double?
-		let multi: Double?
+		let score: Double
 
 		var id: String { deviceID }
 	}
 
-	/// The middle score for each measure. Either can be unknown.
+	/// The middle Pomology Score of a chip's devices.
 	nonisolated struct Scores: Hashable, Sendable {
-		let single: Double?
-		let multi: Double?
-		/// How many devices the scores come from.
+		let score: Double
+		/// How many devices the score comes from.
 		let count: Int
 		/// The lowest and highest, for showing how far devices differ.
-		let multiRange: ClosedRange<Double>?
+		let range: ClosedRange<Double>
+		/// The middle score from each Geekbench version, newest first.
+		let geekbench: [GeekbenchScores]
 	}
 
 	/// A chip in a ladder.
@@ -64,10 +64,8 @@ nonisolated struct ChipPerformance: Sendable {
 		var id: String { title }
 	}
 
-	/// The highest score in the catalogue for each measure. Every bar is scaled to these, so chips and
-	/// devices are directly comparable.
-	let maxSingle: Double
-	let maxMulti: Double
+	/// The highest Pomology Score in the catalogue. Every bar is scaled to it, so chips and devices are directly comparable.
+	let maxScore: Double
 	private let entriesByChip: [String: [Entry]]
 	private let scoresByChip: [String: Scores]
 	/// Every family with scores, in the order lists show them.
@@ -76,27 +74,23 @@ nonisolated struct ChipPerformance: Sendable {
 
 	init(devices: [Device], parts: [String: Part]) {
 		var grouped: [String: [Entry]] = [:]
-		var maxSingle = 0.0
-		var maxMulti = 0.0
+		var chipDevices: [String: [Device]] = [:]
+		var maxScore = 0.0
 		var introduced: [String: String] = [:]
 		for device in devices {
 			// Devices without scores count too, since one of them can be the first with its chip.
 			if let chipID = device.specs["chip"]?.value.string, let day = device.specs["announced"]?.value.string ?? device.released {
 				introduced[chipID] = min(introduced[chipID] ?? day, day)
 			}
-			let single = device.specs["geekbenchSingleCore"]?.value.number
-			let multi = device.specs["geekbenchMultiCore"]?.value.number
-			guard single != nil || multi != nil, let chip = device.specs["chip"], let chipID = chip.value.string else { continue }
+			guard let score = device.specs[Benchmark.scoreKey]?.value.number, let chip = device.specs["chip"], let chipID = chip.value.string else { continue }
 			let variantName = chip.variant.flatMap { id in parts[chipID]?.variants?.first { $0.id == id }?.name }
-			grouped[chipID, default: []].append(Entry(deviceID: device.id, deviceName: device.name, chipID: chipID, variantName: variantName, single: single, multi: multi))
-			maxSingle = max(maxSingle, single ?? 0)
-			maxMulti = max(maxMulti, multi ?? 0)
+			grouped[chipID, default: []].append(Entry(deviceID: device.id, deviceName: device.name, chipID: chipID, variantName: variantName, score: score))
+			chipDevices[chipID, default: []].append(device)
+			maxScore = max(maxScore, score)
 		}
-		self.maxSingle = maxSingle
-		self.maxMulti = maxMulti
-		// Highest multi-core first, so the fastest device for the chip leads.
-		entriesByChip = grouped.mapValues { $0.sorted { ($0.multi ?? 0, $0.single ?? 0) > ($1.multi ?? 0, $1.single ?? 0) } }
-		let scores = grouped.mapValues { Self.summary(of: $0) }
+		self.maxScore = maxScore
+		entriesByChip = grouped.mapValues { $0.sorted { $0.score > $1.score } }
+		let scores = chipDevices.compactMapValues { Self.summary(of: $0) }
 		scoresByChip = scores
 		let families = Self.families(scores: scores, parts: parts, introduced: introduced)
 		self.families = families
@@ -112,13 +106,17 @@ nonisolated struct ChipPerformance: Sendable {
 	/// The family a chip is listed in, if it has scores.
 	func family(for chipID: String) -> Family? { familiesByChip[chipID] }
 
-	private static func summary(of entries: [Entry]) -> Scores {
-		let multis = entries.compactMap(\.multi)
+	private static func summary(of devices: [Device]) -> Scores? {
+		let scores = devices.compactMap { $0.specs[Benchmark.scoreKey]?.value.number }
+		guard let middle = median(scores), let low = scores.min(), let high = scores.max() else { return nil }
 		return Scores(
-			single: median(entries.compactMap(\.single)),
-			multi: median(multis),
-			count: entries.count,
-			multiRange: multis.min().flatMap { low in multis.max().map { low ... $0 } }
+			score: middle,
+			count: scores.count,
+			range: low ... high,
+			geekbench: Benchmark.versions.compactMap { version in
+				let results = devices.compactMap { GeekbenchScores(version: version, device: $0) }
+				return GeekbenchScores(version: version, single: median(results.compactMap(\.single)), multi: median(results.compactMap(\.multi)))
+			}
 		)
 	}
 

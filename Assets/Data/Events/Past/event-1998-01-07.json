@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-1998-01-07",
+	"title": "Macworld San Francisco 1998",
+	"name": {
+		"value": "Macworld San Francisco 1998",
+		"evidence": [
+			{
+				"source": "profits",
+				"quote": "Macworld keynote address"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "1998-01-07",
+		"note": "It was 6 January 1998 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "mac-os-8-1",
+				"quote": "Jan. 6, 1998"
+			}
+		]
+	},
+	"summary": "Steve Jobs’s Macworld keynote, with Mac OS 8.1 and a return to profit.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Mac OS 8.1",
+			"description": "A new version of Mac OS, free to Mac OS 8 customers.",
+			"symbol": "macwindow",
+			"evidence": [
+				{
+					"source": "mac-os-8-1",
+					"quote": "Apple Computer, Inc. today introduced Mac OS 8.1"
+				}
+			]
+		},
+		{
+			"title": "Back to profit",
+			"description": "Apple said it expected net profits of more than US$45 million for the quarter.",
+			"symbol": "chart.line.uptrend.xyaxis",
+			"evidence": [
+				{
+					"source": "profits",
+					"quote": "expects to report net profits exceeding $45 million"
+				}
+			]
+		}
+	],
+	"watch": {
+		"youtubeUnofficial": "https://www.youtube.com/watch?v=I3FiBimJSrM"
+	},
+	"sources": {
+		"mac-os-8-1": {
+			"title": "Apple Announces Mac OS 8.1",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19980429201051/http://www.apple.com:80/pr/library/1998/jan/06macos81.html",
+			"checked": "2026-12-24"
+		},
+		"profits": {
+			"title": "Apple Expects First Quarter Profits To Top $45 Million",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19980429201030/http://www.apple.com:80/pr/library/1998/jan/06profits.html",
+			"checked": "2026-12-24"
+		}
+	}
+}

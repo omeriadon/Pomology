@@ -1,4 +1,5 @@
 import Defaults
+import SwiftData
 import SwiftUI
 
 /// The page for an event that has happened.
@@ -90,7 +91,7 @@ private struct EventHeader: View {
 				EventKicker(format: event.format)
 				Text(eventDayTitle(event.day))
 					.foregroundStyle(.secondary)
-				if let watch = event.watch, watch.youtube != nil || watch.appleTV != nil || watch.podcasts != nil {
+				if let watch = event.watch, watch.youtube != nil || watch.appleTV != nil || watch.podcasts != nil || watch.youtubeUnofficial != nil {
 					WatchMenu(watch: watch)
 						.padding(.top, 6)
 				}
@@ -106,12 +107,7 @@ private struct EventAnnouncedSection: View {
 	var body: some View {
 		EventSection(title: "Announced") {
 			VStack(alignment: .leading, spacing: 0) {
-				ForEach(Array(event.highlights.enumerated()), id: \.element) { index, highlight in
-					if index > 0 { Divider() }
-					EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
-						.padding(.vertical, 10)
-						.contextMenu { SourceLink(source: source(highlight.evidence)) }
-				}
+				EventHighlightList(highlights: event.highlights, sources: event.sources)
 				if !event.highlights.isEmpty, !entries.isEmpty {
 					Divider()
 				}
@@ -122,10 +118,6 @@ private struct EventAnnouncedSection: View {
 			}
 			.eventCard()
 		}
-	}
-
-	private func source(_ evidence: [Evidence]?) -> Source? {
-		evidence?.first.flatMap { event.sources[$0.source] }
 	}
 }
 
@@ -148,3 +140,40 @@ private struct EventSystemsSection: View {
 		}
 	}
 }
+
+#if DEBUG
+	/// An event with only an unofficial video, decoded so the preview doesn't depend on what's downloaded.
+	private struct EventWatchPreview: View {
+		var body: some View {
+			if let event = try? JSONDecoder().decode(PastEvent.self, from: Data(Self.sample.utf8)) {
+				NavigationStack { EventView(event: event) }
+					.environment(Browser())
+					.environment(SavedLibrary(context: PomologyStore.container.mainContext))
+			} else {
+				Text("The sample didn't decode.")
+			}
+		}
+
+		private static let sample = """
+		{"id": "event-2017-09-13", "title": "iPhone X and iPhone 8", "format": "keynote", "date": {"value": "2017-09-13", "evidence": []},
+		"summary": "Sample", "devices": ["iphone-8", "iphone-x"], "systems": [], "highlights": [], "sources": {},
+		"watch": {"youtubeUnofficial": "https://www.youtube.com/watch?v=AAAAAAAAAAA"}}
+		"""
+	}
+
+	#Preview("Phone", traits: .fixedLayout(width: 393, height: 900)) {
+		EventWatchPreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Phone, dark", traits: .fixedLayout(width: 393, height: 900)) {
+		EventWatchPreview().preferredColorScheme(.dark)
+	}
+
+	#Preview("Mac", traits: .fixedLayout(width: 1100, height: 900)) {
+		EventWatchPreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Mac, dark", traits: .fixedLayout(width: 1100, height: 900)) {
+		EventWatchPreview().preferredColorScheme(.dark)
+	}
+#endif

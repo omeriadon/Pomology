@@ -3,7 +3,8 @@ import SwiftUI
 #if os(macOS)
 	/// Has its own tab bar, as the system's colours the picked tab blue.
 	struct MacSettingsView: View {
-		@State private var tab = SettingsTab.general
+		@Environment(Browser.self) private var browser
+		@State private var tab = SettingsScreen.general
 
 		var body: some View {
 			Group {
@@ -21,6 +22,7 @@ import SwiftUI
 						.formStyle(.grouped)
 						.scrollContentBackground(.hidden)
 						.scrollEdgeEffectStyle(.soft, for: .all)
+						.revealsRows(on: .general)
 				case .notifications:
 						NotificationsSettingsView()
 				case .downloads:
@@ -32,13 +34,14 @@ import SwiftUI
 						.formStyle(.grouped)
 						.scrollContentBackground(.hidden)
 						.scrollEdgeEffectStyle(.soft, for: .all)
+						.revealsRows(on: .lists)
 				}
 			}
 			// A fresh view for each tab, so it starts at the top.
 			.id(tab)
 			.safeAreaBar(edge: .top) {
 				HStack(spacing: 4) {
-					ForEach(SettingsTab.allCases) { SettingsTabButton(tab: $0, selection: $tab) }
+					ForEach(SettingsScreen.allCases) { SettingsTabButton(tab: $0, selection: $tab) }
 				}
 				.padding(.bottom, 8)
 			}
@@ -46,28 +49,11 @@ import SwiftUI
 			.navigationTitle(tab.title)
 			.toolbar(removing: .title)
 			.frame(width: 560, height: 600)
-		}
-	}
-
-	private enum SettingsTab: CaseIterable, Identifiable {
-		case general, notifications, downloads, lists
-
-		var id: Self { self }
-		var title: String {
-			switch self {
-				case .general: String(localized: "General")
-				case .notifications: String(localized: "Notifications")
-				case .downloads: String(localized: "Downloads")
-				case .lists: String(localized: "Lists")
-			}
-		}
-
-		var symbol: String {
-			switch self {
-				case .general: "gearshape"
-				case .notifications: "bell"
-				case .downloads: "square.and.arrow.down"
-				case .lists: "list.bullet"
+			// Search picks its tab here, whether the window was already open or not.
+			.onChange(of: browser.requestedSettingsScreen, initial: true) { _, requested in
+				guard let requested else { return }
+				tab = requested
+				browser.requestedSettingsScreen = nil
 			}
 		}
 	}
@@ -76,8 +62,8 @@ import SwiftUI
 	private struct SettingsTabButton: View {
 		@Environment(\.colorScheme) private var colorScheme
 		@Environment(\.appearsActive) private var appearsActive
-		let tab: SettingsTab
-		@Binding var selection: SettingsTab
+		let tab: SettingsScreen
+		@Binding var selection: SettingsScreen
 
 		private var isPicked: Bool {
 			tab == selection

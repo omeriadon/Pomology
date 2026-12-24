@@ -41,7 +41,120 @@
 	"icon": {
 		"asset": "Systems/macos-10-2"
 	},
+	"features": [
+		{
+			"title": "Quartz Extreme",
+			"description": "Offloads 3D window compositing directly to the graphics card for smoother interface performance.",
+			"symbol": "sparkles",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "Quartz Extreme, a technology used to composite graphics directly on the video card, without the use of software to composite windows."
+				}
+			]
+		},
+		{
+			"title": "iChat",
+			"description": "Introduces Apple's AIM-compatible instant messaging app for chatting with AOL and Mac.com contacts.",
+			"symbol": "message",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "iChat, Apple’s new AIM-compatible instant messaging application that allows users to instantly chat with their AOL and Mac.com buddies"
+				}
+			]
+		},
+		{
+			"title": "Mail junk mail filter",
+			"description": "Adds an adaptive junk mail filter to Mail that learns from message contents rather than relying only on keywords.",
+			"symbol": "envelope",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "enhanced Mail, with a breakthrough junk mail filter that gets smarter by studying the contents of messages as it’s used, not just filtering emails based on keywords"
+				}
+			]
+		},
+		{
+			"title": "Rendezvous local networking",
+			"description": "Automatically discovers devices, printers and file shares on a local network using Zeroconf, later renamed Bonjour.",
+			"symbol": "wifi",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "Rendezvous (later renamed to Bonjour), which allows devices on the same network to automatically discover each other"
+				}
+			]
+		},
+		{
+			"title": "Finder search and Sherlock 3",
+			"description": "Adds built-in search directly into the Finder alongside the updated Sherlock 3 search app.",
+			"symbol": "magnifyingglass",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "The user interface of Jaguar was also updated to add search features to the Finder, powered by Sherlock 3."
+				}
+			]
+		},
+		{
+			"title": "Universal Access",
+			"description": "Adds built-in accessibility tools to help users with disabilities operate the Mac.",
+			"symbol": "accessibility",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "Universal Access was added to allow the Macintosh to be usable by disabled computer users."
+				}
+			]
+		},
+		{
+			"title": "CUPS printing system",
+			"description": "Adopts the modular Common Unix Printing System for broader printer compatibility and Unix print management.",
+			"symbol": "printer",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "Jaguar added the Common Unix Printing System (also known as CUPS), a modular printing system for Unix-like operating systems"
+				}
+			]
+		},
+		{
+			"title": "Inkwell handwriting recognition",
+			"description": "Recognises handwriting input from graphics tablets across Mac apps.",
+			"symbol": "scribble",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "Inkwell was introduced for handwriting recognition."
+				}
+			]
+		},
+		{
+			"title": "MPEG-4 in QuickTime",
+			"description": "Adds MPEG-4 video support to QuickTime alongside improved Windows SMB file sharing via Samba.",
+			"symbol": "film",
+			"evidence": [
+				{
+					"source": "jaguar",
+					"quote": "MPEG-4 support is added in QuickTime."
+				}
+			]
+		}
+	],
 	"sources": {
+		"announcement": {
+			"title": "Apple Introduces “Jaguar,” the Next Major Release of Mac OS X",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2002/07/17Apple-Introduces-Jaguar-the-Next-Major-Release-of-Mac-OS-X/",
+			"checked": "2026-12-24"
+		},
+		"jaguar": {
+			"title": "Mac OS X 10.2 Jaguar",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Mac_OS_X_10.2",
+			"checked": "2026-12-24"
+		},
 		"history": {
 			"title": "macOS version history",
 			"publisher": "Wikipedia",

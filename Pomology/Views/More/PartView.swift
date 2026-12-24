@@ -45,12 +45,32 @@ private struct PartBandFamilyScroll: View {
 }
 
 private struct PartDetailScroll: View {
+	@Environment(Browser.self) private var browser
+	/// The same as on a device page: only the picker follows where the showcase ends.
+	@State private var scroll = DevicePageScroll()
+	/// The finishes are out under the photo.
+	@State private var picksFinish: Bool
 	let part: Part
+
+	init(part: Part, picksFinish: Bool = false) {
+		self.part = part
+		_picksFinish = State(initialValue: picksFinish)
+	}
+
+	/// Empty unless there's more than one photographed colour to choose from.
+	private var choices: [Finish] {
+		let pictured = part.pictured
+		return pictured.count > 1 ? pictured : []
+	}
+
+	private var shownFinish: Finish? {
+		choices.first { $0.id == browser.shownFinishes[part.id] } ?? choices.first
+	}
 
 	var body: some View {
 		ScrollView {
 			VStack(spacing: 30) {
-				PartHeaderView(part: part)
+				PartHeaderView(part: part, scroll: scroll, choices: choices, finish: shownFinish, picksFinish: $picksFinish)
 				VStack(alignment: .leading, spacing: 30) {
 					// A chip's page opens on what's in it, which says more than a summary.
 					if Part.Kind.chipKinds.contains(part.type) {
@@ -60,8 +80,8 @@ private struct PartDetailScroll: View {
 						if part.type == .legacy {
 							LegacyPhotosView(part: part)
 						}
-						// An Apple Pencil's diagram already says everything its summary does.
-						if part.type != .pencil {
+						// The diagram on an Apple Pencil or iPad keyboard already says what its summary does.
+						if part.type != .pencil, part.type != .keyboard {
 							Text(part.summary)
 								.lineSpacing(4)
 						}
@@ -69,7 +89,10 @@ private struct PartDetailScroll: View {
 					if part.type != .legacy {
 						let _ = CatalogueStore.shared.state?.modelIndex
 						ModelViewerCard(part: part)
-						PartGalleryView(part: part)
+						// The picker already shows every colour.
+						if choices.isEmpty {
+							PartGalleryView(part: part)
+						}
 					}
 					PartDetailsSection(part: part)
 				}
@@ -81,6 +104,34 @@ private struct PartDetailScroll: View {
 		}
 		.detailHeaderScroll(isWhite: part.hasWhiteHeader)
 		.returnsToTop(for: part.id)
+		.overlay {
+			DevicePageFinishes(
+				scroll: scroll,
+				isOpen: picksFinish,
+				finishes: choices,
+				selectedID: shownFinish?.id,
+				choose: { browser.shownFinishes[part.id] = $0.id },
+				close: { picksFinish = false }
+			)
+		}
+		.onScrollPhaseChange { _, phase in
+			if phase != .idle { picksFinish = false }
+		}
+		.haptic(.selection, trigger: shownFinish?.id, on: part.id)
+		.coordinateSpace(name: DeviceView.pageSpace)
+		.onChange(of: part.id) { picksFinish = false }
+		.onDisappear { picksFinish = false }
+		.task(id: picksFinish) {
+			if picksFinish { await loadPhotos() }
+		}
+	}
+
+	/// Gets every finish's photo ready, so each pick swaps straight to it.
+	private func loadPhotos() async {
+		for asset in choices.compactMap({ part.imageAsset(for: $0) }) where !Task.isCancelled {
+			// The showcase is always white, so it's always the light photo.
+			_ = await CatalogueImages.image(for: CatalogueImages.Key(asset: asset, dark: false, quality: .large))
+		}
 	}
 }
 
@@ -92,11 +143,32 @@ private extension Part {
 private struct PartHeaderView: View {
 	@Environment(\.catalogue) private var catalogue
 	let part: Part
+	let scroll: DevicePageScroll
+	let choices: [Finish]
+	let finish: Finish?
+	@Binding var picksFinish: Bool
 
 	var body: some View {
-		DetailHeader(isWhite: part.hasWhiteHeader, title: part.name, finishes: part.finishes?.map(\.name) ?? []) {
+		let hasChoice = !choices.isEmpty
+		DetailHeader(
+			isWhite: part.hasWhiteHeader,
+			title: part.name,
+			// The picker names them instead.
+			finishes: hasChoice ? [] : part.finishes?.map(\.name) ?? [],
+			bottomChanged: hasChoice ? { [scroll] in scroll.whiteBottom = $0 } : nil,
+			showcaseTapped: hasChoice ? { picksFinish.toggle() } : nil
+		) {
 			if Part.Kind.chipKinds.contains(part.type) {
 				ChipArtwork(name: part.name, height: 150)
+			} else if hasChoice {
+				FinishPhoto(finish: finish) { PartArt(part: part, finish: $0, quality: .large) }
+					// Another part starts with its own photo, rather than swapping from this one's.
+					.id(part.id)
+					.accessibilityElement()
+					.accessibilityLabel([part.name, finish?.name].compactMap(\.self).joined(separator: ", "))
+					.accessibilityHint("Shows its colours")
+					.accessibilityAddTraits([.isImage, .isButton])
+					.accessibilityAction { picksFinish.toggle() }
 			} else {
 				PartArt(part: part)
 					// A symbol standing in for a photo would be huge at full size.
@@ -180,20 +252,24 @@ private struct LegacyPhotosView: View {
 /// What follows the top of the page: specs, then links to everything related.
 private struct PartDetailsSection: View {
 	@Environment(\.catalogue) private var catalogue
-	@Default(.region) private var region
+	@Default(.units) private var units
 	let part: Part
 
 	var body: some View {
 		let usedEntries = catalogue.devices(using: part)
 		// A legacy machine has no boxes, so every spec is a row.
-		let connectivity = part.type == .legacy ? nil : DeviceConnectivityFeatures(part: part)
+		let connectivity = part.type == .legacy ? nil : DeviceConnectivityFeatures(part: part, units: units)
+		let dimensions = PartDimensionsGraphic(part: part)
+		if dimensions.hasItems {
+			dimensions
+		}
 		if let connectivity, connectivity.hasItems {
 			connectivity
 		}
 		// What the chip's boxes already show isn't listed again.
 		let boxes = ChipConfigurationsSection(part: part)
 		if !part.specs.isEmpty {
-			let excluded = boxes.shownKeys.union(connectivity?.shownKeys ?? [])
+			let excluded = boxes.shownKeys.union(connectivity?.shownKeys ?? []).union(dimensions.shownKeys)
 			let remaining = rows(part.specs, prefix: part.id).filter { !excluded.contains($0.property.key) }
 			SpecRows(rows: remaining, fallsBackWhenAllHidden: true, showsEverything: part.type == .legacy)
 		}
@@ -204,18 +280,11 @@ private struct PartDetailsSection: View {
 			}
 		}
 
-		if let costs = catalogue.repairs(for: part.id, in: region) {
-			VStack(alignment: .leading, spacing: 14) {
-				Text("Repair Costs")
-					.font(.title2.bold())
-					.accessibilityAddTraits(.isHeader)
-				RepairCostsTable(costs: costs, region: region)
-			}
-		}
 		if part.type == .chip {
 			ChipPerformanceSection(part: part)
 		}
-		if part.type == .pencil {
+		// Things you buy to go with a device list the range that works. Bands and what's inside a device list each one.
+		if part.type != .band, Part.Kind.accessoryKinds.contains(part.type) || part.type == .accessory {
 			CompatibleRangeList(ranges: catalogue.compatibleRanges(for: part))
 		} else if !usedEntries.isEmpty {
 			PartLinkList(title: "Used In", links: usedInLinks(for: usedEntries))
@@ -339,5 +408,36 @@ private struct CompatibleRangeList: View {
 			.contentShape(.rect)
 		}
 		.buttonStyle(.plain)
+	}
+}
+
+#Preview("iPad keyboard") {
+	PartPreview(id: "magic-keyboard-for-ipad-pro-13-inch-m4")
+}
+
+#Preview("Smart Keyboard") {
+	PartPreview(id: "smart-keyboard-for-ipad-pro-12-9-inch")
+}
+
+#Preview("Magic Keyboard") {
+	PartPreview(id: "magic-keyboard-with-touch-id-usb-c")
+}
+
+#Preview("Finish picker") {
+	PartPreview(id: "magic-keyboard-for-ipad-pro-13-inch-m4", picksFinish: true)
+}
+
+private struct PartPreview: View {
+	@Environment(\.catalogue) private var catalogue
+	let id: String
+	var picksFinish = false
+
+	var body: some View {
+		if let part = catalogue.parts[id] {
+			NavigationStack {
+				PartDetailScroll(part: part, picksFinish: picksFinish)
+			}
+			.environment(Browser())
+		}
 	}
 }

@@ -32,6 +32,7 @@ private struct UtilityContent: View {
 			case .actualSize: ActualSizeView()
 			case .sizeCompare: SizeCompareView()
 			case .externalDisplays: ExternalDisplaysView()
+			case .repairCosts: RepairCostsView()
 			case .colourBrowser: ColourBrowserView()
 		}
 	}

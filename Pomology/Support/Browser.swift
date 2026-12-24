@@ -8,6 +8,8 @@ nonisolated enum Route: Hashable, Codable {
 	case band(family: String, colour: String)
 	case system(String)
 	case settings
+	/// A screen within Settings, other than the Settings page itself.
+	case settingsPage(SettingsScreen)
 	case about
 	/// The timeline of Apple's events.
 	case events
@@ -45,6 +47,8 @@ nonisolated enum Route: Hashable, Codable {
 	case kind(Part.Kind)
 	#if DEBUG
 		case debug(DebugScreen)
+		/// The list of debug screens.
+		case debugList
 	#endif
 }
 
@@ -57,6 +61,7 @@ extension Route {
 			case let .band(family, colour): "band.\(family)/\(colour)"
 			case let .system(id): "system.\(id)"
 			case .settings: "root.settings"
+			case let .settingsPage(screen): "root.settings.\(screen.rawValue)"
 			case .about: "root.about"
 			case .events: "root.events"
 			case let .event(id): "event.\(id)"
@@ -77,6 +82,7 @@ extension Route {
 			case let .kind(kind): "root.accessory.\(kind.rawValue)"
 			#if DEBUG
 				case let .debug(screen): "debug.\(screen.rawValue)"
+				case .debugList: "root.debug"
 			#endif
 		}
 	}
@@ -141,10 +147,18 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 		}
 	}
 
+	/// Pages that are only pictures are offered once those pictures are cleared.
+	var isOffered: Bool {
+		switch self {
+			case .wallpapers: Cleared.section(.wallpapers)
+			case .environments: Cleared.section(.environments)
+			default: true
+		}
+	}
+
 	init?(identifier: String) {
 		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .leadership, .services, .wallpapers, .environments, .utilities, .search].first(where: { $0.identifier == identifier }) {
-			if simple == .wallpapers, !Cleared.section(.wallpapers) { return nil }
-			if simple == .environments, !Cleared.section(.environments) { return nil }
+			guard simple.isOffered else { return nil }
 			self = simple
 			return
 		}
@@ -154,7 +168,8 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	}
 
 	/// What the recent tabs show before anything is picked, in order of preference.
-	static let resting: [AppTab] = [.settings, .about, .chips, .software, .collection, .devices]
+	/// There have to be enough to fill Recent however many of them are pinned.
+	static let resting: [AppTab] = [.settings, .about, .chips, .software, .collection, .devices, .events]
 }
 
 /// One row of Recent in All: a tab, or the one list that was open in a tab that's a list of lists.
@@ -183,7 +198,6 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case chips
 	case accessory(Part.Kind)
 	case collection(CollectionSection)
-	/// The Mac's own sidebar items. Elsewhere these open from More.
 	case events
 	case betas
 	case glossary
@@ -192,7 +206,37 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case wallpapers
 	case environments
 	case search
-	case more
+	case utilities
+	/// In the sidebar on iPad. On the Mac these have windows of their own, and only links show them here.
+	case settings
+	case about
+	#if DEBUG
+		case debug
+	#endif
+
+	/// Where a page lived when it was under More, for a save from then.
+	init?(formerlyUnderMore route: Route) {
+		#if os(macOS)
+			return nil
+		#else
+			switch route {
+				case .settings, .settingsPage: self = .settings
+				case .about: self = .about
+				case .events, .event: self = .events
+				case .betas, .betaTimeline: self = .betas
+				case .glossary, .glossaryTerm: self = .glossary
+				case .leadership, .leader: self = .leadership
+				case .services, .service: self = .services
+				case .wallpapers where Cleared.section(.wallpapers): self = .wallpapers
+				case .environments where Cleared.section(.environments), .environment where Cleared.section(.environments): self = .environments
+				case .utilities, .utility: self = .utilities
+				#if DEBUG
+					case .debug: self = .debug
+				#endif
+			default: return nil
+			}
+		#endif
+	}
 }
 
 /// Where you are: the sidebar item that is open and what the middle column shows.
@@ -208,7 +252,7 @@ final class Browser {
 	private static let maximumRemembered = 50
 
 	static let maximumPinned = 3
-	static let maximumRecent = 2
+	static let maximumRecent = 4
 	/// More than Recent shows, so there are still enough after some are pinned.
 	private static let maximumPicks = 10
 	/// Where you were when the app was last quit.
@@ -274,6 +318,12 @@ final class Browser {
 
 	/// A utility the menu bar asked the Mac's Utilities window to show. The window clears it once it has.
 	var requestedUtility: UtilityKind?
+
+	/// A row in Settings or About that search asked to be shown. The page clears it once it has.
+	var requestedRow: AppRow?
+
+	/// The tab search asked the Mac's Settings window to show. The window clears it once it has.
+	var requestedSettingsScreen: SettingsScreen?
 
 	/// The finish last picked on each device's page, so its photo stays on it. Not saved.
 	var shownFinishes: [String: String] = [:]
@@ -625,8 +675,16 @@ final class Browser {
 				return .environments
 			case .search:
 				return .search
-			case .more:
+			case .utilities:
+				return .utility(.identify)
+			case .settings:
 				return .settings
+			case .about:
+				return .about
+			#if DEBUG
+				case .debug:
+					return .debug(.dimensionDiagrams)
+			#endif
 		}
 	}
 
@@ -649,7 +707,11 @@ final class Browser {
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
 			case let (.collection(section), .band(family, colour)):
 				return catalogue.band(colour, in: family).map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .services), (.more, .service), (.more, .wallpapers), (.more, .environments), (.more, .environment), (.more, .utilities), (.more, .utility):
+			#if DEBUG
+				case (.debug, .debug):
+					return true
+			#endif
+			case (.utilities, .utility), (.settings, .settings), (.settings, .settingsPage), (.about, .about):
 				return true
 			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.services, .services), (.services, .service), (.wallpapers, .wallpapers), (.environments, .environments), (.environments, .environment), (.search, .search):
 				return true
@@ -663,6 +725,12 @@ final class Browser {
 	func open(_ route: Route, in catalogue: Catalogue) {
 		// Table and compare fill the window, so a device's page needs the list to open beside.
 		if case .device = route, Defaults[.devicesMode] != .list { Defaults[.devicesMode] = .list }
+		// The list of utilities is the column beside them, so a utility opens with it.
+		var route = route
+		if route == .utilities { route = detailByDestination[.utilities] ?? .utility(.identify) }
+		#if DEBUG
+			if route == .debugList { route = detailByDestination[.debug] ?? .debug(.dimensionDiagrams) }
+		#endif
 		if let column = column(for: route, in: catalogue), sidebarSelection != column {
 			sidebarSelection = column
 		}
@@ -684,54 +752,30 @@ final class Browser {
 			case .band:
 				return current == .accessory(.band) ? nil : .accessory(.band)
 			case .events, .event:
-				#if os(macOS)
-					return current == .events ? nil : .events
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .events ? nil : .events
 			case .betas, .betaTimeline:
-				#if os(macOS)
-					return current == .betas ? nil : .betas
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .betas ? nil : .betas
 			case .glossary, .glossaryTerm:
-				#if os(macOS)
-					return current == .glossary ? nil : .glossary
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .glossary ? nil : .glossary
 			case .leadership, .leader:
-				#if os(macOS)
-					return current == .leadership ? nil : .leadership
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .leadership ? nil : .leadership
 			case .services, .service:
-				#if os(macOS)
-					return current == .services ? nil : .services
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .services ? nil : .services
 			case .wallpapers:
-				#if os(macOS)
-					return current == .wallpapers ? nil : .wallpapers
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .wallpapers ? nil : .wallpapers
 			case .environments, .environment:
-				#if os(macOS)
-					return current == .environments ? nil : .environments
-				#else
-					return current == .more ? nil : .more
-				#endif
+				return current == .environments ? nil : .environments
 			case .search:
 				return current == .search ? nil : .search
-			case .settings, .about, .utilities, .utility:
-				return current == .more ? nil : .more
+			case .settings, .settingsPage:
+				return current == .settings ? nil : .settings
+			case .about:
+				return current == .about ? nil : .about
+			case .utilities, .utility:
+				return current == .utilities ? nil : .utilities
 			#if DEBUG
-				case .debug:
-					return current == .more ? nil : .more
+				case .debug, .debugList:
+					return current == .debug ? nil : .debug
 			#endif
 			case let .kind(kind):
 				let column: SidebarDestination = Part.Kind.chipKinds.contains(kind) ? .chips : .accessory(kind.sidebarKind)

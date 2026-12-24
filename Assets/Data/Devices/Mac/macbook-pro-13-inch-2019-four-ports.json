@@ -118,6 +118,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2019/05/apple-introduces-first-8-core-macbook-pro-the-fastest-mac-notebook-ever/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Pro 13\" Retina (A1989, A2251) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/products/macbook-pro-13-retina-mid-a1989-a2251-battery",
+			"checked": "2026-12-24"
+		},
+		"notebookcheck": {
+			"title": "Apple MacBook Pro 13 2019 laptop review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-13-2019-laptop-review-Good-performance-but-no-real-innovation.436806.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -315,11 +327,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "notebookcheck",
+					"quote": "The two fans of the MacBook Pro 13 are often disabled"
 				}
 			]
 		},
@@ -352,6 +363,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 5342,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1199,
@@ -498,8 +513,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5086,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A1964"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "58 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "5086 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 58.0,
@@ -1021,13 +1049,66 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 101.94, "width": 286.47, "height": 179.04, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 6.21, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 21.24, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 35.05, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 19.12, "height": 4.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 29.74, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 43.54, "height": 9, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 101.94,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 6.21,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 21.24,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 35.05,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 19.12,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 29.74,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 43.54,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

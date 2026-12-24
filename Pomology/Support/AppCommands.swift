@@ -148,14 +148,10 @@ struct AppCommands: Commands {
 			Group {
 				goHistoryButtons
 				Divider()
-				// Everything in the sidebar, in the same order.
-				goDevicesSection
-				goCatalogueSection
-				goAccessoriesSection
-				goLibrarySection
-				goMoreSection
-				Divider()
-				goAppSection
+				// Everything in the sidebar, in the same groups and order.
+				ForEach(MenuGroup.all(in: mainCatalogue ?? .bundled)) { group in
+					goSection(group)
+				}
 			}
 			// Menus leave the symbols out unless they're asked for.
 			.labelStyle(.titleAndIcon)
@@ -179,70 +175,48 @@ struct AppCommands: Commands {
 			.disabled(mainCatalogue == nil || !browser.canGoForward)
 	}
 
-	private var goDevicesSection: some View {
-		Section("Devices") {
-			ForEach(DeviceCategory.allCases) { category in
-				go(category.title, Image(systemName: category.symbol)) { browser.showDevices(category) }
-			}
-		}
-	}
-
-	private var goCatalogueSection: some View {
-		Section("Catalogue") {
-			go("Software", Image(systemName: "square.stack.3d.up"), to: .software)
-			go("Chips", Image(systemName: "cpu"), to: .chips)
-			go(Part.Kind.legacy.title, Part.Kind.legacy.menuImage, to: .accessory(.legacy))
-		}
-	}
-
-	private var goAccessoriesSection: some View {
-		Section("Accessories") {
-			ForEach(Part.Kind.visibleAccessoryKinds(in: mainCatalogue ?? .bundled)) { kind in
-				go(kind.title, kind.menuImage, to: .accessory(kind))
-			}
-		}
-	}
-
-	private var goLibrarySection: some View {
-		Section("Library") {
-			ForEach(CollectionSection.allCases) { section in
-				go(section.title, Image(systemName: section.symbol)) { browser.showCollection(section) }
-			}
-		}
-	}
-
-	private var goMoreSection: some View {
-		Section("More") {
-			go("Apple Events", Image(custom: AppTab.eventsSymbol), to: .events)
-			go("Beta Timelines", Image(systemName: AppTab.betasSymbol), to: .betas)
-			go("Glossary", Image(systemName: "character.book.closed"), to: .glossary)
-			go("Apple Leadership", Image(systemName: "person.3"), to: .leadership)
-			go("Services", Image(systemName: AppTab.servicesSymbol), to: .services)
-			if AppTab.wallpapers.isOffered {
-				go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
-			}
-			if AppTab.environments.isOffered {
-				go("Environments", Image(systemName: AppTab.environmentsSymbol), to: .environments)
-			}
-			Menu("Utilities", systemImage: "wrench.and.screwdriver") {
-				ForEach(UtilityKind.allCases) { kind in
-					Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }
+	private func goSection(_ group: MenuGroup) -> some View {
+		Section(group.title) {
+			if group.kind == .utilities {
+				Menu(AppTab.utilities.title, systemImage: "wrench.and.screwdriver") {
+					ForEach(UtilityKind.allCases) { kind in
+						Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }
+					}
+					.labelStyle(.titleAndIcon)
 				}
-				.labelStyle(.titleAndIcon)
+				.disabled(!canOpenUtilities)
+			} else {
+				ForEach(group.places) { place in
+					goItem(place)
+				}
 			}
-			.disabled(!canOpenUtilities)
 		}
 	}
 
-	@ViewBuilder private var goAppSection: some View {
-		#if os(macOS)
-			// These have windows of their own on the Mac.
-			SettingsLink { Label("Settings", systemImage: "gearshape") }
-			Button("About", systemImage: "info.circle") { openWindow(id: "about") }
-		#else
-			go("Settings", Image(systemName: "gearshape"), to: .settings)
-			go("About", Image(systemName: "info.circle"), to: .about)
-		#endif
+	@ViewBuilder private func goItem(_ place: MenuPlace) -> some View {
+		switch place {
+			case let .item(.devices(category)):
+				go(place.title, Image(systemName: category.symbol)) { browser.showDevices(category) }
+			case let .item(.chips(kind)):
+				go(place.title, Image(systemName: kind.symbol)) { browser.showChips(kind) }
+			case let .item(.collection(section)):
+				go(place.title, Image(systemName: section.symbol)) { browser.showCollection(section) }
+			#if os(macOS)
+				// These have windows of their own on the Mac.
+				case .item(.tab(.settings)):
+					SettingsLink { Label(place.title, systemImage: "gearshape") }
+				case .item(.tab(.about)):
+					Button(place.title, systemImage: "info.circle") { openWindow(id: "about") }
+			#endif
+			case let .item(.tab(tab)):
+				if case let .accessory(kind) = tab {
+					go(place.title, kind.menuImage, to: tab)
+				} else {
+					go(place.title, tab.icon(in: mainCatalogue ?? .bundled), to: tab)
+				}
+			case .utility, .utilities:
+				EmptyView()
+		}
 	}
 
 	private var bookmarkTitle: String {

@@ -37,7 +37,92 @@
 	"icon": {
 		"asset": "Systems/macos-10-13"
 	},
+	"features": [
+		{
+			"title": "Apple File System (APFS)",
+			"description": "Introduces APFS for near-instant file cloning and crash protection on Macs with all-flash internal storage.",
+			"symbol": "externaldrive",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "APFS currently supports every Mac with all‑flash internal storage"
+				}
+			]
+		},
+		{
+			"title": "HEVC (H.265) 4K video support",
+			"description": "Adds HEVC compression that cuts 4K video file sizes by up to 40 per cent, with 4K playback requiring a sixth-generation Intel Core Mac or newer.",
+			"symbol": "film",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "HEVC enables users to watch 4K video files at full quality*, while requiring 40 percent less storage space than the current H.264 standard."
+				}
+			]
+		},
+		{
+			"title": "Metal 2 and external GPUs",
+			"description": "Updates Metal with faster graphics performance, machine learning support and Thunderbolt 3 external GPU capability.",
+			"symbol": "display",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "With the combination of Thunderbolt 3 and Metal 2, the most demanding Mac users can now access powerful external GPUs."
+				}
+			]
+		},
+		{
+			"title": "Core ML framework",
+			"description": "Introduces Apple's on-device machine learning framework accelerated by Metal and Accelerate for computer vision and natural language apps.",
+			"symbol": "brain",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "Core ML takes full advantage of Metal and Accelerate, delivering incredible power, speed and efficiency to machine learning operations"
+				}
+			]
+		},
+		{
+			"title": "Virtual reality creation support",
+			"description": "Adds native macOS support for VR content creation with SteamVR, HTC Vive, Unity, Epic and 360-degree video editing.",
+			"symbol": "cube",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "macOS High Sierra adds support for VR content creation for the first time, enabling developers to create immersive gaming, 3D and VR content on the Mac."
+				}
+			]
+		},
+		{
+			"title": "Safari Intelligent Tracking Prevention",
+			"description": "Limits cross-site tracking cookies, stops auto-playing media with audio and lets Reader open articles automatically.",
+			"symbol": "safari",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "Intelligent Tracking Prevention in Safari detects and eliminates cookies and other data used by advertisers for cross-site tracking"
+				}
+			]
+		},
+		{
+			"title": "Photos sidebar and editing tools",
+			"description": "Adds a persistent sidebar, Curves and Selective Colour adjustments, Live Photos effects and round-trip editing with third-party apps.",
+			"symbol": "photo",
+			"evidence": [
+				{
+					"source": "release",
+					"quote": "A refreshed editing UI includes powerful new editing tools like Curves, for fine-tuning contrast, and Selective Colour, for making adjustments to a specific colour range."
+				}
+			]
+		}
+	],
 	"sources": {
+		"release": {
+			"title": "macOS High Sierra now available as a free update",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2017/09/macos-high-sierra-now-available-as-a-free-update/",
+			"checked": "2026-12-24"
+		},
 		"history": {
 			"title": "macOS version history",
 			"publisher": "Wikipedia",

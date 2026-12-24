@@ -18,12 +18,6 @@
 			"url": "https://support.apple.com/en-au/103265",
 			"checked": "2026-12-23"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -113,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2018/10/new-mac-mini-packs-huge-punch/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "Mac mini Late 2018 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/Mac+mini+Late+2018+Fan+Replacement/115480",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -306,11 +306,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "Mac mini A1993 (Late 2018) Fan"
 				}
 			]
 		},
@@ -323,6 +322,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 4661,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1207,
@@ -942,17 +945,117 @@
 		}
 	],
 	"layout": [
-		{ "part": "power-button", "face": "back", "x": 9.5, "y": 11.3, "width": 7.0, "height": 7.0, "source": "apple-mini-m2-pro-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width. The image shows the M2 Pro Mac mini, which has the same 197 mm enclosure and the same ports." },
-		{ "part": "power-port", "face": "back", "x": 27.8, "y": 11.3, "width": 16.1, "height": 7.2, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 47.2, "y": 11.3, "width": 12.7, "height": 10.9, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 64.8, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 80.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 95.6, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 111.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 129.6, "y": 11.3, "width": 14.9, "height": 5.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 150.3, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 168.4, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 159.4, "y": 22.1, "width": 4.0, "height": 4.0, "source": "apple-mini-m2-pro-image", "estimated": true }
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 9.5,
+			"y": 11.3,
+			"width": 7.0,
+			"height": 7.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true,
+			"note": "Measured on Apple's straight-on view of the back, scaled by the published width. The image shows the M2 Pro Mac mini, which has the same 197 mm enclosure and the same ports."
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 27.8,
+			"y": 11.3,
+			"width": 16.1,
+			"height": 7.2,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 47.2,
+			"y": 11.3,
+			"width": 12.7,
+			"height": 10.9,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 64.8,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 80.1,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 95.6,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 111.1,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 129.6,
+			"y": 11.3,
+			"width": 14.9,
+			"height": 5.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 150.3,
+			"y": 11.3,
+			"width": 13.3,
+			"height": 5.4,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 168.4,
+			"y": 11.3,
+			"width": 13.3,
+			"height": 5.4,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 159.4,
+			"y": 22.1,
+			"width": 4.0,
+			"height": 4.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

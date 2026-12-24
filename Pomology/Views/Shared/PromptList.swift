@@ -62,7 +62,7 @@ extension EnvironmentValues {
 extension View {
 	/// Makes this a row of a `PromptList` that opens `value`.
 	func pickable(_ value: some Hashable) -> some View {
-		modifier(OpensInNewWindowModifier(route: value as? Route, section: value as? SidebarDestination))
+		modifier(OpensInNewWindowModifier(route: value as? Route, section: value as? SidebarDestination ?? (value as? SidebarRowID)?.destination))
 			.modifier(PickedRowModifier(value: AnyHashable(value)))
 			.tag(value)
 	}

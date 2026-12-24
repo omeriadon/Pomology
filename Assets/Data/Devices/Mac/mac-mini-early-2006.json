@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -95,6 +89,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2006/02/28Apple-Unveils-Mac-mini-with-Intel-Core-Duo/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "Mac mini Model A1176 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/Mac+mini+Model+A1176+Fan+Replacement/1107",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -276,11 +276,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "Intel Mac mini (Model A1176) Fan"
 				}
 			]
 		},
@@ -529,6 +528,10 @@
 					"quote": "DVI output"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 342,
+			"computed": true
 		},
 		"geekbench2": {
 			"value": 1387,
@@ -787,17 +790,120 @@
 		}
 	],
 	"layout": [
-		{ "part": "power-button", "face": "back", "x": 22.8, "y": 17.4, "width": 9.8, "height": 9.8, "source": "apple-mini-2006-image", "estimated": true, "note": "Measured on Apple's view of the back, which also shows a little of the top, scaled by the published width." },
-		{ "part": "power-port", "face": "back", "x": 23.2, "y": 37.6, "width": 5.9, "height": 12.4, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 38.0, "y": 38.0, "width": 14.4, "height": 11.7, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 54.2, "y": 38.2, "width": 7.8, "height": 12.4, "label": "FireWire 400", "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 82.9, "y": 38.9, "width": 39.8, "height": 11.1, "label": "DVI", "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 110.9, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 121.4, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 131.8, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 142.3, "y": 37.6, "width": 5.2, "height": 13.7, "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 130.8, "y": 17.4, "width": 4.2, "height": 4.2, "label": "Audio line in", "source": "apple-mini-2006-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 143.2, "y": 17.4, "width": 4.2, "height": 4.2, "source": "apple-mini-2006-image", "estimated": true }
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 22.8,
+			"y": 17.4,
+			"width": 9.8,
+			"height": 9.8,
+			"source": "apple-mini-2006-image",
+			"estimated": true,
+			"note": "Measured on Apple's view of the back, which also shows a little of the top, scaled by the published width."
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 23.2,
+			"y": 37.6,
+			"width": 5.9,
+			"height": 12.4,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 38.0,
+			"y": 38.0,
+			"width": 14.4,
+			"height": 11.7,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 54.2,
+			"y": 38.2,
+			"width": 7.8,
+			"height": 12.4,
+			"label": "FireWire 400",
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 82.9,
+			"y": 38.9,
+			"width": 39.8,
+			"height": 11.1,
+			"label": "DVI",
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 110.9,
+			"y": 37.6,
+			"width": 5.2,
+			"height": 13.7,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 121.4,
+			"y": 37.6,
+			"width": 5.2,
+			"height": 13.7,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 131.8,
+			"y": 37.6,
+			"width": 5.2,
+			"height": 13.7,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 142.3,
+			"y": 37.6,
+			"width": 5.2,
+			"height": 13.7,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 130.8,
+			"y": 17.4,
+			"width": 4.2,
+			"height": 4.2,
+			"label": "Audio line in",
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 143.2,
+			"y": 17.4,
+			"width": 4.2,
+			"height": 4.2,
+			"source": "apple-mini-2006-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

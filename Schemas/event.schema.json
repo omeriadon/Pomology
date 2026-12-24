@@ -134,7 +134,7 @@
 			"additionalProperties": false
 		},
 		"watch": {
-			"description": "Apple's own upload of the presentation. Each link is on Apple's channel or in Apple's Apple Events listing, so the page is its own evidence. Leave out a service Apple has no upload on.",
+			"description": "Where to watch the presentation. Every link but `youtubeUnofficial` is Apple's own upload, on Apple's channel or in Apple's Apple Events listing, so the page is its own evidence. Leave out a service Apple has no upload on.",
 			"type": "object",
 			"properties": {
 				"youtube": {
@@ -146,6 +146,11 @@
 					"type": "string",
 					"pattern": "^https://tv\\.apple\\.com/",
 					"description": "The page in the Apple TV app's Apple Events."
+				},
+				"youtubeUnofficial": {
+					"type": "string",
+					"pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$",
+					"description": "Someone else's upload of the whole presentation, only when Apple has published none itself. The app labels it as unofficial."
 				},
 				"podcasts": {
 					"type": "string",

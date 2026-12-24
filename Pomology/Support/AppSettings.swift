@@ -10,6 +10,11 @@ nonisolated extension Region: Defaults.Serializable {}
 /// Everything Pomology remembers. Settings sync through iCloud; what's being looked at stays on each device.
 nonisolated extension Defaults.Keys {
 	static let devicesMode = Key<DevicesMode>("devicesMode", default: .list)
+	/// The specs picked for the table, by `DeviceCategory` and `Property.key`. A kind of device that's missing shows the main ones.
+	static let tableColumns = Key<[String: [String]]>("tableColumns", default: [:])
+	static let tableHighlights = Key<Bool>("tableHighlights", default: true)
+	/// How each table column is coloured, by `TableColumnStyle.key`. One that's missing is worked out from its values.
+	static let tableStyles = Key<[String: TableColumnStyle]>("tableStyles", default: [:])
 	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
 
 	static let specVisibilityMode = Key<SpecVisibilityMode>("specVisibilityMode", default: .simple, iCloud: true)
@@ -18,8 +23,6 @@ nonisolated extension Defaults.Keys {
 	static let units = Key<UnitSystem>("units", default: .metric, iCloud: true)
 	static let listImageSize = Key<ListImageSize>("listImageSize", default: .standard, iCloud: true)
 	static let differencesOnly = Key<Bool>("differencesOnly", default: true, iCloud: true)
-	/// The same for a subscription's plans, which start with everything.
-	static let highlightsBetter = Key<Bool>("highlightsBetter", default: true, iCloud: true)
 	static let haptics = Key<Bool>("haptics", default: true, iCloud: true)
 	/// Whether band grids show the larger of their two column counts. The stored name is from when that was three.
 	static let bandsDense = Key<Bool>("bandsThreeAcross", default: true, iCloud: true)
@@ -74,7 +77,9 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 		picks = read(.picks, or: picks)
 		sidebar = read(.sidebar, or: sidebar)
 		detail = read(.detail, or: detail)
-		details = read(.details, or: details)
+		// A save can name a sidebar item that's gone, such as More. Its page says where that is now.
+		if sidebar == nil, let detail { sidebar = SidebarDestination(formerlyUnderMore: detail) }
+		if var list = try? values.nestedUnkeyedContainer(forKey: .details) { details = Self.readPages(from: &list) }
 		collection = read(.collection, or: collection)
 		showsAll = read(.showsAll, or: showsAll)
 		customisesAll = read(.customisesAll, or: customisesAll)
@@ -87,6 +92,20 @@ nonisolated struct SavedNavigation: Codable, Equatable, Defaults.Serializable {
 		sortRow = read(.sortRow, or: sortRow)
 		sortAscending = read(.sortAscending, or: sortAscending)
 		compared = read(.compared, or: compared)
+	}
+
+	/// The remembered pages, one pair at a time, so a sidebar item that's gone only drops its own. A dictionary with
+	/// keys like these is saved as a list of keys and values in turn.
+	private static func readPages(from list: inout any UnkeyedDecodingContainer) -> [SidebarDestination: Route] {
+		var details: [SidebarDestination: Route] = [:]
+		while !list.isAtEnd {
+			// `superDecoder` moves past the item even when it can't be read.
+			guard let key = try? list.superDecoder(), let value = try? list.superDecoder() else { break }
+			if let destination = try? SidebarDestination(from: key), let route = try? Route(from: value) {
+				details[destination] = route
+			}
+		}
+		return details
 	}
 }
 

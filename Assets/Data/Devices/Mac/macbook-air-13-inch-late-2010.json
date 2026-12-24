@@ -107,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2010/10/20Apple-Reinvents-Notebooks-With-New-MacBook-Air/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -316,11 +322,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -333,6 +339,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 793,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 213,
@@ -951,14 +961,78 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 162.5, "y": 104.92, "width": 286.47, "height": 179.04, "source": "apple-air-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 162.5, "y": 9.3, "width": 2.6, "height": 2.6, "source": "apple-air-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 21.6, "height": 16, "source": "apple-air-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the later Mid 2013 model of the same enclosure." },
-		{ "part": "usb-a-port", "face": "left", "y": 41.3, "height": 12.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 59.4, "height": 4.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "port", "face": "right", "y": 17.4, "height": 8, "label": "Mini DisplayPort", "source": "apple-air-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "usb-a-port", "face": "right", "y": 32.5, "height": 12.5, "source": "apple-air-right-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 56.1, "height": 25, "source": "apple-air-right-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 162.5,
+			"y": 104.92,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-air-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 162.5,
+			"y": 9.3,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-air-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 21.6,
+			"height": 16,
+			"source": "apple-air-left-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the later Mid 2013 model of the same enclosure."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 41.3,
+			"height": 12.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 59.4,
+			"height": 4.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 17.4,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-air-right-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 32.5,
+			"height": 12.5,
+			"source": "apple-air-right-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 56.1,
+			"height": 25,
+			"source": "apple-air-right-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

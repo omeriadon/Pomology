@@ -33,13 +33,14 @@ nonisolated struct SearchEvent: Identifiable, Hashable, Sendable {
 
 /// The typed sections in global search, ordered dynamically by relevance (continuous h-index).
 nonisolated enum SearchSection: String, CaseIterable, Identifiable, Hashable, Sendable {
-	case devices, parts, systems, events, betas, terms, services
+	case pages, devices, parts, systems, events, betas, terms, services
 
 	var id: Self { self }
 }
 
 /// One item in the top-results section when many sections match.
 nonisolated enum TopSearchItem: Hashable, Sendable {
+	case page(AppPage)
 	case device(Device)
 	case part(Part)
 	case system(OperatingSystem)
@@ -50,6 +51,7 @@ nonisolated enum TopSearchItem: Hashable, Sendable {
 
 	var id: String {
 		switch self {
+			case let .page(page): "top.page.\(page.id)"
 			case let .device(device): "top.device.\(device.id)"
 			case let .part(part): "top.part.\(part.id)"
 			case let .system(system): "top.system.\(system.id)"
@@ -75,7 +77,10 @@ nonisolated struct SearchResults: Hashable, Sendable {
 	static let topResultsMinTotal = 15
 	/// Maximum items shown in the top-results section.
 	static let topResultsLimit = 5
+	/// Enough places in the app to find one, without a short query filling the screen with them.
+	static let pagesLimit = 8
 
+	var pages: [AppPage] = []
 	var devices: [Device] = []
 	var parts: [Part] = []
 	var systems: [OperatingSystem] = []
@@ -88,11 +93,12 @@ nonisolated struct SearchResults: Hashable, Sendable {
 	var sectionOrder: [SearchSection] = []
 
 	var isEmpty: Bool {
-		devices.isEmpty && parts.isEmpty && systems.isEmpty && events.isEmpty && betas.isEmpty && terms.isEmpty && services.isEmpty
+		pages.isEmpty && devices.isEmpty && parts.isEmpty && systems.isEmpty && events.isEmpty && betas.isEmpty && terms.isEmpty && services.isEmpty
 	}
 
 	var populatedSectionCount: Int {
 		[
+			!pages.isEmpty,
 			!devices.isEmpty,
 			!parts.isEmpty,
 			!systems.isEmpty,
@@ -104,7 +110,7 @@ nonisolated struct SearchResults: Hashable, Sendable {
 	}
 
 	var totalCount: Int {
-		devices.count + parts.count + systems.count + events.count + betas.count + terms.count + services.count
+		pages.count + devices.count + parts.count + systems.count + events.count + betas.count + terms.count + services.count
 	}
 
 	var showsTopResults: Bool {
@@ -224,11 +230,53 @@ nonisolated enum GlobalSearch {
 		}
 	}
 
+	/// How well a page in the app matched, which decides where the pages go.
+	private enum PageMatch: Int, Comparable {
+		/// Part of a title or keyword, or a near miss. The pages go after everything from the catalogue.
+		case loose
+		/// A whole keyword. The pages are ordered by relevance like any other section.
+		case keyword
+		/// The title, or nearly all of it. The pages go above everything.
+		case title
+
+		static func < (left: Self, right: Self) -> Bool { left.rawValue < right.rawValue }
+
+		init(_ page: AppPage, query: String) {
+			func plain(_ text: String) -> String {
+				text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).filter { !$0.isWhitespace }
+			}
+			let query = plain(query)
+			let title = plain(page.title)
+			if page.canLead, query == title || (query.count >= 4 && title.hasPrefix(query) && query.count * 10 >= title.count * 7) {
+				self = .title
+			} else if page.canLead, page.keywords.contains(where: { plain($0) == query }) {
+				self = .keyword
+			} else {
+				self = .loose
+			}
+		}
+	}
+
+	private static func pageFields(_ page: AppPage) -> [Field] {
+		[Field(value: page.title, weight: 1.0)] + page.keywords.map { Field(value: $0, weight: 0.8) }
+	}
+
+	/// Whether a page is worth scoring. Typos are only forgiven in long words, as a short one is a letter away from too
+	/// many others, so that "band" would find "Prices and Dates".
+	private static func couldMatch(_ page: AppPage, _ plan: FuzzyTextSearch.PreparedQuery) -> Bool {
+		let words = ([page.title] + page.keywords)
+			.flatMap { $0.split { !$0.isLetter && !$0.isNumber } }
+			.map { $0.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) }
+		return plan.tokens.allSatisfy { token in
+			token.raw.count >= 6 || words.contains { $0.hasPrefix(token.folded) }
+		}
+	}
+
 	/// Streams progressive search snapshots off the main thread:
 	/// 1. Primary identity fields (names, titles, years, model numbers, build numbers, terms)
 	/// 2. Secondary specs, finishes, summaries, linked devices/systems, glossary definitions
 	/// 3. Deep text (`whatChanged`, `notes`, Wikipedia excerpts, remaining specs) and smart relational matches
-	static func stream(query: String, in catalogue: Catalogue, limit: Int) -> AsyncStream<SearchResults> {
+	static func stream(query: String, in catalogue: Catalogue, pages: [AppPage], limit: Int) -> AsyncStream<SearchResults> {
 		AsyncStream { continuation in
 			let worker = Task.detached(priority: .userInitiated) {
 				guard let plan = FuzzyTextSearch.PreparedQuery(query) else {
@@ -259,10 +307,23 @@ nonisolated enum GlobalSearch {
 				var termProgress = terms.map { _ in ItemProgress(tokenCount: tokenCount) }
 				var serviceProgress = services.map { _ in ItemProgress(tokenCount: tokenCount) }
 
+				// Places in the app are only matched by their names and keywords, so they're done in one go. A single
+				// letter would match too many of them.
+				let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+				let rankedPages: [(page: AppPage, match: PageMatch, score: Double)] = trimmed.count < 2 ? [] : pages
+					.compactMap { page in
+						guard couldMatch(page, plan) else { return nil }
+						var progress = ItemProgress(tokenCount: tokenCount)
+						progress.absorb(fields: pageFields(page), plan: plan, buffers: &buffers)
+						return progress.finalScore.map { (page, PageMatch(page, query: trimmed), $0) }
+					}
+					.sorted { ($0.match, $0.score) > ($1.match, $1.score) }
+
 				var lastSnapshot: SearchResults?
 
 				func emitIfChanged() {
 					let snapshot = buildSnapshot(
+						pages: rankedPages,
 						devices: devices, deviceProgress: deviceProgress,
 						parts: parts, partProgress: partProgress,
 						systems: systems, systemProgress: systemProgress,
@@ -421,6 +482,7 @@ nonisolated enum GlobalSearch {
 				}
 
 				let finalSnapshot = buildSnapshot(
+					pages: rankedPages,
 					devices: devices, deviceProgress: deviceProgress,
 					parts: parts, partProgress: partProgress,
 					systems: systems, systemProgress: systemProgress,
@@ -445,6 +507,7 @@ nonisolated enum GlobalSearch {
 	// MARK: - Snapshot Assembly
 
 	private static func buildSnapshot(
+		pages: [(page: AppPage, match: PageMatch, score: Double)],
 		devices: [Device], deviceProgress: [ItemProgress],
 		parts: [Part], partProgress: [ItemProgress],
 		systems: [OperatingSystem], systemProgress: [ItemProgress],
@@ -480,12 +543,23 @@ nonisolated enum GlobalSearch {
 			(.terms, sectionRelevance(scores: rankedTerms.map(\.score))),
 			(.services, sectionRelevance(scores: rankedServices.map(\.score))),
 		]
-		let sectionOrder = sectionScores
+		var sectionOrder = sectionScores
 			.filter { $0.relevance > 0 }
 			.sorted { $0.relevance > $1.relevance }
 			.map(\.section)
 
+		let shownPages = pages.prefix(min(SearchResults.pagesLimit, limit))
+		if let best = shownPages.first {
+			let index = switch best.match {
+				case .title: 0
+				case .keyword: sectionScores.filter { $0.relevance > sectionRelevance(scores: shownPages.map(\.score)) }.count
+				case .loose: sectionOrder.count
+			}
+			sectionOrder.insert(.pages, at: index)
+		}
+
 		var result = SearchResults(
+			pages: shownPages.map(\.page),
 			devices: rankedDevices.map(\.item),
 			parts: rankedParts.map(\.item),
 			systems: rankedSystems.map(\.item),
@@ -501,6 +575,12 @@ nonisolated enum GlobalSearch {
 		   result.totalCount >= SearchResults.topResultsMinTotal
 		{
 			var candidates: [TopSearchResult] = []
+			// Pages already at the top aren't listed twice, and loose matches don't take a catalogue result's place.
+			if sectionOrder.first != .pages {
+				candidates.append(contentsOf: shownPages.filter { $0.match == .keyword }.map {
+					TopSearchResult(item: .page($0.page), score: $0.score)
+				})
+			}
 			candidates.append(contentsOf: rankedDevices.prefix(SearchResults.topResultsLimit).map {
 				TopSearchResult(item: .device($0.item), score: $0.score)
 			})

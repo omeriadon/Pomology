@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Every iPhone, iPad and Mac with a Geekbench score, fastest first, one Geekbench version at a time.
+/// Every iPhone, iPad and Mac ranked by Pomology Score, fastest first, or by one Geekbench version.
 struct BenchmarksView: View {
 	@Environment(\.catalogue) private var catalogue
 	@State private var measure = ScoreKind.multi
-	@State private var version = Version.six
+	@State private var ranking = Ranking.pomology
 	@State private var category: Category?
 	@State private var search = ""
 	@State private var ranked: [Row] = []
@@ -24,59 +24,46 @@ struct BenchmarksView: View {
 		}
 	}
 
-	/// Geekbench versions with scores in the catalogue. Scores can't be compared across versions, so the list shows one at a time.
-	private enum Version: String, CaseIterable, Identifiable {
-		case seven, six, five, four, three, two
+	/// What the list is ranked by. Scores can't be compared across Geekbench versions, so it shows one at a time.
+	private enum Ranking: Hashable {
+		case pomology
+		case geekbench(Int)
 
-		var id: Self { self }
+		static let all = [Ranking.pomology] + Benchmark.versions.map(Ranking.geekbench)
 
-		var number: Int {
+		var title: String {
 			switch self {
-				case .seven: 7
-				case .six: 6
-				case .five: 5
-				case .four: 4
-				case .three: 3
-				case .two: 2
+				case .pomology: String(localized: "Pomology Score")
+				case let .geekbench(version): "Geekbench \(version)"
 			}
 		}
 
-		var shortTitle: String { "GB \(number)" }
-
-		var title: String { "Geekbench \(number)" }
-
-		/// Geekbench 2 has one score, using every core.
-		var hasSingleCore: Bool { self != .two }
+		var hasMeasures: Bool {
+			if case let .geekbench(version) = self { Benchmark.hasSingleCore(version) } else { false }
+		}
 
 		func key(for measure: ScoreKind) -> String {
 			switch self {
-				case .seven:
-					measure == .single ? "geekbench7SingleCore" : "geekbench7MultiCore"
-				case .six:
-					measure == .single ? "geekbenchSingleCore" : "geekbenchMultiCore"
-				case .five:
-					measure == .single ? "geekbench5SingleCore" : "geekbench5MultiCore"
-				case .four:
-					measure == .single ? "geekbench4SingleCore" : "geekbench4MultiCore"
-				case .three:
-					measure == .single ? "geekbench3SingleCore" : "geekbench3MultiCore"
-				case .two:
-					"geekbench2"
+				case .pomology: Benchmark.scoreKey
+				case let .geekbench(version):
+					(measure == .single ? Benchmark.singleKey(version) : nil) ?? Benchmark.multiKey(version)
 			}
 		}
 
 		var footer: String {
 			switch self {
-				case .seven:
+				case .pomology:
+					String(localized: "Worked out from every Geekbench version each device has, so any two can be compared. Single-core and multi-core count equally, and the M1 MacBook Air is 10,000.")
+				case .geekbench(7):
 					"Geekbench 7, from Geekbench's own benchmark charts, for each device's base configuration. Devices with too few results aren't ranked. These scores can't be compared with other Geekbench versions."
-				case .six:
+				case .geekbench(6):
 					"Geekbench 6, for each device's base configuration. Most are EveryMac's averages. Devices without a score aren't ranked, and the same chip can score differently in a thinner or fanless device."
-				case .five, .four:
-					"\(title), for devices that ran it. Most are EveryMac's averages, and the newest iPhones are medians of recent results. These scores can't be compared with other Geekbench versions."
-				case .three:
+				case .geekbench(3):
 					"Geekbench 3, 64-bit, for devices that ran it. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
-				case .two:
+				case .geekbench(2):
 					"Geekbench 2, 32-bit, using every core, for the oldest iPhones, iPads and Intel Macs. Scores are EveryMac's averages and can't be compared with other Geekbench versions."
+				case .geekbench:
+					"\(title), for devices that ran it. Most are EveryMac's averages, and the newest iPhones are medians of recent results. These scores can't be compared with other Geekbench versions."
 			}
 		}
 	}
@@ -91,18 +78,18 @@ struct BenchmarksView: View {
 
 	private struct RankKey: Equatable {
 		let measure: ScoreKind
-		let version: Version
+		let ranking: Ranking
 		let category: Category?
 		let deviceCount: Int
 	}
 
 	private var rankKey: RankKey {
-		RankKey(measure: measure, version: version, category: category, deviceCount: catalogue.devices.count)
+		RankKey(measure: measure, ranking: ranking, category: category, deviceCount: catalogue.devices.count)
 	}
 
 	/// Devices ranked by the chosen measure. Devices that tie share a rank, and the rank doesn't change with the search.
 	private func computeRanked() -> [Row] {
-		let key = version.key(for: kind)
+		let key = ranking.key(for: kind)
 		let scored = catalogue.devices
 			.filter { device in
 				if let category { return device.category == category.rawValue }
@@ -119,9 +106,9 @@ struct BenchmarksView: View {
 		return rows
 	}
 
-	/// The measure in use. Geekbench 2 only has an all-core score.
+	/// The measure in use. Only Geekbench 3 and later have more than one.
 	private var kind: ScoreKind {
-		version.hasSingleCore ? measure : .multi
+		ranking == .pomology ? .overall : ranking.hasMeasures ? measure : .multi
 	}
 
 	private func chipName(_ device: Device) -> String? {
@@ -136,18 +123,14 @@ struct BenchmarksView: View {
 
 	var body: some View {
 		let rows = filteredRows
-		let maximum: Double = switch version {
-			case .six:
-				kind == .single ? catalogue.performance.maxSingle : catalogue.performance.maxMulti
-			default:
-				ranked.map(\.score).max() ?? 0
-		}
+		// Pomology Scores share one scale with every other screen.
+		let maximum = ranking == .pomology ? catalogue.performance.maxScore : ranked.map(\.score).max() ?? 0
 		List {
 			controlsSection
 			resultsSection(rows: rows, maximum: maximum)
 		}
 		.animation(.snappy, value: measure)
-		.animation(.snappy, value: version)
+		.animation(.snappy, value: ranking)
 		.animation(.snappy, value: category)
 		.searchable(text: $search, prompt: Text("Name or chip"))
 		.task(id: rankKey) {
@@ -162,25 +145,21 @@ struct BenchmarksView: View {
 
 	private var controlsSection: some View {
 		Section {
-			Picker("Geekbench Version", selection: $version) {
-				ForEach(Version.allCases) { item in
-					Text(item.shortTitle)
-						.accessibilityLabel(item.title)
-						.tag(item)
-				}
+			Picker("Rank By", selection: $ranking) {
+				ForEach(Ranking.all, id: \.self) { Text($0.title).tag($0) }
 			}
-			.pickerStyle(.segmented)
-			.labelsHidden()
+			.pickerStyle(.menu)
 			.accessibilityIdentifier("benchmarks.version")
 
-			Picker("Measure", selection: $measure) {
-				Text("Multi-Core").tag(ScoreKind.multi)
-				Text("Single-Core").tag(ScoreKind.single)
+			if ranking.hasMeasures {
+				Picker("Measure", selection: $measure) {
+					Text("Multi-Core").tag(ScoreKind.multi)
+					Text("Single-Core").tag(ScoreKind.single)
+				}
+				.pickerStyle(.segmented)
+				.labelsHidden()
+				.transition(.blurOpacity)
 			}
-			.pickerStyle(.segmented)
-			.labelsHidden()
-			.disabled(!version.hasSingleCore)
-			.accessibilityHint(version.hasSingleCore ? "" : "Geekbench 2 has one score, using every core.")
 
 			Picker("Devices", selection: $category) {
 				Text("All").tag(Category?.none)
@@ -213,7 +192,7 @@ struct BenchmarksView: View {
 		} header: {
 			Text(headerText)
 		} footer: {
-			Text(version.footer)
+			Text(ranking.footer)
 		}
 	}
 }
@@ -298,3 +277,21 @@ private struct BenchmarkRow: View {
 		.accessibilityLabel("\(rank). \(device.name), \(kind.title) \(score.scoreText)")
 	}
 }
+
+#if DEBUG
+	private struct BenchmarksPreview: View {
+		var body: some View {
+			NavigationStack { BenchmarksView().navigationTitle("Benchmarks") }
+				.windowStyle()
+				.environment(Browser())
+		}
+	}
+
+	#Preview("Phone", traits: .fixedLayout(width: 393, height: 852)) {
+		BenchmarksPreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Mac, dark", traits: .fixedLayout(width: 1000, height: 800)) {
+		BenchmarksPreview().preferredColorScheme(.dark)
+	}
+#endif

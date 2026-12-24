@@ -41,7 +41,92 @@
 	"icon": {
 		"asset": "Systems/macos-10-6"
 	},
+	"features": [
+		{
+			"title": "64-bit architecture and Cocoa Finder",
+			"description": "Rewrites Finder and core apps in 64-bit Cocoa and adds a 64-bit kernel on supported Intel Macs, shrinking the install footprint by about 7 GB.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "The Finder has been completely rewritten in Cocoa to take advantage of the new technologies introduced in Snow Leopard."
+				}
+			]
+		},
+		{
+			"title": "Grand Central Dispatch",
+			"description": "Adds system-level task queues so apps automatically distribute work across multiple CPU cores.",
+			"symbol": "arrow.triangle.branch",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "Grand Central Dispatch (GCD) uses the multiple processor cores now in every new Macintosh for more efficient performance."
+				}
+			]
+		},
+		{
+			"title": "OpenCL GPU computing",
+			"description": "Enables apps to tap into graphics processors for general-purpose computing alongside the CPU.",
+			"symbol": "memorychip",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "OpenCL (Open Computing Language) addresses the power of graphics processing units"
+				}
+			]
+		},
+		{
+			"title": "QuickTime X",
+			"description": "Rewrites QuickTime Player in 64-bit Cocoa with a borderless interface, HTTP live streaming and GPU video decoding on supported Macs.",
+			"symbol": "play.rectangle",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "QuickTime X (version 10), the next release of QuickTime player and multimedia framework, has been completely rewritten into a full 64-bit Cocoa application"
+				}
+			]
+		},
+		{
+			"title": "Mac App Store",
+			"description": "Introduces Apple's built-in marketplace for discovering and installing Mac apps, added in the 10.6.6 update.",
+			"symbol": "bag",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "Mac App Store – An app marketplace built in the image of the iOS App Store. Released in version 10.6.6."
+				}
+			]
+		},
+		{
+			"title": "Built-in Microsoft Exchange support",
+			"description": "Integrates Microsoft Exchange Server 2007 support directly into Mail, Address Book and iCal.",
+			"symbol": "envelope",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "Microsoft Exchange support is now integrated into the Mail, Address Book, and iCal applications."
+				}
+			]
+		},
+		{
+			"title": "Safari 4 and VoiceOver gestures",
+			"description": "Bundles Safari 4 with Top Sites and isolated plug-in processes, and adds trackpad gestures and Bluetooth braille support to VoiceOver.",
+			"symbol": "safari",
+			"evidence": [
+				{
+					"source": "snow-leopard",
+					"quote": "Safari 4 features Top Sites, Cover Flow, VoiceOver, expanded standards support, and built-in crash resistance"
+				}
+			]
+		}
+	],
 	"sources": {
+		"snow-leopard": {
+			"title": "Mac OS X Snow Leopard",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Mac_OS_X_Snow_Leopard",
+			"checked": "2026-12-24"
+		},
 		"history": {
 			"title": "macOS version history",
 			"publisher": "Wikipedia",

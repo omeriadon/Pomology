@@ -6,7 +6,7 @@
 	/// See `Docs/withheld-content.md`.
 	private struct WithheldPreview: View {
 		enum Page {
-			case devices, device(String), part(String), bands, services, leadership, leader, event(String), system(String), more, about
+			case devices, device(String), part(String), bands, services, leadership, leader, event(String), system(String), all, about
 		}
 
 		@Environment(\.catalogue) private var catalogue
@@ -34,7 +34,7 @@
 				case .leader: if let leader = catalogue.leaders.first { LeaderView(leader: leader) }
 				case let .event(id): if let event = catalogue.events.first(where: { $0.id == id }) ?? catalogue.events.first { EventView(event: event) }
 				case let .system(id): if let system = catalogue.system(id) ?? catalogue.systems.first { SystemView(system: system) }
-				case .more: MoreView(selection: .constant(nil))
+				case .all: AllPage(bottomSpace: 0, close: {})
 				case .about: AboutView()
 			}
 		}
@@ -80,8 +80,8 @@
 		WithheldPreview(page: .system("ios-26")).preferredColorScheme(.dark)
 	}
 
-	#Preview("10 More, phone", traits: .fixedLayout(width: 393, height: 852)) {
-		WithheldPreview(page: .more).preferredColorScheme(.light)
+	#Preview("10 All, phone", traits: .fixedLayout(width: 393, height: 852)) {
+		WithheldPreview(page: .all).preferredColorScheme(.light)
 	}
 
 	#Preview("11 About, phone", traits: .fixedLayout(width: 393, height: 1500)) {

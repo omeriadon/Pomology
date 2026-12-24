@@ -6,6 +6,12 @@
 	"name": "Leather Link",
 	"summary": "The Leather Link features handcrafted Roux Granada leather made in France, and magically attaches with flexible molded magnets.",
 	"sources": {
+		"apple-wearing": {
+			"title": "Wearing your Apple Watch",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/118234",
+			"checked": "2026-12-24"
+		},
 		"bandbreite": {
 			"title": "Bandbreite — Every Apple Watch Band",
 			"publisher": "Filip Chudzinski",
@@ -13,7 +19,17 @@
 			"checked": "2026-12-14"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandMaterial": {
+			"value": "Leather",
+			"evidence": [
+				{
+					"source": "apple-wearing",
+					"quote": "Leather Link: Leather with stainless steel"
+				}
+			]
+		}
+	},
 	"chart": {
 		"source": "bandbreite",
 		"order": 10,

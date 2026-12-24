@@ -95,6 +95,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2007/06/05Apple-Updates-MacBook-Pro/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -303,11 +309,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -320,6 +326,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 858,
+			"computed": true
 		},
 		"geekbench4SingleCore": {
 			"value": 1349,
@@ -1046,16 +1056,93 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 28.2, "height": 14, "source": "apple-mbp15-2006-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports." },
-		{ "part": "usb-a-port", "face": "left", "y": 48.1, "height": 13.9, "source": "apple-mbp15-2006-left-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 63.7, "height": 5, "label": "Audio in", "source": "apple-mbp15-2006-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 76.8, "height": 5, "source": "apple-mbp15-2006-left-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 104.2, "height": 38.6, "label": "ExpressCard/34", "source": "apple-mbp15-2006-left-image", "estimated": true },
-		{ "part": "port", "face": "right", "y": 32.3, "height": 25.8, "label": "DVI", "source": "apple-mbp15-2006-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports." },
-		{ "part": "ethernet-port", "face": "right", "y": 63.0, "height": 13.5, "source": "apple-mbp15-2006-right-image", "estimated": true },
-		{ "part": "port", "face": "right", "y": 82.5, "height": 11.9, "label": "FireWire 800", "source": "apple-mbp15-2006-right-image", "estimated": true },
-		{ "part": "port", "face": "right", "y": 100.0, "height": 11.9, "label": "FireWire 400", "source": "apple-mbp15-2006-right-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "right", "y": 118.8, "height": 13.9, "source": "apple-mbp15-2006-right-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 28.2,
+			"height": 14,
+			"source": "apple-mbp15-2006-left-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 48.1,
+			"height": 13.9,
+			"source": "apple-mbp15-2006-left-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 63.7,
+			"height": 5,
+			"label": "Audio in",
+			"source": "apple-mbp15-2006-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 76.8,
+			"height": 5,
+			"source": "apple-mbp15-2006-left-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 104.2,
+			"height": 38.6,
+			"label": "ExpressCard/34",
+			"source": "apple-mbp15-2006-left-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 32.3,
+			"height": 25.8,
+			"label": "DVI",
+			"source": "apple-mbp15-2006-right-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of the body on Apple’s view of the late 2006 model, scaled by the published depth. This model has the same enclosure and ports."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "right",
+			"y": 63.0,
+			"height": 13.5,
+			"source": "apple-mbp15-2006-right-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 82.5,
+			"height": 11.9,
+			"label": "FireWire 800",
+			"source": "apple-mbp15-2006-right-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 100.0,
+			"height": 11.9,
+			"label": "FireWire 400",
+			"source": "apple-mbp15-2006-right-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 118.8,
+			"height": 13.9,
+			"source": "apple-mbp15-2006-right-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -38,7 +38,7 @@ A new photo is hidden until it's listed too.
 | 3D models, and Models in Downloads | Nothing | `Assets/Models` | `models`: the model's name |
 | Wallpapers: the page, its menu items, links and downloads | Nothing | `Assets/Data/Wallpapers`, `Assets/Photos/Wallpapers` | `sections`: `wallpapers`, **and** `photos`: `Wallpapers` |
 | visionOS Environments: the page, its menu items and links | Nothing | `Assets/Data/Environments`, `Assets/Photos/Environments` | `sections`: `environments`, **and** `photos`: `Environments` |
-| The Bandbreite chart: [35 band families](#band-families-that-are-hidden), and the extra colours, dates, descriptions and badges on the other 14 | The 14 families Apple's store lists, with the store's colours and text | the `chart` blocks in `Assets/Data/Parts/Bands` | `bandChart`, **and** `photos`: `Devices/Watch/Bands/Chart` for its photos |
+| The Bandbreite chart: [11 band families](#band-families-that-are-hidden), and the extra colours, dates, descriptions and badges on the others | The 44 families that have a source of their own, with only that source's colours and text | the `chart` blocks in `Assets/Data/Parts/Bands` | `bandChart`, **and** `photos`: `Devices/Watch/Bands/Chart` for its photos |
 
 A `path` is one photo's asset name, or a folder of them, with no file ending and no slash at the end. For example, to bring back one iPhone, all the wallpapers and the band chart:
 
@@ -100,7 +100,8 @@ To replace one of Apple's photos with your own, save yours over the original in 
 | What changed | How to bring it back |
 | --- | --- |
 | No Apple logo (or "tv" beside it) on drawings of devices and chips | Set `showsAppleLogo` to `true` in `Pomology/Views/Shared/BrandSymbol.swift` |
-| The event Live Activity has a calendar instead of the Apple logo | Change `calendar` to `applelogo` in `PomologyWidgets/EventLiveActivity.swift` |
+| The event Live Activity and widgets have a calendar instead of the Apple logo | Change `calendar` back to `applelogo` in `PomologyWidgets/EventLiveActivity.swift` (twice) and `defaultSymbol` in `PomologyWidgets/EventSchedule.swift` |
+| Sign in with Apple has a key instead of the Apple logo, in iOS 13 and iPadOS 13 | Change `person.badge.key` back to `apple.logo` in `Assets/Data/Systems/ios-13.json` and `ipados-13.json` |
 | About no longer credits photos, OS icons, 3D models, Bandbreite, Apple Invite Archive or 512 Pixels, or mentions Nike's Swoosh or the Hermès logo. The README no longer credits Bandbreite | Put back the credit for whatever you bring back, from the old `Pomology/Views/More/AboutView.swift`, with its French and Italian in `Pomology/Localizable.xcstrings`, and from the old `README.md`. **Bandbreite must be credited again if its data returns** |
 | The App Store category is Reference | Change it in the target's General tab in Xcode |
 | The app no longer always uses iCloud's Development database. Xcode now picks Development for builds you run and Production for TestFlight and the App Store | Leave this one. TestFlight needs it |
@@ -109,13 +110,13 @@ Symbols that name an Apple feature or product (Apple Intelligence, Siri, AirPlay
 
 ### 4. Getting the old code
 
-`73fce6ca` is the last commit before any of this. To see how a file was:
+`5499f03a` is the last commit before any of this. To see how a file was:
 
 ```
-git show 73fce6ca:Pomology/Views/More/AboutView.swift
+git show 5499f03a:Pomology/Views/More/AboutView.swift
 ```
 
-To see everything that changed in one file since: `git diff 73fce6ca -- <file>`.
+To see everything that changed in one file since: `git diff 5499f03a -- <file>`.
 
 To undo all of it at once, revert the pull request's merge.
 
@@ -134,10 +135,10 @@ These can't be done from the code. In order:
 
 ## Band families that are hidden
 
-- **Apple:** Classic Buckle, Sport Band (Edition) with Classic Buckle and Modern Buckle, Leather Link, Leather Loop, Woven Nylon
-- **Hermès:** all 30 families
+These are only on the chart. A family stops being hidden as soon as it has another source, such as Apple's store.
 
-Still shown: Alpine Loop, Braided Solo Loop, Link Bracelet, Magnetic Link, Milanese Loop, Modern Buckle, Ocean Band, Solo Loop, Sport Band, Sport Loop, Titanium Milanese Loop, Trail Loop, Nike Sport Band and Nike Sport Loop.
+- **Apple:** Sport Band, Classic Buckle and Modern Buckle (Edition)
+- **Hermès:** Attelage Single Tour, Attelage Single Tour (45 mm), Casaque Single Tour, Clou de Selle Single Tour, Hapi (Attelage) Double Tour, Médor, Single Tour (the second one), Sport Band, Tricot Single Tour, Twill Jump Attelage Single Tour
 
 ## Checking how it looks
 

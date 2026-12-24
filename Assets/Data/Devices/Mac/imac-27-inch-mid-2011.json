@@ -107,6 +107,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2011/05/03Apple-Announces-New-iMac-With-Next-Generation-Quad-Core-Processors-Graphics-Thunderbolt-I-O-Technology/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Differences between the Mid 2011 aluminium iMac models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/differences-between-imac-aluminum-mid-2011-thunderbolt-models.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -285,11 +297,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -532,6 +543,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 2852,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 7844,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 3.1 GHz Core i5: 8357.",
@@ -680,12 +695,12 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "The 21.5\" and 27\" models both have glossy 8-bit 16:9 LED-backlit TFT Active Matrix LCDs"
 						}
 					]
 				},
@@ -1009,17 +1024,119 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 58.6, "y": 406.5, "width": 7, "height": 7, "source": "apple-imac-mid-2011-guide", "estimated": true, "note": "Measured on the drawing of the back of the 27-inch iMac in Apple’s mid 2011 guide, scaled by the published width. The SD card slot is on the side, which the drawing does not show." },
-		{ "part": "audio-port", "face": "back", "x": 71.3, "y": 406.5, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 85.2, "y": 406.5, "width": 6, "height": 13, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 97.0, "y": 406.5, "width": 6, "height": 13, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 108.4, "y": 406.5, "width": 6, "height": 13, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 120.2, "y": 406.5, "width": 6, "height": 13, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 133.3, "y": 406.5, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 146.0, "y": 406.5, "width": 5, "height": 9, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 156.5, "y": 406.5, "width": 5, "height": 9, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 171.4, "y": 406.5, "width": 16, "height": 12, "source": "apple-imac-mid-2011-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 606.3, "y": 406.1, "width": 16, "height": 16, "source": "apple-imac-mid-2011-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 58.6,
+			"y": 406.5,
+			"width": 7,
+			"height": 7,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true,
+			"note": "Measured on the drawing of the back of the 27-inch iMac in Apple’s mid 2011 guide, scaled by the published width. The SD card slot is on the side, which the drawing does not show."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 71.3,
+			"y": 406.5,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 85.2,
+			"y": 406.5,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 97.0,
+			"y": 406.5,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 108.4,
+			"y": 406.5,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 120.2,
+			"y": 406.5,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 133.3,
+			"y": 406.5,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 146.0,
+			"y": 406.5,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 156.5,
+			"y": 406.5,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 171.4,
+			"y": 406.5,
+			"width": 16,
+			"height": 12,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 606.3,
+			"y": 406.1,
+			"width": 16,
+			"height": 16,
+			"source": "apple-imac-mid-2011-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

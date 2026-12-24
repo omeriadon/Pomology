@@ -36,6 +36,9 @@ struct NotificationsSettingsView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.navigationTitle("Notifications")
 		.toolbarTitleView("Notifications")
+		.revealsRows(on: .notifications) { row in
+			if case .eventReminder = row { expandsEventReminders = true }
+		}
 		.onChange(of: notifyLeadershipChanges) { sync() }
 		.onChange(of: eventOffsets) { sync() }
 		.onChange(of: pressReleaseOffsets) { sync() }
@@ -66,6 +69,7 @@ struct NotificationsSettingsView: View {
 			DisclosureGroup(isExpanded: $expandsEventReminders) {
 				ForEach(EventReminderOffset.allCases) { offset in
 					SettingsToggle(offset.title, isOn: eventOffsetBinding(offset))
+						.findable(.eventReminder(offset))
 				}
 			} label: {
 				HStack {
@@ -75,9 +79,11 @@ struct NotificationsSettingsView: View {
 						.foregroundStyle(.secondary)
 						.lineLimit(1)
 				}
+				.findable(.eventReminders)
 			}
 			#if os(iOS)
 				SettingsToggle(String(localized: "Live Activities"), isOn: $liveActivitiesEnabled)
+					.findable(.liveActivities)
 			#endif
 		} header: {
 			Text("Apple Events")
@@ -90,6 +96,7 @@ struct NotificationsSettingsView: View {
 		Section {
 			ForEach(ReleaseReminderOffset.allCases) { offset in
 				SettingsToggle(offset.title, isOn: pressReleaseOffsetBinding(offset))
+					.findable(.productRelease(offset))
 			}
 		} header: {
 			Text("Product Releases")
@@ -102,6 +109,7 @@ struct NotificationsSettingsView: View {
 		Section {
 			ForEach(ReleaseReminderOffset.allCases) { offset in
 				SettingsToggle(offset.title, isOn: availabilityOffsetBinding(offset))
+					.findable(.availability(offset))
 			}
 		} header: {
 			Text("Device Availability")
@@ -114,6 +122,7 @@ struct NotificationsSettingsView: View {
 		Section {
 			ForEach(BetaTimeline.Platform.allCases) { platform in
 				SettingsToggle(platform.rawValue, isOn: osPlatformBinding(platform))
+					.findable(.osPlatform(platform))
 			}
 			Picker("Notify For", selection: $osLevel) {
 				ForEach(OSNotificationLevel.allCases) { level in
@@ -121,6 +130,7 @@ struct NotificationsSettingsView: View {
 				}
 			}
 			.disabled(osPlatforms.isEmpty)
+			.findable(.osLevel)
 		} header: {
 			Text("OS Releases & Betas")
 		} footer: {
@@ -131,6 +141,7 @@ struct NotificationsSettingsView: View {
 	private var leadershipSection: some View {
 		Section {
 			SettingsToggle(String(localized: "Leadership Changes"), isOn: $notifyLeadershipChanges)
+				.findable(.leadershipChanges)
 		} header: {
 			Text("Apple Leadership")
 		} footer: {

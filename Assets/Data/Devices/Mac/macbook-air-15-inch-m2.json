@@ -131,6 +131,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/06/apple-introduces-the-15-inch-macbook-air/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Air 15\" (2023) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/products/macbook-air-15-2023-battery",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -334,6 +340,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 11613,
+			"computed": true
+		},
 		"geekbenchSingleCore": {
 			"value": 2598,
 			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
@@ -478,8 +488,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5762,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A2797"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "66.5 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "5762 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 66.5,
@@ -1113,12 +1136,70 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 170.2, "y": 112.4, "width": 326.2, "height": 211.1, "source": "apple-mba15-front-image", "estimated": true, "note": "Measured on Apple’s current images of the 15-inch MacBook Air, which has the same enclosure and ports." },
-		{ "part": "notch", "face": "front", "x": 170.2, "y": 9.0, "width": 33.4, "height": 4.4, "source": "apple-mba15-front-image", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 170.2, "y": 6.4, "width": 2.6, "height": 2.6, "source": "apple-mba15-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 33.3, "height": 17.6, "source": "apple-mba15-left-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 52.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 67.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 25.6, "height": 3.9, "source": "apple-mba15-right-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 170.2,
+			"y": 112.4,
+			"width": 326.2,
+			"height": 211.1,
+			"source": "apple-mba15-front-image",
+			"estimated": true,
+			"note": "Measured on Apple’s current images of the 15-inch MacBook Air, which has the same enclosure and ports."
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 170.2,
+			"y": 9.0,
+			"width": 33.4,
+			"height": 4.4,
+			"source": "apple-mba15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 170.2,
+			"y": 6.4,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mba15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 33.3,
+			"height": 17.6,
+			"source": "apple-mba15-left-image",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple’s side image, scaled by the closed height."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 52.0,
+			"height": 8.4,
+			"source": "apple-mba15-left-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 67.0,
+			"height": 8.4,
+			"source": "apple-mba15-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 25.6,
+			"height": 3.9,
+			"source": "apple-mba15-right-image",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple’s side image, scaled by the closed height."
+		}
 	]
 }

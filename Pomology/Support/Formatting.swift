@@ -17,6 +17,12 @@ nonisolated enum UnitSystem: String, CaseIterable, Identifiable, Defaults.Serial
 			default: (value, unit)
 		}
 	}
+
+	/// A measurement in these units, as the dimension drawings label it.
+	func text(_ value: Double, unit: String) -> String {
+		let (converted, displayUnit) = convert(value, from: unit)
+		return "\(converted.formatted(.number.precision(.fractionLength(0 ... 2))))\u{00A0}\(displayUnit)"
+	}
 }
 
 /// Turns raw values into text in SF Mono.
@@ -36,10 +42,29 @@ struct SpecFormatter {
 		Self.text(of: pieces(row))
 	}
 
-	/// Both at once, so the value is only formatted once.
-	func textAndPlain(_ row: SpecRow?) -> (text: Text, plain: String) {
-		let pieces = pieces(row)
-		return (Self.text(of: pieces), pieces.map(\.text).joined())
+	/// Short enough for a table: the smallest and largest of several sizes, or the first of several names.
+	func compact(_ row: SpecRow?) -> String {
+		guard let row, row.displayText == nil, var spec = row.spec else { return plain(row) }
+		func only(_ value: JSONValue) -> String {
+			spec.value = .array([value])
+			return plain(SpecRow(id: row.id, label: row.label, group: row.group, property: row.property, spec: spec, source: nil))
+		}
+		switch row.property.type {
+			case .numbers:
+				let numbers = row.value.numbers
+				guard numbers.count > 2, let low = numbers.min(), let high = numbers.max() else { return plain(row) }
+				return "\(only(.number(low)))–\(only(.number(high)))"
+			case .link, .links, .texts, .choices:
+				let names = row.value.strings
+				guard names.count > 1 else { return plain(row) }
+				let first = only(.string(names[0]))
+				// Only the chip row has several of what's one link, and the main chip comes first.
+				return row.property.type == .link ? first : "\(first) +\(names.count - 1)"
+			default:
+				// Device pages turn some refresh rates into yes or no. A table has room for the number.
+				guard row.property.key == "refreshRate", let rate = row.value.number else { return plain(row) }
+				return measurement(rate, unit: row.property.unit).map(\.text).joined()
+		}
 	}
 
 	private static func text(of pieces: [Piece]) -> Text {
@@ -156,7 +181,7 @@ extension SpecRow {
 		let result: ComparisonResult = if let left = lhs.rank, let right = rhs.rank {
 			left == right ? .orderedSame : (left < right ? .orderedAscending : .orderedDescending)
 		} else {
-			(lhs.value.string ?? "").localizedStandardCompare(rhs.value.string ?? "")
+			(lhs.value.strings.first ?? "").localizedStandardCompare(rhs.value.strings.first ?? "")
 		}
 		guard order == .reverse else { return result }
 		return switch result {

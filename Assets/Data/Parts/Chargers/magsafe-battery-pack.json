@@ -17,6 +17,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MagSafe%20Battery%20Pack.json",
 			"checked": "2026-12-23"
+		},
+		"weight": {
+			"title": "Teardown of Apple MagSafe Battery Pack",
+			"publisher": "ChargerLAB",
+			"url": "https://chargerlab.com/latest-teardown-of-apple-magsafe-battery-pack-for-iphone-12-series-2",
+			"checked": "2026-12-24"
+		},
+		"macrumors-discontinued": {
+			"title": "Apple Discontinues MagSafe Battery Pack and MagSafe Duo Charger",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2023/09/12/apple-discontinues-magsafe-battery-pack-and-duo/",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -30,6 +42,20 @@
 				}
 			]
 		},
+		"productDiscontinued": {
+			"value": "2023-09-12",
+			"note": "The date of the report, which gives the US date.",
+			"evidence": [
+				{
+					"source": "macrumors-discontinued",
+					"quote": "Tuesday September 12, 2023"
+				},
+				{
+					"source": "macrumors-discontinued",
+					"quote": "Apple today discontinued the MagSafe Battery Pack and MagSafe Duo Charger"
+				}
+			]
+		},
 		"productPrice": {
 			"value": {
 				"AUD": 139
@@ -38,6 +64,16 @@
 				{
 					"source": "whistleout",
 					"quote": "The MagSafe Battery Pack is available to order now for $139"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 113,
+			"note": "Measured by ChargerLAB; Apple gives no weight.",
+			"evidence": [
+				{
+					"source": "weight",
+					"quote": "The weight is about 113g"
 				}
 			]
 		},

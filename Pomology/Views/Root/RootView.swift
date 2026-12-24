@@ -86,18 +86,13 @@ private struct NavigationKeeper: View {
 			case .wallpapers: browser.reveal(.wallpapers)
 			case .environments: browser.reveal(.environments)
 			case .search: browser.reveal(.search)
-			case .more:
-				switch browser.detailSelection {
-					case .events?, .event(_)?: browser.reveal(.events)
-					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
-					case .glossary?, .glossaryTerm(_)?: browser.reveal(.glossary)
-					case .leadership?, .leader(_)?: browser.reveal(.leadership)
-					case .services?, .service(_)?: browser.reveal(.services)
-					case .wallpapers?: browser.reveal(.wallpapers)
-					case .environments?, .environment(_)?: browser.reveal(.environments)
-					case .utilities?, .utility(_)?: browser.reveal(.utilities)
-					default: if browser.tab != .about { browser.reveal(.settings) }
-				}
+			case .utilities: browser.reveal(.utilities)
+			case .settings: browser.reveal(.settings)
+			case .about: browser.reveal(.about)
+			#if DEBUG
+				// The debug screens have no tab.
+				case .debug: break
+			#endif
 		}
 	}
 
@@ -119,97 +114,29 @@ private struct NavigationKeeper: View {
 			case .collection:
 				destination = .collection(browser.collectionSection)
 			case .events:
-				#if os(macOS)
-					destination = .events
-				#else
-					destination = .more
-				#endif
+				destination = .events
 			case .betas:
-				#if os(macOS)
-					destination = .betas
-				#else
-					destination = .more
-				#endif
+				destination = .betas
 			case .glossary:
-				#if os(macOS)
-					destination = .glossary
-				#else
-					destination = .more
-				#endif
+				destination = .glossary
 			case .leadership:
-				#if os(macOS)
-					destination = .leadership
-				#else
-					destination = .more
-				#endif
+				destination = .leadership
 			case .services:
-				#if os(macOS)
-					destination = .services
-				#else
-					destination = .more
-				#endif
+				destination = .services
 			case .wallpapers:
-				#if os(macOS)
-					destination = .wallpapers
-				#else
-					destination = .more
-				#endif
+				destination = .wallpapers
 			case .environments:
-				#if os(macOS)
-					destination = .environments
-				#else
-					destination = .more
-				#endif
+				destination = .environments
 			case .settings, .about, .utilities:
 				#if os(macOS)
-					// The wide Mac window has no page for these: they're in the menu bar.
+					// The Mac has these in its menu bar and windows of their own, not in this one.
 					destination = .category(browser.category)
 				#else
-					destination = .more
+					destination = tab == .settings ? .settings : tab == .about ? .about : .utilities
 				#endif
 		}
 		if browser.sidebarSelection != destination { browser.sidebarSelection = destination }
 		if tab == .search, browser.detailSelection != .search { browser.detailSelection = .search }
-		// The Events tab opens its own page, not whichever one More had open.
-		if tab == .events, destination == .more {
-			switch browser.detailSelection {
-				case .events?, .event(_)?: break
-				default: browser.detailSelection = .events
-			}
-		}
-		// So does the Beta Timelines tab.
-		if tab == .betas, destination == .more {
-			switch browser.detailSelection {
-				case .betas?, .betaTimeline(_)?: break
-				default: browser.detailSelection = .betas
-			}
-		}
-		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
-		// is read as the place being revealed, and it's picked as the recent tab.
-		if tab == .settings || tab == .about || tab == .glossary || tab == .leadership || tab == .services || tab == .wallpapers || tab == .environments || tab == .utilities, destination == .more {
-			switch tab {
-				case .about: browser.detailSelection = .about
-				case .glossary: browser.detailSelection = .glossary
-				case .leadership:
-					switch browser.detailSelection {
-						case .leadership?, .leader(_)?: break
-						default: browser.detailSelection = .leadership
-					}
-				case .services:
-					switch browser.detailSelection {
-						case .services?, .service(_)?: break
-						default: browser.detailSelection = .services
-					}
-				case .wallpapers: browser.detailSelection = .wallpapers
-				case .environments:
-					switch browser.detailSelection {
-						case .environments?, .environment(_)?: break
-						default: browser.detailSelection = .environments
-					}
-				case .utilities: browser.detailSelection = .utilities
-				default: browser.detailSelection = .settings
-			}
-		}
 	}
 }
 

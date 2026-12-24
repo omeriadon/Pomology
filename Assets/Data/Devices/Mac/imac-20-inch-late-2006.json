@@ -101,6 +101,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2006/09/06Apple-iMac-Line-Now-Features-Intel-Core-2-Duo-Processors-In-Every-Model/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "iMac Intel 20\" EMC 2105 and 2118 CPU Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iMac+Intel+20-Inch+EMC+2105+and+2118+CPU+Fan+Replacement/1095",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Glossy displays of the aluminium iMac compared with the white iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -290,11 +302,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "iMac Intel 20\" EMC 2105 and 2118 CPU Fan Replacement"
 				}
 			]
 		},
@@ -550,6 +561,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 858,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 2863,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
@@ -637,12 +652,12 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "The white iMac's screen is matte, which cuts glare but isn't an antireflective coating on glass.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "the Aluminum models have displays with a \"glossy\" finish rather than a \"matte\" one"
 						}
 					]
 				},
@@ -851,16 +866,111 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 45, "y": 370, "width": 7, "height": 7, "source": "ifixit-imac-20-board", "estimated": true, "note": "Order from the back view in Apple’s guide. Places along the back were estimated from the port solder points on the logic board in iFixit’s teardown photos of the 20-inch white iMac, and the height from those photos and the case’s proportions. The power button’s place was taken from Apple’s drawing." },
-		{ "part": "audio-port", "face": "back", "x": 56, "y": 370, "width": 7, "height": 7, "label": "Audio in", "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 68.8, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 80.7, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 92.6, "y": 370, "width": 6, "height": 13, "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "port", "face": "back", "x": 104.5, "y": 370, "width": 8, "height": 12, "label": "FireWire 400", "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "port", "face": "back", "x": 116.8, "y": 370, "width": 8, "height": 12, "label": "FireWire 400", "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 134.2, "y": 370, "width": 16, "height": 12, "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "port", "face": "back", "x": 150, "y": 370, "width": 9, "height": 11, "label": "Mini-DVI", "source": "ifixit-imac-20-board", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 451, "y": 370, "width": 15, "height": 15, "source": "apple-imac-late-2006-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 45,
+			"y": 370,
+			"width": 7,
+			"height": 7,
+			"source": "ifixit-imac-20-board",
+			"estimated": true,
+			"note": "Order from the back view in Apple’s guide. Places along the back were estimated from the port solder points on the logic board in iFixit’s teardown photos of the 20-inch white iMac, and the height from those photos and the case’s proportions. The power button’s place was taken from Apple’s drawing."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 56,
+			"y": 370,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 68.8,
+			"y": 370,
+			"width": 6,
+			"height": 13,
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 80.7,
+			"y": 370,
+			"width": 6,
+			"height": 13,
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 92.6,
+			"y": 370,
+			"width": 6,
+			"height": 13,
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 104.5,
+			"y": 370,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 116.8,
+			"y": 370,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 134.2,
+			"y": 370,
+			"width": 16,
+			"height": 12,
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 150,
+			"y": 370,
+			"width": 9,
+			"height": 11,
+			"label": "Mini-DVI",
+			"source": "ifixit-imac-20-board",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 451,
+			"y": 370,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-late-2006-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

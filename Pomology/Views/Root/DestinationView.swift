@@ -16,6 +16,8 @@ struct DestinationView: View {
 				systemView(id)
 			case .settings:
 				SettingsView()
+			case let .settingsPage(screen):
+				settingsView(screen)
 			case .about:
 				AboutView()
 			case .events:
@@ -55,7 +57,18 @@ struct DestinationView: View {
 			#if DEBUG
 				case let .debug(screen):
 					DebugDestinationView(screen: screen)
+				case .debugList:
+					DebugListView()
 			#endif
+		}
+	}
+
+	@ViewBuilder private func settingsView(_ screen: SettingsScreen) -> some View {
+		switch screen {
+			case .general: SettingsView()
+			case .notifications: NotificationsSettingsView()
+			case .downloads: CatalogueDownloadsView()
+			case .lists: ListsSettingsView()
 		}
 	}
 

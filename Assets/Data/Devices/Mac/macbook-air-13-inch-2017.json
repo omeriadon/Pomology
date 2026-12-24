@@ -107,6 +107,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan-guide": {
+			"title": "MacBook Air 13\" Early 2017 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/MacBook+Air+13-Inch+Early+2017+Fan+Replacement/135931",
+			"checked": "2026-12-24"
+		},
+		"ifixit-battery-a1496": {
+			"title": "MacBook Air 13\" (Late 2010-2017) Replacement Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/products/macbook-air-13-late-2010-2017-replacement-battery",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown-2015": {
+			"title": "MacBook Air 13\" Early 2015 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Early+2015+Teardown/38266",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -278,11 +296,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan-guide",
+					"quote": "MacBook Air 13\" Early 2017 Fan Replacement"
 				}
 			]
 		},
@@ -295,6 +312,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 2566,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 842,
@@ -454,8 +475,17 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 7150,
+			"evidence": [
+				{
+					"source": "ifixit-battery-a1496",
+					"quote": "A1466 (EMC 3178 MacBookAir7,2) 1.8 GHz"
+				},
+				{
+					"source": "ifixit-teardown-2015",
+					"quote": "7.6 V, 54 Wh, 7150 mAh battery"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 54.0,
@@ -907,16 +937,93 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 162.5, "y": 104.92, "width": 286.47, "height": 179.04, "source": "apple-air-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 162.5, "y": 9.3, "width": 2.6, "height": 2.6, "source": "apple-air-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 21.6, "height": 16, "source": "apple-air-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "usb-a-port", "face": "left", "y": 41.3, "height": 12.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 59.4, "height": 4.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 77.9, "height": 1, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 96.5, "height": 1, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 17.4, "height": 8, "source": "apple-air-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "usb-a-port", "face": "right", "y": 32.5, "height": 12.5, "source": "apple-air-right-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 56.1, "height": 25, "source": "apple-air-right-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 162.5,
+			"y": 104.92,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-air-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 162.5,
+			"y": 9.3,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-air-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 21.6,
+			"height": 16,
+			"source": "apple-air-left-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 41.3,
+			"height": 12.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 59.4,
+			"height": 4.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 77.9,
+			"height": 1,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 96.5,
+			"height": 1,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 17.4,
+			"height": 8,
+			"source": "apple-air-right-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 32.5,
+			"height": 12.5,
+			"source": "apple-air-right-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 56.1,
+			"height": 25,
+			"source": "apple-air-right-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

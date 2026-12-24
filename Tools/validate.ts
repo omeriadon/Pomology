@@ -137,7 +137,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					if (!property.nullable) errors.push(`${at}: can't be unknown. Find the value, or mark "${key}" nullable in properties.json if Apple doesn't publish it for every device`);
 					continue;
 				}
-				checkEvidence(at, spec.evidence);
+				if (!!spec.computed !== !!property.computed) errors.push(`${at}: ${property.computed ? "is worked out by a tool, so mark it computed instead of giving evidence" : "isn't a computed property, so it needs evidence"}`);
+				checkEvidence(at, spec.evidence ?? []);
 				const problem = typeProblem(property, spec.value);
 				if (spec.byStorage) checkByStorage(at, key, spec, specs, byID.get(specs.chip?.value), errors);
 				if (problem) errors.push(`${at}: ${problem}`);
@@ -194,6 +195,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		// Operating systems have no specs, so checkSystems covers the rest of them.
 		if (f.kind === "system") {
 			checkIcon(path, f.icon, errors);
+			for (const feature of f.features ?? []) checkEvidence(`${path} feature ${feature.title}`, feature.evidence);
 			continue;
 		}
 
@@ -712,6 +714,9 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 			continue;
 		}
 		if (f.kind !== "event") continue;
+		if (f.watch?.youtubeUnofficial && ["youtube", "appleTV", "podcasts"].some((key) => f.watch[key])) {
+			fail("youtubeUnofficial is only for events Apple published no upload of");
+		}
 		const date = f.date.value;
 		if (!first || date < first) first = date;
 		for (const id of f.systems) if (byID.get(id)?.kind !== "system") fail(`no operating system called "${id}"`);

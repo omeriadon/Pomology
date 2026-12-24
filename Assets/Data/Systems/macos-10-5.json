@@ -41,7 +41,103 @@
 	"icon": {
 		"asset": "Systems/macos-10-5"
 	},
+	"features": [
+		{
+			"title": "Time Machine",
+			"description": "Automatically backs up files and system state so users can restore deleted items or earlier versions.",
+			"symbol": "clock.arrow.circlepath",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "Time Machine, an automated backup utility that allows the user to restore files that have been deleted or replaced by another version of a file."
+				}
+			]
+		},
+		{
+			"title": "Quick Look",
+			"description": "Previews documents, images and media instantly in Finder without opening another application.",
+			"symbol": "eye",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "Quick Look, a framework allowing documents to be viewed without opening them in an external application"
+				}
+			]
+		},
+		{
+			"title": "Spaces virtual desktops",
+			"description": "Creates up to 16 virtual desktops to organise apps and windows by task, integrated with Exposé.",
+			"symbol": "rectangle.3.group",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "Spaces, an implementation of virtual desktops (individually called \"Spaces\"), allows multiple desktops per user"
+				}
+			]
+		},
+		{
+			"title": "Boot Camp",
+			"description": "Includes the Boot Camp Assistant for installing Windows on a separate partition on Intel-based Macs.",
+			"symbol": "desktopcomputer",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "Boot Camp, a software assistant allowing for the installation of other operating systems, such as Windows XP (SP2 or later) or Windows Vista, on a separate partition (or separate internal drive) on Intel-based Macs."
+				}
+			]
+		},
+		{
+			"title": "Redesigned Finder with Cover Flow",
+			"description": "Updates Finder with a unified sidebar and Cover Flow visual browsing.",
+			"symbol": "folder",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "A redesigned Finder, with features similar to those seen in iTunes 7, including Cover Flow and a Source list-like sidebar."
+				}
+			]
+		},
+		{
+			"title": "3D Dock and Stacks",
+			"description": "Introduces a reflective 3D Dock and folder Stacks that expand as a fan, grid or list.",
+			"symbol": "dock.rectangle",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "comprises a redesigned 3-D Dock with a new grouping feature called Stacks"
+				}
+			]
+		},
+		{
+			"title": "Screen sharing and iChat Theater",
+			"description": "Adds screen sharing, real-time video backdrops and Quick Look file sharing to iChat.",
+			"symbol": "video",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "iChat also implements screen sharing, a feature previously available with Apple Remote Desktop."
+				}
+			]
+		},
+		{
+			"title": "Mail Notes, to-dos and RSS",
+			"description": "Expands Mail with built-in RSS feeds, Stationery templates, Notes and system-wide to-dos.",
+			"symbol": "envelope",
+			"evidence": [
+				{
+					"source": "leopard",
+					"quote": "Mail enhancements including the additions of RSS feeds, Stationery, Notes, and to-dos."
+				}
+			]
+		}
+	],
 	"sources": {
+		"leopard": {
+			"title": "Mac OS X Leopard",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Mac_OS_X_Leopard",
+			"checked": "2026-12-24"
+		},
 		"history": {
 			"title": "macOS version history",
 			"publisher": "Wikipedia",

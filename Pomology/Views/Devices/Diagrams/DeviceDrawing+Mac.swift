@@ -91,7 +91,8 @@ extension DeviceDrawing {
 		return path
 	}
 
-	private static func keys(_ art: inout DiagramArt, left: Double, top: Double, width: Double, height: Double, hasTouchBar: Bool) {
+	/// Six rows of keys, filling a rectangle. A keyboard with a numeric keypad has its arrows apart, so it gives its own bottom row.
+	static func keys(_ art: inout DiagramArt, left: Double, top: Double, width: Double, height: Double, hasTouchBar: Bool, bottomRow: [Double]? = nil) {
 		// Widths in key units, for each row.
 		let rows: [[Double]] = [
 			[1.5] + Array(repeating: 1, count: 13),
@@ -99,7 +100,7 @@ extension DeviceDrawing {
 			[1.5] + Array(repeating: 1, count: 13),
 			[1.75] + Array(repeating: 1, count: 11) + [1.75],
 			[2.25] + Array(repeating: 1, count: 10) + [2.25],
-			[1, 1, 1, 1.25, 5, 1.25, 1, 3],
+			bottomRow ?? [1, 1, 1, 1.25, 5, 1.25, 1, 3],
 		]
 		var path = Path()
 		let gap = max(1.6, 0.9 / art.scale)
@@ -114,7 +115,7 @@ extension DeviceDrawing {
 			}
 			var x = left
 			for (position, key) in row.enumerated() {
-				if index == 5, position == row.count - 1 {
+				if index == 5, position == row.count - 1, bottomRow == nil {
 					// Arrow keys: half-height up and down between left and right.
 					let third = key * unit / 3
 					let half = rowHeight / 2

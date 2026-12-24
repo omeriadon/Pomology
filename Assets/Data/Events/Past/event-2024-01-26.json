@@ -1,0 +1,51 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2024-01-26",
+	"title": "App Store changes in the EU",
+	"format": "release",
+	"date": {
+		"value": "2024-01-26",
+		"evidence": [
+			{
+				"source": "eu-changes",
+				"quote": "26 January 2024"
+			}
+		]
+	},
+	"summary": "Apple opened iOS to other app marketplaces, payment options and browser engines in the European Union.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Other app stores",
+			"description": "New ways to distribute and pay for iPhone apps in the EU.",
+			"symbol": "square.grid.2x2",
+			"evidence": [
+				{
+					"source": "eu-changes",
+					"quote": "new options for app distribution and payment processing"
+				}
+			]
+		},
+		{
+			"title": "Other browser engines",
+			"description": "Browsers no longer had to use Apple’s engine in the EU.",
+			"symbol": "safari",
+			"evidence": [
+				{
+					"source": "eu-changes",
+					"quote": "functionality for alternative browser engines"
+				}
+			]
+		}
+	],
+	"sources": {
+		"eu-changes": {
+			"title": "Apple announces changes to iOS, Safari and the App Store in the European Union",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/",
+			"checked": "2026-12-24"
+		}
+	}
+}

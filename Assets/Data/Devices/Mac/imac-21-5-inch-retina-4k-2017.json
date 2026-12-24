@@ -107,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
 			"checked": "2026-12-23"
+		},
+		"everymac-display": {
+			"title": "Aluminum 2012-2020 iMac Display, VESA Mount Details",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/imac-aluminum-tapered-edge-display-vesa-details.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -279,11 +285,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-specs",
+					"quote": "Fan assembly made with 26 percent bio‑based plastic"
 				}
 			]
 		},
@@ -516,6 +521,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 4342,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 9260,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 3.4 GHz Core i5: 10121.",
@@ -664,11 +673,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-display",
+							"quote": "Apple reports that the \"cover glass is fully laminated to the LCD and an anti-reflective coating is applied\" for all of these models, too."
 						}
 					]
 				},
@@ -1002,18 +1010,128 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Placed on Apple’s drawing of the back of the late 2015 21.5-inch iMac, which has the same body, scaled by the published width." },
-		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 167.0, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true, "note": "Thunderbolt 3 and Ethernet are placed by their spacing from the USB ports on Apple’s drawing of the 2017 4K 21.5-inch iMac. That drawing is not to scale across the body, so only the spacing is used." },
-		{ "part": "thunderbolt-port", "face": "back", "x": 177.5, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 192.7, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 69.9,
+			"y": 328.5,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true,
+			"note": "Placed on Apple’s drawing of the back of the late 2015 21.5-inch iMac, which has the same body, scaled by the published width."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 93.0,
+			"y": 328.5,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 117.0,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 129.7,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 142.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 155.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 167.0,
+			"y": 328.5,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true,
+			"note": "Thunderbolt 3 and Ethernet are placed by their spacing from the USB ports on Apple’s drawing of the 2017 4K 21.5-inch iMac. That drawing is not to scale across the body, so only the spacing is used."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 177.5,
+			"y": 328.5,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 192.7,
+			"y": 328.5,
+			"width": 15,
+			"height": 12,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 478.3,
+			"y": 329.2,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "display",
+			"face": "front",
+			"x": 264.0,
+			"y": 160.7,
+			"width": 476.1,
+			"height": 267.9,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 263.4,
+			"y": 11.1,
+			"width": 4,
+			"height": 4,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -17,6 +17,7 @@ struct AboutView: View {
 					Text("\(Text(version).foregroundStyle(.secondary)) \(Text("(\(build))").foregroundStyle(.tertiary))")
 						.monospaced()
 				}
+				.findable(.version)
 				Link(destination: PushConfig.privacyPolicyURL) {
 					HStack {
 						Text("Privacy Policy")
@@ -26,6 +27,7 @@ struct AboutView: View {
 							.foregroundStyle(.tertiary)
 					}
 				}
+				.findable(.privacyPolicy)
 			}
 
 			Section {
@@ -33,7 +35,7 @@ struct AboutView: View {
 					Text("Pomology isn't affiliated with or endorsed by Apple, Nike or Hermès.")
 					Text("Product specifications, announcements and leadership profiles from [Apple](https://www.apple.com/au/), [Apple Support](https://support.apple.com/en-au), [Apple Developer](https://developer.apple.com) and [Apple Regulatory Information](https://regulatoryinfo.apple.com).")
 					Text("Screen corner radii and logical display resolutions from [apple-device-screen-specs](https://github.com/aryansbtloe/apple-device-screen-specs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [ScreenCorners](https://github.com/kylebshr/ScreenCorners), [device_geometry](https://github.com/bcheidemann/flutter_device_geometry) and [iOS Resolution](https://www.ios-resolution.com), converted to millimetres.")
-					Text("CPU benchmark scores from [Geekbench](https://browser.geekbench.com) and [EveryMac](https://everymac.com/apple-benchmarks/), which averages Geekbench 2 to 6 results for each device.")
+					Text("CPU benchmark scores from [Geekbench](https://browser.geekbench.com) and [EveryMac](https://everymac.com/apple-benchmarks/), which averages Geekbench 2 to 6 results for each device. Pomology Score is Pomology's own estimate from those scores, and isn't affiliated with Geekbench.")
 					Text("Wikipedia excerpts and historical release dates are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
 					Text("Device identifiers, beta firmware timelines, historical pricing and archived materials from [AppleDB](https://appledb.dev), [The Apple Wiki](https://theapplewiki.com), [EveryMac](https://everymac.com), [ipsw.me](https://ipsw.me) and the [Internet Archive](https://web.archive.org).")
 					Text("Teardowns, component identifications and independent measurements from [iFixit](https://www.ifixit.com), [TechInsights](https://www.techinsights.com), [GSMArena](https://www.gsmarena.com), [WikiChip](https://en.wikichip.org), [FCC ID](https://fccid.io) and [ChargerLAB](https://www.chargerlab.com).")
@@ -43,7 +45,7 @@ struct AboutView: View {
 			}
 
 			Section("Sources") {
-				DisclosureGroup("All Cited Sources (\(Self.citedSources.count))", isExpanded: $showingAllSources) {
+				DisclosureGroup(isExpanded: $showingAllSources) {
 					ForEach(Self.citedSources) { source in
 						Link(destination: source.url) {
 							HStack {
@@ -55,6 +57,9 @@ struct AboutView: View {
 							}
 						}
 					}
+				} label: {
+					Text("All Cited Sources (\(Self.citedSources.count))")
+						.findable(.sources)
 				}
 			}
 
@@ -79,6 +84,9 @@ struct AboutView: View {
 			.padding(.top, 10)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
+		.revealsRows(on: nil) { row in
+			if row == .sources { showingAllSources = true }
+		}
 	}
 
 	private var build: String {

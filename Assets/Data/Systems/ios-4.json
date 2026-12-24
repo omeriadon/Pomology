@@ -27,12 +27,114 @@
 	"icon": {
 		"asset": "Systems/ios-4"
 	},
+	"features": [
+		{
+			"title": "Multitasking",
+			"description": "Switch quickly between apps and run background services like audio and VoIP; requires iPhone 3GS, iPhone 4 or third-generation iPod touch.",
+			"symbol": "rectangle.stack",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "offers users a new way to quickly move between apps, and provides developers seven new multitasking services to easily add multitasking features to their apps"
+				}
+			]
+		},
+		{
+			"title": "Home Screen folders",
+			"description": "Drag one app icon onto another to group apps into automatically named folders holding over 2,000 apps on a device.",
+			"symbol": "folder",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "Simply drag one app icon onto another, and a new folder is automatically created"
+				}
+			]
+		},
+		{
+			"title": "FaceTime video calling",
+			"description": "One-tap Wi-Fi video calls with front and rear camera switching, introduced with iPhone 4.",
+			"symbol": "video",
+			"evidence": [
+				{
+					"source": "iphone-4",
+					"quote": "FaceTime is as mobile as your phone, so you can see your loved ones and friends anywhere there is Wi-Fi"
+				}
+			]
+		},
+		{
+			"title": "Unified Mail inbox",
+			"description": "View messages from all email accounts in one inbox, organise replies into threads and open attachments in compatible apps.",
+			"symbol": "tray.2",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "its new Unified Inbox, allowing users to see messages from all their email accounts displayed together in a single inbox"
+				}
+			]
+		},
+		{
+			"title": "iBooks for iPhone",
+			"description": "Brings the iBooks reader, iBookstore and PDF viewing to iPhone, syncing bookmarks and reading progress with iPad.",
+			"symbol": "book",
+			"evidence": [
+				{
+					"source": "iphone-4",
+					"quote": "The iBooks app will sync your current place in a book, along with any bookmarks, highlights and notes you have created, between copies of the same book on your iPad, iPhone or iPod touch"
+				}
+			]
+		},
+		{
+			"title": "Game Center",
+			"description": "A social gaming network for matchmaking, achievements and leaderboards, arriving in a later iOS 4 update.",
+			"symbol": "gamecontroller",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "invite friends to play a game, start a multiplayer game through matchmaking and track achievements and compare high scores on a leader board"
+				}
+			]
+		},
+		{
+			"title": "Home Screen wallpapers",
+			"description": "Set supplied images or personal photos as the background behind app icons as well as on the Lock Screen.",
+			"symbol": "photo.artframe",
+			"evidence": [
+				{
+					"source": "iphone-4",
+					"quote": "users can now customize their lock and home screens with an array of supplied wallpapers or with any of the photos on their phone"
+				}
+			]
+		},
+		{
+			"title": "Data protection and MDM",
+			"description": "Encrypts mail and attachments using the device passcode and adds wireless Mobile Device Management for enterprises.",
+			"symbol": "lock.doc",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "The new Data Protection feature uses a user's passcode as an encryption key to protect mail messages and attachments stored on the iPhone"
+				}
+			]
+		}
+	],
 	"sources": {
 		"ios-history": {
 			"title": "iOS version history",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IOS_version_history",
 			"checked": "2026-12-17"
+		},
+		"announcement": {
+			"title": "Apple Previews iPhone OS 4",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/04/08Apple-Previews-iPhone-OS-4/",
+			"checked": "2026-12-24"
+		},
+		"iphone-4": {
+			"title": "Apple Presents iPhone 4",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/",
+			"checked": "2026-12-24"
 		}
 	}
 }
