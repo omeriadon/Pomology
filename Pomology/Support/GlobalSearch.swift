@@ -261,6 +261,17 @@ nonisolated enum GlobalSearch {
 		[Field(value: page.title, weight: 1.0)] + page.keywords.map { Field(value: $0, weight: 0.8) }
 	}
 
+	/// Whether a page is worth scoring. Typos are only forgiven in long words, as a short one is a letter away from too
+	/// many others, so that "band" would find "Prices and Dates".
+	private static func couldMatch(_ page: AppPage, _ plan: FuzzyTextSearch.PreparedQuery) -> Bool {
+		let words = ([page.title] + page.keywords)
+			.flatMap { $0.split { !$0.isLetter && !$0.isNumber } }
+			.map { $0.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) }
+		return plan.tokens.allSatisfy { token in
+			token.raw.count >= 6 || words.contains { $0.hasPrefix(token.folded) }
+		}
+	}
+
 	/// Streams progressive search snapshots off the main thread:
 	/// 1. Primary identity fields (names, titles, years, model numbers, build numbers, terms)
 	/// 2. Secondary specs, finishes, summaries, linked devices/systems, glossary definitions
@@ -301,6 +312,7 @@ nonisolated enum GlobalSearch {
 				let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
 				let rankedPages: [(page: AppPage, match: PageMatch, score: Double)] = trimmed.count < 2 ? [] : pages
 					.compactMap { page in
+						guard couldMatch(page, plan) else { return nil }
 						var progress = ItemProgress(tokenCount: tokenCount)
 						progress.absorb(fields: pageFields(page), plan: plan, buffers: &buffers)
 						return progress.finalScore.map { (page, PageMatch(page, query: trimmed), $0) }

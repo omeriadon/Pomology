@@ -64,7 +64,7 @@ final nonisolated class Catalogue: Sendable {
 	let leaders: [Leader]
 	/// Apple's subscriptions, by category and then their order in it.
 	let services: [Service]
-	/// Geekbench 6 scores by chip, and the highest score for each bar's scale.
+	/// Pomology Scores by chip, and the highest score for each bar's scale.
 	let performance: ChipPerformance
 	private let systemsByID: [String: OperatingSystem]
 	private let devicesByID: [String: Device]
@@ -489,8 +489,6 @@ final nonisolated class Catalogue: Sendable {
 			!SpecVisibility.isAlwaysHidden($0)
 				&& ($0.scope == .device || $0.scope == .screen)
 				&& $0.key != "accessories"
-				// Scores can't be compared across Geekbench versions, so only 6, which covers old and new devices alike.
-				&& (!$0.key.hasPrefix("geekbench") || ["geekbenchSingleCore", "geekbenchMultiCore"].contains($0.key))
 				&& $0.applies(to: category.rawValue)
 		}
 	}

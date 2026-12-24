@@ -1181,6 +1181,23 @@
 			"better": "higher"
 		},
 		{
+			"key": "pomologyScore",
+			"label": "Pomology Score",
+			"type": "number",
+			"scope": "device",
+			"section": "performance",
+			"level": "simple",
+			"categories": [
+				"iphone",
+				"ipad",
+				"mac"
+			],
+			"better": "higher",
+			"optional": true,
+			"computed": true,
+			"help": "Pomology's own CPU score, worked out from every Geekbench version a device has, so any iPhone, iPad or Mac can be compared with any other. Single-core and multi-core count equally, and the M1 MacBook Air is 10,000."
+		},
+		{
 			"key": "geekbenchSingleCore",
 			"label": "Geekbench 6 Single-Core",
 			"type": "number",

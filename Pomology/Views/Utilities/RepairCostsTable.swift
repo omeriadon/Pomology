@@ -128,23 +128,16 @@ struct RepairCostsTable: View {
 
 		var body: some View {
 			let costs = (try? JSONDecoder().decode(RepairPrices.self, from: Data(Self.sample.utf8)))?.costs ?? []
-			ScrollView {
-				VStack(alignment: .leading, spacing: 40) {
-					ForEach(ids, id: \.self) { id in
-						if let item = costs.first(where: { $0.id == id }) {
-							VStack(alignment: .leading, spacing: 14) {
-								Label("Repair Costs", systemImage: "wrench.and.screwdriver").font(.title2.bold())
-								RepairCostsTable(costs: item, region: region)
-							}
+			Form {
+				ForEach(ids, id: \.self) { id in
+					if let item = costs.first(where: { $0.id == id }) {
+						Section {
+							RepairCostsTable(costs: item, region: region)
 						}
 					}
 				}
-				.frame(maxWidth: 680, alignment: .leading)
-				.padding(.leading, 20)
-				.padding(.trailing, 50)
-				.frame(maxWidth: .infinity)
 			}
-			.fontDesign(.monospaced)
+			.formStyle(.grouped)
 		}
 
 		/// Records copied from `Data/Repairs`, because a sandboxed preview can't read the repo.

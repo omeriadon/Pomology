@@ -17,7 +17,6 @@ struct DeviceView: View {
 	@Namespace private var art
 	@SpecVisibilitySetting private var specVisibility
 	@Default(.units) private var units
-	@Default(.region) private var region
 	@State private var scroll = DevicePageScroll()
 	@State private var owningDevice: Device?
 	@State private var sharingDevice: Device?
@@ -131,6 +130,7 @@ struct DeviceView: View {
 		let hasDisplayVisual = DeviceDisplayDiagram(device: shown).hasItems
 		let hasConnectivityVisual = DeviceConnectivityFeatures(device: shown).hasItems
 		let hasSafetyVisual = DeviceSafetyFeatures(device: shown).hasItems
+		let hasSensorVisual = DeviceSensorFeatures(device: shown).hasItems
 		let hasPortsVisual = hasDedicatedPortsSection && !shown.portItems.isEmpty
 		let hasBatteryVisual = DeviceBatteryDiagram(device: shown).hasItems
 		for section in catalogue.sections where section.id != "overview" && section.id != "more" {
@@ -140,16 +140,18 @@ struct DeviceView: View {
 				case "display": hasDisplayVisual
 				case "connectivity": hasConnectivityVisual
 				case "safety": hasSafetyVisual
+				case "health": hasSensorVisual
 				case "ports": hasPortsVisual
 				case "battery": hasBatteryVisual
+				case "audio" where shown.category == "homepod":
+					DeviceConnectivityFeatures(homePod: shown, audioRows: allRows.filter { $0.property.section == "audio" }).hasItems
+				case let id where shown.category == "airpods" && DeviceConnectivityFeatures.airPodsSections.contains(id):
+					DeviceConnectivityFeatures(airPodsRows: allRows.filter { $0.property.section == id }).hasItems
 				default: false
 			}
 			if hasVisual || visibleRows.contains(where: { $0.property.section == section.id }) {
 				result.append(Section(id: section.id, title: section.title(for: [shown]), symbol: section.symbol))
 			}
-		}
-		if catalogue.repairs(for: shown.id, in: region) != nil {
-			result.append(Section(id: "repairs", title: String(localized: "Repair Costs"), symbol: "wrench.and.screwdriver"))
 		}
 		// Models can arrive in a download while the page is open.
 		_ = CatalogueStore.shared.state?.modelIndex
@@ -250,7 +252,6 @@ private struct DevicePageScrollView: View {
 
 private struct DevicePageSection: View {
 	@Environment(\.catalogue) private var catalogue
-	@Default(.region) private var region
 	let section: DeviceView.Section
 	let shown: Device
 
@@ -271,10 +272,6 @@ private struct DevicePageSection: View {
 						}
 					}
 					.labelReservedIconWidth(26)
-				}
-			case "repairs":
-				if let costs = catalogue.repairs(for: shown.id, in: region) {
-					titled { RepairCostsTable(costs: costs, region: region) }
 				}
 			case "wallpapers":
 				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))
@@ -304,7 +301,7 @@ private struct DevicePageSection: View {
 						if showsDiagramHere {
 							DeviceHardwareDiagram(device: shown)
 						}
-						let excluded = Set((hasDims ? ["height", "width", "depth", "heightClosed", "widthClosed", "depthClosed"] : [])
+						let excluded = Set((hasDims ? ["height", "width", "depth", "heightClosed", "widthClosed", "depthClosed", "weight"] : [])
 							+ (showsDiagramHere ? ["buttons", "controls"] : []))
 						SpecRows(rows: sectionRows.filter { !excluded.contains($0.property.key) })
 					}
@@ -369,6 +366,17 @@ private struct DevicePageSection: View {
 						SpecRows(rows: sectionRows)
 					}
 				}
+			case "health":
+				titled {
+					let features = DeviceSensorFeatures(device: shown)
+					let sectionRows = catalogue.rows(for: shown).filter {
+						$0.property.section == "health" && !features.shownKeys.contains($0.property.key)
+					}
+					VStack(alignment: .leading, spacing: 18) {
+						features
+						SpecRows(rows: sectionRows)
+					}
+				}
 			case "battery":
 				titled {
 					let diagram = DeviceBatteryDiagram(device: shown)
@@ -379,6 +387,19 @@ private struct DevicePageSection: View {
 						diagram
 						SpecRows(rows: sectionRows)
 					}
+				}
+			case "audio" where shown.category == "homepod":
+				titled {
+					let rows = catalogue.rows(for: shown).filter { $0.property.section == "audio" }
+					let features = DeviceConnectivityFeatures(homePod: shown, audioRows: rows)
+					VStack(alignment: .leading, spacing: 18) {
+						features
+						SpecRows(rows: rows.filter { !features.shownKeys.contains($0.property.key) })
+					}
+				}
+			case let id where shown.category == "airpods" && DeviceConnectivityFeatures.airPodsSections.contains(id):
+				titled {
+					AirPodsFeaturesSection(rows: catalogue.rows(for: shown).filter { $0.property.section == id })
 				}
 			case "ports":
 				titled {

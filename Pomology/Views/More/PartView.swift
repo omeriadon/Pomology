@@ -247,7 +247,6 @@ private struct LegacyPhotosView: View {
 /// What follows the top of the page: specs, then links to everything related.
 private struct PartDetailsSection: View {
 	@Environment(\.catalogue) private var catalogue
-	@Default(.region) private var region
 	@Default(.units) private var units
 	let part: Part
 
@@ -276,14 +275,6 @@ private struct PartDetailsSection: View {
 			}
 		}
 
-		if let costs = catalogue.repairs(for: part.id, in: region) {
-			VStack(alignment: .leading, spacing: 14) {
-				Text("Repair Costs")
-					.font(.title2.bold())
-					.accessibilityAddTraits(.isHeader)
-				RepairCostsTable(costs: costs, region: region)
-			}
-		}
 		if part.type == .chip {
 			ChipPerformanceSection(part: part)
 		}

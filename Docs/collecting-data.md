@@ -55,6 +55,10 @@ Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Sy
 - `cutout` says what the display gives up at the top. iPhones: `Square Display` (Home button below the display, no cutout), `Notch` (iPhone X to 12), `Smaller Notch` (iPhone 13 and later notched phones), `Dynamic Island`, `Smaller Dynamic Island` (iPhone 18 Pro), `Side Dynamic Island` (iPhone Duo's outer display) and `Under Display` (iPhone Duo's inner display). iPads: `Home Button` or `No Home Button`. Macs: `None`, `Notch` or `Dynamic Island`.
 - `threeDTouch` is the pressure-sensitive display on iPhone 6s to iPhone XS. iPhone XR and every iPhone since use Haptic Touch, a long press, so they're `false`.
 
+### Pomology Score
+
+`pomologyScore` is worked out from the Geekbench scores, never collected or typed in. After adding or changing any Geekbench score, run `python3 Tools/unify_geekbench.py --write`. It fits every device together, so other devices' scores can move a little too. It needs the device's `chip`, and is marked `computed` instead of having evidence.
+
 ## Cameras, sensors and Mac hardware
 
 These fields are filled in from Apple's tech specs page first.

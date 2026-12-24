@@ -1,11 +1,15 @@
 import SwiftUI
 
-/// Which Geekbench 6 measure a bar shows.
+/// Which measure a bar shows.
 enum ScoreKind {
+	/// Pomology Score.
+	case overall
+	/// Geekbench measures.
 	case single, multi
 
 	var title: String {
 		switch self {
+			case .overall: String(localized: "Pomology Score")
 			case .single: String(localized: "Single-Core")
 			case .multi: String(localized: "Multi-Core")
 		}
@@ -13,7 +17,7 @@ enum ScoreKind {
 
 	var tint: Color {
 		switch self {
-			case .single: .accentColor
+			case .overall, .single: .accentColor
 			case .multi: .indigo
 		}
 	}
@@ -42,35 +46,30 @@ struct BarFillShape: Shape {
 	}
 }
 
-/// A score as a labelled bar. Bars of the same kind share one scale across the catalogue, so they line up
-/// across chips, devices and screens.
+/// A Pomology Score as a bar. Bars share one scale across the catalogue, so they line up across chips, devices and screens.
 struct ScoreBar: View {
-	let kind: ScoreKind
+	@Environment(\.catalogue) private var catalogue
 	let value: Double
-	/// The highest score in the catalogue for this kind.
-	let maximum: Double
 	@State private var isShown = false
 
-	private var fraction: Double { maximum > 0 ? min(value / maximum, 1) : 0 }
+	private var fraction: Double {
+		let maximum = catalogue.performance.maxScore
+		return maximum > 0 ? min(value / maximum, 1) : 0
+	}
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 4) {
-			HStack(alignment: .firstTextBaseline) {
-				Text(kind.title).foregroundStyle(.secondary)
-				Spacer(minLength: 8)
-				Text(value.scoreText).fontWeight(.semibold).monospacedDigit()
-			}
-			.font(.caption)
+			Text(value.scoreText).font(.callout.weight(.semibold)).monospacedDigit()
 			Capsule()
 				.fill(.quaternary)
 				.frame(height: 8)
 				.overlay {
 					BarFillShape(fraction: isShown ? fraction : 0, minimumWidth: 8)
-						.fill(kind.tint.gradient)
+						.fill(ScoreKind.overall.tint.gradient)
 				}
 		}
 		.accessibilityElement(children: .ignore)
-		.accessibilityLabel("\(kind.title) \(value.scoreText)")
+		.accessibilityLabel("\(ScoreKind.overall.title) \(value.scoreText)")
 		.onAppear {
 			guard !isShown else { return }
 			withAnimation(.smooth(duration: 0.7)) { isShown = true }

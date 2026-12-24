@@ -134,8 +134,9 @@ extension AppPage {
 			let keywords = switch kind {
 				case .identify: String(localized: "model number, identifier")
 				case .colourBrowser: String(localized: "color, colors, colours, finishes")
-				case .benchmarks: String(localized: "Geekbench, scores")
+				case .benchmarks: String(localized: "Geekbench, Pomology Score, performance")
 				case .chargerCheck: String(localized: "charging, adapter")
+				case .repairCosts: String(localized: "repairs, AppleCare, battery replacement, screen replacement")
 				case .actualSize: String(localized: "true size, ruler")
 				default: ""
 			}

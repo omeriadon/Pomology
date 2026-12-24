@@ -27,6 +27,10 @@ struct DeviceConnectivityFeatures: View {
 
 	private static let dimmed = 0.22
 
+	init(groups: [[Feature]]) {
+		self.groups = groups
+	}
+
 	init(device: Device) {
 		groups = Self.deviceGroups(for: device)
 	}

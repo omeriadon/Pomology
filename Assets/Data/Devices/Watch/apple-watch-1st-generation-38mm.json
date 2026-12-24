@@ -278,7 +278,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 6.72, 0.02, 6.06, 0.1, 5.4, 0.24, 4.75, 0.45, 4.12, 0.76, 3.53, 1.12, 2.98, 1.52, 2.45, 1.95, 1.95, 2.43, 1.49, 2.94, 1.07, 3.51, 0.71, 4.12, 0.44, 4.75, 0.24, 5.4, 0.1, 6.06, 0.02, 6.72, 0.0],
+			"value": [
+				0.0,
+				6.72,
+				0.02,
+				6.06,
+				0.1,
+				5.4,
+				0.24,
+				4.75,
+				0.45,
+				4.12,
+				0.76,
+				3.53,
+				1.12,
+				2.98,
+				1.52,
+				2.45,
+				1.95,
+				1.95,
+				2.43,
+				1.49,
+				2.94,
+				1.07,
+				3.51,
+				0.71,
+				4.12,
+				0.44,
+				4.75,
+				0.24,
+				5.4,
+				0.1,
+				6.06,
+				0.02,
+				6.72,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -640,15 +675,15 @@
 		},
 		"gps": {
 			"value": "None",
-			"note": "Apple Watch Series 2 was the first with built-in GPS.",
+			"note": "Apple's tech specs list Wi-Fi and Bluetooth with no GPS; Apple Watch Series 2 was the first with built-in GPS.",
 			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi (802.11b/g/n 2.4GHz)"
+				},
 				{
 					"source": "apple-newsroom-2016",
 					"quote": "built-in GPS so users can now run without an iPhone"
-				},
-				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
 				}
 			]
 		},
@@ -1065,9 +1100,30 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "right", "y": 12.1, "height": 7.2, "source": "apple-guidelines-2020" },
-		{ "part": "side-button", "face": "right", "y": 25.09, "height": 11.19, "source": "apple-guidelines-2020" },
-		{ "part": "sensor-dome", "face": "back", "x": 16.65, "y": 19.3, "width": 23.56, "height": 23.56, "rise": 1.7, "source": "apple-guidelines-2020" }
+		{
+			"part": "digital-crown",
+			"face": "right",
+			"y": 12.1,
+			"height": 7.2,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 25.09,
+			"height": 11.19,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "sensor-dome",
+			"face": "back",
+			"x": 16.65,
+			"y": 19.3,
+			"width": 23.56,
+			"height": 23.56,
+			"rise": 1.7,
+			"source": "apple-guidelines-2020"
+		}
 	],
 	"finishes": [
 		{

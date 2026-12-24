@@ -295,6 +295,10 @@
 			"type": "object",
 			"properties": {
 				"value": {},
+				"computed": {
+					"description": "Worked out from the device's other specs, for properties marked computed. It takes the place of evidence.",
+					"const": true
+				},
 				"variant": {
 					"type": "string",
 					"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
@@ -374,8 +378,17 @@
 				}
 			},
 			"else": {
-				"required": [
-					"evidence"
+				"oneOf": [
+					{
+						"required": [
+							"evidence"
+						]
+					},
+					{
+						"required": [
+							"computed"
+						]
+					}
 				]
 			}
 		},

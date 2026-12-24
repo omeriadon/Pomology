@@ -198,13 +198,15 @@ private struct CompareContentView: View {
 		let matching = differencesOnly && devices.count > 1 ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { specVisibility.isVisible($0.property) }
 		let hiddenCount = all.filter {
-			$0.isDifferent && !specVisibility.isVisible($0.property)
+			$0.isDifferent && !specVisibility.isVisible($0.property) && !Benchmark.includes($0.property)
 		}.count
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let sectionTitles = Dictionary(uniqueKeysWithValues: catalogue.sections.map { ($0.id, $0.title) })
 		let compareSearch = browser.compareSearch(for: category)
 		let trimmedSearch = compareSearch.trimmingCharacters(in: .whitespacesAndNewlines)
-		let filtered = FuzzyTextSearch.filter(visible, query: trimmedSearch) { line in
+		// ComparePerformance shows the benchmarks, except in a search.
+		let listed = trimmedSearch.isEmpty ? visible.filter { !Benchmark.includes($0.property) } : visible
+		let filtered = FuzzyTextSearch.filter(listed, query: trimmedSearch) { line in
 			let values = line.rows.map { formatter.plain($0) }
 			return [line.label, sectionTitles[line.property.section] ?? ""] + values
 		}

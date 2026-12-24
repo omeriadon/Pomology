@@ -1,4 +1,4 @@
-"""Works out one score for every iPhone, iPad and Mac from all its Geekbench scores, 2 to 7.
+"""Works out the Pomology Score, one score for every iPhone, iPad and Mac from all its Geekbench scores, 2 to 7.
 
 No Geekbench version runs on every device, but the versions overlap: most devices have scores from several,
 so they form one connected web. This fits the whole web at once instead of chaining version to version:
@@ -11,6 +11,8 @@ so they form one connected web. This fits the whole web at once instead of chain
 - build corrects Geekbench 2, 3 and 4, which aren't the same test on every platform (32-bit code, and
   translated Intel code on Apple silicon Macs). 5, 6 and 7 are native everywhere, so they get no correction
   and are what ties the platforms together.
+  The 32-bit iPhones and iPads get their own Geekbench 2 correction, because its 32-bit code undersells 64-bit
+  chips. In every other version they share the other iPhones' correction, which keeps their level tied down.
 - noise is learned for each version, by how well a device's other scores predict it, so consistent versions
   count for more. Outliers are damped.
 
@@ -19,14 +21,19 @@ Where those facts contradict each other in a loop (A beats B, B beats C, C beats
 
 These are estimates worked out from sourced scores, not scores anyone published.
 
-Usage: python3 Tools/unify_geekbench.py [--check] [--json FILE]
+Usage: python3 Tools/unify_geekbench.py [--write | --verify] [--check]
+	--write  puts the scores in the device files. Run it after adding or changing any Geekbench score, as each one
+	         can move the others a little
+	--verify fails if the device files don't have the scores this works out
 	--check  hides scores and predicts them from the rest, to measure how far off the estimates are
 """
 import argparse
 import json
 import math
 import random
+import re
 import statistics
+import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -41,8 +48,10 @@ for _version in (3, 4, 5, 6, 7):
 	TESTS[_name + "SingleCore"] = (_version, "single")
 	TESTS[_name + "MultiCore"] = (_version, "multi")
 
+SCORE = "pomologyScore"
 SCALE_VERSION = 7
-PLATFORMS = ("intel", "ios", "silicon")
+PLATFORMS = ("intel", "ios", "ios32", "silicon")
+CHIPS_32_BIT = {"samsung-arm11", "samsung-cortex-a8", "a4", "a5", "a5x", "a6", "a6x"}
 NATIVE_VERSIONS = {5, 6, 7}
 # How much of each speed a test measures.
 LOADING = {"single": (1.0, 0.0), "multi": (0.0, 1.0), "both": (0.5, 0.5)}
@@ -58,7 +67,7 @@ MINIMUM_GAP = 1e-4  # Smallest log gap between two devices whose order is known.
 
 
 def load():
-	"""{device id: {"name", "platform", "scores": {test: log score}}}, for devices with any score."""
+	"""{device id: {"name", "platform", "chip", "scores": {test: log score}}}, for devices with any score."""
 	devices = {}
 	for path in sorted(DEVICES.glob("*/*.json")):
 		record = json.loads(path.read_text())
@@ -69,16 +78,21 @@ def load():
 		}
 		if not scores:
 			continue
+		specs = [record["specs"]] + [configuration["specs"] for configuration in record.get("configurations", [])]
+		chips = {spec["chip"]["value"] for spec in specs if spec.get("chip", {}).get("value")}
+		if not chips:
+			raise SystemExit(f"{record['id']} has no chip, so its platform isn't known")
 		if record["category"] != "mac":
-			platform = "ios"
+			platform = "ios32" if chips <= CHIPS_32_BIT else "ios"
 		else:
-			specs = [record["specs"]] + [configuration["specs"] for configuration in record.get("configurations", [])]
-			chips = {spec["chip"]["value"] for spec in specs if spec.get("chip", {}).get("value")}
-			if not chips:
-				raise SystemExit(f"{record['id']} has no chip, so its platform isn't known")
 			platform = "intel" if any(chip.startswith(("core-", "xeon-")) for chip in chips) else "silicon"
-		devices[record["id"]] = {"name": record["name"], "platform": platform, "scores": scores}
+		devices[record["id"]] = {"name": record["name"], "platform": platform, "chip": min(chips), "scores": scores}
 	return devices
+
+
+def build(version, platform):
+	"""Which build of a Geekbench version a platform ran, for the correction it gets."""
+	return "ios" if platform == "ios32" and version != 2 else platform
 
 
 def solve(matrix, vector):
@@ -117,7 +131,7 @@ class Model:
 		for test, members in by_test.items():
 			version, mode = TESTS[test]
 			# Intel is the baseline where it's present ("intel" sorts first), and each other platform gets a correction.
-			platforms = sorted({devices[device]["platform"] for device in members})
+			platforms = sorted({build(version, devices[device]["platform"]) for device in members})
 			corrected = [] if version in NATIVE_VERSIONS else platforms[1:]
 			self.tests[test] = {
 				"members": members, "loading": LOADING[mode], "version": version,
@@ -150,7 +164,7 @@ class Model:
 		"""A test's (constant, single slope, multi slope) on one platform, for predicting a log score."""
 		fitted = self.tests[test]
 		slope, (single, multi) = fitted["slope"], fitted["loading"]
-		return fitted["offset"] + fitted["build"].get(platform, 0.0), slope * single, slope * multi
+		return fitted["offset"] + fitted["build"].get(build(fitted["version"], platform), 0.0), slope * single, slope * multi
 
 	def fit_test(self, name):
 		"""Weighted straight line from speed to score, with a step for each corrected platform."""
@@ -170,8 +184,8 @@ class Model:
 				constant, single_slope, multi_slope = lines[platform]
 				weight = damped(value - constant - single_slope * single - multi_slope * multi, noise)
 				row = [(0, 1.0), (1, single_load * single + multi_load * multi)]
-				if platform in platforms:
-					row.append((2 + platforms.index(platform), 1.0))
+				if build(test["version"], platform) in platforms:
+					row.append((2 + platforms.index(build(test["version"], platform)), 1.0))
 				for i, left in row:
 					vector[i] += weight * left * value
 					for j, right in row:
@@ -229,8 +243,13 @@ class Model:
 
 def comparable(a, b):
 	"""The tests two devices share that are the same test on both."""
-	same = a["platform"] == b["platform"]
-	return [test for test in a["scores"] if test in b["scores"] and (same or TESTS[test][0] in NATIVE_VERSIONS)]
+	return [
+		test for test in a["scores"]
+		if test in b["scores"] and (
+			TESTS[test][0] in NATIVE_VERSIONS
+			or build(TESTS[test][0], a["platform"]) == build(TESTS[test][0], b["platform"])
+		)
+	]
 
 
 def known_order(devices):
@@ -363,10 +382,12 @@ def check(devices):
 	# Everything but one version hidden, which is how it is for devices that only ever ran one.
 	for kept in (2, 4, 6):
 		for platform in PLATFORMS:
-			members = [d for d, r in devices.items() if r["platform"] == platform and kept in versions(r) and len(versions(r)) > 2]
-			shuffled.shuffle(members)
+			members = [d for d, r in devices.items() if r["platform"] == platform and kept in versions(r) and len(versions(r)) > 1]
+			# Devices with the same chip are hidden together, so none is predicted from its twin.
+			chips = sorted({devices[device]["chip"] for device in members})
+			shuffled.shuffle(chips)
 			for fold in range(folds):
-				chosen = members[fold::folds]
+				chosen = [device for device in members if devices[device]["chip"] in chips[fold::folds]]
 				if chosen:
 					jobs.append({(d, t) for d in chosen for t in devices[d]["scores"] if TESTS[t][0] != kept})
 					labels.append((kept, platform))
@@ -388,18 +409,55 @@ def check(devices):
 		print(f"  Geekbench {kept} on {platform}: {error_summary(errors)}")
 
 
+def write(scores):
+	"""Puts the scores in the device files, before their Geekbench scores, leaving everything else as it is."""
+	changed = 0
+	for path in sorted(DEVICES.glob("*/*.json")):
+		text = path.read_text()
+		device = json.loads(text)["id"]
+		new = re.sub(rf'\t\t"{SCORE}": \{{\n.*?\n\t\t\}},\n', "", text, count=1, flags=re.DOTALL)
+		if device in scores:
+			entry = f'\t\t"{SCORE}": {{\n\t\t\t"value": {scores[device]},\n\t\t\t"computed": true\n\t\t}},\n'
+			new, count = re.subn(rf'^\t\t"({"|".join(TESTS)})"', lambda found: entry + found.group(), new, count=1, flags=re.MULTILINE)
+			if not count or json.loads(new)["specs"].get(SCORE, {}).get("value") != scores[device]:
+				raise SystemExit(f"{path}: couldn't place the score")
+		if new != text:
+			path.write_text(new)
+			changed += 1
+	print(f"Wrote {changed} files")
+
+
+def verify(scores):
+	"""Fails if any device file has a different score from the one worked out here."""
+	wrong = []
+	for path in sorted(DEVICES.glob("*/*.json")):
+		record = json.loads(path.read_text())
+		found = record.get("specs", {}).get(SCORE, {}).get("value")
+		if found != scores.get(record["id"]):
+			wrong.append(f"{record['id']}: has {found}, should be {scores.get(record['id'])}")
+	if wrong:
+		print("\n".join(wrong[:10]), f"{len(wrong)} Pomology Scores are out of date. Run python3 Tools/unify_geekbench.py --write", sep="\n", file=sys.stderr)
+		raise SystemExit(1)
+	print(f"{len(scores)} Pomology Scores are up to date")
+
+
 def main():
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--check", action="store_true", help="measure how far off the estimates are")
-	parser.add_argument("--json", type=Path, help="write the scores to this file")
+	action = parser.add_mutually_exclusive_group()
+	action.add_argument("--write", action="store_true", help="put the scores in the device files")
+	action.add_argument("--verify", action="store_true", help="fail if the device files are out of date")
 	arguments = parser.parse_args()
 
 	devices = load()
 	overall, model, kept, dropped = unify(devices)
 	scores = points(overall)
+	if arguments.verify:
+		verify(scores)
+		return
 	for device in sorted(scores, key=lambda device: (-scores[device], device)):
 		found = sorted(versions(devices[device]))
-		rough = "  rough: one version only" if len(found) == 1 else ""
+		rough = "  from one version only" if len(found) == 1 else ""
 		print(f"{scores[device]:>7,}  {device}{rough}")
 
 	ids = sorted(devices)
@@ -409,8 +467,8 @@ def main():
 	print(f"  {len(dropped)} contradict stronger pairs and can't all be kept")
 	print(f"  {sum(scores[a] == scores[b] for a, b in kept)} tie once rounded")
 	print(f"  {sum(scores[a] < scores[b] for a, b in kept)} the wrong way round")
-	if arguments.json:
-		arguments.json.write_text(json.dumps(scores, indent="\t", sort_keys=True) + "\n")
+	if arguments.write:
+		write(scores)
 	if arguments.check:
 		check(devices)
 

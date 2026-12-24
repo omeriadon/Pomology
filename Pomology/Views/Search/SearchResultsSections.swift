@@ -251,17 +251,19 @@ private struct SearchPartRow: View {
 		}
 
 		private func run() async {
+			NSLog("PAGEDUMP started")
 			text = "started"
 			try? await Task.sleep(for: .seconds(1))
 			let began = Date()
 			let catalogue = Catalogue.bundled
 			text = "catalogue " + String(Date().timeIntervalSince(began))
 			try? await Task.sleep(for: .seconds(1))
+			NSLog("PAGEDUMP catalogue loaded")
 			let pages: [AppPage] = AppPage.all(in: catalogue)
 			let queries: [String] = "settings,about,haptics,units,band fit,band,notifications,currency,my devices,iphone,iPhone 17,m4".components(separatedBy: ",")
 			var lines: [String] = ["devices " + String(catalogue.devices.count) + " pages " + String(pages.count)]
 			text = lines.joined()
-			for query in queries {
+			for query in queries + ["bandfit", "setings", "priv"] {
 				var last = SearchResults()
 				let start = Date()
 				for await snapshot in GlobalSearch.stream(query: query, in: catalogue, pages: pages, limit: 20) {
@@ -269,6 +271,7 @@ private struct SearchPartRow: View {
 					text = lines.joined(separator: "\n\n") + "\n\n" + line(query, last) + " @" + String(Date().timeIntervalSince(start))
 				}
 				lines.append(line(query, last))
+				NSLog("PAGEDUMP %@ seconds=%f", line(query, last), Date().timeIntervalSince(start))
 				text = lines.joined(separator: "\n\n")
 			}
 		}

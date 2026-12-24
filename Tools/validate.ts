@@ -137,7 +137,8 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 					if (!property.nullable) errors.push(`${at}: can't be unknown. Find the value, or mark "${key}" nullable in properties.json if Apple doesn't publish it for every device`);
 					continue;
 				}
-				checkEvidence(at, spec.evidence);
+				if (!!spec.computed !== !!property.computed) errors.push(`${at}: ${property.computed ? "is worked out by a tool, so mark it computed instead of giving evidence" : "isn't a computed property, so it needs evidence"}`);
+				checkEvidence(at, spec.evidence ?? []);
 				const problem = typeProblem(property, spec.value);
 				if (spec.byStorage) checkByStorage(at, key, spec, specs, byID.get(specs.chip?.value), errors);
 				if (problem) errors.push(`${at}: ${problem}`);

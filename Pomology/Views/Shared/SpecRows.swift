@@ -13,6 +13,8 @@ struct SpecRows: View {
 	var fallsBackWhenAllHidden = false
 	/// Shows every row, including dates and advanced specs, on a page that says everything in its rows.
 	var showsEverything = false
+	/// Off where the page has already named the group above.
+	var showsGroupNames = true
 
 	private var shownRows: [SpecRow] {
 		if showsEverything { return rows }
@@ -33,19 +35,19 @@ struct SpecRows: View {
 			VStack(alignment: .leading, spacing: 18) {
 				ForEach(groups, id: \.self) { group in
 					VStack(alignment: .leading, spacing: 0) {
-						if let group {
+						if showsGroupNames, let group {
 							Text(group).font(.headline).padding(.bottom, 4)
 						}
 						let everyRow = shown.filter { $0.group == group }
 						let linksMemory = everyRow.contains { $0.spec?.byStorage != nil }
 						// The memory row already gives the storage sizes when the two are linked.
 						let groupRows = linksMemory ? everyRow.filter { !MemoryStorageRow.absorbedKeys.contains($0.property.key) } : everyRow
-						// Geekbench scores share one place, where the first of them would be.
-						let benchmarks = groupRows.filter { GeekbenchRows.includes($0) }
-						let listedRows = groupRows.filter { !GeekbenchRows.includes($0) || $0.id == benchmarks.first?.id }
+						// Benchmark scores share one place, where the first of them would be. It has every version, even when advanced specs are hidden.
+						let firstBenchmark = groupRows.first { Benchmark.includes($0.property) }
+						let listedRows = groupRows.filter { !Benchmark.includes($0.property) || $0.id == firstBenchmark?.id }
 						ForEach(listedRows) { row in
-							if GeekbenchRows.includes(row) {
-								GeekbenchRows(rows: benchmarks, units: units)
+							if Benchmark.includes(row.property) {
+								BenchmarkRows(rows: rows.filter { $0.group == group && Benchmark.includes($0.property) }, units: units)
 							} else if let sizes = row.spec?.byStorage {
 								MemoryStorageRow(row: row, groups: sizes)
 							} else {
