@@ -168,7 +168,7 @@ private struct LensTitle: View {
 			Group {
 				switch camera.lensSymbol {
 					case let .system(name): Image(systemName: name)
-					case let .custom(name): Image(name)
+					case let .custom(name): Image(custom: name)
 					case .systemPair: EmptyView()
 				}
 			}

@@ -10,7 +10,10 @@ for file in files where file.pathExtension == "json" {
 	for match in text.matches(of: #/"symbol": "([^"]+)"/#) {
 		let name = String(match.1)
 		// Our own symbols live in the asset catalogue.
-		let isOurs = FileManager.default.fileExists(atPath: "Special/Bundled.xcassets/Symbols/\(name).symbolset")
+		// The withheld ones have a stand-in in BrandSymbol.swift.
+		let isOurs = ["Special", "Withheld"].contains {
+			FileManager.default.fileExists(atPath: "\($0)/Bundled.xcassets/Symbols/\(name).symbolset")
+		}
 		if !isOurs, NSImage(systemSymbolName: name, accessibilityDescription: nil) == nil {
 			print("\(file.lastPathComponent): no symbol called \"\(name)\"")
 			missing += 1

@@ -227,7 +227,7 @@ private struct CollectionBandRow: View {
 			isOwned: !isOwnedSection && saved.isOwned(band),
 			isBookmarked: isOwnedSection && saved.isBookmarked(band)
 		) { _ in
-			BandPhoto(asset: band.image)
+			BandPhoto(asset: band.image, colour: band.colour)
 		}
 		Group {
 			if selectable {

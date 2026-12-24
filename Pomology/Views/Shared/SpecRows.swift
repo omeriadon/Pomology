@@ -99,10 +99,10 @@ struct SpecRowView: View {
 				Label { Text(row.label) } icon: { Image("magsafe.charger").imageScale(.small) }
 					.foregroundStyle(.secondary)
 			case "bluetooth", "airtagBluetooth":
-				Label { Text(row.label) } icon: { Image("bluetooth").imageScale(.small) }
+				Label { Text(row.label) } icon: { Image(custom: "bluetooth").imageScale(.small) }
 					.foregroundStyle(.secondary)
 			case "airtagNFC":
-				Label { Text(row.label) } icon: { Image("nfc.app").imageScale(.small) }
+				Label { Text(row.label) } icon: { Image(custom: "nfc.app").imageScale(.small) }
 					.foregroundStyle(.secondary)
 			default:
 				Text(row.label).foregroundStyle(.secondary)

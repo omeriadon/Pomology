@@ -17,7 +17,7 @@ struct MoreView: View {
 				}
 			#endif
 			Section {
-				Label("Apple Events", image: AppTab.eventsSymbol)
+				Label { Text("Apple Events") } icon: { Image(custom: AppTab.eventsSymbol) }
 					.pickable(Route.events)
 				Label("Beta Timelines", systemImage: AppTab.betasSymbol)
 					.pickable(Route.betas)
@@ -27,10 +27,14 @@ struct MoreView: View {
 					.pickable(Route.leadership)
 				Label("Services", systemImage: AppTab.servicesSymbol)
 					.pickable(Route.services)
-				Label("Wallpapers", systemImage: "photo.on.rectangle.angled")
-					.pickable(Route.wallpapers)
-				Label("Environments", systemImage: AppTab.environmentsSymbol)
-					.pickable(Route.environments)
+				if AppTab.wallpapers.isOffered {
+					Label("Wallpapers", systemImage: "photo.on.rectangle.angled")
+						.pickable(Route.wallpapers)
+				}
+				if AppTab.environments.isOffered {
+					Label("Environments", systemImage: AppTab.environmentsSymbol)
+						.pickable(Route.environments)
+				}
 				Label("Utilities", systemImage: "wrench.and.screwdriver")
 					.pickable(Route.utilities)
 			}

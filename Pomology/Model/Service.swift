@@ -125,9 +125,9 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 
 		let id: String
 		let label: String
-		let symbol: String?
+		var symbol: String?
 		/// The asset name of a real icon, shown instead of the symbol.
-		let icon: String?
+		var icon: String?
 		let detail: String?
 		let values: [String: Value]
 		let note: String?
@@ -147,7 +147,7 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 		let id: String
 		let title: String
 		let symbol: String?
-		let features: [Feature]
+		var features: [Feature]
 	}
 
 	/// What differs in the United States for the whole service.
@@ -157,9 +157,9 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 
 	let id: String
 	let name: String
-	let symbol: String?
+	var symbol: String?
 	/// The asset name of its real icon, shown instead of the symbol.
-	let icon: String?
+	var icon: String?
 	let category: Category
 	let order: Int
 	let tagline: String
@@ -171,7 +171,7 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 	let notes: [String]?
 	let us: Differences?
 	let plans: [Plan]
-	let groups: [Group]
+	var groups: [Group]
 	let pricesChecked: String
 	let sources: [String: Source]
 

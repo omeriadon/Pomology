@@ -1,0 +1,49 @@
+# Deletes the files in the R2 bucket that the current manifest doesn't use, such as photos that were
+# published before they were withheld. Only ever started by hand, and it only lists them unless `delete` is ticked.
+# Run Publish data first, so the manifest is the one without them. See Docs/withheld-content.md.
+name: Prune data
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Delete the unused files (otherwise they're only listed)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  # Never at the same time as a publish.
+  group: publish-data
+  cancel-in-progress: false
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      BUCKET: ${{ vars.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Tools
+            Special
+      - name: List the unused files
+        run: |
+          aws s3api list-objects-v2 --bucket "$BUCKET" --endpoint-url "$ENDPOINT" \
+            --query 'Contents[].[Key]' --output text > "$RUNNER_TEMP/all.txt"
+          python3 Tools/prune_remote.py "${{ vars.R2_PUBLIC_URL }}" "$RUNNER_TEMP/all.txt" > "$RUNNER_TEMP/unused.txt"
+          head -50 "$RUNNER_TEMP/unused.txt"
+      - name: Delete them
+        if: inputs.delete
+        run: |
+          split -l 1000 "$RUNNER_TEMP/unused.txt" "$RUNNER_TEMP/batch."
+          for batch in "$RUNNER_TEMP"/batch.*; do
+            [ -s "$batch" ] || continue
+            jq -Rn '{Objects: [inputs | select(length > 0) | {Key: .}], Quiet: true}' "$batch" > "$RUNNER_TEMP/delete.json"
+            aws s3api delete-objects --bucket "$BUCKET" --endpoint-url "$ENDPOINT" --delete "file://$RUNNER_TEMP/delete.json"
+          done

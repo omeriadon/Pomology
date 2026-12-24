@@ -32,19 +32,19 @@ nonisolated struct CatalogueContents {
 			do {
 				switch try result.get() {
 					case let .properties(list): self.list = list
-					case let .device(device): devices.append(device)
-					case let .part(part): parts[part.id] = part
-					case let .system(system): systems.append(system)
-					case let .event(event): events.append(event)
-					case let .confirmedEvent(event): confirmedEvents.append(event)
+					case let .device(device): devices.append(device.cleared)
+					case let .part(part): if let part = part.cleared { parts[part.id] = part }
+					case let .system(system): systems.append(system.cleared)
+					case let .event(event): events.append(event.cleared)
+					case let .confirmedEvent(event): confirmedEvents.append(event.cleared)
 					case let .upcomingEvent(event): upcomingEvents.append(event)
 					case let .betaTimeline(timeline): betaTimelines.append(timeline)
 					case let .glossary(page): glossary.append(page)
 					case let .wordOfTheDay(list): wordOfTheDay = list
-					case let .wallpaperCollection(collection): wallpaperCollections.append(collection)
-					case let .environmentCollection(collection): environments += collection.environments
+					case let .wallpaperCollection(collection): if Cleared.section(.wallpapers) { wallpaperCollections.append(collection) }
+					case let .environmentCollection(collection): if Cleared.section(.environments) { environments += collection.environments }
 					case let .leadership(roster): leadership.append(roster)
-					case let .service(service): services.append(service)
+					case let .service(service): services.append(service.cleared)
 					case let .repairPrices(prices): repairs.append(prices)
 					case .other: unknown.append(file)
 				}

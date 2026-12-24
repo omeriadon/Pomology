@@ -143,6 +143,8 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 
 	init?(identifier: String) {
 		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .leadership, .services, .wallpapers, .environments, .utilities, .search].first(where: { $0.identifier == identifier }) {
+			if simple == .wallpapers, !Cleared.section(.wallpapers) { return nil }
+			if simple == .environments, !Cleared.section(.environments) { return nil }
 			self = simple
 			return
 		}

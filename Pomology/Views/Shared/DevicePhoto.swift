@@ -16,6 +16,8 @@ struct DevicePhoto: View {
 			}
 		} else {
 			DeviceArt(device: device)
+				// A symbol standing in for a photo would be huge at full size.
+				.padding(device.imageAsset == nil ? 60 : 0)
 		}
 	}
 

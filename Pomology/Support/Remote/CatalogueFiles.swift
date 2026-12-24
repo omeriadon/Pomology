@@ -185,7 +185,8 @@ nonisolated enum CatalogueFiles {
 			else {
 				return .empty
 			}
-			let images = Dictionary(decoded.images.map { ($0.asset, $0) }) { first, _ in first }
+			// A photo that isn't cleared isn't listed, so it's never downloaded, and a copy already here is never shown.
+			let images = Dictionary(decoded.images.filter { Cleared.photo($0.asset) }.map { ($0.asset, $0) }) { first, _ in first }
 			let index = ImageIndex(commit: decoded.commit, images: images)
 			cachedIndex = (modified, index)
 			return index
@@ -254,7 +255,7 @@ nonisolated enum CatalogueFiles {
 			else {
 				return .empty
 			}
-			let models = Dictionary(decoded.models.map { ($0.asset, $0) }) { first, _ in first }
+			let models = Dictionary(decoded.models.filter { Cleared.model($0.asset) }.map { ($0.asset, $0) }) { first, _ in first }
 			let index = ModelIndex(commit: decoded.commit, models: models)
 			cachedModelIndex = (modified, index)
 			return index

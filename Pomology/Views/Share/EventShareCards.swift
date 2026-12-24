@@ -66,7 +66,7 @@ private struct EventShareIcon: View {
 				.clipShape(.circle)
 				.overlay(Circle().strokeBorder(Color.secondary.opacity(0.18), lineWidth: 1))
 		} else {
-			ShareCardPicture(artwork: nil, fallback: Image(AppTab.eventsSymbol), fallbackPadding: 55)
+			ShareCardPicture(artwork: nil, fallback: Image(custom: AppTab.eventsSymbol), fallbackPadding: 55)
 		}
 	}
 }

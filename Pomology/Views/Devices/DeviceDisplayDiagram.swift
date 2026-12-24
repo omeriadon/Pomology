@@ -240,7 +240,7 @@ struct DeviceDisplayDiagram: View {
 	@ViewBuilder private func image(_ symbol: HardwareSymbol) -> some View {
 		switch symbol {
 			case let .system(name): Image(systemName: name)
-			case let .custom(name): Image(name)
+			case let .custom(name): Image(custom: name)
 			case let .systemPair(first, second):
 				HStack(spacing: 2) {
 					Image(systemName: first)

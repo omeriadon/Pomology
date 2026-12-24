@@ -264,7 +264,7 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 	/// Present when this device is one variant of a multi-variant product (such as sizes or chip tiers).
 	let variantGroup: VariantGroup?
 	/// One photo for each finish.
-	let images: [DeviceImage]?
+	var images: [DeviceImage]?
 	let sources: [String: Source]
 	let whatChanged: [Change]
 	let notes: String?
@@ -526,7 +526,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 				case .thermal: "thermometer.medium"
 				case .pencil: "applepencil"
 				case .keyboard: "keyboard"
-				case .band: "applewatch"
+				case .band: "applewatch.side.right"
 				case .accessory: "puzzlepiece"
 				case .airtag: "airtag"
 				case .display: "display"
@@ -553,9 +553,9 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let finishes: [Finish]?
 	/// A photo of the part, for each colour it comes in. An Apple Pencil or accessory with one colour has a single photo with no finish.
 	/// A legacy machine can have several, such as its front and back.
-	let images: [DeviceImage]?
+	var images: [DeviceImage]?
 	/// Bands only: every colour on the Bandbreite chart.
-	let chart: BandChart?
+	var chart: BandChart?
 
 	var imageAsset: String? { images?.first?.asset }
 	/// When it went on sale, for the parts that are sold on their own.

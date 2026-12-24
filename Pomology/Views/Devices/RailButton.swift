@@ -21,7 +21,7 @@ struct RailButton: View, Equatable {
 		} label: {
 			Group {
 				if section.isCustomSymbol {
-					Image(section.symbol)
+					Image(custom: section.symbol)
 				} else {
 					Image(systemName: section.symbol)
 				}

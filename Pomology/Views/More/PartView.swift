@@ -5,12 +5,12 @@ struct PartView: View {
 	let part: Part
 
 	var body: some View {
-		if let chart = part.chart {
-			PartBandFamilyScroll(part: part, chart: chart)
+		if part.type == .band {
+			PartBandFamilyScroll(part: part)
 		} else {
 			PartDetailScroll(part: part)
 				.toolbar {
-					if part.isSavable, part.type != .band {
+					if part.isSavable {
 						ToolbarItemGroup(placement: .primaryAction) {
 							OwnActions(item: part)
 							BookmarkButton(item: part)
@@ -27,12 +27,11 @@ struct PartView: View {
 /// Band families are their own design: a heading, then a grid of photos in a wider column.
 private struct PartBandFamilyScroll: View {
 	let part: Part
-	let chart: BandChart
 
 	var body: some View {
 		ScrollView {
 			VStack(alignment: .leading, spacing: 30) {
-				BandFamilyView(part: part, chart: chart)
+				BandFamilyView(part: part)
 					.id(part.id)
 				PartDetailsSection(part: part)
 			}
@@ -80,9 +79,14 @@ private struct PartDetailScroll: View {
 			}
 			.padding(.bottom, 20)
 		}
-		.detailHeaderScroll()
+		.detailHeaderScroll(isWhite: part.hasWhiteHeader)
 		.returnsToTop(for: part.id)
 	}
+}
+
+private extension Part {
+	/// White is what photos are shot on and chips are drawn on, so a symbol doesn't get it.
+	var hasWhiteHeader: Bool { imageAsset != nil || Part.Kind.chipKinds.contains(type) }
 }
 
 private struct PartHeaderView: View {
@@ -90,7 +94,7 @@ private struct PartHeaderView: View {
 	let part: Part
 
 	var body: some View {
-		DetailHeader(title: part.name, finishes: part.finishes?.map(\.name) ?? []) {
+		DetailHeader(isWhite: part.hasWhiteHeader, title: part.name, finishes: part.finishes?.map(\.name) ?? []) {
 			if Part.Kind.chipKinds.contains(part.type) {
 				ChipArtwork(name: part.name, height: 150)
 			} else {
@@ -217,7 +221,7 @@ private struct PartDetailsSection: View {
 			PartLinkList(title: "Used In", links: usedInLinks(for: usedEntries))
 		}
 		// A band family has no header link, so it lists what it replaced here.
-		if part.chart != nil, let previous {
+		if part.type == .band, let previous {
 			PartLinkList(title: "Replaced", links: [(previous.name, .part(previous.id))])
 		}
 		let successors = catalogue.parts.values.filter { $0.predecessor == part.id }.sorted { $0.name < $1.name }

@@ -76,6 +76,7 @@ nonisolated enum DeepLink: Equatable {
 			case let ("leadership", id?): self = .leader(id)
 			case ("services", nil): self = .services
 			case let ("services", id?): self = .service(id)
+			case ("wallpapers", _) where !Cleared.section(.wallpapers), ("environments", _) where !Cleared.section(.environments): return nil
 			case ("wallpapers", _): self = .wallpapers
 			case ("environments", nil): self = .environments
 			case let ("environments", id?): self = .environment(id)

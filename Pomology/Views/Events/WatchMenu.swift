@@ -13,7 +13,7 @@ struct WatchMenu: View {
 				Link(destination: url) { Label("Apple TV", systemImage: "appletv.fill") }
 			}
 			if let url = watch.podcasts {
-				Link(destination: url) { Label("Apple Podcasts", image: "apple.podcasts") }
+				Link(destination: url) { Label { Text("Apple Podcasts") } icon: { Image(custom: "apple.podcasts") } }
 			}
 		} label: {
 			Label("Watch", systemImage: "play.fill")

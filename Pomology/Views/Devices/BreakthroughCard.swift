@@ -37,7 +37,7 @@ struct BreakthroughCard: View {
 
 #Preview {
 	VStack(spacing: 14) {
-		BreakthroughCard(change: Change(symbol: "apple.logo", text: "First Mac with Apple silicon", breakthrough: true))
+		BreakthroughCard(change: Change(symbol: "cpu", text: "First Mac with Apple silicon", breakthrough: true))
 		BreakthroughCard(change: Change(symbol: "ipad", text: "First iPad without a Home button, with Face ID and an edge-to-edge display", breakthrough: true))
 	}
 	.padding()

@@ -47,7 +47,7 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 
 - Use a symbol where it helps, not on every label.
 - Adon's own symbols (names ending in `.svg`) come from `~/Documents/`. `AGENTS.md` says how to import them. If no symbol fits, ask instead of using a loose match.
-- Use the real product, app or system artwork when there is some, not a stand-in symbol.
+- Use the real product, app or system artwork when there is some and we have the right to use it (`Docs/withheld-content.md`). Otherwise use a plain system symbol.
 
 ## Pages
 

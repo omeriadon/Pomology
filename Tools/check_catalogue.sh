@@ -25,5 +25,7 @@ swiftc -parse-as-library -o "$build/check-catalogue" \
 	Pomology/Model/LifecycleStatus.swift \
 	Pomology/Model/CatalogueRecord.swift \
 	Pomology/Model/CatalogueContents.swift \
+	Pomology/Model/ClearedContents.swift \
+	Pomology/Support/Remote/Cleared.swift \
 	Tools/check_catalogue.swift
 "$build/check-catalogue"

@@ -83,7 +83,7 @@ struct ChipDiagramDrawing {
 		var size = box.height * 0.56
 		let unlimited = CGSize(width: 10000, height: 10000)
 		func text(_ size: CGFloat) -> GraphicsContext.ResolvedText {
-			context.resolve(Text("\(Image(systemName: "apple.logo"))\u{2009}\(title)").font(.system(size: size, weight: .semibold, design: .monospaced)).tracking(size * -0.03))
+			context.resolve((BrandSymbol.showsAppleLogo ? Text("\(Image(systemName: "apple.logo"))\u{2009}\(title)") : Text(verbatim: title)).font(.system(size: size, weight: .semibold, design: .monospaced)).tracking(size * -0.03))
 		}
 		var name = text(size)
 		let width = name.measure(in: unlimited).width

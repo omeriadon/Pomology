@@ -47,7 +47,7 @@ struct ListsSettingsSection: View {
 			}
 			if let band = previewBand {
 				CatalogueRow(title: band.name, detail: band.part.name) { _ in
-					BandPhoto(asset: band.image)
+					BandPhoto(asset: band.image, colour: band.colour)
 				}
 				.animation(reduceMotion ? nil : .smooth(duration: 0.2), value: listImageSize)
 			}

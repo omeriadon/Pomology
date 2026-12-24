@@ -6,9 +6,9 @@ struct SystemView: View {
 	@Default(.combineVariants) private var combineVariants
 	let system: OperatingSystem
 
-	/// An icon with a dark version is drawn for both appearances, so it doesn't get the white.
+	/// An icon with a dark version is drawn for both appearances, so it doesn't get the white. Nor does the drawn one that stands in for an icon.
 	private var isWhite: Bool {
-		system.icon.darkVariant != true
+		system.icon.asset != nil && system.icon.darkVariant != true
 	}
 
 	var body: some View {

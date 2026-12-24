@@ -335,6 +335,8 @@ These apply to iPhones and iPads. They're optional for now, because the iPhone f
 
 ## Images
 
+Photos stay hidden until `Special/Cleared.json` lists them. See [Withheld content](withheld-content.md).
+
 Each device can have `images`, one copy of Apple's product photo for each finish in the app. They aren't specs, so they have no evidence.
 
 Apple Pencils, keyboards and Magic accessories have `images` too. **Every one of them needs a photo**, and the validator fails when one is missing.

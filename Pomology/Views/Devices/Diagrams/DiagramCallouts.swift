@@ -433,7 +433,7 @@ struct DiagramCalloutLabel: View {
 						case let .system(name):
 							Image(systemName: name)
 						case let .custom(name):
-							Image(name)
+							Image(custom: name)
 						case let .systemPair(first, second):
 							Image(systemName: first)
 							Image(systemName: second)

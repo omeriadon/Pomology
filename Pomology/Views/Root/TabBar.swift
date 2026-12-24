@@ -70,7 +70,7 @@ extension AppTab {
 		if case let .accessory(kind) = self {
 			kind.icon
 		} else if self == .events {
-			Image(Self.eventsSymbol)
+			Image(custom: Self.eventsSymbol)
 		} else {
 			Image(systemName: symbol(in: catalogue))
 		}
@@ -79,16 +79,8 @@ extension AppTab {
 	#if os(iOS)
 		/// The picture for a bar item.
 		@MainActor func barImage(in catalogue: Catalogue) -> UIImage? {
-			if case let .accessory(kind) = self, kind == .band {
-				guard let picture = UIImage(named: Part.Kind.bandPicture) else { return nil }
-				// The band picture is much taller than a tab bar icon, so it's drawn at icon height.
-				let height: CGFloat = 25
-				let size = CGSize(width: picture.size.width * height / picture.size.height, height: height)
-				return UIGraphicsImageRenderer(size: size).image { _ in
-					picture.draw(in: CGRect(origin: .zero, size: size))
-				}.withRenderingMode(.alwaysTemplate)
-			}
 			let name = symbol(in: catalogue)
+			if let standIn = BrandSymbol.standIns[name] { return UIImage(systemName: standIn) }
 			// Our own symbols come from the asset catalogue.
 			return self == .events || self == .accessory(.legacy) ? UIImage(named: name) : UIImage(systemName: name)
 		}
@@ -112,6 +104,15 @@ struct TabSection: Identifiable {
 
 @MainActor
 extension AppTab {
+	/// Pages that are only pictures are offered once those pictures are cleared.
+	var isOffered: Bool {
+		switch self {
+			case .wallpapers: Cleared.section(.wallpapers)
+			case .environments: Cleared.section(.environments)
+			default: true
+		}
+	}
+
 	static func sections(in catalogue: Catalogue) -> [TabSection] {
 		[
 			TabSection(title: "Devices", tabs: [.devices]),
@@ -119,7 +120,7 @@ extension AppTab {
 			TabSection(title: "Chips", tabs: [.chips]),
 			TabSection(title: "Accessories", tabs: Part.Kind.visibleAccessoryKinds(in: catalogue).map(AppTab.accessory)),
 			TabSection(title: "Collection", tabs: [.collection]),
-			TabSection(title: "More", tabs: [.events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .utilities]),
+			TabSection(title: "More", tabs: [.events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .utilities].filter(\.isOffered)),
 			// Settings and About sit in a section of their own, with no title.
 			TabSection(title: "", tabs: [.settings, .about]),
 		]

@@ -3,17 +3,18 @@ import SwiftUI
 /// One band family's page: its heading, then a card for every colour.
 struct BandFamilyView: View {
 	let part: Part
-	let chart: BandChart
 
 	var body: some View {
 		let bands = part.bands
 		let cardBands = bands.compactMap { band in band.card.map { (band: band, card: $0) } }
 		let store = bands.filter { $0.card == nil }
 		VStack(alignment: .leading, spacing: 30) {
-			BandFamilyHeader(name: part.name, chart: chart)
-			BandFamilyGrid(items: cardBands)
+			BandFamilyHeader(part: part)
+			if !cardBands.isEmpty {
+				BandFamilyGrid(items: cardBands)
+			}
 			if !store.isEmpty {
-				BandStoreSection(bands: store)
+				BandStoreSection(title: part.chart == nil ? "Colours" : "Also From Apple's Store", bands: store)
 			}
 		}
 		.toolbar {
@@ -25,34 +26,33 @@ struct BandFamilyView: View {
 }
 
 private struct BandFamilyHeader: View {
-	let name: String
-	let chart: BandChart
+	let part: Part
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 12) {
 			HStack(spacing: 10) {
-				MakerLogo(maker: chart.maker, height: 20)
-				if let wordmark = chart.wordmark {
+				MakerLogo(maker: part.bandMaker, height: 20)
+				if let wordmark = part.chart?.wordmark {
 					Text(wordmark).font(.subheadline.weight(.medium))
 				}
 			}
-			Text(name)
+			Text(part.name)
 				.font(.largeTitle.bold())
 				.accessibilityAddTraits(.isHeader)
-			if let section = chart.section {
+			if let section = part.chart?.section {
 				Text(section)
 					.font(.subheadline)
 					.foregroundStyle(.secondary)
 			}
-			Text(chart.description)
+			Text(part.chart?.description ?? part.summary)
 				.lineSpacing(4)
 				.textSelection(.enabled)
-			ForEach(chart.notes, id: \.self) { note in
+			ForEach(part.chart?.notes ?? [], id: \.self) { note in
 				Text(note)
 					.foregroundStyle(.secondary)
 					.textSelection(.enabled)
 			}
-			if let sizes = chart.caseSizes {
+			if let sizes = part.bandSizes {
 				Label(sizeText(sizes), systemImage: "applewatch")
 					.font(.subheadline.monospaced())
 					.foregroundStyle(.secondary)
@@ -82,11 +82,12 @@ private struct BandFamilyGrid: View {
 }
 
 private struct BandStoreSection: View {
+	let title: LocalizedStringKey
 	let bands: [Band]
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 14) {
-			Text("Also From Apple's Store")
+			Text(title)
 				.font(.title2.bold())
 				.accessibilityAddTraits(.isHeader)
 			BandGridFade { columns in
@@ -94,7 +95,7 @@ private struct BandStoreSection: View {
 					ForEach(bands) { band in
 						RouteLink(route: band.route) {
 							VStack(spacing: 6) {
-								BandPhoto(asset: band.image)
+								BandPhoto(asset: band.image, colour: band.colour)
 									.aspectRatio(1, contentMode: .fit)
 									.overlay(alignment: .topTrailing) {
 										BandMarks(band: band)

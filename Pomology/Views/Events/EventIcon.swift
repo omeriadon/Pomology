@@ -39,7 +39,7 @@ struct EventIcon: View {
 	}
 
 	private var fallback: some View {
-		Image(AppTab.eventsSymbol)
+		Image(custom: AppTab.eventsSymbol)
 			.font(.system(size: size * 0.62))
 			.foregroundStyle(.primary)
 	}

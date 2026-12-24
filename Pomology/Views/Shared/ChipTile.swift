@@ -88,7 +88,7 @@ struct ChipTile: View {
 		let tierCap: CGFloat = isBadge ? 0.17 : small ? 0.15 : 0.10
 		let capRatio: CGFloat = 0.705
 		var nameSize = height * nameCap / capRatio
-		let showsLogo = chip.style == .apple && !isLong && !isBadge
+		let showsLogo = BrandSymbol.showsAppleLogo && chip.style == .apple && !isLong && !isBadge
 
 		func measured(_ size: CGFloat) -> (name: GraphicsContext.ResolvedText, logo: GraphicsContext.ResolvedText?, nameWidth: CGFloat, logoWidth: CGFloat, gap: CGFloat) {
 			let unlimited = CGSize(width: 10000, height: 10000)

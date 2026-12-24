@@ -105,7 +105,7 @@ struct DeviceBatteryDiagram: View {
 		let text = Text(arrow.title)
 		let label = switch arrow.symbol {
 			case let .system(name): Text("\(Image(systemName: name)) \(text)")
-			case let .custom(name): Text("\(Image(name)) \(text)")
+			case let .custom(name): Text("\(Image(custom: name)) \(text)")
 			case let .systemPair(first, second): Text("\(Image(systemName: first))\(Image(systemName: second)) \(text)")
 			case nil: text
 		}

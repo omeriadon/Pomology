@@ -176,7 +176,7 @@ struct HardwareSymbolList: View {
 				Image(systemName: name)
 					.imageScale(.small)
 			case let .custom(name):
-				Image(name)
+				Image(custom: name)
 					.imageScale(.small)
 			case let .systemPair(first, second):
 				HStack(spacing: 2) {

@@ -31,12 +31,11 @@ struct AboutView: View {
 			Section {
 				VStack(alignment: .leading, spacing: 17) {
 					Text("Pomology isn't affiliated with or endorsed by Apple, Nike or Hermès.")
-					Text("Product specifications, announcements, leadership profiles, photos, operating system icons and 3D models from [Apple](https://www.apple.com/au/), [Apple Support](https://support.apple.com/en-au), [Apple Developer](https://developer.apple.com) and [Apple Regulatory Information](https://regulatoryinfo.apple.com).")
-					Text("Band data and images from [Bandbreite by Filip Chudzinski](https://bandbreite.watch).")
+					Text("Product specifications, announcements and leadership profiles from [Apple](https://www.apple.com/au/), [Apple Support](https://support.apple.com/en-au), [Apple Developer](https://developer.apple.com) and [Apple Regulatory Information](https://regulatoryinfo.apple.com).")
 					Text("Screen corner radii and logical display resolutions from [apple-device-screen-specs](https://github.com/aryansbtloe/apple-device-screen-specs) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [ScreenCorners](https://github.com/kylebshr/ScreenCorners), [device_geometry](https://github.com/bcheidemann/flutter_device_geometry) and [iOS Resolution](https://www.ios-resolution.com), converted to millimetres.")
 					Text("CPU benchmark scores from [Geekbench](https://browser.geekbench.com) and [EveryMac](https://everymac.com/apple-benchmarks/), which averages Geekbench 2 to 6 results for each device.")
 					Text("Wikipedia excerpts and historical release dates are used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).")
-					Text("Device identifiers, beta firmware timelines, historical pricing and archived materials from [AppleDB](https://appledb.dev), [The Apple Wiki](https://theapplewiki.com), [EveryMac](https://everymac.com), [ipsw.me](https://ipsw.me), [Apple Invite Archive](https://appleinvitearchive.com), [512 Pixels](https://512pixels.net/projects/default-mac-wallpapers-in-5k/) and the [Internet Archive](https://web.archive.org).")
+					Text("Device identifiers, beta firmware timelines, historical pricing and archived materials from [AppleDB](https://appledb.dev), [The Apple Wiki](https://theapplewiki.com), [EveryMac](https://everymac.com), [ipsw.me](https://ipsw.me) and the [Internet Archive](https://web.archive.org).")
 					Text("Teardowns, component identifications and independent measurements from [iFixit](https://www.ifixit.com), [TechInsights](https://www.techinsights.com), [GSMArena](https://www.gsmarena.com), [WikiChip](https://en.wikichip.org), [FCC ID](https://fccid.io) and [ChargerLAB](https://www.chargerlab.com).")
 				}
 				.fontDesign(nil)
@@ -62,8 +61,8 @@ struct AboutView: View {
 			Section {
 				VStack(alignment: .leading, spacing: 17) {
 					Text("Apple, Apple Watch, iPad, iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions.")
-					Text("The Nike name and Swoosh design are trademarks of Nike, Inc. © 2026 Nike, Inc. All rights reserved.")
-					Text("The Hermès name and logo are trademarks of Hermès International. © Hermès 2026. All rights reserved.")
+					Text("Nike is a trademark of Nike, Inc.")
+					Text("Hermès is a trademark of Hermès International.")
 				}
 				.fontDesign(nil)
 				.font(.system(.callout, design: .serif))
@@ -108,7 +107,6 @@ private extension AboutView {
 	}
 
 	static let citedSources: [CitedSource] = [
-		CitedSource("512 Pixels", "https://512pixels.net/projects/default-mac-wallpapers-in-5k/"),
 		CitedSource("9to5Mac", "https://9to5mac.com"),
 		CitedSource("Alex Reviews Tech", "https://alexreviewstech.com"),
 		CitedSource("All this", "https://leancrew.com/all-this/"),
@@ -116,7 +114,6 @@ private extension AboutView {
 		CitedSource("APH Networks", "https://aphnetworks.com"),
 		CitedSource("Apple", "https://www.apple.com/au/"),
 		CitedSource("Apple Developer", "https://developer.apple.com"),
-		CitedSource("Apple Invite Archive", "https://appleinvitearchive.com"),
 		CitedSource("Apple Regulatory Information", "https://regulatoryinfo.apple.com"),
 		CitedSource("Apple Sunset", "https://applesunset.com"),
 		CitedSource("Apple Support", "https://support.apple.com/en-au"),
@@ -124,7 +121,6 @@ private extension AboutView {
 		CitedSource("apple-device-screen-specs", "https://github.com/aryansbtloe/apple-device-screen-specs"),
 		CitedSource("AppleInsider", "https://appleinsider.com"),
 		CitedSource("Appleosophy", "https://appleosophy.com"),
-		CitedSource("Bandbreite (Filip Chudzinski)", "https://bandbreite.watch"),
 		CitedSource("Boss Hunting", "https://bosshunting.com.au"),
 		CitedSource("Canstar Blue", "https://canstarblue.com.au"),
 		CitedSource("CDM", "https://cdm.link"),

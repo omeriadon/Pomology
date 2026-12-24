@@ -24,7 +24,7 @@ struct PartRows: View {
 		ForEach(parts) { part in
 			let route = Route.part(part.id)
 			let row = Group {
-				if part.chart != nil {
+				if part.type == .band {
 					PartFamilyRow(part: part)
 				} else {
 					CatalogueRow(

@@ -220,6 +220,8 @@ extension DeviceDrawing {
 		var art = DiagramArt(width: width, height: depth, scale: scale)
 		let isTV = device.category == "appletv"
 		art.body(art.cornered(0, 0, width, depth, profile: isTV ? nil : DeviceOutline(device)?.profile, radius: width * (device.id == "apple-tv-1st-generation" ? 0.15 : 0.23)))
+		// The "tv" beside it is part of the same logo.
+		guard BrandSymbol.showsAppleLogo else { return art }
 		if isTV, !["apple-tv-4k-3rd-generation", "apple-tv-4k-4th-generation"].contains(device.id) {
 			// The logo and "tv" side by side. Since the third Apple TV 4K it's only the logo.
 			let unit = width / 100
@@ -242,6 +244,7 @@ extension DeviceDrawing {
 
 	/// The Apple logo, centred on a point. The symbol is a little taller than it is wide.
 	static func appleLogo(_ art: inout DiagramArt, middle: Double, y: Double, width: Double, opacity: Double) {
+		guard BrandSymbol.showsAppleLogo else { return }
 		let height = width * 1.2
 		art.symbol("apple.logo", in: art.rect(middle - width / 2, y - height / 2, width, height), opacity: opacity)
 	}

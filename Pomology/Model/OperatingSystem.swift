@@ -69,7 +69,7 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 	/// The date it was announced, in Australia.
 	let introduced: Spec
 	let released: Spec
-	let icon: Icon
+	var icon: Icon
 	let sources: [String: Source]
 
 	var title: String {

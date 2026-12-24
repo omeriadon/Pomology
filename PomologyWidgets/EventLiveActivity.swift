@@ -59,7 +59,7 @@
 							.frame(width: 8, height: 8)
 							.padding(.leading, 4)
 					} else {
-						Image(systemName: "applelogo")
+						Image(systemName: "calendar")
 							.font(.caption)
 							.foregroundStyle(.tint)
 					}
@@ -84,7 +84,7 @@
 							.fill(.red)
 							.frame(width: 8, height: 8)
 					} else {
-						Image(systemName: "applelogo")
+						Image(systemName: "calendar")
 							.font(.caption2)
 							.foregroundStyle(.tint)
 					}

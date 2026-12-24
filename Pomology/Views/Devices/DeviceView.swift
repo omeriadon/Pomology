@@ -215,7 +215,7 @@ private struct DevicePageScrollView: View {
 				.padding(.bottom)
 			}
 			.scrollPosition(id: Binding { scroll.section } set: { scroll.section = $0 }, anchor: .top)
-			.detailHeaderScroll()
+			.detailHeaderScroll(isWhite: shown.imageAsset != nil)
 			.overlay(alignment: .trailing) {
 				DevicePageRail(scroll: scroll, page: shown.id, sections: sections) { id in
 					// Scrolls even when the section is already current but partly scrolled past.
@@ -433,10 +433,13 @@ private struct DevicePageHeader: View {
 	var body: some View {
 		VStack(spacing: 20) {
 			let hasChoice = shown.finishes.count > 1
+			// The white is what photos are shot on, so a symbol doesn't get it.
+			let isWhite = shown.imageAsset != nil
 			DetailHeader(
+				isWhite: isWhite,
 				hasRail: true,
 				title: shown.name,
-				bottomChanged: { [scroll] in scroll.whiteBottom = $0 },
+				bottomChanged: { [scroll] in scroll.whiteBottom = isWhite ? $0 : -50 },
 				showcaseTapped: hasChoice ? { picksFinish.toggle() } : nil
 			) {
 				FinishPhoto(device: shown, finish: finish)

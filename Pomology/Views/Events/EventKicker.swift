@@ -48,7 +48,7 @@ struct EventKicker: View {
 		} else if format == .release {
 			Image(systemName: "newspaper").imageScale(.small)
 		} else {
-			Image(AppTab.eventsSymbol)
+			Image(custom: AppTab.eventsSymbol)
 		}
 	}
 }

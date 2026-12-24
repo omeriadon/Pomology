@@ -44,7 +44,7 @@ extension Image {
 		if isSystem {
 			self.init(systemName: name)
 		} else {
-			self.init(name)
+			self.init(custom: name)
 		}
 	}
 }

@@ -142,7 +142,7 @@ struct LeaderView: View {
 			}
 			.padding(.bottom, 24)
 		}
-		.detailHeaderScroll(isWhite: true)
+		.detailHeaderScroll(isWhite: Cleared.photo(leader.portrait))
 		.returnsToTop(for: leader.id)
 		.shareCardToolbar(.leader(leader.id), title: leader.name, artwork: .asset(leader.portrait)) {
 			LeaderShareCard(leader: leader)
@@ -154,7 +154,7 @@ private struct LeaderHeader: View {
 	let leader: Leader
 
 	var body: some View {
-		DetailHeader(isWhite: true, bottomPadding: 0, title: leader.name) {
+		DetailHeader(isWhite: Cleared.photo(leader.portrait), bottomPadding: 0, title: leader.name) {
 			CatalogueImage(asset: leader.portrait, quality: .large, contentMode: .fit) {
 				Image(systemName: "person.fill")
 					.font(.system(size: 110))

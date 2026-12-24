@@ -158,7 +158,7 @@ import WidgetKit
 	var collections: [RemoteCatalogue.Collection] {
 		guard let manifest else { return [] }
 		let required = CatalogueSync.requiredIDs(in: manifest)
-		return manifest.collections.filter { !required.contains($0.id) }
+		return manifest.collections.filter { !required.contains($0.id) && Cleared.collection($0.id) }
 	}
 
 	/// The grouped rows shown in Downloads and the first-launch chooser.

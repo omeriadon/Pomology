@@ -7,7 +7,7 @@ struct BandDetail: View {
 	var body: some View {
 		ScrollView {
 			VStack(spacing: 18) {
-				BandPhoto(asset: band.image)
+				BandPhoto(asset: band.image, colour: band.colour)
 					.aspectRatio(1, contentMode: .fit)
 					.frame(maxWidth: 288)
 				if let page = card?.page, !page.gallery.isEmpty {

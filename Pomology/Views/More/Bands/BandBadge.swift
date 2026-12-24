@@ -51,13 +51,13 @@ struct BandBadge: Identifiable {
 	static func badges(for band: ChartBand) -> [BandBadge] {
 		var result: [BandBadge] = []
 		if band.carbonNeutral == true {
-			result.append(BandBadge(id: "carbon-neutral", symbol: "leaf.fill", label: "Carbon neutral", asset: "Bands/Badges/carbon-neutral"))
+			result.append(BandBadge(id: "carbon-neutral", symbol: "leaf.fill", label: "Carbon neutral"))
 		}
 		if let award = band.award {
 			result.append(BandBadge(id: "award", symbol: "rosette", label: award.replacing("/", with: " ")))
 		}
 		if band.hermesStoreOnly == true {
-			result.append(BandBadge(id: "hermes-store", symbol: "h.square", label: "Sold only by Hermès", asset: "Bands/Badges/hermes-logo"))
+			result.append(BandBadge(id: "hermes-store", symbol: "h.square", label: "Sold only by Hermès"))
 		}
 		if band.name.contains("Black Unity") {
 			result.append(BandBadge(id: "black-unity", symbol: "circle", label: "Black Unity", stripes: BandBadge.blackUnityStripes))
@@ -90,10 +90,10 @@ struct BandBadge: Identifiable {
 		}
 		let (symbol, label, asset): (String, String, String?) = switch name {
 			case "pride-circle": ("rainbow", "Pride", nil)
-			case "activity-rings": ("circle.circle", "Activity rings", "Bands/Badges/activity-rings")
+			case "activity-rings": ("circle.circle", "Activity rings", nil)
 			case "nike-swoosh": ("shoe", "Nike Swoosh", nil)
 			case "nikelab": ("testtube.2", "NikeLab", nil)
-			case "hermes-logo": ("h.square", "Hermès logo", "Bands/Badges/hermes-logo")
+			case "hermes-logo": ("h.square", "Hermès logo", nil)
 			case "apple-watch-edition-series-2": ("applewatch", "Apple Watch Edition Series 2", nil)
 			case "apple-watch-edition-series-3": ("applewatch", "Apple Watch Edition Series 3", nil)
 			case "apple-watch-edition-series-5": ("applewatch", "Apple Watch Edition Series 5", nil)

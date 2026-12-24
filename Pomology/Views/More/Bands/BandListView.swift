@@ -12,7 +12,7 @@ struct BandListView: View {
 				// The makers are a plain stack so their positions stay put. Each maker's grid is lazy inside it.
 				VStack(alignment: .leading, spacing: 24) {
 					ForEach(BandMaker.allCases) { maker in
-						let families = parts.filter { ($0.chart?.maker ?? .apple) == maker }
+						let families = parts.filter { $0.bandMaker == maker }
 						if !families.isEmpty {
 							VStack(alignment: .leading, spacing: 12) {
 								MakerLogo(maker: maker, height: 35)
@@ -132,7 +132,7 @@ private struct BandFamilyCardView: View {
 
 	/// A blank line when there are no sizes, so the row keeps its height.
 	private var sizeLine: AttributedString {
-		guard let sizes = part.chart?.caseSizes else { return AttributedString(" ") }
+		guard let sizes = part.bandSizes else { return AttributedString(" ") }
 		return figuresMonospaced(sizeText(sizes), font: .caption)
 	}
 }

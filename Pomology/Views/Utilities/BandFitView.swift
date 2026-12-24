@@ -18,7 +18,7 @@ struct BandFitView: View {
 		guard let size else { return [] }
 		let bands = catalogue.parts(.band).filter { $0.specs["bandCaseSizes"]?.value.numbers.contains(Double(size)) == true }
 		return BandMaker.allCases.compactMap { maker in
-			let group = bands.filter { ($0.chart?.maker ?? .apple) == maker }
+			let group = bands.filter { $0.bandMaker == maker }
 			return group.isEmpty ? nil : (maker, group)
 		}
 	}

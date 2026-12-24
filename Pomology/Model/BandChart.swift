@@ -13,15 +13,6 @@ nonisolated enum BandMaker: String, Decodable, CaseIterable, Identifiable, Senda
 			case .hermes: String(localized: "Hermès")
 		}
 	}
-
-	/// Apple's logo is a system symbol, so only the partners need artwork.
-	var logo: String? {
-		switch self {
-			case .apple: nil
-			case .nike: "Logos/Nike"
-			case .hermes: "Logos/Hermes"
-		}
-	}
 }
 
 /// A band family as the Bandbreite chart shows it. `nil` means the chart doesn't say.
@@ -86,6 +77,18 @@ nonisolated struct BandbreitePage: Decodable, Hashable, Sendable {
 }
 
 extension Part {
+	/// Who made a band family. Without the chart, its ID says.
+	nonisolated var bandMaker: BandMaker {
+		if let chart { return chart.maker }
+		if id.hasPrefix("nike-") { return .nike }
+		return id.hasPrefix("hermes-") ? .hermes : .apple
+	}
+
+	/// The case sizes a band family comes in, from the chart or else Apple's store.
+	nonisolated var bandSizes: [Int]? {
+		chart?.caseSizes ?? specs["bandCaseSizes"].map { $0.value.numbers.map { Int($0) } }
+	}
+
 	/// Colours Apple's store lists that the chart doesn't have.
 	nonisolated var storeOnlyFinishes: [Finish] {
 		let shown = Set(chart?.bands.compactMap(\.storeFinish) ?? [])
