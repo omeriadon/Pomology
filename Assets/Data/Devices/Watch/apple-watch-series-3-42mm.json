@@ -616,8 +616,14 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "The GPS and GPS + Cellular batteries differ. Only the charging site Chongdiantou gives figures for Apple's batteries, 342 mAh for GPS and 352 mAh for GPS + Cellular. No teardown or label confirms them, and replacement-part ratings don't count."
+			"value": 342,
+			"evidence": [
+				{
+					"source": "wiki-apple-watch",
+					"quote": "342 mA·h, 3.82 V, 1.31 W·h"
+				}
+			],
+			"note": "From Wikipedia's comparison table alone; no primary source found. The GPS model's figure."
 		},
 		"accelerometer": {
 			"value": true,
