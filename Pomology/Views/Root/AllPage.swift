@@ -12,22 +12,22 @@ struct AllPage: View {
 	/// Held here and read only by the blur and the tap area, so scrolling doesn't redraw the page.
 	@State private var focus = EverythingFocus()
 
-	/// Where Everything starts, from the top of the page.
-	@State private var everythingTop: CGFloat?
-
 	private static let everything = "everything"
 	private static let page = "page"
 
 	var body: some View {
 		let distance = Tuning.allClearDistance
 		ScrollViewReader { proxy in
-			ScrollView {
-				VStack(spacing: 20) {
-					AllRecent(close: close)
-					#if DEBUG
-						AllDebugRow(close: close)
-					#endif
+			List {
+				AllRecent(close: close)
+				#if DEBUG
+					AllDebugRow(close: close)
+				#endif
+				Section {
 					AllEverything(close: close)
+						// Clear of the section's rounded corners, which clip the row.
+						.padding(.top, 12)
+						.padding(.bottom, 20)
 						.overlay {
 							EverythingTapArea(focus: focus) {
 								withAnimation(reduceMotion ? nil : .smooth(duration: 0.4)) {
@@ -35,17 +35,24 @@ struct AllPage: View {
 								}
 							}
 						}
-						.onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.page)).minY } action: { everythingTop = $0 }
-						.padding(.top, 12)
+						.onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.page)).minY } action: { top in
+							// Only where it rests, not where it has been scrolled to.
+							if focus.progress == 0 { focus.top = top }
+						}
+						.listRowInsets(EdgeInsets())
+						.listRowBackground(Color.clear)
+						.listRowSeparator(.hidden)
 						.id(Self.everything)
 				}
-				.padding(.horizontal, 16)
-				.coordinateSpace(.named(Self.page))
 			}
+			#if os(iOS)
+			.listStyle(.insetGrouped)
+			.listSectionSpacing(20)
+			#endif
+			.scrollContentBackground(.hidden)
+			.coordinateSpace(.named(Self.page))
 			.overlay {
-				if let everythingTop {
-					EverythingBlur(focus: focus, top: everythingTop)
-				}
+				EverythingBlur(focus: focus)
 			}
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
@@ -72,6 +79,8 @@ struct AllPage: View {
 
 @Observable private final class EverythingFocus {
 	var progress: CGFloat = 0
+	/// Where Everything starts at rest, from the top of the page.
+	var top: CGFloat?
 }
 
 /// Blurs the screen from where Everything starts, more towards the bottom. It stays put while the page moves, and its
@@ -79,15 +88,13 @@ struct AllPage: View {
 private struct EverythingBlur: View {
 	@Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
 	let focus: EverythingFocus
-	/// Where Everything starts at rest, from the top of the page.
-	let top: CGFloat
 
 	var body: some View {
-		if !isVoiceOverOn, focus.progress < 1 {
+		if !isVoiceOverOn, focus.progress < 1, let top = focus.top {
 			HazeEffect(
 				maskProvider: LinearGradientMaskProvider(
 					startPoint: .top,
-					endPoint: UnitPoint(x: 0.5, y: 0.65),
+					endPoint: .bottom,
 					startOpacity: 0,
 					endOpacity: 1
 				),
@@ -120,49 +127,6 @@ private struct EverythingTapArea: View {
 	}
 }
 
-/// A rounded group of rows, as Recent and Debug are.
-private struct AllRows<Rows: View>: View {
-	@ViewBuilder let rows: Rows
-
-	var body: some View {
-		VStack(spacing: 0) {
-			rows
-		}
-		.background(.ultraThinMaterial)
-		.clipShape(.rect(cornerRadius: 24, style: .continuous))
-	}
-}
-
-private struct AllRow<Icon: View>: View {
-	@ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 26
-	let title: String
-	let trailingSymbol: String?
-	@ViewBuilder let icon: Icon
-	let action: () -> Void
-
-	var body: some View {
-		Button(action: action) {
-			HStack(spacing: 14) {
-				icon.frame(width: iconWidth)
-				Text(title)
-					.multilineTextAlignment(.leading)
-				Spacer(minLength: 0)
-				if let trailingSymbol {
-					Image(systemName: trailingSymbol)
-						.imageScale(.small)
-						.foregroundStyle(.secondary)
-						.accessibilityHidden(true)
-				}
-			}
-			.padding(.horizontal, 16)
-			.padding(.vertical, 10)
-			.frame(minHeight: 48)
-			.contentShape(.rect)
-		}
-		.buttonStyle(.plain)
-	}
-}
-
 private struct AllHeader: View {
 	let title: String
 	var showsPin = false
@@ -179,7 +143,7 @@ private struct AllHeader: View {
 		}
 		.font(.footnote.weight(.semibold))
 		.foregroundStyle(.secondary)
-		.padding(.leading, 6)
+		.padding(.leading, 20)
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.animation(.smooth(duration: 0.3), value: showsPin)
 		.accessibilityElement(children: .combine)
@@ -195,22 +159,26 @@ private struct AllRecent: View {
 
 	var body: some View {
 		let items = browser.recentItems
-		VStack(spacing: 8) {
-			AllHeader(title: String(localized: "Recent"))
-			AllRows {
-				ForEach(items) { item in
-					let place = MenuPlace.item(item)
-					AllRow(title: place.fullTitle, trailingSymbol: nil) {
+		Section {
+			ForEach(items) { item in
+				let place = MenuPlace.item(item)
+				Button {
+					browser.open(place)
+					close()
+				} label: {
+					Label {
+						Text(place.fullTitle)
+					} icon: {
 						place.icon(in: catalogue)
-					} action: {
-						browser.open(place)
-						close()
 					}
-					if item != items.last {
-						Divider().padding(.leading, 16)
-					}
+					.foregroundStyle(Color.primary)
 				}
+				.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 			}
+		} header: {
+			Text("Recent")
+				.font(.footnote.weight(.semibold))
+				.foregroundStyle(Color.secondary)
 		}
 	}
 }
@@ -221,13 +189,15 @@ private struct AllRecent: View {
 		let close: () -> Void
 
 		var body: some View {
-			AllRows {
-				AllRow(title: "Debug", trailingSymbol: "chevron.forward") {
-					Image(systemName: "ladybug")
-				} action: {
+			Section {
+				Button {
 					close()
 					browser.path(for: browser.tab).wrappedValue.append(.debugList)
+				} label: {
+					Label("Debug", systemImage: "ladybug")
+						.foregroundStyle(Color.primary)
 				}
+				.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 			}
 		}
 	}
@@ -264,6 +234,12 @@ private struct AllTile: View {
 	let place: MenuPlace
 	let close: () -> Void
 
+	/// Two words go on two lines, one each.
+	private var title: String {
+		let words = place.title.split(separator: " ")
+		return words.count == 2 ? words.joined(separator: "\n") : place.title
+	}
+
 	var body: some View {
 		let isPinned = place.pinnableTab.map(browser.pinnedTabs.contains) ?? false
 		Button {
@@ -274,7 +250,7 @@ private struct AllTile: View {
 				place.icon(in: catalogue)
 					.font(.system(size: symbolSize))
 					.frame(height: symbolSize * 1.25)
-				Text(place.title)
+				Text(title)
 					.font(.caption2)
 					.multilineTextAlignment(.center)
 					// A single word shrinks to fit rather than breaking in the middle.

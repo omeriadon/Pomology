@@ -282,6 +282,8 @@ Every band family and colour released up to 9 September 2024, including Nike's a
 uv run Tools/extract_bands.py <chart.pdf>
 ```
 
+Then run `python3 Tools/harvest_bandbreite.py --catalog` for each band's own page, and `python3 Tools/import_band_prices.py` last. That one adds `australianPrice` from archived copies of Apple's Australian store, because Bandbreite's prices are American, and puts the chart's text in Australian spelling. It lists the bands with no Australian price, which show the US one, marked US$.
+
 **Never edit a `chart` block or `Devices/Watch/Bands/Chart` by hand.** The script writes both, and running it again gives the same result. It writes nothing unless:
 
 - every family has as many cards as the number after its name, apart from the few in `MISCOUNTS`, where the chart itself is wrong

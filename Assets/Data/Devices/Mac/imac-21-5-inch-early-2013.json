@@ -71,6 +71,18 @@
 			"publisher": "LCDs-Screen",
 			"url": "https://www.lcds-screen.com/products/LM215WF3-SDD1_LG-Display.html",
 			"checked": "2026-12-24"
+		},
+		"qarequ-lm215wf3": {
+			"title": "Correct LCD Controller Board for LM215WF3 and LM215UH1 iMac Panels",
+			"publisher": "QAREQU",
+			"url": "https://qarequ.com/blogs/lcd-controllers/correct-lcd-controller-board-for-lm215wf3-and-lm215uh1-imac-panels",
+			"checked": "2026-12-24"
+		},
+		"lg-lm215wf3": {
+			"title": "LG Display LM215WF3-SLA1 Product Specification",
+			"publisher": "LG Display",
+			"url": "https://www.beyondinfinite.com/lcd/Library/LG-Display/LM215WF3-SLA1.pdf",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -613,19 +625,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM215WF3(SD)(D1), and a panel listing gives 60Hz for it.",
+					"note": "The 21.5-inch non-Retina iMacs (2009–2017, including EMC 3068) use the LG Display LM215WF3 panel family, whose datasheet specifies a 60 Hz frame frequency.",
 					"evidence": [
 						{
-							"source": "panel-parts",
-							"quote": "iMac13,3 Edu Early 2013"
+							"source": "qarequ-lm215wf3",
+							"quote": "The LM215WF3 family was used in 21.5-inch non-Retina iMacs from 2009–2015."
 						},
 						{
-							"source": "panel-parts",
-							"quote": "LM215WF3(SD)(D1)"
-						},
-						{
-							"source": "panel-specs",
-							"quote": "Frequency 60Hz"
+							"source": "lg-lm215wf3",
+							"quote": "fV=60Hz"
 						}
 					]
 				},
@@ -696,7 +704,7 @@
 				},
 				"megapixels": {
 					"value": 0.9,
-					"note": "The article’s table gives this camera for every iMac from late 2012 to 2017, including the early 2013 education model.",
+					"note": "Wikipedia lists Early 2013 (education only) in the Slim Aluminum Unibody table with this camera.",
 					"evidence": [
 						{
 							"source": "wikipedia-imac",

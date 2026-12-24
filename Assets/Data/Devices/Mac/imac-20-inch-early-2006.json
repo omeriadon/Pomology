@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -118,6 +112,18 @@
 			"title": "iMac (Intel-based), revision of 26 February 2013",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=540556546",
+			"checked": "2026-12-24"
+		},
+		"macpartstore-lm201w01": {
+			"title": "LCD iMac 20\" LM201W01(SL)(A3) A1174 A1207",
+			"publisher": "Mac Part Store",
+			"url": "https://www.macpartstore.com/product/661-3895-lcd-imac-20-lm201w01-sl-a3-ma200ll-ma589ll-a1174-a1207/",
+			"checked": "2026-12-24"
+		},
+		"lg-lm201w01": {
+			"title": "LG.Philips LCD LM201W01-SLA1 Product Specification",
+			"publisher": "LG.Philips LCD",
+			"url": "https://www.beyondinfinite.com/lcd/Library/LG-Philips/LM201W01-SLA1.pdf",
 			"checked": "2026-12-24"
 		}
 	},
@@ -627,11 +633,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "The 2006 20-inch Intel iMacs (A1174, A1207) use the LG.Philips LM201W01 panel family, whose datasheet specifies a 60 Hz frame frequency.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "macpartstore-lm201w01",
+							"quote": "Compatible with: iMac (20-inch Late 2006), iMac (Early 2006 20-inch)"
+						},
+						{
+							"source": "lg-lm201w01",
+							"quote": "fV=60Hz"
 						}
 					]
 				},

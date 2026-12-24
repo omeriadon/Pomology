@@ -24,6 +24,7 @@ struct TableCardButton<Tag: View, Card: View>: View {
 
 /// A table column's title, and which way it's sorted.
 struct TableColumnTitle: View {
+	@ScaledMetric private var textSize = 11
 	let title: String
 	/// `nil` when the table is sorted by something else.
 	let order: SortOrder?
@@ -37,19 +38,15 @@ struct TableColumnTitle: View {
 					.accessibilityLabel(order == .forward ? "Ascending" : "Descending")
 			}
 		}
-		.font(.caption.weight(.semibold))
+		.font(.system(size: textSize, weight: .semibold))
 		.foregroundStyle(order == nil ? .secondary : .primary)
 	}
 }
 
 /// One column's sorting and colours.
 struct TableColumnCard: View {
-	private enum Colouring {
-		case automatic, custom, off
-	}
-
 	@Default(.units) private var units
-	@Default(.tableStyles) private var styles
+	@Default(.tableUncoloured) private var uncoloured
 	@Default(.tableHighlights) private var highlights
 	/// Handed over, as the card is shown outside the table.
 	let browser: Browser
@@ -60,74 +57,61 @@ struct TableColumnCard: View {
 	let titleSize: CGSize
 
 	private var rowID: String { Catalogue.columnRowID(for: property) }
-	private var key: String { TableColumnStyle.key(for: property, in: category) }
-	private var style: TableColumnStyle { styles[key] ?? TableColumnStyle() }
+	private var key: String { TableShading.key(for: property, in: category) }
+	private var isColoured: Bool { highlights && !uncoloured.contains(key) }
 	private var order: SortOrder? {
 		browser.sortOrder.first.flatMap { $0.rowID == rowID ? $0.order : nil }
 	}
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 14) {
+		VStack(alignment: .leading, spacing: 10) {
 			TableColumnTitle(title: property.label, order: order)
 				.frame(width: titleSize.width, height: titleSize.height, alignment: .leading)
 				.liftSlot(true)
 				.accessibilityAddTraits(.isHeader)
-			row("Sort") {
-				Picker("Sort", selection: Binding { order } set: { order in
-					if let order { browser.sortOrder = [SpecComparator(rowID: rowID, order: order)] }
-				}) {
-					Text("Ascending").tag(SortOrder?.some(.forward))
-					Text("Descending").tag(SortOrder?.some(.reverse))
+			Picker("Sort", selection: Binding { order } set: { order in
+				if let order { browser.sortOrder = [SpecComparator(rowID: rowID, order: order)] }
+			}) {
+				Text("Ascending").tag(SortOrder?.some(.forward))
+				Text("Descending").tag(SortOrder?.some(.reverse))
+			}
+			.pickerStyle(.segmented)
+			.buttonSizing(.flexible)
+			// Nothing to colour when every device has the same value.
+			if !shading.bands.isEmpty {
+				HStack {
+					Text("Colours").accessibilityHidden(true)
+					Spacer(minLength: 8)
+					Toggle("Colours", isOn: colours)
+						.toggleStyle(.switch)
+						.toggleAccent()
 				}
+				.font(.subheadline)
+				legend
 			}
-			row("Colours") {
-				Picker("Colours", selection: colouring) {
-					Text("Automatic").tag(Colouring.automatic)
-					Text("Custom").tag(Colouring.custom)
-					Text("Off").tag(Colouring.off)
-				}
-			}
-			HStack {
-				Text("\(shading.bands.count) colours")
-					.monospacedDigit()
-					.contentTransition(.numericText(value: Double(shading.bands.count)))
-				Spacer(minLength: 8)
-				Stepper("Number of colours", value: count, in: TableColumnStyle.countRange)
-			}
-			.font(.subheadline)
-			if shading.isOrdered {
-				row("Best") {
-					Picker("Best", selection: best) {
-						Text("Highest").tag(TableColumnStyle.Best.highest)
-						Text("Lowest").tag(TableColumnStyle.Best.lowest)
-						Text("Neither").tag(TableColumnStyle.Best.neither)
-					}
-				}
-			}
-			legend
 		}
-		.pickerStyle(.segmented)
 		.labelsHidden()
-		.padding(16)
-		.frame(width: 310)
-		.animation(.smooth(duration: 0.25), value: style)
-		.haptic(.selection, trigger: style)
+		.padding(14)
+		.frame(width: 250)
+		.animation(.smooth(duration: 0.25), value: isColoured)
+		.haptic(.selection, trigger: isColoured)
 	}
 
-	private func row(_ title: LocalizedStringKey, @ViewBuilder control: () -> some View) -> some View {
-		VStack(alignment: .leading, spacing: 6) {
-			Text(title)
-				.font(.caption)
-				.foregroundStyle(.secondary)
-				.accessibilityHidden(true)
-			control()
+	private var colours: Binding<Bool> {
+		Binding { isColoured } set: { isOn in
+			if isOn {
+				uncoloured.remove(key)
+				highlights = true
+			} else {
+				uncoloured.insert(key)
+			}
 		}
 	}
 
-	/// What each colour covers. Always has room for every colour, because the card can't change size while it's open.
+	/// What each colour covers. Dims instead of going away, because the card can't change size while it's open.
 	private var legend: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
-		let rows = (TableColour.allCases.count + 1) / 2
+		let rows = (shading.bands.count + 1) / 2
 		return HStack(alignment: .top, spacing: 10) {
 			ForEach(0 ..< 2, id: \.self) { column in
 				VStack(alignment: .leading, spacing: 5) {
@@ -152,43 +136,7 @@ struct TableColumnCard: View {
 				}
 			}
 		}
-		.opacity(highlights ? 1 : 0.4)
-	}
-
-	private var colouring: Binding<Colouring> {
-		Binding {
-			switch style.count {
-				case nil: .automatic
-				case 0: .off
-				default: .custom
-			}
-		} set: { choice in
-			switch choice {
-				case .automatic: change { $0.count = nil }
-				case .off: change { $0.count = 0 }
-				case .custom: change { $0.count = clamped(shading.bands.count) }
-			}
-		}
-	}
-
-	private var count: Binding<Int> {
-		Binding { clamped(style.count ?? shading.bands.count) } set: { count in change { $0.count = count } }
-	}
-
-	private var best: Binding<TableColumnStyle.Best> {
-		Binding { style.best ?? TableColumnStyle.defaultBest(for: property) } set: { best in change { $0.best = best } }
-	}
-
-	private func clamped(_ count: Int) -> Int {
-		min(max(count, TableColumnStyle.countRange.lowerBound), TableColumnStyle.countRange.upperBound)
-	}
-
-	private func change(_ edit: (inout TableColumnStyle) -> Void) {
-		var style = style
-		edit(&style)
-		styles[key] = style == TableColumnStyle() ? nil : style
-		// Picking colours for a column means wanting to see them.
-		if style.count != 0 { highlights = true }
+		.opacity(isColoured ? 1 : 0.3)
 	}
 }
 
@@ -210,7 +158,7 @@ struct TableColumnsCard: View {
 					.foregroundStyle(tableColumns[category.rawValue] == nil ? .tertiary : .primary)
 					.disabled(tableColumns[category.rawValue] == nil)
 			}
-			.padding(.bottom, 12)
+			.padding(.bottom, 8)
 			HStack {
 				Text("Highlight Values").accessibilityHidden(true)
 				Spacer(minLength: 8)
@@ -219,18 +167,18 @@ struct TableColumnsCard: View {
 					.toggleStyle(.switch)
 					.toggleAccent()
 			}
-			.padding(.bottom, 12)
+			.padding(.bottom, 8)
 			Divider()
 			ScrollView {
 				TableColumnChoices(catalogue: catalogue, category: category)
-					.padding(.vertical, 12)
+					.padding(.bottom, 10)
 			}
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.frame(height: 380)
 		}
 		.font(.subheadline)
-		.padding([.horizontal, .top], 16)
-		.frame(width: 310)
+		.padding([.horizontal, .top], 14)
+		.frame(width: 270)
 		.haptic(.selection, trigger: highlights)
 	}
 }
@@ -263,8 +211,8 @@ private struct TableColumnChoices: View {
 					}
 					.font(.caption.weight(.semibold))
 					.foregroundStyle(.secondary)
-					.padding(.top, 14)
-					.padding(.bottom, 4)
+					.padding(.top, 10)
+					.padding(.bottom, 2)
 					ForEach(properties) { property in
 						let isOn = shown.contains(property.key)
 						Button {
@@ -279,7 +227,7 @@ private struct TableColumnChoices: View {
 									.accessibilityHidden(true)
 							}
 							.foregroundStyle(isOn ? .primary : .secondary)
-							.frame(minHeight: 34)
+							.frame(minHeight: 28)
 							.contentShape(.rect)
 						}
 						.buttonStyle(.plain)
@@ -300,7 +248,6 @@ private struct TableColumnChoices: View {
 #if DEBUG
 	private struct TableCardsPreview: View {
 		@Environment(\.catalogue) private var catalogue
-		@Default(.tableStyles) private var styles
 
 		var body: some View {
 			HStack(alignment: .top, spacing: 20) {
@@ -308,7 +255,7 @@ private struct TableColumnChoices: View {
 					let devices = catalogue.devices.filter { $0.category == "iphone" }
 					TableColumnCard(
 						browser: Browser(), catalogue: catalogue, category: .iphone, property: property,
-						shading: TableShading(property: property, devices: devices, style: styles["iphone.geekbenchMultiCore"], catalogue: catalogue),
+						shading: TableShading(property: property, devices: devices, catalogue: catalogue),
 						titleSize: CGSize(width: 106, height: 34)
 					)
 				}

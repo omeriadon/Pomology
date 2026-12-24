@@ -222,6 +222,16 @@
 					],
 					"description": "The id of the part's finish for the same colour, so it's only shown once."
 				},
+				"australianPrice": {
+					"type": ["object", "null"],
+					"description": "The first price on Apple's Australian store, and the archived page it's on. null when no copy lists the band.",
+					"properties": {
+						"amount": {"type": "number", "exclusiveMinimum": 0},
+						"url": {"type": "string", "pattern": "^https://web\\.archive\\.org/web/"}
+					},
+					"required": ["amount", "url"],
+					"additionalProperties": false
+				},
 				"page": {
 					"type": ["object", "null"],
 					"properties": {

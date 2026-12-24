@@ -2,10 +2,10 @@ import Foundation
 
 extension Device {
 	/// A number from the device's own specs.
-	func number(_ key: String) -> Double? { specs[key]?.value.number }
+	nonisolated func number(_ key: String) -> Double? { specs[key]?.value.number }
 
 	/// A number from the first screen's specs.
-	func screenNumber(_ key: String) -> Double? { screens.first?.specs[key]?.value.number }
+	nonisolated func screenNumber(_ key: String) -> Double? { screens.first?.specs[key]?.value.number }
 }
 
 extension Double {

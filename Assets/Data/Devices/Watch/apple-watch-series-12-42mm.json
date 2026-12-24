@@ -130,6 +130,12 @@
 			"url": "https://www.telstra.com.au/mobile-phones/one-number",
 			"checked": "2026-12-24"
 		},
+		"amaysim-esim": {
+			"title": "Apple Watch Series 12",
+			"publisher": "amaysim",
+			"url": "https://www.amaysim.com.au/devices/smart-watches/apple-watches/apple-watch-series-12",
+			"checked": "2026-12-24"
+		},
 		"us-apple-watch-prices-2026-every-model-size": {
 			"title": "Apple Watch prices in 2026: every model, size and band",
 			"publisher": "AppleScoop",
@@ -535,15 +541,11 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. Telstra says every GPS + Cellular model in its list contains an eSIM, and the list includes “Apple Watch SE or later”.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. amaysim's Australian Watch Series 12 page lists Number Link with eSIM.",
 			"evidence": [
 				{
-					"source": "telstra-one-number",
-					"quote": "You'll need a GPS + Cellular model, which means it contains an eSIM, to use Telstra One Number:"
-				},
-				{
-					"source": "telstra-one-number",
-					"quote": "Apple Watch SE or later"
+					"source": "amaysim-esim",
+					"quote": "Watch Series 12 Number Link eSIM"
 				}
 			]
 		},
@@ -628,7 +630,26 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 21.29, 0.02, 12.94, 0.32, 8.86, 1.29, 5.74, 3.15, 3.15, 5.74, 1.29, 8.86, 0.31, 12.68, 0.02, 18.48, 0.0],
+			"value": [
+				0.0,
+				21.29,
+				0.02,
+				12.94,
+				0.32,
+				8.86,
+				1.29,
+				5.74,
+				3.15,
+				3.15,
+				5.74,
+				1.29,
+				8.86,
+				0.31,
+				12.68,
+				0.02,
+				18.48,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -763,7 +784,26 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 10.39, 0.04, 8.11, 0.29, 5.41, 0.9, 3.53, 1.97, 2.03, 3.47, 0.93, 5.36, 0.3, 8.17, 0.03, 10.58, 0.0],
+					"value": [
+						0.0,
+						10.39,
+						0.04,
+						8.11,
+						0.29,
+						5.41,
+						0.9,
+						3.53,
+						1.97,
+						2.03,
+						3.47,
+						0.93,
+						5.36,
+						0.3,
+						8.17,
+						0.03,
+						10.58,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -1139,9 +1179,30 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "right", "y": 13.45, "height": 7, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 26.48, "height": 11.89, "source": "apple-drawing" },
-		{ "part": "sensor-dome", "face": "back", "x": 18.5, "y": 21, "width": 24.7, "height": 24.7, "rise": 1.98, "source": "apple-drawing" }
+		{
+			"part": "digital-crown",
+			"face": "right",
+			"y": 13.45,
+			"height": 7,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 26.48,
+			"height": 11.89,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "sensor-dome",
+			"face": "back",
+			"x": 18.5,
+			"y": 21,
+			"width": 24.7,
+			"height": 24.7,
+			"rise": 1.98,
+			"source": "apple-drawing"
+		}
 	],
 	"finishes": [
 		{

@@ -18,7 +18,8 @@ A native SwiftUI catalogue of Apple hardware for iPhone, iPad and Mac, starting 
 ## Swift changes
 
 - Read `Docs/DESIGN.md` before changing anything people see.
-- When the change is finished, build once with the Xcode MCP's `BuildProject` and fix every error it causes. Checking single files with `XcodeRefreshCodeIssuesInFile` misses errors in other files. If someone else's unfinished work breaks the build, say so and leave it alone.
+- Build for iOS only, never a second time for the Mac. Use the `Any iOS Simulator Device` run destination, then put back the one that was selected.
+- Build as little as possible: one build at the very end, when the whole change is finished, with the Xcode MCP's `BuildProject`. Fix every error it causes, all together, before building again. Checking single files with `XcodeRefreshCodeIssuesInFile` misses errors in other files. If someone else's unfinished work breaks the build, say so and leave it alone.
 - For a visual change, render the view with `RenderPreview` and look at the picture before replying: light and dark, at phone and Mac widths. Add a small `#Preview` with real catalogue data if the view has none. Previews can't show gestures, or animation between states, so say what still needs trying in Xcode.
 - When subagents write the Swift, only the last one to finish builds, so builds don't run over each other.
 - Numbers that need tuning by eye (padding, blur, radius, animation) go in the debug tuning panel, `Pomology/Views/Debug/Tuning.swift`, so they can be adjusted live. Once the final values are given, write them into the code and remove the entries.

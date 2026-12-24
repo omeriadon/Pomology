@@ -20,7 +20,7 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 
 - The accent is black or white, the opposite of the background. A selected item is filled with it and its text inverts. No system blue.
 - Backgrounds are monochrome and calm. No rainbow or decorative gradients. The Apple Intelligence label is the exception.
-- The table is the other exception: its cells are coloured by how good each value is, from bright blue, blue and green, through yellow and orange, down to red, and purple for the worst. Never put two similar colours, such as mint and teal, next to each other. Each column can have fewer colours, more, or none.
+- The table is the other exception: its cells are coloured by how good each value is, from bright blue, blue and green, through yellow and orange, down to red, and purple for the worst. Never put two similar colours, such as mint and teal, next to each other. The app picks how many colours each column needs. People only turn a column's colours on or off.
 - List rows over glass or a colour use `.ultraThinMaterial`, not solid black.
 - Don't wrap values in pills. Status tags, finishes and the support status card are the exceptions, and finish capsules have no outline.
 - Badges over photos are small and solid with a thin outline, not glass, and never cover the photo.

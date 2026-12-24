@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 /// One band's page.
@@ -70,6 +71,7 @@ private struct BandGalleryStrip: View {
 }
 
 private struct BandDetailRows: View {
+	@Default(.region) private var region
 	let band: Band
 	let card: ChartBand?
 
@@ -82,7 +84,7 @@ private struct BandDetailRows: View {
 			if let page = card?.page {
 				row("Fit", page.fit)
 				row("Material", page.material)
-				row("Price", page.price)
+				row("Price", card?.price(in: region))
 				row("Status", page.discontinued == true ? "Discontinued" : nil)
 				row("Description", page.description)
 				row("Page Case Sizes", page.caseSizes.map(sizeText))
@@ -126,3 +128,36 @@ private struct BandDetailBadges: View {
 		.frame(maxWidth: .infinity, alignment: .leading)
 	}
 }
+
+#if DEBUG
+	/// Rows copied from `Data/Parts/Bands`, because a sandboxed preview can't read the repo.
+	private struct BandPricePreview: View {
+		var body: some View {
+			VStack(alignment: .leading, spacing: 12) {
+				ForEach(Self.bands) { band in
+					ForEach(Region.allCases) { region in
+						LabeledContent("\(band.name), \(region.title)", value: band.price(in: region) ?? "None")
+					}
+				}
+			}
+			.padding(20)
+		}
+
+		private static let bands = (try? JSONDecoder().decode([ChartBand].self, from: Data(sample.utf8))) ?? []
+		private static let sample = """
+		[
+		{"id": "elderberry", "name": "Elderberry", "subtitle": null, "season": "Fall", "year": 2022, "models": ["MP753", "MP7Q3"], "sizeCount": null, "caseSizes": null, "symbols": [], "award": null, "dotColours": null, "carbonNeutral": null, "hermesStoreOnly": null, "image": "Devices/Watch/Bands/Chart/sport-band/elderberry", "storeFinish": null, "page": {"url": "https://bands.bandbreite.watch/sportband/elderberry", "name": "Elderberry", "family": "Sport Band", "gallery": [], "galleryAlt": [], "caseSizes": [41, 45], "introduced": "Fall/2022", "colorGroup": "Purple", "fit": "130–200mm/140–210mm", "material": "Fluoroelastomer", "price": "49 $", "description": null, "discontinued": true, "modelNumbers": {"41mm": "MP753 MP763/MP773", "45mm": "MP7Q3 MP7R3/MP7T3"}, "additionalDetails": {}}, "australianPrice": {"amount": 69, "url": "https://web.archive.org/web/20221003110030/https://www.apple.com/au/shop/watch/bands"}},
+		{"id": "fauve", "name": "Fauve", "subtitle": "Barénia Leather", "season": "Fall", "year": 2021, "models": ["MKFV3"], "sizeCount": null, "caseSizes": [41], "symbols": [], "award": null, "dotColours": null, "carbonNeutral": null, "hermesStoreOnly": null, "image": "Devices/Watch/Bands/Chart/hermes-gourmette-double-tour/fauve", "storeFinish": null, "page": {"url": "https://bands.bandbreite.watch/hermesleather/fauve-gourmette", "name": "Fauve", "family": "Hermès Leather", "gallery": [], "galleryAlt": [], "caseSizes": [41], "introduced": "Fall/2021", "colorGroup": "Brown", "fit": "130–155mm", "material": "Barénia Leather", "price": "849 $", "description": null, "discontinued": true, "modelNumbers": {"41mm": "MKFV3"}, "additionalDetails": {}}, "australianPrice": {"amount": 1249, "url": "https://web.archive.org/web/20211012114607/https://www.apple.com/au/shop/watch/bands"}},
+		{"id": "australia", "name": "Australia", "subtitle": "International Edition", "season": "Spring", "year": 2016, "models": ["MNXM2"], "sizeCount": null, "caseSizes": null, "symbols": ["star"], "award": null, "dotColours": null, "carbonNeutral": null, "hermesStoreOnly": null, "image": "Devices/Watch/Bands/Chart/woven-nylon/australia", "storeFinish": null, "page": {"url": "https://bands.bandbreite.watch/wovennylon/australia", "name": "Australia", "family": "Woven Nylon", "gallery": [], "galleryAlt": [], "caseSizes": [41, 45], "introduced": "Summer/2016", "colorGroup": "Mixed", "fit": "125–195mm/145–215mm", "material": "Woven Nylon", "price": "49 $", "description": null, "discontinued": true, "modelNumbers": {"38mm": "MNX52*", "42mm": "MNXM2"}, "additionalDetails": {}}, "australianPrice": null}
+		]
+		"""
+	}
+
+	#Preview("Prices, phone", traits: .fixedLayout(width: 393, height: 260)) {
+		BandPricePreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Prices, Mac, dark", traits: .fixedLayout(width: 900, height: 260)) {
+		BandPricePreview().preferredColorScheme(.dark)
+	}
+#endif

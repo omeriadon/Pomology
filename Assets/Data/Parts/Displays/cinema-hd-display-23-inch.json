@@ -35,6 +35,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2005/04/27Apple-Reduces-Prices-on-Cinema-Displays/",
 			"checked": "2026-12-23"
+		},
+		"displaytech-lm230w02": {
+			"title": "Panels in monitors: LM230W02",
+			"publisher": "DisplayTech",
+			"url": "https://displaytech.org/en/data/panels.in.monitors.htm?pan=LM230W02",
+			"checked": "2026-12-24"
+		},
+		"beyondinfinite-lm230w02": {
+			"title": "LG-Philips LM230W02-A2 Panel Specifications",
+			"publisher": "BeyondInfinite",
+			"url": "https://www.beyondinfinite.com/lg-philips/LM230W02-A2/",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -202,8 +214,18 @@
 			"note": "Looked in Apple's specs, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
+			"value": 60,
+			"note": "DisplayTech identifies the 23-inch aluminium Cinema HD Display (M9178) panel as the LG.Philips LM230W02, rated at 60 Hz.",
+			"evidence": [
+				{
+					"source": "displaytech-lm230w02",
+					"quote": "Cinema HD Display 23\" M9178 (aluminium)"
+				},
+				{
+					"source": "beyondinfinite-lm230w02",
+					"quote": "Vertical Frequency 60Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,
