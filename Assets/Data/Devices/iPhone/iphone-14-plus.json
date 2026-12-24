@@ -222,6 +222,12 @@
 			"publisher": "ecoATM",
 			"url": "https://blog.ecoatm.com/iphone-price-history/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-13": {
+			"title": "Apple iPhone 13 - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_13-11103.php",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1447,8 +1453,22 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "Apple gives no pixel size. GSMArena says the iPhone 14 Plus shares the vanilla iPhone 13's Ultra Wide camera, and this is its figure for the iPhone 13.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive-2",
+							"quote": "It seems to be identical to the ultrawide on the vanilla iPhone 12 and iPhone 13"
+						},
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "Both phones do have the same ultrawide snapper, after all."
+						},
+						{
+							"source": "gsmarena-13",
+							"quote": "12 MP, f/2.4, 120˚, 13mm (ultrawide), 1/3.4\", 1.0µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": 5,
@@ -1604,18 +1624,114 @@
 		}
 	],
 	"layout": [
-		{ "part": "ring-switch", "face": "left", "y": 31.98, "height": 5.92, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 45.43, "height": 11.84, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "left", "y": 59.63, "height": 11.84, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 52.53, "height": 18.34, "source": "apple-drawing" },
-		{ "part": "notch", "face": "front", "x": 39.05, "y": 6.26, "width": 26.79, "height": 5.58, "radius": 3.72, "source": "apple-drawing" },
-		{ "part": "front-camera", "face": "front", "x": 30.75, "y": 6.17, "width": 2.6, "height": 2.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "camera-plateau", "face": "back", "x": 18.93, "y": 18.93, "width": 35.29, "height": 35.29, "radius": 10.4, "rise": 1.85, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its size and place. The corner radius is measured from it." },
-		{ "part": "ultra-wide-camera", "face": "back", "x": 12.55, "y": 12.55, "width": 14.38, "height": 14.38, "rise": 3.42, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 25.3, "y": 25.3, "width": 14.38, "height": 14.38, "rise": 3.42, "source": "apple-drawing" },
-		{ "part": "flash", "face": "back", "x": 26.97, "y": 10.87, "width": 6.28, "height": 6.28, "label": "True Tone Flash", "source": "apple-drawing" },
-		{ "part": "microphone", "face": "back", "x": 11.29, "y": 26.56, "width": 2.1, "height": 2.1, "source": "apple-drawing" },
-		{ "part": "port", "face": "bottom", "x": 39.05, "width": 9.05, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "ring-switch",
+			"face": "left",
+			"y": 31.98,
+			"height": 5.92,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 45.43,
+			"height": 11.84,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "left",
+			"y": 59.63,
+			"height": 11.84,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 52.53,
+			"height": 18.34,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 39.05,
+			"y": 6.26,
+			"width": 26.79,
+			"height": 5.58,
+			"radius": 3.72,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 30.75,
+			"y": 6.17,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "camera-plateau",
+			"face": "back",
+			"x": 18.93,
+			"y": 18.93,
+			"width": 35.29,
+			"height": 35.29,
+			"radius": 10.4,
+			"rise": 1.85,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its size and place. The corner radius is measured from it."
+		},
+		{
+			"part": "ultra-wide-camera",
+			"face": "back",
+			"x": 12.55,
+			"y": 12.55,
+			"width": 14.38,
+			"height": 14.38,
+			"rise": 3.42,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 25.3,
+			"y": 25.3,
+			"width": 14.38,
+			"height": 14.38,
+			"rise": 3.42,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "flash",
+			"face": "back",
+			"x": 26.97,
+			"y": 10.87,
+			"width": 6.28,
+			"height": 6.28,
+			"label": "True Tone Flash",
+			"source": "apple-drawing"
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 11.29,
+			"y": 26.56,
+			"width": 2.1,
+			"height": 2.1,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 39.05,
+			"width": 9.05,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

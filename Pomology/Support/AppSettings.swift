@@ -13,8 +13,8 @@ nonisolated extension Defaults.Keys {
 	/// The specs picked for the table, by `DeviceCategory` and `Property.key`. A kind of device that's missing shows the main ones.
 	static let tableColumns = Key<[String: [String]]>("tableColumns", default: [:])
 	static let tableHighlights = Key<Bool>("tableHighlights", default: true)
-	/// How each table column is coloured, by `TableColumnStyle.key`. One that's missing is worked out from its values.
-	static let tableStyles = Key<[String: TableColumnStyle]>("tableStyles", default: [:])
+	/// Table columns with their colours turned off, by `TableShading.key`.
+	static let tableUncoloured = Key<Set<String>>("tableUncoloured", default: [])
 	static let deviceCategory = Key<DeviceCategory>("deviceCategory", default: .iphone)
 
 	static let specVisibilityMode = Key<SpecVisibilityMode>("specVisibilityMode", default: .simple, iCloud: true)

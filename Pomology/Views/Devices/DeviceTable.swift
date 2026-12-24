@@ -1,4 +1,5 @@
 import Defaults
+import Haze
 import SwiftUI
 
 /// The same table on iPhone, iPad and Mac. The native one only shows a single column on iPhone.
@@ -10,21 +11,41 @@ struct DeviceTable: View {
 	@Environment(\.catalogue) private var catalogue
 	@Default(.tableColumns) private var tableColumns
 	@Default(.tableHighlights) private var highlights
-	@Default(.tableStyles) private var styles
+	@Default(.tableUncoloured) private var uncoloured
+	@Default(.units) private var units
+	@ScaledMetric private var textScale = 1
 	let devices: [Device]
 	let category: DeviceCategory
 
 	/// Picks the columns out here, so scrolling doesn't filter every property again.
 	var body: some View {
 		let columns = columns
-		DeviceTableGrid(devices: devices, category: category, columns: columns, shading: shading(for: columns), highlights: highlights)
+		DeviceTableGrid(devices: devices, category: category, columns: columns, layout: layout(for: columns), shading: shading(for: columns), coloured: coloured(columns))
+	}
+
+	/// Each column is only as wide as its title and longest value need. Long ones wrap onto a second line.
+	private func layout(for columns: [Property]) -> TableColumnLayout {
+		let formatter = SpecFormatter(units: units, catalogue: catalogue)
+		return TableColumnLayout(widths: columns.map { property in
+			let id = Catalogue.columnRowID(for: property)
+			let value = devices.map { TableColumnLayout.lineLength(of: formatter.compact(catalogue.row(id, for: $0)), wrappingAfter: 13) }.max() ?? 0
+			let title = TableColumnLayout.lineLength(of: property.label, wrappingAfter: 8)
+			// The values are monospaced. The title leaves room for its sort arrow.
+			let text = max(CGFloat(value) * 7.5, CGFloat(title) * 6.6 + 14)
+			return (max(44, text) * textScale + TableMetrics.padding * 2).rounded(.up)
+		})
 	}
 
 	private func shading(for columns: [Property]) -> [String: TableShading] {
 		Dictionary(uniqueKeysWithValues: columns.map { property in
-			let style = styles[TableColumnStyle.key(for: property, in: category)]
-			return (property.key, TableShading(property: property, devices: devices, style: style, catalogue: catalogue))
+			(property.key, TableShading(property: property, devices: devices, catalogue: catalogue))
 		})
+	}
+
+	/// The columns with their colours on, by `Property.key`.
+	private func coloured(_ columns: [Property]) -> Set<String> {
+		guard highlights else { return [] }
+		return Set(columns.filter { !uncoloured.contains(TableShading.key(for: $0, in: category)) }.map(\.key))
 	}
 
 	/// The specs picked for this kind of device. Otherwise the main ones, without any that would be empty all the way down.
@@ -37,6 +58,47 @@ struct DeviceTable: View {
 	}
 }
 
+private nonisolated enum TableMetrics {
+	static let padding: CGFloat = 9
+	/// Between the coloured cells.
+	static let gap: CGFloat = 1
+}
+
+/// Where each column starts and ends.
+private nonisolated struct TableColumnLayout: Equatable {
+	/// One more than there are columns, as the last is where the table ends.
+	private let edges: [CGFloat]
+
+	init(widths: [CGFloat]) {
+		edges = widths.reduce(into: [0]) { $0.append($0[$0.count - 1] + $1) }
+	}
+
+	func start(_ column: Int) -> CGFloat { edges[min(column, edges.count - 1)] }
+	func width(_ column: Int) -> CGFloat { edges[column + 1] - edges[column] }
+	func space(after column: Int) -> CGFloat { edges[edges.count - 1] - start(column) }
+
+	/// The columns between two points, plus one on either side.
+	func columns(from start: CGFloat, to end: CGFloat) -> Range<Int> {
+		let count = edges.count - 1
+		guard count > 0 else { return 0 ..< 0 }
+		let first = max(0, (edges.lastIndex { $0 <= start } ?? 0) - 1)
+		let last = min(count, (edges.firstIndex { $0 >= end } ?? count) + 1)
+		return min(first, last) ..< last
+	}
+
+	/// The characters in the longest line, once text longer than `limit` has wrapped onto two.
+	static func lineLength(of text: String, wrappingAfter limit: Int) -> Int {
+		guard text.count > limit else { return text.count }
+		let words = text.split(separator: " ").map(\.count)
+		var best = text.count
+		for split in words.indices.dropFirst() {
+			let first = words[..<split].reduce(split - 1, +)
+			best = min(best, max(first, text.count - first - 1))
+		}
+		return min(best, 14)
+	}
+}
+
 /// How far across the table is scrolled. Kept apart from the grid, so only the headers follow it.
 @Observable private final class DeviceTableScroll {
 	var x: CGFloat = 0
@@ -46,51 +108,36 @@ private struct DeviceTableGrid: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@Environment(Browser.self) private var browser
 	@Default(.units) private var units
-	@ScaledMetric private var rowHeight = 46
-	@ScaledMetric private var narrowNameWidth = 150
-	@ScaledMetric private var wideNameWidth = 210
-	@ScaledMetric private var columnWidth = 122
+	@ScaledMetric private var rowHeight = 34
+	@ScaledMetric private var narrowNameWidth = 144
+	@ScaledMetric private var wideNameWidth = 200
 	@State private var visibleWidth: CGFloat = 0
 	@State private var scroll = DeviceTableScroll()
 	@State private var position = ScrollPosition(idType: String.self)
 	/// What's on screen, plus some to spare. A guess until the table has been laid out.
-	@State private var visible = CellRange(rows: 0 ..< 24, columns: 0 ..< 12)
+	@State private var visibleRows = 0 ..< 24
+	@State private var visibleColumns = 0 ..< 12
 	let devices: [Device]
 	let category: DeviceCategory
 	let columns: [Property]
+	let layout: TableColumnLayout
 	/// By `Property.key`.
 	let shading: [String: TableShading]
-	let highlights: Bool
+	let coloured: Set<String>
 
 	/// Long names get more room when there's plenty.
 	private var nameWidth: CGFloat { visibleWidth < 700 ? narrowNameWidth : wideNameWidth }
 
 	var body: some View {
-		let shownColumns = visible.columns.clamped(to: 0 ..< columns.count)
-		let shownRows = visible.rows.clamped(to: 0 ..< devices.count)
-		let columnKeys = columns.map(\.key)
-		ScrollView([.horizontal, .vertical]) {
+		let shownRows = visibleRows.clamped(to: 0 ..< devices.count)
+		ScrollView {
 			VStack(alignment: .leading, spacing: 0) {
 				Color.clear.frame(height: CGFloat(shownRows.lowerBound) * rowHeight)
-				ForEach(devices[shownRows]) { device in
-					DeviceTableDataRow(
-						device: device,
-						columns: columns,
-						tints: columns[shownColumns].map { highlights ? shading[$0.key]?.colours[device.id] : nil },
-						shownColumns: shownColumns,
-						units: units,
-						nameWidth: nameWidth,
-						columnWidth: columnWidth,
-						rowHeight: rowHeight,
-						visibleWidth: visibleWidth
-					)
-					.equatable()
-				}
+				rows(devices[shownRows])
 				Color.clear.frame(height: CGFloat(devices.count - shownRows.upperBound) * rowHeight)
 			}
 		}
-		.scrollPosition($position)
-		.scrollEdgeEffectStyle(.soft, for: [.horizontal, .bottom])
+		.scrollEdgeEffectStyle(.soft, for: .bottom)
 		// Hard, or half-faded values show through the titles.
 		.scrollEdgeEffectStyle(.hard, for: .top)
 		// Part of the bar, not the scrolling content, so rows go under it just as they do under the toolbar.
@@ -102,36 +149,114 @@ private struct DeviceTableGrid: View {
 				shading: shading,
 				shownColumns: shownColumns,
 				nameWidth: nameWidth,
-				columnWidth: columnWidth,
+				layout: layout,
 				rowHeight: rowHeight
 			)
 		}
 		.onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) {
 			visibleWidth = $1
 		}
+		.onScrollGeometryChange(for: Range<Int>.self) { geometry in
+			// Rows carry on under the headers and the toolbar.
+			let rect = geometry.visibleRect
+			return cells(from: rect.minY - geometry.contentInsets.top, to: rect.maxY, by: rowHeight)
+		} action: { _, range in
+			visibleRows = range
+		}
+		.haptic(.selection, trigger: browser.sortOrder)
+	}
+
+	private var shownColumns: Range<Int> { visibleColumns.clamped(to: 0 ..< columns.count) }
+
+	/// The values scroll sideways under the names, which are a bar of their own.
+	/// It's all inside the vertical scroll view, so dragging on the names scrolls too.
+	private func rows(_ devices: ArraySlice<Device>) -> some View {
+		let columnKeys = columns.map(\.key)
+		return ScrollView(.horizontal) {
+			VStack(alignment: .leading, spacing: 0) {
+				ForEach(devices) { device in
+					DeviceTableValues(
+						device: device,
+						columns: columns,
+						tints: columns[shownColumns].map { coloured.contains($0.key) ? shading[$0.key]?.colours[device.id] : nil },
+						shownColumns: shownColumns,
+						units: units,
+						layout: layout,
+						rowHeight: rowHeight,
+						visibleWidth: max(0, visibleWidth - nameWidth)
+					)
+					.equatable()
+				}
+			}
+		}
+		.scrollPosition($position)
+		// It'd be at the end of the last row, not the bottom of the window.
+		.scrollIndicators(.hidden)
+		.scrollEdgeEffectStyle(.soft, for: .horizontal)
+		.safeAreaBar(edge: .leading, spacing: 0) {
+			VStack(spacing: 0) {
+				ForEach(devices) { device in
+					DeviceTableName(device: device, width: nameWidth, height: rowHeight)
+				}
+			}
+			// The Mac draws no edge effect beside a leading bar, so the bar brings its own blur.
+			.background {
+				DeviceTableNameBlur(scroll: scroll, nameWidth: nameWidth)
+			}
+		}
+		.frame(height: CGFloat(devices.count) * rowHeight)
 		.onScrollGeometryChange(for: CGFloat.self) { geometry in
 			geometry.contentOffset.x + geometry.contentInsets.leading
 		} action: { _, x in
 			scroll.x = x
 		}
-		.onScrollGeometryChange(for: CellRange.self) { geometry in
-			// Rows carry on under the headers and the toolbar.
-			var rect = geometry.visibleRect
-			rect.origin.y -= geometry.contentInsets.top
-			rect.size.height += geometry.contentInsets.top
-			return CellRange(showing: rect, nameWidth: nameWidth, columnWidth: columnWidth, rowHeight: rowHeight)
+		.onScrollGeometryChange(for: Range<Int>.self) { geometry in
+			// Columns carry on under the names.
+			let start = geometry.contentOffset.x
+			return layout.columns(from: start, to: start + geometry.containerSize.width + geometry.contentInsets.leading)
 		} action: { _, range in
-			visible = range
+			visibleColumns = range
 		}
-		.defaultScrollAnchor(.topLeading)
 		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: columnKeys)
 		// Different columns start from the first one, at the same device.
-		.onChange(of: columnKeys) { position.scrollTo(x: 0) }
-		.haptic(.selection, trigger: browser.sortOrder)
+		.onChange(of: columnKeys) { position.scrollTo(edge: .leading) }
 	}
 }
 
-/// The column titles. They follow the table sideways, and slide out of sight behind Name.
+/// The rows between two points, plus one on either side.
+private nonisolated func cells(from start: CGFloat, to end: CGFloat, by size: CGFloat) -> Range<Int> {
+	guard start.isFinite, end.isFinite, size > 0 else { return 0 ..< 1 }
+	let first = max(0, Int((start / size).rounded(.down)) - 1)
+	let last = max(0, Int((end / size).rounded(.up)))
+	return first ..< max(first, last) + 1
+}
+
+/// Blurs the values as they near the names. It reaches out past the names once there's something under them, so it can build up slowly.
+private struct DeviceTableNameBlur: View {
+	let scroll: DeviceTableScroll
+	let nameWidth: CGFloat
+
+	var body: some View {
+		// A third of the build-up is past the names, and the rest is under them.
+		let reach = min(max(0, scroll.x), Tuning.tableNameFade / 3)
+		let width = nameWidth + reach
+		HazeEffect(
+			maskProvider: LinearGradientMaskProvider(
+				startPoint: UnitPoint(x: (nameWidth - Tuning.tableNameFade * 2 / 3) / width, y: 0.5),
+				endPoint: .trailing,
+				startOpacity: 1,
+				endOpacity: 0
+			),
+			maxBlurRadius: Tuning.tableNameBlur,
+			scale: 0.25
+		)
+		.padding(.trailing, -reach)
+		.allowsHitTesting(false)
+		.accessibilityHidden(true)
+	}
+}
+
+/// The column titles. They follow the values sideways, and slide out of sight behind Name.
 private struct DeviceTableHeaderRow: View {
 	let scroll: DeviceTableScroll
 	let category: DeviceCategory
@@ -139,7 +264,7 @@ private struct DeviceTableHeaderRow: View {
 	let shading: [String: TableShading]
 	let shownColumns: Range<Int>
 	let nameWidth: CGFloat
-	let columnWidth: CGFloat
+	let layout: TableColumnLayout
 	let rowHeight: CGFloat
 
 	var body: some View {
@@ -148,26 +273,26 @@ private struct DeviceTableHeaderRow: View {
 			Color.clear
 				.overlay(alignment: .leading) {
 					HStack(spacing: 0) {
-						ForEach(columns[shownColumns]) { property in
+						ForEach(Array(zip(shownColumns, columns[shownColumns])), id: \.1.id) { column, property in
 							if let shading = shading[property.key] {
 								DeviceTableHeaderCell(
 									category: category,
 									property: property,
 									shading: shading,
-									width: columnWidth,
+									width: layout.width(column),
 									height: rowHeight
 								)
 							}
 						}
 					}
 					.fixedSize()
-					.offset(x: CGFloat(shownColumns.lowerBound) * columnWidth - max(0, scroll.x))
+					.offset(x: layout.start(shownColumns.lowerBound) - scroll.x)
 				}
-				.clipped()
+				.mask {
+					TableFade().padding(.leading, -TableFade.width / 2)
+				}
 				.contentShape(.rect)
 		}
-		// Pulled past the start, the whole table moves together.
-		.offset(x: max(0, -scroll.x))
 		.frame(height: rowHeight)
 		.overlay(alignment: .bottom) { Divider() }
 	}
@@ -205,7 +330,6 @@ private struct DeviceTableNameHeader: View {
 			.help("Columns")
 		}
 		.padding(.leading, 16)
-		.padding(.trailing, 4)
 		.frame(width: width, height: height)
 	}
 }
@@ -223,7 +347,7 @@ private struct DeviceTableHeaderCell: View {
 	var body: some View {
 		let current = browser.sortOrder.first
 		let order = current?.rowID == Catalogue.columnRowID(for: property) ? current?.order : nil
-		let size = CGSize(width: width - 16, height: height)
+		let size = CGSize(width: width - TableMetrics.padding * 2, height: height)
 		TableCardButton(pop: 0.3) {
 			TableColumnTitle(title: property.label, order: order)
 				.frame(width: size.width, height: size.height, alignment: .leading)
@@ -243,7 +367,30 @@ private struct DeviceTableHeaderCell: View {
 	}
 }
 
-private struct DeviceTableDataRow: View, Equatable {
+private struct DeviceTableName: View {
+	@ScaledMetric private var textSize = 12.5
+	let device: Device
+	let width: CGFloat
+	let height: CGFloat
+
+	var body: some View {
+		RouteLink(route: .device(device.id)) {
+			Text(device.name)
+				.font(.system(size: textSize, weight: .semibold))
+				.lineLimit(2)
+				.minimumScaleFactor(0.8)
+				.multilineTextAlignment(.leading)
+				// In line with the page's margin.
+				.padding(.leading, 16 - TableMetrics.padding)
+				.cell(width: width, height: height)
+		}
+		.buttonStyle(.plain)
+		.contextMenu { DeviceActions(device: device) }
+		.background(alignment: .bottom) { Divider().opacity(0.5) }
+	}
+}
+
+private struct DeviceTableValues: View, Equatable {
 	@Environment(\.catalogue) private var catalogue
 	let device: Device
 	let columns: [Property]
@@ -251,8 +398,7 @@ private struct DeviceTableDataRow: View, Equatable {
 	let tints: [TableColour?]
 	let shownColumns: Range<Int>
 	let units: UnitSystem
-	let nameWidth: CGFloat
-	let columnWidth: CGFloat
+	let layout: TableColumnLayout
 	let rowHeight: CGFloat
 	let visibleWidth: CGFloat
 
@@ -261,8 +407,7 @@ private struct DeviceTableDataRow: View, Equatable {
 			&& lhs.tints == rhs.tints
 			&& lhs.shownColumns == rhs.shownColumns
 			&& lhs.units == rhs.units
-			&& lhs.nameWidth == rhs.nameWidth
-			&& lhs.columnWidth == rhs.columnWidth
+			&& lhs.layout == rhs.layout
 			&& lhs.rowHeight == rhs.rowHeight
 			&& lhs.visibleWidth == rhs.visibleWidth
 			&& lhs.columns.count == rhs.columns.count
@@ -270,82 +415,26 @@ private struct DeviceTableDataRow: View, Equatable {
 	}
 
 	var body: some View {
-		DeviceTableRow(nameWidth: nameWidth, columnWidth: columnWidth, rowHeight: rowHeight, shownColumns: shownColumns, totalColumns: columns.count) {
-			RouteLink(route: .device(device.id)) {
-				Text(device.name)
-					.font(.subheadline.weight(.semibold))
-					.lineLimit(2)
-					.minimumScaleFactor(0.8)
-					.multilineTextAlignment(.leading)
-					.cell(width: nameWidth, height: rowHeight)
-			}
-			.buttonStyle(.plain)
-			.contextMenu { DeviceActions(device: device) }
-		} values: {
-			ForEach(Array(zip(columns[shownColumns], tints)), id: \.0.id) { property, tint in
+		HStack(spacing: 0) {
+			// Holds open the space of the columns that are scrolled off to either side.
+			Color.clear.frame(width: layout.start(shownColumns.lowerBound), height: rowHeight)
+			ForEach(Array(zip(shownColumns, tints)), id: \.0) { column, tint in
+				let property = columns[column]
 				DeviceTableCell(
 					deviceName: device.name,
 					label: property.label,
 					row: catalogue.row(Catalogue.columnRowID(for: property), for: device),
 					units: units,
 					tint: tint,
-					width: columnWidth,
+					width: layout.width(column),
 					height: rowHeight
 				)
 				.equatable()
 			}
+			Color.clear.frame(width: layout.space(after: shownColumns.upperBound), height: rowHeight)
 		}
 		// As wide as the window even when the table isn't, without making it scroll sideways.
-		.overlay(alignment: .bottomLeading) { Divider().frame(minWidth: visibleWidth) }
-	}
-}
-
-/// Pinned leading column beside horizontally windowed value columns.
-private struct DeviceTableRow<Name: View, Values: View>: View {
-	let nameWidth: CGFloat
-	let columnWidth: CGFloat
-	let rowHeight: CGFloat
-	let shownColumns: Range<Int>
-	let totalColumns: Int
-	@ViewBuilder let name: Name
-	@ViewBuilder let values: Values
-
-	var body: some View {
-		HStack(spacing: 0) {
-			name
-				.pinnedToLeading()
-				.zIndex(1)
-			HStack(spacing: 0) {
-				// Holds open the space of the columns that are scrolled off to either side.
-				Color.clear.frame(width: CGFloat(shownColumns.lowerBound) * columnWidth, height: rowHeight)
-				values
-				Color.clear.frame(width: CGFloat(totalColumns - shownColumns.upperBound) * columnWidth, height: rowHeight)
-			}
-			.hidden(underLeading: nameWidth)
-		}
-	}
-}
-
-/// The rows and columns to make.
-private struct CellRange: Equatable {
-	var rows: Range<Int>
-	var columns: Range<Int>
-
-	init(rows: Range<Int>, columns: Range<Int>) {
-		self.rows = rows
-		self.columns = columns
-	}
-
-	nonisolated init(showing rect: CGRect, nameWidth: CGFloat, columnWidth: CGFloat, rowHeight: CGFloat) {
-		/// What's between two points, plus one on either side.
-		func range(from start: CGFloat, to end: CGFloat, by size: CGFloat) -> Range<Int> {
-			guard start.isFinite, end.isFinite, size > 0 else { return 0 ..< 1 }
-			let first = max(0, Int((start / size).rounded(.down)) - 1)
-			let last = max(0, Int((end / size).rounded(.up)))
-			return first ..< max(first, last) + 1
-		}
-		rows = range(from: rect.minY, to: rect.maxY, by: rowHeight)
-		columns = range(from: rect.minX, to: rect.maxX - nameWidth, by: columnWidth)
+		.background(alignment: .bottomLeading) { Divider().opacity(0.5).frame(minWidth: visibleWidth) }
 	}
 }
 
@@ -353,6 +442,8 @@ private struct CellRange: Equatable {
 private struct DeviceTableCell: View, Equatable {
 	@Environment(\.catalogue) private var catalogue
 	@Environment(\.colorScheme) private var colorScheme
+	/// The same on every device, or the iPhone's bigger text would undo the tight columns.
+	@ScaledMetric private var textSize = 12
 	let deviceName: String
 	let label: String
 	let row: SpecRow?
@@ -370,7 +461,7 @@ private struct DeviceTableCell: View, Equatable {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
 		let plain = formatter.plain(row)
 		Text(verbatim: formatter.compact(row))
-			.font(.subheadline.monospaced())
+			.font(.system(size: textSize, design: .monospaced))
 			// Dimmed when there's nothing there, so what a device does have stands out.
 			.foregroundStyle(tint == nil && (row?.isKnown != true || row?.value.bool == false) ? .tertiary : .primary)
 			.lineLimit(2)
@@ -378,7 +469,9 @@ private struct DeviceTableCell: View, Equatable {
 			.cell(width: width, height: height)
 			.background {
 				if let tint {
-					tint.colour.opacity(colorScheme == .dark ? Tuning.tableTintDark : Tuning.tableTintLight)
+					RoundedRectangle(cornerRadius: 5, style: .continuous)
+						.fill(tint.colour.opacity(colorScheme == .dark ? Tuning.tableTintDark : Tuning.tableTintLight))
+						.padding(TableMetrics.gap)
 						.transition(.opacity)
 				}
 			}
@@ -390,24 +483,21 @@ private struct DeviceTableCell: View, Equatable {
 
 private extension View {
 	func cell(width: CGFloat, height: CGFloat) -> some View {
-		padding(.leading, 16)
+		padding(.horizontal, TableMetrics.padding)
 			.frame(width: width, height: height, alignment: .leading)
 			.contentShape(.rect)
 	}
+}
 
-	func pinnedToLeading() -> some View {
-		visualEffect { content, proxy in
-			content.offset(x: max(0, -proxy.frame(in: .scrollView).minX))
-		}
-	}
+/// Solid, apart from fading in at the leading edge.
+private struct TableFade: View {
+	static let width: CGFloat = 14
 
-	/// The pinned names have no background, so the window shows through them.
-	/// Whatever scrolls under them is clipped away instead.
-	func hidden(underLeading width: CGFloat) -> some View {
-		mask {
-			Rectangle().visualEffect { content, proxy in
-				content.offset(x: max(0, width - proxy.frame(in: .scrollView).minX))
-			}
+	var body: some View {
+		HStack(spacing: 0) {
+			LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing)
+				.frame(width: Self.width)
+			Rectangle()
 		}
 	}
 }

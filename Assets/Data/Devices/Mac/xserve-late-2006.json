@@ -60,6 +60,12 @@
 			"publisher": "InformationWeek",
 			"url": "https://www.informationweek.com/it-leadership/review-apple-s-xserve-gives-enterprises-an-alternative",
 			"checked": "2026-12-24"
+		},
+		"apple-manual": {
+			"title": "Xserve User's Guide (Late 2006)",
+			"publisher": "Apple",
+			"url": "https://images.apple.com/server/docs/Xserve_User_Guide12202006.pdf",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -214,10 +220,11 @@
 		},
 		"fanCooled": {
 			"value": true,
+			"note": "Apple's Xserve User's Guide lists cooling fan status among the system's monitored hardware.",
 			"evidence": [
 				{
-					"source": "informationweek",
-					"quote": "a bank of seven microprocessor-controlled fans"
+					"source": "apple-manual",
+					"quote": "Cooling fan status"
 				}
 			]
 		},

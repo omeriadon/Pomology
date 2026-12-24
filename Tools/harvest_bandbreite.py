@@ -49,7 +49,8 @@ def clean(value: str) -> str:
 
 def slug(value: str) -> str:
 	value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode().lower()
-	return re.sub(r"[^a-z0-9]+", "", value)
+	# The chart's text is in Australian spelling once import_band_prices.py has run, and the site's never is.
+	return re.sub(r"[^a-z0-9]+", "", value).replace("grey", "gray").replace("colour", "color")
 
 
 def fetch(url: str) -> str:

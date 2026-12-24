@@ -158,7 +158,7 @@ struct SpecFormatter {
 
 extension SpecRow {
 	/// A number for sorting and "better" highlighting. Nil when there's no meaningful order.
-	var rank: Double? {
+	nonisolated var rank: Double? {
 		switch property.type {
 			case .number: numbers.max()
 			case .numbers: value.numbers.max()

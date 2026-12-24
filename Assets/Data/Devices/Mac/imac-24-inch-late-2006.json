@@ -6,12 +6,6 @@
 	"name": "iMac (24-inch, Late 2006)",
 	"line": "imac",
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -112,6 +106,18 @@
 			"title": "iMac (Intel-based), revision of 26 February 2013",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/w/index.php?oldid=540556546",
+			"checked": "2026-12-24"
+		},
+		"macpalace-lm240wu2": {
+			"title": "LM240WU2(SL)(A1) 661-4184 iMac 24-inch A1200 LCD Panel",
+			"publisher": "Mac Palace",
+			"url": "https://www.macpalace.com/product/lm240wu2sla1-lm240wu2slb1-661-4184-inverter-board-and-gasket-imac-24-inch-lcd-panel-lm240wu2-ma456ll/",
+			"checked": "2026-12-24"
+		},
+		"beyondinfinite-lm240wu2": {
+			"title": "LG-Philips LM240WU2-SLB1 Panel Specifications",
+			"publisher": "BeyondInfinite",
+			"url": "https://www.beyondinfinite.com/lg-philips/lm240wu2-slb1/",
 			"checked": "2026-12-24"
 		}
 	},
@@ -616,11 +622,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "The 24-inch Late 2006 iMac (A1200) uses the LG.Philips LM240WU2 panel family, rated at 60 Hz.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "macpalace-lm240wu2",
+							"quote": "LM240WU2 (SL)(A1)"
+						},
+						{
+							"source": "beyondinfinite-lm240wu2",
+							"quote": "Vertical Frequency 60Hz"
 						}
 					]
 				},

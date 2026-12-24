@@ -35,6 +35,12 @@
 			"publisher": "AnandTech",
 			"url": "https://web.archive.org/web/2008/http://www.anandtech.com/mac/showdoc.aspx?i=2951&p=7",
 			"checked": "2026-12-24"
+		},
+		"ifixit-teardown": {
+			"title": "Apple TV 1st Generation Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/Apple+TV+1st+Generation+Teardown/439",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -53,16 +59,16 @@
 			]
 		},
 		"clockSpeed": {
-			"value": 1.0,
-			"note": "Apple gives no speed. AnandTech's teardown and EveryMac agree.",
+			"value": 1,
+			"note": "Apple gives no clock speed. EveryMac and iFixit's teardown both report 1.0 GHz.",
 			"evidence": [
 				{
-					"source": "anandtech-teardown",
-					"quote": "running at 1GHz (max frequency)"
+					"source": "everymac",
+					"quote": "a 1 GHz \"Dothan\" Pentium M"
 				},
 				{
-					"source": "everymac",
-					"quote": "Processor Speed: 1.0 GHz"
+					"source": "ifixit-teardown",
+					"quote": "The processor is an Intel Pentium M 1.0 GHz with 2MB L2 cache, soldered to the logic board."
 				}
 			]
 		}

@@ -113,6 +113,18 @@
 			"publisher": "LCDs-Screen",
 			"url": "https://www.lcds-screen.com/products/LM270WQ1-SDC2_LG-Display.html",
 			"checked": "2026-12-24"
+		},
+		"qarequ-lm270wq1": {
+			"title": "LM270WQ1 Series LCD Panel and iMac Models Compatibility Guide",
+			"publisher": "QAREQU",
+			"url": "https://qarequ.com/blogs/lcd-controllers/lm270wq1-series-lcd-panel-and-imac-models-compatibility-guide",
+			"checked": "2026-12-24"
+		},
+		"lg-lm270wq1": {
+			"title": "LG Display LM270WQ1 (SD)(A2) Product Specification",
+			"publisher": "LG Display",
+			"url": "https://displaytech.org/download/specs/LG%20Display/LM270WQ1%20(SD)(A2).pdf",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -676,19 +688,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM270WQ1(SD)(C2), and a panel listing gives 60Hz for it.",
+					"note": "The 2009–2013 27-inch non-Retina iMacs (A1312, A1419) use the LG Display LM270WQ1 panel family, whose datasheet specifies a 60 Hz frame frequency.",
 					"evidence": [
 						{
-							"source": "panel-parts",
-							"quote": "iMac11,3 Mid 2010"
+							"source": "qarequ-lm270wq1",
+							"quote": "Below is a compatibility reference for the LG Display LM270WQ1 series used in 27-inch non-Retina iMacs (2560 × 1440)."
 						},
 						{
-							"source": "panel-parts",
-							"quote": "LM270WQ1(SD)(C2)"
-						},
-						{
-							"source": "panel-specs",
-							"quote": "Frequency 60Hz"
+							"source": "lg-lm270wq1",
+							"quote": "fV=60Hz"
 						}
 					]
 				},

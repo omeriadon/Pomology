@@ -36,6 +36,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/111853",
 			"checked": "2026-12-24"
+		},
+		"notebookcheck": {
+			"title": "Apple S8 Processor - Benchmarks and Specs",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-S8-Processor-Benchmarks-and-Specs.722695.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -87,8 +93,18 @@
 			]
 		},
 		"clockSpeed": {
-			"value": null,
-			"note": "Only Wikipedia gives a speed (1.8GHz); no second source was found."
+			"value": 1.8,
+			"note": "Apple doesn't publish clock speeds for S-series chips. Wikipedia and Notebookcheck both give 1.8 GHz (1800 MHz) for the T8301 Thunder cores shared by S6, S7 and S8.",
+			"evidence": [
+				{
+					"source": "wiki-silicon",
+					"quote": "Thunder cores at 1.8"
+				},
+				{
+					"source": "notebookcheck",
+					"quote": "1800 MHz"
+				}
+			]
 		},
 		"process": {
 			"value": "7 nm",

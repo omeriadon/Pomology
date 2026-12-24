@@ -119,6 +119,12 @@
 			"publisher": "LCDs-Screen",
 			"url": "https://www.lcds-screen.com/products/LM270QQ1-SDA2_LG-Display.html",
 			"checked": "2026-12-24"
+		},
+		"qarequ-5k": {
+			"title": "Convert 5K iMac into External Display",
+			"publisher": "QAREQU",
+			"url": "https://qarequ.com/blogs/lcd-controllers/convert-5k-imac-into-external-display",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -660,19 +666,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM270QQ1(SD)(C1), and a panel listing gives 60Hz for the SDA2 version of the same panel.",
+					"note": "QAREQU's 5K iMac panel compatibility table lists this model's LG Display LM270QQ1 panel at a 60 Hz refresh rate.",
 					"evidence": [
 						{
-							"source": "panel-parts",
-							"quote": "iMac18,3 Retina 5K 2017"
+							"source": "qarequ-5k",
+							"quote": "Every 27-inch Retina 5K iMac from 2014 to 2020 uses an LG Display 5K panel"
 						},
 						{
-							"source": "panel-parts",
-							"quote": "LM270QQ1(SD)(C1)"
-						},
-						{
-							"source": "panel-specs",
-							"quote": "Frequency 60Hz"
+							"source": "qarequ-5k",
+							"quote": "60 Hz refresh rate"
 						}
 					]
 				},

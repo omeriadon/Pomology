@@ -35,6 +35,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2005/04/27Apple-Reduces-Prices-on-Cinema-Displays/",
 			"checked": "2026-12-23"
+		},
+		"displaytech-lm201w01": {
+			"title": "Panels in monitors: LM201W01",
+			"publisher": "DisplayTech",
+			"url": "https://displaytech.org/data/panels.in.monitors.htm?pan=LM201W01",
+			"checked": "2026-12-24"
+		},
+		"lg-lm201w01": {
+			"title": "LG.Philips LCD LM201W01-SLA1 Product Specification",
+			"publisher": "LG.Philips LCD",
+			"url": "https://www.beyondinfinite.com/lcd/Library/LG-Philips/LM201W01-SLA1.pdf",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -202,8 +214,18 @@
 			"note": "Looked in Apple's specs, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
+			"value": 60,
+			"note": "DisplayTech identifies the 20-inch aluminium Cinema Display (M9177) panel as the LG.Philips LM201W01, whose datasheet specifies a 60 Hz frame frequency.",
+			"evidence": [
+				{
+					"source": "displaytech-lm201w01",
+					"quote": "Cinema Display 20\" M9177 (aluminium)"
+				},
+				{
+					"source": "lg-lm201w01",
+					"quote": "fV=60Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,

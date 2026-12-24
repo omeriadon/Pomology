@@ -60,6 +60,20 @@ nonisolated struct ChartBand: Decodable, Hashable, Identifiable, Sendable {
 	/// The part's finish for the same colour, which this band replaces.
 	let storeFinish: String?
 	let page: BandbreitePage?
+	/// `nil` when no copy of Apple's Australian store lists the band.
+	let australianPrice: AustralianPrice?
+
+	struct AustralianPrice: Decodable, Hashable, Sendable {
+		let amount: Double
+	}
+
+	/// The price in `region`, or the US price, marked as one, when there's no Australian price.
+	func price(in region: Region) -> String? {
+		if region == .australia, let australianPrice {
+			return region.currencyPrefix + australianPrice.amount.formatted(.number.precision(.fractionLength(0 ... 2)))
+		}
+		return page?.price.map { Region.unitedStates.currencyPrefix + $0.replacing(" $", with: "") }
+	}
 
 	var release: String? {
 		guard let season, let year else { return nil }

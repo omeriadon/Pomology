@@ -35,6 +35,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2005/04/27Apple-Reduces-Prices-on-Cinema-Displays/",
 			"checked": "2026-12-23"
+		},
+		"displaytech-monitors": {
+			"title": "Panels in monitors",
+			"publisher": "DisplayTech",
+			"url": "https://displaytech.org/data/panels.in.monitors.htm",
+			"checked": "2026-12-24"
+		},
+		"lg-lm300w01": {
+			"title": "LG.Philips LCD LM300W01-STA4 Product Specification",
+			"publisher": "LG.Philips LCD",
+			"url": "https://www.beyondinfinite.com/lcd/Library/LG-Philips/LM300W01-STA4.pdf",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -202,8 +214,18 @@
 			"note": "Looked in Apple's specs, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
+			"value": 60,
+			"note": "DisplayTech identifies the 30-inch Cinema HD Display (M9179) panel as the LG.Philips LM300W01, whose datasheet specifies a 60 Hz frame frequency.",
+			"evidence": [
+				{
+					"source": "displaytech-monitors",
+					"quote": "Cinema HD Display 30\" M9179"
+				},
+				{
+					"source": "lg-lm300w01",
+					"quote": "fV=60Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,
