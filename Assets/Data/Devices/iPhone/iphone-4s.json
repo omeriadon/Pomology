@@ -1190,8 +1190,14 @@
 					]
 				},
 				"fieldOfView": {
-					"value": null,
-					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
+					"value": 63,
+					"evidence": [
+						{
+							"source": "imaging-resource-4s",
+							"quote": "Focal Length (35mm equivalent): 35mm"
+						}
+					],
+					"note": "Calculated from the 35 mm equivalent focal length. Apple doesn't give this figure."
 				},
 				"cameraVideo": {
 					"value": "1080p",
