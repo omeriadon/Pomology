@@ -59,6 +59,12 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Parts/iMac_Intel_21.5%22/Fans",
 			"checked": "2026-12-24"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -675,8 +681,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "The source gives no camera resolution."
+					"value": 0.9,
+					"note": "The article’s table gives this camera for every iMac from late 2012 to 2017, including the early 2013 education model.",
+					"evidence": [
+						{
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "720p",

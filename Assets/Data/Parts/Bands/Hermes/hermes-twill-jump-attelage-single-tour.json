@@ -11,9 +11,123 @@
 			"publisher": "Filip Chudzinski",
 			"url": "https://bandbreite.watch",
 			"checked": "2026-12-14"
+		},
+		"apple-bands-apr-2025": {
+			"title": "Apple Watch Bands (archived April 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20250401015525/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-bands-oct-2025": {
+			"title": "Apple Watch Bands (archived October 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20251008064423/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-product": {
+			"title": "Apple Watch Hermès — 42-mm Navy/Noir Twill Jump Attelage Single Tour",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MGGV4FE/A",
+			"checked": "2026-12-24"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "42-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Polyamide yarn",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Material: Polyamide Yarn"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "gris-platine-mauve",
+			"name": "Gris Platine/Mauve",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2025",
+					"quote": "Apple Watch Hermès Gris Platine/Mauve Twill Jump Attelage Single Tour"
+				}
+			]
+		},
+		{
+			"id": "kraft-bleu-glacier",
+			"name": "Kraft/Bleu Glacier",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2025",
+					"quote": "Apple Watch Hermès Kraft/Bleu Glacier Twill Jump Attelage Single Tour"
+				}
+			]
+		},
+		{
+			"id": "rose-sakura-jaune-de-naples",
+			"name": "Rose Sakura/Jaune de Naples",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2025",
+					"quote": "Apple Watch Hermès Rose Sakura/Jaune de Naples Twill Jump Attelage Single Tour"
+				}
+			]
+		},
+		{
+			"id": "gris-meyer-rouge-grenat",
+			"name": "Gris Meyer/Rouge Grenat",
+			"evidence": [
+				{
+					"source": "apple-bands-oct-2025",
+					"quote": "Apple Watch Hermès Gris Meyer/Rouge Grenat Twill Jump Attelage Single Tour"
+				}
+			]
+		},
+		{
+			"id": "navy-noir",
+			"name": "Navy/Noir",
+			"evidence": [
+				{
+					"source": "apple-bands-oct-2025",
+					"quote": "Apple Watch Hermès Navy/Noir Twill Jump Attelage Single Tour"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Gris Platine/Mauve",
+			"asset": "Devices/Watch/Bands/Twill Jump Attelage Single Tour/Gris Platine-Mauve"
+		},
+		{
+			"finish": "Kraft/Bleu Glacier",
+			"asset": "Devices/Watch/Bands/Twill Jump Attelage Single Tour/Kraft-Bleu Glacier"
+		},
+		{
+			"finish": "Rose Sakura/Jaune de Naples",
+			"asset": "Devices/Watch/Bands/Twill Jump Attelage Single Tour/Rose Sakura-Jaune de Naples"
+		},
+		{
+			"finish": "Gris Meyer/Rouge Grenat",
+			"asset": "Devices/Watch/Bands/Twill Jump Attelage Single Tour/Gris Meyer-Rouge Grenat"
+		},
+		{
+			"finish": "Navy/Noir",
+			"asset": "Devices/Watch/Bands/Twill Jump Attelage Single Tour/Navy-Noir"
+		}
+	],
 	"chart": {
 		"source": "bandbreite",
 		"order": 22,

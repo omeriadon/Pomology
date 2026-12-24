@@ -74,12 +74,6 @@
 			"url": "https://support.apple.com/en-au/118490",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-specs-same-panel": {
 			"title": "Apple Watch SE (2nd generation) - Tech Specs",
 			"publisher": "Apple",
@@ -156,6 +150,12 @@
 			"title": "How to set up and activate eSIM on your smartwatch",
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"ifixit-ltpo": {
+			"title": "The Apple Watch Display Is Special—Here’s Why",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/32943/apple-watch-ltpo-always-on-display",
 			"checked": "2026-12-24"
 		}
 	},
@@ -263,42 +263,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				10.12,
-				0.03,
-				9.12,
-				0.1,
-				8.12,
-				0.23,
-				7.12,
-				0.45,
-				6.11,
-				0.79,
-				5.13,
-				1.3,
-				4.23,
-				1.92,
-				3.39,
-				2.6,
-				2.6,
-				3.35,
-				1.87,
-				4.2,
-				1.25,
-				5.13,
-				0.79,
-				6.11,
-				0.45,
-				7.12,
-				0.23,
-				8.12,
-				0.1,
-				9.12,
-				0.03,
-				10.12,
-				0.0
-			],
+			"value": [0.0, 10.12, 0.03, 9.12, 0.1, 8.12, 0.23, 7.12, 0.45, 6.11, 0.79, 5.13, 1.3, 4.23, 1.92, 3.39, 2.6, 2.6, 3.35, 1.87, 4.2, 1.25, 5.13, 0.79, 6.11, 0.45, 7.12, 0.23, 8.12, 0.1, 9.12, 0.03, 10.12, 0.0],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -442,7 +407,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -746,11 +711,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"note": "iFixit's article on the Series 5 always-on display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "its 60 for all watches"
+							"source": "ifixit-ltpo",
+							"quote": "Apple says it can lower the Apple Watch refresh rate from 60Hz down to 1Hz when the watch is inactive."
 						}
 					]
 				},
@@ -1190,30 +1155,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 12.26,
-			"height": 7.5,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 26.2,
-			"height": 11,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 17,
-			"y": 20,
-			"width": 22.6,
-			"height": 22.6,
-			"rise": 1.97,
-			"source": "apple-guidelines-2020"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 12.26, "height": 7.5, "source": "apple-guidelines-2020" },
+		{ "part": "side-button", "face": "right", "y": 26.2, "height": 11, "source": "apple-guidelines-2020" },
+		{ "part": "sensor-dome", "face": "back", "x": 17, "y": 20, "width": 22.6, "height": 22.6, "rise": 1.97, "source": "apple-guidelines-2020" }
 	],
 	"finishes": [
 		{

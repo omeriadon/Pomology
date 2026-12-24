@@ -113,6 +113,12 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/imac-aluminum-tapered-edge-display-vesa-details.html",
 			"checked": "2026-12-24"
+		},
+		"ifixit-teardown-2017": {
+			"title": "iMac Intel 21.5\" Retina 4K Display 2017 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/iMac+Intel+21.5-Inch+Retina+4K+Display+2017+Teardown/92170",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -261,8 +267,14 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Sources disagree: Apple says only Microphone, EveryMac’s page for this model says 1, and its 2019 and 2020 comparison says the earlier iMacs of this design have dual microphones."
+			"value": 1,
+			"note": "iFixit’s teardown of this model found one, below the display. EveryMac’s comparison of these iMacs says two, which the teardown doesn’t bear out.",
+			"evidence": [
+				{
+					"source": "ifixit-teardown-2017",
+					"quote": "This year, it seems Apple switched to a single microphone"
+				}
+			]
 		},
 		"chip": {
 			"value": "core-7th-generation",

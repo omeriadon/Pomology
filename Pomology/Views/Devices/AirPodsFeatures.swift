@@ -33,7 +33,7 @@ extension DeviceConnectivityFeatures {
 			}
 		}
 
-		self.init(groups: [
+		let groups: [[Feature?]] = [
 			// Audio
 			[
 				feature("activeNoiseCancellation", .system("waveform.slash")),
@@ -70,7 +70,8 @@ extension DeviceConnectivityFeatures {
 				feature("motionAccelerometer", .system("move.3d")),
 				feature("speechAccelerometer", .system("person.wave.2")),
 			],
-		].map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
+		]
+		self.init(groups: groups.map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
 	}
 }
 
@@ -100,7 +101,7 @@ struct AirPodsFeaturesSection: View {
 	}
 }
 
-#Preview {
+#Preview("Phone, light", traits: .fixedLayout(width: 390, height: 1900)) {
 	@Previewable @Environment(\.catalogue) var catalogue
 	ScrollView {
 		VStack(alignment: .leading, spacing: 24) {
@@ -113,9 +114,12 @@ struct AirPodsFeaturesSection: View {
 		.padding()
 	}
 	.fontDesign(.monospaced)
+	.environment(Browser())
+	.background(.background)
+	.preferredColorScheme(.light)
 }
 
-#Preview("Two cases, few features") {
+#Preview("Two cases, wide, dark", traits: .fixedLayout(width: 720, height: 2100)) {
 	@Previewable @Environment(\.catalogue) var catalogue
 	ScrollView {
 		VStack(alignment: .leading, spacing: 24) {
@@ -128,4 +132,6 @@ struct AirPodsFeaturesSection: View {
 		.padding()
 	}
 	.fontDesign(.monospaced)
+	.environment(Browser())
+	.preferredColorScheme(.dark)
 }

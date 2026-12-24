@@ -127,6 +127,7 @@ struct DeviceSensorFeatures: View {
 				}
 			}
 			.multilineTextAlignment(.center)
+			.fixedSize(horizontal: false, vertical: true)
 		}
 		.opacity(feature.isAvailable ? 1 : Self.dimmed)
 		.accessibilityElement(children: .combine)
@@ -149,10 +150,10 @@ private struct SensorPreview: View {
 	}
 }
 
-#Preview("Phone, light", traits: .fixedLayout(width: 390, height: 1300)) {
+#Preview("Phone, light", traits: .fixedLayout(width: 390, height: 1400)) {
 	SensorPreview().preferredColorScheme(.light)
 }
 
-#Preview("Wide, dark", traits: .fixedLayout(width: 720, height: 1300)) {
+#Preview("Wide, dark", traits: .fixedLayout(width: 720, height: 1400)) {
 	SensorPreview().preferredColorScheme(.dark)
 }

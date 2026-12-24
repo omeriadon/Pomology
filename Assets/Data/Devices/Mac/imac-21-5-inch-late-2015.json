@@ -107,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/109513",
 			"checked": "2026-12-24"
+		},
+		"everymac-specs-2-8": {
+			"title": "iMac 21.5-Inch, Late 2015 (2.8 GHz) specs",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/specs/imac-core-i5-2.8-21-inch-aluminum-late-2015-specs.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -835,8 +841,14 @@
 					]
 				},
 				"graphicsMemory": {
-					"value": null,
-					"note": "Apple's page gives no graphics memory for this integrated graphics."
+					"value": "Shared with main memory",
+					"note": "Apple gives no figure for this integrated graphics.",
+					"evidence": [
+						{
+							"source": "everymac-specs",
+							"quote": "\"integrated\" Intel HD Graphics 6000 graphics processor that shares system memory"
+						}
+					]
 				}
 			}
 		},
@@ -950,8 +962,14 @@
 					]
 				},
 				"graphicsMemory": {
-					"value": null,
-					"note": "Apple's page gives no graphics memory for this integrated graphics."
+					"value": "Shared with main memory",
+					"note": "Apple gives no figure for this integrated graphics.",
+					"evidence": [
+						{
+							"source": "everymac-specs-2-8",
+							"quote": "\"integrated\" Intel Iris Pro 6200 graphics processor that shares system memory"
+						}
+					]
 				}
 			}
 		}

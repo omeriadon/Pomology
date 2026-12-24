@@ -140,7 +140,7 @@ struct DeviceView: View {
 				case "display": hasDisplayVisual
 				case "connectivity": hasConnectivityVisual
 				case "safety": hasSafetyVisual
-				case "health": hasSensorVisual
+				case "health" where shown.category == "watch": hasSensorVisual
 				case "ports": hasPortsVisual
 				case "battery": hasBatteryVisual
 				case "audio" where shown.category == "homepod":
@@ -366,7 +366,7 @@ private struct DevicePageSection: View {
 						SpecRows(rows: sectionRows)
 					}
 				}
-			case "health":
+			case "health" where shown.category == "watch":
 				titled {
 					let features = DeviceSensorFeatures(device: shown)
 					let sectionRows = catalogue.rows(for: shown).filter {

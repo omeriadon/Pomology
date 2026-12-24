@@ -110,12 +110,6 @@
 			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
 			"checked": "2026-12-14"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"bosshunting-s10": {
 			"title": "Apple Watch Series 10 release date and price in Australia",
 			"publisher": "Boss Hunting",
@@ -168,6 +162,12 @@
 			"title": "How to set up and activate eSIM on your smartwatch",
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"bgr-series-10": {
+			"title": "Apple Watch Series 10 review",
+			"publisher": "BGR",
+			"url": "https://www.bgr.com/reviews/apple-watch-series-10-review/",
 			"checked": "2026-12-24"
 		}
 	},
@@ -675,26 +675,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				23.0,
-				0.02,
-				13.99,
-				0.34,
-				9.54,
-				1.39,
-				6.17,
-				3.38,
-				3.38,
-				6.17,
-				1.39,
-				9.53,
-				0.34,
-				13.69,
-				0.02,
-				19.88,
-				0.0
-			],
+			"value": [0.0, 23.0, 0.02, 13.99, 0.34, 9.54, 1.39, 6.17, 3.38, 3.38, 6.17, 1.39, 9.53, 0.34, 13.69, 0.02, 19.88, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -790,11 +771,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"note": "BGR's spec table gives 1–60Hz for both sizes.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "its 60 for all watches"
+							"source": "bgr-series-10",
+							"quote": "1Hz-60Hz"
 						}
 					]
 				},
@@ -835,26 +816,7 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [
-						0.0,
-						14.31,
-						0.05,
-						9.29,
-						0.32,
-						6.29,
-						0.99,
-						4.17,
-						2.16,
-						2.46,
-						3.79,
-						1.18,
-						5.83,
-						0.41,
-						8.65,
-						0.07,
-						12.44,
-						0.0
-					],
+					"value": [0.0, 14.31, 0.05, 9.29, 0.32, 6.29, 0.99, 4.17, 2.16, 2.46, 3.79, 1.18, 5.83, 0.41, 8.65, 0.07, 12.44, 0.0],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -1130,30 +1092,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 14.34,
-			"height": 7.25,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 29.25,
-			"height": 12.43,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 19.5,
-			"y": 23,
-			"width": 26.6,
-			"height": 26.6,
-			"rise": 2.44,
-			"source": "apple-drawing"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 14.34, "height": 7.25, "source": "apple-drawing" },
+		{ "part": "side-button", "face": "right", "y": 29.25, "height": 12.43, "source": "apple-drawing" },
+		{ "part": "sensor-dome", "face": "back", "x": 19.5, "y": 23, "width": 26.6, "height": 26.6, "rise": 2.44, "source": "apple-drawing" }
 	],
 	"finishes": [
 		{

@@ -163,6 +163,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/ipad-pro-10-5-and-12-9-inch-models-introduces-worlds-most-advanced-display-breakthrough-performance/",
 			"checked": "2026-12-23"
+		},
+		"apple-camera-formats": {
+			"title": "iOS Device Compatibility Reference: Cameras",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1263,8 +1269,18 @@
 					"note": "Apple's list of camera features has no optical stabilisation."
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say whether this camera can focus."
+					"value": "Fixed Focus",
+					"note": "Apple's table of this camera's capture formats leaves the autofocus column empty for every format.",
+					"evidence": [
+						{
+							"source": "apple-camera-formats",
+							"quote": "Auto Focus system supported: P - Phase detection (focus pixels; faster) C - Contrast detection (slower)"
+						},
+						{
+							"source": "apple-camera-formats",
+							"quote": "iPad Pro 12.9-inch (2nd generation) / iPad Pro 10.5-inch Front Camera Type Dimensions FPS HRSI FOV Binned VIS Zoom Upscale AF ISO SS VHDR Color 420v 192 x 144 2-30 3088 x 2320 54.201 NO 145.00 16.08 23-2208"
+						}
+					]
 				},
 				"slowMotion": {
 					"value": "None",

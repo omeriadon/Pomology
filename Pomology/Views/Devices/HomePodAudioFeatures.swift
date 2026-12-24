@@ -17,7 +17,7 @@ extension DeviceConnectivityFeatures {
 		}
 
 		let isMini = device.line == "mini"
-		self.init(groups: [
+		let groups: [[Feature?]] = [
 			[
 				count("tweeters", "circle.hexagongrid"),
 				count("fullRangeDrivers", "hifispeaker"),
@@ -35,7 +35,8 @@ extension DeviceConnectivityFeatures {
 				feature("multiroomAudio", .system("homepod.and.homepodmini")),
 				feature("surroundSound", .system(isMini ? "homepodmini.and.appletv" : "homepod.and.appletv")),
 			],
-		].map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
+		]
+		self.init(groups: groups.map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
 	}
 }
 
@@ -58,18 +59,18 @@ extension DeviceConnectivityFeatures {
 	.fontDesign(.monospaced)
 }
 
-#Preview("Dark, wide", traits: .fixedLayout(width: 760, height: 1200)) {
+// As wide as the page's column on a phone.
+#Preview("Phone", traits: .fixedLayout(width: 323, height: 900)) {
 	@Previewable @Environment(\.catalogue) var catalogue
-	VStack(alignment: .leading, spacing: 16) {
-		ForEach(["homepod-2nd-generation", "homepod-mini"], id: \.self) { id in
-			if let device = catalogue.device(id) {
-				Text(device.name).font(.headline)
-				DeviceConnectivityFeatures(homePod: device, audioRows: catalogue.rows(for: device).filter { $0.property.section == "audio" })
+	ScrollView {
+		VStack(alignment: .leading, spacing: 16) {
+			ForEach(["homepod-2nd-generation", "homepod-mini"], id: \.self) { id in
+				if let device = catalogue.device(id) {
+					Text(device.name).font(.headline)
+					DeviceConnectivityFeatures(homePod: device, audioRows: catalogue.rows(for: device).filter { $0.property.section == "audio" })
+				}
 			}
 		}
 	}
-	.padding()
 	.fontDesign(.monospaced)
-	.background(.background)
-	.preferredColorScheme(.dark)
 }
