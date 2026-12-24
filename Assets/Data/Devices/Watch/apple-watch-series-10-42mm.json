@@ -104,12 +104,6 @@
 			"url": "https://support.apple.com/en-au/102454",
 			"checked": "2026-12-14"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"everymac-prices": {
 			"title": "All MSRP Apple Watch prices in Australia",
 			"publisher": "EveryMac",
@@ -168,6 +162,18 @@
 			"title": "How to set up and activate eSIM on your smartwatch",
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"bgr-series-10": {
+			"title": "Apple Watch Series 10 review",
+			"publisher": "BGR",
+			"url": "https://www.bgr.com/reviews/apple-watch-series-10-review/",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
 			"checked": "2026-12-24"
 		}
 	},
@@ -455,6 +461,15 @@
 				}
 			]
 		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
+				}
+			]
+		},
 		"heartSensorOptical": {
 			"value": true,
 			"evidence": [
@@ -677,26 +692,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				21.03,
-				0.02,
-				13.03,
-				0.35,
-				8.42,
-				1.57,
-				5.03,
-				3.19,
-				2.95,
-				5.33,
-				1.4,
-				8.78,
-				0.29,
-				13.22,
-				0.01,
-				18.22,
-				0.0
-			],
+			"value": [0.0, 21.03, 0.02, 13.03, 0.35, 8.42, 1.57, 5.03, 3.19, 2.95, 5.33, 1.4, 8.78, 0.29, 13.22, 0.01, 18.22, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -792,11 +788,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"note": "BGR's spec table gives 1–60Hz for both sizes.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "its 60 for all watches"
+							"source": "bgr-series-10",
+							"quote": "1Hz-60Hz"
 						}
 					]
 				},
@@ -837,26 +833,7 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [
-						0.0,
-						10.39,
-						0.04,
-						8.11,
-						0.29,
-						5.41,
-						0.9,
-						3.53,
-						1.97,
-						2.03,
-						3.47,
-						0.93,
-						5.36,
-						0.3,
-						8.17,
-						0.03,
-						10.58,
-						0.0
-					],
+					"value": [0.0, 10.39, 0.04, 8.11, 0.29, 5.41, 0.9, 3.53, 1.97, 2.03, 3.47, 0.93, 5.36, 0.3, 8.17, 0.03, 10.58, 0.0],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -1135,30 +1112,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 13.08,
-			"height": 7.25,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 26.76,
-			"height": 11.92,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 18,
-			"y": 21,
-			"width": 25.39,
-			"height": 25.39,
-			"rise": 2.04,
-			"source": "apple-drawing"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 13.08, "height": 7.25, "source": "apple-drawing" },
+		{ "part": "side-button", "face": "right", "y": 26.76, "height": 11.92, "source": "apple-drawing" },
+		{ "part": "sensor-dome", "face": "back", "x": 18, "y": 21, "width": 25.39, "height": 25.39, "rise": 2.04, "source": "apple-drawing" }
 	],
 	"finishes": [
 		{

@@ -25,6 +25,7 @@ nonisolated extension Part {
 		if !Cleared.bandChart, chart != nil {
 			if Set(sources.keys) == ["bandbreite"] { return nil }
 			copy.chart = nil
+			copy.sources["bandbreite"] = nil
 		}
 		return copy
 	}
@@ -57,6 +58,12 @@ nonisolated extension OperatingSystem {
 		var copy = self
 		if icon.asset.map(Cleared.photo) != true {
 			copy.icon = Icon(value: nil, asset: nil, darkVariant: nil)
+		}
+		// Sign in with Apple's symbol is the Apple logo.
+		copy.features = features?.map { feature in
+			var feature = feature
+			if feature.symbol == "apple.logo" { feature.symbol = "person.badge.key" }
+			return feature
 		}
 		return copy
 	}

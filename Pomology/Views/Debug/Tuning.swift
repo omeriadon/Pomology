@@ -13,9 +13,9 @@ struct Tunables {
 	let rowHighlightHold = Tunable("rowHighlight.hold", "Search row highlight hold", 1.4, in: 0.4 ... 4, step: 0.1)
 	let rowHighlightFade = Tunable("rowHighlight.fade", "Search row highlight fade", 0.35, in: 0.1 ... 1, step: 0.05)
 
-	let allBlur = Tunable("all.blur", "All: Everything blur", 7, in: 0 ... 20, step: 0.5)
+	let allBlur = Tunable("all.blur", "All: Everything blur at the bottom", 8, in: 0 ... 20, step: 0.5)
 	let allClearDistance = Tunable("all.clearDistance", "All: scroll to clear the blur", 200, in: 40 ... 500, step: 10)
-	let allTileHeight = Tunable("all.tileHeight", "All: tile height", 74, in: 56 ... 110, step: 2)
+	let allTileHeight = Tunable("all.tileHeight", "All: tile height", 84, in: 56 ... 110, step: 2)
 
 	let tableTintLight = Tunable("table.tintLight", "Table highlight opacity, light", 0.4, in: 0.1 ... 1, step: 0.02)
 	let tableTintDark = Tunable("table.tintDark", "Table highlight opacity, dark", 0.42, in: 0.1 ... 1, step: 0.02)

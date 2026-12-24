@@ -77,6 +77,18 @@
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
 			"checked": "2026-12-24"
+		},
+		"wikipedia-imac-2013": {
+			"title": "iMac (Intel-based), revision of 26 February 2013",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?oldid=540556546",
+			"checked": "2026-12-24"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -223,8 +235,14 @@
 			]
 		},
 		"frameMaterial": {
-			"value": null,
-			"note": "The sources call the enclosure “ice white” but don't name the material."
+			"value": "Polycarbonate",
+			"note": "Said of the earliest Intel iMacs, which this mid 2006 education model is one of.",
+			"evidence": [
+				{
+					"source": "wikipedia-imac",
+					"quote": "reused the same white polycarbonate enclosure"
+				}
+			]
 		},
 		"touchID": {
 			"value": false,
@@ -633,12 +651,24 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "The sources give no camera resolution."
+					"value": 0.3,
+					"note": "The article’s table gives one iSight camera for every 2006 iMac.",
+					"evidence": [
+						{
+							"source": "wikipedia-imac-2013",
+							"quote": "iSight Camera (640 x 480 0.3 MP)"
+						}
+					]
 				},
 				"cameraVideo": {
-					"value": null,
-					"note": "The sources give no video resolution."
+					"value": "480p",
+					"note": "The article’s table gives one iSight camera for every 2006 iMac.",
+					"evidence": [
+						{
+							"source": "wikipedia-imac-2013",
+							"quote": "iSight Camera (640 x 480 0.3 MP)"
+						}
+					]
 				}
 			}
 		}

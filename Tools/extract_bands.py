@@ -713,6 +713,9 @@ def match_store(part, bands, family):
 		# A new Pride or Unity edition reuses the name for a different design.
 		if finish["name"].startswith(("Pride Edition", "Black Unity")):
 			continue
+		# Sport Band's 2026 Clementine is a different shade from the chart's 2019 one.
+		if (part["id"], finish["id"]) == ("sport-band", "clementine-2026"):
+			continue
 		same = [b for b in bands if colour_key(b["name"], family) == colour_key(finish["name"], family) and b["image"]]
 		if same:
 			max(same, key=lambda b: (b["year"] or 0, SEASONS.index(b["season"]) if b["season"] else 0))["storeFinish"] = finish["id"]

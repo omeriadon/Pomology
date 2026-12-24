@@ -1,38 +1,51 @@
+import Haze
 import SwiftUI
 
-/// The page in All: Recent, then everything as tiles. Everything is blurred until it's scrolled up, so Recent is
-/// what's read first. Only iPhone and iPad show it, but it builds for the Mac too, where its previews are drawn.
+/// The page in All: Recent, then everything as tiles. Everything gets blurrier down the screen until it's
+/// scrolled up, so Recent is what's read first. Only iPhone and iPad show it, but it builds for the Mac too, where its previews are drawn.
 struct AllPage: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	let bottomSpace: CGFloat
 	let close: () -> Void
 	/// For previews, which can't be scrolled.
 	var startsAtEverything = false
-	/// Held here and read only by the veil, so scrolling doesn't redraw the page.
+	/// Held here and read only by the blur and the tap area, so scrolling doesn't redraw the page.
 	@State private var focus = EverythingFocus()
 
+	/// Where Everything starts, from the top of the page.
+	@State private var everythingTop: CGFloat?
+
 	private static let everything = "everything"
+	private static let page = "page"
 
 	var body: some View {
 		let distance = Tuning.allClearDistance
 		ScrollViewReader { proxy in
 			ScrollView {
-				VStack(spacing: 14) {
+				VStack(spacing: 20) {
 					AllRecent(close: close)
 					#if DEBUG
 						AllDebugRow(close: close)
 					#endif
-					EverythingVeil(focus: focus) {
-						withAnimation(reduceMotion ? nil : .smooth(duration: 0.4)) {
-							proxy.scrollTo(Self.everything, anchor: .top)
+					AllEverything(close: close)
+						.overlay {
+							EverythingTapArea(focus: focus) {
+								withAnimation(reduceMotion ? nil : .smooth(duration: 0.4)) {
+									proxy.scrollTo(Self.everything, anchor: .top)
+								}
+							}
 						}
-					} content: {
-						AllEverything(close: close)
-					}
-					.padding(.top, 8)
-					.id(Self.everything)
+						.onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.page)).minY } action: { everythingTop = $0 }
+						.padding(.top, 12)
+						.id(Self.everything)
 				}
 				.padding(.horizontal, 16)
+				.coordinateSpace(.named(Self.page))
+			}
+			.overlay {
+				if let everythingTop {
+					EverythingBlur(focus: focus, top: everythingTop)
+				}
 			}
 			.scrollEdgeEffectStyle(.soft, for: .all)
 			.contentMargins(.bottom, bottomSpace + 20, for: .scrollContent)
@@ -61,26 +74,49 @@ struct AllPage: View {
 	var progress: CGFloat = 0
 }
 
-/// Blurs everything under Recent by one amount, which falls away with the scroll. While it's mostly blurred, a tap
-/// scrolls to it rather than opening a tile. VoiceOver gets it sharp, with every tile ready to activate.
-private struct EverythingVeil<Content: View>: View {
+/// Blurs the screen from where Everything starts, more towards the bottom. It stays put while the page moves, and its
+/// strength falls away with the scroll. VoiceOver gets everything sharp.
+private struct EverythingBlur: View {
+	@Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
+	let focus: EverythingFocus
+	/// Where Everything starts at rest, from the top of the page.
+	let top: CGFloat
+
+	var body: some View {
+		if !isVoiceOverOn, focus.progress < 1 {
+			HazeEffect(
+				maskProvider: LinearGradientMaskProvider(
+					startPoint: .top,
+					endPoint: UnitPoint(x: 0.5, y: 0.65),
+					startOpacity: 0,
+					endOpacity: 1
+				),
+				maxBlurRadius: Tuning.allBlur * (1 - focus.progress),
+				scale: 0.25
+			)
+			.padding(.top, top)
+			.ignoresSafeArea(edges: .bottom)
+			.allowsHitTesting(false)
+			.accessibilityHidden(true)
+		}
+	}
+}
+
+/// While Everything is mostly blurred, a tap below its first row, which is still readable, scrolls to it rather than
+/// opening a tile.
+private struct EverythingTapArea: View {
 	@Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
 	let focus: EverythingFocus
 	let reveal: () -> Void
-	@ViewBuilder let content: Content
 
 	var body: some View {
-		let progress = isVoiceOverOn ? 1 : focus.progress
-		content
-			.blur(radius: Tuning.allBlur * (1 - progress))
-			.overlay {
-				if progress < 0.5 {
-					Color.clear
-						.contentShape(.rect)
-						.onTapGesture(perform: reveal)
-						.accessibilityHidden(true)
-				}
-			}
+		if !isVoiceOverOn, focus.progress < 0.5 {
+			Color.clear
+				.contentShape(.rect)
+				.onTapGesture(perform: reveal)
+				.padding(.top, Tuning.allTileHeight + 36)
+				.accessibilityHidden(true)
+		}
 	}
 }
 
@@ -205,12 +241,13 @@ private struct AllEverything: View {
 	let close: () -> Void
 
 	var body: some View {
-		VStack(spacing: 18) {
+		VStack(spacing: 32) {
 			ForEach(MenuGroup.all(in: catalogue)) { group in
-				VStack(spacing: 8) {
-					AllHeader(title: group.title, showsPin: group.tabs.contains { $0.hasLists && browser.pinnedTabs.contains($0) })
+				VStack(spacing: 12) {
+					AllHeader(title: group.title, showsPin: group.tabs.contains { ($0.hasLists || $0 == .utilities) && browser.pinnedTabs.contains($0) })
 					TileGrid(minimumWidth: tileWidth) {
-						ForEach(group.places) { place in
+						// Every utility has its own tile, so the list of them isn't needed too.
+						ForEach(group.places.filter { $0 != .utilities }) { place in
 							AllTile(place: place, close: close)
 						}
 					}
@@ -227,39 +264,24 @@ private struct AllTile: View {
 	let place: MenuPlace
 	let close: () -> Void
 
-	/// In All, the last utility stands for the rest of them.
-	private var title: String {
-		place == .utilities ? String(localized: "All \(UtilityKind.allCases.count)") : place.title
-	}
-
-	private var spokenTitle: String {
-		place == .utilities ? String(localized: "All Utilities") : place.fullTitle
-	}
-
 	var body: some View {
 		let isPinned = place.pinnableTab.map(browser.pinnedTabs.contains) ?? false
 		Button {
 			browser.open(place)
 			close()
 		} label: {
-			VStack(spacing: 6) {
-				Group {
-					if place == .utilities {
-						Image(systemName: "ellipsis")
-					} else {
-						place.icon(in: catalogue)
-					}
-				}
-				.font(.system(size: symbolSize))
-				.frame(height: symbolSize * 1.25)
-				Text(title)
+			VStack(spacing: 8) {
+				place.icon(in: catalogue)
+					.font(.system(size: symbolSize))
+					.frame(height: symbolSize * 1.25)
+				Text(place.title)
 					.font(.caption2)
 					.multilineTextAlignment(.center)
 					// A single word shrinks to fit rather than breaking in the middle.
-					.lineLimit(title.contains(" ") ? 2 : 1)
+					.lineLimit(place.title.contains(" ") ? 2 : 1)
 					.minimumScaleFactor(0.75)
 			}
-			.padding(.top, 11)
+			.padding(.top, 14)
 			.padding(.horizontal, 2)
 			.padding(.bottom, 6)
 			.frame(maxWidth: .infinity, minHeight: Tuning.allTileHeight, maxHeight: .infinity, alignment: .top)
@@ -277,7 +299,7 @@ private struct AllTile: View {
 		}
 		.buttonStyle(.plain)
 		.animation(.smooth(duration: 0.3), value: isPinned)
-		.accessibilityLabel(spokenTitle)
+		.accessibilityLabel(place.fullTitle)
 		.accessibilityValue(isPinned ? String(localized: "Pinned") : "")
 	}
 }
@@ -285,7 +307,7 @@ private struct AllTile: View {
 /// As many equal columns as fit, never fewer than two, with every tile in a row as tall as the tallest.
 private struct TileGrid: Layout {
 	let minimumWidth: CGFloat
-	private let spacing: CGFloat = 8
+	private let spacing: CGFloat = 12
 
 	private func rows(of subviews: Subviews, in width: CGFloat) -> (tileWidth: CGFloat, columns: Int, heights: [CGFloat]) {
 		let columns = max(2, Int((width + spacing) / (minimumWidth + spacing)))

@@ -167,6 +167,12 @@
 			"publisher": "ecoATM",
 			"url": "https://blog.ecoatm.com/iphone-price-history/",
 			"checked": "2026-12-23"
+		},
+		"wikipedia-14-pro": {
+			"title": "iPhone 14 Pro",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPhone_14_Pro",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -965,8 +971,14 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Apple lists built-in microphones but gives no number."
+			"value": 3,
+			"note": "This count rests on Wikipedia alone: no Apple page or teardown that confirms it was found.",
+			"evidence": [
+				{
+					"source": "wikipedia-14-pro",
+					"quote": "3 microphones"
+				}
+			]
 		},
 		"compass": {
 			"value": true,

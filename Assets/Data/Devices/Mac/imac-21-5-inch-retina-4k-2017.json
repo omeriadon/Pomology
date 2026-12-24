@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -112,6 +106,24 @@
 			"title": "Aluminum 2012-2020 iMac Display, VESA Mount Details",
 			"publisher": "EveryMac",
 			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-tapered-edge-faq/imac-aluminum-tapered-edge-display-vesa-details.html",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown-2017": {
+			"title": "iMac Intel 21.5\" Retina 4K Display 2017 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/iMac+Intel+21.5-Inch+Retina+4K+Display+2017+Teardown/92170",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 21 5 inch a1418)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-21-5-inch-a1418-lcd-display-assembly-661-07322",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM215UH1-SDB1 panel specification",
+			"publisher": "Taiwan Screen",
+			"url": "https://www.twscreen.com/en/lcdpanel/21434/lgdisplay/lm215uh1-sdb1/21.5/4096x2304-Monitor-LCD-Panel",
 			"checked": "2026-12-24"
 		}
 	},
@@ -261,8 +273,14 @@
 			]
 		},
 		"microphones": {
-			"value": null,
-			"note": "Sources disagree: Apple says only Microphone, EveryMac’s page for this model says 1, and its 2019 and 2020 comparison says the earlier iMacs of this design have dual microphones."
+			"value": 1,
+			"note": "iFixit’s teardown of this model found one, below the display. EveryMac’s comparison of these iMacs says two, which the teardown doesn’t bear out.",
+			"evidence": [
+				{
+					"source": "ifixit-teardown-2017",
+					"quote": "This year, it seems Apple switched to a single microphone"
+				}
+			]
 		},
 		"chip": {
 			"value": "core-7th-generation",
@@ -654,11 +672,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM215UH1(SD)(B1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac18,2 Retina 4K 2017"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM215UH1(SD)(B1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},

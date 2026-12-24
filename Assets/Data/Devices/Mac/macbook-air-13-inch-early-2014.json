@@ -125,6 +125,12 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Early+2015+Teardown/38266",
 			"checked": "2026-12-24"
+		},
+		"afp-a1496": {
+			"title": "Battery A1496 (genuine)",
+			"publisher": "Apple Fix Pros",
+			"url": "https://www.applefixpros.com/product/battery-a1496/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -491,10 +497,19 @@
 		},
 		"batteryCapacity": {
 			"value": 7150,
+			"note": "iFixit's teardown of the Early 2015 and Apple Fix Pros' listing of the genuine A1496 agree.",
 			"evidence": [
 				{
 					"source": "ifixit-teardown-2015",
 					"quote": "continues to sport a 7.6 V, 54 Wh, 7150 mAh battery"
+				},
+				{
+					"source": "afp-a1496",
+					"quote": "A1466 2013/2014/2015/2017"
+				},
+				{
+					"source": "afp-a1496",
+					"quote": "54.4Wh/7150mAh"
 				}
 			]
 		},

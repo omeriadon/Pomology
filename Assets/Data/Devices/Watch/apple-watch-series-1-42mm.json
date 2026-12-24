@@ -120,6 +120,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/104959",
 			"checked": "2026-12-22"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -181,42 +187,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				7.45,
-				0.03,
-				6.72,
-				0.11,
-				5.99,
-				0.25,
-				5.27,
-				0.46,
-				4.56,
-				0.77,
-				3.88,
-				1.18,
-				3.26,
-				1.64,
-				2.68,
-				2.13,
-				2.13,
-				2.67,
-				1.62,
-				3.25,
-				1.16,
-				3.88,
-				0.77,
-				4.56,
-				0.47,
-				5.27,
-				0.26,
-				5.99,
-				0.11,
-				6.72,
-				0.03,
-				7.45,
-				0.0
-			],
+			"value": [0.0, 7.45, 0.03, 6.72, 0.11, 5.99, 0.25, 5.27, 0.46, 4.56, 0.77, 3.88, 1.18, 3.26, 1.64, 2.68, 2.13, 2.13, 2.67, 1.62, 3.25, 1.16, 3.88, 0.77, 4.56, 0.47, 5.27, 0.26, 5.99, 0.11, 6.72, 0.03, 7.45, 0.0],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -366,7 +337,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -520,6 +491,15 @@
 				{
 					"source": "apple-announcement-2017",
 					"quote": "Apple designed a new custom wireless chip called W2"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -842,30 +822,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 13.47,
-			"height": 7.2,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 27.74,
-			"height": 11.2,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 18.2,
-			"y": 21.25,
-			"width": 25.69,
-			"height": 25.69,
-			"rise": 1.96,
-			"source": "apple-guidelines-2020"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 13.47, "height": 7.2, "source": "apple-guidelines-2020" },
+		{ "part": "side-button", "face": "right", "y": 27.74, "height": 11.2, "source": "apple-guidelines-2020" },
+		{ "part": "sensor-dome", "face": "back", "x": 18.2, "y": 21.25, "width": 25.69, "height": 25.69, "rise": 1.96, "source": "apple-guidelines-2020" }
 	],
 	"finishes": [
 		{

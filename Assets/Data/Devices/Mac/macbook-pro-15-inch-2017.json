@@ -16,17 +16,17 @@
 		}
 	],
 	"sources": {
-		"apple-security-enclave": {
-			"title": "Apple Platform Security: The Secure Enclave",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
-			"checked": "2026-12-23"
-		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-security-enclave": {
+			"title": "Apple Platform Security: The Secure Enclave",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
+			"checked": "2026-12-23"
 		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -116,12 +116,6 @@
 			"title": "MacBook Pro 15\" Touch Bar 2017 Fan Replacement",
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Guide/MacBook+Pro+15-Inch+Touch+Bar+2017+Fan+Replacement/131551",
-			"checked": "2026-12-24"
-		},
-		"ifixit-battery": {
-			"title": "MacBook Pro 15\" Retina (Late 2016-2017) Battery",
-			"publisher": "iFixit",
-			"url": "https://www.ifixit.com/en-au/products/macbook-pro-15-retina-late-2016-2017-battery",
 			"checked": "2026-12-24"
 		}
 	},
@@ -501,21 +495,8 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": 6667,
-			"evidence": [
-				{
-					"source": "ifixit-battery",
-					"quote": "A1820"
-				},
-				{
-					"source": "ifixit-battery",
-					"quote": "76 Wh"
-				},
-				{
-					"source": "ifixit-battery",
-					"quote": "6667 mAh"
-				}
-			]
+			"value": null,
+			"note": "Unknown: it needs a second source for Apple's original battery. Only Apple Fix Pros gives 6667 mAh for a genuine A1820. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 76.0,

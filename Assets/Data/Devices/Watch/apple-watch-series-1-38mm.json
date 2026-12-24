@@ -120,6 +120,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/News/8439/apple-watch-series-1",
 			"checked": "2026-12-24"
+		},
+		"theapplewiki": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://web.archive.org/web/2026/https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -378,7 +390,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -535,6 +547,15 @@
 				}
 			]
 		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
+				}
+			]
+		},
 		"heartSensorOptical": {
 			"value": true,
 			"note": "Apple's tech specs page lists a heart rate sensor, and Apple's heart rate guide names Apple Watch's heart sensor as optical.",
@@ -616,11 +637,15 @@
 		},
 		"batteryCapacity": {
 			"value": 205,
-			"note": "From the battery as iFixit's teardown reads it.",
+			"note": "iFixit's teardown and The Apple Wiki agree.",
 			"evidence": [
 				{
 					"source": "ifixit-s1",
 					"quote": "That’s the exact same 0.78 Wh (205 mAh at 3.8 V) battery, right down to the Apple part number."
+				},
+				{
+					"source": "theapplewiki",
+					"quote": "38mm Capacity: 205mAh"
 				}
 			]
 		},

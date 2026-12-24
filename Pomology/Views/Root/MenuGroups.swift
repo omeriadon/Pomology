@@ -123,7 +123,7 @@ struct MenuGroup: Identifiable {
 			case .apple:
 				return tabs([.events, .leadership, .services, .glossary])
 			case .utilities:
-				return [.utility(.identify), .utility(.specFinder), .utility(.specHistory), .utilities]
+				return UtilityKind.allCases.map { .utility($0) } + [.utilities]
 			case .yours:
 				return CollectionSection.allCases.map { .item(.collection($0)) } + tabs([.settings, .about])
 		}

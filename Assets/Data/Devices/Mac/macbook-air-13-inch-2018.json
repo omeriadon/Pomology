@@ -21,6 +21,12 @@
 		}
 	],
 	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
 		"apple-t2": {
 			"title": "Mac computers with the Apple T2 Security Chip",
 			"publisher": "Apple",
@@ -62,12 +68,6 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/MacBook_Air",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"everymac-mba": {
 			"title": "All MacBook Air Model Numbers",
@@ -153,10 +153,10 @@
 			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Retina+2018+Teardown/115201",
 			"checked": "2026-12-24"
 		},
-		"applefixpros-battery": {
-			"title": "Battery A1965 923-03022, 661-11676, 661-15395",
-			"publisher": "Apple Fix Pros",
-			"url": "https://www.applefixpros.com/product/battery-a1965/",
+		"macrumors-ar-guide": {
+			"title": "Anti-Reflective Coating",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/anti-reflective-coating/",
 			"checked": "2026-12-24"
 		}
 	},
@@ -596,17 +596,8 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": 4379,
-			"evidence": [
-				{
-					"source": "applefixpros-battery",
-					"quote": "A1932 2018/2019 – 13”"
-				},
-				{
-					"source": "applefixpros-battery",
-					"quote": "4379 mAh"
-				}
-			]
+			"value": null,
+			"note": "Unknown: it needs a second source for Apple's original battery. Only Apple Fix Pros gives 4379 mAh for a genuine A1965. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 50.3,
@@ -898,11 +889,11 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"note": "Apple's memo, reported in March 2020, covers MacBook Air models with Retina displays.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-guide",
+							"quote": "MacBook Air models with Retina displays can exhibit anti-reflective coating issues"
 						}
 					]
 				},

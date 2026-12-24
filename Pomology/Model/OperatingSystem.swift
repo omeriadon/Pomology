@@ -71,7 +71,7 @@ nonisolated struct OperatingSystem: Decodable, Hashable, Identifiable, Sendable 
 	let released: Spec
 	var icon: Icon
 	/// The main things this version added, most important first.
-	let features: [PastEvent.Highlight]?
+	var features: [PastEvent.Highlight]?
 	let sources: [String: Source]
 
 	var title: String {

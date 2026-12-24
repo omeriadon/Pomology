@@ -1,0 +1,110 @@
+{
+	"$schema": "../../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "hermes-neo-tricot",
+	"type": "band",
+	"name": "Néo Tricot",
+	"summary": "An open-work knit inspired by Hermès’ sporting gloves from the 1930s, made to be lightweight and breathable.",
+	"sources": {
+		"apple-bands-apr-2026": {
+			"title": "Apple Watch Bands (archived April 2026)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20260403011152/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-product": {
+			"title": "Apple Watch Hermès — 42-mm Bleu Gris Néo Tricot",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MHXL4FE/A",
+			"checked": "2026-12-24"
+		}
+	},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42,
+				46
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "46-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Polyamide yarn",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Material: Polyamide Yarn"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "argile",
+			"name": "Argile",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Argile Néo Tricot"
+				}
+			]
+		},
+		{
+			"id": "bleu-gris",
+			"name": "Bleu Gris",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Bleu Gris Néo Tricot"
+				}
+			]
+		},
+		{
+			"id": "bleu-nuit",
+			"name": "Bleu Nuit",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Bleu Nuit Néo Tricot"
+				}
+			]
+		},
+		{
+			"id": "capucine",
+			"name": "Capucine",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Capucine Néo Tricot"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Argile",
+			"asset": "Devices/Watch/Bands/Néo Tricot/Argile"
+		},
+		{
+			"finish": "Bleu Gris",
+			"asset": "Devices/Watch/Bands/Néo Tricot/Bleu Gris"
+		},
+		{
+			"finish": "Bleu Nuit",
+			"asset": "Devices/Watch/Bands/Néo Tricot/Bleu Nuit"
+		},
+		{
+			"finish": "Capucine",
+			"asset": "Devices/Watch/Bands/Néo Tricot/Capucine"
+		}
+	]
+}

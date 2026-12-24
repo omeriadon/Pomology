@@ -18,12 +18,6 @@
 			"url": "https://www.tomsguide.com/us/apple-imac-21-5-inch-2014,review-2239.html",
 			"checked": "2026-12-22"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -112,6 +106,18 @@
 			"title": "iMac power consumption and thermal output",
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 21 5 inch a1418)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-21-5-inch-a1418-lcd-display-assembly-661-07321",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM215WF3-SDD1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM215WF3-SDD1_LG-Display.html",
 			"checked": "2026-12-24"
 		}
 	},
@@ -641,11 +647,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM215WF3(SD)(D1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac18,1 2017"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM215WF3(SD)(D1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -844,8 +858,14 @@
 					]
 				},
 				"graphicsMemory": {
-					"value": null,
-					"note": "Apple's page gives no graphics memory for this integrated graphics."
+					"value": "Shared with main memory",
+					"note": "Apple gives no figure for this integrated graphics.",
+					"evidence": [
+						{
+							"source": "everymac-specs",
+							"quote": "\"integrated\" Intel Iris Plus Graphics 640 graphics processor that shares system memory"
+						}
+					]
 				}
 			}
 		}

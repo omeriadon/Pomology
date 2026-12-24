@@ -176,6 +176,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/03/apple-announces-the-new-iphone-se-a-powerful-smartphone-in-an-iconic-design/",
 			"checked": "2026-12-23"
+		},
+		"techinsights-8-plus": {
+			"title": "Apple iPhone 8 Plus Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-8-plus-teardown",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1385,8 +1391,22 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "GSMArena says this is the iPhone 8's front camera. The figure is TechInsights' for the iPhone 8 Plus.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The iPhone SE (2022) has the same 12MP rear and 7MP front cameras as the iPhone 8 and the iPhone SE (2020). They both use the same old sensors and same lenses."
+						},
+						{
+							"source": "techinsights-8-plus",
+							"quote": "The front-facing Sony CIS die size"
+						},
+						{
+							"source": "techinsights-8-plus",
+							"quote": "has a pixel pitch of 1.0 µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,

@@ -12,6 +12,8 @@ struct DeviceConnectivityFeatures: View {
 		let isAvailable: Bool
 		var accessibilityValue: String?
 		var addition: Addition?
+		/// The page this opens, such as a chip's.
+		var route: Route?
 	}
 
 	/// Something no symbol has, drawn on one.
@@ -69,8 +71,16 @@ struct DeviceConnectivityFeatures: View {
 			ForEach(Array(stride(from: 0, to: features.count, by: perRow)), id: \.self) { start in
 				HStack(alignment: .top, spacing: 4) {
 					ForEach(features[start ..< min(start + perRow, features.count)]) { feature in
-						symbol(feature, isSmall: perRow > 3)
-							.frame(maxWidth: 320 * zoom / CGFloat(perRow))
+						Group {
+							if let route = feature.route {
+								RouteLink(route: route) {
+									symbol(feature, isSmall: perRow > 3).contentShape(.rect)
+								}
+							} else {
+								symbol(feature, isSmall: perRow > 3)
+							}
+						}
+						.frame(maxWidth: 320 * zoom / CGFloat(perRow))
 					}
 				}
 			}

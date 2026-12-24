@@ -18,7 +18,7 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 	struct Highlight: Decodable, Hashable, Sendable {
 		let title: String
 		let description: String
-		let symbol: String
+		var symbol: String
 		let evidence: [Evidence]
 	}
 

@@ -147,6 +147,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/en-au/products/macbook-pro-14-a2442-a2779-a2918-battery",
 			"checked": "2026-12-24"
+		},
+		"ifixit-2021": {
+			"title": "MacBook Pro 2021 teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/54122/macbook-pro-2021-teardown",
+			"checked": "2026-12-24"
+		},
+		"nbc-m3": {
+			"title": "Apple MacBook Pro 14 2023 M3 review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-14-2023-M3-Review-The-base-model-now-comes-without-a-Pro-SoC.765661.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -544,6 +556,7 @@
 		},
 		"batteryCapacity": {
 			"value": 6068,
+			"note": "The M1 Pro, M2 and base M3 14-inch models share the A2519 battery. iFixit's teardown and Notebookcheck's M3 review agree.",
 			"evidence": [
 				{
 					"source": "ifixit-battery",
@@ -552,6 +565,14 @@
 				{
 					"source": "ifixit-battery",
 					"quote": "6068 mAh"
+				},
+				{
+					"source": "ifixit-2021",
+					"quote": "69.6 Wh battery (11.47 V, 6068 mAh)"
+				},
+				{
+					"source": "nbc-m3",
+					"quote": "Battery 70 Wh, 6068 mAh"
 				}
 			]
 		},

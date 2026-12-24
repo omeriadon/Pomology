@@ -168,6 +168,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2018/09/iphone-xs-and-iphone-xs-max-bring-the-best-and-biggest-displays-to-iphone/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-review-archive": {
+			"title": "Apple iPhone XS Max review: Selfie camera",
+			"publisher": "GSMArena",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_xs_max-review-1829p6.php",
+			"checked": "2026-12-24"
+		},
+		"sspai-cameras": {
+			"title": "iPhone image sensors by model, 2007 to 2022 (in Chinese)",
+			"publisher": "sspai",
+			"url": "https://sspai.com/post/76639",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1531,8 +1543,18 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "No published pixel size was found for this camera."
+					"value": 1.0,
+					"note": "Not from Apple. GSMArena says this is the iPhone X's selfie camera, and this is the iPhone X figure.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The iPhone XS Max has the same 7MP f/2.2 selfie camera as on the iPhone X"
+						},
+						{
+							"source": "sspai-cameras",
+							"quote": "前摄：Sony 7M 1.0um 堆栈式 CMOS"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,

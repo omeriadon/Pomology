@@ -2,7 +2,7 @@ import Foundation
 
 /// What Pomology has the right to show, from `Special/Cleared.json`. Anything not listed there is hidden:
 /// photos give way to symbols, and pages that are only pictures aren't offered.
-/// `Tools/publish_remote.py` reads the same file, so what's hidden here isn't uploaded either.
+/// The data comes from `main`, which still publishes everything, so hiding it is up to the app.
 /// `Docs/withheld-content.md` says how to bring each thing back.
 nonisolated enum Cleared {
 	/// A page or shelf that's only pictures.
@@ -13,10 +13,13 @@ nonisolated enum Cleared {
 	private struct Entry: Decodable {
 		/// A photo, or a folder of them, by asset name, such as `Devices/iPhone/iPhone 17 Pro`.
 		let path: String
+		/// Who made it and why we can use it. An entry without one makes the whole list unreadable, so nothing is shown.
+		let rights: String
 	}
 
 	private struct SectionEntry: Decodable {
 		let section: Section
+		let rights: String
 	}
 
 	private struct BandChartEntry: Decodable {

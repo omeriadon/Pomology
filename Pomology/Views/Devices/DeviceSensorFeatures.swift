@@ -1,7 +1,7 @@
 import Defaults
 import SwiftUI
 
-/// Symbols for an Apple Watch's sensors, grouped by what they're for and dimmed when a model doesn't have them.
+/// An Apple Watch's back with its health sensors labelled, over a list of its other sensors. Ones a model doesn't have come last, dimmed.
 struct DeviceSensorFeatures: View {
 	private struct Feature: Identifiable {
 		let keys: [String]
@@ -12,122 +12,137 @@ struct DeviceSensorFeatures: View {
 		var id: String { title }
 	}
 
-	private struct Group: Identifiable {
-		let title: String
-		let features: [Feature]
-		var id: String { title }
-	}
-
 	@Environment(\.dynamicTypeSize) private var typeSize
 	@Default(.units) private var units
 	let device: Device
 
-	private static let dimmed = 0.22
+	private static let dimmed = 0.3
 
-	private var groups: [Group] {
-		guard device.category == "watch" else { return [] }
-		let specs = device.specs
+	/// A spec that isn't recorded is left out, so it's never shown as "No".
+	private func feature(_ key: String, _ title: String, _ symbol: String) -> Feature? {
+		device.specs[key]?.value.bool.map { Feature(keys: [key], title: title, symbol: symbol, isAvailable: $0) }
+	}
 
-		// A spec that isn't recorded has no tile, so it's never shown as "No".
-		func feature(_ key: String, _ title: String, _ symbol: String) -> Feature? {
-			specs[key]?.value.bool.map { Feature(keys: [key], title: title, symbol: symbol, isAvailable: $0) }
-		}
+	/// The sensors under the dome on the back.
+	private var health: [Feature] {
+		[
+			feature("heartSensorOptical", String(localized: "Optical Heart"), "heart"),
+			feature("heartSensorElectrical", String(localized: "Electrical Heart"), "waveform.path.ecg"),
+			feature("bloodOxygenSensor", String(localized: "Blood Oxygen"), "lungs"),
+			feature("temperatureSensor", String(localized: "Temperature"), "thermometer.medium"),
+		].compactMap(\.self)
+	}
 
-		let depthGauge = specs["depthGauge"]?.value.bool.map { isAvailable in
+	private var others: [Feature] {
+		let depthGauge = device.specs["depthGauge"]?.value.bool.map { isAvailable in
 			Feature(
 				keys: ["depthGauge", "depthGaugeRange"],
 				title: String(localized: "Depth Gauge"),
-				detail: specs["depthGaugeRange"]?.value.number.map { units.text($0, unit: "m") },
+				detail: device.specs["depthGaugeRange"]?.value.number.map { units.text($0, unit: "m") },
 				symbol: "water.waves.and.arrow.trianglehead.down",
 				isAvailable: isAvailable
 			)
 		}
-
 		return [
-			Group(title: String(localized: "HEALTH"), features: [
-				feature("heartSensorOptical", String(localized: "Optical Heart"), "heart"),
-				feature("heartSensorElectrical", String(localized: "Electrical Heart"), "waveform.path.ecg"),
-				feature("bloodOxygenSensor", String(localized: "Blood Oxygen"), "lungs"),
-				feature("temperatureSensor", String(localized: "Temperature"), "thermometer.medium"),
-			].compactMap(\.self)),
-			Group(title: String(localized: "OUTDOORS"), features: [
-				feature("compass", String(localized: "Compass"), "safari"),
-				feature("altimeter", String(localized: "Always-On Altimeter"), "mountain.2"),
-				feature("siren", String(localized: "Emergency Siren"), "light.beacon.max"),
-				depthGauge,
-				feature("waterTemperatureSensor", String(localized: "Water Temperature"), "thermometer.and.liquid.waves"),
-			].compactMap(\.self)),
-			Group(title: String(localized: "MOTION & LIGHT"), features: [
-				feature("accelerometer", String(localized: "Accelerometer"), "move.3d"),
-				feature("gyroscope", String(localized: "Gyroscope"), "gyroscope"),
-				feature("ambientLightSensor", String(localized: "Ambient Light"), "sun.max"),
-			].compactMap(\.self)),
-		].filter { !$0.features.isEmpty }
+			feature("accelerometer", String(localized: "Accelerometer"), "move.3d"),
+			feature("gyroscope", String(localized: "Gyroscope"), "gyroscope"),
+			feature("ambientLightSensor", String(localized: "Ambient Light"), "sun.max"),
+			feature("compass", String(localized: "Compass"), "safari"),
+			feature("altimeter", String(localized: "Always-On Altimeter"), "mountain.2"),
+			depthGauge,
+			feature("waterTemperatureSensor", String(localized: "Water Temperature"), "thermometer.and.liquid.waves"),
+			feature("siren", String(localized: "Emergency Siren"), "light.beacon.max"),
+		].compactMap(\.self)
 	}
 
 	var hasItems: Bool {
-		!groups.isEmpty
+		device.category == "watch" && !(health.isEmpty && others.isEmpty)
 	}
 
 	/// The specs this shows, so the rows below don't repeat them.
 	var shownKeys: Set<String> {
-		Set(groups.flatMap(\.features).flatMap(\.keys))
+		hasItems ? Set((health + others).flatMap(\.keys) + ["healthSensingSystem"]) : []
 	}
 
 	var body: some View {
-		let groups = groups
-		if !groups.isEmpty {
+		if hasItems {
 			DiagramPanel { zoom in
+				let back = back(zoom)
+				let onBack = back == nil ? [] : health.filter(\.isAvailable)
+				let listed = health.filter { feature in !onBack.contains { $0.id == feature.id } } + others
 				VStack(spacing: 18) {
-					ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
-						if index > 0 { Divider() }
-						VStack(spacing: 12) {
-							Text(group.title)
-								.font(.caption2.weight(.semibold))
-								.tracking(0.8)
-								.foregroundStyle(.tertiary)
+					if let back, !onBack.isEmpty {
+						if device.specs["healthSensingSystem"]?.value.bool == true {
+							Label("Health Sensing System", systemImage: "heart.text.square")
+								.font(.caption.weight(.semibold))
 								.accessibilityAddTraits(.isHeader)
-							symbols(group.features, zoom: zoom)
 						}
+						CalloutDiagram(art: back.art, callouts: callouts(for: onBack, dome: back.dome), showsDiagonal: false, gap: 18)
+						if !listed.isEmpty { Divider() }
 					}
+					list(listed.filter(\.isAvailable) + listed.filter { !$0.isAvailable }, columns: typeSize.isAccessibilitySize ? 1 : zoom > 1 ? 3 : 2)
 				}
 				.frame(maxWidth: 320 * zoom)
 			}
 		}
 	}
 
-	/// One row of up to four, or centred rows of three.
-	private func symbols(_ features: [Feature], zoom: CGFloat) -> some View {
-		let perRow = typeSize.isAccessibilitySize ? 2 : features.count > 4 ? 3 : max(features.count, 1)
-		return VStack(spacing: 16) {
-			ForEach(Array(stride(from: 0, to: features.count, by: perRow)), id: \.self) { start in
-				HStack(alignment: .top, spacing: 4) {
-					ForEach(features[start ..< min(start + perRow, features.count)]) { feature in
-						symbol(feature, isSmall: perRow > 3)
-							.frame(maxWidth: 320 * zoom / CGFloat(perRow))
+	private func back(_ zoom: CGFloat) -> (art: DiagramArt, dome: CGRect)? {
+		let height = device.number("height") ?? 45, width = device.number("width") ?? 38
+		return DeviceDrawing.watchBack(device, scale: min(136 / height, 112 / width) * zoom)
+	}
+
+	/// Shared between the two sides. Apple doesn't say where each sensor is under the dome, so the lines stop at its edge.
+	private func callouts(for features: [Feature], dome: CGRect) -> [DiagramCallout] {
+		let half = (features.count + 1) / 2
+		let sides: [(DiagramCallout.Side, [Feature])] = features.count == 1
+			? [(.right, features)]
+			: [(.left, Array(features.prefix(half))), (.right, Array(features.dropFirst(half)))]
+		return sides.flatMap { side, features in
+			features.enumerated().map { index, feature in
+				let angle = features.count == 1 ? 0 : (index == 0 ? -1 : 1) * CGFloat.pi / 5
+				let x = dome.midX + cos(angle) * dome.width / 2 * (side == .left ? -1 : 1)
+				return DiagramCallout(
+					id: feature.id, title: feature.title,
+					points: [CGPoint(x: x, y: dome.midY + sin(angle) * dome.height / 2)], side: side, hasDot: true
+				)
+			}
+		}
+	}
+
+	private func list(_ features: [Feature], columns: Int) -> some View {
+		VStack(alignment: .leading, spacing: 12) {
+			ForEach(Array(stride(from: 0, to: features.count, by: columns)), id: \.self) { start in
+				HStack(alignment: .top, spacing: 12) {
+					ForEach(start ..< start + columns, id: \.self) { index in
+						Group {
+							if index < features.count { item(features[index]) } else { Color.clear.frame(height: 0) }
+						}
+						.frame(maxWidth: .infinity, alignment: .leading)
 					}
 				}
 			}
 		}
 	}
 
-	private func symbol(_ feature: Feature, isSmall: Bool) -> some View {
-		VStack(spacing: 6) {
+	private func item(_ feature: Feature) -> some View {
+		HStack(alignment: .firstTextBaseline, spacing: 8) {
 			Image(systemName: feature.symbol)
-				.font(.title2)
-				.frame(minHeight: 28)
+				.font(.footnote)
+				.frame(width: 20)
 				.accessibilityHidden(true)
-			VStack(spacing: 2) {
+			VStack(alignment: .leading, spacing: 1) {
 				Text(feature.title)
-					.font((isSmall ? Font.caption2 : .caption).weight(.medium))
+					.font(.caption.weight(.medium))
 				if let detail = feature.detail {
 					Text(detail)
 						.font(.caption2)
 						.foregroundStyle(.secondary)
 				}
 			}
-			.multilineTextAlignment(.center)
+			.fixedSize(horizontal: false, vertical: true)
 		}
+		.compositingGroup()
 		.opacity(feature.isAvailable ? 1 : Self.dimmed)
 		.accessibilityElement(children: .combine)
 		.accessibilityValue(feature.isAvailable ? "Yes" : "No")
@@ -139,7 +154,7 @@ private struct SensorPreview: View {
 
 	var body: some View {
 		VStack(spacing: 16) {
-			ForEach(["apple-watch-ultra-3", "apple-watch-se-3rd-generation-44mm", "apple-watch-1st-generation-38mm"], id: \.self) { id in
+			ForEach(["apple-watch-series-12-46mm", "apple-watch-ultra-4", "apple-watch-se-3rd-generation-44mm", "apple-watch-1st-generation-38mm"], id: \.self) { id in
 				if let device = catalogue.device(id) { DeviceSensorFeatures(device: device) }
 			}
 		}
@@ -149,10 +164,11 @@ private struct SensorPreview: View {
 	}
 }
 
-#Preview("Phone, light", traits: .fixedLayout(width: 390, height: 1300)) {
+// As wide as the page's column on a phone, with the padding.
+#Preview("Phone, light", traits: .fixedLayout(width: 355, height: 1500)) {
 	SensorPreview().preferredColorScheme(.light)
 }
 
-#Preview("Wide, dark", traits: .fixedLayout(width: 720, height: 1300)) {
+#Preview("Wide, dark", traits: .fixedLayout(width: 720, height: 1500)) {
 	SensorPreview().preferredColorScheme(.dark)
 }

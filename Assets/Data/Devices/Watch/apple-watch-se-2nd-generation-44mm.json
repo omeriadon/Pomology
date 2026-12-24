@@ -145,6 +145,12 @@
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
 			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -238,42 +244,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				11.65,
-				0.03,
-				10.5,
-				0.1,
-				9.35,
-				0.22,
-				8.18,
-				0.45,
-				7.01,
-				0.81,
-				5.85,
-				1.33,
-				4.76,
-				2.07,
-				3.78,
-				2.87,
-				2.87,
-				3.76,
-				2.04,
-				4.75,
-				1.33,
-				5.85,
-				0.81,
-				7.01,
-				0.45,
-				8.18,
-				0.22,
-				9.35,
-				0.1,
-				10.5,
-				0.03,
-				11.65,
-				0.0
-			],
+			"value": [0.0, 11.65, 0.03, 10.5, 0.1, 9.35, 0.22, 8.18, 0.45, 7.01, 0.81, 5.85, 1.33, 4.76, 2.07, 3.78, 2.87, 2.87, 3.76, 2.04, 4.75, 1.33, 5.85, 0.81, 7.01, 0.45, 8.18, 0.22, 9.35, 0.1, 10.5, 0.03, 11.65, 0.0],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2023",
@@ -420,7 +391,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -440,6 +411,15 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 80% charge in about 1.5 hours"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -982,36 +962,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 13.55,
-			"height": 7.5,
-			"source": "apple-guidelines-2023",
-			"estimated": true,
-			"note": "Taken from Apple Watch Series 6, which has the same case."
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 28.83,
-			"height": 11,
-			"source": "apple-guidelines-2023",
-			"estimated": true,
-			"note": "Taken from Apple Watch Series 6, which has the same case."
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 19,
-			"y": 22,
-			"width": 26,
-			"height": 26,
-			"rise": 2.36,
-			"source": "apple-guidelines-2023",
-			"estimated": true,
-			"note": "Taken from Apple Watch Series 6, which has the same case."
-		}
+		{ "part": "digital-crown", "face": "right", "y": 13.55, "height": 7.5, "source": "apple-guidelines-2023", "estimated": true, "note": "Taken from Apple Watch Series 6, which has the same case." },
+		{ "part": "side-button", "face": "right", "y": 28.83, "height": 11, "source": "apple-guidelines-2023", "estimated": true, "note": "Taken from Apple Watch Series 6, which has the same case." },
+		{ "part": "sensor-dome", "face": "back", "x": 19, "y": 22, "width": 26, "height": 26, "rise": 2.36, "source": "apple-guidelines-2023", "estimated": true, "note": "Taken from Apple Watch Series 6, which has the same case." }
 	],
 	"finishes": [
 		{

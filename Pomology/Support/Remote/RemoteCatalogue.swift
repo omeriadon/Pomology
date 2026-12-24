@@ -231,3 +231,10 @@ nonisolated enum RemoteCatalogue {
 		}
 	}
 }
+
+nonisolated extension Cleared {
+	/// How much a collection downloads. The sizes published with it count every photo and model, and hidden ones are never fetched.
+	static func pictureBytes(_ collection: RemoteCatalogue.Collection) -> (photos: Int, models: Int) {
+		(anyPhotos ? collection.photos.bytes : 0, anyModels ? collection.models?.bytes ?? 0 : 0)
+	}
+}

@@ -42,6 +42,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/10/14Apple-Unveils-24-inch-LED-Cinema-Display-for-New-MacBook-Family/",
 			"checked": "2026-12-23"
+		},
+		"panel-parts": {
+			"title": "LCD screen panel for Cinema Display LED 24\" A1267",
+			"publisher": "AvenueMac",
+			"url": "https://www.avenue-mac.com/en/product-page/dalle-%C3%A9cran-lcd-panel-pour-cinema-display-led-24-a1267",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM240WU6-SDA1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM240WU6-SDA1_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -212,8 +224,18 @@
 			"note": "Looked in Apple's specs, Apple Newsroom, EveryMac and Wikipedia; none gives a gamut."
 		},
 		"displayRefreshRate": {
-			"value": null,
-			"note": "Looked in Apple's specs, the manuals that could be opened, EveryMac and Wikipedia; none gives a refresh rate from Apple."
+			"value": 60,
+			"note": "Apple gives no figure. A parts listing names the panel, LM240WU6(SD)(A1), and a panel listing gives 60Hz for it.",
+			"evidence": [
+				{
+					"source": "panel-parts",
+					"quote": "LM240WU6(SD)(A1)"
+				},
+				{
+					"source": "panel-specs",
+					"quote": "Frequency 60Hz"
+				}
+			]
 		},
 		"displayNanoTexture": {
 			"value": false,

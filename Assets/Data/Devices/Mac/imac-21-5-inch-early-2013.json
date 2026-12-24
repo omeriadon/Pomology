@@ -18,12 +18,6 @@
 			"url": "https://www.tomsguide.com/us/apple-imac-21-5-inch-2014,review-2239.html",
 			"checked": "2026-12-22"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -58,6 +52,24 @@
 			"title": "iMac Intel 21.5\" Fans",
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/Parts/iMac_Intel_21.5%22/Fans",
+			"checked": "2026-12-24"
+		},
+		"wikipedia-imac": {
+			"title": "iMac (Intel-based)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_(Intel-based)",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 21 5 inch a1418)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-21-5-inch-a1418-lcd-display-assembly-661-7109",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM215WF3-SDD1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM215WF3-SDD1_LG-Display.html",
 			"checked": "2026-12-24"
 		}
 	},
@@ -601,11 +613,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM215WF3(SD)(D1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac13,3 Edu Early 2013"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM215WF3(SD)(D1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -675,8 +695,14 @@
 					]
 				},
 				"megapixels": {
-					"value": null,
-					"note": "The source gives no camera resolution."
+					"value": 0.9,
+					"note": "The article’s table gives this camera for every iMac from late 2012 to 2017, including the early 2013 education model.",
+					"evidence": [
+						{
+							"source": "wikipedia-imac",
+							"quote": "FaceTime HD camera 720p (1280 × 720, 0.9 MP)"
+						}
+					]
 				},
 				"cameraVideo": {
 					"value": "720p",

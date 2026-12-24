@@ -129,6 +129,18 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/en-au/products/macbook-pro-16-2021-a2485-battery",
 			"checked": "2026-12-24"
+		},
+		"ifixit-2021": {
+			"title": "MacBook Pro 2021 teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/54122/macbook-pro-2021-teardown",
+			"checked": "2026-12-24"
+		},
+		"nbc-m2max": {
+			"title": "Apple MacBook Pro 16 2023 M2 Max review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-16-2023-M2-Max.689624.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -526,6 +538,7 @@
 		},
 		"batteryCapacity": {
 			"value": 8693,
+			"note": "The same A2527 battery as the M1 and M2 Max models. iFixit's teardown and Notebookcheck's M2 Max review agree.",
 			"evidence": [
 				{
 					"source": "apac-battery",
@@ -538,6 +551,14 @@
 				{
 					"source": "ifixit-battery-a2527",
 					"quote": "8693 mAh"
+				},
+				{
+					"source": "ifixit-2021",
+					"quote": "99.6 Wh battery (11.45 V, 8693 mAh)"
+				},
+				{
+					"source": "nbc-m2max",
+					"quote": "Battery 99.6 Wh, 8693 mAh"
 				}
 			]
 		},

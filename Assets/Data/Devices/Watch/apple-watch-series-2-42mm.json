@@ -119,6 +119,30 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/104959",
 			"checked": "2026-12-22"
+		},
+		"apple-store-2016": {
+			"title": "Buy Apple Watch (archived 2 October 2016)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20161002192330/http://www.apple.com:80/au/shop/buy-watch/apple-watch",
+			"checked": "2026-12-24"
+		},
+		"techinsights-s2": {
+			"title": "Apple Watch Series 2 Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-watch-series-2-teardown",
+			"checked": "2026-12-24"
+		},
+		"theapplewiki-archive": {
+			"title": "List of Apple Watches (archived 2026)",
+			"publisher": "The Apple Wiki",
+			"url": "https://web.archive.org/web/2026/https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -201,42 +225,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				7.45,
-				0.04,
-				6.72,
-				0.12,
-				5.99,
-				0.26,
-				5.27,
-				0.46,
-				4.56,
-				0.77,
-				3.88,
-				1.17,
-				3.26,
-				1.62,
-				2.67,
-				2.12,
-				2.12,
-				2.66,
-				1.61,
-				3.24,
-				1.15,
-				3.88,
-				0.77,
-				4.56,
-				0.48,
-				5.27,
-				0.27,
-				5.99,
-				0.12,
-				6.72,
-				0.03,
-				7.45,
-				0.0
-			],
+			"value": [0.0, 7.45, 0.04, 6.72, 0.12, 5.99, 0.26, 5.27, 0.46, 4.56, 0.77, 3.88, 1.17, 3.26, 1.62, 2.67, 2.12, 2.12, 2.66, 1.61, 3.24, 1.15, 3.88, 0.77, 4.56, 0.48, 5.27, 0.27, 5.99, 0.12, 6.72, 0.03, 7.45, 0.0],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -383,7 +372,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -393,6 +382,15 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 18 hours"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -614,8 +612,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "Only a third-party replacement battery's rating was found, which doesn't count."
+			"value": 334,
+			"note": "From TechInsights' teardown of the 42mm battery, which The Apple Wiki also lists.",
+			"evidence": [
+				{
+					"source": "techinsights-s2",
+					"quote": "clocks in at 3.80 V and 334 mAh"
+				},
+				{
+					"source": "theapplewiki-archive",
+					"quote": "42mm Capacity: 334mAh"
+				}
+			]
 		},
 		"accelerometer": {
 			"value": true,
@@ -892,10 +900,10 @@
 					"value": {
 						"AUD": 879
 					},
-					"note": "Apple's Australian store price for the stainless steel case with a Sport Band, from the store page Adon read in the Wayback Machine (2 October 2016).",
+					"note": "Apple's Australian store price for the stainless steel case with a Sport Band, archived on 2 October 2016.",
 					"evidence": [
 						{
-							"source": "owner",
+							"source": "apple-store-2016",
 							"quote": "Stainless Steel Case with White Sport Band A$879.00"
 						}
 					]
@@ -967,30 +975,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 13.47,
-			"height": 7.5,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 27.73,
-			"height": 11.17,
-			"source": "apple-guidelines-2020"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 18.2,
-			"y": 21.25,
-			"width": 25.73,
-			"height": 25.73,
-			"rise": 1.95,
-			"source": "apple-guidelines-2020"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 13.47, "height": 7.5, "source": "apple-guidelines-2020" },
+		{ "part": "side-button", "face": "right", "y": 27.73, "height": 11.17, "source": "apple-guidelines-2020" },
+		{ "part": "sensor-dome", "face": "back", "x": 18.2, "y": 21.25, "width": 25.73, "height": 25.73, "rise": 1.95, "source": "apple-guidelines-2020" }
 	],
 	"finishes": [
 		{

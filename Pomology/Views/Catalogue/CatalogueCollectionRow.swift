@@ -53,7 +53,8 @@ struct CatalogueGroup: Identifiable {
 				symbol: collection.symbol,
 				collectionIDs: Set(bundled.map(\.id)),
 				estimatedBytes: bundled.reduce(Int64(0)) {
-					$0 + Int64($1.data.bytes + $1.photos.bytes + ($1.models?.bytes ?? 0))
+					let pictures = Cleared.pictureBytes($1)
+					return $0 + Int64($1.data.bytes + pictures.photos + pictures.models)
 				}
 			)
 

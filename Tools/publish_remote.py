@@ -17,10 +17,6 @@ Everything but the manifest is named after its own hash, so it never changes onc
 be cached forever. The output holds only files the bucket doesn't have yet, judged from the
 manifest it serves now, so a push uploads only what changed.
 
-Only what `Special/Cleared.json` lists is published: photos, 3D models, wallpapers, Environments and the
-Bandbreite chart all stay out until they have an entry there. The app reads the same file.
-See Docs/withheld-content.md.
-
 Run: python3 Tools/publish_remote.py <out dir> [--previous <public bucket URL>] [--commit <sha>]
 Thumbnails need `sips`, so they're made on a Mac (CI runs on one) and skipped elsewhere.
 """
@@ -43,7 +39,6 @@ DATA_DIR = "Assets/Data"
 ASSETS = "Assets/Photos"
 MODELS = "Assets/Models"
 DARK_SUFFIX = "~dark"
-CLEARED = "Special/Cleared.json"
 SWIFT_CONSTANTS = "Pomology/Support/Remote/RemoteCatalogue.swift"
 IMAGE_EXTENSIONS = (".heic", ".jpg", ".jpeg", ".png")
 MODEL_EXTENSIONS = (".usdz",)
@@ -98,83 +93,6 @@ COLLECTIONS = [
 ]
 
 
-def load_cleared() -> dict:
-	"""What we have the right to publish. Every entry must say why, so nothing gets in by accident."""
-	with open(os.path.join(ROOT, CLEARED), encoding="utf-8") as handle:
-		cleared = json.load(handle)
-	entries = [*cleared["photos"], *cleared["models"], *cleared["sections"]]
-	if cleared["bandChart"] is not None:
-		entries.append(cleared["bandChart"])
-	for entry in entries:
-		if not entry.get("rights", "").strip():
-			sys.exit(f"{CLEARED}: {entry} needs `rights`, saying who made it and why we can use it")
-	for section in cleared["sections"]:
-		if section.get("section") not in ("wallpapers", "environments"):
-			sys.exit(f"{CLEARED}: unknown section {section.get('section')}")
-	for kind in ("photos", "models"):
-		for entry in cleared[kind]:
-			if not entry.get("path") or entry["path"].endswith("/"):
-				sys.exit(f"{CLEARED}: {entry} needs a `path` with no slash at the end, such as Devices/iPhone/iPhone 17 Pro")
-	return cleared
-
-
-CLEARED_LIST = load_cleared()
-
-
-def is_cleared(kind: str, asset: str) -> bool:
-	return any(asset == entry["path"] or asset.startswith(entry["path"] + "/") for entry in CLEARED_LIST[kind])
-
-
-def section_cleared(name: str) -> bool:
-	return any(entry["section"] == name for entry in CLEARED_LIST["sections"])
-
-
-def strings_in(value) -> set[str]:
-	if isinstance(value, dict):
-		return set().union(*(strings_in(child) for child in value.values()), value.keys())
-	if isinstance(value, list):
-		return set().union(*(strings_in(child) for child in value))
-	return {value} if isinstance(value, str) else set()
-
-
-def encoded(value) -> bytes:
-	return (json.dumps(value, ensure_ascii=False, indent="\t") + "\n").encode()
-
-
-def cleared_data(contents: dict[str, bytes]) -> dict[str, bytes]:
-	"""The data files with everything that isn't cleared taken out. A file nothing is taken from keeps its exact bytes."""
-	kept = {}
-	withheld: set[str] = set()
-	published: set[str] = set()
-	translations = {}
-	for path, data in contents.items():
-		inner = os.path.relpath(path, DATA_DIR)
-		value = json.loads(data)
-		if inner.startswith("Translations/"):
-			translations[path] = value
-			continue
-		if (inner.startswith("Wallpapers/") and not section_cleared("wallpapers")) or (
-			inner.startswith("Environments/") and not section_cleared("environments")
-		):
-			withheld |= strings_in(value)
-			continue
-		if value.get("chart") and CLEARED_LIST["bandChart"] is None:
-			if set(value["sources"]) == {"bandbreite"}:
-				withheld |= strings_in(value)
-				continue
-			withheld |= strings_in(value.pop("chart"))
-			value["sources"].pop("bandbreite", None)
-			data = encoded(value)
-		kept[path] = data
-		published |= strings_in(value)
-	# The translations repeat the English, so text that's only in withheld files comes out of them too.
-	gone = withheld - published
-	for path, value in translations.items():
-		strings = {english: text for english, text in value["strings"].items() if english not in gone}
-		kept[path] = contents[path] if len(strings) == len(value["strings"]) else encoded({**value, "strings": strings})
-	return kept
-
-
 def collection_for(path: str, kind: str) -> str:
 	"""The collection that holds a file, by its path inside `Assets/Data`, `Assets/Photos`, or `Assets/Models`."""
 	best = None
@@ -212,35 +130,30 @@ def schema_version() -> int:
 	return int(match.group(1))
 
 
-def data_files() -> tuple[list[dict], dict[str, bytes]]:
-	"""Every data file to publish, and its contents by path."""
-	contents = {}
+def data_files() -> list[dict]:
+	files = []
 	for folder, _, names in os.walk(os.path.join(ROOT, DATA_DIR)):
 		for name in names:
 			if not name.endswith(".json"):
 				continue
 			path = os.path.relpath(os.path.join(folder, name), ROOT)
-			contents[path] = read(path)
-	contents = cleared_data(contents)
-	files = [
-		{"path": path, "hash": git_blob_hash(data), "size": len(data), "collection": collection_for(os.path.relpath(path, DATA_DIR), "data")}
-		for path, data in contents.items()
-	]
+			data = read(path)
+			files.append({"path": path, "hash": git_blob_hash(data), "size": len(data), "collection": collection_for(os.path.relpath(path, DATA_DIR), "data")})
 	files.sort(key=lambda entry: entry["path"])
 	names = [os.path.basename(entry["path"]) for entry in files]
 	duplicates = {name for name in names if names.count(name) > 1}
 	if duplicates:
 		sys.exit(f"Data file names must be unique, as the app keys files by name: {sorted(duplicates)}")
-	return files, contents
+	return files
 
 
-def build_pack(files: list[dict], contents: dict[str, bytes]) -> bytes:
+def build_pack(files: list[dict]) -> bytes:
 	"""One header line of JSON, then every file's bytes back to back, deflated without a wrapper."""
 	offset = 0
 	entries = []
 	blobs = []
 	for entry in files:
-		data = contents[entry["path"]]
+		data = read(entry["path"])
 		entries.append({"path": entry["path"], "hash": entry["hash"], "offset": offset, "length": len(data)})
 		blobs.append(data)
 		offset += len(data)
@@ -267,8 +180,6 @@ def images() -> list[dict]:
 				continue
 			path = os.path.relpath(os.path.join(folder, name), ROOT)
 			asset = os.path.relpath(os.path.join(folder, stem), base)
-			if not is_cleared("photos", asset.removesuffix(DARK_SUFFIX)):
-				continue
 			if asset.endswith(DARK_SUFFIX):
 				darks[asset[: -len(DARK_SUFFIX)]] = path
 				continue
@@ -300,8 +211,6 @@ def models() -> list[dict]:
 				continue
 			path = os.path.relpath(os.path.join(folder, name), ROOT)
 			asset = os.path.relpath(os.path.join(folder, stem), base)
-			if not is_cleared("models", asset):
-				continue
 			if asset in found:
 				sys.exit(f"Two 3D models share the asset name {asset}: {found[asset]} and {path}")
 			found[asset] = path
@@ -389,9 +298,6 @@ def collection_summaries(files: list[dict], photos: list[dict], model_files: lis
 		data = [entry for entry in files if entry["collection"] == ids]
 		images = [image for image in photos if image["collection"] == ids]
 		col_models = [model for model in model_files if model["collection"] == ids]
-		if not data and not images and not col_models:
-			# Everything in it is withheld, so there's nothing to offer.
-			continue
 		summaries.append({
 			"id": ids,
 			"title": collection["title"],
@@ -436,28 +342,23 @@ def main() -> None:
 	new_objects = 0
 	new_bytes = 0
 
-	def add_object(entry: dict, data: bytes | None = None) -> None:
+	def add_object(entry: dict) -> None:
 		nonlocal new_objects, new_bytes
 		if entry["hash"] in uploaded:
 			return
 		uploaded.add(entry["hash"])
-		target = os.path.join(out_dir, "objects", entry["hash"])
-		if data is None:
-			shutil.copyfile(os.path.join(ROOT, entry["path"]), target)
-		else:
-			with open(target, "wb") as handle:
-				handle.write(data)
+		shutil.copyfile(os.path.join(ROOT, entry["path"]), os.path.join(out_dir, "objects", entry["hash"]))
 		new_objects += 1
 		new_bytes += entry["size"]
 
-	files, contents = data_files()
+	files = data_files()
 	for entry in files:
-		add_object(entry, contents[entry["path"]])
+		add_object(entry)
 	data_index = json.dumps({"commit": commit, "files": files}, separators=(",", ":"), sort_keys=True).encode()
 	data_index_name = f"index/data-{sha256(data_index)}.json"
 	write(out_dir, data_index_name, data_index)
 
-	pack = build_pack(files, contents)
+	pack = build_pack(files)
 	pack_name = f"pack/{sha256(pack)}.bin"
 	write(out_dir, pack_name, pack)
 

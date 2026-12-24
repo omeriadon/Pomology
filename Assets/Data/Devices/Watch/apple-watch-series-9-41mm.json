@@ -184,6 +184,12 @@
 			"publisher": "WhistleOut",
 			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
 			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -421,7 +427,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -459,6 +465,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -676,48 +691,7 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [
-				0.0,
-				13.38,
-				0.01,
-				12.13,
-				0.05,
-				10.89,
-				0.11,
-				9.65,
-				0.23,
-				8.41,
-				0.44,
-				7.18,
-				0.78,
-				5.98,
-				1.28,
-				4.84,
-				1.94,
-				3.79,
-				2.75,
-				2.84,
-				3.68,
-				2.02,
-				4.73,
-				1.35,
-				5.86,
-				0.83,
-				7.05,
-				0.47,
-				8.28,
-				0.25,
-				9.52,
-				0.12,
-				10.76,
-				0.05,
-				12.01,
-				0.02,
-				13.25,
-				0.0,
-				14.5,
-				0.0
-			],
+			"value": [0.0, 13.38, 0.01, 12.13, 0.05, 10.89, 0.11, 9.65, 0.23, 8.41, 0.44, 7.18, 0.78, 5.98, 1.28, 4.84, 1.94, 3.79, 2.75, 2.84, 3.68, 2.02, 4.73, 1.35, 5.86, 0.83, 7.05, 0.47, 8.28, 0.25, 9.52, 0.12, 10.76, 0.05, 12.01, 0.02, 13.25, 0.0, 14.5, 0.0],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -865,40 +839,7 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [
-						0.0,
-						8.7,
-						0.02,
-						7.7,
-						0.06,
-						6.7,
-						0.14,
-						5.7,
-						0.28,
-						4.71,
-						0.53,
-						3.74,
-						0.94,
-						2.83,
-						1.52,
-						2.01,
-						2.25,
-						1.33,
-						3.1,
-						0.8,
-						4.03,
-						0.45,
-						5.01,
-						0.23,
-						6.01,
-						0.12,
-						7.01,
-						0.05,
-						8.01,
-						0.02,
-						9.01,
-						0.0
-					],
+					"value": [0.0, 8.7, 0.02, 7.7, 0.06, 6.7, 0.14, 5.7, 0.28, 4.71, 0.53, 3.74, 0.94, 2.83, 1.52, 2.01, 2.25, 1.33, 3.1, 0.8, 4.03, 0.45, 5.01, 0.23, 6.01, 0.12, 7.01, 0.05, 8.01, 0.02, 9.01, 0.0],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -1180,30 +1121,9 @@
 		}
 	],
 	"layout": [
-		{
-			"part": "digital-crown",
-			"face": "right",
-			"y": 12.54,
-			"height": 7.5,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "side-button",
-			"face": "right",
-			"y": 26.87,
-			"height": 11,
-			"source": "apple-drawing"
-		},
-		{
-			"part": "sensor-dome",
-			"face": "back",
-			"x": 17.5,
-			"y": 20.5,
-			"width": 23.2,
-			"height": 23.2,
-			"rise": 2.04,
-			"source": "apple-drawing"
-		}
+		{ "part": "digital-crown", "face": "right", "y": 12.54, "height": 7.5, "source": "apple-drawing" },
+		{ "part": "side-button", "face": "right", "y": 26.87, "height": 11, "source": "apple-drawing" },
+		{ "part": "sensor-dome", "face": "back", "x": 17.5, "y": 20.5, "width": 23.2, "height": 23.2, "rise": 2.04, "source": "apple-drawing" }
 	],
 	"finishes": [
 		{

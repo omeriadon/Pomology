@@ -179,7 +179,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - HomePods have no screens and no cameras. They have no cases, configurations or charging cases.
 - `chip` links to the S-series chip, such as `s10`. Apple often names the chip without its core counts, so a part with no specs is enough.
 - Audio is hardware: `woofer`, `tweeters`, `fullRangeDrivers`, `passiveRadiators`, `spatialAudio`, `roomSensing`, `stereoPair`, `multiroomAudio`, `surroundSound`, `soundRecognition` and `dolbyAtmos`. Use `0` for a count Apple lists none of, and leave out `woofer` on a speaker without one, such as the mini.
-- `temperatureSensor` is the temperature and humidity sensor. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
+- `temperatureSensor` and `humiditySensor` are separate, though Apple lists them on one line, so both can cite the same quote. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
 - `height` and `width` are the speaker's own. A round model gives one diameter, so use it for `depth` too and say so in `note`.
 - Apple gives the mini's release as "the week of", so use the Monday and say so in `note`.
 - Apple publishes no model numbers for HomePods. Take them from EveryMac, checked against The Apple Wiki.
@@ -262,7 +262,7 @@ The rules above apply to Apple Watches too. These are the differences.
 - Water and dust: `waterResistance` is the depth in Apple's rating under ISO 22810, such as 50 or 100. `dustResistant` is IP6X. `diveCertified` is EN 13319. `depthGaugeRange` is only for watches with a depth gauge, and left out on every other watch.
 - `gps` is `L1` or `L1 and L5` (Apple's precision dual-frequency GPS).
 - `buttons` lists the Digital Crown, side button and Action button. `ultraWidebandChip`, `satellite` and `crashDetection` work the same way as on iPhones.
-- Health & Sensors records the sensor, not the feature. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
+- Health & Sensors records the sensor, not the feature. `healthSensingSystem` is true only where Apple's tech specs list the sensors under that name. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
 
 ## Bands
 
@@ -294,7 +294,7 @@ For a badge it doesn't know, it saves a picture of the badge in `.cache/bands` a
 In a part:
 
 - `chart` holds what the chart shows. Its shape is `Schemas/band.schema.json`. `null` means the chart doesn't say, so `carbonNeutral` and `hermesStoreOnly` are only ever `true` or `null`.
-- `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design.
+- `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design, and nor is Sport Band's 2026 Clementine, a different shade from the chart's 2019 one.
 - A family that only the chart knows has `bandbreite` as its only source and no `specs`.
 
 ## Accessories

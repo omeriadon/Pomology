@@ -12,17 +12,17 @@
 		}
 	],
 	"sources": {
-		"apple-mbp-2016": {
-			"title": "Apple unveils groundbreaking new MacBook Pro",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
-			"checked": "2026-12-22"
-		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-mbp-2016": {
+			"title": "Apple unveils groundbreaking new MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
+			"checked": "2026-12-22"
 		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -118,12 +118,6 @@
 			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
 			"publisher": "MacRumors",
 			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
-			"checked": "2026-12-24"
-		},
-		"ifixit-battery": {
-			"title": "MacBook Pro 13\" Retina (Late 2012-Early 2013) Battery",
-			"publisher": "iFixit",
-			"url": "https://www.ifixit.com/en-au/products/macbook-pro-13-retina-late-2012-early-2013-battery",
 			"checked": "2026-12-24"
 		}
 	},
@@ -480,21 +474,8 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": 6600,
-			"evidence": [
-				{
-					"source": "ifixit-battery",
-					"quote": "A1437"
-				},
-				{
-					"source": "ifixit-battery",
-					"quote": "74 Wh"
-				},
-				{
-					"source": "ifixit-battery",
-					"quote": "6600 mAh"
-				}
-			]
+			"value": null,
+			"note": "Unknown: it needs a second source for Apple's original battery. Only iFixit gives 6600 mAh (A1437), for its aftermarket replacement."
 		},
 		"batteryEnergy": {
 			"value": 74.0,

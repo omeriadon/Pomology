@@ -343,8 +343,8 @@ struct CatalogueEstimate {
 		let raw = chosen.reduce(0) { $0 + $1.data.bytes }
 		let files = chosen.reduce(0) { $0 + $1.data.files }
 		data = Int64(files > 40 ? min(raw, manifest.data.packBytes) : raw)
-		photos = Int64(chosen.reduce(0) { $0 + $1.photos.bytes })
-		models = Int64(chosen.reduce(0) { $0 + ($1.models?.bytes ?? 0) })
+		photos = Int64(chosen.reduce(0) { $0 + Cleared.pictureBytes($1).photos })
+		models = Int64(chosen.reduce(0) { $0 + Cleared.pictureBytes($1).models })
 	}
 
 	var total: Int64 { data + photos + models }

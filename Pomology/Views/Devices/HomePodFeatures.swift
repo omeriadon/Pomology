@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// A HomePod's speakers and audio features, as symbols instead of rows.
+/// The HomePod sections that are mostly counts and yes or no, as symbols instead of rows.
 extension DeviceConnectivityFeatures {
-	init(homePod device: Device, audioRows rows: [SpecRow]) {
+	static let homePodSections: Set<String> = ["audio", "health"]
+
+	/// Takes one section's rows.
+	init(homePod device: Device, rows: [SpecRow]) {
 		let rows = Dictionary(rows.map { ($0.property.key, $0) }) { first, _ in first }
 
 		// An unknown value has no tile, so it's never shown as "No".
@@ -17,7 +20,8 @@ extension DeviceConnectivityFeatures {
 		}
 
 		let isMini = device.line == "mini"
-		self.init(groups: [
+		let groups: [[Feature?]] = [
+			// Audio
 			[
 				count("tweeters", "circle.hexagongrid"),
 				count("fullRangeDrivers", "hifispeaker"),
@@ -35,7 +39,13 @@ extension DeviceConnectivityFeatures {
 				feature("multiroomAudio", .system("homepod.and.homepodmini")),
 				feature("surroundSound", .system(isMini ? "homepodmini.and.appletv" : "homepod.and.appletv")),
 			],
-		].map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
+			// Sensors
+			[
+				feature("temperatureSensor", .system("thermometer.medium")),
+				feature("humiditySensor", .system("humidity")),
+			],
+		]
+		self.init(groups: groups.map { $0.compactMap(\.self) }.filter { !$0.isEmpty })
 	}
 }
 
@@ -46,7 +56,7 @@ extension DeviceConnectivityFeatures {
 			ForEach(["homepod-2nd-generation", "homepod-mini-2", "homepod-1st-generation"], id: \.self) { id in
 				if let device = catalogue.device(id) {
 					let rows = catalogue.rows(for: device).filter { $0.property.section == "audio" }
-					let features = DeviceConnectivityFeatures(homePod: device, audioRows: rows)
+					let features = DeviceConnectivityFeatures(homePod: device, rows: rows)
 					Text(device.name).font(.headline)
 					features
 					SpecRows(rows: rows.filter { !features.shownKeys.contains($0.property.key) }, filtersByVisibility: false)
@@ -58,18 +68,31 @@ extension DeviceConnectivityFeatures {
 	.fontDesign(.monospaced)
 }
 
-#Preview("Dark, wide", traits: .fixedLayout(width: 760, height: 1200)) {
+// As wide as the page's column on a phone.
+#Preview("Phone", traits: .fixedLayout(width: 323, height: 900)) {
 	@Previewable @Environment(\.catalogue) var catalogue
-	VStack(alignment: .leading, spacing: 16) {
-		ForEach(["homepod-2nd-generation", "homepod-mini"], id: \.self) { id in
-			if let device = catalogue.device(id) {
-				Text(device.name).font(.headline)
-				DeviceConnectivityFeatures(homePod: device, audioRows: catalogue.rows(for: device).filter { $0.property.section == "audio" })
+	ScrollView {
+		VStack(alignment: .leading, spacing: 16) {
+			ForEach(["homepod-2nd-generation", "homepod-mini"], id: \.self) { id in
+				if let device = catalogue.device(id) {
+					Text(device.name).font(.headline)
+					DeviceConnectivityFeatures(homePod: device, rows: catalogue.rows(for: device).filter { $0.property.section == "audio" })
+				}
 			}
 		}
 	}
-	.padding()
 	.fontDesign(.monospaced)
-	.background(.background)
-	.preferredColorScheme(.dark)
+}
+
+#Preview("Sensors", traits: .fixedLayout(width: 323, height: 340)) {
+	@Previewable @Environment(\.catalogue) var catalogue
+	VStack(alignment: .leading, spacing: 16) {
+		ForEach(["homepod-2nd-generation", "homepod-1st-generation"], id: \.self) { id in
+			if let device = catalogue.device(id) {
+				Text(device.name).font(.headline)
+				DeviceConnectivityFeatures(homePod: device, rows: catalogue.rows(for: device).filter { $0.property.section == "health" })
+			}
+		}
+	}
+	.fontDesign(.monospaced)
 }

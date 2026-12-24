@@ -5,7 +5,7 @@ extension DeviceConnectivityFeatures {
 	static let airPodsSections: Set<String> = ["audio", "chargingCase", "health"]
 
 	/// Takes one section's rows, or one charging case's.
-	init(airPodsRows rows: [SpecRow]) {
+	init(airPodsRows rows: [SpecRow], parts: [String: Part] = [:]) {
 		let rows = Dictionary(rows.map { ($0.property.key, $0) }) { first, _ in first }
 
 		// An unknown value has no tile, so it's never shown as "No".
@@ -17,6 +17,26 @@ extension DeviceConnectivityFeatures {
 		let connector = rows["chargingCaseConnector"]?.value.string.map { name in
 			let title = CatalogueTranslation.text(name)
 			return Feature(id: "chargingCaseConnector", keys: ["chargingCaseConnector"], title: title, symbol: Device.portSymbol(for: name), isAvailable: true)
+		}
+
+		let ultraWideband = rows["chargingCaseUltraWideband"].flatMap { row in
+			row.value.string.map { id in
+				let part = parts[id]
+				return Feature(
+					id: "chargingCaseUltraWideband", keys: ["chargingCaseUltraWideband"], title: part?.name ?? row.label,
+					symbol: .system("dot.radiowaves.left.and.right"), isAvailable: id != "none", route: part.map { .part($0.id) }
+				)
+			}
+		}
+
+		let waterRating = rows["chargingCaseWaterRating"].flatMap { row in
+			row.value.string.map { rating in
+				let isRated = rating != "None"
+				return Feature(
+					id: "chargingCaseWaterRating", keys: ["chargingCaseWaterRating"], title: row.label, detail: isRated ? rating : nil,
+					symbol: .system("drop"), isAvailable: isRated, accessibilityValue: isRated ? rating : nil
+				)
+			}
 		}
 
 		var hearing: [Feature] = []
@@ -61,6 +81,8 @@ extension DeviceConnectivityFeatures {
 			[
 				feature("chargingCaseSpeaker", .system("speaker.wave.2")),
 				feature("chargingCaseLanyardLoop", .system("lanyardcard")),
+				ultraWideband,
+				waterRating,
 			],
 			// Health and sensors
 			[
@@ -80,6 +102,7 @@ struct AirPodsFeaturesSection: View {
 	/// The size diagram draws the case and gives its weight.
 	private static let measurements: Set<String> = ["chargingCaseHeight", "chargingCaseWidth", "chargingCaseDepth", "chargingCaseWeight"]
 
+	@Environment(\.catalogue) private var catalogue
 	let rows: [SpecRow]
 
 	var body: some View {
@@ -87,7 +110,7 @@ struct AirPodsFeaturesSection: View {
 		VStack(alignment: .leading, spacing: 28) {
 			ForEach(groups, id: \.self) { group in
 				let groupRows = rows.filter { $0.group == group }
-				let features = DeviceConnectivityFeatures(airPodsRows: groupRows)
+				let features = DeviceConnectivityFeatures(airPodsRows: groupRows, parts: catalogue.parts)
 				let excluded = features.shownKeys.union(Self.measurements)
 				VStack(alignment: .leading, spacing: 14) {
 					if let group {
@@ -101,9 +124,9 @@ struct AirPodsFeaturesSection: View {
 	}
 }
 
-#Preview {
+#Preview("Phone, light", traits: .fixedLayout(width: 390, height: 1900)) {
 	@Previewable @Environment(\.catalogue) var catalogue
-	ScrollView {
+	NavigationStack { ScrollView {
 		VStack(alignment: .leading, spacing: 24) {
 			if let device = catalogue.device("airpods-pro-3") {
 				ForEach(["audio", "chargingCase", "health"], id: \.self) { section in
@@ -112,11 +135,14 @@ struct AirPodsFeaturesSection: View {
 			}
 		}
 		.padding()
-	}
+	} }
 	.fontDesign(.monospaced)
+	.environment(Browser())
+	.background(.background)
+	.preferredColorScheme(.light)
 }
 
-#Preview("Two cases, few features") {
+#Preview("Two cases, wide, dark", traits: .fixedLayout(width: 720, height: 2100)) {
 	@Previewable @Environment(\.catalogue) var catalogue
 	ScrollView {
 		VStack(alignment: .leading, spacing: 24) {
@@ -129,4 +155,6 @@ struct AirPodsFeaturesSection: View {
 		.padding()
 	}
 	.fontDesign(.monospaced)
+	.environment(Browser())
+	.preferredColorScheme(.dark)
 }

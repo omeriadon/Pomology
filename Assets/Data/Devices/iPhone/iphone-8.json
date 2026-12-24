@@ -30,6 +30,12 @@
 	],
 	"predecessor": "iphone-7",
 	"sources": {
+		"apple-cameras": {
+			"title": "iOS Device Compatibility Reference: Cameras",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html",
+			"checked": "2026-12-23"
+		},
 		"everymac-benchmarks": {
 			"title": "iPhone Benchmarks",
 			"publisher": "EveryMac",
@@ -191,6 +197,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/09/iphone-8-and-iphone-8-plus-a-new-generation-of-iphone/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-se-3-review": {
+			"title": "Apple iPhone SE (2022) review: Camera",
+			"publisher": "GSMArena",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_se_2022-review-2405p5.php",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1320,12 +1332,16 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": "Autofocus",
-					"note": "Apple's specs don't name the autofocus system.",
+					"value": "Focus Pixels",
+					"note": "Apple's camera reference lists phase detection, which it calls focus pixels, for this camera.",
 					"evidence": [
 						{
-							"source": "wiki-8",
-							"quote": "12 MP camera with autofocus"
+							"source": "apple-cameras",
+							"quote": "iPhone 8 / iPhone 8 Plus / iPhone X Back Camera"
+						},
+						{
+							"source": "apple-cameras",
+							"quote": "P - Phase detection (focus pixels; faster)"
 						}
 					]
 				},
@@ -1457,8 +1473,18 @@
 					"note": "Apple doesn't say how many elements this lens has."
 				},
 				"focalLength": {
-					"value": null,
-					"note": "No 35 mm equivalent for this camera was found from Apple or a reputable review."
+					"value": 32,
+					"note": "Apple gives no focal length. GSMArena says the iPhone SE (2022), with this 35 mm equivalent, has the iPhone 8's front camera and lens.",
+					"evidence": [
+						{
+							"source": "gsmarena-se-3-review",
+							"quote": "The iPhone SE (2022) has the same 12MP rear and 7MP front cameras as the iPhone 8 and the iPhone SE (2020). They both use the same old sensors and same lenses."
+						},
+						{
+							"source": "gsmarena-se-3-review",
+							"quote": "It has a 32mm f/2.2 lens and the focus is fixed."
+						}
+					]
 				}
 			}
 		}

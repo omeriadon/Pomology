@@ -395,14 +395,14 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		"\(photoAssetFolder)/Front"
 	}
 
-	/// Marketing name for a camera lens, applying Apple's naming (e.g. 18MP Center Stage, 48MP Fusion Telephoto).
+	/// Marketing name for a camera lens, applying Apple's naming (e.g. 18MP Centre Stage, 48MP Fusion Telephoto).
 	func cameraLabel(for camera: SpecGroup) -> String {
 		let mp = camera.specs["megapixels"]?.value.number
 		let mpText = mp.map { "\($0.formatted(.number.precision(.fractionLength(0 ... 1))))MP" }
 
 		if camera.id.hasPrefix("front") || camera.specs["cameraPosition"]?.value.string == "Front" {
 			if let mp, mp == 18 {
-				return "18MP Center Stage"
+				return "18MP Centre Stage"
 			}
 			return mpText ?? camera.name
 		}
@@ -546,7 +546,7 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let family: String?
 	let predecessor: String?
 	let siblings: [String]?
-	let sources: [String: Source]
+	var sources: [String: Source]
 	let specs: [String: Spec]
 	let variants: [SpecGroup]?
 	/// Apple Pencils, keyboards and bands: Apple's colour names.

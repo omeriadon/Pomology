@@ -1,0 +1,82 @@
+{
+	"$schema": "../../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "hermes-toile-h-double-jeu",
+	"type": "band",
+	"name": "Toile H Double Jeu",
+	"summary": "A silky, water-resistant band with a bold, contrasting take on Hermès’ chequered canvas.",
+	"sources": {
+		"apple-bands-apr-2026": {
+			"title": "Apple Watch Bands (archived April 2026)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20260403011152/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-product": {
+			"title": "Apple Watch Hermès — 42-mm Noir/Écru Toile H Double Jeu",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MHXG4FE/A",
+			"checked": "2026-12-24"
+		}
+	},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42,
+				46
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "46-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Polyamide yarn",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Material: Polyamide Yarn"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "noir-ecru",
+			"name": "Noir/Écru",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Noir/Écru Toile H Double Jeu"
+				}
+			]
+		},
+		{
+			"id": "ecru-ecru",
+			"name": "Écru/Écru",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Écru/Écru Toile H Double Jeu"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Noir/Écru",
+			"asset": "Devices/Watch/Bands/Toile H Double Jeu/Noir-Écru"
+		},
+		{
+			"finish": "Écru/Écru",
+			"asset": "Devices/Watch/Bands/Toile H Double Jeu/Écru-Écru"
+		}
+	]
+}
