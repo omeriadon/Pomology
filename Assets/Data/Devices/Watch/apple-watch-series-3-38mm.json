@@ -113,6 +113,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
 			"checked": "2026-12-24"
+		},
+		"us-apple-watch-series-3-with-without-cellul": {
+			"title": "Apple Watch Series 3: with and without cellular vs. Series 1",
+			"publisher": "AppleInsider",
+			"url": "https://appleinsider.com/articles/17/09/18/apple-watch-series-3-with-without-cellular-vs-series-1-which-model-is-right-for-you",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -639,8 +645,14 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "The GPS and GPS + Cellular batteries differ. The charging site Chongdiantou gives 262 mAh for GPS and 279 mAh for GPS + Cellular. iFixit's teardown found 279 mAh (A1848) in a cellular watch, but no teardown or label shows 262 mAh, and replacement-part ratings don't count."
+			"value": 262,
+			"evidence": [
+				{
+					"source": "wiki-apple-watch",
+					"quote": "262 mA·h, 3.81 V, 1.00 W·h"
+				}
+			],
+			"note": "From Wikipedia's comparison table alone; no primary source found. The GPS model's figure."
 		},
 		"accelerometer": {
 			"value": true,
@@ -1008,7 +1020,18 @@
 							"source": "whistleout",
 							"quote": "38mm 4G Apple Watch Series 3 (Stainless Steel): From $849"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 599
+						},
+						"evidence": [
+							{
+								"source": "us-apple-watch-series-3-with-without-cellul",
+								"quote": "38mm GPS + Cellular (Space Black Stainless, Black Sport Band) for $599.00"
+							}
+						]
+					}
 				}
 			}
 		},

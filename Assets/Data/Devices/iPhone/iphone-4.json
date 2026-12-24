@@ -190,6 +190,12 @@
 			"publisher": "Imaging Resource (Internet Archive)",
 			"url": "https://web.archive.org/web/2012id_/https://www.imaging-resource.com/PRODS/IPHONE4/IPHONE4DAT.HTM",
 			"checked": "2026-12-23"
+		},
+		"us-iphone-prices-from-the-original-to-iphon": {
+			"title": "iPhone prices from the original to iPhone X",
+			"publisher": "VentureBeat",
+			"url": "https://venturebeat.com/mobile/iphone-prices-from-the-original-to-iphone-x",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -274,7 +280,19 @@
 					"source": "apple-au-4-sale",
 					"quote": "recommended retail price starting from A$859 inc GST"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 599
+				},
+				"evidence": [
+					{
+						"source": "us-iphone-prices-from-the-original-to-iphon",
+						"quote": "iPhone 4 (16GB): $599"
+					}
+				],
+				"note": "The unlocked price, without a contract."
+			}
 		},
 		"height": {
 			"value": 115.2,
@@ -1164,8 +1182,14 @@
 					]
 				},
 				"fieldOfView": {
-					"value": null,
-					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
+					"value": 73,
+					"evidence": [
+						{
+							"source": "imaging-resource-4",
+							"quote": "Focal Length (35mm equivalent): 29 mm"
+						}
+					],
+					"note": "Calculated from the 35 mm equivalent focal length. Apple doesn't give this figure."
 				},
 				"cameraVideo": {
 					"value": "720p",

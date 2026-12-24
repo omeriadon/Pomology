@@ -190,6 +190,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/",
 			"checked": "2026-12-23"
+		},
+		"us-iphone-prices-from-the-original-to-iphon": {
+			"title": "iPhone prices from the original to iPhone X",
+			"publisher": "VentureBeat",
+			"url": "https://venturebeat.com/mobile/iphone-prices-from-the-original-to-iphone-x",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -268,7 +274,19 @@
 					"source": "apple-au-4s",
 					"quote": "recommended retail price of AUD$799 inc."
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 649
+				},
+				"evidence": [
+					{
+						"source": "us-iphone-prices-from-the-original-to-iphon",
+						"quote": "iPhone 4S (16GB): $649"
+					}
+				],
+				"note": "The unlocked price, without a contract."
+			}
 		},
 		"height": {
 			"value": 115.2,
@@ -1172,8 +1190,14 @@
 					]
 				},
 				"fieldOfView": {
-					"value": null,
-					"note": "Apple doesn't publish a diagonal field of view for this camera, and no other source for one was found."
+					"value": 63,
+					"evidence": [
+						{
+							"source": "imaging-resource-4s",
+							"quote": "Focal Length (35mm equivalent): 35mm"
+						}
+					],
+					"note": "Calculated from the 35 mm equivalent focal length. Apple doesn't give this figure."
 				},
 				"cameraVideo": {
 					"value": "1080p",

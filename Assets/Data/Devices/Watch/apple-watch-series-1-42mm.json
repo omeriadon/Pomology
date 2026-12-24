@@ -126,6 +126,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
 			"checked": "2026-12-24"
+		},
+		"us-apple-watch-series-2-announced-features": {
+			"title": "Apple Watch Series 2 announced: features, price, release date",
+			"publisher": "Redmond Pie",
+			"url": "https://www.redmondpie.com/apple-watch-series-2-announced-features-price-release-date/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -581,7 +587,18 @@
 					"source": "everymac-prices",
 					"quote": "A$449"
 				}
-			]
+			],
+			"us": {
+				"value": {
+					"USD": 299
+				},
+				"evidence": [
+					{
+						"source": "us-apple-watch-series-2-announced-features",
+						"quote": "The Series 1 will now come in at a starting price of $269 for the 38mm model and $299 for the 42mm model."
+					}
+				]
+			}
 		},
 		"chargingConnector": {
 			"value": [
@@ -595,8 +612,14 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown or filing found for this model."
+			"value": 246,
+			"evidence": [
+				{
+					"source": "wiki-apple-watch",
+					"quote": "246 mA·h, 3.78 V, 0.93 W·h"
+				}
+			],
+			"note": "From Wikipedia's comparison table alone; no primary source found."
 		},
 		"accelerometer": {
 			"value": true,
@@ -816,7 +839,18 @@
 							"source": "everymac-prices",
 							"quote": "A$449"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 299
+						},
+						"evidence": [
+							{
+								"source": "us-apple-watch-series-2-announced-features",
+								"quote": "The Series 1 will now come in at a starting price of $269 for the 38mm model and $299 for the 42mm model."
+							}
+						]
+					}
 				}
 			}
 		}
