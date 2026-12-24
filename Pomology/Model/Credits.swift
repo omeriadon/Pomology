@@ -426,5 +426,77 @@ struct PhotoCredit: Identifiable {
 			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0/",
 			backgroundRemoved: true
 		),
+		PhotoCredit(
+			"Color StyleWriter 1500",
+			file: "Apple Color Stylewriter 1500 24.jpg",
+			author: "Banffy",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Color_Stylewriter_1500_24.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Color StyleWriter 2200",
+			file: "Color StyleWriter 2200 open.jpg",
+			author: "Scott Hoffman from Rancho Bernardo, CA, USA",
+			licence: "CC BY-SA 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Color_StyleWriter_2200_open.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Color StyleWriter 2400",
+			file: "Apple Color StyleWriter 2400 (5771820891).jpg",
+			author: "Sunghwan Yoon from New York, USA",
+			licence: "CC BY-SA 2.0",
+			source: "https://commons.wikimedia.org/wiki/File:Apple_Color_StyleWriter_2400_(5771820891).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/2.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"LaserWriter Pro 810",
+			file: "Laserwriter810 large.jpg",
+			author: "Cfazzio",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Laserwriter810_large.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/3.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Performa 200",
+			file: "Macintosh Performa 200 (January 2024).jpg",
+			author: "Busition",
+			licence: "CC BY 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Performa_200_(January_2024).jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/4.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Performa 460",
+			file: "Macintosh Performa 460.jpg",
+			author: "All About Apple museum",
+			licence: "CC BY-SA 3.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Performa_460.jpg",
+			licenceURL: "http://creativecommons.org/licenses/by-sa/3.0/",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Performa 550",
+			file: "Macintosh Performa 550.jpg",
+			author: "Mondoshawan22",
+			licence: "CC BY-SA 4.0",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Performa_550.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by-sa/4.0",
+			backgroundRemoved: true
+		),
+		PhotoCredit(
+			"Macintosh Performa 580CD",
+			file: "Macintosh Performa 580CD - front.jpg",
+			author: "National Library of New Zealand",
+			licence: "CC BY 3.0 nz",
+			source: "https://commons.wikimedia.org/wiki/File:Macintosh_Performa_580CD_-_front.jpg",
+			licenceURL: "https://creativecommons.org/licenses/by/3.0/nz/deed.en",
+			backgroundRemoved: true
+		),
 	]
 }
