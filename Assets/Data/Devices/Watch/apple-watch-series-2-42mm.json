@@ -122,8 +122,20 @@
 		},
 		"apple-store-2016": {
 			"title": "Buy Apple Watch (archived 2 October 2016)",
-			"publisher": "Apple",
+			"publisher": "Internet Archive",
 			"url": "https://web.archive.org/web/20161002192330/http://www.apple.com:80/au/shop/buy-watch/apple-watch",
+			"checked": "2026-12-24"
+		},
+		"techinsights-s2": {
+			"title": "Apple Watch Series 2 Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-watch-series-2-teardown",
+			"checked": "2026-12-24"
+		},
+		"theapplewiki-archive": {
+			"title": "List of Apple Watches (archived 2026)",
+			"publisher": "The Apple Wiki",
+			"url": "https://web.archive.org/web/2026/https://theapplewiki.com/wiki/List_of_Apple_Watches",
 			"checked": "2026-12-24"
 		}
 	},
@@ -585,8 +597,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "Only a third-party replacement battery's rating was found, which doesn't count."
+			"value": 334,
+			"note": "From TechInsights' teardown of the 42mm battery, which The Apple Wiki also lists.",
+			"evidence": [
+				{
+					"source": "techinsights-s2",
+					"quote": "clocks in at 3.80 V and 334 mAh"
+				},
+				{
+					"source": "theapplewiki-archive",
+					"quote": "42mm Capacity: 334mAh"
+				}
+			]
 		},
 		"accelerometer": {
 			"value": true,

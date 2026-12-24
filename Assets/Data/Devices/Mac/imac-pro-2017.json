@@ -18,12 +18,6 @@
 			"url": "https://support.apple.com/en-au/103265",
 			"checked": "2026-12-23"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -130,6 +124,18 @@
 			"title": "Apple iMac Pro review",
 			"publisher": "Expert Reviews",
 			"url": "https://www.expertreviews.co.uk/technology/desktop-pcs/apple-imac-pro-review",
+			"checked": "2026-12-24"
+		},
+		"notebookcheck-imac-pro": {
+			"title": "Apple iMac Pro (Xeon W-2140B, Radeon Pro Vega 56) Review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iMac-Pro-Xeon-W-2140B-Radeon-Pro-Vega-56-Review.313558.0.html",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM270QQ1-SDA2 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM270QQ1-SDA2_LG-Display.html",
 			"checked": "2026-12-24"
 		}
 	},
@@ -749,11 +755,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple gives no figure. Notebookcheck names the panel as LM270QQ1, after iFixit, and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-imac-pro",
+							"quote": "it is the same LG panel (LM270QQ1) you get in the iMac 5K"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},

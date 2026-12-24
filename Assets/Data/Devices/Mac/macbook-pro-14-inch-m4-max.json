@@ -135,6 +135,24 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
 			"checked": "2026-12-22"
+		},
+		"soydemac": {
+			"title": "Complete MacBook Pro review: power, display, and real-world experience",
+			"publisher": "Soy de Mac",
+			"url": "https://en.soydemac.com/Complete-analysis-of-the-MacBook-Pro%3A-power--screen--and-real-world-experience/",
+			"checked": "2026-12-24"
+		},
+		"apple-parts": {
+			"title": "MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) Exploded View and Orderable Parts",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103895",
+			"checked": "2026-12-24"
+		},
+		"nc-m4pro": {
+			"title": "Apple MacBook Pro 14 2024 review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-14-2024-review-The-M4-Pro-and-matte-display-are-massive-upgrades.914597.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -500,8 +518,22 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 6269,
+			"note": "Apple lists one top case, with its battery, for both M4 Pro and M4 Max. The figure is Notebookcheck's for the M4 Pro.",
+			"evidence": [
+				{
+					"source": "apple-parts",
+					"quote": "MacBook Pro (14-inch, M4 Pro or M4 Max, 2024) Exploded View and Orderable Parts"
+				},
+				{
+					"source": "apple-parts",
+					"quote": "661-50211, silver"
+				},
+				{
+					"source": "nc-m4pro",
+					"quote": "72.6 Wh, 6269 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 72.4,
@@ -815,11 +847,11 @@
 				},
 				"brightnessTypical": {
 					"value": 600,
-					"note": "Apple's pages only give the outdoor figure.",
+					"note": "Apple's pages only give the outdoor figure. Soy de Mac states this for the 14-inch models with M3 and M4.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+							"source": "soydemac",
+							"quote": "On the 14-inch models with M3 and M4, the figures are similar: 600 nits in SDR"
 						}
 					]
 				},

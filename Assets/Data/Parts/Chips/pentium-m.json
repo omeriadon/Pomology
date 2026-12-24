@@ -29,6 +29,12 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Yonah_(microprocessor)",
 			"checked": "2026-12-22"
+		},
+		"anandtech-teardown": {
+			"title": "Apple TV - Part 1: Unboxed and Dissected",
+			"publisher": "AnandTech",
+			"url": "https://web.archive.org/web/2008/http://www.anandtech.com/mac/showdoc.aspx?i=2951&p=7",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -47,8 +53,18 @@
 			]
 		},
 		"clockSpeed": {
-			"value": null,
-			"note": "Apple gives no speed. EveryMac reports 1GHz from teardowns, but no second independent source was found."
+			"value": 1.0,
+			"note": "Apple gives no speed. AnandTech's teardown and EveryMac agree.",
+			"evidence": [
+				{
+					"source": "anandtech-teardown",
+					"quote": "running at 1GHz (max frequency)"
+				},
+				{
+					"source": "everymac",
+					"quote": "Processor Speed: 1.0 GHz"
+				}
+			]
 		}
 	}
 }

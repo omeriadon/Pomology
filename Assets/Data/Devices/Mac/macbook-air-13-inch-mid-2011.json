@@ -113,6 +113,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
 			"checked": "2026-12-24"
+		},
+		"ifixit-2012": {
+			"title": "MacBook Air 13\" Mid 2012 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Mid+2012+Teardown/9457",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown": {
+			"title": "MacBook Air 13\" Mid 2013 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Mid+2013+Teardown/15042",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -475,8 +487,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 6700,
+			"note": "iFixit found the same battery model in the Mid 2012, which it gives as 6700 mAh.",
+			"evidence": [
+				{
+					"source": "ifixit-2012",
+					"quote": "This battery is the exact same model as the one found in the"
+				},
+				{
+					"source": "ifixit-teardown",
+					"quote": "2012's 7.3 V, 6700 mAh power source"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 50.0,
@@ -734,11 +756,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "notebookcheck-air13-11",
+							"quote": "despite the slight anti-glare coating which produces lilac-tinted reflections"
 						}
 					]
 				},

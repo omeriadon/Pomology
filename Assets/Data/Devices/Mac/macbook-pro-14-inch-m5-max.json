@@ -141,6 +141,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
 			"checked": "2026-12-23"
+		},
+		"nine": {
+			"title": "MacBook Pro with PROLED XDR Display review: A lot more than touch",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/05/macbook-pro-with-proled-xdr-display-touch-review/",
+			"checked": "2026-12-24"
+		},
+		"apple-parts": {
+			"title": "MacBook Pro (14-inch, M5 Pro or M5 Max) Exploded View and Orderable Parts",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125815",
+			"checked": "2026-12-24"
+		},
+		"apple-parts-m5": {
+			"title": "MacBook Pro (14-inch, M5) Exploded View and Orderable Parts",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/123176",
+			"checked": "2026-12-24"
+		},
+		"nc-m5": {
+			"title": "Apple MacBook Pro M5 2025 review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Pro-M5-2025-review-The-fastest-single-core-performance-in-the-world.1144391.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -495,8 +519,22 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 6269,
+			"note": "Apple gives the same battery part, 661-55016, for M5, M5 Pro and M5 Max. The figure is Notebookcheck's for the M5.",
+			"evidence": [
+				{
+					"source": "apple-parts",
+					"quote": "661-55016"
+				},
+				{
+					"source": "apple-parts-m5",
+					"quote": "661-55016"
+				},
+				{
+					"source": "nc-m5",
+					"quote": "72.4 Wh, 6269 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 72.4,
@@ -804,11 +842,11 @@
 				},
 				"brightnessTypical": {
 					"value": 600,
-					"note": "Apple's pages only give the outdoor figure.",
+					"note": "Apple's pages only give the outdoor figure. 9to5Mac gives this for the mini-LED MacBook Pro that the PROLED XDR models followed.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+							"source": "nine",
+							"quote": "Sustained full-screen SDR 600 nits typical; up to 1,000 outdoors"
 						}
 					]
 				},

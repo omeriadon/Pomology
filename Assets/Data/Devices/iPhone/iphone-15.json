@@ -189,6 +189,18 @@
 			"publisher": "ecoATM",
 			"url": "https://blog.ecoatm.com/iphone-price-history/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-16-review": {
+			"title": "Apple iPhone 16 review: Camera",
+			"publisher": "GSMArena",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_16-review-2749p5.php",
+			"checked": "2026-12-24"
+		},
+		"gsmarena-16": {
+			"title": "Apple iPhone 16 - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_16-13317.php",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -1547,8 +1559,18 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "Apple gives no pixel size. GSMArena says the iPhone 16 uses the iPhone 15's selfie camera, and this is its figure for the iPhone 16.",
+					"evidence": [
+						{
+							"source": "gsmarena-16-review",
+							"quote": "The iPhone 16 borrows its selfie camera from the iPhone 15"
+						},
+						{
+							"source": "gsmarena-16",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,

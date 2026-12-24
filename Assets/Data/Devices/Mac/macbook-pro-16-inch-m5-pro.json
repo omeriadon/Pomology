@@ -135,6 +135,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
 			"checked": "2026-12-23"
+		},
+		"nine": {
+			"title": "MacBook Pro with PROLED XDR Display review: A lot more than touch",
+			"publisher": "9to5Mac",
+			"url": "https://9to5mac.com/2026/11/05/macbook-pro-with-proled-xdr-display-touch-review/",
+			"checked": "2026-12-24"
+		},
+		"apple-parts": {
+			"title": "MacBook Pro (16-inch, M5 Pro or M5 Max) Exploded View and Orderable Parts",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125838",
+			"checked": "2026-12-24"
+		},
+		"nc-m5max": {
+			"title": "Apple MacBook Pro 16 2026 M5 Max Review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-s-fastest-laptop-starts-to-show-its-age-Apple-MacBook-Pro-16-2026-M5-Max-Review.1250821.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -493,8 +511,22 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 8607,
+			"note": "Apple lists one battery, 661-58328, for M5 Pro and M5 Max. The figure is Notebookcheck's for the M5 Max.",
+			"evidence": [
+				{
+					"source": "apple-parts",
+					"quote": "M5 Pro or M5 Max) Exploded View and Orderable Parts"
+				},
+				{
+					"source": "apple-parts",
+					"quote": "661-58328"
+				},
+				{
+					"source": "nc-m5max",
+					"quote": "99.6 Wh, 8607 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 100,
@@ -803,11 +835,11 @@
 				},
 				"brightnessTypical": {
 					"value": 600,
-					"note": "Apple's pages only give the outdoor figure.",
+					"note": "Apple's pages only give the outdoor figure. 9to5Mac gives this for the mini-LED MacBook Pro that the PROLED XDR models followed.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+							"source": "nine",
+							"quote": "Sustained full-screen SDR 600 nits typical; up to 1,000 outdoors"
 						}
 					]
 				},
