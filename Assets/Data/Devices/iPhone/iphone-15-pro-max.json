@@ -173,6 +173,18 @@
 			"publisher": "ecoATM",
 			"url": "https://blog.ecoatm.com/iphone-price-history/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-15-pro-review": {
+			"title": "Apple iPhone 15 Pro review: Camera",
+			"publisher": "GSMArena",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_15_pro-review-2620p5.php",
+			"checked": "2026-12-24"
+		},
+		"gsmarena-14-pro": {
+			"title": "Apple iPhone 14 Pro - Full phone specifications",
+			"publisher": "GSMArena",
+			"url": "https://www.gsmarena.com/apple_iphone_14_pro-11860.php",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -481,6 +493,10 @@
 					"quote": "They also support Apple Intelligence, which was introduced with iOS 18"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 9838,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 2863,
@@ -1633,8 +1649,18 @@
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "Apple gives no pixel size. GSMArena says the iPhone 15 Pro models use the selfie camera from the year before, and this is its figure for the iPhone 14 Pro.",
+					"evidence": [
+						{
+							"source": "gsmarena-15-pro-review",
+							"quote": "This year's Pros use the same selfie camera Apple introduced last year"
+						},
+						{
+							"source": "gsmarena-14-pro",
+							"quote": "12 MP, f/1.9, 23mm (wide), 1/3.6\", 1.0µm, PDAF, OIS"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,

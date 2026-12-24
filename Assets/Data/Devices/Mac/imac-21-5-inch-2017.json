@@ -18,12 +18,6 @@
 			"url": "https://www.tomsguide.com/us/apple-imac-21-5-inch-2014,review-2239.html",
 			"checked": "2026-12-22"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -107,6 +101,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 21 5 inch a1418)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-21-5-inch-a1418-lcd-display-assembly-661-07321",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM215WF3-SDD1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM215WF3-SDD1_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -266,11 +278,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -503,6 +514,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 3596,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 9068,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs.",
@@ -632,11 +647,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM215WF3(SD)(D1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac18,1 2017"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM215WF3(SD)(D1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -835,25 +858,141 @@
 					]
 				},
 				"graphicsMemory": {
-					"value": null,
-					"note": "Apple's page gives no graphics memory for this integrated graphics."
+					"value": "Shared with main memory",
+					"note": "Apple gives no figure for this integrated graphics.",
+					"evidence": [
+						{
+							"source": "everymac-specs",
+							"quote": "\"integrated\" Intel Iris Plus Graphics 640 graphics processor that shares system memory"
+						}
+					]
 				}
 			}
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 69.9, "y": 328.5, "width": 6, "height": 6, "source": "apple-imac-21-5-quick-start", "estimated": true, "note": "Placed on Apple’s drawing of the back of the late 2015 21.5-inch iMac, which has the same body, scaled by the published width." },
-		{ "part": "sd-card-slot", "face": "back", "x": 93.0, "y": 328.5, "width": 26, "height": 3, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 117.0, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 129.7, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 155.4, "y": 328.5, "width": 5, "height": 13, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 167.0, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true, "note": "Thunderbolt 3 and Ethernet are placed by their spacing from the USB ports on Apple’s drawing of the 2017 4K 21.5-inch iMac. That drawing is not to scale across the body, so only the spacing is used." },
-		{ "part": "thunderbolt-port", "face": "back", "x": 177.5, "y": 328.5, "width": 3, "height": 9, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 192.7, "y": 328.5, "width": 15, "height": 12, "source": "apple-imac-4k-2017-quick-start", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 478.3, "y": 329.2, "width": 15, "height": 15, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "display", "face": "front", "x": 264.0, "y": 160.7, "width": 476.1, "height": 267.9, "source": "apple-imac-21-5-quick-start", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 263.4, "y": 11.1, "width": 4, "height": 4, "source": "apple-imac-21-5-quick-start", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 69.9,
+			"y": 328.5,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true,
+			"note": "Placed on Apple’s drawing of the back of the late 2015 21.5-inch iMac, which has the same body, scaled by the published width."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 93.0,
+			"y": 328.5,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 117.0,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 129.7,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 142.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 155.4,
+			"y": 328.5,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 167.0,
+			"y": 328.5,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true,
+			"note": "Thunderbolt 3 and Ethernet are placed by their spacing from the USB ports on Apple’s drawing of the 2017 4K 21.5-inch iMac. That drawing is not to scale across the body, so only the spacing is used."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 177.5,
+			"y": 328.5,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 192.7,
+			"y": 328.5,
+			"width": 15,
+			"height": 12,
+			"source": "apple-imac-4k-2017-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 478.3,
+			"y": 329.2,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "display",
+			"face": "front",
+			"x": 264.0,
+			"y": 160.7,
+			"width": 476.1,
+			"height": 267.9,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 263.4,
+			"y": 11.1,
+			"width": 4,
+			"height": 4,
+			"source": "apple-imac-21-5-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

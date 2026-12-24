@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-1999-05-11",
+	"title": "WWDC 1999",
+	"name": {
+		"value": "WWDC 1999",
+		"evidence": [
+			{
+				"source": "powerbook",
+				"quote": "WWDC"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "1999-05-11",
+		"note": "It was 10 May 1999 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "powerbook",
+				"quote": "May 10, 1999"
+			}
+		]
+	},
+	"summary": "A thinner, lighter PowerBook G3 and the free Mac OS 8.6 update.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Thinner PowerBook G3",
+			"description": "A new PowerBook line, lighter and thinner, with up to five hours on one battery.",
+			"symbol": "laptopcomputer",
+			"evidence": [
+				{
+					"source": "powerbook",
+					"quote": "today announced its new PowerBook® line"
+				}
+			]
+		},
+		{
+			"title": "Mac OS 8.6",
+			"description": "A free update with a better Sherlock search and longer PowerBook battery life.",
+			"symbol": "magnifyingglass",
+			"evidence": [
+				{
+					"source": "mac-os",
+					"quote": "today introduced Mac® OS 8.6"
+				}
+			]
+		}
+	],
+	"watch": {
+		"youtubeUnofficial": "https://www.youtube.com/watch?v=OC1H0gHFWio"
+	},
+	"sources": {
+		"powerbook": {
+			"title": "Apple Announces New PowerBook—Faster, Thinner, Lighter",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/20000229150347/http://www.apple.com:80/pr/library/1999/may/10pb.html",
+			"checked": "2026-12-24"
+		},
+		"mac-os": {
+			"title": "Apple Introduces Mac OS 8.6",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/20000229121019/http://www.apple.com:80/pr/library/1999/may/10macos8.6.html",
+			"checked": "2026-12-24"
+		}
+	}
+}

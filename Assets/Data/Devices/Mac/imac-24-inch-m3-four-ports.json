@@ -67,12 +67,6 @@
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"everymac-imac": {
 			"title": "All iMac Model Numbers",
 			"publisher": "EveryMac",
@@ -156,6 +150,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/10/apple-supercharges-24-inch-imac-with-new-m3-chip/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"reviewed-imac-m3": {
+			"title": "Apple iMac (2023) review",
+			"publisher": "Reviewed",
+			"url": "https://reviewed.com/laptops/content/apple-imac-m3-2023-review",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -369,11 +375,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -385,6 +390,10 @@
 					"quote": "Apple Intelligence powers Siri AI"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 13762,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 3055,
@@ -795,11 +804,11 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
+					"note": "The review is of the M3 iMac; both port versions have the same display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "yes, some also have nantexture"
+							"source": "reviewed-imac-m3",
+							"quote": "Retina display with anti-glare coating"
 						}
 					]
 				},
@@ -842,11 +851,15 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the white bezel above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						},
+						{
+							"source": "wiki-imac",
+							"quote": "is surrounded by a white bezel roughly half the width compared to its predecessor."
 						}
 					]
 				}
@@ -1013,14 +1026,81 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 273.5, "y": 159.7, "width": 520.2, "height": 292.6, "source": "apple-imac-24-3d-model", "estimated": true, "note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body." },
-		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-imac-24-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 352.7, "height": 4.5, "source": "apple-imac-24-3d-model", "estimated": true },
-		{ "part": "usb-c-port", "face": "back", "x": 82.0, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-four-port-guide", "estimated": true, "note": "Apple’s drawing of the M1 iMac shows the two USB 3 ports to the left of the two Thunderbolt ports, seen from the back." },
-		{ "part": "usb-c-port", "face": "back", "x": 96.8, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-four-port-guide", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 111.6, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-four-port-guide", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 126.9, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-four-port-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "power-adapter", "source": "apple-specs" }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 273.5,
+			"y": 159.7,
+			"width": 520.2,
+			"height": 292.6,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true,
+			"note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 273.5,
+			"y": 6.8,
+			"width": 4.4,
+			"height": 4.4,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 352.7,
+			"height": 4.5,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "usb-c-port",
+			"face": "back",
+			"x": 82.0,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-four-port-guide",
+			"estimated": true,
+			"note": "Apple’s drawing of the M1 iMac shows the two USB 3 ports to the left of the two Thunderbolt ports, seen from the back."
+		},
+		{
+			"part": "usb-c-port",
+			"face": "back",
+			"x": 96.8,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-four-port-guide",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 111.6,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-four-port-guide",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 126.9,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-four-port-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "power-adapter",
+			"source": "apple-specs"
+		}
 	],
 	"finishes": [
 		{

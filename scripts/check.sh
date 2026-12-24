@@ -26,6 +26,9 @@ else
 	fail "bun isn't installed, so the data can't be checked"
 fi
 
+step "Pomology Scores"
+python3 Tools/unify_geekbench.py --verify >&2 || fail "Pomology Scores"
+
 if command -v swiftc >/dev/null 2>&1; then
 	step "Catalogue decoding"
 	Tools/check_catalogue.sh >&2 || fail "catalogue decoding"

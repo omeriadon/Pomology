@@ -16,6 +16,12 @@
 		}
 	],
 	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
 		"macrumors-touch-bar-2016": {
 			"title": "Touch Bar MacBook Pro Orders Begin Shipping to Customers",
 			"publisher": "MacRumors",
@@ -27,12 +33,6 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/guide/security/the-secure-enclave-sec59b0b31ff/web",
 			"checked": "2026-12-23"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -111,6 +111,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
 			"checked": "2026-12-23"
+		},
+		"macrumors-ar-coating": {
+			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown": {
+			"title": "MacBook Pro 15\" Touch Bar Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Pro+15-Inch+Touch+Bar+Teardown/73395",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -319,11 +331,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-teardown",
+					"quote": "we free the fans from the four T3 screws securing them"
 				}
 			]
 		},
@@ -336,6 +347,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 4239,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1062,
@@ -496,7 +511,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only Apple Fix Pros gives 6667 mAh for a genuine A1820. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 76.0,
@@ -756,11 +771,14 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-coating",
+							"quote": "anti-reflective coating issues"
+						},
+						{
+							"source": "macrumors-ar-coating",
+							"quote": "MacBook Pro (15-inch, 2016)"
 						}
 					]
 				},
@@ -1094,13 +1112,69 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 174.65, "y": 118.1, "width": 331.7, "height": 207.31, "source": "apple-mbp-thunderbolt3-essentials", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s front view of the 15-inch 2016 model, which has the same lid." },
-		{ "part": "front-camera", "face": "front", "x": 174.65, "y": 7.5, "width": 2.6, "height": 2.6, "source": "apple-mbp-thunderbolt3-essentials", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 32.8, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 48.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 20.7, "height": 3.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
-		{ "part": "thunderbolt-port", "face": "right", "y": 33.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 48.0, "height": 8.5, "source": "apple-mbp15-touch-bar-drawing", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 174.65,
+			"y": 118.1,
+			"width": 331.7,
+			"height": 207.31,
+			"source": "apple-mbp-thunderbolt3-essentials",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s front view of the 15-inch 2016 model, which has the same lid."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 174.65,
+			"y": 7.5,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mbp-thunderbolt3-essentials",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 32.8,
+			"height": 8.5,
+			"source": "apple-mbp15-touch-bar-drawing",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 48.0,
+			"height": 8.5,
+			"source": "apple-mbp15-touch-bar-drawing",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 20.7,
+			"height": 3.5,
+			"source": "apple-mbp15-touch-bar-drawing",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 33.0,
+			"height": 8.5,
+			"source": "apple-mbp15-touch-bar-drawing",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 48.0,
+			"height": 8.5,
+			"source": "apple-mbp15-touch-bar-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

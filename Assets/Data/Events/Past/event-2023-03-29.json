@@ -1,0 +1,57 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2023-03-29",
+	"title": "Apple Music Classical and Apple Pay Later",
+	"format": "release",
+	"date": {
+		"value": "2023-03-29",
+		"evidence": [
+			{
+				"source": "classical",
+				"quote": "29 March 2023"
+			}
+		]
+	},
+	"summary": "A separate app for classical music, and pay-in-four purchases with Apple Pay in the US.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Apple Music Classical",
+			"description": "A standalone app for classical music, included with Apple Music.",
+			"symbol": "music.quarternote.3",
+			"evidence": [
+				{
+					"source": "classical",
+					"quote": "Apple today launched Apple Music Classical"
+				}
+			]
+		},
+		{
+			"title": "Apple Pay Later",
+			"description": "Split a purchase into four payments, in the US.",
+			"symbol": "creditcard",
+			"evidence": [
+				{
+					"source": "pay-later",
+					"quote": "Apple today introduced Apple Pay Later in the U.S"
+				}
+			]
+		}
+	],
+	"sources": {
+		"classical": {
+			"title": "Apple Music Classical is here",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/03/apple-music-classical-is-here/",
+			"checked": "2026-12-24"
+		},
+		"pay-later": {
+			"title": "Apple introduces Apple Pay Later",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/03/apple-introduces-apple-pay-later/",
+			"checked": "2026-12-24"
+		}
+	}
+}

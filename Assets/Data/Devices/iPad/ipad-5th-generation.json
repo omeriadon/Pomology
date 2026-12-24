@@ -146,6 +146,12 @@
 			"publisher": "GSMArena",
 			"url": "https://www.gsmarena.com/apple_ipad_9_7_(2017)-8620.php",
 			"checked": "2026-12-22"
+		},
+		"apple-camera-formats": {
+			"title": "iOS Device Compatibility Reference: Cameras",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -451,6 +457,10 @@
 					"quote": "iPad mini (A17 Pro and A20 Pro), iPad models with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 1913,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 638,
@@ -1161,8 +1171,18 @@
 					"note": "Apple's list of camera features has no optical stabilisation."
 				},
 				"cameraAutofocus": {
-					"value": null,
-					"note": "Apple doesn't say whether this camera can focus."
+					"value": "Fixed Focus",
+					"note": "Apple's table of this camera's capture formats leaves the autofocus column empty for every format.",
+					"evidence": [
+						{
+							"source": "apple-camera-formats",
+							"quote": "Auto Focus system supported: P - Phase detection (focus pixels; faster) C - Contrast detection (slower)"
+						},
+						{
+							"source": "apple-camera-formats",
+							"quote": "iPad (5th generation) Front Camera Type Dimensions FPS HRSI FOV Binned VIS Zoom Upscale AF ISO SS VHDR Color 420v 192 x 144 1-30 55.200 NO 60.00 6.67 47-1504"
+						}
+					]
 				},
 				"slowMotion": {
 					"value": "None",

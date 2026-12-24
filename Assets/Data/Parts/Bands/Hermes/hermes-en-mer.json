@@ -6,14 +6,173 @@
 	"name": "En Mer",
 	"summary": "Inspired by the sea. With a distinctive pillowed stripe, subtle “H” motif, and a secure titanium buckle.",
 	"sources": {
+		"apple-store": {
+			"title": "Apple Watch Bands",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/watch/bands/hermes",
+			"checked": "2026-12-24"
+		},
+		"apple-product-en-mer": {
+			"title": "Apple Watch Hermès — 49-mm Argile En Mer",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MJMN4FE/A",
+			"checked": "2026-12-24"
+		},
 		"bandbreite": {
 			"title": "Bandbreite — Every Apple Watch Band",
 			"publisher": "Filip Chudzinski",
 			"url": "https://bandbreite.watch",
 			"checked": "2026-12-14"
+		},
+		"apple-bands-apr-2025": {
+			"title": "Apple Watch Bands (archived April 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20250401015525/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-bands-oct-2025": {
+			"title": "Apple Watch Bands (archived October 2025)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20251008064423/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
+		},
+		"apple-bands-apr-2026": {
+			"title": "Apple Watch Bands (archived April 2026)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20260403011152/https://www.apple.com/au/shop/watch/bands",
+			"checked": "2026-12-24"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				46,
+				49
+			],
+			"note": "Sold as a 49-mm band; Apple lists compatibility with 46-mm and 49-mm cases.",
+			"evidence": [
+				{
+					"source": "apple-product-en-mer",
+					"quote": "46-mm"
+				},
+				{
+					"source": "apple-product-en-mer",
+					"quote": "49-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Polyamide yarn",
+			"evidence": [
+				{
+					"source": "apple-product-en-mer",
+					"quote": "Material: Polyamide Yarn"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "argile",
+			"name": "Argile",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Apple Watch Hermès Ultra 4 Argile En Mer"
+				}
+			]
+		},
+		{
+			"id": "bordeaux",
+			"name": "Bordeaux",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Apple Watch Hermès Ultra 4 Bordeaux En Mer"
+				}
+			]
+		},
+		{
+			"id": "orange",
+			"name": "Orange",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Apple Watch Hermès Ultra 4 Orange En Mer"
+				}
+			]
+		},
+		{
+			"id": "bleu-hydra",
+			"name": "Bleu Hydra",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2025",
+					"quote": "Apple Watch Hermès Ultra 2 Bleu Hydra En Mer"
+				}
+			]
+		},
+		{
+			"id": "gris-titane",
+			"name": "Gris Titane",
+			"evidence": [
+				{
+					"source": "apple-bands-oct-2025",
+					"quote": "Apple Watch Hermès Ultra 3 Gris Titane En Mer"
+				}
+			]
+		},
+		{
+			"id": "bleu-gris-bleu-glacier",
+			"name": "Bleu Gris/Bleu Glacier",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Ultra 3 Bleu Gris/Bleu Glacier En Mer"
+				}
+			]
+		},
+		{
+			"id": "noir-bleu-nuit",
+			"name": "Noir/Bleu Nuit",
+			"evidence": [
+				{
+					"source": "apple-bands-apr-2026",
+					"quote": "Apple Watch Hermès Ultra 3 Noir/Bleu Nuit En Mer"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Argile",
+			"asset": "Devices/Watch/Bands/En Mer/Argile"
+		},
+		{
+			"finish": "Bordeaux",
+			"asset": "Devices/Watch/Bands/En Mer/Bordeaux"
+		},
+		{
+			"finish": "Orange",
+			"asset": "Devices/Watch/Bands/En Mer/Orange"
+		},
+		{
+			"finish": "Bleu Hydra",
+			"asset": "Devices/Watch/Bands/En Mer/Bleu Hydra"
+		},
+		{
+			"finish": "Gris Titane",
+			"asset": "Devices/Watch/Bands/En Mer/Gris Titane"
+		},
+		{
+			"finish": "Bleu Gris/Bleu Glacier",
+			"asset": "Devices/Watch/Bands/En Mer/Bleu Gris-Bleu Glacier"
+		},
+		{
+			"finish": "Noir/Bleu Nuit",
+			"asset": "Devices/Watch/Bands/En Mer/Noir-Bleu Nuit"
+		}
+	],
 	"chart": {
 		"source": "bandbreite",
 		"order": 19,

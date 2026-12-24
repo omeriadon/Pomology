@@ -1,0 +1,62 @@
+{
+	"$schema": "../../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "hermes-faubourg-party",
+	"type": "band",
+	"name": "Faubourg Party",
+	"summary": "A jacquard knit polyamide yarn band featuring a drawing of the 24 Faubourg Saint-Honoré Hermès flagship store.",
+	"sources": {
+		"apple-product": {
+			"title": "Apple Watch Hermès — 42-mm Bleu Nuit Faubourg Party",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mghc4fe/a/apple-watch-herm%C3%A8s-42-mm-bleu-nuit-faubourg-party",
+			"checked": "2026-12-24"
+		}
+	},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42,
+				46
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-product",
+					"quote": "46-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Polyamide yarn",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Material: Polyamide Yarn"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "bleu-nuit",
+			"name": "Bleu Nuit",
+			"evidence": [
+				{
+					"source": "apple-product",
+					"quote": "Apple Watch Hermès — 42-mm Bleu Nuit Faubourg Party"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Bleu Nuit",
+			"asset": "Devices/Watch/Bands/Faubourg Party/Bleu Nuit"
+		}
+	]
+}

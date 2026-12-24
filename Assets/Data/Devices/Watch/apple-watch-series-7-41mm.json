@@ -191,6 +191,36 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2021/09/apple-reveals-apple-watch-series-7-featuring-the-largest-most-advanced-display/",
 			"checked": "2026-12-23"
+		},
+		"pcmag-au-s7": {
+			"title": "Apple Watch Series 7 Review",
+			"publisher": "PCMag Australia",
+			"url": "https://au.pcmag.com/smartwatches/90208/apple-watch-series-7",
+			"checked": "2026-12-24"
+		},
+		"wikipedia-compare": {
+			"title": "Apple Watch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?title=Apple_Watch&oldid=1391535009",
+			"checked": "2026-12-24"
+		},
+		"everymac-2021": {
+			"title": "All Apple Watch released in 2021",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2021.html",
+			"checked": "2026-12-24"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -369,11 +399,15 @@
 		},
 		"ram": {
 			"value": 1,
-			"note": "Adon confirmed it.",
+			"note": "Apple doesn't publish it. EveryMac and Wikipedia's Apple Watch comparison table agree on 1 GB for Series 7.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "both 6 and 7 have 1gb"
+					"source": "everymac-2021",
+					"quote": "1 GB*"
+				},
+				{
+					"source": "wikipedia-compare",
+					"quote": "1 GB"
 				}
 			]
 		},
@@ -417,7 +451,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -450,6 +484,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -566,11 +609,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 7 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 7"
 				}
 			]
 		},
@@ -653,7 +700,48 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.38, 0.01, 12.13, 0.05, 10.89, 0.11, 9.65, 0.23, 8.41, 0.44, 7.18, 0.78, 5.98, 1.28, 4.84, 1.94, 3.79, 2.75, 2.84, 3.68, 2.02, 4.73, 1.35, 5.86, 0.83, 7.05, 0.47, 8.28, 0.25, 9.52, 0.12, 10.76, 0.05, 12.01, 0.02, 13.25, 0.0, 14.5, 0.0],
+			"value": [
+				0.0,
+				13.38,
+				0.01,
+				12.13,
+				0.05,
+				10.89,
+				0.11,
+				9.65,
+				0.23,
+				8.41,
+				0.44,
+				7.18,
+				0.78,
+				5.98,
+				1.28,
+				4.84,
+				1.94,
+				3.79,
+				2.75,
+				2.84,
+				3.68,
+				2.02,
+				4.73,
+				1.35,
+				5.86,
+				0.83,
+				7.05,
+				0.47,
+				8.28,
+				0.25,
+				9.52,
+				0.12,
+				10.76,
+				0.05,
+				12.01,
+				0.02,
+				13.25,
+				0.0,
+				14.5,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -790,7 +878,40 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 8.7, 0.02, 7.7, 0.06, 6.7, 0.14, 5.7, 0.28, 4.71, 0.53, 3.74, 0.94, 2.83, 1.52, 2.01, 2.25, 1.33, 3.1, 0.8, 4.03, 0.45, 5.01, 0.23, 6.01, 0.12, 7.01, 0.05, 8.01, 0.02, 9.01, 0.0],
+					"value": [
+						0.0,
+						8.7,
+						0.02,
+						7.7,
+						0.06,
+						6.7,
+						0.14,
+						5.7,
+						0.28,
+						4.71,
+						0.53,
+						3.74,
+						0.94,
+						2.83,
+						1.52,
+						2.01,
+						2.25,
+						1.33,
+						3.1,
+						0.8,
+						4.03,
+						0.45,
+						5.01,
+						0.23,
+						6.01,
+						0.12,
+						7.01,
+						0.05,
+						8.01,
+						0.02,
+						9.01,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -1062,11 +1183,10 @@
 					"value": {
 						"AUD": 1049
 					},
-					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 40mm case.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "if all the other watch prices for all the variants that you do have is the same as the generation before or after, those variants themselves are probably the same too"
+							"source": "pcmag-au-s7",
+							"quote": "The stainless steel variant, which is shinier and more durable than the aluminum one, starts at $1,049"
 						}
 					]
 				}
@@ -1127,11 +1247,10 @@
 					"value": {
 						"AUD": 1199
 					},
-					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 40mm case.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "if all the other watch prices for all the variants that you do have is the same as the generation before or after, those variants themselves are probably the same too"
+							"source": "pcmag-au-s7",
+							"quote": "The titanium variant, which offers the durability of stainless steel but is lighter, starts at $1,199"
 						}
 					]
 				}
@@ -1139,9 +1258,30 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "right", "y": 12.54, "height": 7.5, "source": "apple-drawing" },
-		{ "part": "side-button", "face": "right", "y": 26.87, "height": 11, "source": "apple-drawing" },
-		{ "part": "sensor-dome", "face": "back", "x": 17.5, "y": 20.5, "width": 23.2, "height": 23.2, "rise": 2.04, "source": "apple-drawing" }
+		{
+			"part": "digital-crown",
+			"face": "right",
+			"y": 12.54,
+			"height": 7.5,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 26.87,
+			"height": 11,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "sensor-dome",
+			"face": "back",
+			"x": 17.5,
+			"y": 20.5,
+			"width": 23.2,
+			"height": 23.2,
+			"rise": 2.04,
+			"source": "apple-drawing"
+		}
 	],
 	"finishes": [
 		{

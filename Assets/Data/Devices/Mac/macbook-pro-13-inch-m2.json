@@ -125,6 +125,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/06/apple-unveils-all-new-macbook-air-supercharged-by-the-new-m2-chip/",
 			"checked": "2026-12-23"
+		},
+		"applefixpros-battery": {
+			"title": "Battery A2171",
+			"publisher": "Apple Fix Pros",
+			"url": "https://www.applefixpros.com/product/battery-a2171/",
+			"checked": "2026-12-24"
+		},
+		"ifixit-2021": {
+			"title": "MacBook Pro 2021 teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/54122/macbook-pro-2021-teardown",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -221,7 +233,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 14.0, 0.05, 12.63, 0.07, 11.23, 0.17, 9.81, 0.39, 8.36, 0.76, 6.92, 1.32, 5.53, 2.08, 4.22, 3.06, 3.06, 4.22, 2.08, 5.53, 1.32, 6.92, 0.76, 8.36, 0.39, 9.81, 0.17, 11.23, 0.07, 12.63, 0.05, 14.0, 0.0],
+			"value": [
+				0.0,
+				14.0,
+				0.05,
+				12.63,
+				0.07,
+				11.23,
+				0.17,
+				9.81,
+				0.39,
+				8.36,
+				0.76,
+				6.92,
+				1.32,
+				5.53,
+				2.08,
+				4.22,
+				3.06,
+				3.06,
+				4.22,
+				2.08,
+				5.53,
+				1.32,
+				6.92,
+				0.76,
+				8.36,
+				0.39,
+				9.81,
+				0.17,
+				11.23,
+				0.07,
+				12.63,
+				0.05,
+				14.0,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -329,6 +376,10 @@
 					"quote": "Apple Intelligence"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 11695,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 2606,
@@ -465,8 +516,22 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5103,
+			"note": "Apple Fix Pros lists this A2171 battery for this model and the M1, and iFixit's teardown gives the same figure for the M1's battery.",
+			"evidence": [
+				{
+					"source": "applefixpros-battery",
+					"quote": "58.2Wh/5103 mAh"
+				},
+				{
+					"source": "applefixpros-battery",
+					"quote": "A2338 M2 2022 - 13\""
+				},
+				{
+					"source": "ifixit-2021",
+					"quote": "58.2 Wh (11.41 V, 5103 mAh)"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 58.2,
@@ -959,11 +1024,50 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 101.94, "width": 286.47, "height": 179.04, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 6.21, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 21.24, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 36.32, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 21.24, "height": 4.5, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 101.94,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 6.21,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 21.24,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 36.32,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 21.24,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

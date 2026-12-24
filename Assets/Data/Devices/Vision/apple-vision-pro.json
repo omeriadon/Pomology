@@ -90,6 +90,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/",
 			"checked": "2026-12-23"
+		},
+		"apple-identify-vision": {
+			"title": "Identify your Apple Vision Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125375",
+			"checked": "2026-12-24"
+		},
+		"ifixit-vision-display": {
+			"title": "Vision Pro Teardown Part 2: What’s the Display Resolution?",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/90409/vision-pro-teardown-part-2-whats-the-display-resolution",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -406,11 +418,10 @@
 			"value": [
 				"A2117"
 			],
-			"note": "Apple doesn't publish model numbers for Apple Vision Pro. Adon confirmed this one.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "A2117 for the original M2 model"
+					"source": "apple-identify-vision",
+					"quote": "Model number: A2117"
 				}
 			]
 		},
@@ -453,8 +464,8 @@
 					"note": "For one eye. Apple gives 23 million pixels for the two displays together.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,660 × 3,200 pixels"
+							"source": "ifixit-vision-display",
+							"quote": "With those measurements, the lit area totals 3660 px by 3200 px."
 						}
 					]
 				},
@@ -463,8 +474,8 @@
 					"note": "For one eye.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,386 pixels per inch"
+							"source": "ifixit-vision-display",
+							"quote": "The Vision Pro comes in at a stunning 3,386 PPI."
 						}
 					]
 				},
@@ -529,8 +540,26 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "front", "x": 27.03, "y": 8.9, "width": 12, "height": 9, "source": "apple-product", "estimated": true },
-		{ "part": "top-button", "face": "front", "x": 131.97, "y": 8.9, "width": 15, "height": 5, "source": "apple-product", "estimated": true }
+		{
+			"part": "digital-crown",
+			"face": "front",
+			"x": 27.03,
+			"y": 8.9,
+			"width": 12,
+			"height": 9,
+			"source": "apple-product",
+			"estimated": true
+		},
+		{
+			"part": "top-button",
+			"face": "front",
+			"x": 131.97,
+			"y": 8.9,
+			"width": 15,
+			"height": 5,
+			"source": "apple-product",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

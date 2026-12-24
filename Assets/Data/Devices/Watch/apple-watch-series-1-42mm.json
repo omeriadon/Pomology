@@ -120,6 +120,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/104959",
 			"checked": "2026-12-22"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -331,7 +337,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -488,6 +494,15 @@
 				}
 			]
 		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
+				}
+			]
+		},
 		"heartSensorOptical": {
 			"value": true,
 			"note": "Apple's tech specs page lists a heart rate sensor, and Apple's heart rate guide names Apple Watch's heart sensor as optical.",
@@ -534,15 +549,15 @@
 		},
 		"gps": {
 			"value": "None",
-			"note": "Apple Watch Series 2 was the first with built-in GPS.",
+			"note": "Apple's tech specs list Wi-Fi and Bluetooth with no GPS; Apple Watch Series 2 was the first with built-in GPS.",
 			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Wi-Fi (802.11b/g/n 2.4GHz)"
+				},
 				{
 					"source": "apple-newsroom-2016",
 					"quote": "built-in GPS so users can now run without an iPhone"
-				},
-				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
 				}
 			]
 		},

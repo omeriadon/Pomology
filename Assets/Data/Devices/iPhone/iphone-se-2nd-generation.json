@@ -146,6 +146,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2020/04/iphone-se-a-powerful-new-smartphone-in-a-popular-design/",
 			"checked": "2026-12-23"
+		},
+		"gsmarena-se-3-review": {
+			"title": "Apple iPhone SE (2022) review: Camera",
+			"publisher": "GSMArena",
+			"url": "https://web.archive.org/web/2025/https://www.gsmarena.com/apple_iphone_se_2022-review-2405p5.php",
+			"checked": "2026-12-24"
+		},
+		"techinsights-8-plus": {
+			"title": "Apple iPhone 8 Plus Teardown",
+			"publisher": "TechInsights",
+			"url": "https://www.techinsights.com/blog/apple-iphone-8-plus-teardown",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -463,6 +475,10 @@
 					"quote": "(blank) Apple Intelligence"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 5122,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1670,
@@ -1345,16 +1361,40 @@
 					]
 				},
 				"focalLength": {
-					"value": null,
-					"note": "Apple gives no focal length for this camera."
+					"value": 32,
+					"note": "Apple gives no focal length. GSMArena says the iPhone SE (2022), with this 35 mm equivalent, has the same front camera and lens.",
+					"evidence": [
+						{
+							"source": "gsmarena-se-3-review",
+							"quote": "The iPhone SE (2022) has the same 12MP rear and 7MP front cameras as the iPhone 8 and the iPhone SE (2020). They both use the same old sensors and same lenses."
+						},
+						{
+							"source": "gsmarena-se-3-review",
+							"quote": "It has a 32mm f/2.2 lens and the focus is fixed."
+						}
+					]
 				},
 				"fieldOfView": {
 					"value": null,
 					"note": "Apple gives no field of view for this camera."
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "GSMArena says this is the iPhone 8's front camera. The figure is TechInsights' for the iPhone 8 Plus.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The front-facing camera is the same 7MP unit we saw on the iPhone 7 and 8."
+						},
+						{
+							"source": "techinsights-8-plus",
+							"quote": "The front-facing Sony CIS die size"
+						},
+						{
+							"source": "techinsights-8-plus",
+							"quote": "has a pixel pitch of 1.0 µm"
+						}
+					]
 				},
 				"lensElements": {
 					"value": null,

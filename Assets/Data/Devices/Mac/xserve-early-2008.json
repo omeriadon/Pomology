@@ -14,12 +14,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -61,6 +55,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/112625",
 			"checked": "2026-12-23"
+		},
+		"infoworld": {
+			"title": "Xserve: Apple’s little big iron",
+			"publisher": "InfoWorld",
+			"url": "https://www.infoworld.com/article/2652707/xserve--apple-s-little-big-iron.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -214,11 +214,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless.",
+			"note": "From a May 2008 review of the eight-core Harpertown Xserve.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "infoworld",
+					"quote": "thermal, fan rotation, current, and voltage sensors"
 				}
 			]
 		},
@@ -281,6 +281,10 @@
 					"quote": "Two FireWire 800 ports on back panel"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 1672,
+			"computed": true
 		},
 		"geekbench2": {
 			"value": 5423,

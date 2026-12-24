@@ -44,6 +44,7 @@ swiftc -parse-as-library \
 	Pomology/Model/LifecycleStatus.swift \
 	Pomology/Model/CatalogueRecord.swift \
 	Pomology/Model/CatalogueContents.swift \
+	Pomology/Model/Benchmark.swift \
 	Pomology/Model/ChipPerformance.swift \
 	Pomology/Model/Catalogue.swift \
 	Pomology/Support/CurrentDevice.swift \

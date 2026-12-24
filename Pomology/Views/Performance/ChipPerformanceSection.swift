@@ -1,25 +1,20 @@
 import SwiftUI
 
-/// "Around 3,650 single-core · 17,900 multi-core", rounded because the scores come from different devices.
-private func headline(for scores: ChipPerformance.Scores) -> String? {
+/// "Around 12,700", rounded because the score comes from different devices.
+private func headline(for scores: ChipPerformance.Scores) -> String {
 	func rounded(_ value: Double) -> Double {
 		let step: Double = value >= 10000 ? 100 : value >= 1000 ? 50 : 10
 		return (value / step).rounded() * step
 	}
-	let exact = scores.count == 1
-	let parts = [
-		scores.single.map { "\((exact ? $0 : rounded($0)).scoreText) single-core" },
-		scores.multi.map { "\((exact ? $0 : rounded($0)).scoreText) multi-core" },
-	].compactMap(\.self)
-	guard !parts.isEmpty else { return nil }
-	return (exact ? "" : "Around ") + parts.joined(separator: " · ")
+	return scores.count == 1 ? scores.score.scoreText : String(localized: "Around \(rounded(scores.score).scoreText)")
 }
 
-/// A chip's Geekbench 6 scores, one row for each device that uses it. Left out when no device has any.
+/// A chip's Pomology Scores, one row for each device that uses it. Left out when no device has any.
 struct ChipPerformanceSection: View {
 	@Environment(\.catalogue) private var catalogue
 	let part: Part
 	@State private var showsLadder = false
+	@State private var showsGeekbench = false
 
 	var body: some View {
 		let performance = catalogue.performance
@@ -30,9 +25,7 @@ struct ChipPerformanceSection: View {
 					.font(.title2.bold())
 					.padding(.bottom, 6)
 					.accessibilityAddTraits(.isHeader)
-				if let text = headline(for: scores) {
-					Text(text).font(.headline)
-				}
+				Text(headline(for: scores)).font(.headline)
 				Text(caption(scores))
 					.font(.caption)
 					.foregroundStyle(.secondary)
@@ -53,10 +46,18 @@ struct ChipPerformanceSection: View {
 							}
 							.contentShape(.rect)
 						}
-						ScoreBars(single: entry.single, multi: entry.multi)
+						ScoreBar(value: entry.score)
 					}
 					.padding(.vertical, 10)
 					if entry.id != entries.last?.id { Divider() }
+				}
+				if !scores.geekbench.isEmpty {
+					Divider()
+					DisclosureGroup("Geekbench Scores", isExpanded: $showsGeekbench) {
+						GeekbenchTable(scores: scores.geekbench)
+							.padding(.top, 8)
+					}
+					.padding(.vertical, 10)
 				}
 				if performance.family(for: part.id) != nil {
 					Divider()
@@ -82,12 +83,11 @@ struct ChipPerformanceSection: View {
 	}
 
 	private func caption(_ scores: ChipPerformance.Scores) -> String {
-		var text = "Geekbench 6"
-		text += scores.count == 1 ? ", from one device." : ", median of \(scores.count) devices."
-		if let range = scores.multiRange, range.lowerBound != range.upperBound {
-			text += " Multi-core runs from \(range.lowerBound.scoreText) to \(range.upperBound.scoreText), depending on the device."
-		}
-		return text
+		if scores.count == 1 { return String(localized: "Pomology Score, from one device.") }
+		let range = scores.range
+		return range.lowerBound == range.upperBound
+			? String(localized: "Pomology Score, median of \(scores.count) devices.")
+			: String(localized: "Pomology Score, median of \(scores.count) devices, from \(range.lowerBound.scoreText) to \(range.upperBound.scoreText).")
 	}
 }
 
@@ -141,7 +141,7 @@ struct ChipLadderView: View {
 		NavigationStack {
 			ScrollView {
 				LazyVStack(alignment: .leading, spacing: 8) {
-					Text("Median Geekbench 6 scores for each chip, on one scale.")
+					Text("Median Pomology Score for each chip, on one scale.")
 						.font(.subheadline)
 						.foregroundStyle(.secondary)
 						.padding(.bottom, 8)
@@ -218,7 +218,7 @@ private struct CurrentChipCard: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
 			Text(rung.name).font(.headline)
-			ScoreBars(single: rung.scores.single, multi: rung.scores.multi)
+			ScoreBar(value: rung.scores.score)
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.padding(12)
@@ -241,7 +241,7 @@ private struct RungRow: View {
 				}
 				.contentShape(.rect)
 			}
-			ScoreBars(single: rung.scores.single, multi: rung.scores.multi)
+			ScoreBar(value: rung.scores.score)
 			if let text = changeText {
 				Text(text).font(.caption).foregroundStyle(.secondary)
 			}
@@ -250,20 +250,10 @@ private struct RungRow: View {
 		.background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 14))
 	}
 
-	/// "Multi-core +18% against A18 Pro", from the median of each chip.
+	/// "+18% against A18 Pro", from the median of each chip.
 	private var changeText: String? {
-		guard let current else { return nil }
-		let parts = [
-			change(from: current.scores.single, to: rung.scores.single).map { "Single-core \(percent($0))" },
-			change(from: current.scores.multi, to: rung.scores.multi).map { "Multi-core \(percent($0))" },
-		].compactMap(\.self)
-		guard !parts.isEmpty else { return nil }
-		return parts.joined(separator: " · ") + " against " + current.name
-	}
-
-	private func change(from old: Double?, to new: Double?) -> Double? {
-		guard let old, let new, old > 0 else { return nil }
-		return (new - old) / old
+		guard let current, current.scores.score > 0 else { return nil }
+		return String(localized: "\(percent(rung.scores.score / current.scores.score - 1)) against \(current.name)")
 	}
 
 	private func percent(_ change: Double) -> String {

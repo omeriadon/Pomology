@@ -1,0 +1,85 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-2022-12-07",
+	"title": "Apple Music Sing and Advanced Data Protection",
+	"format": "release",
+	"date": {
+		"value": "2022-12-07",
+		"evidence": [
+			{
+				"source": "music-sing",
+				"quote": "07 December 2022"
+			}
+		]
+	},
+	"summary": "Sing-along lyrics in Apple Music, stronger security for Apple accounts and iCloud, and new App Store pricing.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Advanced Data Protection for iCloud",
+			"description": "End-to-end encryption for more of what’s stored in iCloud.",
+			"symbol": "lock.icloud",
+			"evidence": [
+				{
+					"source": "security",
+					"quote": "Advanced Data Protection for iCloud"
+				}
+			]
+		},
+		{
+			"title": "Security Keys and Contact Key Verification",
+			"description": "Physical keys for Apple ID, and a way to check who you’re messaging.",
+			"symbol": "key",
+			"evidence": [
+				{
+					"source": "security",
+					"quote": "With Security Keys for Apple ID"
+				}
+			]
+		},
+		{
+			"title": "Apple Music Sing",
+			"description": "Real-time lyrics with adjustable vocals.",
+			"symbol": "music.mic",
+			"evidence": [
+				{
+					"source": "music-sing",
+					"quote": "Apple today announced Apple Music Sing"
+				}
+			]
+		},
+		{
+			"title": "700 more App Store prices",
+			"description": "New price points and pricing tools for developers.",
+			"symbol": "tag",
+			"evidence": [
+				{
+					"source": "pricing",
+					"quote": "providing developers with 700 additional price points"
+				}
+			]
+		}
+	],
+	"sources": {
+		"music-sing": {
+			"title": "Apple introduces Apple Music Sing",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/12/apple-introduces-apple-music-sing/",
+			"checked": "2026-12-24"
+		},
+		"security": {
+			"title": "Apple advances user security with powerful new data protections",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2022/12/apple-advances-user-security-with-powerful-new-data-protections/",
+			"checked": "2026-12-24"
+		},
+		"pricing": {
+			"title": "Apple announces biggest upgrade to App Store pricing, adding 700 new price points ",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2022/12/apple-announces-biggest-upgrade-to-app-store-pricing-adding-700-new-price-points/",
+			"checked": "2026-12-24"
+		}
+	}
+}

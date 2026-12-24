@@ -11,6 +11,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/61W%20USB-C%20Power%20Adapter-2.json",
 			"checked": "2026-12-23"
+		},
+		"archive-store": {
+			"title": "61W USB-C Power Adapter (archived Apple Store page)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20190102072004/https://www.apple.com/au/shop/product/MRW22X/A/61w-usb%E2%80%91c-power-adapter",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
@@ -19,8 +25,16 @@
 			"note": "Looked for news of this revised model; only resale listings, with no day."
 		},
 		"productPrice": {
-			"value": null,
-			"note": "An archived Australian store page of 2 January 2019 shows A$99, but no release date is known to show this was the launch price."
+			"value": {
+				"AUD": 99
+			},
+			"note": "Price on Apple's Australian store in January 2019, from an archived copy of the page for part MRW22X.",
+			"evidence": [
+				{
+					"source": "archive-store",
+					"quote": "61W USB‑C Power Adapter A$99.00"
+				}
+			]
 		},
 		"productModelNumbers": {
 			"value": [

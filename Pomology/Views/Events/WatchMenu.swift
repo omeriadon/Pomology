@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One button that opens Apple's own uploads of an event, on whichever services have one.
+/// One button that opens the uploads of an event, on whichever services have one.
 struct WatchMenu: View {
 	let watch: PastEvent.WatchLinks
 
@@ -14,6 +14,9 @@ struct WatchMenu: View {
 			}
 			if let url = watch.podcasts {
 				Link(destination: url) { Label("Apple Podcasts", image: "apple.podcasts") }
+			}
+			if let url = watch.youtubeUnofficial {
+				Link(destination: url) { Label("YouTube (Unofficial)", systemImage: "arrowtriangle.forward.square") }
 			}
 		} label: {
 			Label("Watch", systemImage: "play.fill")

@@ -169,6 +169,10 @@
 						"type": "boolean",
 						"description": "Lets a number be 0, a list of numbers be empty and its entries be 0, for counts such as ports, for configure-to-order options a Mac doesn't have, and for coordinates that sit on an axis."
 					},
+					"computed": {
+						"const": true,
+						"description": "Worked out from other specs by one of the Tools, never collected. Its values are marked computed and have no evidence."
+					},
 					"nullable": {
 						"type": "boolean",
 						"description": "Lets a value be null, meaning unknown, with a note saying why. Only for specs Apple doesn't publish for every device, or that wait on something the catalogue doesn't have yet. Leave out, so null is an error, whenever every device has a known value."

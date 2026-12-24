@@ -73,12 +73,6 @@
 			"url": "https://support.apple.com/en-au/108052",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"applewiki-mba": {
 			"title": "List of MacBook Airs",
 			"publisher": "The Apple Wiki",
@@ -156,6 +150,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/",
 			"checked": "2026-12-23"
+		},
+		"nc-ar": {
+			"title": "Apple MacBook Air 15 M5 Review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-15-M5-Review-Very-powerful-fanless-and-without-competition.1244905.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -353,6 +353,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 18638,
+			"computed": true
+		},
 		"geekbenchSingleCore": {
 			"value": 4152,
 			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
@@ -496,7 +500,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only IPC-Computer gives 5762 mAh for a genuine pack. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 66.5,
@@ -808,11 +812,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "nc-ar",
+							"quote": "The surface is anti-reflective"
 						}
 					]
 				},

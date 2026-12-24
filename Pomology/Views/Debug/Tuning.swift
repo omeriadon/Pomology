@@ -6,6 +6,19 @@ struct Tunables {
 	let liftBlur = Tunable("liftCard.blur", "Lift card blur", 2, in: 0 ... 12, step: 0.5)
 	let liftSpread = Tunable("liftCard.spread", "Lift card blur spread", 60, in: 10 ... 160, step: 2)
 	let liftResponse = Tunable("liftCard.openResponse", "Lift card open response", 0.48, in: 0.15 ... 1.2, step: 0.01)
+	let rowHighlightOpacity = Tunable("rowHighlight.opacity", "Search row highlight opacity", 0.14, in: 0.04 ... 0.4, step: 0.01)
+	let rowHighlightWidth = Tunable("rowHighlight.width", "Search row highlight side padding", 8, in: 0 ... 20, step: 1)
+	let rowHighlightHeight = Tunable("rowHighlight.height", "Search row highlight top and bottom padding", 6, in: 0 ... 16, step: 1)
+	let rowHighlightDelay = Tunable("rowHighlight.delay", "Search row highlight delay", 0.45, in: 0 ... 1.5, step: 0.05)
+	let rowHighlightHold = Tunable("rowHighlight.hold", "Search row highlight hold", 1.4, in: 0.4 ... 4, step: 0.1)
+	let rowHighlightFade = Tunable("rowHighlight.fade", "Search row highlight fade", 0.35, in: 0.1 ... 1, step: 0.05)
+
+	let allBlur = Tunable("all.blur", "All: Everything blur at the bottom", 8, in: 0 ... 20, step: 0.5)
+	let allClearDistance = Tunable("all.clearDistance", "All: scroll to clear the blur", 200, in: 40 ... 500, step: 10)
+	let allTileHeight = Tunable("all.tileHeight", "All: tile height", 84, in: 56 ... 110, step: 2)
+
+	let tableTintLight = Tunable("table.tintLight", "Table highlight opacity, light", 0.4, in: 0.1 ... 1, step: 0.02)
+	let tableTintDark = Tunable("table.tintDark", "Table highlight opacity, dark", 0.42, in: 0.1 ... 1, step: 0.02)
 
 	static let all = Tunables()
 }

@@ -395,14 +395,14 @@ nonisolated struct Device: Decodable, Hashable, Identifiable, Sendable {
 		"\(photoAssetFolder)/Front"
 	}
 
-	/// Marketing name for a camera lens, applying Apple's naming (e.g. 18MP Center Stage, 48MP Fusion Telephoto).
+	/// Marketing name for a camera lens, applying Apple's naming (e.g. 18MP Centre Stage, 48MP Fusion Telephoto).
 	func cameraLabel(for camera: SpecGroup) -> String {
 		let mp = camera.specs["megapixels"]?.value.number
 		let mpText = mp.map { "\($0.formatted(.number.precision(.fractionLength(0 ... 1))))MP" }
 
 		if camera.id.hasPrefix("front") || camera.specs["cameraPosition"]?.value.string == "Front" {
 			if let mp, mp == 18 {
-				return "18MP Center Stage"
+				return "18MP Centre Stage"
 			}
 			return mpText ?? camera.name
 		}
@@ -558,6 +558,15 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 	let chart: BandChart?
 
 	var imageAsset: String? { images?.first?.asset }
+	func imageAsset(for finish: Finish?) -> String? {
+		finish.flatMap { finish in images?.first { $0.finish == finish.name }?.asset } ?? imageAsset
+	}
+
+	/// The colours there's a photo of. More than one is a choice on the part's page.
+	var pictured: [Finish] {
+		(finishes ?? []).filter { finish in images?.contains { $0.finish == finish.name && $0.asset != nil } == true }
+	}
+
 	/// When it went on sale, for the parts that are sold on their own.
 	var released: String? { specs["productReleased"]?.value.string }
 	var year: Int? { released.flatMap { Int($0.prefix(4)) } }

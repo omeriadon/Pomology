@@ -18,12 +18,6 @@
 			"url": "https://support.apple.com/en-au/103265",
 			"checked": "2026-12-23"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -119,6 +113,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/imac-pro-most-powerful-mac-arrives-december/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac Pro power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/103474",
+			"checked": "2026-12-24"
+		},
+		"expertreviews": {
+			"title": "Apple iMac Pro review",
+			"publisher": "Expert Reviews",
+			"url": "https://www.expertreviews.co.uk/technology/desktop-pcs/apple-imac-pro-review",
+			"checked": "2026-12-24"
+		},
+		"notebookcheck-imac-pro": {
+			"title": "Apple iMac Pro (Xeon W-2140B, Radeon Pro Vega 56) Review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iMac-Pro-Xeon-W-2140B-Radeon-Pro-Vega-56-Review.313558.0.html",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM270QQ1-SDA2 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM270QQ1-SDA2_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -308,11 +326,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -325,6 +342,10 @@
 					"quote": "iMac (M1 and later)"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 7869,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1305,
@@ -734,11 +755,15 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion, so the display refreshes at 60Hz like every Mac display without it. Adon's rule: use common sense.",
+					"note": "Apple gives no figure. Notebookcheck names the panel as LM270QQ1, after iFixit, and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-imac-pro",
+							"quote": "it is the same LG panel (LM270QQ1) you get in the iMac 5K"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -753,11 +778,10 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed iMacs have an antireflective coating, with nano-texture glass as an option on some.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "yes, some also have nantexture"
+							"source": "expertreviews",
+							"quote": "its anti-reflective coating does a fair job of keeping glare to an acceptable minimum"
 						}
 					]
 				},
@@ -1154,18 +1178,128 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 70.8, "y": 396.3, "width": 6, "height": 6, "source": "apple-imac-pro-connectivity", "estimated": true, "note": "Measured on Apple’s straight-on picture of the ports, scaled by the published width. The distance down from the top is measured on Apple’s back view." },
-		{ "part": "sd-card-slot", "face": "back", "x": 93.7, "y": 396.3, "width": 26, "height": 3, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 117.1, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 129.8, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 142.4, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 155.0, "y": 396.3, "width": 5, "height": 13, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 166.5, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 176.8, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 187.1, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 197.4, "y": 396.3, "width": 3, "height": 9, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 212.6, "y": 396.3, "width": 13, "height": 11, "source": "apple-imac-pro-connectivity", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 599.8, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-pro-dimensions", "estimated": true, "note": "Measured on Apple’s back view, scaled by the published width." }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 70.8,
+			"y": 396.3,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the ports, scaled by the published width. The distance down from the top is measured on Apple’s back view."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 93.7,
+			"y": 396.3,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 117.1,
+			"y": 396.3,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 129.8,
+			"y": 396.3,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 142.4,
+			"y": 396.3,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 155.0,
+			"y": 396.3,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 166.5,
+			"y": 396.3,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 176.8,
+			"y": 396.3,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 187.1,
+			"y": 396.3,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 197.4,
+			"y": 396.3,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 212.6,
+			"y": 396.3,
+			"width": 13,
+			"height": 11,
+			"source": "apple-imac-pro-connectivity",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 599.8,
+			"y": 396.8,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-pro-dimensions",
+			"estimated": true,
+			"note": "Measured on Apple’s back view, scaled by the published width."
+		}
 	],
 	"finishes": [
 		{

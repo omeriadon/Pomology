@@ -12,17 +12,17 @@
 		}
 	],
 	"sources": {
-		"apple-mbp-2016": {
-			"title": "Apple unveils groundbreaking new MacBook Pro",
-			"publisher": "Apple",
-			"url": "https://www.apple.com/au/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
-			"checked": "2026-12-22"
-		},
 		"owner": {
 			"title": "Confirmed by Adon",
 			"publisher": "Owner",
 			"url": "https://github.com/omeriadon/Pomology",
 			"checked": "2026-12-14"
+		},
+		"apple-mbp-2016": {
+			"title": "Apple unveils groundbreaking new MacBook Pro",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
+			"checked": "2026-12-22"
 		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
@@ -101,6 +101,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2013/02/13Apple-Updates-Processors-Prices-of-MacBook-Pro-with-Retina-Display/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"macrumors-ar-coating": {
+			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -290,11 +302,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -307,6 +319,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 3445,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 639,
@@ -458,7 +474,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only Notebookcheck gives 8460 mAh (A1417)."
 		},
 		"batteryEnergy": {
 			"value": 95.0,
@@ -726,11 +742,14 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-coating",
+							"quote": "anti-reflective coating issues"
+						},
+						{
+							"source": "macrumors-ar-coating",
+							"quote": "MacBook Pro (15-inch, Early 2013)"
 						}
 					]
 				},
@@ -1055,18 +1074,109 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 179.45, "y": 118.95, "width": 331.7, "height": 207.31, "source": "apple-rmbp15-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 179.45, "y": 9.25, "width": 2.6, "height": 2.6, "source": "apple-rmbp15-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 25.3, "height": 18, "source": "apple-rmbp15-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 46.4, "height": 9, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 61.5, "height": 9, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 80.7, "height": 14.4, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 98.5, "height": 5, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 115.6, "height": 1, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 132.0, "height": 1, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "right", "y": 24.9, "height": 14.4, "source": "apple-rmbp15-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "hdmi-port", "face": "right", "y": 46.8, "height": 15.6, "source": "apple-rmbp15-side-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 76.4, "height": 30, "source": "apple-rmbp15-side-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 179.45,
+			"y": 118.95,
+			"width": 331.7,
+			"height": 207.31,
+			"source": "apple-rmbp15-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 179.45,
+			"y": 9.25,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-rmbp15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 25.3,
+			"height": 18,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 46.4,
+			"height": 9,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 61.5,
+			"height": 9,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 80.7,
+			"height": 14.4,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 98.5,
+			"height": 5,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 115.6,
+			"height": 1,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 132.0,
+			"height": 1,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 24.9,
+			"height": 14.4,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "hdmi-port",
+			"face": "right",
+			"y": 46.8,
+			"height": 15.6,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 76.4,
+			"height": 30,
+			"source": "apple-rmbp15-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

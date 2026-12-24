@@ -12,7 +12,7 @@ struct DeviceDimensionsGraphic: View {
 				VStack(spacing: 16) {
 					diagram(width: width, height: height, depth: device.number("depth"), zoom: zoom)
 					if let weight = device.number("weight") {
-						weightBadge(weight, caseWeight: chargingCase?.weight)
+						DimensionWeightBadge(weight: weight, caseWeight: chargingCase?.weight, units: units)
 					}
 				}
 			}
@@ -222,31 +222,37 @@ struct DeviceDimensionsGraphic: View {
 
 	// MARK: Labels
 
-	private func weightBadge(_ weight: Double, caseWeight: Double?) -> some View {
+	private func formatted(_ value: Double, unit: String = "mm") -> String {
+		units.text(value, unit: unit)
+	}
+}
+
+struct DimensionWeightBadge: View {
+	let weight: Double
+	/// AirPods only: their charging case.
+	var caseWeight: Double?
+	let units: UnitSystem
+
+	var body: some View {
 		HStack(spacing: 12) {
 			HStack(spacing: 5) {
 				Image(systemName: "scalemass")
 					.imageScale(.small)
-				Text(caseWeight == nil ? formatted(weight, unit: "g") : "AirPod \(formatted(weight, unit: "g"))")
+				Text(caseWeight == nil ? units.text(weight, unit: "g") : "AirPod \(units.text(weight, unit: "g"))")
 			}
 			if let caseWeight {
 				Text(verbatim: "·")
 					.foregroundStyle(.tertiary)
-				Text("Case \(formatted(caseWeight, unit: "g"))")
+				Text("Case \(units.text(caseWeight, unit: "g"))")
 			}
 		}
 		.font(.caption.monospacedDigit())
 		.foregroundStyle(.secondary)
 	}
-
-	private func formatted(_ value: Double, unit: String = "mm") -> String {
-		let (converted, displayUnit) = units.convert(value, from: unit)
-		return "\(converted.formatted(.number.precision(.fractionLength(0 ... 2))))\u{00A0}\(displayUnit)"
-	}
 }
 
 /// Up to two views of a device at one scale, with rules for width, height and depth.
-private struct DimensionedViews: View {
+struct DimensionedViews: View {
 	let front: DiagramArt
 	let side: DiagramArt?
 	let width: String

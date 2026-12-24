@@ -33,7 +33,7 @@ struct DevicesView: View {
 					DeviceModeMenu()
 				}
 				ToolbarItem(placement: trailingPlacement) {
-					DevicesFilterOrAdd()
+					DevicesFilterOrSave()
 				}
 				ToolbarSpacer(.fixed, placement: trailingPlacement)
 				ToolbarItem(placement: trailingPlacement) {
@@ -90,14 +90,13 @@ private struct DevicesContent: View {
 	}
 }
 
-private struct DevicesFilterOrAdd: View {
+private struct DevicesFilterOrSave: View {
 	@Environment(Browser.self) private var browser
 	@Default(.devicesMode) private var mode
 
 	var body: some View {
 		if mode == .compare {
-			CompareAddMenu(category: browser.category)
-				.disabled(!browser.canCompareMore(for: browser.category))
+			SaveComparisonButton(category: browser.category)
 		} else {
 			FilterMenu(category: browser.category)
 		}

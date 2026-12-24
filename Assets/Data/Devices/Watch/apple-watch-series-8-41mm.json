@@ -169,6 +169,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/09/apple-reveals-apple-watch-series-8-and-the-new-apple-watch-se/",
 			"checked": "2026-12-23"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -395,7 +407,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -434,6 +446,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -549,11 +570,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 8 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 8"
 				}
 			]
 		},
@@ -1048,7 +1073,7 @@
 					"value": {
 						"AUD": 1099
 					},
-					"note": "No source lists it. Worked out from the 45mm steel case's A$1,179, less the A$80 step between sizes that Series 9 steel and Series 10 titanium both have.",
+					"note": "No source lists it. Worked out from the 45mm steel case's A$1,179, less the A$80 step between sizes that Series 9 steel and Series 10 titanium both have. Apple's store page archived on 9 September 2022 has A$1,099 in its embedded price data, which the quote check can't read.",
 					"evidence": [
 						{
 							"source": "owner",

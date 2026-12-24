@@ -48,12 +48,6 @@
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"everymac-imac": {
 			"title": "All iMac Model Numbers",
 			"publisher": "EveryMac",
@@ -365,6 +359,10 @@
 					"quote": "Apple Intelligence is the personal intelligence system"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 10096,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 2349,
@@ -813,11 +811,15 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the white bezel above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "1080p FaceTime HD camera"
+						},
+						{
+							"source": "wiki-imac",
+							"quote": "is surrounded by a white bezel roughly half the width compared to its predecessor."
 						}
 					]
 				}
@@ -987,11 +989,56 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 273.5, "y": 159.7, "width": 520.2, "height": 292.6, "source": "apple-imac-24-3d-model", "estimated": true, "note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body." },
-		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-imac-24-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 352.7, "height": 4.5, "source": "apple-imac-24-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 96.8, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true, "note": "Checked against Apple’s drawing of the back of the two-port M1 iMac, which has the same body." },
-		{ "part": "thunderbolt-port", "face": "back", "x": 111.6, "y": 343.4, "width": 3.4, "height": 9, "source": "apple-imac-24-two-port-guide", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 273.5,
+			"y": 159.7,
+			"width": 520.2,
+			"height": 292.6,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true,
+			"note": "The front and side come from Apple’s 3D model of the M4 iMac, which has the same 24-inch body."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 273.5,
+			"y": 6.8,
+			"width": 4.4,
+			"height": 4.4,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 352.7,
+			"height": 4.5,
+			"source": "apple-imac-24-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 96.8,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-two-port-guide",
+			"estimated": true,
+			"note": "Checked against Apple’s drawing of the back of the two-port M1 iMac, which has the same body."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 111.6,
+			"y": 343.4,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-imac-24-two-port-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

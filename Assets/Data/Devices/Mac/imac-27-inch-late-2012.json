@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -107,6 +101,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2012/10/23All-New-iMac-Features-Stunning-Design-Brilliant-Display-Faster-Performance/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "iMac Intel 27\" EMC 2546 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iMac+Intel+27-Inch+EMC+2546+Fan+Replacement/15749",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 27 inch a1419)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-27-inch-a1419-lcd-display-assembly-661-7169",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM270WQ1-SDF1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM270WQ1-SDF1_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -276,11 +288,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "iMac Intel 27\" EMC 2546 Fan Replacement"
 				}
 			]
 		},
@@ -513,6 +524,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 3301,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 9225,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 3.2 GHz Core i5: 9438.",
@@ -642,11 +657,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM270WQ1(SD)(F1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac13,2 Late 2012"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM270WQ1(SD)(F1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -989,18 +1012,127 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 71.6, "y": 396.8, "width": 6, "height": 6, "source": "apple-imac-27-quick-start", "estimated": true, "note": "Placed on the 2019 27-inch drawing for the headphone jack, card slot and USB ports, which share this body. The Thunderbolt 2 and Ethernet ports are placed from their spacing in Apple’s late 2014 photo of the back." },
-		{ "part": "sd-card-slot", "face": "back", "x": 95.0, "y": 396.8, "width": 26, "height": 3, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 118.4, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 131.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 144.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 156.5, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 169.2, "y": 396.8, "width": 5, "height": 9, "source": "apple-imac-27-late-2014-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 181.9, "y": 396.8, "width": 5, "height": 9, "source": "apple-imac-27-late-2014-quick-start", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 198.6, "y": 396.8, "width": 15, "height": 12, "source": "apple-imac-27-late-2014-quick-start", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 600.2, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "display", "face": "front", "x": 325.0, "y": 194.6, "width": 595.6, "height": 334.8, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 325.0, "y": 10.7, "width": 4, "height": 4, "source": "apple-imac-27-quick-start", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 71.6,
+			"y": 396.8,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true,
+			"note": "Placed on the 2019 27-inch drawing for the headphone jack, card slot and USB ports, which share this body. The Thunderbolt 2 and Ethernet ports are placed from their spacing in Apple’s late 2014 photo of the back."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 95.0,
+			"y": 396.8,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 118.4,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 131.0,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 144.0,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 156.5,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 169.2,
+			"y": 396.8,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-27-late-2014-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 181.9,
+			"y": 396.8,
+			"width": 5,
+			"height": 9,
+			"source": "apple-imac-27-late-2014-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 198.6,
+			"y": 396.8,
+			"width": 15,
+			"height": 12,
+			"source": "apple-imac-27-late-2014-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 600.2,
+			"y": 396.8,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "display",
+			"face": "front",
+			"x": 325.0,
+			"y": 194.6,
+			"width": 595.6,
+			"height": 334.8,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 325.0,
+			"y": 10.7,
+			"width": 4,
+			"height": 4,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

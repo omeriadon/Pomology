@@ -19,12 +19,6 @@
 			"url": "https://support.apple.com/en-au/103265",
 			"checked": "2026-12-23"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -283,11 +277,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "Three fans move air through Mac Pro, keeping the system cool."
 				}
 			]
 		},
@@ -364,6 +357,10 @@
 					"quote": "Two Thunderbolt 3 ports on the top of the tower enclosure"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 7765,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 1262,
@@ -793,19 +790,138 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 68.3, "y": 203.1, "width": 5, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true, "note": "Measured on Apple’s straight-on picture of the end with the ports, scaled by the published 21.8 cm across it and measured down from the top of the handles. Ports on add-in graphics modules are left out." },
-		{ "part": "thunderbolt-port", "face": "back", "x": 84.5, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 100.7, "y": 203.1, "width": 8, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 121.2, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 141.6, "y": 203.1, "width": 12, "height": 5, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 446.7, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 141.6, "y": 462.4, "width": 10, "height": 13, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "power-port", "face": "back", "x": 108.8, "y": 453.9, "width": 38, "height": 28, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "status-light", "face": "back", "x": 72.1, "y": 454.5, "width": 3, "height": 3, "source": "apple-mac-pro-2019-io", "estimated": true },
-		{ "part": "status-light", "face": "top", "x": 75.1, "y": 349.9, "width": 3, "height": 3, "source": "apple-mac-pro-2019-top", "estimated": true, "note": "Measured on Apple’s straight-on picture of the top, scaled by the published 21.8 cm across it. The end with the buttons is the front, shown at the bottom." },
-		{ "part": "power-button", "face": "top", "x": 109, "y": 349.9, "width": 15, "height": 15, "source": "apple-mac-pro-2019-top", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "top", "x": 142.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "top", "x": 157.9, "y": 349.9, "width": 3, "height": 9, "source": "apple-mac-pro-2019-top", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 68.3,
+			"y": 203.1,
+			"width": 5,
+			"height": 5,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the end with the ports, scaled by the published 21.8 cm across it and measured down from the top of the handles. Ports on add-in graphics modules are left out."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 84.5,
+			"y": 203.1,
+			"width": 8,
+			"height": 3,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 100.7,
+			"y": 203.1,
+			"width": 8,
+			"height": 3,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 121.2,
+			"y": 203.1,
+			"width": 12,
+			"height": 5,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 141.6,
+			"y": 203.1,
+			"width": 12,
+			"height": 5,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 141.6,
+			"y": 446.7,
+			"width": 10,
+			"height": 13,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 141.6,
+			"y": 462.4,
+			"width": 10,
+			"height": 13,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 108.8,
+			"y": 453.9,
+			"width": 38,
+			"height": 28,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "back",
+			"x": 72.1,
+			"y": 454.5,
+			"width": 3,
+			"height": 3,
+			"source": "apple-mac-pro-2019-io",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "top",
+			"x": 75.1,
+			"y": 349.9,
+			"width": 3,
+			"height": 3,
+			"source": "apple-mac-pro-2019-top",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the top, scaled by the published 21.8 cm across it. The end with the buttons is the front, shown at the bottom."
+		},
+		{
+			"part": "power-button",
+			"face": "top",
+			"x": 109,
+			"y": 349.9,
+			"width": 15,
+			"height": 15,
+			"source": "apple-mac-pro-2019-top",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "top",
+			"x": 142.9,
+			"y": 349.9,
+			"width": 3,
+			"height": 9,
+			"source": "apple-mac-pro-2019-top",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "top",
+			"x": 157.9,
+			"y": 349.9,
+			"width": 3,
+			"height": 9,
+			"source": "apple-mac-pro-2019-top",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

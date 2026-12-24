@@ -32,6 +32,85 @@
 	"icon": {
 		"asset": "Systems/macos-10-0"
 	},
+	"features": [
+		{
+			"title": "Unix-based Darwin core",
+			"description": "Moves Mac from the classic Mac OS kernel to Darwin and XNU, bringing protected memory and preemptive multitasking.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "Darwin incorporates the XNU kernel derived from Mach and BSD; it replaces the Mac OS nanokernel used in the classic Mac OS, and offers protected memory and preemptive multitasking."
+				}
+			]
+		},
+		{
+			"title": "Aqua interface",
+			"description": "Replaces the Platinum look with glossy controls, translucency, sheet dialogues and traffic-light window buttons.",
+			"symbol": "macwindow",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "Aqua features glossy widgets with a liquid-like look and the use of pinstripes as a visual motif"
+				}
+			]
+		},
+		{
+			"title": "The Dock",
+			"description": "Introduces a desktop launcher and taskbar holding apps, folders, minimised windows and the Trash.",
+			"symbol": "dock.rectangle",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "The desktop features a new application launcher known as the Dock, on which users can store shortcuts to preferred applications and folder locations."
+				}
+			]
+		},
+		{
+			"title": "Quartz PDF graphics engine",
+			"description": "Renders 2D graphics, compositing and printing through a system-level PDF-based Core Graphics engine.",
+			"symbol": "paintbrush",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "Core Graphics Rendering—a PDF-based 2D graphics engine that renders bitmaps and vectors in various contexts."
+				}
+			]
+		},
+		{
+			"title": "Redesigned Finder",
+			"description": "Introduces a browser-style Finder with a customisable toolbar and a new column-based display mode.",
+			"symbol": "folder",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "The Finder was redesigned with a revamped, \"browser\"-styled view, with a customizable toolbar (including a back button and links to common folders) and a new column-based display mode."
+				}
+			]
+		},
+		{
+			"title": "System Preferences",
+			"description": "Replaces the classic Mac OS control panels folder with a single unified System Preferences app.",
+			"symbol": "gearshape",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "The control panels folder of the classic Mac OS was replaced by a new unified application known as System Preferences."
+				}
+			]
+		},
+		{
+			"title": "Classic Environment",
+			"description": "Runs legacy Mac OS 9 applications inside a sandboxed environment alongside native Mac OS X apps.",
+			"symbol": "square.on.square",
+			"evidence": [
+				{
+					"source": "cheetah",
+					"quote": "allows Mac OS 9 to be booted in a sandbox environment to run legacy software not compatible with Mac OS X."
+				}
+			]
+		}
+	],
 	"sources": {
 		"cheetah": {
 			"title": "Mac OS X 10.0",

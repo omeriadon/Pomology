@@ -446,7 +446,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No mAh figure found for one earbud; teardowns give watt-hours at most."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only 52audio's teardown gives 32.1 mAh per earbud (A3087); other reports repeat it."
 		}
 	},
 	"screens": [],
@@ -601,8 +601,26 @@
 		}
 	],
 	"layout": [
-		{ "part": "force-sensor", "face": "front", "x": 5.04, "y": 22.95, "width": 6.64, "source": "apple-identify", "estimated": true },
-		{ "part": "status-light", "face": "front", "state": "case", "x": 25.05, "y": 19.92, "width": 0.8, "height": 0.8, "source": "apple-identify", "estimated": true }
+		{
+			"part": "force-sensor",
+			"face": "front",
+			"x": 5.04,
+			"y": 22.95,
+			"width": 6.64,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "front",
+			"state": "case",
+			"x": 25.05,
+			"y": 19.92,
+			"width": 0.8,
+			"height": 0.8,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

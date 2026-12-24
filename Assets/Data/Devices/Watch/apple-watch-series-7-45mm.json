@@ -179,6 +179,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2021/09/apple-reveals-apple-watch-series-7-featuring-the-largest-most-advanced-display/",
 			"checked": "2026-12-23"
+		},
+		"wikipedia-compare": {
+			"title": "Apple Watch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?title=Apple_Watch&oldid=1391535009",
+			"checked": "2026-12-24"
+		},
+		"everymac-2021": {
+			"title": "All Apple Watch released in 2021",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/devices/by-year/all-apple-watch-released-in-2021.html",
+			"checked": "2026-12-24"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -350,11 +374,15 @@
 		},
 		"ram": {
 			"value": 1,
-			"note": "Adon confirmed it.",
+			"note": "Apple doesn't publish it. EveryMac and Wikipedia's Apple Watch comparison table agree on 1 GB for Series 7.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "both 6 and 7 have 1gb"
+					"source": "everymac-2021",
+					"quote": "1 GB*"
+				},
+				{
+					"source": "wikipedia-compare",
+					"quote": "1 GB"
 				}
 			]
 		},
@@ -398,7 +426,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -431,6 +459,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -547,11 +584,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 7 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 7"
 				}
 			]
 		},
@@ -1033,7 +1074,7 @@
 					"value": {
 						"AUD": 1119
 					},
-					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 44mm case.",
+					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 44mm case. Apple's store page archived on 12 October 2021 has A$1,119 in its embedded price data, which the quote check can't read.",
 					"evidence": [
 						{
 							"source": "owner",
@@ -1098,7 +1139,7 @@
 					"value": {
 						"AUD": 1269
 					},
-					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 44mm case.",
+					"note": "Inferred: every Series 7 aluminium price matches Series 6, so this matches the Series 6 44mm case. Apple's store page archived on 12 October 2021 has A$1,269 in its embedded price data, which the quote check can't read.",
 					"evidence": [
 						{
 							"source": "owner",

@@ -138,6 +138,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2026/10/apple-unveils-new-imac-with-m6/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -237,7 +243,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.15, 0.01, 10.06, 0.05, 8.95, 0.16, 7.82, 0.38, 6.69, 0.72, 5.58, 1.21, 4.51, 1.85, 3.52, 2.62, 2.62, 3.52, 1.85, 4.51, 1.21, 5.58, 0.72, 6.69, 0.38, 7.82, 0.16, 8.95, 0.05, 10.06, 0.01, 11.15, 0.0],
+			"value": [
+				0.0,
+				11.15,
+				0.01,
+				10.06,
+				0.05,
+				8.95,
+				0.16,
+				7.82,
+				0.38,
+				6.69,
+				0.72,
+				5.58,
+				1.21,
+				4.51,
+				1.85,
+				3.52,
+				2.62,
+				2.62,
+				3.52,
+				1.85,
+				4.51,
+				1.21,
+				5.58,
+				0.72,
+				6.69,
+				0.38,
+				7.82,
+				0.16,
+				8.95,
+				0.05,
+				10.06,
+				0.01,
+				11.15,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -314,11 +355,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -330,6 +370,10 @@
 					"quote": "Apple Intelligence and Siri AI"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 21908,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 4556,
@@ -737,11 +781,15 @@
 				},
 				"cutout": {
 					"value": "None",
-					"note": "The camera sits in the bezel above the display, as on every iMac.",
+					"note": "The camera sits in the white bezel above the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "apple-specs",
+							"quote": "12MP Center Stage camera with support for Desk View"
+						},
+						{
+							"source": "wiki-imac",
+							"quote": "is surrounded by a white bezel roughly half the width compared to its predecessor."
 						}
 					]
 				}
@@ -933,14 +981,79 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 273.5, "y": 159.72, "width": 520.24, "height": 292.64, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 273.5, "y": 6.8, "width": 4.4, "height": 4.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 82.05, "y": 343.44, "width": 3.4, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 96.82, "y": 343.44, "width": 3.4, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 111.59, "y": 343.44, "width": 3.4, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 126.9, "y": 343.44, "width": 3.4, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 352.67, "height": 4.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "ethernet-port", "face": "power-adapter", "source": "apple-identify" }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 273.5,
+			"y": 159.72,
+			"width": 520.24,
+			"height": 292.64,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 273.5,
+			"y": 6.8,
+			"width": 4.4,
+			"height": 4.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 82.05,
+			"y": 343.44,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 96.82,
+			"y": 343.44,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 111.59,
+			"y": 343.44,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 126.9,
+			"y": 343.44,
+			"width": 3.4,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 352.67,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "power-adapter",
+			"source": "apple-identify"
+		}
 	],
 	"finishes": [
 		{

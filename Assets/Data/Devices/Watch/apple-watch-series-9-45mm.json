@@ -166,6 +166,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/09/apple-introduces-the-advanced-new-apple-watch-series-9/",
 			"checked": "2026-12-23"
+		},
+		"wikipedia-compare": {
+			"title": "Apple Watch",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/w/index.php?title=Apple_Watch&oldid=1391535009",
+			"checked": "2026-12-24"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -352,12 +370,16 @@
 			]
 		},
 		"ram": {
-			"value": 1,
-			"note": "Apple doesn't publish it. Adon confirmed it. EveryMac and PhoneArena give 1 GB; Know Your Mobile and a MacRumors writer give 2 GB.",
+			"value": 2,
+			"note": "Apple doesn't publish it. Wikipedia's comparison table gives 2 GB for the S9 chip, but EveryMac and PhoneArena give 1 GB. Adon confirmed 2 GB on 24 December 2026.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "series 1 ultra 2"
+					"source": "wikipedia-compare",
+					"quote": "Apple S9 Apple S10 Apple S11"
+				},
+				{
+					"source": "wikipedia-compare",
+					"quote": "1 GB 2 GB 4 GB"
 				}
 			]
 		},
@@ -396,7 +418,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -434,6 +456,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -550,11 +581,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 9 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 9"
 				}
 			]
 		},
@@ -1058,7 +1093,7 @@
 					"value": {
 						"AUD": 1279
 					},
-					"note": "Inferred: every other Series 9 price matches Series 10, where titanium took the stainless steel case's place at the same 41/42mm price, so this matches the Series 10 46mm titanium case.",
+					"note": "Inferred: every other Series 9 price matches Series 10, where titanium took the stainless steel case's place at the same 41/42mm price, so this matches the Series 10 46mm titanium case. Apple's store page archived on 15 October 2023 has A$1,279 in its embedded price data, which the quote check can't read.",
 					"evidence": [
 						{
 							"source": "owner",

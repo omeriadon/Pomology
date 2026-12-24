@@ -1,0 +1,87 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-1999-01-06",
+	"title": "Macworld San Francisco 1999: iMac in five colours",
+	"name": {
+		"value": "Macworld San Francisco 1999",
+		"evidence": [
+			{
+				"source": "imac",
+				"quote": "MACWORLD EXPO, SAN FRANCISCO"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "1999-01-06",
+		"note": "It was 5 January 1999 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "imac",
+				"quote": "Jan. 5, 1999"
+			}
+		]
+	},
+	"summary": "iMac in five colours, a new Power Macintosh G3 line and Mac OS X Server.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "iMac in five colours",
+			"description": "Strawberry, Lime, Blueberry, Tangerine and Grape iMacs.",
+			"symbol": "paintpalette",
+			"evidence": [
+				{
+					"source": "imac",
+					"quote": "five stunning new colors—Strawberry, Lime, Blueberry, Tangerine and Grape"
+				}
+			]
+		},
+		{
+			"title": "New Power Macintosh G3",
+			"description": "A completely new line in a translucent tower, with FireWire and USB.",
+			"symbol": "macpro.gen1",
+			"evidence": [
+				{
+					"source": "power-mac",
+					"quote": "introduced a completely new line of its highly-successful Power Macintosh G3 computers"
+				}
+			]
+		},
+		{
+			"title": "Mac OS X Server",
+			"description": "Apple’s new server operating system.",
+			"symbol": "server.rack",
+			"evidence": [
+				{
+					"source": "server",
+					"quote": "announced Mac OS X Server, the Company’s new server operating system"
+				}
+			]
+		}
+	],
+	"watch": {
+		"youtubeUnofficial": "https://www.youtube.com/watch?v=XzbFgzgy1mc"
+	},
+	"sources": {
+		"imac": {
+			"title": "Apple Announces New iMacs—in Five New Colors",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19990420024300/http://www.apple.com:80/pr/library/1999/jan/05imac_color.html",
+			"checked": "2026-12-24"
+		},
+		"power-mac": {
+			"title": "Apple Launches Reinvented Power Macintosh G3 Line",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19990420050830/http://www.apple.com:80/pr/library/1999/jan/05powermac.html",
+			"checked": "2026-12-24"
+		},
+		"server": {
+			"title": "Apple Announces Mac OS X Server",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19990427041326/http://www.apple.com:80/pr/library/1999/jan/05osxserver.html",
+			"checked": "2026-12-24"
+		}
+	}
+}

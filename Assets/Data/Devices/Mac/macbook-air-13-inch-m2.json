@@ -150,6 +150,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/06/apple-unveils-all-new-macbook-air-supercharged-by-the-new-m2-chip/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Air 13\" (A2681, 2022) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/products/macbook-air-13-a2681-2022-battery",
+			"checked": "2026-12-24"
+		},
+		"ipc": {
+			"title": "MacBook Air M2 13-inch (A2681) original battery",
+			"publisher": "IPC-Computer",
+			"url": "https://www.ipc-computer.eu/apple/macbook/macbook-air-m2-13-2022-a2681/battery-149026274",
+			"checked": "2026-12-24"
+		},
+		"nextgen": {
+			"title": "Original A2669 battery for MacBook Air 13-inch",
+			"publisher": "Nextgen PCs",
+			"url": "https://woo.nextgenpc.com.au/product/a2669-battery-for-apple-macbook-air-13-m2-m3-a2681-a3113-52-6wh-11-54v/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -261,7 +279,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.45, 0.03, 12.13, 0.08, 10.79, 0.21, 9.43, 0.46, 8.07, 0.87, 6.73, 1.45, 5.44, 2.22, 4.24, 3.16, 3.16, 4.24, 2.22, 5.44, 1.45, 6.73, 0.87, 8.07, 0.46, 9.43, 0.21, 10.79, 0.08, 12.13, 0.03, 13.45, 0.0],
+			"value": [
+				0.0,
+				13.45,
+				0.03,
+				12.13,
+				0.08,
+				10.79,
+				0.21,
+				9.43,
+				0.46,
+				8.07,
+				0.87,
+				6.73,
+				1.45,
+				5.44,
+				2.22,
+				4.24,
+				3.16,
+				3.16,
+				4.24,
+				2.22,
+				5.44,
+				1.45,
+				6.73,
+				0.87,
+				8.07,
+				0.46,
+				9.43,
+				0.21,
+				10.79,
+				0.08,
+				12.13,
+				0.03,
+				13.45,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -370,6 +423,10 @@
 					"quote": "Apple Intelligence is available in beta on all Mac models with M1 and later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 11636,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 2560,
@@ -515,8 +572,38 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 4561,
+			"note": "Two parts sellers give this for Apple's original A2669 battery.",
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A2669"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "52.6 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "4561 mAh"
+				},
+				{
+					"source": "ipc",
+					"quote": "Original directly from Apple"
+				},
+				{
+					"source": "ipc",
+					"quote": "4561 mAh / 52.63 Wh"
+				},
+				{
+					"source": "nextgen",
+					"quote": "Original A2669 Battery For Apple MacBook Air 13″ M2 M3"
+				},
+				{
+					"source": "nextgen",
+					"quote": "4561mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 52.6,
@@ -1171,13 +1258,70 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 99.93, "width": 289.63, "height": 188.26, "radius": 3.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "notch", "face": "front", "x": 152.05, "y": 8.8, "width": 36.4, "height": 6, "radius": 1.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 7.4, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 22.79, "height": 17, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 41.93, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 56.76, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 22.79, "height": 4.5, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 99.93,
+			"width": 289.63,
+			"height": 188.26,
+			"radius": 3.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 152.05,
+			"y": 8.8,
+			"width": 36.4,
+			"height": 6,
+			"radius": 1.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 7.4,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 22.79,
+			"height": 17,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 41.93,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 56.76,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 22.79,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

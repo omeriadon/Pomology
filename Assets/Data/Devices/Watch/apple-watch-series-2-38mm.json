@@ -119,6 +119,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/104959",
 			"checked": "2026-12-22"
+		},
+		"apple-store-2016": {
+			"title": "Buy Apple Watch (archived 2 October 2016)",
+			"publisher": "Internet Archive",
+			"url": "https://web.archive.org/web/20161002192330/http://www.apple.com:80/au/shop/buy-watch/apple-watch",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -348,7 +360,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -358,6 +370,15 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 18 hours"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -433,15 +454,15 @@
 		},
 		"altimeter": {
 			"value": false,
-			"note": "Apple Watch Series 3 was the first in its line with an altimeter, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Apple's tech specs list heart rate sensor, accelerometer, gyroscope and ambient light sensor with no altimeter; Series 3 introduced the barometric altimeter.",
 			"evidence": [
+				{
+					"source": "apple-specs",
+					"quote": "Heart rate sensor"
+				},
 				{
 					"source": "apple-announcement-2017",
 					"quote": "a new barometric altimetre"
-				},
-				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
 				}
 			]
 		},
@@ -863,10 +884,10 @@
 					"value": {
 						"AUD": 799
 					},
-					"note": "Apple's Australian store price for the stainless steel case with a Sport Band, from the store page Adon read in the Wayback Machine (2 October 2016).",
+					"note": "Apple's Australian store price for the stainless steel case with a Sport Band, archived on 2 October 2016.",
 					"evidence": [
 						{
-							"source": "owner",
+							"source": "apple-store-2016",
 							"quote": "Stainless Steel Case with White Sport Band A$799.00"
 						}
 					]

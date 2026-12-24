@@ -89,6 +89,12 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro6,1.json",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -264,11 +270,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -281,6 +287,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 1496,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 379,
@@ -424,7 +434,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: sources disagree. iFixit's teardown gives 12820 mAh for the A1309, and Apple Fix Pros gives 13014 mAh."
 		},
 		"batteryEnergy": {
 			"value": 95.0,
@@ -893,16 +903,91 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 19.8, "height": 13, "source": "apple-mbp17-2010-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth." },
-		{ "part": "ethernet-port", "face": "left", "y": 36.3, "height": 12.7, "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 51.7, "height": 10.8, "label": "FireWire 800", "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 64.7, "height": 8, "label": "Mini DisplayPort", "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 78.6, "height": 13.1, "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 95.5, "height": 13.1, "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 112.3, "height": 13.1, "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 126.3, "height": 4.5, "label": "Audio in", "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 138.5, "height": 4.5, "source": "apple-mbp17-2010-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 163.9, "height": 36, "label": "ExpressCard/34", "source": "apple-mbp17-2010-side-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 19.8,
+			"height": 13,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 36.3,
+			"height": 12.7,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 51.7,
+			"height": 10.8,
+			"label": "FireWire 800",
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 64.7,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 78.6,
+			"height": 13.1,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 95.5,
+			"height": 13.1,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 112.3,
+			"height": 13.1,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 126.3,
+			"height": 4.5,
+			"label": "Audio in",
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 138.5,
+			"height": 4.5,
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 163.9,
+			"height": 36,
+			"label": "ExpressCard/34",
+			"source": "apple-mbp17-2010-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

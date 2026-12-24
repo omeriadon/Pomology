@@ -1,18 +1,25 @@
 import Defaults
+import SwiftData
 import SwiftUI
 
 struct CompareOptionsMenu: View {
 	@Environment(Browser.self) private var browser
 	@Default(.differencesOnly) private var differencesOnly
-	@Default(.specVisibilityMode) private var specVisibilityMode
-	@Default(.highlightsBetter) private var highlightsBetter
+	@Query private var comparisons: [SavedComparison]
+	@State private var showsSaved = false
 	let category: DeviceCategory
 
 	var body: some View {
 		Menu("Options", systemImage: "ellipsis") {
 			Toggle("Only Show Differences", isOn: $differencesOnly)
-			Toggle("Show Advanced Specs", isOn: $specVisibilityMode.isAdvanced)
-			Toggle("Highlight Better Values", isOn: $highlightsBetter)
+			#if os(iOS)
+				.menuActionDismissBehavior(.disabled)
+			#endif
+			if !comparisons.isEmpty {
+				Button("Saved Comparisons", systemImage: "square.stack") {
+					showsSaved = true
+				}
+			}
 			if !browser.comparedIDs(for: category).isEmpty {
 				Divider()
 				Button("Clear Comparison", systemImage: "xmark", role: .destructive) {
@@ -20,11 +27,13 @@ struct CompareOptionsMenu: View {
 				}
 			}
 		}
-		#if os(iOS)
-		.menuActionDismissBehavior(.disabled)
-		#endif
 		.haptic(.selection, trigger: differencesOnly)
-		.haptic(.selection, trigger: specVisibilityMode)
-		.haptic(.selection, trigger: highlightsBetter)
+		.sheet(isPresented: $showsSaved) {
+			NavigationStack {
+				SavedComparisonsSheet()
+			}
+			.presentationDetents([.fraction(0.6), .large])
+			.hidesTabBar()
+		}
 	}
 }

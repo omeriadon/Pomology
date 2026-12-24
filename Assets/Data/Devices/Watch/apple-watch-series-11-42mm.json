@@ -161,6 +161,18 @@
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/Apple_Watch",
 			"checked": "2026-12-22"
+		},
+		"telstra-one-number": {
+			"title": "Pair Your Watch & Phone With Telstra One Number",
+			"publisher": "Telstra",
+			"url": "https://www.telstra.com.au/mobile-phones/one-number",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -395,7 +407,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -433,6 +445,15 @@
 				{
 					"source": "apple-fastcharge",
 					"quote": "A comparable third-party USB-C power adaptor that supports USB Power Delivery (USB-PD) of 5W or greater"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -557,11 +578,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. Telstra says every GPS + Cellular model in its list contains an eSIM, and the list includes “Apple Watch SE or later”.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "telstra-one-number",
+					"quote": "You'll need a GPS + Cellular model, which means it contains an eSIM, to use Telstra One Number:"
+				},
+				{
+					"source": "telstra-one-number",
+					"quote": "Apple Watch SE or later"
 				}
 			]
 		},
@@ -1050,7 +1075,7 @@
 					"value": {
 						"AUD": 1249
 					},
-					"note": "Series 12 charges the same for its 42mm titanium case. One other OzBargain listing gives A$1,339, which is the 46mm price.",
+					"note": "Series 12 charges the same for its 42mm titanium case. One other OzBargain listing gives A$1,339, which is the 46mm price. Apple's store page archived on 6 October 2025 has A$1,249 in its embedded price data, which the quote check can't read.",
 					"evidence": [
 						{
 							"source": "ozbargain-s11",

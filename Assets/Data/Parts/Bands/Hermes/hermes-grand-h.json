@@ -6,6 +6,12 @@
 	"name": "Grand H",
 	"summary": "Adjustable stainless steel links are bookended by the iconic “H” motif, locking into place with a butterfly clasp.",
 	"sources": {
+		"apple-product-grand-h": {
+			"title": "Apple Watch Hermès — 42-mm Satiné Grand H — Small",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MLA34FE/A",
+			"checked": "2026-12-24"
+		},
 		"bandbreite": {
 			"title": "Bandbreite — Every Apple Watch Band",
 			"publisher": "Filip Chudzinski",
@@ -13,7 +19,34 @@
 			"checked": "2026-12-14"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42,
+				46
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-product-grand-h",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-product-grand-h",
+					"quote": "46-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Stainless steel",
+			"evidence": [
+				{
+					"source": "apple-product-grand-h",
+					"quote": "Material: Stainless steel"
+				}
+			]
+		}
+	},
 	"chart": {
 		"source": "bandbreite",
 		"order": 29,
@@ -64,7 +97,7 @@
 						45
 					],
 					"introduced": "Fall/2024",
-					"colorGroup": "Gray",
+					"colorGroup": "Grey",
 					"fit": "130–145mm/145–160mm/160–175mm 145–160mm/160–175mm/175–190mm",
 					"material": "Stainless steel",
 					"price": "999 $",

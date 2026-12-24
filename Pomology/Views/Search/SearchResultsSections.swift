@@ -1,17 +1,38 @@
+import SwiftData
 import SwiftUI
 
 struct SearchResultsSections: View {
 	let results: SearchResults
 
 	var body: some View {
+		// Pages that matched by name go above everything, top results included.
+		if leadsWithPages {
+			pagesSection
+		}
 		topResultsSection
-		ForEach(results.sectionOrder) { section in
+		ForEach(results.sectionOrder.dropFirst(leadsWithPages ? 1 : 0)) { section in
 			sectionView(for: section)
+		}
+	}
+
+	private var leadsWithPages: Bool {
+		results.sectionOrder.first == .pages
+	}
+
+	@ViewBuilder private var pagesSection: some View {
+		if !results.pages.isEmpty {
+			Section("Pages") {
+				ForEach(results.pages) { page in
+					AppPageRow(page: page)
+				}
+			}
 		}
 	}
 
 	@ViewBuilder private func sectionView(for section: SearchSection) -> some View {
 		switch section {
+			case .pages:
+				pagesSection
 			case .devices:
 				devicesSection
 			case .parts:
@@ -48,6 +69,8 @@ struct SearchResultsSections: View {
 
 	@ViewBuilder private func topResultRow(for item: TopSearchItem) -> some View {
 		switch item {
+			case let .page(page):
+				AppPageRow(page: page)
 			case let .device(device):
 				HubDeviceRow(entry: DeviceEntry(variants: [device]))
 			case let .part(part):
@@ -194,3 +217,48 @@ private struct SearchPartRow: View {
 		}
 	}
 }
+
+#if DEBUG
+	/// Real results for one query, with the pages in them.
+	private struct SearchPagesPreview: View {
+		@State private var results = SearchResults()
+		let query: String
+
+		var body: some View {
+			NavigationStack {
+				List {
+					SearchResultsSections(results: results)
+				}
+			}
+			.task {
+				let catalogue = Catalogue.bundled
+				for await snapshot in GlobalSearch.stream(query: query, in: catalogue, pages: AppPage.all(in: catalogue), limit: 20) {
+					results = snapshot
+				}
+			}
+			.environment(Browser())
+			.environment(SavedLibrary(context: PomologyStore.container.mainContext))
+			.fontDesign(.monospaced)
+		}
+	}
+
+	#Preview("Phone, light", traits: .fixedLayout(width: 393, height: 750)) {
+		SearchPagesPreview(query: "settings")
+			.preferredColorScheme(.light)
+	}
+
+	#Preview("Phone, dark", traits: .fixedLayout(width: 393, height: 750)) {
+		SearchPagesPreview(query: "notifications")
+			.preferredColorScheme(.dark)
+	}
+
+	#Preview("Mac, light", traits: .fixedLayout(width: 1000, height: 700)) {
+		SearchPagesPreview(query: "band")
+			.preferredColorScheme(.light)
+	}
+
+	#Preview("Mac, dark", traits: .fixedLayout(width: 1000, height: 700)) {
+		SearchPagesPreview(query: "band fit")
+			.preferredColorScheme(.dark)
+	}
+#endif

@@ -505,6 +505,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 5540,
+			"computed": true
+		},
 		"geekbenchSingleCore": {
 			"value": 1707,
 			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
@@ -1381,8 +1385,18 @@
 					]
 				},
 				"pixelSize": {
-					"value": null,
-					"note": "Apple gives no pixel size, and no other figure was found."
+					"value": 1.0,
+					"note": "Apple gives no pixel size. This is GSMArena's figure, from its iPhone 11 review, which covers every iPhone 11.",
+					"evidence": [
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "The second camera is brand new to all iPhone 11s"
+						},
+						{
+							"source": "gsmarena-review-archive",
+							"quote": "It also uses a 12MP sensor, but with smaller 1.0µm pixels, and is sitting behind very wide 13mm ultrawide lens."
+						}
+					]
 				},
 				"lensElements": {
 					"value": 5,

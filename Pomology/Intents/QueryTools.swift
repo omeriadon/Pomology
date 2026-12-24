@@ -357,6 +357,9 @@ struct WatchKeynoteIntent: AppIntent {
 			}
 		}
 		let order: [WatchService] = [.youtube, .appleTV, .podcasts]
+		if past.watch?.youtubeUnofficial != nil, order.allSatisfy({ link($0) == nil }) {
+			throw PomologyError("Apple has no recording of \(past.title). Its page in Pomology links to an unofficial one.")
+		}
 		let chosen: WatchService
 		if let service {
 			guard link(service) != nil else {

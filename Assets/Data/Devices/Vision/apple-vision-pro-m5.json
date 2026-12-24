@@ -61,6 +61,42 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/apple-vision-pro/",
 			"checked": "2026-12-18"
+		},
+		"apple-battery-store": {
+			"title": "Apple Vision Pro Battery",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/mw283fe/a/apple-vision-pro-battery",
+			"checked": "2026-12-24"
+		},
+		"chargerlab-vision": {
+			"title": "Teardown of Apple Vision Pro Battery",
+			"publisher": "ChargerLAB",
+			"url": "https://chargerlab.com/teardown-of-apple-vision-pro-battery",
+			"checked": "2026-12-24"
+		},
+		"ifixit-vision": {
+			"title": "Vision Pro Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/90137",
+			"checked": "2026-12-24"
+		},
+		"apple-identify-vision": {
+			"title": "Identify your Apple Vision Pro model",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125375",
+			"checked": "2026-12-24"
+		},
+		"ifixit-vision-display": {
+			"title": "Vision Pro Teardown Part 2: What’s the Display Resolution?",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/90409/vision-pro-teardown-part-2-whats-the-display-resolution",
+			"checked": "2026-12-24"
+		},
+		"macrumors-m5-review": {
+			"title": "Video: Testing the New M5 Apple Vision Pro",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/10/30/m5-vision-pro-review/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -350,11 +386,10 @@
 			"value": [
 				"A3416"
 			],
-			"note": "Apple doesn't publish model numbers for Apple Vision Pro. Adon confirmed this one.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "A3416 for the M5 model"
+					"source": "apple-identify-vision",
+					"quote": "Model number: A3416"
 				}
 			]
 		},
@@ -370,8 +405,22 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No source found that gives this model's battery pack in mAh, or says it's the same pack as the first Vision Pro's."
+			"value": 3166,
+			"note": "The external battery pack: Apple sells the same Apple Vision Pro Battery for both the M2 and M5 models, and teardowns of that pack read three 3166 mAh cells in series (3166 mAh at 11.34 V).",
+			"evidence": [
+				{
+					"source": "apple-battery-store",
+					"quote": "Apple Vision Pro (M5)"
+				},
+				{
+					"source": "chargerlab-vision",
+					"quote": "the rated capacity is 3166mAh, and the rated energy is 35.9Wh"
+				},
+				{
+					"source": "ifixit-vision",
+					"quote": "3166 mAh each"
+				}
+			]
 		}
 	},
 	"screens": [
@@ -384,21 +433,29 @@
 						3660,
 						3200
 					],
-					"note": "For one eye. Apple gives 23 million pixels for the two displays together.",
+					"note": "For one eye. Apple didn't change the micro-OLED displays from the first Vision Pro, whose panels iFixit measured at 3,660 × 3,200 pixels per eye.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,660 × 3,200 pixels"
+							"source": "macrumors-m5-review",
+							"quote": "Apple didn't update the micro-OLED displays in the Vision Pro"
+						},
+						{
+							"source": "ifixit-vision-display",
+							"quote": "With those measurements, the lit area totals 3660 px by 3200 px."
 						}
 					]
 				},
 				"pixelDensity": {
 					"value": 3386,
-					"note": "For one eye.",
+					"note": "For one eye. Same micro-OLED display panels as the first Apple Vision Pro, which iFixit measured at 3,386 ppi.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,386 pixels per inch"
+							"source": "macrumors-m5-review",
+							"quote": "Apple didn't update the micro-OLED displays in the Vision Pro"
+						},
+						{
+							"source": "ifixit-vision-display",
+							"quote": "The Vision Pro comes in at a stunning 3,386 PPI."
 						}
 					]
 				},
@@ -463,8 +520,26 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "front", "x": 27.03, "y": 8.9, "width": 12, "height": 9, "source": "apple-product", "estimated": true },
-		{ "part": "top-button", "face": "front", "x": 131.97, "y": 8.9, "width": 15, "height": 5, "source": "apple-product", "estimated": true }
+		{
+			"part": "digital-crown",
+			"face": "front",
+			"x": 27.03,
+			"y": 8.9,
+			"width": 12,
+			"height": 9,
+			"source": "apple-product",
+			"estimated": true
+		},
+		{
+			"part": "top-button",
+			"face": "front",
+			"x": 131.97,
+			"y": 8.9,
+			"width": 15,
+			"height": 5,
+			"source": "apple-product",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

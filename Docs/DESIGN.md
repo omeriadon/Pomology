@@ -20,6 +20,7 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 
 - The accent is black or white, the opposite of the background. A selected item is filled with it and its text inverts. No system blue.
 - Backgrounds are monochrome and calm. No rainbow or decorative gradients. The Apple Intelligence label is the exception.
+- The table is the other exception: its cells are coloured by how good each value is, from bright blue, blue and green, through yellow and orange, down to red, and purple for the worst. Never put two similar colours, such as mint and teal, next to each other. Each column can have fewer colours, more, or none.
 - List rows over glass or a colour use `.ultraThinMaterial`, not solid black.
 - Don't wrap values in pills. Status tags, finishes and the support status card are the exceptions, and finish capsules have no outline.
 - Badges over photos are small and solid with a thin outline, not glass, and never cover the photo.
@@ -31,7 +32,7 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 - Cells in the same grid row are the same height, with spare space at the bottom. Gaps match horizontally and vertically.
 - Photos keep the same scale and pose across a set, and are never cropped, chamfered or squashed.
 - Toolbar buttons are circles, sit an even distance from the edges, and match each other in size.
-- Scroll edge effects are soft, except in Compare, where they're hard.
+- Scroll edge effects are soft, except in Compare and at the top of the table, where they're hard.
 
 ## Motion
 
@@ -52,11 +53,20 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 ## Pages
 
 - Details open as pages. Sheets are for short tasks and previews.
+- Settings and small tweaks lift out of what they change with Portal (`LiftCard`), not a sheet. The Mac shows them in a popover.
 - Only add a comparison when there's more than one thing to compare.
 - Show ranges for long lists of compatible devices ("iPad Air 4 and later"), not every model.
 - Sort newest first unless there's a better reason.
 - Share buttons go on detail pages, not lists or Compare.
 - Labels are short: "Laminated", not "Fully laminated".
+
+## All and the sidebar
+
+- `MenuGroup` (`Views/Root/MenuGroups.swift`) is the one list of groups, names and order for All, Customise, the sidebar and the Go menu. Add new places there.
+- All is one page: Recent, Debug in debug builds, then a grid of tiles. There's no sheet or panel inside it.
+- Everything under Recent has a progressive blur at rest: barely soft at its top and stronger down the screen. It clears with the scroll. Recent is never blurred. VoiceOver gets it sharp.
+- All shows every option as a tile. No "more" or "all" tile that hides the rest.
+- Utilities are one row in the sidebar and menus. All shows the few most used as tiles, then All.
 
 ## Before building a new screen
 

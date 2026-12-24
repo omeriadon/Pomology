@@ -74,12 +74,6 @@
 			"url": "https://support.apple.com/en-au/118490",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-specs-same-panel": {
 			"title": "Apple Watch SE (2nd generation) - Tech Specs",
 			"publisher": "Apple",
@@ -163,6 +157,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2019/09/apple-unveils-apple-watch-series-5/",
 			"checked": "2026-12-23"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"ifixit-ltpo": {
+			"title": "The Apple Watch Display Is Special—Here’s Why",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/32943/apple-watch-ltpo-always-on-display",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -407,7 +419,7 @@
 			"evidence": [
 				{
 					"source": "apple-watchos",
-					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later and Apple Watch SE 3"
+					"quote": "Apple Watch Series 9 and later, Apple Watch Ultra 2 and later, and Apple Watch SE 3"
 				}
 			]
 		},
@@ -417,6 +429,15 @@
 				{
 					"source": "apple-specs",
 					"quote": "Up to 18 hours"
+				}
+			]
+		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
 				}
 			]
 		},
@@ -534,11 +555,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 5 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 5"
 				}
 			]
 		},
@@ -711,11 +736,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"note": "iFixit's article on the Series 5 always-on display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "its 60 for all watches"
+							"source": "ifixit-ltpo",
+							"quote": "Apple says it can lower the Apple Watch refresh rate from 60Hz down to 1Hz when the watch is inactive."
 						}
 					]
 				},

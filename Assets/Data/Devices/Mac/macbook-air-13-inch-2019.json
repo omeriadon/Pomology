@@ -22,6 +22,12 @@
 		}
 	],
 	"sources": {
+		"owner": {
+			"title": "Confirmed by Adon",
+			"publisher": "Owner",
+			"url": "https://github.com/omeriadon/Pomology",
+			"checked": "2026-12-14"
+		},
 		"apple-t2": {
 			"title": "Mac computers with the Apple T2 Security Chip",
 			"publisher": "Apple",
@@ -63,12 +69,6 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102869",
 			"checked": "2026-12-13"
-		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
 		},
 		"everymac-mba": {
 			"title": "All MacBook Air Model Numbers",
@@ -141,6 +141,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/121115",
 			"checked": "2026-12-22"
+		},
+		"ifixit-fan-guide": {
+			"title": "MacBook Air 13\" Retina Display 2019 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/MacBook+Air+13-Inch+Retina+Display+2019+Fan+Replacement/135288",
+			"checked": "2026-12-24"
+		},
+		"macrumors-ar-guide": {
+			"title": "Anti-Reflective Coating",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/guide/anti-reflective-coating/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -359,11 +371,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "MacBook Air (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan-guide",
+					"quote": "MacBook Air 13\" Retina Display 2019 Fan Replacement"
 				}
 			]
 		},
@@ -396,6 +407,10 @@
 					"quote": "Mac with M1 or later"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 2925,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 983,
@@ -545,7 +560,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only Apple Fix Pros gives 4379 mAh for a genuine A1965. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 49.9,
@@ -831,11 +846,11 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"note": "Apple's memo, reported in March 2020, covers MacBook Air models with Retina displays.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-guide",
+							"quote": "MacBook Air models with Retina displays can exhibit anti-reflective coating issues"
 						}
 					]
 				},
@@ -860,11 +875,10 @@
 				},
 				"wideColour": {
 					"value": "sRGB",
-					"note": "Wide colour (P3) arrived on MacBook Air with M1, so earlier models are sRGB.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-intel",
+							"quote": "Full sRGB display"
 						}
 					]
 				},
@@ -1052,11 +1066,50 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 101.94, "width": 286.47, "height": 179.04, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 6.21, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 21.24, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 36.32, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 21.24, "height": 4.5, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 101.94,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 6.21,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 21.24,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 36.32,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 21.24,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

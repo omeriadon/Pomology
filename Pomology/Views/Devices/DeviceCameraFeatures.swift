@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Symbols for an iPhone's camera capabilities, grouped and dimmed when the model doesn't support them.
+/// Symbols for a device's camera capabilities, grouped and dimmed when the model doesn't support them.
 struct DeviceCameraFeatures: View {
 	private struct Feature: Identifiable {
 		let key: String
@@ -27,6 +27,21 @@ struct DeviceCameraFeatures: View {
 	private var specs: [String: Spec] { device.specs }
 
 	private var sections: [Section] {
+		rearSections + [frontSection].filter { !$0.features.isEmpty }
+	}
+
+	/// A spec that isn't recorded has no symbol, so it's never shown as "No".
+	private var frontSection: Section {
+		func feature(_ key: String, _ title: String, _ symbol: String) -> Feature? {
+			specs[key]?.value.bool.map { Feature(key: key, title: title, symbol: .system(symbol), isAvailable: $0) }
+		}
+		return Section(title: String(localized: "FRONT CAMERA"), features: [
+			feature("centreStage", String(localized: "Centre Stage"), "person.fill.viewfinder"),
+			feature("deskView", String(localized: "Desk View"), "deskview"),
+		].compactMap(\.self))
+	}
+
+	private var rearSections: [Section] {
 		guard device.category == "iphone" else { return [] }
 
 		let style = specs["photographicStyles"]?.value.string
@@ -231,7 +246,7 @@ struct DeviceCameraFeatures: View {
 	@Previewable @Environment(\.catalogue) var catalogue
 	ScrollView {
 		VStack(spacing: 16) {
-			ForEach(["iphone-18-pro", "iphone-16-pro", "iphone-13", "iphone-12"], id: \.self) { id in
+			ForEach(["macbook-pro-14-inch-proled-xdr-m5-max", "macbook-air-13-inch-mid-2009", "ipad-air-11-inch-m4", "iphone-18-pro", "iphone-16-pro"], id: \.self) { id in
 				if let device = catalogue.device(id) { DeviceCameraFeatures(device: device) }
 			}
 		}

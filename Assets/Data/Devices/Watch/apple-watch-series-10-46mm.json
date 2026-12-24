@@ -110,12 +110,6 @@
 			"url": "https://everymac.com/devices/global-prices/all-msrp-apple-watch-prices-in-australia.html",
 			"checked": "2026-12-14"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"bosshunting-s10": {
 			"title": "Apple Watch Series 10 release date and price in Australia",
 			"publisher": "Boss Hunting",
@@ -163,6 +157,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2024/09/introducing-apple-watch-series-10/",
 			"checked": "2026-12-23"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
+		},
+		"bgr-series-10": {
+			"title": "Apple Watch Series 10 review",
+			"publisher": "BGR",
+			"url": "https://www.bgr.com/reviews/apple-watch-series-10-review/",
+			"checked": "2026-12-24"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -447,6 +459,15 @@
 				}
 			]
 		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
+				}
+			]
+		},
 		"heartSensorOptical": {
 			"value": true,
 			"evidence": [
@@ -568,11 +589,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 10 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 10"
 				}
 			]
 		},
@@ -761,11 +786,11 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "Adon confirmed it. Apple doesn't publish it for Apple Watch.",
+					"note": "BGR's spec table gives 1–60Hz for both sizes.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "its 60 for all watches"
+							"source": "bgr-series-10",
+							"quote": "1Hz-60Hz"
 						}
 					]
 				},

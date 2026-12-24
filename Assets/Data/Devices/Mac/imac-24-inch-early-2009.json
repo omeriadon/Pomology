@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -89,6 +83,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/03/03Apple-Updates-Consumer-Desktop-Line/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Glossy displays of the aluminium iMac compared with the white iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "iMac LCD display listing (imac 24 inch a1225)",
+			"publisher": "Beetstech",
+			"url": "https://beetstech.com/product/imac-24-inch-a1225-lcd-display-panel-661-4685",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM240WU2-SLB1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM240WU2-SLB1_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -263,11 +281,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -521,6 +538,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 1144,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 3680,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.93 GHz Core 2 Duo: 4001. 3.06 GHz Core 2 Duo: 4190.",
@@ -650,11 +671,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names this Mac’s panel, LM240WU2(SL)(B1), and a panel listing gives 60Hz for it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "iMac9,1 Early 2009"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM240WU2(SL)(B1)"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -668,12 +697,16 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "the Aluminum models have displays with a \"glossy\" finish rather than a \"matte\" one"
+						},
+						{
+							"source": "everymac-glossy",
+							"quote": "the display can act very much like a mirror"
 						}
 					]
 				},
@@ -725,11 +758,11 @@
 				},
 				"megapixels": {
 					"value": null,
-					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
+					"note": "Sources disagree: an old Wikipedia table gives 640 × 480, while MacRumors reported in 2007 that the aluminium iMac’s iSight can do 1280 × 1024 although Apple’s software stops at 640 × 480."
 				},
 				"cameraVideo": {
 					"value": null,
-					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
+					"note": "Sources disagree: an old Wikipedia table gives 640 × 480, while MacRumors reported in 2007 that the aluminium iMac’s iSight can do 1280 × 1024 although Apple’s software stops at 640 × 480."
 				}
 			}
 		}
@@ -1097,16 +1130,110 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 53.1, "y": 411, "width": 7, "height": 7, "source": "apple-imac-2009-guide", "estimated": true, "note": "Order from Apple’s guide. Places along the back were taken from the 20-inch aluminium iMac’s back view in that guide, measured from the same edge, and the height was estimated from the 24-inch case’s size." },
-		{ "part": "audio-port", "face": "back", "x": 66.5, "y": 411, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 79.2, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 91.2, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 103.1, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 115.8, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 130.6, "y": 411, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 148.2, "y": 411, "width": 16, "height": 12, "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 165.8, "y": 411, "width": 9, "height": 11, "label": "Mini DisplayPort", "source": "apple-imac-2009-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 527.8, "y": 411, "width": 15, "height": 15, "source": "apple-imac-2009-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 53.1,
+			"y": 411,
+			"width": 7,
+			"height": 7,
+			"source": "apple-imac-2009-guide",
+			"estimated": true,
+			"note": "Order from Apple’s guide. Places along the back were taken from the 20-inch aluminium iMac’s back view in that guide, measured from the same edge, and the height was estimated from the 24-inch case’s size."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 66.5,
+			"y": 411,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 79.2,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 91.2,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 103.1,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 115.8,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 130.6,
+			"y": 411,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 148.2,
+			"y": 411,
+			"width": 16,
+			"height": 12,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 165.8,
+			"y": 411,
+			"width": 9,
+			"height": 11,
+			"label": "Mini DisplayPort",
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 527.8,
+			"y": 411,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-2009-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

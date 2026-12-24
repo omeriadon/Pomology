@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -89,6 +83,30 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/04/28Apple-Updates-iMac/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "iMac Intel 20\" EMC 2133 and 2210 CPU Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/iMac+Intel+20-Inch+EMC+2133+and+2210+CPU+Fan+Replacement/1005",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Glossy displays of the aluminium iMac compared with the white iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
+			"checked": "2026-12-24"
+		},
+		"panel-parts": {
+			"title": "LCD screen panel for Apple iMac 20\" A1224 (2007–2009)",
+			"publisher": "AvenueMac",
+			"url": "https://www.avenue-mac.com/en/product-page/dalle-%C3%A9cran-lcd-pour-apple-imac-20-a1224-de-2007-2008-2009",
+			"checked": "2026-12-24"
+		},
+		"panel-specs": {
+			"title": "LM201WE3-TLF1 panel specification",
+			"publisher": "LCDs-Screen",
+			"url": "https://www.lcds-screen.com/products/LM201WE3-TLF1_LG-Display.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -274,11 +292,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "iMac Intel 20\" EMC 2133 and 2210 CPU Fan Replacement"
 				}
 			]
 		},
@@ -535,6 +552,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 1085,
+			"computed": true
+		},
 		"geekbench2": {
 			"value": 3334,
 			"note": "EveryMac's average of Geekbench 2 results (32-bit, all cores) submitted to Primate Labs, for the base configuration. 2.66 GHz Core 2 Duo: 3668.",
@@ -664,11 +685,19 @@
 				},
 				"refreshRate": {
 					"value": 60,
-					"note": "No ProMotion. Adon's rule: a feature carries to every later device in its line.",
+					"note": "Apple gives no figure. A parts listing names LM201WE3 panels for the A1224 iMacs, and a panel listing gives 60Hz for one version of it.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "panel-parts",
+							"quote": "LCD SCREEN PANEL FOR APPLE IMAC 20\" A1224"
+						},
+						{
+							"source": "panel-parts",
+							"quote": "LM201WE3 (TL)(F"
+						},
+						{
+							"source": "panel-specs",
+							"quote": "Frequency 60Hz"
 						}
 					]
 				},
@@ -682,12 +711,16 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "the Aluminum models have displays with a \"glossy\" finish rather than a \"matte\" one"
+						},
+						{
+							"source": "everymac-glossy",
+							"quote": "the display can act very much like a mirror"
 						}
 					]
 				},
@@ -739,11 +772,11 @@
 				},
 				"megapixels": {
 					"value": null,
-					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
+					"note": "Sources disagree: an old Wikipedia table gives 640 × 480, while MacRumors reported in 2007 that the aluminium iMac’s iSight can do 1280 × 1024 although Apple’s software stops at 640 × 480."
 				},
 				"cameraVideo": {
 					"value": null,
-					"note": "No source found for this model’s camera resolution. Apple only says Built-in iSight, and EveryMac and Wikipedia give no figure."
+					"note": "Sources disagree: an old Wikipedia table gives 640 × 480, while MacRumors reported in 2007 that the aluminium iMac’s iSight can do 1280 × 1024 although Apple’s software stops at 640 × 480."
 				}
 			}
 		}
@@ -1028,16 +1061,111 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 53.1, "y": 358.6, "width": 7, "height": 7, "source": "apple-imac-2007-guide", "estimated": true, "note": "Measured on the drawing of the back of the 20-inch iMac in Apple’s mid 2007 guide, scaled by the published width." },
-		{ "part": "audio-port", "face": "back", "x": 66.5, "y": 358.6, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 79.2, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 91.2, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 103.1, "y": 358.6, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 116.1, "y": 358.6, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 130.6, "y": 358.6, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 148.2, "y": 358.6, "width": 16, "height": 12, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 165.8, "y": 358.6, "width": 9, "height": 11, "label": "Mini-DVI", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 443.8, "y": 357.6, "width": 15, "height": 15, "source": "apple-imac-2007-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 53.1,
+			"y": 358.6,
+			"width": 7,
+			"height": 7,
+			"source": "apple-imac-2007-guide",
+			"estimated": true,
+			"note": "Measured on the drawing of the back of the 20-inch iMac in Apple’s mid 2007 guide, scaled by the published width."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 66.5,
+			"y": 358.6,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 79.2,
+			"y": 358.6,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 91.2,
+			"y": 358.6,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 103.1,
+			"y": 358.6,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 116.1,
+			"y": 358.6,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 130.6,
+			"y": 358.6,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 148.2,
+			"y": 358.6,
+			"width": 16,
+			"height": 12,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 165.8,
+			"y": 358.6,
+			"width": 9,
+			"height": 11,
+			"label": "Mini-DVI",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 443.8,
+			"y": 357.6,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

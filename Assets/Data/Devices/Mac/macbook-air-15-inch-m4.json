@@ -73,12 +73,6 @@
 			"url": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"applewiki-mba": {
 			"title": "List of MacBook Airs",
 			"publisher": "The Apple Wiki",
@@ -153,7 +147,7 @@
 		},
 		{
 			"symbol": "camera",
-			"text": "12MP Center Stage camera with Desk View"
+			"text": "12MP Centre Stage camera with Desk View"
 		},
 		{
 			"symbol": "display.2",
@@ -338,6 +332,10 @@
 				}
 			]
 		},
+		"pomologyScore": {
+			"value": 16491,
+			"computed": true
+		},
 		"geekbenchSingleCore": {
 			"value": 3718,
 			"note": "EveryMac's average of Geekbench 6 results submitted to Primate Labs, for the base configuration.",
@@ -481,7 +479,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"note": "Unknown: it needs a second source for Apple's original battery. Only IPC-Computer gives 5762 mAh for a genuine pack. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 66.5,
@@ -789,11 +787,15 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook has an antireflective coating.",
+					"note": "From Notebookcheck's M5 review, which says Apple did not change the display.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "notebookcheck-display",
+							"quote": "Apple did not change the display"
+						},
+						{
+							"source": "notebookcheck-display",
+							"quote": "The surface is anti-reflective"
 						}
 					]
 				},
@@ -1014,13 +1016,71 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 170.2, "y": 112.4, "width": 326.2, "height": 211.1, "source": "apple-mba15-front-image", "estimated": true, "note": "Measured on Apple’s current images of the 15-inch MacBook Air, which has the same enclosure and ports." },
-		{ "part": "notch", "face": "front", "x": 170.2, "y": 9.0, "width": 33.4, "height": 4.4, "source": "apple-mba15-front-image", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 170.2, "y": 6.4, "width": 2.6, "height": 2.6, "source": "apple-mba15-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 33.3, "height": 17.6, "source": "apple-mba15-left-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 52.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 67.0, "height": 8.4, "source": "apple-mba15-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 25.6, "height": 3.9, "source": "apple-mba15-right-image", "estimated": true, "note": "Measured from the hinge end of Apple’s side image, scaled by the closed height." }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 170.2,
+			"y": 112.4,
+			"width": 326.2,
+			"height": 211.1,
+			"source": "apple-mba15-front-image",
+			"estimated": true,
+			"note": "Measured on Apple’s current images of the 15-inch MacBook Air, which has the same enclosure and ports."
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 170.2,
+			"y": 9.0,
+			"width": 33.4,
+			"height": 4.4,
+			"source": "apple-mba15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 170.2,
+			"y": 6.4,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mba15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 33.3,
+			"height": 17.6,
+			"source": "apple-mba15-left-image",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple’s side image, scaled by the closed height."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 52.0,
+			"height": 8.4,
+			"source": "apple-mba15-left-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 67.0,
+			"height": 8.4,
+			"source": "apple-mba15-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 25.6,
+			"height": 3.9,
+			"source": "apple-mba15-right-image",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple’s side image, scaled by the closed height."
+		}
 	],
 	"finishes": [
 		{

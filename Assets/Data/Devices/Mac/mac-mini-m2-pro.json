@@ -36,12 +36,6 @@
 			"url": "https://www.apple.com/au/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"everymac-mini": {
 			"title": "All Mac mini Model Numbers",
 			"publisher": "EveryMac",
@@ -95,6 +89,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/",
 			"checked": "2026-12-23"
+		},
+		"apple-repair-manual": {
+			"title": "Mac mini (2023 with M2 Pro) Repair Manual",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102953",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -261,11 +261,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-repair-manual",
+					"quote": "Fan"
 				}
 			]
 		},
@@ -277,6 +276,10 @@
 					"quote": "Apple Intelligence powers Siri AI"
 				}
 			]
+		},
+		"pomologyScore": {
+			"value": 13841,
+			"computed": true
 		},
 		"geekbenchSingleCore": {
 			"value": 2654,
@@ -793,17 +796,117 @@
 		}
 	],
 	"layout": [
-		{ "part": "power-button", "face": "back", "x": 9.5, "y": 11.3, "width": 7.0, "height": 7.0, "source": "apple-mini-m2-pro-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width." },
-		{ "part": "power-port", "face": "back", "x": 27.8, "y": 11.3, "width": 16.1, "height": 7.2, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 47.2, "y": 11.3, "width": 12.7, "height": 10.9, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 64.8, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 80.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 95.6, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 111.1, "y": 11.3, "width": 8.9, "height": 3.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 129.6, "y": 11.3, "width": 14.9, "height": 5.0, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 150.3, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 168.4, "y": 11.3, "width": 13.3, "height": 5.4, "source": "apple-mini-m2-pro-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 159.4, "y": 22.1, "width": 4.0, "height": 4.0, "source": "apple-mini-m2-pro-image", "estimated": true }
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 9.5,
+			"y": 11.3,
+			"width": 7.0,
+			"height": 7.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true,
+			"note": "Measured on Apple's straight-on view of the back, scaled by the published width."
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 27.8,
+			"y": 11.3,
+			"width": 16.1,
+			"height": 7.2,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 47.2,
+			"y": 11.3,
+			"width": 12.7,
+			"height": 10.9,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 64.8,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 80.1,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 95.6,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 111.1,
+			"y": 11.3,
+			"width": 8.9,
+			"height": 3.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 129.6,
+			"y": 11.3,
+			"width": 14.9,
+			"height": 5.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 150.3,
+			"y": 11.3,
+			"width": 13.3,
+			"height": 5.4,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 168.4,
+			"y": 11.3,
+			"width": 13.3,
+			"height": 5.4,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 159.4,
+			"y": 22.1,
+			"width": 4.0,
+			"height": 4.0,
+			"source": "apple-mini-m2-pro-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -138,6 +138,7 @@ import SwiftUI
 				AboutView()
 					.windowStyle(roundsTopCorners: false)
 					.frame(width: 440, height: 520)
+					.environment(browser)
 			}
 			.windowResizability(.contentSize)
 			.restorationBehavior(.disabled)
@@ -147,6 +148,7 @@ import SwiftUI
 				MacSettingsView()
 					.windowStyle(roundsTopCorners: false)
 					.modelContainer(savedDevices)
+					.environment(browser)
 			}
 		#endif
 	}

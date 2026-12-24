@@ -1,0 +1,70 @@
+{
+	"$schema": "../../../../Schemas/event.schema.json",
+	"kind": "event",
+	"id": "event-1999-09-01",
+	"title": "Power Mac G4 and Cinema Display",
+	"name": {
+		"value": "Seybold San Francisco 1999",
+		"evidence": [
+			{
+				"source": "keynote",
+				"quote": "SEYBOLD"
+			}
+		]
+	},
+	"format": "keynote",
+	"date": {
+		"value": "1999-09-01",
+		"note": "It was 31 August 1999 in the US, which was already the next day in Australia.",
+		"evidence": [
+			{
+				"source": "keynote",
+				"quote": "August 31, 1999"
+			}
+		]
+	},
+	"summary": "Steve Jobs’s Seybold keynote introduced the Power Mac G4 and the 22-inch Cinema Display.",
+	"devices": [],
+	"systems": [],
+	"highlights": [
+		{
+			"title": "Power Mac G4",
+			"description": "A professional desktop with more than a billion floating-point operations per second.",
+			"symbol": "cpu",
+			"evidence": [
+				{
+					"source": "keynote",
+					"quote": "Apple® introduced the Power Mac™ G4"
+				}
+			]
+		},
+		{
+			"title": "Apple Cinema Display",
+			"description": "A 22-inch widescreen LCD, the largest yet brought to market.",
+			"symbol": "display",
+			"evidence": [
+				{
+					"source": "cinema-display",
+					"quote": "a spectacular 22-inch LCD flat panel that is the largest LCD display ever brought to market"
+				}
+			]
+		}
+	],
+	"watch": {
+		"youtubeUnofficial": "https://www.youtube.com/watch?v=1gWg_Go79jc"
+	},
+	"sources": {
+		"keynote": {
+			"title": "Power Mac G4 and Cinema Display—The Ultimate System for Publishing Professionals",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19991013052912/http://apple.com:80/pr/library/1999/aug/31wrapper.html",
+			"checked": "2026-12-24"
+		},
+		"cinema-display": {
+			"title": "Apple Introduces Cinema Display",
+			"publisher": "Apple (Internet Archive)",
+			"url": "https://web.archive.org/web/19991013032257/http://apple.com:80/pr/library/1999/aug/31cinemadisplay.html",
+			"checked": "2026-12-24"
+		}
+	}
+}

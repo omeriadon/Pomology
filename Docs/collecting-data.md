@@ -55,6 +55,10 @@ Only change files in `Assets/Data/Devices`, `Assets/Data/Parts`, `Assets/Data/Sy
 - `cutout` says what the display gives up at the top. iPhones: `Square Display` (Home button below the display, no cutout), `Notch` (iPhone X to 12), `Smaller Notch` (iPhone 13 and later notched phones), `Dynamic Island`, `Smaller Dynamic Island` (iPhone 18 Pro), `Side Dynamic Island` (iPhone Duo's outer display) and `Under Display` (iPhone Duo's inner display). iPads: `Home Button` or `No Home Button`. Macs: `None`, `Notch` or `Dynamic Island`.
 - `threeDTouch` is the pressure-sensitive display on iPhone 6s to iPhone XS. iPhone XR and every iPhone since use Haptic Touch, a long press, so they're `false`.
 
+### Pomology Score
+
+`pomologyScore` is worked out from the Geekbench scores, never collected or typed in. After adding or changing any Geekbench score, run `python3 Tools/unify_geekbench.py --write`. It fits every device together, so other devices' scores can move a little too. It needs the device's `chip`, and is marked `computed` instead of having evidence.
+
 ## Cameras, sensors and Mac hardware
 
 These fields are filled in from Apple's tech specs page first.
@@ -175,7 +179,7 @@ Each AirPods model is a device with `"category": "airpods"`, built from Apple's 
 - HomePods have no screens and no cameras. They have no cases, configurations or charging cases.
 - `chip` links to the S-series chip, such as `s10`. Apple often names the chip without its core counts, so a part with no specs is enough.
 - Audio is hardware: `woofer`, `tweeters`, `fullRangeDrivers`, `passiveRadiators`, `spatialAudio`, `roomSensing`, `stereoPair`, `multiroomAudio`, `surroundSound`, `soundRecognition` and `dolbyAtmos`. Use `0` for a count Apple lists none of, and leave out `woofer` on a speaker without one, such as the mini.
-- `temperatureSensor` is the temperature and humidity sensor. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
+- `temperatureSensor` and `humiditySensor` are separate, though Apple lists them on one line, so both can cite the same quote. `thread`, `wifi`, `bluetooth`, `microphones` and `ultraWidebandChip` work as on other devices.
 - `height` and `width` are the speaker's own. A round model gives one diameter, so use it for `depth` too and say so in `note`.
 - Apple gives the mini's release as "the week of", so use the Monday and say so in `note`.
 - Apple publishes no model numbers for HomePods. Take them from EveryMac, checked against The Apple Wiki.
@@ -258,7 +262,7 @@ The rules above apply to Apple Watches too. These are the differences.
 - Water and dust: `waterResistance` is the depth in Apple's rating under ISO 22810, such as 50 or 100. `dustResistant` is IP6X. `diveCertified` is EN 13319. `depthGaugeRange` is only for watches with a depth gauge, and left out on every other watch.
 - `gps` is `L1` or `L1 and L5` (Apple's precision dual-frequency GPS).
 - `buttons` lists the Digital Crown, side button and Action button. `ultraWidebandChip`, `satellite` and `crashDetection` work the same way as on iPhones.
-- Health & Sensors records the sensor, not the feature. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
+- Health & Sensors records the sensor, not the feature. `healthSensingSystem` is true only where Apple's tech specs list the sensors under that name. `heartSensorElectrical` is the hardware the ECG app uses. `bloodOxygenSensor` is true when the watch has the sensor, even where the feature is turned off in a region, so say that in `note` if Apple mentions it. Leave out features that watchOS and the chip decide, such as Vitals, Sleep Score, sleep apnoea and hypertension notifications, double tap and wrist flick.
 
 ## Bands
 
@@ -290,7 +294,7 @@ For a badge it doesn't know, it saves a picture of the badge in `.cache/bands` a
 In a part:
 
 - `chart` holds what the chart shows. Its shape is `Schemas/band.schema.json`. `null` means the chart doesn't say, so `carbonNeutral` and `hermesStoreOnly` are only ever `true` or `null`.
-- `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design.
+- `finishes` and `images` still hold the colours quoted from Apple's store. When the chart has a colour of the same name, its band's `storeFinish` names the finish, and the app shows the chart's version. Pride and Unity editions are never matched, because each year's is a new design, and nor is Sport Band's 2026 Clementine, a different shade from the chart's 2019 one.
 - A family that only the chart knows has `bandbreite` as its only source and no `specs`.
 
 ## Accessories
@@ -405,6 +409,7 @@ Each major version of each platform has one file in `Assets/Data/Systems/`, such
 - Use Apple Newsroom (`apple.com/au/newsroom`) for both dates. Versions from before iOS 13 and macOS 11 can use Wikipedia's version histories. `introduced` is the date in Australia, the same as the event that lists the system, so when the source gives the US date, use the event's date and say in the note what the US date was. `released` can keep the US date, with a note saying so.
 - `icon` names a copy in `Assets/Photos/Systems`, as `"asset": "Systems/ios-18"` for `Assets/Photos/Systems/ios-18.png`, with a dark version as `ios-18~dark.png` when there is one. Make it from Apple's icon at `https://developer.apple.com/assets/elements/icons/<name>/<name>-256x256_2x.png`. Prefer the numbered icon, and open it to check it. Apple's iOS 26 and iPadOS 26 files say the platform's name instead, so those two use AppleDB's numbered `ios26` and `ipados26`. iPadOS, macOS and watchOS 27 use iOS 27's, as Apple's developer pages do. For a version Apple has taken down, use AppleDB's copy at `https://img.appledb.dev/images@256/<name>/0.png`, such as `watchos9` or `Ventura`. Never use AppleDB's general logo in place of a version's own image.
 - Some versions have a dark icon too, at `https://img.appledb.dev/images@256/<name>/0_dark.png`. Save it beside the light one as `<id>~dark.png`, and set `"darkVariant": true` in `icon`, as `ios-27` does. The app puts every other icon on white. Where there's none, the icon looks the same in dark mode. macOS has had dark mode since 10.14, so every version from then on needs one. Where AppleDB has none, put that release's dark wallpaper inside the light icon's ring, cropped the same way, from `https://512pixels.net/projects/default-mac-wallpapers-in-5k/`.
+- `features` is optional: the main things the version added, most important first, up to 12. A high-level list, not every change. Each has a `title`, a one-line `description`, an SF `symbol` and `evidence`, the same as a past event's `highlights`.
 - Don't list devices. The app works them out from each device's `launchOS` and `latestOS`.
 
 **When a new version comes out, add its file and update `latestOS` on every device that gets it.** Otherwise the device disappears from the new version's supported list. Check each platform's devices against Apple's compatibility list, such as `https://support.apple.com/en-au/guide/iphone/iphe3fa5df43/ios`, and report any device where the list and the data disagree.
@@ -424,6 +429,7 @@ Each Apple announcement since September 2017 is one file in `Assets/Data/Events/
 - `icon` is a square crop of the event's Apple logo or emblem from its invitation artwork, shown in a circle where the event appears in lists. Put it at `Assets/Photos/Events/Icons/<event id>.<ext>` (512×512, never upscaled) and name it as `"icon": { "asset": "Events/Icons/<event id>" }`.
 - `highlights` are the few notable announcements that aren't a catalogue device or an operating system, such as Apple Intelligence or Apple Card, each with evidence and an SF Symbol.
 - Sources and quotes work as for devices, using Apple Newsroom. Check them with `python3 Tools/check_quotes.py <id>`.
+- `watch` links to Apple's own uploads of the presentation (`youtube`, `appleTV` and `podcasts`), with no evidence. Only when Apple published none of those, `youtubeUnofficial` can link to someone else's YouTube upload of the whole presentation, which the app labels as unofficial.
 
 ### Upcoming events
 

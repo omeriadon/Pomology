@@ -27,12 +27,86 @@
 	"icon": {
 		"asset": "Systems/ios-2"
 	},
+	"features": [
+		{
+			"title": "App Store",
+			"description": "A built-in store for browsing, buying and wirelessly downloading third-party apps directly on iPhone and iPod touch.",
+			"symbol": "square.grid.2x2",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "the App Store, a new application that lets users browse, search, purchase and wirelessly download third party applications directly onto their iPhone or iPod touch"
+				}
+			]
+		},
+		{
+			"title": "Native third-party apps",
+			"description": "The iPhone SDK opens Core OS, Core Services, Media and Cocoa Touch APIs so developers can build native apps.",
+			"symbol": "hammer",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "third party developers will be able to build native applications for the iPhone with a rich set of APIs, including programming interfaces for Core OS, Core Services, Media and Cocoa Touch technologies"
+				}
+			]
+		},
+		{
+			"title": "Microsoft Exchange ActiveSync",
+			"description": "Built-in corporate push email, contacts, calendars, global address lists and remote wipe for Exchange servers.",
+			"symbol": "tray.full",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "connect out-of-the-box to Microsoft Exchange Servers 2003 and 2007 for secure over-the-air push email, contacts, calendars and global address lists"
+				}
+			]
+		},
+		{
+			"title": "Enterprise VPN and Wi-Fi security",
+			"description": "Adds Cisco IPsec VPN encryption, certificate authentication and WPA2 Enterprise with 802.1X Wi-Fi support.",
+			"symbol": "lock.shield",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "supports Cisco IPsec VPN to ensure the highest level of IP-based encryption available for transmission of sensitive corporate data"
+				}
+			]
+		},
+		{
+			"title": "Enterprise configuration profiles",
+			"description": "Lets IT administrators package email, VPN, certificate and passcode settings for delivery by email or web link.",
+			"symbol": "gearshape.2",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "a configuration utility that allows IT administrators to easily and quickly set up many iPhones, including password policies, VPN setting, installing certificates, email server settings and more"
+				}
+			]
+		},
+		{
+			"title": "Mail bulk actions and attachments",
+			"description": "Adds mass deleting and moving of email messages alongside viewing PowerPoint, Word and Excel attachments.",
+			"symbol": "envelope.open",
+			"evidence": [
+				{
+					"source": "announcement",
+					"quote": "the ability to view PowerPoint attachments, in addition to Word and Excel, as well as the ability to mass delete and move email messages"
+				}
+			]
+		}
+	],
 	"sources": {
 		"ios-history": {
 			"title": "iOS version history",
 			"publisher": "Wikipedia",
 			"url": "https://en.wikipedia.org/wiki/IOS_version_history",
 			"checked": "2026-12-17"
+		},
+		"announcement": {
+			"title": "Apple Announces iPhone 2.0 Software Beta",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2008/03/06Apple-Announces-iPhone-2-0-Software-Beta/",
+			"checked": "2026-12-24"
 		}
 	}
 }
