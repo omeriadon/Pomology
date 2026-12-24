@@ -96,6 +96,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2022/09/apple-announces-the-next-generation-of-airpods-pro/",
 			"checked": "2026-12-23"
+		},
+		"52audio-pro2": {
+			"title": "拆解对比：苹果AirPods Pro 2和华为Freebuds Pro 2",
+			"publisher": "52audio",
+			"url": "https://www.52audio.com/archives/139395.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -495,11 +501,10 @@
 		},
 		"gyroscope": {
 			"value": true,
-			"note": "Head tracking for Spatial Audio needs one.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "any airpod that has spatial audio has that"
+					"source": "52audio-pro2",
+					"quote": "苹果AirPods Pro 2内部搭载的六轴陀螺仪传感器"
 				}
 			]
 		},
@@ -866,9 +871,35 @@
 		}
 	],
 	"layout": [
-		{ "part": "force-sensor", "face": "front", "x": 5.65, "y": 22.25, "width": 6.8, "source": "apple-identify", "estimated": true },
-		{ "part": "touch-control", "face": "front", "x": 5.65, "y": 22.25, "width": 6.8, "source": "apple-identify", "estimated": true },
-		{ "part": "status-light", "face": "front", "state": "case", "x": 30.3, "y": 22.6, "width": 0.8, "height": 0.8, "source": "apple-identify", "estimated": true }
+		{
+			"part": "force-sensor",
+			"face": "front",
+			"x": 5.65,
+			"y": 22.25,
+			"width": 6.8,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "touch-control",
+			"face": "front",
+			"x": 5.65,
+			"y": 22.25,
+			"width": 6.8,
+			"source": "apple-identify",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "front",
+			"state": "case",
+			"x": 30.3,
+			"y": 22.6,
+			"width": 0.8,
+			"height": 0.8,
+			"source": "apple-identify",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

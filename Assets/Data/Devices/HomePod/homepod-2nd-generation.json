@@ -70,6 +70,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/01/apple-introduces-the-new-homepod-with-breakthrough-sound-and-intelligence/",
 			"checked": "2026-12-23"
+		},
+		"apple-uwb": {
+			"title": "Ultra Wideband availability",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109512",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -244,11 +250,14 @@
 		},
 		"ultraWidebandChip": {
 			"value": "ultra-wideband-1",
-			"note": "Apple names an Ultra Wideband chip without saying which. Adon confirmed it's U1.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "U1 on the mini and the 2nd generation"
+					"source": "apple-uwb",
+					"quote": "These devices have the first-generation Ultra Wideband chip:"
+				},
+				{
+					"source": "apple-uwb",
+					"quote": "HomePod (2nd generation)"
 				}
 			]
 		},

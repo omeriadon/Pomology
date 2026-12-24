@@ -119,6 +119,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/06/imac-receives-major-update-featuring-more-powerful-graphics-faster-processors-thunderbolt-3-brighter-displays/",
 			"checked": "2026-12-23"
+		},
+		"macrumors-ar-coating": {
+			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
+			"checked": "2026-12-24"
+		},
+		"ifixit-battery": {
+			"title": "MacBook 12\" Retina (Early 2016-2017) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/products/macbook-12-retina-early-2016-2017-battery",
+			"checked": "2026-12-24"
+		},
+		"notebookcheck": {
+			"title": "Apple MacBook 12 (2017)",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-MacBook-12-2017.229680.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -310,11 +328,10 @@
 		},
 		"fanCooled": {
 			"value": false,
-			"note": "The 12-inch MacBook is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "notebookcheck",
+					"quote": "12 Months Warranty, fanless"
 				}
 			]
 		},
@@ -486,8 +503,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5474,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A1705"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "41.4 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "5474 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 41.4,
@@ -748,11 +778,14 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-coating",
+							"quote": "anti-reflective coating issues"
+						},
+						{
+							"source": "macrumors-ar-coating",
+							"quote": "MacBook (12-inch, Early 2017)"
 						}
 					]
 				},
@@ -1064,10 +1097,40 @@
 		}
 	],
 	"layout": [
-		{ "part": "usb-c-port", "face": "left", "y": 12.7, "height": 8.4, "source": "apple-macbook-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the 2015 model, which has the same enclosure and ports." },
-		{ "part": "headphone-jack", "face": "right", "y": 10.3, "height": 4, "source": "apple-macbook-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the 2015 model, which has the same enclosure and ports." },
-		{ "part": "microphone", "face": "right", "y": 23.3, "height": 1, "source": "apple-macbook-right-image", "estimated": true },
-		{ "part": "microphone", "face": "right", "y": 37.5, "height": 1, "source": "apple-macbook-right-image", "estimated": true }
+		{
+			"part": "usb-c-port",
+			"face": "left",
+			"y": 12.7,
+			"height": 8.4,
+			"source": "apple-macbook-left-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the 2015 model, which has the same enclosure and ports."
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 10.3,
+			"height": 4,
+			"source": "apple-macbook-right-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the 2015 model, which has the same enclosure and ports."
+		},
+		{
+			"part": "microphone",
+			"face": "right",
+			"y": 23.3,
+			"height": 1,
+			"source": "apple-macbook-right-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "right",
+			"y": 37.5,
+			"height": 1,
+			"source": "apple-macbook-right-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

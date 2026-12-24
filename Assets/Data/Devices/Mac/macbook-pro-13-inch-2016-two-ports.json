@@ -105,6 +105,24 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2016/10/apple-unveils-groundbreaking-new-macbook-pro/",
 			"checked": "2026-12-23"
+		},
+		"macrumors-ar-coating": {
+			"title": "Apple Extends Free Repairs of Anti-Reflective Coating on Select MacBook and MacBook Pro Models",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2017/11/17/apple-extends-free-staingate-repairs/",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown": {
+			"title": "MacBook Pro 13\" Function Keys Late 2016 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Pro+13-Inch+Function+Keys+Late+2016+Teardown/72415",
+			"checked": "2026-12-24"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Pro 13\" Retina (Function Keys, Late 2016-2017) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-eu/products/macbook-pro-13-retina-function-keys-late-2016-2017-battery",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -310,11 +328,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-teardown",
+					"quote": "taped to the bottom of the fan"
 				}
 			]
 		},
@@ -477,8 +494,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 4780,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A1713"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "54.5 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "4780 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 54.5,
@@ -738,11 +768,14 @@
 				},
 				"antireflective": {
 					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "macrumors-ar-coating",
+							"quote": "anti-reflective coating issues"
+						},
+						{
+							"source": "macrumors-ar-coating",
+							"quote": "MacBook Pro (13-inch, 2016)"
 						}
 					]
 				},
@@ -947,11 +980,53 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 103.4, "width": 286.47, "height": 179.04, "source": "apple-mbp13-2019-quick-start", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s drawing of the 2019 13-inch model, which has the same lid." },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 7.1, "width": 2.6, "height": 2.6, "source": "apple-mbp13-2019-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 22.6, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." },
-		{ "part": "thunderbolt-port", "face": "left", "y": 37.6, "height": 8.5, "source": "apple-mbp13-touch-bar-drawing", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 20.3, "height": 3, "source": "apple-mbp13-touch-bar-drawing", "estimated": true, "note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length." }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 103.4,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-mbp13-2019-quick-start",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s drawing of the 2019 13-inch model, which has the same lid."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 7.1,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mbp13-2019-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 22.6,
+			"height": 8.5,
+			"source": "apple-mbp13-touch-bar-drawing",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 37.6,
+			"height": 8.5,
+			"source": "apple-mbp13-touch-bar-drawing",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 20.3,
+			"height": 3,
+			"source": "apple-mbp13-touch-bar-drawing",
+			"estimated": true,
+			"note": "Measured from the hinge end of Apple's side drawing, at the scale of the 15-inch drawing's full length."
+		}
 	],
 	"finishes": [
 		{

@@ -415,18 +415,27 @@ final nonisolated class Catalogue: Sendable {
 	/// The ranges of devices a part works with, by product family. A family has more than one range if a release in the middle doesn't work.
 	func compatibleRanges(for part: Part) -> [CompatibleRange] {
 		let compatible = Set(devices(using: part).map(\.id))
+		// An iPad keyboard fits one screen size, so an iPad of another size released in between doesn't break a range.
+		let fitsOneSize = part.type == .keyboard
 		return DeviceCategory.allCases.flatMap { category in
 			let families = Dictionary(grouping: devicesByCategory[category.rawValue] ?? [], by: \.family)
 			return category.orderedFamilies(Set(families.keys)).flatMap { family -> [CompatibleRange] in
-				let releases = Dictionary(grouping: families[family] ?? []) { $0.released ?? "" }
+				let members = families[family] ?? []
+				let sizes = Set(members.filter { compatible.contains($0.id) }.compactMap { $0.screenNumber("screenSize") })
+				let releases = Dictionary(grouping: members) { $0.released ?? "" }
 					.sorted { $0.key < $1.key }
-					.map { $0.value.filter { compatible.contains($0.id) }.sorted { $0.name < $1.name } }
-				return releases.split(whereSeparator: \.isEmpty).compactMap { run -> CompatibleRange? in
-					guard let first = run.first.flatMap(CompatibleRange.Release.init) else { return nil }
+				let relevant = releases.enumerated().compactMap { index, release -> (index: Int, devices: [Device])? in
+					let working = release.value.filter { compatible.contains($0.id) }.sorted { $0.name < $1.name }
+					let isSameSize = release.value.contains { $0.screenNumber("screenSize").map(sizes.contains) == true }
+					return !fitsOneSize || !working.isEmpty || isSameSize ? (index, working) : nil
+				}
+				return relevant.split { $0.devices.isEmpty }.compactMap { run -> CompatibleRange? in
+					guard let first = run.first.flatMap({ CompatibleRange.Release($0.devices) }) else { return nil }
 					return CompatibleRange(
 						first: first,
-						last: run.count > 1 ? run.last.flatMap(CompatibleRange.Release.init) : nil,
-						includesNewest: run.endIndex == releases.endIndex
+						last: run.count > 1 ? run.last.flatMap { CompatibleRange.Release($0.devices) } : nil,
+						// Judged against every release in the family, including ones of other sizes.
+						includesNewest: run.last?.index == releases.count - 1
 					)
 				}
 			}
@@ -480,8 +489,21 @@ final nonisolated class Catalogue: Sendable {
 			!SpecVisibility.isAlwaysHidden($0)
 				&& ($0.scope == .device || $0.scope == .screen)
 				&& $0.key != "accessories"
+				// Scores can't be compared across Geekbench versions, so only 6, which covers old and new devices alike.
+				&& (!$0.key.hasPrefix("geekbench") || ["geekbenchSingleCore", "geekbenchMultiCore"].contains($0.key))
 				&& $0.applies(to: category.rawValue)
 		}
+	}
+
+	/// The columns the table can show: every spec at least one of these devices has.
+	func tableOptions(for category: DeviceCategory) -> [Property] {
+		let devices = devices.filter { $0.category == category.rawValue }
+		return columns(for: category).filter { isKnown($0, forAnyOf: devices) }
+	}
+
+	func isKnown(_ property: Property, forAnyOf devices: [Device]) -> Bool {
+		let id = Self.columnRowID(for: property)
+		return devices.contains { row(id, for: $0)?.isKnown == true }
 	}
 
 	/// The row a table column shows. Screen columns use the main screen.

@@ -10,9 +10,7 @@ struct SettingsView: View {
 			GeneralSettingsSection()
 
 			Section {
-				NavigationLink {
-					NotificationsSettingsView()
-				} label: {
+				NavigationLink(value: Route.settingsPage(.notifications)) {
 					SettingsLinkRow(
 						title: "Notifications",
 						symbol: "bell.fill",
@@ -22,9 +20,7 @@ struct SettingsView: View {
 
 				CatalogueDownloadsLink()
 
-				NavigationLink {
-					ListsSettingsView()
-				} label: {
+				NavigationLink(value: Route.settingsPage(.lists)) {
 					SettingsLinkRow(
 						title: "Lists",
 						symbol: "list.bullet",
@@ -48,6 +44,7 @@ struct SettingsView: View {
 		.formStyle(.grouped)
 		.toolbarTitleView("Settings")
 		.toolbarTitleDisplayMode(.inline)
+		.revealsRows(on: .general)
 		.task { await push.refreshAuthorizationStatus() }
 	}
 
@@ -89,7 +86,7 @@ private struct SettingsLinkRow: View {
 	}
 }
 
-private struct ListsSettingsView: View {
+struct ListsSettingsView: View {
 	var body: some View {
 		Form {
 			ListsSettingsSection()
@@ -99,6 +96,7 @@ private struct ListsSettingsView: View {
 		.scrollEdgeEffectStyle(.soft, for: .all)
 		.navigationTitle("Lists")
 		.toolbarTitleView("Lists")
+		.revealsRows(on: .lists)
 	}
 }
 
@@ -109,6 +107,7 @@ private struct ListsSettingsView: View {
 		var body: some View {
 			Section("Feel") {
 				SettingsToggle(String(localized: "Haptics"), isOn: $haptics)
+					.findable(.haptics)
 			}
 		}
 	}

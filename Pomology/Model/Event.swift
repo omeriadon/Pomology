@@ -14,7 +14,7 @@ nonisolated enum EventFormat: String, Codable, Hashable, Sendable {
 
 /// Something Apple has already announced, from `Data/Events/Past`.
 nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
-	/// A one-off announcement that isn't a device or an OS.
+	/// A one-off announcement that isn't a device or an OS, or one of a system's features.
 	struct Highlight: Decodable, Hashable, Sendable {
 		let title: String
 		let description: String
@@ -27,11 +27,13 @@ nonisolated struct PastEvent: Decodable, Hashable, Identifiable, Sendable {
 		let asset: String
 	}
 
-	/// Apple's own uploads of the presentation.
+	/// Apple's own uploads of the presentation, or someone else's when Apple published none.
 	struct WatchLinks: Decodable, Hashable, Sendable {
 		let youtube: URL?
 		let appleTV: URL?
 		let podcasts: URL?
+		/// Not Apple's upload, so always label it as unofficial.
+		var youtubeUnofficial: URL?
 	}
 
 	let id: String

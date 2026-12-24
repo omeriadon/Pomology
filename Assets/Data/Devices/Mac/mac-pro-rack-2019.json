@@ -18,12 +18,6 @@
 			"url": "https://support.apple.com/en-au/103265",
 			"checked": "2026-12-23"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -271,11 +265,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-announcement",
+					"quote": "Three fans move air through Mac Pro, keeping the system cool."
 				}
 			]
 		},
@@ -781,19 +774,138 @@
 		}
 	],
 	"layout": [
-		{ "part": "thunderbolt-port", "face": "front", "x": 91.7, "y": 209.4, "width": 8, "height": 3, "source": "apple-mac-pro-2019-rack-front", "estimated": true, "note": "Measured on Apple’s straight-on picture of the front of the 2019 rack Mac Pro, scaled by the published width." },
-		{ "part": "thunderbolt-port", "face": "front", "x": 114.7, "y": 209.4, "width": 8, "height": 3, "source": "apple-mac-pro-2019-rack-front", "estimated": true },
-		{ "part": "status-light", "face": "front", "x": 355.8, "y": 209.4, "width": 3, "height": 3, "source": "apple-mac-pro-2019-rack-front", "estimated": true },
-		{ "part": "power-button", "face": "front", "x": 378.8, "y": 209.4, "width": 18, "height": 6, "source": "apple-mac-pro-2019-rack-front", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 310.5, "y": 69.6, "width": 5, "height": 5, "source": "apple-mac-pro-2019-rack-back", "estimated": true, "note": "Measured on Apple’s straight-on picture of the back of the 2019 rack Mac Pro, scaled by the published height. Ports on add-in graphics modules are left out." },
-		{ "part": "thunderbolt-port", "face": "back", "x": 310.5, "y": 85.7, "width": 3, "height": 8, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 310.5, "y": 101.9, "width": 3, "height": 8, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 310.5, "y": 122.2, "width": 5, "height": 12, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 310.5, "y": 142.5, "width": 5, "height": 12, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 51.6, "y": 142.2, "width": 13, "height": 10, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 66.7, "y": 142.2, "width": 13, "height": 10, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "power-port", "face": "back", "x": 60.3, "y": 109.8, "width": 28, "height": 38, "source": "apple-mac-pro-2019-rack-back", "estimated": true },
-		{ "part": "status-light", "face": "back", "x": 59, "y": 73.1, "width": 3, "height": 3, "source": "apple-mac-pro-2019-rack-back", "estimated": true }
+		{
+			"part": "thunderbolt-port",
+			"face": "front",
+			"x": 91.7,
+			"y": 209.4,
+			"width": 8,
+			"height": 3,
+			"source": "apple-mac-pro-2019-rack-front",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the front of the 2019 rack Mac Pro, scaled by the published width."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "front",
+			"x": 114.7,
+			"y": 209.4,
+			"width": 8,
+			"height": 3,
+			"source": "apple-mac-pro-2019-rack-front",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "front",
+			"x": 355.8,
+			"y": 209.4,
+			"width": 3,
+			"height": 3,
+			"source": "apple-mac-pro-2019-rack-front",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "front",
+			"x": 378.8,
+			"y": 209.4,
+			"width": 18,
+			"height": 6,
+			"source": "apple-mac-pro-2019-rack-front",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 310.5,
+			"y": 69.6,
+			"width": 5,
+			"height": 5,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on picture of the back of the 2019 rack Mac Pro, scaled by the published height. Ports on add-in graphics modules are left out."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 310.5,
+			"y": 85.7,
+			"width": 3,
+			"height": 8,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 310.5,
+			"y": 101.9,
+			"width": 3,
+			"height": 8,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 310.5,
+			"y": 122.2,
+			"width": 5,
+			"height": 12,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 310.5,
+			"y": 142.5,
+			"width": 5,
+			"height": 12,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 51.6,
+			"y": 142.2,
+			"width": 13,
+			"height": 10,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 66.7,
+			"y": 142.2,
+			"width": 13,
+			"height": 10,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 60.3,
+			"y": 109.8,
+			"width": 28,
+			"height": 38,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "back",
+			"x": 59,
+			"y": 73.1,
+			"width": 3,
+			"height": 3,
+			"source": "apple-mac-pro-2019-rack-back",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

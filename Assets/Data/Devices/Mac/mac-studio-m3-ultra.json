@@ -67,12 +67,6 @@
 			"url": "https://www.macrumors.com/guide/2025-vs-2026-mac-studio/",
 			"checked": "2026-12-13"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"everymac-studio": {
 			"title": "All Mac Studio Model Numbers",
 			"publisher": "EveryMac",
@@ -126,6 +120,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/au/shop/refurbished/mac",
 			"checked": "2026-12-22"
+		},
+		"apple-thermal": {
+			"title": "Mac Studio power consumption and thermal output (BTU) information",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102027",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -322,11 +322,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -875,21 +874,157 @@
 		}
 	],
 	"layout": [
-		{ "part": "thunderbolt-port", "face": "front", "x": 33.49, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true, "note": "Same 197 mm × 197 mm × 95 mm enclosure and port arrangement as the M4 Max Mac Studio, whose Apple 3D model was measured. The Ultra's two front ports are Thunderbolt." },
-		{ "part": "thunderbolt-port", "face": "front", "x": 47.87, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "sd-card-slot", "face": "front", "x": 74.47, "y": 70.78, "width": 26, "height": 3, "source": "apple-3d-model", "estimated": true },
-		{ "part": "status-light", "face": "front", "x": 163.51, "y": 70.78, "width": 2, "height": 2, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 31.52, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 41.37, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 51.22, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 61.07, "y": 70.78, "width": 3.6, "height": 9.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 75.84, "y": 69.83, "width": 13.2, "height": 11.2, "source": "apple-3d-model", "estimated": true },
-		{ "part": "power-port", "face": "back", "x": 98.5, "y": 70.78, "width": 19.6, "height": 9.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 119.19, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 131.99, "y": 70.78, "width": 6, "height": 13.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 147.75, "y": 70.78, "width": 15, "height": 5.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 165.48, "y": 70.78, "width": 5, "height": 5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 178.28, "y": 70.78, "width": 9, "height": 9, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "thunderbolt-port",
+			"face": "front",
+			"x": 33.49,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true,
+			"note": "Same 197 mm × 197 mm × 95 mm enclosure and port arrangement as the M4 Max Mac Studio, whose Apple 3D model was measured. The Ultra's two front ports are Thunderbolt."
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "front",
+			"x": 47.87,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "front",
+			"x": 74.47,
+			"y": 70.78,
+			"width": 26,
+			"height": 3,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "status-light",
+			"face": "front",
+			"x": 163.51,
+			"y": 70.78,
+			"width": 2,
+			"height": 2,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 31.52,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 41.37,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 51.22,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 61.07,
+			"y": 70.78,
+			"width": 3.6,
+			"height": 9.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 75.84,
+			"y": 69.83,
+			"width": 13.2,
+			"height": 11.2,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 98.5,
+			"y": 70.78,
+			"width": 19.6,
+			"height": 9.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 119.19,
+			"y": 70.78,
+			"width": 6,
+			"height": 13.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 131.99,
+			"y": 70.78,
+			"width": 6,
+			"height": 13.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 147.75,
+			"y": 70.78,
+			"width": 15,
+			"height": 5.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 165.48,
+			"y": 70.78,
+			"width": 5,
+			"height": 5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 178.28,
+			"y": 70.78,
+			"width": 9,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

@@ -76,13 +76,11 @@ struct DeviceListChrome: ViewModifier {
 }
 
 struct CompareButtons: ToolbarContent {
-	@Environment(Browser.self) private var browser
 	let category: DeviceCategory
 
 	var body: some ToolbarContent {
 		ToolbarItemGroup(placement: .primaryAction) {
-			CompareAddMenu(category: category)
-				.disabled(!browser.canCompareMore(for: category))
+			SaveComparisonButton(category: category)
 			CompareOptionsMenu(category: category)
 		}
 	}

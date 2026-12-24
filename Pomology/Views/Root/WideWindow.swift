@@ -12,12 +12,12 @@ struct WideWindow: View {
 
 	private var destination: SidebarDestination { browser.sidebarSelection ?? .category(browser.category) }
 
-	/// Table and compare fill the window, beside the sidebar, without the list. So do Events, Beta Timelines and
-	/// the Glossary, which are pages of their own.
+	/// Table and compare fill the window, beside the sidebar, without the list. So do pages of their own, such as
+	/// Events, the Glossary and Settings.
 	private var fillsWindow: Bool {
 		switch destination {
 			case .category: mode != .list
-			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .search: true
+			case .events, .betas, .glossary, .leadership, .services, .wallpapers, .environments, .search, .settings, .about: true
 			default: false
 		}
 	}

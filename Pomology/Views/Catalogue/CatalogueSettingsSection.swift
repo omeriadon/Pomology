@@ -5,9 +5,7 @@ struct CatalogueDownloadsLink: View {
 	private var store: CatalogueStore { .shared }
 
 	var body: some View {
-		NavigationLink {
-			CatalogueDownloadsView()
-		} label: {
+		NavigationLink(value: Route.settingsPage(.downloads)) {
 			HStack(spacing: 12) {
 				Image(systemName: "square.and.arrow.down.fill")
 					.font(.body.weight(.semibold))

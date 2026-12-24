@@ -152,6 +152,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2019/09/apple-introduces-new-version-of-the-most-popular-ipad-starting-at-329/",
 			"checked": "2026-12-23"
+		},
+		"notebookcheck-ipad7": {
+			"title": "Apple iPad 7 (2019) Tablet Review",
+			"publisher": "Notebookcheck",
+			"url": "https://www.notebookcheck.net/Apple-iPad-7-2019-Tablet-Review-Small-changes-with-a-big-impact.436840.0.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -938,11 +944,10 @@
 				},
 				"wideColour": {
 					"value": "sRGB",
-					"note": "Wide colour (P3) arrived later in this line, so this iPad is sRGB.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "notebookcheck-ipad7",
+							"quote": "97.8% sRGB (Calman 2D)"
 						}
 					]
 				},
@@ -1184,14 +1189,76 @@
 		}
 	],
 	"layout": [
-		{ "part": "top-button", "face": "top", "x": 159.73, "width": 10, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "right", "y": 26.25, "height": 10, "source": "apple-drawing" },
-		{ "part": "volume-button", "face": "right", "y": 39.68, "height": 10, "source": "apple-drawing" },
-		{ "part": "home-button", "face": "front", "x": 87.05, "y": 240.54, "width": 10.6, "height": 10.6, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its centre. The diameter is iPad mini 4's." },
-		{ "part": "front-camera", "face": "front", "x": 87.04, "y": 11.07, "width": 2.45, "height": 2.45, "source": "apple-drawing" },
-		{ "part": "main-camera", "face": "back", "x": 14.37, "y": 11.66, "width": 6.1, "height": 6.1, "source": "apple-drawing", "estimated": true, "note": "Apple's drawing gives its centre and the space to leave around it, not the size of the lens." },
-		{ "part": "microphone", "face": "back", "x": 87.04, "y": 11.09, "width": 1, "height": 1, "source": "apple-drawing", "estimated": true },
-		{ "part": "port", "face": "bottom", "x": 87.05, "width": 9.05, "source": "apple-drawing", "estimated": true }
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 159.73,
+			"width": 10,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "right",
+			"y": 26.25,
+			"height": 10,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "volume-button",
+			"face": "right",
+			"y": 39.68,
+			"height": 10,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 87.05,
+			"y": 240.54,
+			"width": 10.6,
+			"height": 10.6,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its centre. The diameter is iPad mini 4's."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 87.04,
+			"y": 11.07,
+			"width": 2.45,
+			"height": 2.45,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "main-camera",
+			"face": "back",
+			"x": 14.37,
+			"y": 11.66,
+			"width": 6.1,
+			"height": 6.1,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's drawing gives its centre and the space to leave around it, not the size of the lens."
+		},
+		{
+			"part": "microphone",
+			"face": "back",
+			"x": 87.04,
+			"y": 11.09,
+			"width": 1,
+			"height": 1,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 87.05,
+			"width": 9.05,
+			"source": "apple-drawing",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

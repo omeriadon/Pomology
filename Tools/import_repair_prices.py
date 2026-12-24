@@ -23,7 +23,7 @@ PLANS = {"OOW": "outOfWarranty", "AC%2B": "appleCare"}
 # Beats aren't in the catalogue, so their page is left out.
 PAGES = {
 	"iphone": "iPhone", "ipad": "iPad", "watch": "Apple Watch", "airpods": "AirPods", "homepod": "HomePod",
-	"apple-tv": "Apple TV", "apple-vision-pro": "Apple Vision Pro", "apple-homeview": "Apple HomeView",
+	"apple-tv": "Apple TV", "ipod": "iPod", "apple-vision-pro": "Apple Vision Pro", "apple-homeview": "Apple HomeView",
 	"displays": "Apple Displays", "mac-laptops": "Mac Laptops", "mac-desktops": "Mac Desktops",
 }
 # Apple lists only AppleCare+ prices for these.

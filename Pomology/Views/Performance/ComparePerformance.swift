@@ -25,6 +25,7 @@ struct ComparePerformance: View {
 						.frame(maxWidth: .infinity, alignment: .leading)
 						.accessibilityElement(children: .contain)
 					}
+					if devices.count == 1 { CompareEmptyColumn() }
 				}
 			}
 			.padding(.horizontal, 12)

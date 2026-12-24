@@ -23,16 +23,93 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/06/apple-introduces-the-15-inch-macbook-air/",
 			"checked": "2026-12-23"
+		},
+		"weight": {
+			"title": "Teardown of brand new Apple 70W GaN USB-C power adapter (A2743)",
+			"publisher": "ChargerLAB",
+			"url": "https://chargerlab.com/teardown-of-brand-new-apple-70w-gan-usb-c-power-adapter-a2743",
+			"checked": "2026-12-24"
+		},
+		"macrumors-new-connector": {
+			"title": "Apple releases redesigned Mac chargers and 'World Travel Adapter Kit'",
+			"publisher": "MacRumors",
+			"url": "https://macrumors.com/2026/10/28/apple-new-world-travel-adapter-kit",
+			"checked": "2026-12-24"
+		},
+		"newsroom-air-15": {
+			"title": "Apple introduces the 15-inch MacBook Air",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2023/06/apple-introduces-the-15-inch-macbook-air/",
+			"checked": "2026-12-24"
+		},
+		"newsroom-air-15-us": {
+			"title": "Apple introduces the 15-inch MacBook Air",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2023/06/apple-introduces-the-15-inch-macbook-air/",
+			"checked": "2026-12-24"
 		}
 	},
 	"specs": {
-		"productReleased": {
-			"value": "2023-06-05",
-			"note": "From AppleDB only; Apple gives no date.",
+		"productAnnounced": {
+			"value": "2023-06-06",
 			"evidence": [
 				{
-					"source": "appledb",
-					"quote": "\"released\":\"2023-06-05\""
+					"source": "newsroom-air-15",
+					"quote": "06 June 2023"
+				},
+				{
+					"source": "newsroom-air-15",
+					"quote": "including the new 70W USB-C Power Adapter"
+				}
+			],
+			"us": {
+				"value": "2023-06-05",
+				"evidence": [
+					{
+						"source": "newsroom-air-15-us",
+						"quote": "June 5, 2023"
+					},
+					{
+						"source": "newsroom-air-15-us",
+						"quote": "including the new 70W USB-C Power Adapter"
+					}
+				]
+			}
+		},
+		"productReleased": {
+			"value": "2023-06-06",
+			"note": "Apple's Australian announcement lists it in the store that day. The US date is AppleDB's.",
+			"evidence": [
+				{
+					"source": "newsroom-air-15",
+					"quote": "06 June 2023"
+				},
+				{
+					"source": "newsroom-air-15",
+					"quote": "including the new 70W USB-C Power Adapter"
+				}
+			],
+			"us": {
+				"value": "2023-06-05",
+				"evidence": [
+					{
+						"source": "appledb",
+						"quote": "\"released\":\"2023-06-05\""
+					}
+				]
+			}
+		},
+		"productDiscontinued": {
+			"value": "2026-10-28",
+			"note": "The day updated versions with AC Connector 2 replaced it, in US time.",
+			"evidence": [
+				{
+					"source": "macrumors-new-connector",
+					"quote": "October 28, 2026"
+				},
+				{
+					"source": "macrumors-new-connector",
+					"quote": "Apple today began selling updated versions of its"
 				}
 			]
 		},
@@ -58,6 +135,16 @@
 					}
 				]
 			}
+		},
+		"productWeight": {
+			"value": 165,
+			"note": "Measured by ChargerLAB; Apple gives no weight.",
+			"evidence": [
+				{
+					"source": "weight",
+					"quote": "the weight is about 165g"
+				}
+			]
 		},
 		"productModelNumbers": {
 			"value": [

@@ -95,6 +95,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2010/07/27Apple-Updates-iMac-Line/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Differences between the Mid 2010 aluminium iMac models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/differences-between-imac-aluminum-mid-2010-models.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -269,11 +281,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -673,12 +684,12 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "The 21.5\" and 27\" models both have glossy 8-bit 16:9 LED-backlit TFT Active Matrix LCDs"
 						}
 					]
 				},
@@ -992,16 +1003,110 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 59.1, "y": 406.8, "width": 7, "height": 7, "source": "apple-imac-late-2009-guide", "estimated": true, "note": "Measured on the drawing of the back of the 27-inch iMac in Apple’s late 2009 guide, scaled by the published width. The SD card slot is on the side, which the drawing does not show." },
-		{ "part": "audio-port", "face": "back", "x": 71.7, "y": 406.8, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 84.9, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 97.1, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 109.4, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 121.6, "y": 406.8, "width": 6, "height": 13, "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 134.7, "y": 406.8, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 147.8, "y": 406.8, "width": 9, "height": 11, "label": "Mini DisplayPort", "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 163.6, "y": 406.8, "width": 16, "height": 12, "source": "apple-imac-late-2009-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 606.7, "y": 406.8, "width": 16, "height": 16, "source": "apple-imac-late-2009-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 59.1,
+			"y": 406.8,
+			"width": 7,
+			"height": 7,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true,
+			"note": "Measured on the drawing of the back of the 27-inch iMac in Apple’s late 2009 guide, scaled by the published width. The SD card slot is on the side, which the drawing does not show."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 71.7,
+			"y": 406.8,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 84.9,
+			"y": 406.8,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 97.1,
+			"y": 406.8,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 109.4,
+			"y": 406.8,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 121.6,
+			"y": 406.8,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 134.7,
+			"y": 406.8,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 147.8,
+			"y": 406.8,
+			"width": 9,
+			"height": 11,
+			"label": "Mini DisplayPort",
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 163.6,
+			"y": 406.8,
+			"width": 16,
+			"height": 12,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 606.7,
+			"y": 406.8,
+			"width": 16,
+			"height": 16,
+			"source": "apple-imac-late-2009-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

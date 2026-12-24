@@ -89,6 +89,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/04/28Apple-Updates-iMac/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "iMac Intel 24\" (Mid 2007-Early 2009) Hard Drive Fan",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/products/imac-intel-24-mid-2007-early-2009-hard-drive-fan",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Glossy displays of the aluminium iMac compared with the white iMac",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-core-2-duo-aluminum-glossy-screen-pros-cons.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -278,11 +290,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "iMac Intel 24\" (Mid 2007-Early 2009) Hard Drive Fan"
 				}
 			]
 		},
@@ -686,12 +697,16 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "the Aluminum models have displays with a \"glossy\" finish rather than a \"matte\" one"
+						},
+						{
+							"source": "everymac-glossy",
+							"quote": "the display can act very much like a mirror"
 						}
 					]
 				},
@@ -897,16 +912,111 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 53.1, "y": 411, "width": 7, "height": 7, "source": "apple-imac-2007-guide", "estimated": true, "note": "Order from Apple’s guide. Places along the back were taken from the 20-inch aluminium iMac’s back view in that guide, measured from the same edge, and the height was estimated from the 24-inch case’s size." },
-		{ "part": "audio-port", "face": "back", "x": 66.5, "y": 411, "width": 7, "height": 7, "label": "Audio in", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 79.2, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 91.2, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 103.1, "y": 411, "width": 6, "height": 13, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 116.1, "y": 411, "width": 8, "height": 12, "label": "FireWire 400", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 130.6, "y": 411, "width": 11, "height": 11, "label": "FireWire 800", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 148.2, "y": 411, "width": 16, "height": 12, "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "port", "face": "back", "x": 165.8, "y": 411, "width": 9, "height": 11, "label": "Mini-DVI", "source": "apple-imac-2007-guide", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 527.8, "y": 411, "width": 15, "height": 15, "source": "apple-imac-2007-guide", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 53.1,
+			"y": 411,
+			"width": 7,
+			"height": 7,
+			"source": "apple-imac-2007-guide",
+			"estimated": true,
+			"note": "Order from Apple’s guide. Places along the back were taken from the 20-inch aluminium iMac’s back view in that guide, measured from the same edge, and the height was estimated from the 24-inch case’s size."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 66.5,
+			"y": 411,
+			"width": 7,
+			"height": 7,
+			"label": "Audio in",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 79.2,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 91.2,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 103.1,
+			"y": 411,
+			"width": 6,
+			"height": 13,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 116.1,
+			"y": 411,
+			"width": 8,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 130.6,
+			"y": 411,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 148.2,
+			"y": 411,
+			"width": 16,
+			"height": 12,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 165.8,
+			"y": 411,
+			"width": 9,
+			"height": 11,
+			"label": "Mini-DVI",
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 527.8,
+			"y": 411,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-2007-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

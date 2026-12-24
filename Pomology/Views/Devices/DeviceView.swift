@@ -563,7 +563,7 @@ private extension View {
 
 /// Where the page is scrolled to. It changes with every frame of a scroll, so only the views that follow it read it,
 /// and the page's sections are never made again because of it.
-@MainActor @Observable private final class DevicePageScroll {
+@MainActor @Observable final class DevicePageScroll {
 	var section: String?
 	/// Where the white showcase ends, in `DeviceView.pageSpace`.
 	var whiteBottom: CGFloat = 400 { didSet { countRailOnWhite() } }
@@ -601,7 +601,7 @@ private struct DevicePageRail: View {
 	}
 }
 
-private struct DevicePageFinishes: View {
+struct DevicePageFinishes: View {
 	let scroll: DevicePageScroll
 	let isOpen: Bool
 	let finishes: [Finish]

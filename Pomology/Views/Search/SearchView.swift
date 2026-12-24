@@ -149,7 +149,7 @@ struct SearchView: View {
 				try? await Task.sleep(for: Self.debounceDelay)
 				guard !Task.isCancelled else { return }
 			}
-			for await snapshot in GlobalSearch.stream(query: query, in: currentCatalogue, limit: Self.limit) {
+			for await snapshot in GlobalSearch.stream(query: query, in: currentCatalogue, pages: AppPage.all(in: currentCatalogue), limit: Self.limit) {
 				guard !Task.isCancelled else { return }
 				withAnimation(.smooth(duration: 0.28)) {
 					results = snapshot

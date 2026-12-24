@@ -107,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/10/20Apple-Updates-MacBook-With-LED-Backlit-Display-Multi-Touch-Trackpad-Built-in-Seven-Hour-Battery/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -312,11 +318,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "The 13-inch MacBook has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -932,14 +938,77 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 165.2, "y": 109.8, "width": 286.47, "height": 179.04, "source": "apple-macbook-2009-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s front view." },
-		{ "part": "front-camera", "face": "front", "x": 165.2, "y": 10.7, "width": 2.6, "height": 2.6, "source": "apple-macbook-2009-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 20.4, "height": 13, "source": "apple-macbook-2009-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth." },
-		{ "part": "ethernet-port", "face": "left", "y": 38.8, "height": 13, "source": "apple-macbook-2009-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 54.5, "height": 8, "label": "Mini DisplayPort", "source": "apple-macbook-2009-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 70.5, "height": 13, "source": "apple-macbook-2009-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 89.3, "height": 13, "source": "apple-macbook-2009-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 108.2, "height": 4.5, "source": "apple-macbook-2009-side-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 165.2,
+			"y": 109.8,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-macbook-2009-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple’s front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 165.2,
+			"y": 10.7,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-macbook-2009-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 20.4,
+			"height": 13,
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 38.8,
+			"height": 13,
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 54.5,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 70.5,
+			"height": 13,
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 89.3,
+			"height": 13,
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 108.2,
+			"height": 4.5,
+			"source": "apple-macbook-2009-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

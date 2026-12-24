@@ -95,6 +95,18 @@
 			"publisher": "AppleDB",
 			"url": "https://api.appledb.dev/device/MacBookPro7,1.json",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"ifixit-mbp-batteries": {
+			"title": "MacBook Pro Batteries",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/Parts/MacBook_Pro/Batteries",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -274,11 +286,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -441,8 +453,13 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5800,
+			"evidence": [
+				{
+					"source": "ifixit-mbp-batteries",
+					"quote": "Replace a 5800 mAh battery compatible with MacBook Pro 13\" Unibody (Mid 2009 to Mid 2012). 63.5 Watt Hours (Wh), 10.95 V"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 63.5,
@@ -1029,16 +1046,94 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 162.5, "y": 108.32, "width": 286.47, "height": 179.04, "source": "apple-mbp13-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 162.5, "y": 10.3, "width": 2.6, "height": 2.6, "source": "apple-mbp13-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 19.7, "height": 12, "source": "apple-mbp13-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions." },
-		{ "part": "ethernet-port", "face": "left", "y": 36.7, "height": 12.5, "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 52.5, "height": 9.6, "label": "FireWire 800", "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 65.7, "height": 8, "label": "Mini DisplayPort", "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 80.8, "height": 12.6, "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 96.3, "height": 12.6, "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "left", "y": 119.4, "height": 26, "source": "apple-mbp13-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 139.3, "height": 4.5, "source": "apple-mbp13-side-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 162.5,
+			"y": 108.32,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-mbp13-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 162.5,
+			"y": 10.3,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mbp13-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 19.7,
+			"height": 12,
+			"source": "apple-mbp13-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 36.7,
+			"height": 12.5,
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 52.5,
+			"height": 9.6,
+			"label": "FireWire 800",
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 65.7,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 80.8,
+			"height": 12.6,
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 96.3,
+			"height": 12.6,
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "left",
+			"y": 119.4,
+			"height": 26,
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 139.3,
+			"height": 4.5,
+			"source": "apple-mbp13-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

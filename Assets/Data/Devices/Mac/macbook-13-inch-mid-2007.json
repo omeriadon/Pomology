@@ -99,6 +99,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2007/05/15Apple-Updates-Popular-MacBook/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -309,11 +315,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "The 13-inch MacBook has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -1032,14 +1038,74 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 15.7, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s view of the 2006 model, scaled by the published depth. This model has the same enclosure and row of ports." },
-		{ "part": "ethernet-port", "face": "left", "y": 33.0, "height": 12.5, "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 49.7, "height": 12, "label": "Mini-DVI", "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 66.2, "height": 12, "label": "FireWire 400", "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 83.2, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 100.6, "height": 13, "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 115.3, "height": 4.5, "label": "Audio in", "source": "apple-macbook-2006-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 128.0, "height": 4.5, "source": "apple-macbook-2006-side-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 15.7,
+			"height": 13,
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s view of the 2006 model, scaled by the published depth. This model has the same enclosure and row of ports."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 33.0,
+			"height": 12.5,
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 49.7,
+			"height": 12,
+			"label": "Mini-DVI",
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 66.2,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 83.2,
+			"height": 13,
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 100.6,
+			"height": 13,
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 115.3,
+			"height": 4.5,
+			"label": "Audio in",
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 128.0,
+			"height": 4.5,
+			"source": "apple-macbook-2006-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

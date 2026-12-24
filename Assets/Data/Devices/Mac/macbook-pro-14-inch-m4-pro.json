@@ -254,7 +254,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 14.9, 0.01, 13.44, 0.02, 11.94, 0.04, 10.39, 0.13, 8.78, 0.39, 7.14, 0.88, 5.54, 1.67, 4.05, 2.74, 2.74, 4.05, 1.67, 5.54, 0.88, 7.14, 0.39, 8.78, 0.13, 10.39, 0.04, 11.94, 0.02, 13.44, 0.01, 14.9, 0.0],
+			"value": [
+				0.0,
+				14.9,
+				0.01,
+				13.44,
+				0.02,
+				11.94,
+				0.04,
+				10.39,
+				0.13,
+				8.78,
+				0.39,
+				7.14,
+				0.88,
+				5.54,
+				1.67,
+				4.05,
+				2.74,
+				2.74,
+				4.05,
+				1.67,
+				5.54,
+				0.88,
+				7.14,
+				0.39,
+				8.78,
+				0.13,
+				10.39,
+				0.04,
+				11.94,
+				0.02,
+				13.44,
+				0.01,
+				14.9,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -830,11 +865,11 @@
 				},
 				"brightnessTypical": {
 					"value": 600,
-					"note": "Apple's pages only give the outdoor figure.",
+					"note": "Apple only publishes the 1,000-nit outdoor SDR figure; indoor SDR brightness is 600 nits.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "why would it be different to the 16 inch, its the same, and indoor sdr is 600 nits"
+							"source": "notebookcheck",
+							"quote": "In principle, its maximum SDR brightness is still just over 600 cd/m²."
 						}
 					]
 				},
@@ -1186,16 +1221,94 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 156.3, "y": 102.48, "width": 302.48, "height": 196.45, "radius": 3.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "notch", "face": "front", "x": 156.3, "y": 7.25, "width": 36.4, "height": 6, "radius": 1.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 156.3, "y": 5.85, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 28.76, "height": 17, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 46.45, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 61.05, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 73.66, "height": 4.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "hdmi-port", "face": "right", "y": 28.09, "height": 15, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 46.45, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 70.78, "height": 25, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 156.3,
+			"y": 102.48,
+			"width": 302.48,
+			"height": 196.45,
+			"radius": 3.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 156.3,
+			"y": 7.25,
+			"width": 36.4,
+			"height": 6,
+			"radius": 1.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 156.3,
+			"y": 5.85,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 28.76,
+			"height": 17,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 46.45,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 61.05,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 73.66,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "right",
+			"y": 28.09,
+			"height": 15,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 46.45,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 70.78,
+			"height": 25,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

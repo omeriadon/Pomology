@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// The device photo, which swaps to another finish when `finish` changes.
+/// A photo, which swaps to another finish when `finish` changes.
 ///
 /// Two photos trade places. The hidden one takes the new finish, then they cross over, so a swap never replaces a view.
-struct FinishPhoto: View {
+struct FinishPhoto<Photo: View>: View {
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@State private var photoA: Finish?
 	@State private var photoB: Finish?
 	@State private var showsA = true
-	let device: Device
 	let finish: Finish?
+	let photo: (Finish?) -> Photo
 
-	init(device: Device, finish: Finish?) {
-		self.device = device
+	init(finish: Finish?, @ViewBuilder photo: @escaping (Finish?) -> Photo) {
 		self.finish = finish
+		self.photo = photo
 		_photoA = State(initialValue: finish)
 		_photoB = State(initialValue: finish)
 	}
@@ -36,11 +36,17 @@ struct FinishPhoto: View {
 	}
 
 	private func layer(_ finish: Finish?, isVisible: Bool) -> some View {
-		DevicePhoto(device: device, finish: finish)
+		photo(finish)
 			.frame(maxWidth: .infinity, maxHeight: .infinity)
 			.scaleEffect(isVisible || reduceMotion ? 1 : 0.88)
 			.blur(radius: isVisible || reduceMotion ? 0 : 10)
 			.opacity(isVisible ? 1 : 0)
 			.accessibilityHidden(!isVisible)
+	}
+}
+
+extension FinishPhoto where Photo == DevicePhoto {
+	init(device: Device, finish: Finish?) {
+		self.init(finish: finish) { DevicePhoto(device: device, finish: $0) }
 	}
 }

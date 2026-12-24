@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -95,6 +89,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2010/06/15Apple-Unveils-All-New-Mac-mini/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "Mac Mini Mid 2010 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/Mac+Mini+Mid+2010+Fan+Replacement/3108",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -276,11 +276,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac mini has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "Intel Mac mini A1347 (Mid 2010) Fan"
 				}
 			]
 		},
@@ -740,19 +739,140 @@
 		}
 	],
 	"layout": [
-		{ "part": "power-button", "face": "back", "x": 9.8, "y": 11.8, "width": 6.7, "height": 6.7, "source": "apple-mini-2010-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width." },
-		{ "part": "power-port", "face": "back", "x": 27.4, "y": 11.8, "width": 14.9, "height": 8.4, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 45.7, "y": 11.8, "width": 11.2, "height": 10.1, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 62.0, "y": 11.8, "width": 7.0, "height": 10.1, "label": "FireWire 800", "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "hdmi-port", "face": "back", "x": 79.0, "y": 11.5, "width": 14.1, "height": 5.1, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 96.4, "y": 11.8, "width": 6.2, "height": 5.1, "label": "Mini DisplayPort", "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 109.7, "y": 11.8, "width": 5.3, "height": 13.2, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 120.3, "y": 11.8, "width": 5.3, "height": 13.2, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 130.8, "y": 11.8, "width": 5.3, "height": 13.2, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 141.1, "y": 11.8, "width": 5.3, "height": 13.2, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "back", "x": 163.3, "y": 11.8, "width": 25.3, "height": 3.1, "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 158.8, "y": 23.9, "width": 3.9, "height": 3.9, "label": "Audio line in", "source": "apple-mini-2010-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 170.6, "y": 23.9, "width": 3.9, "height": 3.9, "source": "apple-mini-2010-image", "estimated": true }
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 9.8,
+			"y": 11.8,
+			"width": 6.7,
+			"height": 6.7,
+			"source": "apple-mini-2010-image",
+			"estimated": true,
+			"note": "Measured on Apple's straight-on view of the back, scaled by the published width."
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 27.4,
+			"y": 11.8,
+			"width": 14.9,
+			"height": 8.4,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 45.7,
+			"y": 11.8,
+			"width": 11.2,
+			"height": 10.1,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 62.0,
+			"y": 11.8,
+			"width": 7.0,
+			"height": 10.1,
+			"label": "FireWire 800",
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "back",
+			"x": 79.0,
+			"y": 11.5,
+			"width": 14.1,
+			"height": 5.1,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 96.4,
+			"y": 11.8,
+			"width": 6.2,
+			"height": 5.1,
+			"label": "Mini DisplayPort",
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 109.7,
+			"y": 11.8,
+			"width": 5.3,
+			"height": 13.2,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 120.3,
+			"y": 11.8,
+			"width": 5.3,
+			"height": 13.2,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 130.8,
+			"y": 11.8,
+			"width": 5.3,
+			"height": 13.2,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 141.1,
+			"y": 11.8,
+			"width": 5.3,
+			"height": 13.2,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 163.3,
+			"y": 11.8,
+			"width": 25.3,
+			"height": 3.1,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 158.8,
+			"y": 23.9,
+			"width": 3.9,
+			"height": 3.9,
+			"label": "Audio line in",
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 170.6,
+			"y": 23.9,
+			"width": 3.9,
+			"height": 3.9,
+			"source": "apple-mini-2010-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

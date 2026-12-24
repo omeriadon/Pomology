@@ -80,6 +80,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2019/05/new-ipod-touch-delivers-even-greater-performance/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-touch7": {
+			"title": "iPod Touch 7th Generation",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Device/iPod_Touch_7th_Generation",
+			"checked": "2026-12-24"
+		},
+		"ul-touch7": {
+			"title": "Apple iPod Touch 7th Gen review",
+			"publisher": "UL Benchmarks",
+			"url": "https://benchmarks.ul.com/hardware/tablet/Apple+iPod+Touch+7th+Gen+review",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -354,8 +366,18 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No primary source found for the capacity."
+			"value": 1043,
+			"note": "iFixit and UL Benchmarks agree.",
+			"evidence": [
+				{
+					"source": "ifixit-touch7",
+					"quote": "Rated at 3.83 V, 3.99 Wh 1043 mAh"
+				},
+				{
+					"source": "ul-touch7",
+					"quote": "1043 mAh"
+				}
+			]
 		},
 		"headphoneJack": {
 			"value": true,

@@ -6,6 +6,18 @@
 	"name": "Kilim Single Tour",
 	"summary": "The sportiest Hermès band yet. Made from soft, waterproof molded rubber with an H motif, Kilim has a convenient deployment buckle that opens with a click.",
 	"sources": {
+		"apple-store": {
+			"title": "Apple Watch Bands",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/watch/bands/hermes",
+			"checked": "2026-12-24"
+		},
+		"apple-product-kilim": {
+			"title": "Apple Watch Hermès — 42-mm Bleu De Malte Kilim Single Tour",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/shop/product/MJMR4FE/A",
+			"checked": "2026-12-24"
+		},
 		"bandbreite": {
 			"title": "Bandbreite — Every Apple Watch Band",
 			"publisher": "Filip Chudzinski",
@@ -13,7 +25,66 @@
 			"checked": "2026-12-14"
 		}
 	},
-	"specs": {},
+	"specs": {
+		"bandCaseSizes": {
+			"value": [
+				42,
+				46
+			],
+			"note": "The case sizes Apple sells this band in.",
+			"evidence": [
+				{
+					"source": "apple-product-kilim",
+					"quote": "42-mm"
+				},
+				{
+					"source": "apple-product-kilim",
+					"quote": "46-mm"
+				}
+			]
+		},
+		"bandMaterial": {
+			"value": "Rubber",
+			"evidence": [
+				{
+					"source": "apple-product-kilim",
+					"quote": "Material: Rubber"
+				}
+			]
+		}
+	},
+	"finishes": [
+		{
+			"id": "bleu-de-malte",
+			"name": "Bleu De Malte",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Apple Watch Hermès Bleu De Malte Kilim Single Tour"
+				}
+			]
+		},
+		{
+			"id": "cuivre",
+			"name": "Cuivre",
+			"evidence": [
+				{
+					"source": "apple-store",
+					"quote": "Apple Watch Hermès Cuivre Kilim Single Tour"
+				}
+			]
+		}
+	],
+	"images": [
+		{
+			"finish": "Bleu De Malte",
+			"asset": "Devices/Watch/Bands/Kilim Single Tour/Bleu De Malte"
+		},
+		{
+			"finish": "Cuivre",
+			"asset": "Devices/Watch/Bands/Kilim Single Tour/Cuivre"
+		}
+	],
 	"chart": {
 		"source": "bandbreite",
 		"order": 26,

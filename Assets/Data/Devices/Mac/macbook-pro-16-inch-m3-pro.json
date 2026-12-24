@@ -123,6 +123,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Pro 16\" (Late 2023 A2991) Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/products/macbook-pro-16-late-2023-a2991-battery",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -222,7 +228,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 12.7, 0.02, 11.45, 0.04, 10.19, 0.12, 8.89, 0.3, 7.57, 0.63, 6.25, 1.14, 4.98, 1.85, 3.79, 2.74, 2.74, 3.79, 1.85, 4.98, 1.14, 6.25, 0.63, 7.57, 0.3, 8.89, 0.12, 10.19, 0.04, 11.45, 0.02, 12.7, 0.0],
+			"value": [
+				0.0,
+				12.7,
+				0.02,
+				11.45,
+				0.04,
+				10.19,
+				0.12,
+				8.89,
+				0.3,
+				7.57,
+				0.63,
+				6.25,
+				1.14,
+				4.98,
+				1.85,
+				3.79,
+				2.74,
+				2.74,
+				3.79,
+				1.85,
+				4.98,
+				1.14,
+				6.25,
+				0.63,
+				7.57,
+				0.3,
+				8.89,
+				0.12,
+				10.19,
+				0.04,
+				11.45,
+				0.02,
+				12.7,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-3d-model",
@@ -475,8 +516,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 8607,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A2976"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "99.6 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "8607 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 100,
@@ -1019,16 +1073,94 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 177.85, "y": 115.94, "width": 345.57, "height": 223.38, "radius": 3.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "notch", "face": "front", "x": 177.85, "y": 7.25, "width": 36.4, "height": 6, "radius": 1.4, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 177.85, "y": 5.85, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 32.25, "height": 17, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 52.1, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 68.48, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 82.62, "height": 4.5, "source": "apple-3d-model", "estimated": true },
-		{ "part": "hdmi-port", "face": "right", "y": 31.51, "height": 15, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 52.1, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "y": 79.39, "height": 25, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 177.85,
+			"y": 115.94,
+			"width": 345.57,
+			"height": 223.38,
+			"radius": 3.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "notch",
+			"face": "front",
+			"x": 177.85,
+			"y": 7.25,
+			"width": 36.4,
+			"height": 6,
+			"radius": 1.4,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 177.85,
+			"y": 5.85,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 32.25,
+			"height": 17,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 52.1,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 68.48,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 82.62,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "hdmi-port",
+			"face": "right",
+			"y": 31.51,
+			"height": 15,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 52.1,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"y": 79.39,
+			"height": 25,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

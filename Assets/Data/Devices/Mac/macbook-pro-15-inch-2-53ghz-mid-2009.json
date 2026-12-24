@@ -89,6 +89,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/06/08Apple-Updates-MacBook-Pro-Family-with-New-Models-Innovative-Built-in-Battery-for-Up-to-40-Percent-Longer-Battery-Life/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -301,11 +307,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -948,17 +954,104 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 182.0, "y": 120.95, "width": 331.7, "height": 207.31, "source": "apple-mbp15-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 182.0, "y": 9.1, "width": 2.6, "height": 2.6, "source": "apple-mbp15-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 19.6, "height": 12, "source": "apple-mbp15-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions." },
-		{ "part": "ethernet-port", "face": "left", "y": 37.1, "height": 12.5, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 52.2, "height": 9.6, "label": "FireWire 800", "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 65.0, "height": 8, "label": "Mini DisplayPort", "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 80.0, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 95.4, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "left", "y": 120.7, "height": 26, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 140.2, "height": 4.5, "label": "Audio line in", "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 152.7, "height": 4.5, "label": "Audio line out", "source": "apple-mbp15-side-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 182.0,
+			"y": 120.95,
+			"width": 331.7,
+			"height": 207.31,
+			"source": "apple-mbp15-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 182.0,
+			"y": 9.1,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mbp15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 19.6,
+			"height": 12,
+			"source": "apple-mbp15-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 37.1,
+			"height": 12.5,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 52.2,
+			"height": 9.6,
+			"label": "FireWire 800",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 65.0,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 80.0,
+			"height": 12.6,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 95.4,
+			"height": 12.6,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "left",
+			"y": 120.7,
+			"height": 26,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 140.2,
+			"height": 4.5,
+			"label": "Audio line in",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 152.7,
+			"height": 4.5,
+			"label": "Audio line out",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

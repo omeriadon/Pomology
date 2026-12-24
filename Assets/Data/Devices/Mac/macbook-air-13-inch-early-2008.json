@@ -83,6 +83,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -278,11 +284,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -870,10 +876,41 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 29.6, "height": 14, "source": "ifixit-air-teardown", "estimated": true, "note": "MagSafe and the port door were measured from the hinge edge on iFixit’s photo of the open case, scaled by the published depth." },
-		{ "part": "port", "face": "right", "y": 38, "height": 8, "label": "Micro-DVI", "source": "ifixit-air-teardown", "estimated": true, "note": "The three ports’ places inside the port door were estimated from iFixit’s photos." },
-		{ "part": "usb-a-port", "face": "right", "y": 52, "height": 13, "source": "ifixit-air-teardown", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 66, "height": 5, "source": "ifixit-air-teardown", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 29.6,
+			"height": 14,
+			"source": "ifixit-air-teardown",
+			"estimated": true,
+			"note": "MagSafe and the port door were measured from the hinge edge on iFixit’s photo of the open case, scaled by the published depth."
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 38,
+			"height": 8,
+			"label": "Micro-DVI",
+			"source": "ifixit-air-teardown",
+			"estimated": true,
+			"note": "The three ports’ places inside the port door were estimated from iFixit’s photos."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 52,
+			"height": 13,
+			"source": "ifixit-air-teardown",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 66,
+			"height": 5,
+			"source": "ifixit-air-teardown",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

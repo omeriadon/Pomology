@@ -113,6 +113,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2019/03/imac-gets-a-2x-performance-boost/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -291,11 +297,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every MacBook Pro, iMac, Mac mini and Mac Studio has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -1216,18 +1221,127 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 71.6, "y": 396.8, "width": 6, "height": 6, "source": "apple-imac-27-quick-start", "estimated": true, "note": "Measured on the drawing of the back in Apple’s guide for the 2019 27-inch iMac, scaled by the published width." },
-		{ "part": "sd-card-slot", "face": "back", "x": 95.0, "y": 396.8, "width": 26, "height": 3, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 118.4, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 131.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 144.0, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 156.5, "y": 396.8, "width": 5, "height": 13, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 168.3, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "back", "x": 178.7, "y": 396.8, "width": 3, "height": 9, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 193.4, "y": 396.8, "width": 12, "height": 11, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 600.2, "y": 396.8, "width": 15, "height": 15, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "display", "face": "front", "x": 325.0, "y": 194.6, "width": 595.6, "height": 334.8, "source": "apple-imac-27-quick-start", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 325.0, "y": 10.7, "width": 4, "height": 4, "source": "apple-imac-27-quick-start", "estimated": true }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 71.6,
+			"y": 396.8,
+			"width": 6,
+			"height": 6,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true,
+			"note": "Measured on the drawing of the back in Apple’s guide for the 2019 27-inch iMac, scaled by the published width."
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "back",
+			"x": 95.0,
+			"y": 396.8,
+			"width": 26,
+			"height": 3,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 118.4,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 131.0,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 144.0,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 156.5,
+			"y": 396.8,
+			"width": 5,
+			"height": 13,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 168.3,
+			"y": 396.8,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "back",
+			"x": 178.7,
+			"y": 396.8,
+			"width": 3,
+			"height": 9,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 193.4,
+			"y": 396.8,
+			"width": 12,
+			"height": 11,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 600.2,
+			"y": 396.8,
+			"width": 15,
+			"height": 15,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "display",
+			"face": "front",
+			"x": 325.0,
+			"y": 194.6,
+			"width": 595.6,
+			"height": 334.8,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 325.0,
+			"y": 10.7,
+			"width": 4,
+			"height": 4,
+			"source": "apple-imac-27-quick-start",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

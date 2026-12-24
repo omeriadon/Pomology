@@ -95,6 +95,18 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Review-Apple-MacBook-Pro-15-Late-2011-2-4-GHz-6770M-glare.66918.0.html",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"ifixit-battery": {
+			"title": "MacBook Pro 15\" Unibody (Early 2011-Mid 2012) Replacement Battery",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/en-au/products/macbook-pro-15-unibody-early-2011-mid-2012-replacement-battery",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -266,11 +278,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -433,8 +445,21 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 7080,
+			"evidence": [
+				{
+					"source": "ifixit-battery",
+					"quote": "A1382"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "77.5 Wh"
+				},
+				{
+					"source": "ifixit-battery",
+					"quote": "7080 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 77.5,
@@ -1026,17 +1051,103 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 182.0, "y": 120.95, "width": 331.7, "height": 207.31, "source": "apple-mbp15-front-image", "estimated": true, "note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view." },
-		{ "part": "front-camera", "face": "front", "x": 182.0, "y": 9.1, "width": 2.6, "height": 2.6, "source": "apple-mbp15-front-image", "estimated": true },
-		{ "part": "magsafe-port", "face": "left", "y": 19.6, "height": 12, "source": "apple-mbp15-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions." },
-		{ "part": "ethernet-port", "face": "left", "y": 37.1, "height": 12.5, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 52.2, "height": 9.6, "label": "FireWire 800", "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 65.0, "height": 8, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 80.0, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 95.4, "height": 12.6, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "sd-card-slot", "face": "left", "y": 120.7, "height": 26, "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 140.2, "height": 4.5, "label": "Audio line in", "source": "apple-mbp15-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 152.7, "height": 4.5, "label": "Audio line out", "source": "apple-mbp15-side-image", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 182.0,
+			"y": 120.95,
+			"width": 331.7,
+			"height": 207.31,
+			"source": "apple-mbp15-front-image",
+			"estimated": true,
+			"note": "Size from the screen size and resolution. Top edge and camera measured on Apple's front view."
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 182.0,
+			"y": 9.1,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-mbp15-front-image",
+			"estimated": true
+		},
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 19.6,
+			"height": 12,
+			"source": "apple-mbp15-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth. The image shows the Mid 2012 model, which has the same enclosure and port positions."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 37.1,
+			"height": 12.5,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 52.2,
+			"height": 9.6,
+			"label": "FireWire 800",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 65.0,
+			"height": 8,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 80.0,
+			"height": 12.6,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 95.4,
+			"height": 12.6,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "left",
+			"y": 120.7,
+			"height": 26,
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 140.2,
+			"height": 4.5,
+			"label": "Audio line in",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 152.7,
+			"height": 4.5,
+			"label": "Audio line out",
+			"source": "apple-mbp15-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

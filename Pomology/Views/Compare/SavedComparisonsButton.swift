@@ -4,31 +4,27 @@ import SwiftUI
 /// Opens the list of saved comparisons. Shows nothing until one is saved.
 struct SavedComparisonsButton: View {
 	@Query private var comparisons: [SavedComparison]
-	let sourceID: String
-	let namespace: Namespace.ID
-	var isProminent = false
-	let open: (CompareSheet) -> Void
+	@Namespace private var sheets
+	@State private var isShowing = false
+
+	private static let sourceID = "compare.saved"
 
 	var body: some View {
 		if !comparisons.isEmpty {
-			if isProminent {
-				button
-					.buttonStyle(.bordered)
-			} else {
-				button
-					.labelStyle(.iconOnly)
-					.buttonStyle(.plain)
-					.foregroundStyle(.secondary)
+			Button("Saved Comparisons", systemImage: "square.stack") {
+				isShowing = true
+			}
+			.buttonStyle(.bordered)
+			.compareSheetSource(Self.sourceID, in: sheets)
+			.accessibilityHint("Shows the comparisons you've saved")
+			.sheet(isPresented: $isShowing) {
+				NavigationStack {
+					SavedComparisonsSheet()
+				}
+				.presentationDetents([.fraction(0.6), .large])
+				.compareSheetZoom(from: Self.sourceID, in: sheets)
+				.hidesTabBar()
 			}
 		}
-	}
-
-	private var button: some View {
-		Button("Saved Comparisons", systemImage: "square.stack") {
-			open(.saved(source: sourceID))
-		}
-		.compareSheetSource(sourceID, in: namespace)
-		.accessibilityLabel("Saved Comparisons")
-		.accessibilityHint("Shows the comparisons you've saved")
 	}
 }

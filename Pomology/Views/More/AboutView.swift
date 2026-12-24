@@ -17,6 +17,7 @@ struct AboutView: View {
 					Text("\(Text(version).foregroundStyle(.secondary)) \(Text("(\(build))").foregroundStyle(.tertiary))")
 						.monospaced()
 				}
+				.findable(.version)
 				Link(destination: PushConfig.privacyPolicyURL) {
 					HStack {
 						Text("Privacy Policy")
@@ -26,6 +27,7 @@ struct AboutView: View {
 							.foregroundStyle(.tertiary)
 					}
 				}
+				.findable(.privacyPolicy)
 			}
 
 			Section {
@@ -44,7 +46,7 @@ struct AboutView: View {
 			}
 
 			Section("Sources") {
-				DisclosureGroup("All Cited Sources (\(Self.citedSources.count))", isExpanded: $showingAllSources) {
+				DisclosureGroup(isExpanded: $showingAllSources) {
 					ForEach(Self.citedSources) { source in
 						Link(destination: source.url) {
 							HStack {
@@ -56,6 +58,9 @@ struct AboutView: View {
 							}
 						}
 					}
+				} label: {
+					Text("All Cited Sources (\(Self.citedSources.count))")
+						.findable(.sources)
 				}
 			}
 
@@ -80,6 +85,9 @@ struct AboutView: View {
 			.padding(.top, 10)
 		}
 		.scrollEdgeEffectStyle(.soft, for: .all)
+		.revealsRows(on: nil) { row in
+			if row == .sources { showingAllSources = true }
+		}
 	}
 
 	private var build: String {

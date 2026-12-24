@@ -17,10 +17,13 @@ struct GeneralSettingsSection: View {
 					await CatalogueStore.shared.reloadForRegion()
 				}
 			}
+			.findable(.region)
 			Picker("Units", selection: $units) {
 				ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
 			}
+			.findable(.units)
 			SettingsToggle(String(localized: "Show Advanced Specs"), isOn: $specVisibilityMode.isAdvanced)
+				.findable(.advancedSpecs)
 		}
 	}
 }

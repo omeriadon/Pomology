@@ -119,6 +119,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
 			"checked": "2026-12-23"
+		},
+		"wiki-ipad-1": {
+			"title": "iPad (1st generation)",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IPad_(1st_generation)",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -408,11 +414,11 @@
 		},
 		"proRes": {
 			"value": false,
-			"note": "A later device in its line still doesn't have it, so this one doesn't either. Adon's rule: a feature carries to every later device in its line.",
+			"note": "This iPad has no camera.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-ipad-1",
+					"quote": "Unlike its successors, the first-generation iPad has no cameras."
 				}
 			]
 		},
@@ -421,8 +427,8 @@
 			"note": "This iPad has no camera.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "wiki-ipad-1",
+					"quote": "Unlike its successors, the first-generation iPad has no cameras."
 				}
 			]
 		},
@@ -838,11 +844,43 @@
 	],
 	"cameras": [],
 	"layout": [
-		{ "part": "top-button", "face": "top", "x": 165.15, "width": 10.1, "source": "apple-guidelines-2015" },
-		{ "part": "side-switch", "face": "right", "y": 29, "height": 6, "source": "apple-guidelines-2015" },
-		{ "part": "volume-button", "face": "right", "y": 47.65, "height": 20.1, "source": "apple-guidelines-2015" },
-		{ "part": "home-button", "face": "front", "x": 94.85, "y": 231.2, "width": 11.2, "height": 11.2, "source": "apple-guidelines-2015" },
-		{ "part": "port", "face": "bottom", "x": 94.85, "width": 22, "source": "apple-guidelines-2015" }
+		{
+			"part": "top-button",
+			"face": "top",
+			"x": 165.15,
+			"width": 10.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "side-switch",
+			"face": "right",
+			"y": 29,
+			"height": 6,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "volume-button",
+			"face": "right",
+			"y": 47.65,
+			"height": 20.1,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "home-button",
+			"face": "front",
+			"x": 94.85,
+			"y": 231.2,
+			"width": 11.2,
+			"height": 11.2,
+			"source": "apple-guidelines-2015"
+		},
+		{
+			"part": "port",
+			"face": "bottom",
+			"x": 94.85,
+			"width": 22,
+			"source": "apple-guidelines-2015"
+		}
 	],
 	"finishes": [
 		{

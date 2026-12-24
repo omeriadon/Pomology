@@ -26,53 +26,8 @@ private struct CompareLine: Identifiable {
 		return Set(rows.compactMap(\.self).filter(\.isKnown).map(\.identity)).count > 1
 	}
 
-	/// Which devices have the best value. Empty if it's a tie or there's no better.
-	var best: Set<Int> {
-		guard let better = property.better else { return [] }
-		let ranks = rows.enumerated().compactMap { index, row in row?.rank.map { (index, $0) } }
-		guard let low = ranks.map(\.1).min(), let high = ranks.map(\.1).max(), low != high else { return [] }
-		let target = better == .higher ? high : low
-		return Set(ranks.filter { $0.1 == target }.map(\.0))
-	}
-}
-
-struct CompareView: View {
-	@Environment(\.catalogue) private var catalogue
-	@Environment(Browser.self) private var browser
-	@Query private var comparisons: [SavedComparison]
-	@Namespace private var sheets
-	@State private var sheet: CompareSheet?
-	let category: DeviceCategory
-
-	var body: some View {
-		let devices = browser.comparedIDs(for: category).compactMap(catalogue.device)
-		Group {
-			if devices.count < 2 {
-				CompareEmptyView(category: category, devices: devices, namespace: sheets) { sheet = $0 }
-			} else {
-				// Lined up here, so typing in the search doesn't line them up again.
-				CompareContentView(
-					category: category,
-					devices: devices,
-					everything: lines(for: devices),
-					comparisons: comparisons,
-					namespace: sheets,
-					sheet: $sheet
-				)
-			}
-		}
-		.sheet(item: $sheet) { shown in
-			sheetContent(shown, devices: devices)
-				.hidesTabBar()
-		}
-		// ⌘S in the menu bar, for the same comparison as the save button.
-		.focusedSceneValue(\.saveComparison, devices.count >= 2 ? SaveComparisonCommand(
-			isSaved: comparisons.contains { $0.matches(devices.map(\.id), in: category) },
-			perform: { sheet = .save }
-		) : nil)
-	}
-
-	private func lines(for devices: [Device]) -> [CompareLine] {
+	/// Every spec any of the devices has, in the app's order.
+	static func lines(for devices: [Device], in catalogue: Catalogue) -> [CompareLine] {
 		var order: [String] = []
 		var samples: [String: SpecRow] = [:]
 		for device in devices {
@@ -92,49 +47,69 @@ struct CompareView: View {
 		}
 	}
 
-	@ViewBuilder private func sheetContent(_ shown: CompareSheet, devices: [Device]) -> some View {
-		switch shown {
-			case .save:
-				NavigationStack {
-					SaveComparisonSheet(category: category, devices: devices)
-				}
-				.presentationDetents([.fraction(0.5)])
-				.compareSheetZoom(from: shown.sourceID, in: sheets)
-			case .saved:
-				NavigationStack {
-					SavedComparisonsSheet()
-				}
-				.presentationDetents([.fraction(0.6), .large])
-				.compareSheetZoom(from: shown.sourceID, in: sheets)
+	/// Which devices have the best value. Empty if it's a tie or there's no better.
+	var best: Set<Int> {
+		guard let better = property.better else { return [] }
+		let ranks = rows.enumerated().compactMap { index, row in row?.rank.map { (index, $0) } }
+		guard let low = ranks.map(\.1).min(), let high = ranks.map(\.1).max(), low != high else { return [] }
+		let target = better == .higher ? high : low
+		return Set(ranks.filter { $0.1 == target }.map(\.0))
+	}
+}
+
+struct CompareView: View {
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	@Environment(\.catalogue) private var catalogue
+	@Environment(Browser.self) private var browser
+	@Query private var comparisons: [SavedComparison]
+	/// For ⌘S. The toolbar's save button opens its own.
+	@State private var isSaving = false
+	let category: DeviceCategory
+
+	var body: some View {
+		let devices = browser.comparedIDs(for: category).compactMap(catalogue.device)
+		ZStack {
+			if devices.isEmpty {
+				CompareEmptyView(category: category)
+					.transition(.blurOpacity)
+			} else {
+				// Lined up here, so typing in the search doesn't line them up again.
+				CompareContentView(
+					category: category,
+					devices: devices,
+					everything: CompareLine.lines(for: devices, in: catalogue),
+					comparisons: comparisons
+				)
+				.transition(.blurOpacity)
+			}
 		}
+		.animation(reduceMotion ? nil : .smooth(duration: 0.28), value: devices.map(\.id))
+		.sheet(isPresented: $isSaving) {
+			NavigationStack {
+				SaveComparisonSheet(category: category, devices: devices)
+			}
+			.presentationDetents([.fraction(0.5)])
+			.hidesTabBar()
+		}
+		// ⌘S in the menu bar, for the same comparison as the save button.
+		.focusedSceneValue(\.saveComparison, devices.count >= 2 ? SaveComparisonCommand(
+			isSaved: comparisons.contains { $0.matches(devices.map(\.id), in: category) },
+			perform: { isSaving = true }
+		) : nil)
 	}
 }
 
 private struct CompareEmptyView: View {
 	let category: DeviceCategory
-	let devices: [Device]
-	let namespace: Namespace.ID
-	let openSheet: (CompareSheet) -> Void
-
-	private var descriptionText: String {
-		devices.isEmpty
-			? "Choose two or three devices to see what's different."
-			: "Choose one more to compare with \(devices[0].name)."
-	}
 
 	var body: some View {
 		ContentUnavailableView {
 			Label("Compare Devices", systemImage: "square.split.2x1")
 		} description: {
-			Text(descriptionText)
+			Text("Choose two or three devices to see what's different.")
 		} actions: {
 			CompareAddMenu(category: category).buttonStyle(.borderedProminent)
-			SavedComparisonsButton(
-				sourceID: CompareSheet.savedEmptySourceID,
-				namespace: namespace,
-				isProminent: true,
-				open: openSheet
-			)
+			SavedComparisonsButton()
 		}
 	}
 }
@@ -162,14 +137,19 @@ private struct CompareContentView: View {
 	/// Every spec the devices have, lined up.
 	let everything: [CompareLine]
 	let comparisons: [SavedComparison]
-	let namespace: Namespace.ID
-	@Binding var sheet: CompareSheet?
 
 	var body: some View {
 		let data = preparedData()
 		ScrollView {
 			LazyVStack(alignment: .leading, spacing: 26, pinnedViews: .sectionHeaders) {
 				Section {
+					// With one device, the empty column in the header adds the second.
+					if devices.count > 1, devices.count < Browser.maximumCompared {
+						CompareAddMenu(category: category)
+							.buttonStyle(.bordered)
+							.frame(maxWidth: .infinity)
+							.transition(.blurOpacity)
+					}
 					if !data.hiddenList.isEmpty {
 						CompareHiddenSpecsMenu(properties: data.hiddenList) { keys in
 							show(keys, in: data.saved)
@@ -198,12 +178,7 @@ private struct CompareContentView: View {
 						}
 					}
 				} header: {
-					CompareDeviceHeader(
-						category: category,
-						devices: devices,
-						namespace: namespace,
-						onOpenSheet: { sheet = $0 }
-					)
+					CompareDeviceHeader(category: category, devices: devices)
 				}
 			}
 			.padding(.horizontal)
@@ -220,7 +195,7 @@ private struct CompareContentView: View {
 		let hiddenKeys = Set(saved.flatMap(\.hiddenSpecs))
 		let all = everything.filter { !hiddenKeys.contains($0.property.key) }
 		let hiddenList = hiddenProperties(in: everything, hiddenKeys: hiddenKeys)
-		let matching = differencesOnly ? all.filter(\.isDifferent) : all
+		let matching = differencesOnly && devices.count > 1 ? all.filter(\.isDifferent) : all
 		let visible = matching.filter { specVisibility.isVisible($0.property) }
 		let hiddenCount = all.filter {
 			$0.isDifferent && !specVisibility.isVisible($0.property)
@@ -335,69 +310,92 @@ private struct CompareHiddenSpecsMenu: View {
 }
 
 private struct CompareDeviceHeader: View {
-	@Environment(Browser.self) private var browser
 	let category: DeviceCategory
 	let devices: [Device]
-	let namespace: Namespace.ID
-	let onOpenSheet: (CompareSheet) -> Void
 
 	var body: some View {
 		HStack(alignment: .top, spacing: 12) {
 			ForEach(devices) { device in
-				VStack(alignment: .leading, spacing: 4) {
-					RouteLink(route: .device(device.id)) {
-						HStack(alignment: .firstTextBaseline, spacing: 4) {
-							Text(device.name).font(.headline).multilineTextAlignment(.leading)
-							Image(systemName: "chevron.right")
-								.font(.caption2.weight(.semibold))
-								.foregroundStyle(.tertiary)
-								.accessibilityHidden(true)
-						}
-					}
-					.buttonStyle(.plain)
-					Button("Remove", systemImage: "xmark.circle.fill") { browser.toggleCompared(device) }
-						.labelStyle(.iconOnly)
-						.buttonStyle(.plain)
-						.foregroundStyle(.secondary)
-						.accessibilityLabel("Remove \(device.name)")
-				}
-				.frame(maxWidth: .infinity, alignment: .leading)
+				CompareDeviceColumn(device: device)
+					.transition(.blurOpacity)
 			}
-			VStack(spacing: 10) {
-				SaveComparisonButton(
-					category: category,
-					deviceIDs: devices.map(\.id),
-					namespace: namespace,
-					open: onOpenSheet
-				)
-				SavedComparisonsButton(
-					sourceID: CompareSheet.savedHeaderSourceID,
-					namespace: namespace,
-					open: onOpenSheet
-				)
+			if devices.count == 1 {
+				CompareAddColumn(category: category)
+					.transition(.blurOpacity)
 			}
 		}
+		.fixedSize(horizontal: false, vertical: true)
 		.padding(12)
 		.glassEffect(in: .rect(cornerRadius: 18))
 		.padding(.top, 8)
 	}
 }
 
+private struct CompareDeviceColumn: View {
+	@Environment(Browser.self) private var browser
+	let device: Device
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 6) {
+			HStack(alignment: .top, spacing: 0) {
+				RouteLink(route: .device(device.id)) {
+					DeviceArt(device: device)
+						.frame(width: 44, height: 44)
+						.contentShape(.rect)
+				}
+				.accessibilityHidden(true)
+				Spacer(minLength: 0)
+				Button("Remove \(device.name)", systemImage: "xmark") { browser.toggleCompared(device) }
+					.labelStyle(.iconOnly)
+					.font(.caption.weight(.semibold))
+					.foregroundStyle(.secondary)
+					.frame(width: 32, height: 32, alignment: .topTrailing)
+					.contentShape(.rect)
+					.buttonStyle(.plain)
+			}
+			RouteLink(route: .device(device.id)) {
+				Text(device.name)
+					.font(.subheadline.weight(.semibold))
+					.multilineTextAlignment(.leading)
+					.contentShape(.rect)
+			}
+		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+	}
+}
+
+/// Holds the second device's place, so taking one away leaves the page as it was.
+private struct CompareAddColumn: View {
+	let category: DeviceCategory
+
+	var body: some View {
+		CompareAddMenu(category: category)
+			.font(.subheadline.weight(.semibold))
+			.frame(maxWidth: .infinity, maxHeight: .infinity)
+			.contentShape(.rect)
+			.buttonStyle(.plain)
+			.foregroundStyle(.secondary)
+			.background {
+				RoundedRectangle(cornerRadius: 10, style: .continuous)
+					.strokeBorder(.tertiary, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+			}
+	}
+}
+
 private struct CompareLineView: View {
 	@Environment(\.catalogue) private var catalogue
 	@Default(.units) private var units
-	@Default(.highlightsBetter) private var highlightsBetter
 	let line: CompareLine
 	let devices: [Device]
 
 	var body: some View {
 		let formatter = SpecFormatter(units: units, catalogue: catalogue)
-		let best = highlightsBetter ? line.best : []
+		let best = line.best
 		let pairs = Array(zip(devices, line.rows).enumerated())
 		VStack(alignment: .leading, spacing: 4) {
 			Text(line.label).font(.caption).foregroundStyle(.secondary)
 			HStack(alignment: .top, spacing: 12) {
-				ForEach(pairs, id: \.offset) { index, pair in
+				ForEach(pairs, id: \.element.0.id) { index, pair in
 					let isBest = best.contains(index)
 					let isKnown = pair.1?.isKnown == true
 					let accessibilityText = "\(pair.0.name), \(line.label): \(formatter.plain(pair.1))\(isBest ? ", better" : "")"
@@ -416,9 +414,19 @@ private struct CompareLineView: View {
 					.accessibilityElement(children: .ignore)
 					.accessibilityLabel(accessibilityText)
 				}
+				if devices.count == 1 { CompareEmptyColumn() }
 			}
 		}
 		.padding(.vertical, 2)
+	}
+}
+
+/// Keeps a lone device's values under its name, beside the empty column in the header.
+struct CompareEmptyColumn: View {
+	var body: some View {
+		Color.clear
+			.frame(maxWidth: .infinity, maxHeight: 0)
+			.accessibilityHidden(true)
 	}
 }
 
@@ -434,3 +442,48 @@ extension JSONValue: CustomStringConvertible {
 		}
 	}
 }
+
+#if DEBUG
+	private struct ComparePreview: View {
+		@Environment(\.catalogue) private var catalogue
+		@State private var browser = Browser()
+		let category: DeviceCategory
+		let ids: [String]
+
+		var body: some View {
+			let devices = ids.compactMap(catalogue.device)
+			NavigationStack {
+				CompareContentView(
+					category: category,
+					devices: devices,
+					everything: CompareLine.lines(for: devices, in: catalogue),
+					comparisons: []
+				)
+				.toolbarTitleView("Compare")
+				.toolbar { CompareButtons(category: category) }
+			}
+			.windowStyle()
+			.environment(browser)
+			.modelContainer(for: SavedComparison.self, inMemory: true)
+		}
+	}
+
+	#Preview("Phone, two", traits: .fixedLayout(width: 393, height: 852)) {
+		ComparePreview(category: .iphone, ids: ["iphone-18-pro", "iphone-air"]).preferredColorScheme(.light)
+	}
+
+	#Preview("Phone, one, dark", traits: .fixedLayout(width: 393, height: 852)) {
+		ComparePreview(category: .iphone, ids: ["iphone-18-pro"]).preferredColorScheme(.dark)
+	}
+
+	#Preview("Phone, three, dark", traits: .fixedLayout(width: 393, height: 852)) {
+		ComparePreview(
+			category: .mac,
+			ids: ["macbook-pro-16-inch-proled-xdr-m5-max", "macbook-air-13-inch-m5", "macbook-neo"]
+		).preferredColorScheme(.dark)
+	}
+
+	#Preview("Mac, two", traits: .fixedLayout(width: 1100, height: 800)) {
+		ComparePreview(category: .mac, ids: ["macbook-air-13-inch-m5", "macbook-neo"]).preferredColorScheme(.light)
+	}
+#endif

@@ -107,6 +107,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/10/20Apple-Unveils-New-iMac-With-21-5-and-27-inch-Displays/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "iMac power consumption and thermal output",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/109513",
+			"checked": "2026-12-24"
+		},
+		"everymac-glossy": {
+			"title": "Differences between the Late 2009 aluminium iMac models",
+			"publisher": "EveryMac",
+			"url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/differences-between-imac-aluminum-late-2009-models.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -289,11 +301,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Every iMac has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -693,12 +704,12 @@
 					]
 				},
 				"antireflective": {
-					"value": true,
-					"note": "Adon confirmed every MacBook and iMac has an antireflective coating.",
+					"value": false,
+					"note": "Glossy glass screen that reflects its surroundings. No coating against reflections is described.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "all macboos have antiref"
+							"source": "everymac-glossy",
+							"quote": "The 21.5\" and 27\" models both are intended for use with 16:9 high-definition video and have \"glossy\" TFT active-matrix LED-backlit LCD displays"
 						}
 					]
 				},
@@ -910,17 +921,121 @@
 		}
 	],
 	"layout": [
-		{ "part": "headphone-jack", "face": "back", "x": 57.6, "y": 348, "width": 6, "height": 6, "source": "commons-imac-21-5-2011-back", "estimated": true, "note": "Measured on a photo of the back, across the row of ports, scaled by the published width. The height is taken from the gap below the ports and the height of the body in photos, so it is less precise. The photo shows the mid 2011 model, which has the same body; this model has Mini DisplayPort where that one has Thunderbolt." },
-		{ "part": "audio-port", "face": "back", "x": 70.2, "y": 348, "width": 6, "height": 6, "label": "Audio in", "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 84.0, "y": 348, "width": 6, "height": 13, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 96.2, "y": 348, "width": 6, "height": 13, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 108.1, "y": 348, "width": 6, "height": 13, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 120.6, "y": 348, "width": 6, "height": 13, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "port", "face": "back", "x": 134.1, "y": 348, "width": 11, "height": 11, "label": "FireWire 800", "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "port", "face": "back", "x": 147.3, "y": 348, "width": 9, "height": 11, "label": "Mini DisplayPort", "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 163.3, "y": 348, "width": 16, "height": 12, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "power-button", "face": "back", "x": 490.2, "y": 348, "width": 15, "height": 15, "source": "commons-imac-21-5-2011-back", "estimated": true },
-		{ "part": "sd-card-slot", "face": "right", "x": 19, "y": 275, "width": 3, "height": 23, "source": "commons-imac-21-5-2011-right", "estimated": true, "note": "Measured on a photo of the right side, scaled by the height of the body. The photo shows the mid 2011 model, which has the same body." }
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 57.6,
+			"y": 348,
+			"width": 6,
+			"height": 6,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true,
+			"note": "Measured on a photo of the back, across the row of ports, scaled by the published width. The height is taken from the gap below the ports and the height of the body in photos, so it is less precise. The photo shows the mid 2011 model, which has the same body; this model has Mini DisplayPort where that one has Thunderbolt."
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 70.2,
+			"y": 348,
+			"width": 6,
+			"height": 6,
+			"label": "Audio in",
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 84.0,
+			"y": 348,
+			"width": 6,
+			"height": 13,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 96.2,
+			"y": 348,
+			"width": 6,
+			"height": 13,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 108.1,
+			"y": 348,
+			"width": 6,
+			"height": 13,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 120.6,
+			"y": 348,
+			"width": 6,
+			"height": 13,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 134.1,
+			"y": 348,
+			"width": 11,
+			"height": 11,
+			"label": "FireWire 800",
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 147.3,
+			"y": 348,
+			"width": 9,
+			"height": 11,
+			"label": "Mini DisplayPort",
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 163.3,
+			"y": 348,
+			"width": 16,
+			"height": 12,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 490.2,
+			"y": 348,
+			"width": 15,
+			"height": 15,
+			"source": "commons-imac-21-5-2011-back",
+			"estimated": true
+		},
+		{
+			"part": "sd-card-slot",
+			"face": "right",
+			"x": 19,
+			"y": 275,
+			"width": 3,
+			"height": 23,
+			"source": "commons-imac-21-5-2011-right",
+			"estimated": true,
+			"note": "Measured on a photo of the right side, scaled by the height of the body. The photo shows the mid 2011 model, which has the same body."
+		}
 	],
 	"finishes": [
 		{

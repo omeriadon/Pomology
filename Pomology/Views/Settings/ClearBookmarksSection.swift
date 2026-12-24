@@ -14,6 +14,7 @@ struct ClearBookmarksSection: View {
 						for device in saved where device.isBookmarked { device.isBookmarked = false }
 					}
 				}
+				.findable(.clearBookmarks)
 		}
 	}
 }

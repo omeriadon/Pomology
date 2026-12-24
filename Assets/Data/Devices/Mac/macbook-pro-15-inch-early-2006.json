@@ -83,6 +83,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2006/01/10Apple-Introduces-MacBook-Pro/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -285,11 +291,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "No MacBook Pro or iMac is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -987,15 +993,83 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 28.7, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true, "note": "Distances from the hinge measured on the drawings of both sides in Apple’s guide, scaled by the published depth, and may be out by a few millimetres." },
-		{ "part": "usb-a-port", "face": "left", "y": 49.4, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 65.3, "height": 5, "label": "Audio in", "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 78.8, "height": 5, "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "port", "face": "left", "y": 106.5, "height": 39, "label": "ExpressCard/34", "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "port", "face": "right", "y": 38.1, "height": 27.5, "label": "DVI", "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "ethernet-port", "face": "right", "y": 69.3, "height": 13.5, "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "port", "face": "right", "y": 90.4, "height": 12, "label": "FireWire 400", "source": "apple-mbp15-2006-guide", "estimated": true },
-		{ "part": "usb-a-port", "face": "right", "y": 111.8, "height": 14, "source": "apple-mbp15-2006-guide", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 28.7,
+			"height": 14,
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true,
+			"note": "Distances from the hinge measured on the drawings of both sides in Apple’s guide, scaled by the published depth, and may be out by a few millimetres."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 49.4,
+			"height": 14,
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 65.3,
+			"height": 5,
+			"label": "Audio in",
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 78.8,
+			"height": 5,
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 106.5,
+			"height": 39,
+			"label": "ExpressCard/34",
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 38.1,
+			"height": 27.5,
+			"label": "DVI",
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "right",
+			"y": 69.3,
+			"height": 13.5,
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "right",
+			"y": 90.4,
+			"height": 12,
+			"label": "FireWire 400",
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 111.8,
+			"height": 14,
+			"source": "apple-mbp15-2006-guide",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

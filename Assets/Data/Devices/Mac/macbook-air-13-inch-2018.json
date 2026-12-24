@@ -146,6 +146,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2018/10/all-new-macbook-air-takes-flight/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-teardown": {
+			"title": "MacBook Air 13\" Retina 2018 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+13-Inch+Retina+2018+Teardown/115201",
+			"checked": "2026-12-24"
+		},
+		"applefixpros-battery": {
+			"title": "Battery A1965 923-03022, 661-11676, 661-15395",
+			"publisher": "Apple Fix Pros",
+			"url": "https://www.applefixpros.com/product/battery-a1965/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -396,11 +408,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "MacBook Air (13-inch, M1) was the first in its line with it, so earlier ones don't have it. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-teardown",
+					"quote": "a small logic board, one lonely fan"
 				}
 			]
 		},
@@ -581,8 +592,17 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 4379,
+			"evidence": [
+				{
+					"source": "applefixpros-battery",
+					"quote": "A1932 2018/2019 – 13”"
+				},
+				{
+					"source": "applefixpros-battery",
+					"quote": "4379 mAh"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 50.3,
@@ -903,11 +923,10 @@
 				},
 				"wideColour": {
 					"value": "sRGB",
-					"note": "Wide colour (P3) arrived on MacBook Air with M1, so earlier models are sRGB.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "released on one device and ALL devices after"
+							"source": "wiki-mba-intel",
+							"quote": "Full sRGB display"
 						}
 					]
 				},
@@ -1112,11 +1131,50 @@
 		}
 	],
 	"layout": [
-		{ "part": "display", "face": "front", "x": 152.05, "y": 101.94, "width": 286.47, "height": 179.04, "source": "apple-3d-model", "estimated": true },
-		{ "part": "front-camera", "face": "front", "x": 152.05, "y": 6.21, "width": 2.6, "height": 2.6, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 21.24, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "left", "y": 36.32, "height": 9, "source": "apple-3d-model", "estimated": true },
-		{ "part": "headphone-jack", "face": "right", "y": 21.24, "height": 4.5, "source": "apple-3d-model", "estimated": true }
+		{
+			"part": "display",
+			"face": "front",
+			"x": 152.05,
+			"y": 101.94,
+			"width": 286.47,
+			"height": 179.04,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "front-camera",
+			"face": "front",
+			"x": 152.05,
+			"y": 6.21,
+			"width": 2.6,
+			"height": 2.6,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 21.24,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "left",
+			"y": 36.32,
+			"height": 9,
+			"source": "apple-3d-model",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "right",
+			"y": 21.24,
+			"height": 4.5,
+			"source": "apple-3d-model",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

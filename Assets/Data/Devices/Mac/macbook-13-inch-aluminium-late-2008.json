@@ -89,6 +89,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/10/14New-MacBook-Family-Redefines-Notebook-Design/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -302,11 +308,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "The 13-inch MacBook has a fan. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -1065,13 +1071,65 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 19.9, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth." },
-		{ "part": "ethernet-port", "face": "left", "y": 37.1, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 54.5, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "left", "y": 71.9, "height": 13, "source": "apple-macbook-aluminium-side-image", "estimated": true },
-		{ "part": "port", "face": "left", "y": 86.7, "height": 8, "label": "Mini DisplayPort", "source": "apple-macbook-aluminium-side-image", "estimated": true },
-		{ "part": "audio-port", "face": "left", "y": 102.7, "height": 4.5, "label": "Audio in", "source": "apple-macbook-aluminium-side-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 116.0, "height": 4.5, "source": "apple-macbook-aluminium-side-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 19.9,
+			"height": 13,
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple’s side view, scaled by the published depth."
+		},
+		{
+			"part": "ethernet-port",
+			"face": "left",
+			"y": 37.1,
+			"height": 13,
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 54.5,
+			"height": 13,
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 71.9,
+			"height": 13,
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "left",
+			"y": 86.7,
+			"height": 8,
+			"label": "Mini DisplayPort",
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "left",
+			"y": 102.7,
+			"height": 4.5,
+			"label": "Audio in",
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 116.0,
+			"height": 4.5,
+			"source": "apple-macbook-aluminium-side-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

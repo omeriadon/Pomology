@@ -12,6 +12,8 @@ struct DiagramArt {
 		var hidesBelow = false
 		/// An SF Symbol drawn to fill the path's bounds, in place of the path.
 		var symbol: String?
+		/// Lettering centred in the path's bounds, sized to their height, in place of the path.
+		var text: String?
 	}
 
 	/// A display to mark with its diagonal.
@@ -143,6 +145,10 @@ struct DiagramArt {
 		layers.append(Layer(path: Path(rect), fill: opacity, symbol: name))
 	}
 
+	mutating func text(_ string: String, in rect: CGRect, opacity: Double) {
+		layers.append(Layer(path: Path(rect), fill: opacity, text: string))
+	}
+
 	/// A button standing out from an edge. Real ones stick out by about half a millimetre, too little to see at this size, so they're drawn taller. Add it before the body it belongs to.
 	mutating func bump(_ edge: Edge, at position: Double, from centre: Double, half: Double, rise: CGFloat = 2.2) {
 		let middle = centre * scale, length = max(half * 2 * scale, 4), depth: CGFloat = 5
@@ -206,6 +212,14 @@ struct DiagramArtView: View {
 					var faded = context
 					faded.opacity = layer.fill
 					faded.draw(context.resolve(Image(systemName: symbol)), in: layer.path.boundingRect)
+					continue
+				}
+				if let text = layer.text {
+					let bounds = layer.path.boundingRect
+					context.draw(
+						Text(verbatim: text).font(.system(size: bounds.height, weight: .semibold)).foregroundStyle(.primary.opacity(layer.fill)),
+						at: CGPoint(x: bounds.midX, y: bounds.midY)
+					)
 					continue
 				}
 				if layer.hidesBelow {

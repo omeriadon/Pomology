@@ -24,3 +24,20 @@ struct EventHighlight: View {
 		.accessibilityElement(children: .combine)
 	}
 }
+
+/// Highlights with dividers between them. Holding one offers its source.
+struct EventHighlightList: View {
+	let highlights: [PastEvent.Highlight]
+	let sources: [String: Source]
+
+	var body: some View {
+		VStack(alignment: .leading, spacing: 0) {
+			ForEach(Array(highlights.enumerated()), id: \.element) { index, highlight in
+				if index > 0 { Divider() }
+				EventHighlight(symbol: highlight.symbol, title: highlight.title, detail: highlight.description)
+					.padding(.vertical, 10)
+					.contextMenu { SourceLink(source: highlight.evidence.first.flatMap { sources[$0.source] }) }
+			}
+		}
+	}
+}

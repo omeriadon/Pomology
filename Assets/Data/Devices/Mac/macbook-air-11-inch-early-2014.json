@@ -107,6 +107,18 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2014/04/29Apple-Updates-MacBook-Air/",
 			"checked": "2026-12-23"
+		},
+		"apple-newsroom-macbook-2015": {
+			"title": "Apple Unveils All-New MacBook",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2015/03/09Apple-Unveils-All-New-MacBook.html",
+			"checked": "2026-12-24"
+		},
+		"ifixit-teardown-2015": {
+			"title": "MacBook Air 11\" Early 2015 Teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Teardown/MacBook+Air+11-Inch+Early+2015+Teardown/38268",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -292,11 +304,11 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless. Adon's rule: a feature carries to every later device in its line.",
+			"note": "Announced before Apple's first fanless Mac notebook (the 12-inch MacBook in March 2015).",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-newsroom-macbook-2015",
+					"quote": "the first fanless Mac notebook"
 				}
 			]
 		},
@@ -468,8 +480,13 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": null,
-			"note": "No teardown, filing or review found that gives the rated mAh."
+			"value": 5100,
+			"evidence": [
+				{
+					"source": "ifixit-teardown-2015",
+					"quote": "While the 7.6 V, 5100 mAh (38.75 Whr) battery matches last year's model spec for spec"
+				}
+			]
 		},
 		"batteryEnergy": {
 			"value": 38.0,
@@ -923,13 +940,64 @@
 		}
 	],
 	"layout": [
-		{ "part": "magsafe-port", "face": "left", "y": 20.9, "height": 16, "source": "apple-air-left-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "usb-a-port", "face": "left", "y": 40.3, "height": 12.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "left", "y": 57.1, "height": 4.5, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 75.6, "height": 1, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "microphone", "face": "left", "y": 94.1, "height": 1, "source": "apple-air-left-image", "estimated": true },
-		{ "part": "thunderbolt-port", "face": "right", "y": 17.1, "height": 8, "source": "apple-air-right-image", "estimated": true, "note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth." },
-		{ "part": "usb-a-port", "face": "right", "y": 32.6, "height": 12.5, "source": "apple-air-right-image", "estimated": true }
+		{
+			"part": "magsafe-port",
+			"face": "left",
+			"y": 20.9,
+			"height": 16,
+			"source": "apple-air-left-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "left",
+			"y": 40.3,
+			"height": 12.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "left",
+			"y": 57.1,
+			"height": 4.5,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 75.6,
+			"height": 1,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "microphone",
+			"face": "left",
+			"y": 94.1,
+			"height": 1,
+			"source": "apple-air-left-image",
+			"estimated": true
+		},
+		{
+			"part": "thunderbolt-port",
+			"face": "right",
+			"y": 17.1,
+			"height": 8,
+			"source": "apple-air-right-image",
+			"estimated": true,
+			"note": "Positions along the side were measured from the hinge end of Apple's side view, scaled by the published depth."
+		},
+		{
+			"part": "usb-a-port",
+			"face": "right",
+			"y": 32.6,
+			"height": 12.5,
+			"source": "apple-air-right-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

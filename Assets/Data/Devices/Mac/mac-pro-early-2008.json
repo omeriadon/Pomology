@@ -20,12 +20,6 @@
 			"url": "https://browser.geekbench.com/v7/cpu/323784",
 			"checked": "2026-12-21"
 		},
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-n1": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -103,6 +97,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2008/01/08Apple-Introduces-New-Mac-Pro/",
 			"checked": "2026-12-23"
+		},
+		"apple-thermal": {
+			"title": "Mac Pro power consumption and thermal output (BTU/h) information",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102839",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -284,11 +284,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac Pro has a fan.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "apple-thermal",
+					"quote": "Increased ambient temperatures require faster fan speeds which increases power consumption."
 				}
 			]
 		},
@@ -851,26 +850,217 @@
 		}
 	],
 	"layout": [
-		{ "part": "status-light", "face": "front", "x": 30.3, "y": 293.7, "width": 2, "height": 2, "source": "apple-mac-pro-2008-image", "estimated": true, "note": "Measured on Apple’s straight-on view of the early 2008 model’s front and back, scaled by the published width, with heights taken up from the bottom of the case." },
-		{ "part": "power-button", "face": "front", "x": 30.3, "y": 305.8, "width": 12.9, "height": 12.9, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "front", "x": 30.3, "y": 324.8, "width": 5, "height": 5, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "front", "x": 30.3, "y": 340.7, "width": 12, "height": 6, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "front", "x": 30.3, "y": 352.4, "width": 12, "height": 6, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "front", "x": 30.3, "y": 368.1, "width": 11.4, "height": 6.8, "label": "FireWire 400", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "front", "x": 30.3, "y": 381.4, "width": 11.4, "height": 8.6, "label": "FireWire 800", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 107.9, "y": 286.4, "width": 23.6, "height": 7.6, "label": "DVI", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 153.5, "y": 286.4, "width": 23.6, "height": 7.6, "label": "DVI", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 156.9, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 169.0, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 181.1, "y": 327.9, "width": 6.8, "height": 13.6, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 158.9, "y": 352.1, "width": 7.5, "height": 12.8, "label": "FireWire 400", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 179.0, "y": 352.1, "width": 8.8, "height": 11.8, "label": "FireWire 800", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 158.9, "y": 374.3, "width": 10.9, "height": 10.9, "label": "Optical digital audio in", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 179.0, "y": 374.3, "width": 10.9, "height": 10.9, "label": "Optical digital audio out", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 158.9, "y": 395.6, "width": 5, "height": 5, "label": "Audio in", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 179.0, "y": 395.6, "width": 5, "height": 5, "label": "Audio out", "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 160.4, "y": 417.8, "width": 12, "height": 9.8, "source": "apple-mac-pro-2008-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 176.3, "y": 417.8, "width": 12, "height": 9.8, "source": "apple-mac-pro-2008-image", "estimated": true }
+		{
+			"part": "status-light",
+			"face": "front",
+			"x": 30.3,
+			"y": 293.7,
+			"width": 2,
+			"height": 2,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true,
+			"note": "Measured on Apple’s straight-on view of the early 2008 model’s front and back, scaled by the published width, with heights taken up from the bottom of the case."
+		},
+		{
+			"part": "power-button",
+			"face": "front",
+			"x": 30.3,
+			"y": 305.8,
+			"width": 12.9,
+			"height": 12.9,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "front",
+			"x": 30.3,
+			"y": 324.8,
+			"width": 5,
+			"height": 5,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "front",
+			"x": 30.3,
+			"y": 340.7,
+			"width": 12,
+			"height": 6,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "front",
+			"x": 30.3,
+			"y": 352.4,
+			"width": 12,
+			"height": 6,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "front",
+			"x": 30.3,
+			"y": 368.1,
+			"width": 11.4,
+			"height": 6.8,
+			"label": "FireWire 400",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "front",
+			"x": 30.3,
+			"y": 381.4,
+			"width": 11.4,
+			"height": 8.6,
+			"label": "FireWire 800",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 107.9,
+			"y": 286.4,
+			"width": 23.6,
+			"height": 7.6,
+			"label": "DVI",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 153.5,
+			"y": 286.4,
+			"width": 23.6,
+			"height": 7.6,
+			"label": "DVI",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 156.9,
+			"y": 327.9,
+			"width": 6.8,
+			"height": 13.6,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 169.0,
+			"y": 327.9,
+			"width": 6.8,
+			"height": 13.6,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 181.1,
+			"y": 327.9,
+			"width": 6.8,
+			"height": 13.6,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 158.9,
+			"y": 352.1,
+			"width": 7.5,
+			"height": 12.8,
+			"label": "FireWire 400",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 179.0,
+			"y": 352.1,
+			"width": 8.8,
+			"height": 11.8,
+			"label": "FireWire 800",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 158.9,
+			"y": 374.3,
+			"width": 10.9,
+			"height": 10.9,
+			"label": "Optical digital audio in",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 179.0,
+			"y": 374.3,
+			"width": 10.9,
+			"height": 10.9,
+			"label": "Optical digital audio out",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 158.9,
+			"y": 395.6,
+			"width": 5,
+			"height": 5,
+			"label": "Audio in",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 179.0,
+			"y": 395.6,
+			"width": 5,
+			"height": 5,
+			"label": "Audio out",
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 160.4,
+			"y": 417.8,
+			"width": 12,
+			"height": 9.8,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 176.3,
+			"y": 417.8,
+			"width": 12,
+			"height": 9.8,
+			"source": "apple-mac-pro-2008-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

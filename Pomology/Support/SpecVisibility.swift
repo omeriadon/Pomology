@@ -1,7 +1,7 @@
 import Defaults
 import SwiftUI
 
-/// Which set of specs appears across device pages, tables and comparisons.
+/// Which set of specs appears across device pages and comparisons. The table has its own columns.
 nonisolated enum SpecVisibilityMode: String, Defaults.Serializable, Sendable {
 	case simple, advanced
 

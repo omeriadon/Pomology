@@ -35,6 +35,13 @@ struct SystemView: View {
 					WallpapersButton(wallpapers: wallpapers)
 				}
 
+				if let features = system.features, !features.isEmpty {
+					SystemSection(title: "Features") {
+						EventHighlightList(highlights: features, sources: system.sources)
+							.eventCard()
+					}
+				}
+
 				if !equivalents.isEmpty {
 					SystemSection(title: "Equivalents") {
 						SystemEquivalentsGrid(equivalents: equivalents)
@@ -199,3 +206,41 @@ private struct SystemBetasList: View {
 		}
 	}
 }
+
+#if DEBUG
+	/// Sample values, decoded so the preview doesn't depend on what's downloaded.
+	private struct SystemFeaturesPreview: View {
+		var body: some View {
+			if let system = try? JSONDecoder().decode(OperatingSystem.self, from: Data(Self.sample.utf8)) {
+				NavigationStack { SystemView(system: system) }
+					.environment(Browser())
+			} else {
+				Text("The sample didn't decode.")
+			}
+		}
+
+		private static let sample = """
+		{"id": "ios-18", "platform": "iOS", "version": 18, "introduced": {"value": "2024-06-11"}, "released": {"value": "2024-09-17"}, "icon": {"asset": "Systems/ios-18"}, "sources": {}, "features": [
+		{"title": "Home Screen customisation", "description": "Put icons and widgets anywhere, and tint them.", "symbol": "apps.iphone", "evidence": []},
+		{"title": "Control Centre", "description": "Several pages of controls that can be rearranged and resized, including ones from other apps.", "symbol": "switch.2", "evidence": []},
+		{"title": "Passwords", "description": "A separate app for passwords, passkeys and verification codes.", "symbol": "key.fill", "evidence": []}
+		]}
+		"""
+	}
+
+	#Preview("Phone", traits: .fixedLayout(width: 393, height: 1100)) {
+		SystemFeaturesPreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Phone, dark", traits: .fixedLayout(width: 393, height: 1100)) {
+		SystemFeaturesPreview().preferredColorScheme(.dark)
+	}
+
+	#Preview("Mac", traits: .fixedLayout(width: 1100, height: 900)) {
+		SystemFeaturesPreview().preferredColorScheme(.light)
+	}
+
+	#Preview("Mac, dark", traits: .fixedLayout(width: 1100, height: 900)) {
+		SystemFeaturesPreview().preferredColorScheme(.dark)
+	}
+#endif

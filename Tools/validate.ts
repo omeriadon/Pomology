@@ -194,6 +194,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		// Operating systems have no specs, so checkSystems covers the rest of them.
 		if (f.kind === "system") {
 			checkIcon(path, f.icon, errors);
+			for (const feature of f.features ?? []) checkEvidence(`${path} feature ${feature.title}`, feature.evidence);
 			continue;
 		}
 
@@ -712,6 +713,9 @@ function checkEvents(entries: [string, Json][], byID: Map<string, Json>, errors:
 			continue;
 		}
 		if (f.kind !== "event") continue;
+		if (f.watch?.youtubeUnofficial && ["youtube", "appleTV", "podcasts"].some((key) => f.watch[key])) {
+			fail("youtubeUnofficial is only for events Apple published no upload of");
+		}
 		const date = f.date.value;
 		if (!first || date < first) first = date;
 		for (const id of f.systems) if (byID.get(id)?.kind !== "system") fail(`no operating system called "${id}"`);

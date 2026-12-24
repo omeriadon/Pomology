@@ -31,6 +31,7 @@ struct CatalogueDownloadsView: View {
 		}
 		.navigationTitle("Downloads")
 		.toolbarTitleView("Downloads")
+		.revealsRows(on: .downloads)
 		.toolbar {
 			if showsCloseButton {
 				ToolbarItem(placement: .cancellationAction) {
@@ -73,6 +74,7 @@ struct CatalogueDownloadsView: View {
 				},
 				onDevice: item.onDevice(in: store.usage)
 			)
+			.findable(.download(item.id))
 		}
 	}
 
@@ -85,6 +87,7 @@ struct CatalogueDownloadsView: View {
 			} label: {
 				Label("Downloaded Content", systemImage: "internaldrive")
 			}
+			.findable(.storage)
 		}
 		.animation(.smooth, value: store.usage)
 	}

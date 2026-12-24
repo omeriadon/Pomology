@@ -12,12 +12,6 @@
 		}
 	],
 	"sources": {
-		"owner": {
-			"title": "Confirmed by Adon",
-			"publisher": "Owner",
-			"url": "https://github.com/omeriadon/Pomology",
-			"checked": "2026-12-14"
-		},
 		"apple-iphone-17": {
 			"title": "Apple unveils iPhone 17 Pro and iPhone 17 Pro Max",
 			"publisher": "Apple",
@@ -83,6 +77,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2009/03/03Apple-Updates-Consumer-Desktop-Line/",
 			"checked": "2026-12-23"
+		},
+		"ifixit-fan": {
+			"title": "Mac mini Model A1283 Fan Replacement",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/Guide/Mac+mini+Model+A1283+Fan+Replacement/1066",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -264,11 +264,10 @@
 		},
 		"fanCooled": {
 			"value": true,
-			"note": "Only the MacBook Air from M1 on is fanless; every Mac mini has a fan. Adon's rule: a feature carries to every later device in its line.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "released on one device and ALL devices after"
+					"source": "ifixit-fan",
+					"quote": "Intel Mac mini (Model A1283) Fan"
 				}
 			]
 		},
@@ -726,19 +725,141 @@
 		}
 	],
 	"layout": [
-		{ "part": "power-button", "face": "back", "x": 23.0, "y": 17.1, "width": 9.5, "height": 9.5, "source": "apple-mini-2009-image", "estimated": true, "note": "Measured on Apple's straight-on view of the back, scaled by the published width. The image shows the Late 2009 model, which has the same enclosure and ports." },
-		{ "part": "power-port", "face": "back", "x": 23.1, "y": 37.6, "width": 5.3, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "ethernet-port", "face": "back", "x": 38.1, "y": 38.1, "width": 13.7, "height": 11.2, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 54.9, "y": 38.1, "width": 8.4, "height": 10.1, "label": "FireWire 800", "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 71.5, "y": 38.1, "width": 11.8, "height": 10.1, "label": "Mini-DVI", "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "port", "face": "back", "x": 88.3, "y": 38.1, "width": 9.0, "height": 6.2, "label": "Mini DisplayPort", "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 101.3, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 111.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 121.7, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 131.5, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "usb-a-port", "face": "back", "x": 141.8, "y": 38.1, "width": 5.3, "height": 14.0, "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "audio-port", "face": "back", "x": 129.5, "y": 17.7, "width": 5.0, "height": 5.0, "label": "Audio line in", "source": "apple-mini-2009-image", "estimated": true },
-		{ "part": "headphone-jack", "face": "back", "x": 142.4, "y": 17.7, "width": 5.0, "height": 5.0, "source": "apple-mini-2009-image", "estimated": true }
+		{
+			"part": "power-button",
+			"face": "back",
+			"x": 23.0,
+			"y": 17.1,
+			"width": 9.5,
+			"height": 9.5,
+			"source": "apple-mini-2009-image",
+			"estimated": true,
+			"note": "Measured on Apple's straight-on view of the back, scaled by the published width. The image shows the Late 2009 model, which has the same enclosure and ports."
+		},
+		{
+			"part": "power-port",
+			"face": "back",
+			"x": 23.1,
+			"y": 37.6,
+			"width": 5.3,
+			"height": 11.2,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "ethernet-port",
+			"face": "back",
+			"x": 38.1,
+			"y": 38.1,
+			"width": 13.7,
+			"height": 11.2,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 54.9,
+			"y": 38.1,
+			"width": 8.4,
+			"height": 10.1,
+			"label": "FireWire 800",
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 71.5,
+			"y": 38.1,
+			"width": 11.8,
+			"height": 10.1,
+			"label": "Mini-DVI",
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "port",
+			"face": "back",
+			"x": 88.3,
+			"y": 38.1,
+			"width": 9.0,
+			"height": 6.2,
+			"label": "Mini DisplayPort",
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 101.3,
+			"y": 38.1,
+			"width": 5.3,
+			"height": 14.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 111.8,
+			"y": 38.1,
+			"width": 5.3,
+			"height": 14.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 121.7,
+			"y": 38.1,
+			"width": 5.3,
+			"height": 14.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 131.5,
+			"y": 38.1,
+			"width": 5.3,
+			"height": 14.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "usb-a-port",
+			"face": "back",
+			"x": 141.8,
+			"y": 38.1,
+			"width": 5.3,
+			"height": 14.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "audio-port",
+			"face": "back",
+			"x": 129.5,
+			"y": 17.7,
+			"width": 5.0,
+			"height": 5.0,
+			"label": "Audio line in",
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		},
+		{
+			"part": "headphone-jack",
+			"face": "back",
+			"x": 142.4,
+			"y": 17.7,
+			"width": 5.0,
+			"height": 5.0,
+			"source": "apple-mini-2009-image",
+			"estimated": true
+		}
 	],
 	"finishes": [
 		{

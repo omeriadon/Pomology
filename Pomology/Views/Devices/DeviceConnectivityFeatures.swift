@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 /// Symbols for a device's connectivity capabilities, or an accessory's features, grouped and dimmed when a model doesn't support them.
@@ -10,8 +11,15 @@ struct DeviceConnectivityFeatures: View {
 		let symbol: HardwareSymbol
 		let isAvailable: Bool
 		var accessibilityValue: String?
-		/// Draws an Apple Pencil lying along the top edge of the symbol.
-		var hasPencilOnTop = false
+		var addition: Addition?
+	}
+
+	/// Something no symbol has, drawn on one.
+	enum Addition {
+		/// An Apple Pencil lying along the top edge of an iPad.
+		case pencilOnTop
+		/// The three contacts of the Smart Connector, by an iPad's long edge.
+		case smartConnector
 	}
 
 	@Environment(\.dynamicTypeSize) private var typeSize
@@ -23,8 +31,8 @@ struct DeviceConnectivityFeatures: View {
 		groups = Self.deviceGroups(for: device)
 	}
 
-	init(part: Part) {
-		groups = Self.partGroups(for: part)
+	init(part: Part, units: UnitSystem = Defaults[.units]) {
+		groups = Self.partGroups(for: part, units: units)
 	}
 
 	var hasItems: Bool {
@@ -69,7 +77,11 @@ struct DeviceConnectivityFeatures: View {
 		VStack(spacing: 6) {
 			image(feature.symbol)
 				.overlay {
-					if feature.hasPencilOnTop { PencilOnTop() }
+					switch feature.addition {
+						case .pencilOnTop: PencilOnTop()
+						case .smartConnector: SmartConnectorDots()
+						case nil: EmptyView()
+					}
 				}
 				.font(.title2)
 				.frame(minHeight: 28)
@@ -160,32 +172,37 @@ struct DeviceConnectivityFeatures: View {
 
 	// MARK: Part features
 
-	private static func partGroups(for part: Part) -> [[Feature]] {
+	private static func partGroups(for part: Part, units: UnitSystem) -> [[Feature]] {
 		let specs = part.specs
 		if part.type == .pencil { return pencilGroups(specs) }
+		if part.type == .keyboard { return keyboardGroups(specs, units: units) }
 		var items: [Feature] = []
 
+		let charging = part.type == .accessory ? specs["accessoryCharging"]?.value.string : nil
 		if let connection = specs["accessoryConnection"]?.value.string {
-			if connection == "Infrared" {
-				items.append(Feature(
-					id: "accessoryConnection",
-					keys: ["accessoryConnection"],
-					title: "Infrared",
-					symbol: .system("dot.radiowaves.forward"),
-					isAvailable: true,
-					accessibilityValue: CatalogueTranslation.text(connection)
-				))
-			} else {
-				let title = CatalogueTranslation.text(connection).replacing(" ", with: "\n")
-				items.append(Feature(
-					id: "accessoryConnection",
-					keys: ["accessoryConnection"],
-					title: title,
-					symbol: .custom("bluetooth"),
-					isAvailable: true,
-					accessibilityValue: CatalogueTranslation.text(connection)
-				))
-			}
+			// Something that connects and charges over the one USB cable gets one tile for both.
+			let isShared = charging == connection
+			items.append(Feature(
+				id: "accessoryConnection",
+				keys: isShared ? ["accessoryConnection", "accessoryCharging"] : ["accessoryConnection"],
+				title: connection == "Infrared" ? "Infrared" : CatalogueTranslation.text(connection).replacing(" ", with: "\n"),
+				detail: isShared ? String(localized: "Data & Power") : nil,
+				symbol: connectionSymbol(connection),
+				isAvailable: true,
+				accessibilityValue: CatalogueTranslation.text(connection)
+			))
+		}
+
+		if let charging, charging != specs["accessoryConnection"]?.value.string {
+			items.append(Feature(
+				id: "accessoryCharging",
+				keys: ["accessoryCharging"],
+				title: String(localized: "Charging"),
+				detail: CatalogueTranslation.text(charging),
+				symbol: charging == "AA Batteries" ? .system("minus.plus.batteryblock") : Device.portSymbol(for: charging),
+				isAvailable: true,
+				accessibilityValue: CatalogueTranslation.text(charging)
+			))
 		}
 
 		if let bluetooth = specs["airtagBluetooth"]?.value.string {
@@ -222,9 +239,53 @@ struct DeviceConnectivityFeatures: View {
 		return items.isEmpty ? [] : [items]
 	}
 
+	private static func connectionSymbol(_ connection: String) -> HardwareSymbol {
+		if connection == "Infrared" { return .system("dot.radiowaves.forward") }
+		if connection.contains("Bluetooth") { return .custom("bluetooth") }
+		if connection.contains("Wi-Fi") { return .system("wifi") }
+		if connection == "Mains power" { return .system("powerplug") }
+		if connection == "Magnetic charger" { return .system("cable.connector") }
+		return Device.portSymbol(for: connection)
+	}
+
+	private static func keyboardGroups(_ specs: [String: Spec], units: UnitSystem) -> [[Feature]] {
+		/// An unknown value has no tile, so it's never shown as "No".
+		func feature(_ key: String, _ title: String, _ symbol: HardwareSymbol) -> Feature? {
+			specs[key]?.value.bool.map { Feature(id: key, keys: [key], title: title, symbol: symbol, isAvailable: $0) }
+		}
+		func value(_ key: String, _ title: String, _ detail: String, _ symbol: HardwareSymbol, addition: Addition? = nil) -> Feature {
+			Feature(id: key, keys: [key], title: title, detail: detail, symbol: symbol, isAvailable: true, accessibilityValue: detail, addition: addition)
+		}
+		let features = [
+			feature("trackpad", String(localized: "Trackpad"), .system("rectangle.and.hand.point.up.left")),
+			feature("trackpadHaptics", String(localized: "Haptic Trackpad"), .system("water.waves")),
+			feature("functionRow", String(localized: "Function Row"), .system("inset.filled.topthird.rectangle")),
+			feature("backlitKeys", String(localized: "Backlit Keys"), .system("light.max")),
+			feature("passThroughCharging", String(localized: "Pass-Through Charging"), .system("bolt")),
+			feature("keyboardDetachable", String(localized: "Detachable Keyboard"), .system("rectangle.split.1x2")),
+		].compactMap(\.self)
+
+		var fit: [Feature] = []
+		if let size = specs["keyboardScreenSize"]?.value.number {
+			fit.append(value("keyboardScreenSize", String(localized: "iPad Size"), units.text(size, unit: "in"), .system("ipad.landscape")))
+		}
+		if let connection = specs["keyboardConnection"]?.value.string {
+			let isSmartConnector = connection == "Smart Connector"
+			fit.append(value(
+				"keyboardConnection", String(localized: "Connects With"), CatalogueTranslation.text(connection),
+				isSmartConnector ? .system("ipad.landscape") : connectionSymbol(connection),
+				addition: isSmartConnector ? .smartConnector : nil
+			))
+		}
+		if let travel = specs["keyTravel"]?.value.number {
+			fit.append(value("keyTravel", String(localized: "Key Travel"), units.text(travel, unit: "mm"), .system("arrow.down.to.line")))
+		}
+		return [features, fit].filter { !$0.isEmpty }
+	}
+
 	private static func pencilGroups(_ specs: [String: Spec]) -> [[Feature]] {
 		func feature(_ key: String, _ title: String, _ symbol: HardwareSymbol, hasPencilOnTop: Bool = false) -> Feature {
-			Feature(id: key, keys: [key], title: title, symbol: symbol, isAvailable: specs[key]?.value.bool == true, hasPencilOnTop: hasPencilOnTop)
+			Feature(id: key, keys: [key], title: title, symbol: symbol, isAvailable: specs[key]?.value.bool == true, addition: hasPencilOnTop ? .pencilOnTop : nil)
 		}
 		var attachment = [
 			feature("magneticAttachment", String(localized: "Attaches Magnetically"), .system("ipad.landscape"), hasPencilOnTop: true),
@@ -452,6 +513,36 @@ private struct PencilOnTop: View {
 				.frame(width: width * 0.6, height: width * 0.07)
 				.position(x: width / 2, y: -width * 0.05)
 		}
+	}
+}
+
+/// Three dots just below an iPad symbol, sized from the symbol like `PencilOnTop`.
+private struct SmartConnectorDots: View {
+	var body: some View {
+		GeometryReader { proxy in
+			let width = proxy.size.width
+			HStack(spacing: width * 0.07) {
+				ForEach(0 ..< 3, id: \.self) { _ in
+					Circle().frame(width: width * 0.09, height: width * 0.09)
+				}
+			}
+			.position(x: width / 2, y: proxy.size.height + width * 0.06)
+		}
+	}
+}
+
+#Preview("Keyboards and accessories") {
+	@Previewable @Environment(\.catalogue) var catalogue
+	ScrollView {
+		VStack(spacing: 16) {
+			ForEach(["magic-keyboard-for-ipad-pro-13-inch-m4", "smart-keyboard-for-ipad-9-7-inch", "magic-keyboard-usb-c", "apple-mouse", "magic-mouse"], id: \.self) { id in
+				if let part = catalogue.parts[id] {
+					Text(part.name)
+					DeviceConnectivityFeatures(part: part)
+				}
+			}
+		}
+		.padding()
 	}
 }
 
