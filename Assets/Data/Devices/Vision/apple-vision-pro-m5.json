@@ -85,6 +85,18 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/125375",
 			"checked": "2026-12-24"
+		},
+		"ifixit-vision-display": {
+			"title": "Vision Pro Teardown Part 2: What’s the Display Resolution?",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/90409/vision-pro-teardown-part-2-whats-the-display-resolution",
+			"checked": "2026-12-24"
+		},
+		"macrumors-m5-review": {
+			"title": "Video: Testing the New M5 Apple Vision Pro",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2025/10/30/m5-vision-pro-review/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -421,21 +433,29 @@
 						3660,
 						3200
 					],
-					"note": "For one eye. Apple gives 23 million pixels for the two displays together.",
+					"note": "For one eye. Apple didn't change the micro-OLED displays from the first Vision Pro, whose panels iFixit measured at 3,660 × 3,200 pixels per eye.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,660 × 3,200 pixels"
+							"source": "macrumors-m5-review",
+							"quote": "Apple didn't update the micro-OLED displays in the Vision Pro"
+						},
+						{
+							"source": "ifixit-vision-display",
+							"quote": "With those measurements, the lit area totals 3660 px by 3200 px."
 						}
 					]
 				},
 				"pixelDensity": {
 					"value": 3386,
-					"note": "For one eye.",
+					"note": "For one eye. Same micro-OLED display panels as the first Apple Vision Pro, which iFixit measured at 3,386 ppi.",
 					"evidence": [
 						{
-							"source": "owner",
-							"quote": "3,386 pixels per inch"
+							"source": "macrumors-m5-review",
+							"quote": "Apple didn't update the micro-OLED displays in the Vision Pro"
+						},
+						{
+							"source": "ifixit-vision-display",
+							"quote": "The Vision Pro comes in at a stunning 3,386 PPI."
 						}
 					]
 				},

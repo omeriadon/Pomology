@@ -163,6 +163,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2018/09/redesigned-apple-watch-series-4-revolutionizes-communication-fitness-and-health/",
 			"checked": "2026-12-23"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -259,7 +265,42 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 11.65, 0.03, 10.5, 0.1, 9.35, 0.22, 8.18, 0.45, 7.01, 0.81, 5.85, 1.33, 4.76, 2.07, 3.78, 2.87, 2.87, 3.76, 2.04, 4.75, 1.33, 5.85, 0.81, 7.01, 0.45, 8.18, 0.22, 9.35, 0.1, 10.5, 0.03, 11.65, 0.0],
+			"value": [
+				0.0,
+				11.65,
+				0.03,
+				10.5,
+				0.1,
+				9.35,
+				0.22,
+				8.18,
+				0.45,
+				7.01,
+				0.81,
+				5.85,
+				1.33,
+				4.76,
+				2.07,
+				3.78,
+				2.87,
+				2.87,
+				3.76,
+				2.04,
+				4.75,
+				1.33,
+				5.85,
+				0.81,
+				7.01,
+				0.45,
+				8.18,
+				0.22,
+				9.35,
+				0.1,
+				10.5,
+				0.03,
+				11.65,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-guidelines-2020",
@@ -541,11 +582,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "Only the GPS + Cellular cases take a SIM; GPS cases have none. WhistleOut's smartwatch eSIM guide names Apple Watch Series 4 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Series 4"
 				}
 			]
 		},
@@ -1019,9 +1064,30 @@
 		}
 	],
 	"layout": [
-		{ "part": "digital-crown", "face": "right", "y": 13.55, "height": 7.5, "source": "apple-guidelines-2020" },
-		{ "part": "side-button", "face": "right", "y": 28.83, "height": 11, "source": "apple-guidelines-2020" },
-		{ "part": "sensor-dome", "face": "back", "x": 19, "y": 22, "width": 26, "height": 26, "rise": 2.36, "source": "apple-guidelines-2020" }
+		{
+			"part": "digital-crown",
+			"face": "right",
+			"y": 13.55,
+			"height": 7.5,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 28.83,
+			"height": 11,
+			"source": "apple-guidelines-2020"
+		},
+		{
+			"part": "sensor-dome",
+			"face": "back",
+			"x": 19,
+			"y": 22,
+			"width": 26,
+			"height": 26,
+			"rise": 2.36,
+			"source": "apple-guidelines-2020"
+		}
 	],
 	"finishes": [
 		{

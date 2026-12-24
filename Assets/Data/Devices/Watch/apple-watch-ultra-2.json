@@ -118,6 +118,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2023/09/apple-unveils-apple-watch-ultra-2/",
 			"checked": "2026-12-23"
+		},
+		"whistleout-esim": {
+			"title": "How to set up and activate eSIM on your smartwatch",
+			"publisher": "WhistleOut",
+			"url": "https://www.whistleout.com.au/MobilePhones/Guides/how-to-set-up-smartwatch-esim",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -518,11 +524,15 @@
 			"value": [
 				"eSIM"
 			],
-			"note": "Adon confirmed it. Only the GPS + Cellular cases take a SIM; GPS cases have none.",
+			"note": "WhistleOut's smartwatch eSIM guide names Apple Watch Ultra 2 among Apple Watch models that use a built-in eSIM.",
 			"evidence": [
 				{
-					"source": "owner",
-					"quote": "obviously"
+					"source": "whistleout-esim",
+					"quote": "You can set up eSIM on your smartwatch through Optus NumberShare."
+				},
+				{
+					"source": "whistleout-esim",
+					"quote": "Apple Watch Ultra 2"
 				}
 			]
 		},
@@ -602,7 +612,46 @@
 			]
 		},
 		"bodyCornerProfile": {
-			"value": [0.0, 13.16, 0.17, 11.53, 0.49, 9.91, 0.95, 8.42, 1.58, 7.0, 2.39, 5.67, 3.35, 4.45, 4.46, 3.37, 5.7, 2.43, 7.04, 1.65, 8.47, 1.04, 9.96, 0.6, 11.49, 0.31, 13.04, 0.15, 14.59, 0.06, 16.14, 0.02, 17.7, 0.01, 19.25, 0.0, 20.81, 0.0],
+			"value": [
+				0.0,
+				13.16,
+				0.17,
+				11.53,
+				0.49,
+				9.91,
+				0.95,
+				8.42,
+				1.58,
+				7.0,
+				2.39,
+				5.67,
+				3.35,
+				4.45,
+				4.46,
+				3.37,
+				5.7,
+				2.43,
+				7.04,
+				1.65,
+				8.47,
+				1.04,
+				9.96,
+				0.6,
+				11.49,
+				0.31,
+				13.04,
+				0.15,
+				14.59,
+				0.06,
+				16.14,
+				0.02,
+				17.7,
+				0.01,
+				19.25,
+				0.0,
+				20.81,
+				0.0
+			],
 			"evidence": [
 				{
 					"source": "apple-drawing",
@@ -743,7 +792,38 @@
 					]
 				},
 				"screenCornerProfile": {
-					"value": [0.0, 12.57, 0.01, 11.11, 0.05, 9.65, 0.13, 8.19, 0.32, 6.74, 0.7, 5.3, 1.34, 3.93, 2.2, 2.76, 3.26, 1.79, 4.56, 1.0, 5.98, 0.49, 7.43, 0.21, 8.89, 0.08, 10.35, 0.02, 11.81, 0.0],
+					"value": [
+						0.0,
+						12.57,
+						0.01,
+						11.11,
+						0.05,
+						9.65,
+						0.13,
+						8.19,
+						0.32,
+						6.74,
+						0.7,
+						5.3,
+						1.34,
+						3.93,
+						2.2,
+						2.76,
+						3.26,
+						1.79,
+						4.56,
+						1.0,
+						5.98,
+						0.49,
+						7.43,
+						0.21,
+						8.89,
+						0.08,
+						10.35,
+						0.02,
+						11.81,
+						0.0
+					],
 					"evidence": [
 						{
 							"source": "apple-drawing",
@@ -877,12 +957,58 @@
 		}
 	],
 	"layout": [
-		{ "part": "case", "face": "front", "x": 20.98, "y": 24.5, "width": 41.97, "height": 49, "source": "apple-drawing", "estimated": true, "note": "Apple's width for this watch includes the crown and its guard. This is the case alone." },
-		{ "part": "crown-guard", "face": "right", "y": 24.5, "height": 27.62, "source": "apple-drawing" },
-		{ "part": "digital-crown", "face": "right", "y": 18.06, "height": 9.42, "source": "apple-drawing", "estimated": true },
-		{ "part": "side-button", "face": "right", "y": 31.83, "height": 10.2, "source": "apple-drawing", "estimated": true },
-		{ "part": "action-button", "face": "left", "y": 28.7, "height": 13.6, "source": "apple-drawing", "estimated": true },
-		{ "part": "sensor-dome", "face": "back", "x": 20.98, "y": 24.5, "width": 27.3, "height": 27.3, "rise": 2.44, "source": "apple-drawing" }
+		{
+			"part": "case",
+			"face": "front",
+			"x": 20.98,
+			"y": 24.5,
+			"width": 41.97,
+			"height": 49,
+			"source": "apple-drawing",
+			"estimated": true,
+			"note": "Apple's width for this watch includes the crown and its guard. This is the case alone."
+		},
+		{
+			"part": "crown-guard",
+			"face": "right",
+			"y": 24.5,
+			"height": 27.62,
+			"source": "apple-drawing"
+		},
+		{
+			"part": "digital-crown",
+			"face": "right",
+			"y": 18.06,
+			"height": 9.42,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "side-button",
+			"face": "right",
+			"y": 31.83,
+			"height": 10.2,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "action-button",
+			"face": "left",
+			"y": 28.7,
+			"height": 13.6,
+			"source": "apple-drawing",
+			"estimated": true
+		},
+		{
+			"part": "sensor-dome",
+			"face": "back",
+			"x": 20.98,
+			"y": 24.5,
+			"width": 27.3,
+			"height": 27.3,
+			"rise": 2.44,
+			"source": "apple-drawing"
+		}
 	],
 	"finishes": [
 		{
