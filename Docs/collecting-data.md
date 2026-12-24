@@ -19,6 +19,7 @@ Scope: every Apple device ever made. That covers iPhones, iPads, Macs, Apple Wat
 	- Apple Vision Pro: `Vision/apple-vision-pro-m5.json`, with `m5` and `r1` in `Parts/Chips/`
 - `Assets/Data/Parts/` groups records into `Accessories/`, `Bands/`, `Chips/`, `Keyboards/`, `Modems/`, `Pencils/`, `Thermal/`, `UltraWideband/` and `Wireless/`. Bands are grouped by maker under `Bands/`. Devices link to parts by ID.
 - `Assets/Data/Services/` holds Apple's subscriptions, one file each, with their icons in `Assets/Photos/Services/`. See `Services`.
+- `Assets/Data/Repairs/` holds Apple's repair prices in one file. See `Repair prices`.
 - `Assets/Data/Environments/` lists the visionOS Environments in one file, with their pictures in `Assets/Photos/Environments/`. See `Environments`.
 - `Schemas/` holds the JSON Schemas.
 
@@ -490,7 +491,7 @@ Prices come from Apple's own pages first (`apple.com/au` and `apple.com`, then A
 
 Every visionOS Environment is in `Assets/Data/Environments/environments-visionos.json`, following `Schemas/environmentCollection.schema.json`. `kind` is `landscape` for a place, or `light` for the ones that only tint the room.
 
-`day` and `night` are the light and dark versions. With `up` and `down`, the picture is a panorama people can look around: an equirectangular image covering a full 360°, with the best view in the middle, where `up` and `down` are how many degrees it reaches above and below the horizon. Without them it's shown as a still. `credit` names whoever recorded a panorama, and every panorama made from someone's recording needs it.
+`preview` is its one picture, saved as `Assets/Photos/Environments/<name>.heic`. `credit` names whoever recorded the video a picture comes from, and is left out when the picture is Apple's own.
 
 ## Writing
 
@@ -511,6 +512,12 @@ When you finish, list:
 - any conflicts between sources
 - the values you're least sure about
 - anything the schema couldn't describe
+
+## Repair prices
+
+`Assets/Data/Repairs/repair-prices.json` holds what Apple estimates it charges for each repair, in Australia and the US, with and without AppleCare+. Don't edit it by hand. Run `python3 Tools/import_repair_prices.py` to refresh it, which takes about 15 seconds, and again after adding a device Apple prices. It stops if it can't match a product or a repair, and says what to add.
+
+A `null` amount means Apple only gives a price after inspecting the device. A currency is left out when Apple doesn't list the repair there. Apple prices desktop Macs by line, not model, so those prices go on every one that isn't vintage or obsolete.
 
 ## Translations
 

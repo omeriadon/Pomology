@@ -90,6 +90,25 @@
 			},
 			"description": "Things worth knowing that don't fit a table."
 		},
+		"us": {
+			"type": "object",
+			"description": "What differs in the United States for the whole service.",
+			"properties": {
+				"notes": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 400
+					},
+					"description": "Replaces the Australian notes, so repeat the ones that still apply."
+				}
+			},
+			"required": [
+				"notes"
+			],
+			"additionalProperties": false
+		},
 		"plans": {
 			"type": "array",
 			"minItems": 1,

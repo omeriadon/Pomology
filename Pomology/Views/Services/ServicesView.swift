@@ -33,9 +33,6 @@ struct ServicesView: View {
 		}
 		.requiresCatalogue(["services"], title: String(localized: "Services"))
 		.toolbarTitleView("Services")
-		.shareCardToolbar(.services, title: String(localized: "Services")) {
-			ServicesShareCard(services: services)
-		}
 	}
 }
 

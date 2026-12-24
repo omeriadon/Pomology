@@ -17,6 +17,7 @@ struct DeviceView: View {
 	@Namespace private var art
 	@SpecVisibilitySetting private var specVisibility
 	@Default(.units) private var units
+	@Default(.region) private var region
 	@State private var scroll = DevicePageScroll()
 	@State private var owningDevice: Device?
 	@State private var sharingDevice: Device?
@@ -147,6 +148,9 @@ struct DeviceView: View {
 				result.append(Section(id: section.id, title: section.title(for: [shown]), symbol: section.symbol))
 			}
 		}
+		if catalogue.repairs(for: shown.id, in: region) != nil {
+			result.append(Section(id: "repairs", title: String(localized: "Repair Costs"), symbol: "wrench.and.screwdriver"))
+		}
 		// Models can arrive in a download while the page is open.
 		_ = CatalogueStore.shared.state?.modelIndex
 		if CatalogueModels.resolved(for: shown, variants: catalogue.variants(of: shown)) != nil {
@@ -246,6 +250,7 @@ private struct DevicePageScrollView: View {
 
 private struct DevicePageSection: View {
 	@Environment(\.catalogue) private var catalogue
+	@Default(.region) private var region
 	let section: DeviceView.Section
 	let shown: Device
 
@@ -266,6 +271,10 @@ private struct DevicePageSection: View {
 						}
 					}
 					.labelReservedIconWidth(26)
+				}
+			case "repairs":
+				if let costs = catalogue.repairs(for: shown.id, in: region) {
+					titled { RepairCostsTable(costs: costs, region: region) }
 				}
 			case "wallpapers":
 				WallpapersButton(wallpapers: catalogue.wallpapers(for: shown))

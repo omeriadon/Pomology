@@ -42,11 +42,14 @@
 				{
 					"period": "year",
 					"amounts": {
-						"AUD": null,
+						"AUD": 144.99,
 						"USD": 99
 					},
-					"note": "Apple publishes this price in US dollars and says it’s charged in local currency where prices vary; no Australian price is on the page.",
 					"evidence": [
+						{
+							"source": "au-app-store",
+							"quote": "Apple Developer Program $144.99"
+						},
 						{
 							"source": "apple-enroll",
 							"quote": "The Apple Developer Program is 99 USD per membership year. Prices may vary by region and are listed in local currency during the enrollment process."
@@ -66,7 +69,7 @@
 						"AUD": null,
 						"USD": 299
 					},
-					"note": "Apple publishes this price in US dollars and says it’s charged in local currency where prices vary; no Australian price is on the page.",
+					"note": "Apple publishes only the US price, US$299, and charges in local currency where it can.",
 					"evidence": [
 						{
 							"source": "apple-enterprise",
@@ -487,6 +490,12 @@
 			"publisher": "Apple",
 			"url": "https://developer.apple.com/programs/enterprise/",
 			"checked": "2026-12-23"
+		},
+		"au-app-store": {
+			"title": "Apple Developer on the App Store (AU)",
+			"publisher": "Apple",
+			"url": "https://apps.apple.com/au/app/apple-developer/id640199958",
+			"checked": "2026-12-24"
 		}
 	}
 }

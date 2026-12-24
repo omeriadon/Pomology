@@ -35,7 +35,7 @@
 							"landscape",
 							"light"
 						],
-						"description": "A light only tints the room, so it has no scenes."
+						"description": "A light only tints the room."
 					},
 					"place": {
 						"type": "string",
@@ -54,13 +54,26 @@
 					"preview": {
 						"type": "string",
 						"pattern": "^Environments/",
-						"description": "The picture in the grid."
+						"description": "The asset name of its picture in Assets/Photos."
 					},
-					"day": {
-						"$ref": "#/$defs/scene"
-					},
-					"night": {
-						"$ref": "#/$defs/scene"
+					"credit": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string",
+								"minLength": 1
+							},
+							"url": {
+								"type": "string",
+								"pattern": "^https://"
+							}
+						},
+						"required": [
+							"name",
+							"url"
+						],
+						"additionalProperties": false,
+						"description": "Whoever recorded the video the picture comes from, when it isn't Apple's own."
 					},
 					"evidence": {
 						"$ref": "common.schema.json#/$defs/evidence"
@@ -88,61 +101,5 @@
 		"environments",
 		"sources"
 	],
-	"additionalProperties": false,
-	"$defs": {
-		"scene": {
-			"type": "object",
-			"properties": {
-				"asset": {
-					"type": "string",
-					"pattern": "^Environments/",
-					"description": "The asset name of the picture in Assets/Photos."
-				},
-				"up": {
-					"type": "number",
-					"exclusiveMinimum": 0,
-					"maximum": 90,
-					"description": "For a panorama, how many degrees above the horizon its top edge is. It goes all the way around, in equirectangular projection. Left out of a still."
-				},
-				"down": {
-					"type": "number",
-					"exclusiveMinimum": 0,
-					"maximum": 90,
-					"description": "The same for its bottom edge, below the horizon."
-				},
-				"credit": {
-					"type": "object",
-					"properties": {
-						"name": {
-							"type": "string",
-							"minLength": 1
-						},
-						"url": {
-							"type": "string",
-							"pattern": "^https://"
-						}
-					},
-					"required": [
-						"name",
-						"url"
-					],
-					"additionalProperties": false,
-					"description": "Whoever recorded it, when it isn't Apple's own picture."
-				}
-			},
-			"required": [
-				"asset"
-			],
-			"additionalProperties": false,
-			"dependentRequired": {
-				"up": [
-					"down",
-					"credit"
-				],
-				"down": [
-					"up"
-				]
-			}
-		}
-	}
+	"additionalProperties": false
 }

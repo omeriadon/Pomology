@@ -68,7 +68,7 @@ COLLECTIONS = [
 		 "Parts/Accessories", "Parts/AirTags", "Parts/Bands", "Parts/Displays", "Parts/Keyboards", "Parts/Pencils", "Parts/Remotes",
 		 "Parts/Chargers",
 		 "Parts/Chips", "Parts/Modems", "Parts/Thermal", "Parts/UltraWideband", "Parts/Wireless",
-		 "Environments",
+		 "Environments", "Repairs",
 	 ],
 	 "photos": [
 		 "Devices/iPhone", "Devices/iPad", "Devices/Mac", "Devices/Watch", "Devices/AirPods", "Devices/iPod", "Devices/Apple TV", "Devices/HomePod", "Devices/HomeView", "Devices/Vision",

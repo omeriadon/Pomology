@@ -9,6 +9,7 @@ struct MoreView: View {
 		PromptList(selection: selection) {
 			#if DEBUG
 				Section("Debug") {
+					TuningPanelButton()
 					ForEach(DebugScreen.allCases) { screen in
 						Label(screen.title, systemImage: screen.symbol)
 							.pickable(Route.debug(screen))

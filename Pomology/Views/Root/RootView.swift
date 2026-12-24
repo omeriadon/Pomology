@@ -94,7 +94,7 @@ private struct NavigationKeeper: View {
 					case .leadership?, .leader(_)?: browser.reveal(.leadership)
 					case .services?, .service(_)?: browser.reveal(.services)
 					case .wallpapers?: browser.reveal(.wallpapers)
-					case .environments?: browser.reveal(.environments)
+					case .environments?, .environment(_)?: browser.reveal(.environments)
 					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
 				}
@@ -201,7 +201,11 @@ private struct NavigationKeeper: View {
 						default: browser.detailSelection = .services
 					}
 				case .wallpapers: browser.detailSelection = .wallpapers
-				case .environments: browser.detailSelection = .environments
+				case .environments:
+					switch browser.detailSelection {
+						case .environments?, .environment(_)?: break
+						default: browser.detailSelection = .environments
+					}
 				case .utilities: browser.detailSelection = .utilities
 				default: browser.detailSelection = .settings
 			}

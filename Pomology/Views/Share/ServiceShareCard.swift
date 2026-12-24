@@ -41,23 +41,3 @@ struct ServiceShareCard: View {
 		}
 	}
 }
-
-/// The list of subscriptions.
-struct ServicesShareCard: View {
-	let services: [Service]
-
-	var body: some View {
-		ShowcaseShareCard(title: String(localized: "Services"), artShare: 0.25) {
-			Text("\(services.count)")
-				.font(.system(size: 80, weight: .bold, design: .monospaced))
-				.foregroundStyle(.black)
-		} lines: {
-			ForEach(services.prefix(9)) { service in
-				Text(service.name)
-			}
-			if services.count > 9 {
-				Text("and \(services.count - 9) more")
-			}
-		}
-	}
-}

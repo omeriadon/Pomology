@@ -150,6 +150,11 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 		let features: [Feature]
 	}
 
+	/// What differs in the United States for the whole service.
+	struct Differences: Decodable, Hashable, Sendable {
+		let notes: [String]
+	}
+
 	let id: String
 	let name: String
 	let symbol: String?
@@ -162,7 +167,9 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 	let launched: String?
 	let regions: [String]?
 	let trial: String?
+	/// The Australian ones. Ask `notes(in:)` instead.
 	let notes: [String]?
+	let us: Differences?
 	let plans: [Plan]
 	let groups: [Group]
 	let pricesChecked: String
@@ -170,6 +177,10 @@ nonisolated struct Service: Decodable, Hashable, Identifiable, Sendable {
 
 	func isSold(in region: Region) -> Bool {
 		regions?.contains(region.storeCode) != false && plans.contains { $0.isSold(in: region) }
+	}
+
+	func notes(in region: Region) -> [String] {
+		(region == .unitedStates ? us?.notes : nil) ?? notes ?? []
 	}
 
 	/// The plans to show: those sold here, or all of them when none are, so the page still says what it is.

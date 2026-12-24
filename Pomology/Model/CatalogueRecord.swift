@@ -18,6 +18,7 @@ nonisolated enum CatalogueRecord: Sendable {
 	case environmentCollection(EnvironmentCollection)
 	case leadership(LeadershipRoster)
 	case service(Service)
+	case repairPrices(RepairPrices)
 	/// A file with no kind, or one the app doesn't know. The app leaves it out.
 	case other
 
@@ -48,6 +49,7 @@ nonisolated enum CatalogueRecord: Sendable {
 				case "environmentCollection": try .environmentCollection(EnvironmentCollection(from: decoder))
 				case "leadership": try .leadership(LeadershipRoster(from: decoder))
 				case "service": try .service(Service(from: decoder))
+				case "repairPrices": try .repairPrices(RepairPrices(from: decoder))
 				default: .other
 			}
 		}

@@ -1039,6 +1039,8 @@ struct TabScreen: View {
 
 			var body: some View {
 				Section {
+					TuningPanelButton(action: close)
+						.listRowBackground(Rectangle().fill(.ultraThinMaterial))
 					ForEach(DebugScreen.allCases) { screen in
 						Button {
 							close()

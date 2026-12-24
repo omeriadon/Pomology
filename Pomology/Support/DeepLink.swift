@@ -41,6 +41,7 @@ nonisolated enum DeepLink: Equatable {
 	case service(String)
 	case wallpapers
 	case environments
+	case environment(String)
 	case utilities
 	case utility(UtilityKind)
 
@@ -76,7 +77,8 @@ nonisolated enum DeepLink: Equatable {
 			case ("services", nil): self = .services
 			case let ("services", id?): self = .service(id)
 			case ("wallpapers", _): self = .wallpapers
-			case ("environments", _): self = .environments
+			case ("environments", nil): self = .environments
+			case let ("environments", id?): self = .environment(id)
 			case ("utilities", _): self = .utilities
 			case ("identify", _): self = .utility(.identify)
 			case let ("utility", id?):
@@ -111,6 +113,7 @@ nonisolated enum DeepLink: Equatable {
 			case let .service(id): ("services", [id])
 			case .wallpapers: ("wallpapers", [])
 			case .environments: ("environments", [])
+			case let .environment(id): ("environments", [id])
 			case .utilities: ("utilities", [])
 			case let .utility(kind): ("utility", [kind.rawValue])
 		}
@@ -219,6 +222,12 @@ extension Browser {
 				reveal(.wallpapers)
 			case .environments:
 				reveal(.environments)
+			case let .environment(id):
+				reveal(.environments)
+				if catalogue.environment(id) != nil {
+					path(for: .environments).wrappedValue = [.environment(id)]
+					open(Route.environment(id), in: catalogue)
+				}
 			case .utilities:
 				reveal(.utilities)
 			case let .utility(kind):

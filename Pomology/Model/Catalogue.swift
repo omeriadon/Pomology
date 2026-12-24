@@ -87,6 +87,8 @@ final nonisolated class Catalogue: Sendable {
 	private let wallpapersByGroup: [Wallpaper.Group: [Wallpaper]]
 	private let leadersByID: [String: Leader]
 	private let eventByDevice: [String: PastEvent]
+	/// What Apple charges to fix each device or accessory, by its ID.
+	private let repairsByID: [String: RepairCosts]
 
 	/// The catalogue the app shows now: the newest data it has downloaded, or the copy it shipped with.
 	/// It's still called `bundled` from before downloads, so the many places that read it didn't have to change.
@@ -153,6 +155,7 @@ final nonisolated class Catalogue: Sendable {
 		services = contents.services.sorted {
 			(headings.firstIndex(of: $0.category)!, $0.order, $0.name) < (headings.firstIndex(of: $1.category)!, $1.order, $1.name)
 		}
+		repairsByID = Dictionary(contents.repairs.flatMap(\.costs).map { ($0.id, $0) }) { first, _ in first }
 		devices = contents.devices.sorted { ($0.released ?? "", $1.name) > ($1.released ?? "", $0.name) }
 		performance = ChipPerformance(devices: devices, parts: contents.parts)
 		// Found once here, not on every read: the sidebar and Collection ask for it on each change.
@@ -251,6 +254,9 @@ final nonisolated class Catalogue: Sendable {
 	func betaTimeline(_ id: String) -> BetaTimeline? { betaTimelines.first { $0.id == id } }
 	func glossaryTerm(_ id: String) -> GlossaryTerm? { glossary.lazy.flatMap(\.terms).first { $0.id == id } }
 	func leader(_ id: String) -> Leader? { leadersByID[id] }
+	func environment(_ id: String) -> VisionEnvironment? { environments.first { $0.id == id } }
+	/// What Apple charges to fix a device or part, when it prices any of its repairs in that region.
+	func repairs(for id: String, in region: Region) -> RepairCosts? { repairsByID[id].flatMap { $0.hasPrices(in: region) ? $0 : nil } }
 	func service(_ id: String) -> Service? { services.first { $0.id == id } }
 
 	var executives: [Leader] { leaders.filter(\.isExecutive) }

@@ -42,6 +42,8 @@ struct DestinationView: View {
 				WallpapersView()
 			case .environments:
 				EnvironmentsView()
+			case let .environment(id):
+				environmentView(id)
 			case .search:
 				SearchView()
 			case .utilities:
@@ -103,6 +105,10 @@ struct DestinationView: View {
 
 	@ViewBuilder private func serviceView(_ id: String) -> some View {
 		if let service = catalogue.service(id) { ServiceView(service: service) } else { missing }
+	}
+
+	@ViewBuilder private func environmentView(_ id: String) -> some View {
+		if let environment = catalogue.environment(id) { EnvironmentView(environment: environment) } else { missing }
 	}
 
 	private var missing: some View {

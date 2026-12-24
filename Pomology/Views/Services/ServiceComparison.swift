@@ -1,22 +1,20 @@
-import Defaults
 import SwiftUI
 
-/// Every plan side by side, laid out like Compare. When the plans don't fit, the table scrolls sideways
+/// The rows that differ between plans, side by side, laid out like Compare. When the plans don't fit, the table scrolls sideways
 /// while each row's name stays put, and the plan names stay at the top of the window.
 struct ServiceComparison: View {
-	@Default(.serviceDifferencesOnly) private var differencesOnly
 	/// The narrowest a column can be and still be read.
 	@ScaledMetric private var minimumColumn = 104
 	@ScaledMetric(relativeTo: .caption) private var markSize = 18
 	@State private var width: CGFloat = 0
 	@State private var tableHeight: CGFloat = 0
 	@State private var headerHeight: CGFloat = 0
-	let service: Service
+	let groups: [Service.Group]
 	let plans: [Service.Plan]
 	let region: Region
 
-	/// Space outside the table, inside its edges and between columns, the same as Compare.
-	private static let outer: CGFloat = 16
+	/// Space outside the table, inside its edges and between columns. The first two add up to the margin of the page's other sections.
+	private static let outer: CGFloat = 8
 	private static let inner: CGFloat = 12
 	private static let spacing: CGFloat = 12
 
@@ -25,9 +23,13 @@ struct ServiceComparison: View {
 		let room = max(0, width - 2 * (Self.outer + Self.inner))
 		let column = max(min(minimumColumn, room), (room - Self.spacing * (count - 1)) / count)
 		let tableWidth = column * count + Self.spacing * (count - 1) + 2 * Self.inner
-		VStack(spacing: 14) {
-			Toggle("Differences Only", isOn: $differencesOnly)
-				.toggleStyle(.button)
+		// As wide as the page's other sections, or wider when there are too many plans for that.
+		let widest: CGFloat = plans.count > 4 ? 980 : 720
+		VStack(alignment: .leading, spacing: 10) {
+			Text("What's Different")
+				.font(.title2.bold())
+				.accessibilityAddTraits(.isHeader)
+				.padding(.horizontal, Self.outer + Self.inner)
 			ScrollView(.horizontal) {
 				table(column: column, labelWidth: room)
 					.frame(width: tableWidth)
@@ -36,17 +38,13 @@ struct ServiceComparison: View {
 			}
 			.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
 		}
-		.frame(maxWidth: 980)
+		.frame(maxWidth: widest)
 		.frame(maxWidth: .infinity)
-		.onGeometryChange(for: CGFloat.self) { min($0.size.width, 980) } action: { width = $0 }
+		.onGeometryChange(for: CGFloat.self) { min($0.size.width, widest) } action: { width = $0 }
 	}
 
 	private func table(column: CGFloat, labelWidth: CGFloat) -> some View {
-		let showsMarks = service.groups.flatMap(\.features).contains(where: \.hasMark)
-		let groups = service.groups.compactMap { group -> (group: Service.Group, features: [Service.Feature])? in
-			let features = group.features.filter { !differencesOnly || differs($0) }
-			return features.isEmpty ? nil : (group, features)
-		}
+		let showsMarks = groups.flatMap(\.features).contains(where: \.hasMark)
 		let limit = max(0, tableHeight - headerHeight)
 		return VStack(alignment: .leading, spacing: 26) {
 			header(column: column)
@@ -56,16 +54,13 @@ struct ServiceComparison: View {
 					content.offset(y: min(limit, max(0, -proxy.frame(in: .scrollView(axis: .vertical)).minY)))
 				}
 				.zIndex(1)
-			if groups.isEmpty {
-				Text("These plans don't differ here.")
-					.foregroundStyle(.secondary)
-					.modifier(StaysInView(width: labelWidth, rest: Self.outer + Self.inner))
-			}
-			ForEach(groups, id: \.group.id) { entry in
+			ForEach(groups) { group in
 				VStack(alignment: .leading, spacing: 10) {
-					ServiceGroupTitle(group: entry.group)
-						.modifier(StaysInView(width: labelWidth, rest: Self.outer + Self.inner))
-					ForEach(entry.features) { feature in
+					if !group.repeatsItsRow {
+						ServiceGroupTitle(group: group)
+							.modifier(StaysInView(width: labelWidth, rest: Self.outer + Self.inner))
+					}
+					ForEach(group.features) { feature in
 						VStack(alignment: .leading, spacing: 4) {
 							ServiceFeatureLabel(feature: feature, region: region, markSize: showsMarks ? markSize : nil)
 								.modifier(StaysInView(width: labelWidth, rest: Self.outer + Self.inner))
@@ -77,7 +72,7 @@ struct ServiceComparison: View {
 							}
 						}
 						.padding(.vertical, 2)
-						if feature.id != entry.features.last?.id { Divider() }
+						if feature.id != group.features.last?.id { Divider() }
 					}
 				}
 				.padding(.horizontal, Self.inner)
@@ -89,25 +84,15 @@ struct ServiceComparison: View {
 	private func header(column: CGFloat) -> some View {
 		HStack(alignment: .top, spacing: Self.spacing) {
 			ForEach(plans) { plan in
-				VStack(alignment: .leading, spacing: 4) {
-					Text(plan.name).font(.headline)
-					Text(plan.priceText(in: region))
-						.font(.caption)
-						.foregroundStyle(.secondary)
-				}
-				.frame(width: column, alignment: .leading)
-				.accessibilityElement(children: .combine)
-				.accessibilityAddTraits(.isHeader)
+				Text(plan.name)
+					.font(.subheadline.bold())
+					.frame(width: column, alignment: .leading)
+					.accessibilityAddTraits(.isHeader)
 			}
 		}
 		.padding(Self.inner)
 		.glassEffect(in: .rect(cornerRadius: 18))
 		.padding(.top, 8)
-	}
-
-	/// Unknown isn't a difference.
-	private func differs(_ feature: Service.Feature) -> Bool {
-		Set(plans.map { feature.value(for: $0, in: region) }.filter { $0 != .unknown }).count > 1
 	}
 }
 
@@ -125,6 +110,11 @@ private struct StaysInView: ViewModifier {
 				content.offset(x: max(0, rest - proxy.frame(in: .scrollView(axis: .horizontal)).minX))
 			}
 	}
+}
+
+extension Service.Group {
+	/// Whether its only row has the same name, which makes the title pointless.
+	var repeatsItsRow: Bool { features.count == 1 && features[0].label == title }
 }
 
 struct ServiceGroupTitle: View {
@@ -214,6 +204,8 @@ struct ServiceValueView: View {
 					Image(systemName: "xmark").foregroundStyle(.tertiary)
 				case let .level(text):
 					Text(text)
+						// Wraps rather than being cut off when the row is measured short.
+						.fixedSize(horizontal: false, vertical: true)
 				case .unknown:
 					Text("Unknown").foregroundStyle(.tertiary)
 			}

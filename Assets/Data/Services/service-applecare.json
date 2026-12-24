@@ -9,11 +9,16 @@
 	"tagline": "Repairs and support beyond the warranty",
 	"summary": "AppleCare+ covers one device for accidents, battery wear and faults, and AppleCare One covers several in one monthly plan. Theft and loss cover is for iPhone, iPad and Apple Watch.",
 	"notes": [
-		"AppleCare One Family is only sold in the United States. It costs US$49.99 a month and went on sale on 14 September 2026.",
 		"In Australia, AppleCare can only be bought from four days after a device is shipped or picked up.",
-		"Prices shown for AppleCare+ are examples. The price depends on the device.",
-		"US service fees and theft or loss deductibles have tax added."
+		"Prices shown for AppleCare+ are examples. The price depends on the device."
 	],
+	"us": {
+		"notes": [
+			"AppleCare One Family is only sold in the United States. It costs US$49.99 a month and went on sale on 14 September 2026.",
+			"Prices shown for AppleCare+ are examples. The price depends on the device.",
+			"Service fees and theft or loss deductibles have tax added."
+		]
+	},
 	"plans": [
 		{
 			"id": "applecare-plus",
@@ -261,7 +266,6 @@
 						"AUD": 29.99,
 						"USD": 19.99
 					},
-					"note": "Covers up to three devices.",
 					"evidence": [
 						{
 							"source": "apple-au",
@@ -314,7 +318,7 @@
 						"one": "1",
 						"one-family": "Up to 6 people"
 					},
-					"note": "One person means the plan covers one owner’s device or devices. AppleCare One Family is only sold in the United States.",
+					"note": "One person means the plan covers one owner’s device or devices.",
 					"evidence": [
 						{
 							"source": "au-one-terms",
@@ -328,7 +332,30 @@
 							"source": "apple-au",
 							"quote": "AppleCare+ covers a single product."
 						}
-					]
+					],
+					"us": {
+						"values": {
+							"applecare-plus": "1",
+							"theft-and-loss": "1",
+							"one": "1",
+							"one-family": "Up to 6 people"
+						},
+						"note": "One person means the plan covers one owner’s device or devices. AppleCare One Family is only sold in the United States.",
+						"evidence": [
+							{
+								"source": "au-one-terms",
+								"quote": "Family Sharing is not applicable to this Plan."
+							},
+							{
+								"source": "apple-us",
+								"quote": "Cover devices for up to six people in your Family Sharing group, including yourself"
+							},
+							{
+								"source": "apple-au",
+								"quote": "AppleCare+ covers a single product."
+							}
+						]
+					}
 				},
 				{
 					"id": "devices-covered",
@@ -808,7 +835,8 @@
 								"source": "us-fees",
 								"quote": "$29 for outer display and back glass damage"
 							}
-						]
+						],
+						"note": "The iPhone Duo’s inner display and cover layer have their own fees."
 					},
 					"evidence": [
 						{
@@ -891,7 +919,8 @@
 								"source": "us-fees",
 								"quote": "$29 for screen damage"
 							}
-						]
+						],
+						"note": "Only recent iPads: iPad (A16), iPad mini (A17 Pro) and later, and iPad Air and iPad Pro from M2 and M4."
 					},
 					"evidence": [
 						{
@@ -914,7 +943,7 @@
 						"one": "A$149",
 						"one-family": "Not sold in Australia"
 					},
-					"note": "Older iPads have a lower fee: A$65, or US$49.",
+					"note": "Older iPads have a lower fee: A$65.",
 					"us": {
 						"values": {
 							"applecare-plus": "US$99",
@@ -927,7 +956,8 @@
 								"source": "us-fees",
 								"quote": "$99 for accidental damage"
 							}
-						]
+						],
+						"note": "Older iPads have a lower fee: US$49."
 					},
 					"evidence": [
 						{
@@ -967,7 +997,8 @@
 								"source": "au-tl-terms",
 								"quote": "AppleCare+ with Theft and Loss for iPhone"
 							}
-						]
+						],
+						"note": "The lower fee is for MacBook Neo."
 					},
 					"evidence": [
 						{
@@ -1011,7 +1042,8 @@
 								"source": "au-tl-terms",
 								"quote": "AppleCare+ with Theft and Loss for iPhone"
 							}
-						]
+						],
+						"note": "The lower fee is for MacBook Neo."
 					},
 					"evidence": [
 						{
@@ -1055,7 +1087,8 @@
 								"source": "us-fees",
 								"quote": "$79 for accidental damage to Apple Watch Ultra and Hermès"
 							}
-						]
+						],
+						"note": "Ultra and Hermès models have the higher fee."
 					},
 					"evidence": [
 						{
@@ -1211,7 +1244,7 @@
 						"one": "A$449",
 						"one-family": "Not sold in Australia"
 					},
-					"note": "Damage to included accessories only is A$45, or US$29.",
+					"note": "Damage to included accessories only is A$45.",
 					"us": {
 						"values": {
 							"applecare-plus": "US$299",
@@ -1228,7 +1261,8 @@
 								"source": "au-tl-terms",
 								"quote": "AppleCare+ with Theft and Loss for iPhone"
 							}
-						]
+						],
+						"note": "Damage to included accessories only is US$29."
 					},
 					"evidence": [
 						{

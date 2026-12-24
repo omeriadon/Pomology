@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// Every Environment built into visionOS. Open a landscape to look around it.
+/// Every Environment built into visionOS. Tap a landscape to open its page.
 struct EnvironmentsView: View {
 	@Environment(\.catalogue) private var catalogue
-	@State private var selected: VisionEnvironment?
 
 	var body: some View {
 		ScrollView {
@@ -19,7 +18,9 @@ struct EnvironmentsView: View {
 							ForEach(matching) { environment in
 								switch kind {
 									case .landscape:
-										LandscapeCard(environment: environment) { selected = environment }
+										RouteLink(route: .environment(environment.id)) {
+											LandscapeCard(environment: environment)
+										}
 									case .light:
 										LightCell(environment: environment)
 								}
@@ -39,7 +40,6 @@ struct EnvironmentsView: View {
 		}
 		.requiresCatalogue(["devices"], title: String(localized: "Environments"))
 		.toolbarTitleView(String(localized: "Environments"))
-		.environmentViewer($selected)
 	}
 
 	private func columns(for kind: VisionEnvironment.Kind) -> [GridItem] {
@@ -53,43 +53,26 @@ struct EnvironmentsView: View {
 private struct LandscapeCard: View {
 	@Environment(\.catalogue) private var catalogue
 	let environment: VisionEnvironment
-	let action: () -> Void
 
 	var body: some View {
 		let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
-		Button(action: action) {
-			VStack(alignment: .leading, spacing: 8) {
-				Color.clear
-					.aspectRatio(1.6, contentMode: .fit)
-					.overlay { CatalogueImage(environment.preview, quality: .large, contentMode: .fill) }
-					.clipShape(shape)
-					.overlay { shape.strokeBorder(.primary.opacity(0.1), lineWidth: 1) }
-					.overlay(alignment: .topTrailing) {
-						if environment.isExplorable {
-							Label("360°", systemImage: "view.3d")
-								.font(.caption.weight(.semibold))
-								.foregroundStyle(.white)
-								.padding(.horizontal, 10)
-								.padding(.vertical, 6)
-								.background(.ultraThinMaterial, in: .capsule)
-								.environment(\.colorScheme, .dark)
-								.padding(10)
-						}
-					}
-				VStack(alignment: .leading, spacing: 2) {
-					Text(environment.name)
-						.font(.headline)
-					Text([environment.place, catalogue.system(environment.system)?.title].compactMap(\.self).joined(separator: " · "))
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-				}
-				.lineLimit(1)
+		VStack(alignment: .leading, spacing: 8) {
+			Color.clear
+				.aspectRatio(VisionEnvironment.pictureShape, contentMode: .fit)
+				.overlay { CatalogueImage(environment.preview, quality: .large, contentMode: .fill) }
+				.clipShape(shape)
+				.overlay { shape.strokeBorder(.primary.opacity(0.1), lineWidth: 1) }
+			VStack(alignment: .leading, spacing: 2) {
+				Text(environment.name)
+					.font(.headline)
+				Text([environment.place, catalogue.system(environment.system)?.title].compactMap(\.self).joined(separator: " · "))
+					.font(.subheadline)
+					.foregroundStyle(.secondary)
 			}
-			.contentShape(.rect)
+			.lineLimit(1)
 		}
-		.buttonStyle(.plain)
+		.contentShape(.rect)
 		.accessibilityElement(children: .combine)
-		.accessibilityHint(environment.isExplorable ? "Opens a panorama to look around" : "Opens the picture")
 	}
 }
 

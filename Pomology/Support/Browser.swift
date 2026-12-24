@@ -35,6 +35,8 @@ nonisolated enum Route: Hashable, Codable {
 	case wallpapers
 	/// The Environments built into visionOS.
 	case environments
+	/// One Environment, with its picture.
+	case environment(String)
 	/// The list of utilities.
 	case utilities
 	/// One utility, such as Identify.
@@ -68,6 +70,7 @@ extension Route {
 			case let .service(id): "service.\(id)"
 			case .wallpapers: "root.wallpapers"
 			case .environments: "root.environments"
+			case let .environment(id): "environment.\(id)"
 			case .search: "root.search"
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
@@ -644,9 +647,9 @@ final class Browser {
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
 			case let (.collection(section), .band(family, colour)):
 				return catalogue.band(colour, in: family).map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .services), (.more, .service), (.more, .wallpapers), (.more, .environments), (.more, .utilities), (.more, .utility):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .services), (.more, .service), (.more, .wallpapers), (.more, .environments), (.more, .environment), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.services, .services), (.services, .service), (.wallpapers, .wallpapers), (.environments, .environments), (.search, .search):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.services, .services), (.services, .service), (.wallpapers, .wallpapers), (.environments, .environments), (.environments, .environment), (.search, .search):
 				return true
 			default:
 				return false
@@ -714,7 +717,7 @@ final class Browser {
 				#else
 					return current == .more ? nil : .more
 				#endif
-			case .environments:
+			case .environments, .environment:
 				#if os(macOS)
 					return current == .environments ? nil : .environments
 				#else

@@ -70,7 +70,22 @@ struct AppCommands: Commands {
 		viewCommands
 		goMenu
 		utilitiesCommand
+		#if DEBUG
+			debugMenu
+		#endif
 	}
+
+	#if DEBUG
+		/// The Mac has no page listing the debug screens, so the tuning panel is turned on from here.
+		private var debugMenu: some Commands {
+			CommandMenu(Text(verbatim: "Debug")) {
+				Toggle(isOn: Binding { TuningStore.shared.isShown } set: { TuningStore.shared.isShown = $0 }) {
+					Text(verbatim: "Tuning Panel")
+				}
+				.keyboardShortcut("t", modifiers: [.control, .option, .command])
+			}
+		}
+	#endif
 
 	@CommandsBuilder private var saveCommands: some Commands {
 		CommandGroup(after: .saveItem) {

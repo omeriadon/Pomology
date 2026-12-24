@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "translation"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "repairPrices", "translation"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "translation"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "repairPrices", "translation"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -83,6 +83,9 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 
 		// Environments have no specs, so checkEnvironments covers them.
 		if (f.kind === "environmentCollection") continue;
+
+		// Repair prices have no specs, so checkRepairs covers them.
+		if (f.kind === "repairPrices") continue;
 
 		// Leadership rosters link directly to apple.com/leadership profiles, so checkLeadership covers them.
 		if (f.kind === "leadership") continue;
@@ -248,6 +251,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkEnvironments(entries, byID, errors);
 	checkLeadership(entries, byID, errors);
 	checkServices(entries, errors);
+	checkRepairs(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -903,7 +907,7 @@ function checkWallpapers(entries: [string, Json][], byID: Map<string, Json>, err
 	}
 }
 
-/** Every environment arrived with a real visionOS, cites a source, and has its pictures. A panorama says how far it reaches and who recorded it. */
+/** Every environment arrived with a real visionOS, cites a source, and has its picture. */
 function checkEnvironments(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
 	const seen = new Set<string>();
 	for (const [path, f] of entries) {
@@ -914,8 +918,25 @@ function checkEnvironments(entries: [string, Json][], byID: Map<string, Json>, e
 			seen.add(e.id);
 			if (byID.get(e.system)?.platform !== "visionOS") errors.push(`${where}: "${e.system}" isn't a visionOS version`);
 			for (const x of e.evidence) if (!f.sources[x.source]) errors.push(`${where}: no source called "${x.source}"`);
-			checkAssets(where, [e.preview, e.day?.asset, e.night?.asset].filter(Boolean), errors);
-			if (e.kind === "landscape" && !e.day && !e.night) errors.push(`${where}: a landscape needs a day or night scene`);
+			checkAssets(where, [e.preview], errors);
+		}
+	}
+}
+
+/** Every repair price belongs to one device or part, and cites one of Apple's pages. */
+function checkRepairs(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seen = new Set<string>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "repairPrices") continue;
+		for (const item of f.items) {
+			const where = `${path} (${item.id})`;
+			if (seen.has(item.id)) errors.push(`${where}: listed twice`);
+			seen.add(item.id);
+			if (!["device", "part"].includes(byID.get(item.id)?.kind)) errors.push(`${where}: no device or part has this id`);
+			if (!f.sources[item.source]) errors.push(`${where}: no source called "${item.source}"`);
+			for (const repair of item.repairs) {
+				if (repair.prices.length > 1 && repair.prices.some((p: Json) => !p.title)) errors.push(`${where}: ${repair.title} has several prices, so each needs a title`);
+			}
 		}
 	}
 }

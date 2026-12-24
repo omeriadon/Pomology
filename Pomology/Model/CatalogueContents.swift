@@ -20,6 +20,7 @@ nonisolated struct CatalogueContents {
 	var environments: [VisionEnvironment] = []
 	var leadership: [LeadershipRoster] = []
 	var services: [Service] = []
+	var repairs: [RepairPrices] = []
 	/// The files the app can't read, in the order it tries them. The app logs each one; the check stops the build.
 	var unreadable: [(file: URL, error: any Error)] = []
 	/// Files with no kind, or a kind the app doesn't know. The app leaves them out.
@@ -44,6 +45,7 @@ nonisolated struct CatalogueContents {
 					case let .environmentCollection(collection): environments += collection.environments
 					case let .leadership(roster): leadership.append(roster)
 					case let .service(service): services.append(service)
+					case let .repairPrices(prices): repairs.append(prices)
 					case .other: unknown.append(file)
 				}
 			} catch {
