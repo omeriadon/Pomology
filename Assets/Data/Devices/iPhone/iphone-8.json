@@ -30,6 +30,12 @@
 	],
 	"predecessor": "iphone-7",
 	"sources": {
+		"apple-cameras": {
+			"title": "iOS Device Compatibility Reference: Cameras",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html",
+			"checked": "2026-12-23"
+		},
 		"everymac-benchmarks": {
 			"title": "iPhone Benchmarks",
 			"publisher": "EveryMac",
@@ -1326,12 +1332,16 @@
 					]
 				},
 				"cameraAutofocus": {
-					"value": "Autofocus",
-					"note": "Apple's specs don't name the autofocus system.",
+					"value": "Focus Pixels",
+					"note": "Apple's camera reference lists phase detection, which it calls focus pixels, for this camera.",
 					"evidence": [
 						{
-							"source": "wiki-8",
-							"quote": "12 MP camera with autofocus"
+							"source": "apple-cameras",
+							"quote": "iPhone 8 / iPhone 8 Plus / iPhone X Back Camera"
+						},
+						{
+							"source": "apple-cameras",
+							"quote": "P - Phase detection (focus pixels; faster)"
 						}
 					]
 				},
