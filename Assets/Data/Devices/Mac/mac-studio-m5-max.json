@@ -120,6 +120,12 @@
 			"publisher": "Apple",
 			"url": "https://support.apple.com/en-au/102027",
 			"checked": "2026-12-24"
+		},
+		"us-mac-studio": {
+			"title": "Buy Mac Studio",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/shop/buy-mac/mac-studio",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -840,7 +846,19 @@
 							"source": "everymac-studio-au",
 							"quote": "A$5199"
 						}
-					]
+					],
+					"us": {
+						"value": {
+							"USD": 3099
+						},
+						"evidence": [
+							{
+								"source": "us-mac-studio",
+								"quote": "\"raw_amount\":\"3099.00\""
+							}
+						],
+						"note": "Read from the price data embedded in Apple's US store page on 24 December 2026."
+					}
 				},
 				"memoryType": {
 					"value": "9600MHz LPDDR5X",
