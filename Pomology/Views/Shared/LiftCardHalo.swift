@@ -11,7 +11,7 @@
 		/// How far past the card the whole effect reaches.
 		static func reach(isStrong: Bool) -> CGFloat { margin + feather(isStrong: isStrong) }
 
-		private static func feather(isStrong: Bool) -> CGFloat { isStrong ? 130 : 60 }
+		private static func feather(isStrong: Bool) -> CGFloat { isStrong ? 130 : Tuning.liftSpread }
 
 		var progress: CGFloat
 		/// A stronger blur that fades out over a longer distance, with soft white behind the card, or black in Dark Mode. For a card with no glass.
@@ -26,7 +26,7 @@
 		var body: some View {
 			HazeEffect(
 				maskProvider: RoundedRectangleMaskProvider(cornerRadius: 28 + Self.margin, blurRadius: feather),
-				maxBlurRadius: (isStrong ? 5 : 2) * max(0, progress),
+				maxBlurRadius: (isStrong ? 5 : Tuning.liftBlur) * max(0, progress),
 				// It's redrawn as it grows, and it's too soft for the lost detail to show.
 				scale: 0.2
 			)

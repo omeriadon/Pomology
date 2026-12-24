@@ -1,0 +1,1619 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-applecare",
+	"name": "AppleCare",
+	"icon": "Services/AppleCare",
+	"category": "cover",
+	"order": 0,
+	"tagline": "Repairs and support beyond the warranty",
+	"summary": "AppleCare+ covers one device for accidents, battery wear and faults, and AppleCare One covers several in one monthly plan. Theft and loss cover is for iPhone, iPad and Apple Watch.",
+	"notes": [
+		"In Australia, AppleCare can only be bought from four days after a device is shipped or picked up.",
+		"Prices shown for AppleCare+ are examples. The price depends on the device."
+	],
+	"us": {
+		"notes": [
+			"AppleCare One Family is only sold in the United States. It costs US$49.99 a month and went on sale on 14 September 2026.",
+			"Prices shown for AppleCare+ are examples. The price depends on the device.",
+			"Service fees and theft or loss deductibles have tax added."
+		]
+	},
+	"plans": [
+		{
+			"id": "applecare-plus",
+			"name": "AppleCare+",
+			"summary": "Covers one device.",
+			"prices": [
+				{
+					"period": "month",
+					"label": "HomePod mini",
+					"from": true,
+					"amounts": {
+						"AUD": 1.49,
+						"USD": 0.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "HomePod mini 2 A$1.49 A$14.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ for HomePod mini\",\"baseName\":\"AppleCare+ for HomePod\",\"id\":\"SRPX2LL/A\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":0.99,\"display\":{\"smart\":\"$0.99\",\"actual\":\"$0.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$0.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "HomePod mini",
+					"from": true,
+					"amounts": {
+						"AUD": 14.99,
+						"USD": 9.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "HomePod mini 2 A$1.49 A$14.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ for HomePod mini\",\"baseName\":\"AppleCare+ for HomePod\",\"id\":\"SRQW2\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":9.99,\"display\":{\"smart\":\"$9.99\",\"actual\":\"$9.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$9.99/yr\""
+						}
+					]
+				},
+				{
+					"period": "month",
+					"label": "MacBook Air 13-inch",
+					"amounts": {
+						"AUD": 13.49,
+						"USD": 7.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "MacBook Air 13-inch A$13.49 A$134.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ for 13-inch MacBook Air (M4)\",\"baseName\":\"AppleCare+ WUIP for Mac Desktops & Laptops\",\"id\":\"SUXR2\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":7.99,\"display\":{\"smart\":\"$7.99\",\"actual\":\"$7.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$7.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "MacBook Air 13-inch",
+					"amounts": {
+						"AUD": 134.99,
+						"USD": 79.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "MacBook Air 13-inch A$13.49 A$134.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ for 13-inch MacBook Air (M4)\",\"baseName\":\"AppleCare+ WUIP for Mac Desktops & Laptops\",\"id\":\"SUXF2\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":79.99,\"display\":{\"smart\":\"$79.99\",\"actual\":\"$79.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$79.99/yr\""
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "theft-and-loss",
+			"name": "AppleCare+ with Theft and Loss",
+			"summary": "Covers one iPhone, iPad or Apple Watch, including if it’s lost or stolen.",
+			"prices": [
+				{
+					"period": "month",
+					"label": "Apple Watch SE 3",
+					"from": true,
+					"amounts": {
+						"AUD": 5.99,
+						"USD": 2.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Apple Watch SE 3 A$5.99 A$59.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for Apple Watch SE\",\"baseName\":\"AppleCare+ with Theft and Loss for Apple Watch\",\"id\":\"SXJR2\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":2.99,\"display\":{\"smart\":\"$2.99\",\"actual\":\"$2.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$2.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "Apple Watch SE 3",
+					"from": true,
+					"amounts": {
+						"AUD": 59.99,
+						"USD": 29.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Apple Watch SE 3 A$5.99 A$59.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for Apple Watch SE\",\"baseName\":\"AppleCare+ with Theft and Loss for Apple Watch\",\"id\":\"SXJV2\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":29.99,\"display\":{\"smart\":\"$29.99\",\"actual\":\"$29.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$29.99/yr\""
+						}
+					]
+				},
+				{
+					"period": "month",
+					"label": "Apple Watch Series 12",
+					"amounts": {
+						"AUD": 7.99,
+						"USD": 4.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Apple Watch Series 12 A$7.99 A$79.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for Apple Watch Series 12\",\"baseName\":\"AppleCare+ with Theft and Loss for Apple Watch\",\"id\":\"SH3K3\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":4.99,\"display\":{\"smart\":\"$4.99\",\"actual\":\"$4.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$4.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "Apple Watch Series 12",
+					"amounts": {
+						"AUD": 79.99,
+						"USD": 49.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Apple Watch Series 12 A$7.99 A$79.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for Apple Watch Series 12\",\"baseName\":\"AppleCare+ with Theft and Loss for Apple Watch\",\"id\":\"SH3F3\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":49.99,\"display\":{\"smart\":\"$49.99\",\"actual\":\"$49.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$49.99/yr\""
+						}
+					]
+				},
+				{
+					"period": "month",
+					"label": "iPad (A16)",
+					"amounts": {
+						"AUD": 9.49,
+						"USD": 5.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "iPad A$9.49 A$94.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for iPad (A16)\",\"baseName\":\"AppleCare+ with Theft and Loss\",\"id\":\"SW4U2LL/A\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":5.99,\"display\":{\"smart\":\"$5.99\",\"actual\":\"$5.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$5.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "iPad (A16)",
+					"amounts": {
+						"AUD": 94.99,
+						"USD": 59.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "iPad A$9.49 A$94.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for iPad (A16)\",\"baseName\":\"AppleCare+ with Theft and Loss\",\"id\":\"SW4V2LL/A\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":59.99,\"display\":{\"smart\":\"$59.99\",\"actual\":\"$59.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$59.99/yr\""
+						}
+					]
+				},
+				{
+					"period": "month",
+					"label": "iPhone 18 Pro",
+					"amounts": {
+						"AUD": 22.49,
+						"USD": 14.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "iPhone 18 Pro, iPhone 18 Pro Max A$22.49 A$224.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for iPhone 18 Pro\",\"baseName\":\"AppleCare+ with Theft and Loss WUIP for iPhone\",\"id\":\"SHNP3\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":14.99,\"display\":{\"smart\":\"$14.99\",\"actual\":\"$14.99\",\"coverageTerm\":\"Monthly coverage until cancelled\",\"coveragePrice\":\"$14.99/mo.\""
+						}
+					]
+				},
+				{
+					"period": "year",
+					"label": "iPhone 18 Pro",
+					"amounts": {
+						"AUD": 224.99,
+						"USD": 149.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "iPhone 18 Pro, iPhone 18 Pro Max A$22.49 A$224.99"
+						},
+						{
+							"source": "apple-us-prices",
+							"quote": "\"name\":\"AppleCare+ with Theft and Loss for iPhone 18 Pro\",\"baseName\":\"AppleCare+ with Theft and Loss WUIP for iPhone\",\"id\":\"SHNQ3\",\"coverageType\":\"Evergreen\",\"price\":{\"value\":149.99,\"display\":{\"smart\":\"$149.99\",\"actual\":\"$149.99\",\"coverageTerm\":\"Annual coverage until cancelled\",\"coveragePrice\":\"$149.99/yr\""
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "one",
+			"name": "AppleCare One",
+			"summary": "Covers up to three of one person’s devices, with more for a fee.",
+			"prices": [
+				{
+					"period": "month",
+					"from": true,
+					"amounts": {
+						"AUD": 29.99,
+						"USD": 19.99
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Starting at A$29.99/mo. until cancelled."
+						},
+						{
+							"source": "apple-us",
+							"quote": "Up to three products starting at $19.99/mo. until cancelled."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "one-family",
+			"name": "AppleCare One Family",
+			"summary": "Covers every eligible device for up to six people in Family Sharing.",
+			"regions": [
+				"US"
+			],
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"USD": 49.99
+					},
+					"evidence": [
+						{
+							"source": "apple-us",
+							"quote": "All your family’s eligible products for $49.99/mo. until cancelled."
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "cover",
+			"title": "Coverage",
+			"symbol": "checkmark.shield",
+			"features": [
+				{
+					"id": "people-covered",
+					"label": "People Covered",
+					"symbol": "person.2",
+					"values": {
+						"applecare-plus": "1",
+						"theft-and-loss": "1",
+						"one": "1",
+						"one-family": "Up to 6 people"
+					},
+					"note": "One person means the plan covers one owner’s device or devices.",
+					"evidence": [
+						{
+							"source": "au-one-terms",
+							"quote": "Family Sharing is not applicable to this Plan."
+						},
+						{
+							"source": "apple-us",
+							"quote": "Cover devices for up to six people in your Family Sharing group, including yourself"
+						},
+						{
+							"source": "apple-au",
+							"quote": "AppleCare+ covers a single product."
+						}
+					],
+					"us": {
+						"values": {
+							"applecare-plus": "1",
+							"theft-and-loss": "1",
+							"one": "1",
+							"one-family": "Up to 6 people"
+						},
+						"note": "One person means the plan covers one owner’s device or devices. AppleCare One Family is only sold in the United States.",
+						"evidence": [
+							{
+								"source": "au-one-terms",
+								"quote": "Family Sharing is not applicable to this Plan."
+							},
+							{
+								"source": "apple-us",
+								"quote": "Cover devices for up to six people in your Family Sharing group, including yourself"
+							},
+							{
+								"source": "apple-au",
+								"quote": "AppleCare+ covers a single product."
+							}
+						]
+					}
+				},
+				{
+					"id": "devices-covered",
+					"label": "Devices Covered",
+					"symbol": "laptopcomputer.and.iphone",
+					"values": {
+						"applecare-plus": "1",
+						"theft-and-loss": "1",
+						"one": "Up to 3, more for a fee",
+						"one-family": "All eligible devices"
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "AppleCare+ covers a single product."
+						},
+						{
+							"source": "apple-au",
+							"quote": "Protect up to three of your products at one low price. Add more for A$8.99/mo. each"
+						},
+						{
+							"source": "apple-us",
+							"quote": "All current eligible products are automatically covered without extra fees"
+						}
+					]
+				},
+				{
+					"id": "products",
+					"label": "Products",
+					"symbol": "square.grid.2x2",
+					"detail": "The kinds of product the plan can cover.",
+					"values": {
+						"applecare-plus": "Mac, displays, Vision Pro, headphones, home and more",
+						"theft-and-loss": "iPhone, iPad and Apple Watch",
+						"one": "Most Apple devices and displays",
+						"one-family": "Most Apple devices and displays"
+					},
+					"note": "Apple’s Australian terms also offer AppleCare+ without theft and loss for iPhone, iPad and Apple Watch, but its pricing page lists only the Theft and Loss price for them.",
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "AppleCare+ for Apple TV"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for Apple Watch"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Apple-branded Mac computer or display"
+						},
+						{
+							"source": "apple-us",
+							"quote": "All your family’s eligible products"
+						}
+					]
+				},
+				{
+					"id": "extra-device-price",
+					"label": "Extra Device Price",
+					"symbol": "plus.circle",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": false,
+						"one": "A$8.99 a month each",
+						"one-family": "No extra fee"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": false,
+							"theft-and-loss": false,
+							"one": "US$5.99 a month each",
+							"one-family": "No extra fee"
+						},
+						"evidence": [
+							{
+								"source": "apple-us",
+								"quote": "AppleCare+ covers a single product."
+							},
+							{
+								"source": "apple-us",
+								"quote": "Add more products anytime for $5.99/mo. each"
+							},
+							{
+								"source": "apple-us",
+								"quote": "All current eligible products are automatically covered without extra fees"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "AppleCare+ covers a single product."
+						},
+						{
+							"source": "apple-au",
+							"quote": "Add more for A$8.99/mo. each"
+						},
+						{
+							"source": "apple-us",
+							"quote": "All current eligible products are automatically covered without extra fees"
+						}
+					]
+				},
+				{
+					"id": "new-devices-automatic",
+					"label": "New Devices Added Automatically",
+					"symbol": "plus.arrow.trianglehead.clockwise",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": false,
+						"one": false,
+						"one-family": true
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "AppleCare+ covers a single product."
+						},
+						{
+							"source": "us-support-one",
+							"quote": "For AppleCare One Individual, you need to manually choose the devices you want to cover"
+						},
+						{
+							"source": "apple-us",
+							"quote": "And newly purchased products are automatically added"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "repairs",
+			"title": "Repairs",
+			"symbol": "wrench.and.screwdriver",
+			"features": [
+				{
+					"id": "accidental-damage",
+					"label": "Accidental Damage",
+					"symbol": "burst",
+					"detail": "Repairs for drops, spills and other accidents, each with a service fee.",
+					"values": {
+						"applecare-plus": "Unlimited",
+						"theft-and-loss": "Unlimited",
+						"one": "Unlimited",
+						"one-family": "Unlimited"
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "(ii) unlimited incidents of accidental damage"
+						},
+						{
+							"source": "au-plus-terms",
+							"quote": "this Plan entitles you to unlimited Service Events for ADH"
+						},
+						{
+							"source": "apple-us",
+							"quote": "Get unlimited coverage against accidents like drops and spills."
+						}
+					]
+				},
+				{
+					"id": "hardware-faults",
+					"label": "Hardware Faults",
+					"symbol": "exclamationmark.triangle",
+					"detail": "Repairs for defects in materials or workmanship.",
+					"values": {
+						"applecare-plus": true,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "a defect in materials and workmanship has arisen in the Covered Equipment"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "a defect in materials and workmanship has arisen in the Covered Equipment"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "defect in materials and workmanship has arisen in the Covered Equipment"
+						},
+						{
+							"source": "apple-us",
+							"quote": "There are no service fees for mechanical failures."
+						}
+					]
+				},
+				{
+					"id": "battery-replacement",
+					"label": "Battery Replacement",
+					"symbol": "battery.100percent",
+					"detail": "A new battery at no extra charge.",
+					"values": {
+						"applecare-plus": "Below 80% capacity",
+						"theft-and-loss": "Below 80% capacity",
+						"one": "Below 80% capacity",
+						"one-family": "Below 80% capacity"
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "AppleCare covers battery replacements at no extra charge if the capacity drops below 80 per cent."
+						},
+						{
+							"source": "apple-us",
+							"quote": "batteries that retain less than 80% of their original capacity"
+						}
+					]
+				},
+				{
+					"id": "power-surge",
+					"label": "Power Surge Damage",
+					"symbol": "bolt",
+					"values": {
+						"applecare-plus": null,
+						"theft-and-loss": null,
+						"one": true,
+						"one-family": true
+					},
+					"note": "Apple names surge protection only for AppleCare One. Its AppleCare+ terms don’t mention power surges either way.",
+					"evidence": [
+						{
+							"source": "au-one-terms",
+							"quote": "which includes coverage for Power Surge"
+						},
+						{
+							"source": "apple-us",
+							"quote": "for theft, loss, and surge protection (AppleCare One)"
+						}
+					]
+				},
+				{
+					"id": "accessories",
+					"label": "iPad Pencil and Keyboard",
+					"symbol": "applepencil.and.scribble",
+					"detail": "One Apple Pencil and one Apple iPad keyboard used with a covered iPad.",
+					"values": {
+						"applecare-plus": "Accidental damage",
+						"theft-and-loss": "Accidental damage",
+						"one": "Accidental damage",
+						"one-family": "Accidental damage"
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "one compatible Apple Pencil and one compatible Apple-branded iPad keyboard used with your iPad are also covered"
+						},
+						{
+							"source": "apple-us",
+							"quote": "All plans also cover any in-box cables and power adapters that came with your covered Apple product."
+						}
+					]
+				},
+				{
+					"id": "express-replacement",
+					"label": "Express Replacement",
+					"symbol": "shippingbox.and.arrow.backward",
+					"detail": "Apple sends a replacement so you don’t have to wait for a repair.",
+					"values": {
+						"applecare-plus": true,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"note": "Not offered for every product or in every area.",
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Request a replacement device, and we’ll ship it to you so you don’t have to wait for a repair."
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "Express Replacement Service (“ERS”)"
+						},
+						{
+							"source": "apple-au",
+							"quote": "AppleCare+ and AppleCare One offer quick and convenient repair options with low service fees."
+						}
+					]
+				},
+				{
+					"id": "same-day-iphone",
+					"label": "Same-Day iPhone Repair",
+					"symbol": "clock.badge.checkmark",
+					"values": {
+						"applecare-plus": true,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"note": "Only in some areas, and not for theft or loss replacements.",
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Same-day service is available for iPhone in most major metropolitan areas."
+						},
+						{
+							"source": "apple-au",
+							"quote": "Get repairs as soon as the same day at the Apple Store or with an Apple Authorised Service Provider."
+						}
+					]
+				},
+				{
+					"id": "onsite-mac",
+					"label": "Onsite Desktop Mac Service",
+					"symbol": "desktopcomputer",
+					"values": {
+						"applecare-plus": true,
+						"theft-and-loss": false,
+						"one": true,
+						"one-family": true
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "We’ll send a technician to you or have a courier pick up your Mac desktop for service."
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "apple-us",
+							"quote": "We’ll send a technician to you or have a courier pick up your Mac for service."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "theft-loss",
+			"title": "Theft and Loss",
+			"symbol": "lock.shield",
+			"features": [
+				{
+					"id": "theft-and-loss",
+					"label": "Theft and Loss Cover",
+					"symbol": "location.magnifyingglass",
+					"detail": "A replacement if your iPhone, iPad or Apple Watch is lost or stolen.",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "apple-au",
+							"quote": "Theft and loss coverage is included for iPhone, iPad and Apple Watch with both your AppleCare+ with Theft and Loss and AppleCare One plans."
+						},
+						{
+							"source": "apple-us",
+							"quote": "with theft and loss coverage for iPhone, iPad, and Apple Watch"
+						}
+					]
+				},
+				{
+					"id": "claims-per-year",
+					"label": "Theft and Loss Claims a Year",
+					"symbol": "calendar",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": "2 per device",
+						"one": "3 shared",
+						"one-family": "6 shared"
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "apple-au",
+							"quote": "two claims under AppleCare+ and three claims under AppleCare One"
+						},
+						{
+							"source": "apple-us",
+							"quote": "six claims under AppleCare One Family"
+						}
+					]
+				},
+				{
+					"id": "find-my-required",
+					"label": "Find My Required",
+					"symbol": "findmy",
+					"detail": "Find My has to be on for a theft or loss claim.",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"note": "AppleCare+ without theft and loss has no such claim to make.",
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "apple-au",
+							"quote": "Theft and loss coverage requires you to have Find My enabled"
+						},
+						{
+							"source": "apple-us",
+							"quote": "Theft and loss coverage requires you to have Find My enabled on your device at the time it is lost or stolen."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "support",
+			"title": "Support",
+			"symbol": "questionmark.bubble",
+			"features": [
+				{
+					"id": "priority-support",
+					"label": "24/7 Priority Support",
+					"symbol": "phone.badge.clock",
+					"values": {
+						"applecare-plus": true,
+						"theft-and-loss": true,
+						"one": true,
+						"one-family": true
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "24/7 priority support from Apple experts"
+						},
+						{
+							"source": "au-plus-terms",
+							"quote": "Apple will provide you with priority access to telephone and web-based technical support"
+						},
+						{
+							"source": "apple-us",
+							"quote": "Contact us via text, the Apple Support app, phone, online, or in person at the Apple Store."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fees",
+			"title": "Service Fees",
+			"symbol": "australiandollarsign.circle",
+			"features": [
+				{
+					"id": "fee-iphone-screen",
+					"label": "iPhone Screen or Back Glass",
+					"symbol": "iphone.gen3",
+					"values": {
+						"applecare-plus": "A$45",
+						"theft-and-loss": "A$45",
+						"one": "A$45",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "The iPhone Duo’s inner display and cover layer have their own fees.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$29",
+							"theft-and-loss": "US$29",
+							"one": "US$29",
+							"one-family": "US$29"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$29 for outer display and back glass damage"
+							}
+						],
+						"note": "The iPhone Duo’s inner display and cover layer have their own fees."
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "Outer Display-Only Accidental Damage: A$45"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "Outer Display-Only Accidental Damage"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Outer Display-Only Accidental Damage: A$45"
+						},
+						{
+							"source": "apple-au",
+							"quote": "A$45–A$149 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-iphone-other",
+					"label": "iPhone Other Damage",
+					"symbol": "iphone.gen3.badge.exclamationmark",
+					"values": {
+						"applecare-plus": "A$149",
+						"theft-and-loss": "A$149",
+						"one": "A$149",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": "US$99",
+							"theft-and-loss": "US$99",
+							"one": "US$99",
+							"one-family": "US$99"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$99 for other accidental damage"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Other accidents like liquid damage are covered, any time you need, for a flat fee. A$149 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-ipad-screen",
+					"label": "iPad Screen",
+					"symbol": "ipad",
+					"values": {
+						"applecare-plus": "A$45",
+						"theft-and-loss": "A$45",
+						"one": "A$45",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "Only recent iPads: iPad (A16), iPad mini (A17 Pro) and later, and iPad Air and iPad Pro from M2 and M4.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$29",
+							"theft-and-loss": "US$29",
+							"one": "US$29",
+							"one-family": "US$29"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$29 for screen damage"
+							}
+						],
+						"note": "Only recent iPads: iPad (A16), iPad mini (A17 Pro) and later, and iPad Air and iPad Pro from M2 and M4."
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Damaged screens can be repaired as often as you need for a low fee — often in the same day. A$45 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-ipad-other",
+					"label": "iPad Other Damage",
+					"symbol": "ipad.badge.exclamationmark",
+					"values": {
+						"applecare-plus": "A$149",
+						"theft-and-loss": "A$149",
+						"one": "A$149",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "Older iPads have a lower fee: A$65.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$99",
+							"theft-and-loss": "US$99",
+							"one": "US$99",
+							"one-family": "US$99"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$99 for accidental damage"
+							}
+						],
+						"note": "Older iPads have a lower fee: US$49."
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "M4), iPad (A16), iPad mini (A17 Pro), iPad mini (A20"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-mac-screen",
+					"label": "Mac Screen or Enclosure",
+					"symbol": "laptopcomputer",
+					"values": {
+						"applecare-plus": "A$79–A$149",
+						"theft-and-loss": "Not covered",
+						"one": "A$79–A$149",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "The lower fee is for MacBook Neo.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$49–US$99",
+							"theft-and-loss": "Not covered",
+							"one": "US$49–US$99",
+							"one-family": "US$49–US$99"
+						},
+						"evidence": [
+							{
+								"source": "apple-us",
+								"quote": "Damaged screens or external enclosures can be repaired as many times as you need for a low fee. $49–$99 service fee"
+							},
+							{
+								"source": "au-tl-terms",
+								"quote": "AppleCare+ with Theft and Loss for iPhone"
+							}
+						],
+						"note": "The lower fee is for MacBook Neo."
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Damaged screens or external enclosures can be repaired as many times as you need for a low fee. A$79–A$149 service fee"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-mac-other",
+					"label": "Mac Other Damage",
+					"symbol": "laptopcomputer.trianglebadge.exclamationmark",
+					"values": {
+						"applecare-plus": "A$249–A$429",
+						"theft-and-loss": "Not covered",
+						"one": "A$249–A$429",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "The lower fee is for MacBook Neo.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$149–US$299",
+							"theft-and-loss": "Not covered",
+							"one": "US$149–US$299",
+							"one-family": "US$149–US$299"
+						},
+						"evidence": [
+							{
+								"source": "apple-us",
+								"quote": "$149–$299 service fee"
+							},
+							{
+								"source": "au-tl-terms",
+								"quote": "AppleCare+ with Theft and Loss for iPhone"
+							}
+						],
+						"note": "The lower fee is for MacBook Neo."
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Other accidents like liquid damage are covered, any time you need, for a flat fee. A$249–A$429 service fee"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-watch",
+					"label": "Apple Watch Damage",
+					"symbol": "applewatch",
+					"values": {
+						"applecare-plus": "A$99–A$119",
+						"theft-and-loss": "A$99–A$119",
+						"one": "A$99–A$119",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "Ultra and Hermès models have the higher fee.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$69–US$79",
+							"theft-and-loss": "US$69–US$79",
+							"one": "US$69–US$79",
+							"one-family": "US$69–US$79"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$69 for accidental damage"
+							},
+							{
+								"source": "us-fees",
+								"quote": "$79 for accidental damage to Apple Watch Ultra and Hermès"
+							}
+						],
+						"note": "Ultra and Hermès models have the higher fee."
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "Apple Watch (excluding Ultra, Hermès and Edition): A$99"
+						},
+						{
+							"source": "au-plus-terms",
+							"quote": "Apple Watch Ultra: A$119"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-headphones",
+					"label": "AirPods and Beats Damage",
+					"symbol": "airpods",
+					"values": {
+						"applecare-plus": "A$45",
+						"theft-and-loss": "Not covered",
+						"one": "A$45",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": "US$29",
+							"theft-and-loss": "Not covered",
+							"one": "US$29",
+							"one-family": "US$29"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "AirPods and Beats: $29 for accidental damage"
+							},
+							{
+								"source": "au-tl-terms",
+								"quote": "AppleCare+ with Theft and Loss for iPhone"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "AirPods: A$45"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-ipad-accessory",
+					"label": "Pencil or iPad Keyboard Damage",
+					"symbol": "applepencil.and.scribble",
+					"values": {
+						"applecare-plus": "A$45",
+						"theft-and-loss": "A$45",
+						"one": "A$45",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": "US$29",
+							"theft-and-loss": "US$29",
+							"one": "US$29",
+							"one-family": "US$29"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$29 for accessory damage"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Damaged iPad accessories like Apple Pencil or an Apple-branded keyboard can be replaced for a small fee. A$45 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-home",
+					"label": "Apple TV and Home Damage",
+					"symbol": "homepod.and.appletv",
+					"values": {
+						"applecare-plus": "A$19–A$55",
+						"theft-and-loss": "Not covered",
+						"one": "A$19–A$55",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": "US$15–US$39",
+							"theft-and-loss": "Not covered",
+							"one": "US$15–US$39",
+							"one-family": "US$15–US$39"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$15 for accidental damage to Apple TV"
+							},
+							{
+								"source": "us-fees",
+								"quote": "$39 for accidental damage to Apple HomeView"
+							},
+							{
+								"source": "au-tl-terms",
+								"quote": "AppleCare+ with Theft and Loss for iPhone"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "Apple TV: A$19"
+						},
+						{
+							"source": "au-plus-terms",
+							"quote": "Apple HomeView: A$55"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-vision",
+					"label": "Vision Pro Damage",
+					"symbol": "vision.pro",
+					"values": {
+						"applecare-plus": "A$449",
+						"theft-and-loss": "Not covered",
+						"one": "A$449",
+						"one-family": "Not sold in Australia"
+					},
+					"note": "Damage to included accessories only is A$45.",
+					"us": {
+						"values": {
+							"applecare-plus": "US$299",
+							"theft-and-loss": "Not covered",
+							"one": "US$299",
+							"one-family": "US$299"
+						},
+						"evidence": [
+							{
+								"source": "us-fees",
+								"quote": "$299 for other accidental damage"
+							},
+							{
+								"source": "au-tl-terms",
+								"quote": "AppleCare+ with Theft and Loss for iPhone"
+							}
+						],
+						"note": "Damage to included accessories only is US$29."
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "Accidents like liquid damage are covered, any time you need, for a flat fee. A$449 service fee"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "AppleCare+ with Theft and Loss for iPhone"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-theft-iphone",
+					"label": "iPhone Theft or Loss",
+					"symbol": "iphone.badge.location",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": "A$229",
+						"one": "A$229",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": false,
+							"theft-and-loss": "US$149",
+							"one": "US$149",
+							"one-family": "US$149"
+						},
+						"evidence": [
+							{
+								"source": "au-plus-terms",
+								"quote": "to replace Covered Equipment that is lost or stolen"
+							},
+							{
+								"source": "us-fees",
+								"quote": "$149 for theft and loss"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Theft and Loss: A$229"
+						},
+						{
+							"source": "apple-au",
+							"quote": "A$229 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-theft-ipad",
+					"label": "iPad Theft or Loss",
+					"symbol": "ipad.badge.location",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": "A$199",
+						"one": "A$199",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": false,
+							"theft-and-loss": "US$129",
+							"one": "US$129",
+							"one-family": "US$129"
+						},
+						"evidence": [
+							{
+								"source": "au-plus-terms",
+								"quote": "to replace Covered Equipment that is lost or stolen"
+							},
+							{
+								"source": "us-fees",
+								"quote": "$129 for theft or loss (all models)"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Theft and Loss: A$199"
+						},
+						{
+							"source": "apple-au",
+							"quote": "A$199 service fee"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				},
+				{
+					"id": "fee-theft-watch",
+					"label": "Apple Watch Theft or Loss",
+					"symbol": "applewatch.badge.exclamationmark",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": "A$179",
+						"one": "A$179",
+						"one-family": "Not sold in Australia"
+					},
+					"us": {
+						"values": {
+							"applecare-plus": false,
+							"theft-and-loss": "US$119",
+							"one": "US$119",
+							"one-family": "US$119"
+						},
+						"evidence": [
+							{
+								"source": "au-plus-terms",
+								"quote": "to replace Covered Equipment that is lost or stolen"
+							},
+							{
+								"source": "us-fees",
+								"quote": "$119 for theft and loss"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "to replace Covered Equipment that is lost or stolen"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Apple Watch (all models) Theft and Loss: A$179"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "Apple Watch (all models) Theft and Loss: A$179"
+						},
+						{
+							"source": "us-support-one",
+							"quote": "AppleCare One Family is available only in the United States."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "buying",
+			"title": "Buying",
+			"symbol": "cart",
+			"features": [
+				{
+					"id": "sign-up-window",
+					"label": "Buying for a New Device",
+					"symbol": "bag.badge.plus",
+					"values": {
+						"applecare-plus": "Within 60 days of purchase",
+						"theft-and-loss": "Within 60 days of purchase",
+						"one": "Within 60 days of purchase",
+						"one-family": "Within 60 days of purchase"
+					},
+					"note": "AppleCare One Family adds eligible devices itself.",
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "For 60 days after a new Apple purchase, you can get a new plan through the Settings app on your iPhone, iPad or Mac."
+						},
+						{
+							"source": "apple-us",
+							"quote": "For 60 days after a new Apple purchase, you can get a new plan through the Settings app on your iPhone, iPad, or Mac."
+						}
+					]
+				},
+				{
+					"id": "older-devices",
+					"label": "Devices You Already Own",
+					"symbol": "clock.arrow.circlepath",
+					"detail": "The oldest device that can be added after the 60 days.",
+					"values": {
+						"applecare-plus": false,
+						"theft-and-loss": false,
+						"one": "Under 4 years; headphones under 1",
+						"one-family": "Under 4 years; headphones under 1"
+					},
+					"evidence": [
+						{
+							"source": "apple-au",
+							"quote": "For 60 days after a new Apple purchase, you can get a new plan"
+						},
+						{
+							"source": "apple-au",
+							"quote": "Devices must be less than 4 years old and headphones must be less than 1 year old"
+						},
+						{
+							"source": "apple-us",
+							"quote": "Devices must be less than 4 years old and headphones must be less than 1 year old"
+						}
+					]
+				},
+				{
+					"id": "condition",
+					"label": "Condition Required",
+					"symbol": "checkmark.seal",
+					"values": {
+						"applecare-plus": "Bought new",
+						"theft-and-loss": "Bought new",
+						"one": "Good working order; may be checked",
+						"one-family": "Good working order; may be checked"
+					},
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "Covered Equipment must have been purchased or leased as"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "Covered Equipment must have been purchased or leased as new from Apple or an Apple Authorised Reseller."
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Covered Devices that are in good physical"
+						},
+						{
+							"source": "apple-us",
+							"quote": "a diagnostic check and/or inspection may be required"
+						}
+					]
+				},
+				{
+					"id": "payment-terms",
+					"label": "Payment Terms",
+					"symbol": "creditcard",
+					"values": {
+						"applecare-plus": "Monthly, annual or fixed term",
+						"theft-and-loss": "Monthly, annual or fixed term",
+						"one": "Monthly",
+						"one-family": "Monthly"
+					},
+					"note": "Fixed terms are in Apple’s terms but not on its pricing page, and not every product has every option.",
+					"evidence": [
+						{
+							"source": "au-plus-terms",
+							"quote": "whether for a fixed term of"
+						},
+						{
+							"source": "au-tl-terms",
+							"quote": "whether for a fixed term of"
+						},
+						{
+							"source": "au-one-terms",
+							"quote": "Your Plan Term is one (1) month."
+						},
+						{
+							"source": "apple-us",
+							"quote": "All your family’s eligible products for $49.99/mo. until cancelled."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "apple-us",
+			"quote": "AppleCare One Family covers all eligible devices for up to six people in your family."
+		},
+		{
+			"source": "us-support-one",
+			"quote": "AppleCare One Family is available only in the United States."
+		},
+		{
+			"source": "macrumors-family",
+			"quote": "iPhone, iPad, and Mac users in the United States can now sign up for AppleCare One Family"
+		},
+		{
+			"source": "apple-au",
+			"quote": "Due to local regulations, AppleCare coverage can be purchased four days after your device is shipped or picked up."
+		},
+		{
+			"source": "apple-us",
+			"quote": "Each incident of accidental damage protection is subject to a service fee plus applicable tax."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"apple-au": {
+			"title": "AppleCare - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/applecare/",
+			"checked": "2026-12-23"
+		},
+		"apple-us": {
+			"title": "AppleCare - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/applecare/",
+			"checked": "2026-12-23"
+		},
+		"apple-us-prices": {
+			"title": "Apple Store US prices for the AppleCare page",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/shop/mcm/product-price?parts=SD8K3,SD8N3,SX3Y2,SX4L2,SX432,SX4Q2,SHNP3,SHNQ3,SHPG3,SHPH3,SGDK3,SGDN3,SGCX3,SGD13,SGJU3,SGJY3,SD6P3,SD6M3,SUXR2,SUXF2,SUXT2,SUXG2,SGLP3,SGL83,SD423,SD3X3,SRQN2,SR2V2,SGNA3,SGMV3,SGQ03,SGPG3,SD7R3,SD7M3,SD7Q3,SD7L3,SW4U2LL/A,SW4V2LL/A,SGYD3,SGY83,SD8T3,SD903,SD8U3,SD913,SXU72,SXUG2,SXU82,SXUJ2,SXJR2,SXJV2,SH3K3,SH3F3,SH403,SH3V3,SH733,SH743,SH7C3,SH7D3,SLG72,SQJD2,SRPY2LL/A,SRQX2,SYM82,SYM92,SQKL2LL/A,SQJ82,SRPX2,SRQW2,ACPLUS_HOMEVIEW_MAIN,SGTP3,SJ353,SJ333,SRPX2LL/A,SQKE2LL/A,SQJ22",
+			"checked": "2026-12-23"
+		},
+		"au-plus-terms": {
+			"title": "AppleCare+ terms and conditions, Australia",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_au_tc.pdf",
+			"checked": "2026-12-23"
+		},
+		"au-tl-terms": {
+			"title": "AppleCare+ with Theft and Loss terms and conditions, Australia",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_au_tl.pdf",
+			"checked": "2026-12-23"
+		},
+		"au-one-terms": {
+			"title": "AppleCare One terms and conditions, Australia",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareone_au_tc.pdf",
+			"checked": "2026-12-23"
+		},
+		"us-fees": {
+			"title": "AppleCare service fees and deductibles",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/legal/applecare/fees-deductibles/",
+			"checked": "2026-12-23"
+		},
+		"us-support-one": {
+			"title": "Add or remove a device from your AppleCare One plan",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-us/122224",
+			"checked": "2026-12-23"
+		},
+		"macrumors-family": {
+			"title": "AppleCare One Family Launches at $49.99 Per Month",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/09/14/applecare-one-family-launches/",
+			"checked": "2026-12-23"
+		}
+	}
+}

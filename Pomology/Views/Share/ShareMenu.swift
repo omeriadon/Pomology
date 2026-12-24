@@ -30,10 +30,10 @@ extension View {
 	func shareCardToolbar(
 		_ link: DeepLink,
 		title: String,
-		artwork: ShareCardArtwork? = nil,
+		artwork: ShareCardArtwork?...,
 		@ViewBuilder card: @escaping () -> some View
 	) -> some View {
-		modifier(ShareCardToolbarModifier(link: link, title: title, artwork: artwork, card: card))
+		modifier(ShareCardToolbarModifier(link: link, title: title, artwork: artwork.compactMap(\.self), card: card))
 	}
 }
 
@@ -41,7 +41,7 @@ private struct ShareCardToolbarModifier<Card: View>: ViewModifier {
 	@State private var isSharing = false
 	let link: DeepLink
 	let title: String
-	let artwork: ShareCardArtwork?
+	let artwork: [ShareCardArtwork]
 	let card: () -> Card
 
 	func body(content: Content) -> some View {
@@ -55,9 +55,8 @@ private struct ShareCardToolbarModifier<Card: View>: ViewModifier {
 				ShareCardSheet(
 					title: title,
 					link: link,
-					showsAppearance: false,
-					artwork: { _ in [artwork].compactMap(\.self) }
-				) { _, _ in
+					artwork: { _ in artwork }
+				) { _ in
 					card()
 				}
 				// A page can be reused for another item, which must never get this one's card.

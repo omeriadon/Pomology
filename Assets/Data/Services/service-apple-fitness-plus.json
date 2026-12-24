@@ -1,0 +1,323 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-fitness-plus",
+	"name": "Apple Fitness+",
+	"icon": "Services/Apple Fitness+",
+	"category": "entertainment",
+	"order": 4,
+	"tagline": "Workouts and meditation",
+	"summary": "Video workouts, meditations and strength plans in the Fitness app. An Apple Watch is optional.",
+	"launched": "2020-12-14",
+	"trial": "One month free for new subscribers. Three months with an eligible new Apple device.",
+	"notes": [],
+	"plans": [
+		{
+			"id": "fitness-plus",
+			"name": "Apple Fitness+",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 14.99,
+						"USD": 9.99
+					},
+					"evidence": [
+						{
+							"source": "aunews",
+							"quote": "A$14.99 inc. GST per month"
+						},
+						{
+							"source": "usnews",
+							"quote": "$9.99 (U.S.) per month"
+						},
+						{
+							"source": "au",
+							"quote": "A$14.99 per month after trial."
+						},
+						{
+							"source": "us",
+							"quote": "$9.99/month after trial."
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 119.99,
+						"USD": 79.99
+					},
+					"evidence": [
+						{
+							"source": "aunews",
+							"quote": "A$119.99 inc. GST per year"
+						},
+						{
+							"source": "usnews",
+							"quote": "$79.99 (U.S.) per year"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "workouts",
+			"title": "Workouts",
+			"symbol": "figure.run",
+			"features": [
+				{
+					"id": "workout-types",
+					"label": "Workout Types",
+					"symbol": "figure.mixed.cardio",
+					"detail": "Such as Strength, HIIT, Yoga, Pilates, Cycling, Rowing and Dance.",
+					"values": {
+						"fitness-plus": "12"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "12 workout types"
+						}
+					]
+				},
+				{
+					"id": "meditation",
+					"label": "Guided Meditation",
+					"symbol": "apple.meditate",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "12 different workout types, and Meditation too."
+						}
+					]
+				},
+				{
+					"id": "new-sessions",
+					"label": "New Sessions Weekly",
+					"symbol": "calendar.badge.plus",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "With new sessions added every week."
+						}
+					]
+				},
+				{
+					"id": "lengths",
+					"label": "Session Length",
+					"symbol": "timer",
+					"values": {
+						"fitness-plus": "5 to 45 minutes"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "5 to 45 minutes, with or without equipment."
+						}
+					]
+				},
+				{
+					"id": "gym-strength",
+					"label": "Gym Strength",
+					"symbol": "dumbbell",
+					"detail": "Personalised four-week strength plans, on iPhone and iPad.",
+					"values": {
+						"fitness-plus": true
+					},
+					"note": "Needs iOS 27.3 or iPadOS 27.3.",
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Get a four-week training plan based on your level of experience and available equipment."
+						}
+					]
+				},
+				{
+					"id": "plans",
+					"label": "Workout Plans",
+					"symbol": "list.bullet.clipboard",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can also get premade plans based on the video workouts, meditations, durations and trainers you enjoy in Fitness+."
+						}
+					]
+				},
+				{
+					"id": "stacks",
+					"label": "Stacks",
+					"symbol": "square.stack",
+					"detail": "Queue several sessions back to back.",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Stacks allow you to select multiple video workouts and meditations to do back to back"
+						}
+					]
+				},
+				{
+					"id": "video-quality",
+					"label": "4K Video",
+					"symbol": "4k.tv",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "Explore the world’s largest library of 4K Ultra HD fitness and wellness content."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "devices",
+			"title": "Devices and Sharing",
+			"symbol": "laptopcomputer.and.iphone",
+			"features": [
+				{
+					"id": "watch-optional",
+					"label": "Apple Watch Not Required",
+					"symbol": "applewatch.slash",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "No. All you need is an iPhone to use Fitness+."
+						}
+					]
+				},
+				{
+					"id": "watch-metrics",
+					"label": "Apple Watch Metrics",
+					"symbol": "heart.text.square",
+					"detail": "Live heart rate, calories and Activity rings on screen.",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "you’ll get real‑time personal metrics on screen, like your heart rate"
+						}
+					]
+				},
+				{
+					"id": "airpods-heart-rate",
+					"label": "AirPods Heart Rate",
+					"symbol": "airpods.pro",
+					"detail": "With AirPods Pro 3 or Powerbeats Pro 2.",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "When you use AirPods Pro 3 or Powerbeats Pro 2 with Fitness+ workouts, you’ll see your real-time personal metrics"
+						}
+					]
+				},
+				{
+					"id": "apple-tv",
+					"label": "Works on Apple TV",
+					"symbol": "appletv",
+					"values": {
+						"fitness-plus": true
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "you can use Fitness+ video workouts on Apple TV."
+						}
+					]
+				},
+				{
+					"id": "family",
+					"label": "Family Sharing",
+					"symbol": "figure.2.descending",
+					"values": {
+						"fitness-plus": "Up to 6 people"
+					},
+					"evidence": [
+						{
+							"source": "au",
+							"quote": "You can share Apple Fitness+ with up to five family members."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "launch",
+			"quote": "launches Monday, December 14"
+		},
+		{
+			"source": "au",
+			"quote": "Sign up today and start working out for free."
+		},
+		{
+			"source": "au",
+			"quote": "1 month free"
+		},
+		{
+			"source": "au",
+			"quote": "New subscribers get 3 months free"
+		},
+		{
+			"source": "au",
+			"quote": "Get started with the purchase of an eligible device."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au": {
+			"title": "Apple Fitness+ - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-fitness-plus/",
+			"checked": "2026-12-23"
+		},
+		"us": {
+			"title": "Apple Fitness+ - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-fitness-plus/",
+			"checked": "2026-12-23"
+		},
+		"aunews": {
+			"title": "The redesigned Apple Health app is now available (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/12/the-redesigned-apple-health-app-is-now-available/",
+			"checked": "2026-12-23"
+		},
+		"usnews": {
+			"title": "The redesigned Apple Health app is now available",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/12/the-redesigned-apple-health-app-is-now-available/",
+			"checked": "2026-12-23"
+		},
+		"launch": {
+			"title": "Apple Fitness+: The future of fitness launches December 14",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2020/12/apple-fitness-plus-the-future-of-fitness-launches-december-14/",
+			"checked": "2026-12-23"
+		}
+	}
+}

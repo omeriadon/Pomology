@@ -1,0 +1,501 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-developer-program",
+	"name": "Apple Developer Program",
+	"symbol": "hammer",
+	"category": "developer",
+	"order": 0,
+	"tagline": "Build, test and release apps for Apple devices",
+	"summary": "A free account covers beta software and testing on your own devices. The yearly Apple Developer Program adds distribution, and the Enterprise Program is for large organisations’ in-house apps.",
+	"notes": [
+		"With a free account you can register up to 10 App IDs and 3 devices, which expire after 7 days, and install up to 3 apps per device.",
+		"Apps installed with a free account stop working after 7 days until they’re rebuilt and reinstalled.",
+		"An organisation must be a legal entity to join as an organisation."
+	],
+	"plans": [
+		{
+			"id": "free",
+			"name": "Free Account",
+			"summary": "Registering with an Apple Account.",
+			"prices": [
+				{
+					"period": "once",
+					"amounts": {
+						"AUD": 0,
+						"USD": 0
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "all you need to do is register for free with your Apple Account"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "program",
+			"name": "Apple Developer Program",
+			"summary": "For releasing apps on the App Store and elsewhere.",
+			"prices": [
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 144.99,
+						"USD": 99
+					},
+					"evidence": [
+						{
+							"source": "au-app-store",
+							"quote": "Apple Developer Program $144.99"
+						},
+						{
+							"source": "apple-enroll",
+							"quote": "The Apple Developer Program is 99 USD per membership year. Prices may vary by region and are listed in local currency during the enrollment process."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "enterprise",
+			"name": "Enterprise Program",
+			"summary": "For private, in-house apps at organisations with 100 or more employees.",
+			"prices": [
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": null,
+						"USD": 299
+					},
+					"note": "Apple publishes only the US price, US$299, and charges in local currency where it can.",
+					"evidence": [
+						{
+							"source": "apple-enterprise",
+							"quote": "The Apple Developer Enterprise Program is 299 USD per membership year or in local currency where available."
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "tools",
+			"title": "Software and Testing",
+			"symbol": "wrench.and.screwdriver",
+			"features": [
+				{
+					"id": "beta-releases",
+					"label": "Beta Xcode and OS Releases",
+					"symbol": "testtube.2",
+					"detail": "Early versions of Xcode and Apple’s operating systems.",
+					"values": {
+						"free": true,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Beta Xcode and OS releases"
+						}
+					]
+				},
+				{
+					"id": "on-device-testing",
+					"label": "On-Device Testing in Xcode",
+					"symbol": "iphone.badge.play",
+					"detail": "Running your app on your own hardware from Xcode.",
+					"values": {
+						"free": true,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "On-device testing using Xcode"
+						}
+					]
+				},
+				{
+					"id": "certificates",
+					"label": "Certificates, Identifiers and Profiles",
+					"symbol": "key",
+					"detail": "Managing signing certificates, app IDs and provisioning profiles online.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Certificates, Identifiers & Profiles"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) Certificates, Identifiers & Profiles"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				},
+				{
+					"id": "notarisation",
+					"label": "Mac Software Notarisation",
+					"symbol": "checkmark.seal",
+					"detail": "Apple’s check for Mac software shared outside the App Store.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Mac software notarization"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) Mac software notarization"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				}
+			]
+		},
+		{
+			"id": "support",
+			"title": "Community and Support",
+			"symbol": "lifepreserver",
+			"features": [
+				{
+					"id": "forums",
+					"label": "Developer Forums",
+					"symbol": "bubble.left.and.bubble.right",
+					"detail": "Apple’s online forums for developers.",
+					"values": {
+						"free": true,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Apple Developer Forums"
+						}
+					]
+				},
+				{
+					"id": "feedback-assistant",
+					"label": "Feedback Assistant",
+					"symbol": "exclamationmark.bubble",
+					"detail": "Reporting bugs and sending feedback to Apple.",
+					"values": {
+						"free": true,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Feedback Assistant"
+						}
+					]
+				},
+				{
+					"id": "meet-with-apple",
+					"label": "Meet with Apple Activities",
+					"symbol": "calendar",
+					"detail": "Apple’s sessions and events for developers.",
+					"values": {
+						"free": true,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Meet with Apple activities"
+						}
+					]
+				},
+				{
+					"id": "code-support",
+					"label": "Code-Level Support",
+					"symbol": "chevron.left.forwardslash.chevron.right",
+					"detail": "Help from Apple with your code.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": true
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Code-level support"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) Code-level support"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				}
+			]
+		},
+		{
+			"id": "distribution",
+			"title": "Distribution",
+			"symbol": "shippingbox",
+			"features": [
+				{
+					"id": "app-store-connect",
+					"label": "App Store Connect",
+					"symbol": "app.badge.checkmark",
+					"detail": "The tools for submitting and managing apps.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": false
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "App Store Connect"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) App Store Connect"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				},
+				{
+					"id": "testflight",
+					"label": "TestFlight",
+					"symbol": "airplane",
+					"detail": "Sending beta versions of apps to testers.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": false
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "TestFlight"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) TestFlight"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				},
+				{
+					"id": "xcode-cloud",
+					"label": "Xcode Cloud",
+					"symbol": "cloud",
+					"detail": "Apple’s service for building and testing apps in the cloud.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": false
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "Xcode Cloud"
+						},
+						{
+							"source": "apple-account",
+							"quote": "(blank) Xcode Cloud"
+						}
+					],
+					"note": "Apple’s table leaves the cell blank."
+				},
+				{
+					"id": "app-store",
+					"label": "App Store Distribution",
+					"symbol": "bag",
+					"detail": "Selling or giving away apps on the App Store.",
+					"values": {
+						"free": false,
+						"program": true,
+						"enterprise": false
+					},
+					"evidence": [
+						{
+							"source": "apple-programs",
+							"quote": "When you join the Apple Developer Program, you’re eligible to reach customers around the world on all Apple platforms."
+						},
+						{
+							"source": "apple-account",
+							"quote": "To build more advanced app capabilities and distribute apps, you’ll need to be an Apple Developer Program member or Apple Developer Enterprise Program member."
+						},
+						{
+							"source": "apple-enterprise",
+							"quote": "Use the program only to create proprietary, in-house apps for internal use, and to distribute these apps privately and securely to employees within the organization."
+						}
+					]
+				},
+				{
+					"id": "private-distribution",
+					"label": "Private Distribution",
+					"symbol": "lock",
+					"detail": "Sharing apps with chosen people or organisations instead of the public.",
+					"values": {
+						"free": false,
+						"program": "Custom apps and Ad Hoc",
+						"enterprise": "In-house apps for employees"
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "To build more advanced app capabilities and distribute apps, you’ll need to be an Apple Developer Program member or Apple Developer Enterprise Program member."
+						},
+						{
+							"source": "apple-enterprise",
+							"quote": "It allows you to use Apple Business, Ad Hoc distribution, or redemption codes to privately distribute custom apps to employees"
+						},
+						{
+							"source": "apple-enterprise",
+							"quote": "The Apple Developer Enterprise Program allows large organizations to develop and deploy proprietary, internal-use apps to their employees."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "joining",
+			"title": "Joining",
+			"symbol": "person.badge.plus",
+			"features": [
+				{
+					"id": "who-can-join",
+					"label": "Who Can Join",
+					"symbol": "person.crop.circle.badge.checkmark",
+					"values": {
+						"free": "Anyone with an Apple Account",
+						"program": "Individuals and organisations",
+						"enterprise": "Organisations with 100+ employees"
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "all you need to do is register for free with your Apple Account"
+						},
+						{
+							"source": "apple-account",
+							"quote": "You can enroll as an individual or enroll your organization."
+						},
+						{
+							"source": "apple-enterprise",
+							"quote": "Have 100 or more employees."
+						}
+					]
+				},
+				{
+					"id": "duns-number",
+					"label": "D-U-N-S Number",
+					"symbol": "number",
+					"detail": "A business identifier that Apple uses to check an organisation.",
+					"values": {
+						"free": false,
+						"program": "Organisations only",
+						"enterprise": "Required"
+					},
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "all you need to do is register for free with your Apple Account"
+						},
+						{
+							"source": "apple-enroll",
+							"quote": "Your organization (excluding government entities) must have a D-U-N-S Number"
+						},
+						{
+							"source": "apple-enterprise",
+							"quote": "Your organization must have a D-U-N-S Number"
+						}
+					]
+				},
+				{
+					"id": "fee-waiver",
+					"label": "Fee Waiver",
+					"symbol": "tag.slash",
+					"values": {
+						"free": false,
+						"program": "For eligible organisations",
+						"enterprise": null
+					},
+					"note": "A free account has no fee to waive. The sources don’t say whether the Enterprise Program fee can be waived.",
+					"evidence": [
+						{
+							"source": "apple-account",
+							"quote": "all you need to do is register for free with your Apple Account"
+						},
+						{
+							"source": "apple-enroll",
+							"quote": "If you’re a nonprofit organization, accredited educational institution, or government entity and meet certain requirements, you can request a fee waiver."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "apple-account",
+			"quote": "You can register up to 10 App IDs, which expire after 7 days."
+		},
+		{
+			"source": "apple-account",
+			"quote": "You can register up to 3 devices, which expire after 7 days."
+		},
+		{
+			"source": "apple-account",
+			"quote": "You can install up to 3 apps per device."
+		},
+		{
+			"source": "apple-enroll",
+			"quote": "Your organization must be a legal entity that can enter into contracts with Apple."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"apple-account": {
+			"title": "Developer account overview",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/help/account/basics/about-your-developer-account",
+			"checked": "2026-12-23"
+		},
+		"apple-programs": {
+			"title": "Apple Developer Program",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/programs/",
+			"checked": "2026-12-23"
+		},
+		"apple-enroll": {
+			"title": "Enrollment",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/programs/enroll/",
+			"checked": "2026-12-23"
+		},
+		"apple-enterprise": {
+			"title": "Apple Developer Enterprise Program",
+			"publisher": "Apple",
+			"url": "https://developer.apple.com/programs/enterprise/",
+			"checked": "2026-12-23"
+		},
+		"au-app-store": {
+			"title": "Apple Developer on the App Store (AU)",
+			"publisher": "Apple",
+			"url": "https://apps.apple.com/au/app/apple-developer/id640199958",
+			"checked": "2026-12-24"
+		}
+	}
+}

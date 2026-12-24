@@ -9,6 +9,7 @@ struct HomeHubSections: View {
 		upcomingEventsSection
 		latestEventSections
 		announcedSection
+		HomeServicesSection()
 		if let term = content.term {
 			HomeGlossarySection(term: term)
 		}
@@ -74,6 +75,22 @@ struct HomeHubSections: View {
 			Section("Announced, Not on Sale Yet") {
 				ForEach(content.announced) { device in
 					HubDeviceRow(entry: DeviceEntry(variants: [device]))
+				}
+			}
+		}
+	}
+}
+
+private struct HomeServicesSection: View {
+	@Environment(\.catalogue) private var catalogue
+
+	var body: some View {
+		if !catalogue.services.isEmpty {
+			Section {
+				RouteLink(route: .services) {
+					HubRow(title: String(localized: "Services"), detail: String(localized: "Apple's subscriptions, plans and prices")) { _ in
+						Image(systemName: AppTab.servicesSymbol)
+					}
 				}
 			}
 		}

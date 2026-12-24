@@ -82,7 +82,9 @@ private struct NavigationKeeper: View {
 			case .betas: browser.reveal(.betas)
 			case .glossary: browser.reveal(.glossary)
 			case .leadership: browser.reveal(.leadership)
+			case .services: browser.reveal(.services)
 			case .wallpapers: browser.reveal(.wallpapers)
+			case .environments: browser.reveal(.environments)
 			case .search: browser.reveal(.search)
 			case .more:
 				switch browser.detailSelection {
@@ -90,7 +92,9 @@ private struct NavigationKeeper: View {
 					case .betas?, .betaTimeline(_)?: browser.reveal(.betas)
 					case .glossary?, .glossaryTerm(_)?: browser.reveal(.glossary)
 					case .leadership?, .leader(_)?: browser.reveal(.leadership)
+					case .services?, .service(_)?: browser.reveal(.services)
 					case .wallpapers?: browser.reveal(.wallpapers)
+					case .environments?, .environment(_)?: browser.reveal(.environments)
 					case .utilities?, .utility(_)?: browser.reveal(.utilities)
 					default: if browser.tab != .about { browser.reveal(.settings) }
 				}
@@ -138,9 +142,21 @@ private struct NavigationKeeper: View {
 				#else
 					destination = .more
 				#endif
+			case .services:
+				#if os(macOS)
+					destination = .services
+				#else
+					destination = .more
+				#endif
 			case .wallpapers:
 				#if os(macOS)
 					destination = .wallpapers
+				#else
+					destination = .more
+				#endif
+			case .environments:
+				#if os(macOS)
+					destination = .environments
 				#else
 					destination = .more
 				#endif
@@ -170,7 +186,7 @@ private struct NavigationKeeper: View {
 		}
 		// Settings and About set their own page too. Otherwise the More page still open (Beta Timelines, say)
 		// is read as the place being revealed, and it's picked as the recent tab.
-		if tab == .settings || tab == .about || tab == .glossary || tab == .leadership || tab == .wallpapers || tab == .utilities, destination == .more {
+		if tab == .settings || tab == .about || tab == .glossary || tab == .leadership || tab == .services || tab == .wallpapers || tab == .environments || tab == .utilities, destination == .more {
 			switch tab {
 				case .about: browser.detailSelection = .about
 				case .glossary: browser.detailSelection = .glossary
@@ -179,7 +195,17 @@ private struct NavigationKeeper: View {
 						case .leadership?, .leader(_)?: break
 						default: browser.detailSelection = .leadership
 					}
+				case .services:
+					switch browser.detailSelection {
+						case .services?, .service(_)?: break
+						default: browser.detailSelection = .services
+					}
 				case .wallpapers: browser.detailSelection = .wallpapers
+				case .environments:
+					switch browser.detailSelection {
+						case .environments?, .environment(_)?: break
+						default: browser.detailSelection = .environments
+					}
 				case .utilities: browser.detailSelection = .utilities
 				default: browser.detailSelection = .settings
 			}

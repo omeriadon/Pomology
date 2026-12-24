@@ -1,0 +1,771 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-creator-studio",
+	"name": "Apple Creator Studio",
+	"symbol": "paintpalette",
+	"category": "creative",
+	"order": 0,
+	"tagline": "Apple's pro creative apps",
+	"summary": "One subscription for Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage, with premium content and intelligence features in Keynote, Pages, Numbers and Freeform.",
+	"launched": "2026-01-28",
+	"trial": "One month free for new subscribers, or three months free with a new Mac or qualifying iPad.",
+	"notes": [
+		"The Mac apps are still sold as one-off purchases: Final Cut Pro A$499.99, Logic Pro A$299.99, Pixelmator Pro, Motion and Compressor A$79.99 each, and MainStage A$49.99.",
+		"Keynote, Pages, Numbers and Freeform stay free. The subscription adds premium content and intelligence features.",
+		"Other students and educators can buy the Pro Apps Bundle for Education, a one-off purchase, through an education institution.",
+		"If the subscription ends, you need to subscribe again to open or edit Final Cut Pro, Logic Pro and Pixelmator Pro projects made with it."
+	],
+	"us": {
+		"notes": [
+			"The Mac apps are still sold as one-off purchases: Final Cut Pro US$299.99, Logic Pro US$199.99, Pixelmator Pro, Motion and Compressor US$49.99 each, and MainStage US$29.99.",
+			"Keynote, Pages, Numbers and Freeform stay free. The subscription adds premium content and intelligence features.",
+			"Other students and educators can buy the Pro Apps Bundle for Education, a one-off purchase, through an education institution.",
+			"If the subscription ends, you need to subscribe again to open or edit Final Cut Pro, Logic Pro and Pixelmator Pro projects made with it."
+		]
+	},
+	"plans": [
+		{
+			"id": "education",
+			"name": "Students and Educators",
+			"summary": "A discounted plan for verified university students and educators.",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 4.99,
+						"USD": 2.99
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "A$4.99 per month"
+						},
+						{
+							"source": "us-cs",
+							"quote": "$2.99 per month"
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 49,
+						"USD": 29.99
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "or A$49 per year"
+						},
+						{
+							"source": "us-cs",
+							"quote": "or $29.99 per year"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "standard",
+			"name": "Standard",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 19.99,
+						"USD": 12.99
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "A$19.99 per month or A$199 per year based on plan selected"
+						},
+						{
+							"source": "us-cs",
+							"quote": "$12.99/month or $129/year based on plan selected"
+						}
+					]
+				},
+				{
+					"period": "year",
+					"amounts": {
+						"AUD": 199,
+						"USD": 129
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "A$19.99 per month or A$199 per year based on plan selected"
+						},
+						{
+							"source": "us-cs",
+							"quote": "$12.99/month or $129/year based on plan selected"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "apps",
+			"title": "Apps",
+			"symbol": "square.grid.2x2",
+			"features": [
+				{
+					"id": "final-cut-pro",
+					"label": "Final Cut Pro",
+					"icon": "Services/Final Cut Pro",
+					"detail": "Video editing on Mac and iPad.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "logic-pro",
+					"label": "Logic Pro",
+					"icon": "Services/Logic Pro",
+					"detail": "Music production on Mac and iPad.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "pixelmator-pro",
+					"label": "Pixelmator Pro",
+					"icon": "Services/Pixelmator Pro",
+					"detail": "Image editing on Mac and iPad.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "motion",
+					"label": "Motion",
+					"icon": "Services/Motion",
+					"detail": "Motion graphics on Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "compressor",
+					"label": "Compressor",
+					"icon": "Services/Compressor",
+					"detail": "Video encoding and export on Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "mainstage",
+					"label": "MainStage",
+					"icon": "Services/MainStage",
+					"detail": "Live music performance on Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "premium-content",
+			"title": "Premium Content",
+			"symbol": "sparkles.rectangle.stack",
+			"features": [
+				{
+					"id": "templates",
+					"label": "Premium Templates and Themes",
+					"symbol": "rectangle.3.group",
+					"detail": "For Keynote, Pages and Numbers.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "an Apple Creator Studio subscription offers premium templates"
+						},
+						{
+							"source": "cs-oct",
+							"quote": "Subscribers also gain access to a fresh collection of professionally designed templates and themes."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "content-hub",
+					"label": "Content Hub",
+					"symbol": "photo.stack",
+					"detail": "Royalty-free photos, graphics, illustrations and video from Apple.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-oct",
+							"quote": "Apple’s curated Content Hub now includes video assets and is available in Final Cut Pro."
+						},
+						{
+							"source": "au-cs",
+							"quote": "a library of high-quality, royalty-free photos and graphics"
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "motionvfx",
+					"label": "MotionVFX in Final Cut Pro",
+					"symbol": "movieclapper",
+					"detail": "Effects, plug-ins, transitions, titles and templates on Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-oct",
+							"quote": "Final Cut Pro for Mac now includes built-in MotionVFX"
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "intelligence",
+			"title": "Intelligence Features",
+			"symbol": "sparkles",
+			"features": [
+				{
+					"id": "image-generation",
+					"label": "Generate Image",
+					"symbol": "photo.badge.plus",
+					"detail": "Makes images from a description in Keynote, Pages, Numbers, Freeform, Pixelmator Pro, Motion and Final Cut Pro.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Generate Image 1 in Keynote, Pages, Numbers, Pixelmator Pro, Freeform, Motion and Final Cut Pro."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "shape-generation",
+					"label": "Generate Shape",
+					"symbol": "square.on.circle",
+					"detail": "Makes editable shapes in Keynote, Pages, Numbers and Pixelmator Pro.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Generate Shape 1 in Keynote, Pages, Numbers and Pixelmator Pro."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "upscale-crop",
+					"label": "Super Resolution and Auto Crop",
+					"symbol": "crop",
+					"detail": "Upscales images and suggests crops.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Super Resolution and Auto Crop in Keynote, Pages, Numbers and Freeform."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "presentations",
+					"label": "Generate Presentations",
+					"symbol": "play.rectangle",
+					"detail": "Turns an outline into a slide deck in Keynote.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Generate Presentation 2,3 , Generate Presenter Notes 1,3 and Slide Clean Up 3 in Keynote."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "presenter-notes",
+					"label": "Presenter Notes and Slide Clean Up",
+					"symbol": "note.text",
+					"detail": "Writes notes and tidies slide layouts in Keynote.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Generate Presentation 2,3 , Generate Presenter Notes 1,3 and Slide Clean Up 3 in Keynote."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "magic-fill",
+					"label": "Magic Fill",
+					"symbol": "tablecells",
+					"detail": "Fills empty cells based on nearby data in Numbers.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Magic Fill in Numbers."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "generate-fill",
+					"label": "Generate Fill",
+					"symbol": "lasso.badge.sparkles",
+					"detail": "Changes a selected part of an image from a description.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Generate Fill 1,3 in Pixelmator Pro."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "assistants",
+					"label": "AI Assistants",
+					"symbol": "bubble.and.pencil",
+					"detail": "In beta in Keynote, Pages, Numbers and Logic Pro for Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"note": "US English only.",
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "The assistants in Keynote 2 , Pages 2 , Numbers 2 and Logic Pro for Mac."
+						},
+						{
+							"source": "cs-ai",
+							"quote": "The assistant is available in US English only."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "mcp",
+					"label": "MCP Support",
+					"symbol": "powerplug",
+					"detail": "Lets outside AI tools work with Keynote, Pages and Numbers on Mac.",
+					"values": {
+						"education": true,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Model Context Protocol (MCP) support 3 in Keynote, Pages and Numbers for Mac."
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "limits",
+			"title": "Monthly Limits",
+			"symbol": "gauge.with.dots.needle.67percent",
+			"features": [
+				{
+					"id": "image-limit",
+					"label": "Images",
+					"symbol": "photo.badge.plus",
+					"values": {
+						"education": "Up to 50",
+						"standard": "Up to 50"
+					},
+					"note": "Apple says these amounts aren't guaranteed, and apply when only one feature is used.",
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "If an intelligence feature is used exclusively, you can generate up to:"
+						},
+						{
+							"source": "cs-ai",
+							"quote": "50 images"
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "presentation-limit",
+					"label": "Presentations",
+					"symbol": "play.rectangle",
+					"values": {
+						"education": "Up to 5",
+						"standard": "Up to 5"
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "If an intelligence feature is used exclusively, you can generate up to:"
+						},
+						{
+							"source": "cs-ai",
+							"quote": "5 presentations with approximately 8–10 slides each, including images"
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "fill-limit",
+					"label": "Generative Fills",
+					"symbol": "lasso.badge.sparkles",
+					"values": {
+						"education": "Up to 50",
+						"standard": "Up to 50"
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "If an intelligence feature is used exclusively, you can generate up to:"
+						},
+						{
+							"source": "cs-ai",
+							"quote": "50 fills"
+						},
+						{
+							"source": "cs-about",
+							"quote": "subscribe to Apple Creator Studio at a discounted monthly or yearly rate"
+						}
+					]
+				},
+				{
+					"id": "usage-packs",
+					"label": "Extra Usage Packs",
+					"symbol": "plus.circle",
+					"detail": "One-off purchases of more intelligence usage.",
+					"values": {
+						"education": false,
+						"standard": false
+					},
+					"note": "Australia isn't on Apple's list of countries.",
+					"us": {
+						"values": {
+							"education": true,
+							"standard": true
+						},
+						"evidence": [
+							{
+								"source": "cs-ai",
+								"quote": "Intelligence usage packs are available in these countries: Brazil Canada France Germany India Mexico United Kingdom United States"
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "cs-ai",
+							"quote": "Intelligence usage packs are available in these countries: Brazil Canada France Germany India Mexico United Kingdom United States"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sharing",
+			"title": "Eligibility and Sharing",
+			"symbol": "person.badge.shield.checkmark",
+			"features": [
+				{
+					"id": "eligibility",
+					"label": "Who Can Subscribe",
+					"symbol": "person.crop.circle.badge.checkmark",
+					"values": {
+						"education": "University students and educators",
+						"standard": "Personal Apple Accounts"
+					},
+					"us": {
+						"values": {
+							"education": "Verified college students and educators",
+							"standard": "Personal Apple Accounts"
+						},
+						"evidence": [
+							{
+								"source": "us-cs",
+								"quote": "College students and educators only. Verification required."
+							},
+							{
+								"source": "cs-about",
+								"quote": "The Apple Account must be a personal account to subscribe, not a Managed Apple Account."
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "cs-about",
+							"quote": "The Apple Account must be a personal account to subscribe, not a Managed Apple Account."
+						},
+						{
+							"source": "cs-about",
+							"quote": "If you’re a verified university student enrolled in or a verified educator employed at a degree-granting university or college"
+						}
+					]
+				},
+				{
+					"id": "family-sharing",
+					"label": "Family Sharing",
+					"symbol": "figure.2.descending",
+					"values": {
+						"education": false,
+						"standard": true
+					},
+					"evidence": [
+						{
+							"source": "au-cs",
+							"quote": "Yes, a standard Apple Creator Studio subscription can be shared with up to five other family members using Family Sharing."
+						},
+						{
+							"source": "au-cs",
+							"quote": "Educator and student subscriptions are for individual use and cannot be shared through Family Sharing."
+						}
+					]
+				},
+				{
+					"id": "people",
+					"label": "People",
+					"symbol": "person.2",
+					"values": {
+						"education": "1",
+						"standard": "Up to 6"
+					},
+					"evidence": [
+						{
+							"source": "cs-jan",
+							"quote": "Up to six family members can share all of the apps and content included in Apple Creator Studio with Family Sharing."
+						},
+						{
+							"source": "au-cs",
+							"quote": "Educator and student subscriptions are for individual use and cannot be shared through Family Sharing."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "cs-about",
+			"quote": "Apple Creator Studio is a collection of creativity and productivity apps from Apple that includes Final Cut Pro, Logic Pro, Pixelmator Pro, Motion, Compressor and MainStage."
+		},
+		{
+			"source": "cs-about",
+			"quote": "premium content and intelligence features in Keynote, Pages, Numbers and Freeform."
+		},
+		{
+			"source": "cs-jan-us",
+			"quote": "beginning Wednesday, January 28"
+		},
+		{
+			"source": "cs-jan",
+			"quote": "All new subscribers will enjoy a one-month free trial of Apple Creator Studio, and with the purchase of a new Mac or qualifying iPad"
+		},
+		{
+			"source": "cs-jan",
+			"quote": "One-time-purchase versions of Final Cut Pro (A$499.99 inc. GST), Logic Pro (A$299.99 inc. GST), Pixelmator Pro (A$79.99 inc. GST), Motion (A$79.99 inc. GST), Compressor (A$79.99 inc. GST), and MainStage (A$49.99 inc. GST)"
+		},
+		{
+			"source": "cs-jan-us",
+			"quote": "One-time-purchase versions of Final Cut Pro ($299.99 U.S.), Logic Pro ($199.99 U.S.), Pixelmator Pro ($49.99 U.S.), Motion ($49.99 U.S.), Compressor ($49.99 U.S.), and MainStage ($29.99 U.S.)"
+		},
+		{
+			"source": "cs-about",
+			"quote": "you can purchase the Pro Apps Bundle for Education at a special discounted price."
+		},
+		{
+			"source": "au-cs",
+			"quote": "To open or edit a project, you need to be an active subscriber."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au-cs": {
+			"title": "Apple Creator Studio - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-creator-studio/",
+			"checked": "2026-12-23"
+		},
+		"us-cs": {
+			"title": "Apple Creator Studio - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-creator-studio/",
+			"checked": "2026-12-23"
+		},
+		"cs-about": {
+			"title": "About Apple Creator Studio",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/125029",
+			"checked": "2026-12-23"
+		},
+		"cs-ai": {
+			"title": "About the intelligence features in Apple Creator Studio",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127888",
+			"checked": "2026-12-23"
+		},
+		"cs-jan": {
+			"title": "Introducing Apple Creator Studio",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/01/introducing-apple-creator-studio-an-inspiring-collection-of-creative-apps/",
+			"checked": "2026-12-23"
+		},
+		"cs-jan-us": {
+			"title": "Introducing Apple Creator Studio",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2026/01/introducing-apple-creator-studio-an-inspiring-collection-of-creative-apps/",
+			"checked": "2026-12-23"
+		},
+		"cs-oct": {
+			"title": "Apple Creator Studio adds powerful new AI features and even more creative tools",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/10/apple-creator-studio-adds-powerful-new-ai-features-and-even-more-creative-tools/",
+			"checked": "2026-12-23"
+		}
+	}
+}

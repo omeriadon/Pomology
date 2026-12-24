@@ -1,0 +1,960 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-icloud-plus",
+	"name": "iCloud+",
+	"icon": "Services/iCloud+",
+	"category": "storage",
+	"order": 0,
+	"tagline": "More storage and privacy features",
+	"summary": "Apple's cloud subscription adds storage for photos, files and backups, along with Private Relay, Hide My Email, camera recording and more. Every Apple Account gets 5 GB free.",
+	"launched": "2021-09-20",
+	"notes": [
+		"Sold by the month only.",
+		"With Apple One and an iCloud+ plan together, you can have up to 14 TB of storage.",
+		"Some features aren't available in every country or region."
+	],
+	"plans": [
+		{
+			"id": "free",
+			"name": "iCloud (Free)",
+			"summary": "The storage every Apple Account gets.",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 0,
+						"USD": 0
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud 5GB Free"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud 5GB Free"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "50gb",
+			"name": "iCloud+ 50 GB",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 1.49,
+						"USD": 0.99
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud+ 50GB A$1.49/month"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud+ 50GB $0.99/month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "200gb",
+			"name": "iCloud+ 200 GB",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 4.49,
+						"USD": 2.99
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud+ 200GB A$4.49/month"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud+ 200GB $2.99/month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "2tb",
+			"name": "iCloud+ 2 TB",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 14.99,
+						"USD": 9.99
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud+ 2TB A$14.99/month"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud+ 2TB $9.99/month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "6tb",
+			"name": "iCloud+ 6 TB",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 44.99,
+						"USD": 29.99
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud+ 6TB A$44.99/month"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud+ 6TB $29.99/month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "12tb",
+			"name": "iCloud+ 12 TB",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 89.99,
+						"USD": 59.99
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud+ 12TB A$89.99/month"
+						},
+						{
+							"source": "us-icloud",
+							"quote": "iCloud+ 12TB $59.99/month"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "storage",
+			"title": "Storage",
+			"symbol": "externaldrive.badge.icloud",
+			"features": [
+				{
+					"id": "storage",
+					"label": "Storage",
+					"symbol": "externaldrive.badge.icloud",
+					"detail": "Space for photos, files and backups.",
+					"values": {
+						"free": "5 GB",
+						"50gb": "50 GB",
+						"200gb": "200 GB",
+						"2tb": "2 TB",
+						"6tb": "6 TB",
+						"12tb": "12 TB"
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "with 5 GB of storage for free."
+						},
+						{
+							"source": "plans",
+							"quote": "50 GB of storage"
+						},
+						{
+							"source": "plans",
+							"quote": "200 GB of storage"
+						},
+						{
+							"source": "plans",
+							"quote": "2 TB, 6 TB or 12 TB of storage"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "privacy",
+			"title": "Privacy and Security",
+			"symbol": "hand.raised",
+			"features": [
+				{
+					"id": "private-relay",
+					"label": "Private Relay",
+					"symbol": "network.badge.shield.half.filled",
+					"detail": "Hides your IP address and browsing activity in Safari.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"note": "Not available in all countries or regions.",
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "iCloud Private Relay"
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "hide-my-email",
+					"label": "Hide My Email",
+					"symbol": "eye.slash",
+					"detail": "Makes random email addresses on demand that forward to your inbox.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "To get additional storage for all your data, as well as access to iCloud Private Relay, Hide My Email, HomeKit Secure Video and more, simply upgrade to iCloud+."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "hide-my-email-sign-in",
+					"label": "Hide My Email at Sign-In",
+					"symbol": "person.badge.key",
+					"detail": "Hides your address when you create an account with Sign in with Apple.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"note": "Changing the forwarding address needs iCloud+.",
+					"evidence": [
+						{
+							"source": "hme",
+							"quote": "Sign in with Apple allows you to use Hide My Email to keep your personal email address private when you use Sign in with Apple"
+						}
+					]
+				},
+				{
+					"id": "advanced-data-protection",
+					"label": "Advanced Data Protection",
+					"symbol": "lock.icloud",
+					"detail": "Optional end-to-end encryption for most iCloud data, including backups, photos and notes.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "security",
+							"quote": "Apple offers two options to encrypt and protect the data you store in iCloud"
+						},
+						{
+							"source": "security",
+							"quote": "Advanced Data Protection for iCloud is an optional setting that offers our highest level of cloud data security."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mail",
+			"title": "Mail",
+			"symbol": "envelope",
+			"features": [
+				{
+					"id": "icloud-mail",
+					"label": "iCloud Mail",
+					"symbol": "envelope",
+					"detail": "An @icloud.com email address.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "It’s simple to set up your own @icloud.com email address"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "custom-email-domain",
+					"label": "Custom Email Domain",
+					"symbol": "at",
+					"detail": "Use your own domain for iCloud Mail.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "domain",
+							"quote": "When you subscribe to iCloud+, you can use a custom domain name that you already own to personalise your iCloud email address, or you can purchase a new domain."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "custom-domain-count",
+					"label": "Custom Domains",
+					"symbol": "globe",
+					"values": {
+						"free": false,
+						"50gb": "Up to 5",
+						"200gb": "Up to 5",
+						"2tb": "Up to 5",
+						"6tb": "Up to 5",
+						"12tb": "Up to 5"
+					},
+					"evidence": [
+						{
+							"source": "domain",
+							"quote": "You can use up to five custom domains, with up to 10 personalised email addresses per domain."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "custom-domain-addresses",
+					"label": "Addresses per Domain",
+					"symbol": "at.badge.plus",
+					"values": {
+						"free": false,
+						"50gb": "Up to 10 per person",
+						"200gb": "Up to 10 per person",
+						"2tb": "Up to 10 per person",
+						"6tb": "Up to 10 per person",
+						"12tb": "Up to 10 per person"
+					},
+					"evidence": [
+						{
+							"source": "domain",
+							"quote": "Each person that you share your domain with can create up to 10 personalised email addresses on the custom email domain."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "custom-domain-sharing",
+					"label": "Domain Sharing",
+					"symbol": "person.line.dotted.person",
+					"detail": "People can be outside your Family Sharing group.",
+					"values": {
+						"free": false,
+						"50gb": "Up to 5 other people",
+						"200gb": "Up to 5 other people",
+						"2tb": "Up to 5 other people",
+						"6tb": "Up to 5 other people",
+						"12tb": "Up to 5 other people"
+					},
+					"evidence": [
+						{
+							"source": "domain",
+							"quote": "You can share your domain with up to five other people."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "home",
+			"title": "Home",
+			"symbol": "house",
+			"features": [
+				{
+					"id": "secure-video-cameras",
+					"label": "Secure Video Cameras",
+					"symbol": "lock.video",
+					"detail": "Cameras that can record to iCloud. Needs a HomePod or Apple TV as a home hub.",
+					"values": {
+						"free": false,
+						"50gb": "1",
+						"200gb": "5",
+						"2tb": "Unlimited",
+						"6tb": "Unlimited",
+						"12tb": "Unlimited"
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for one camera"
+						},
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for up to five cameras"
+						},
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for an unlimited number of cameras"
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "secure-video-storage",
+					"label": "Footage Outside Storage Limit",
+					"symbol": "infinity",
+					"detail": "Camera recordings don't use up your iCloud storage.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "hksv",
+							"quote": "It’s all end-to-end encrypted, and none of the video counts toward your iCloud storage."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "video-descriptions",
+					"label": "Intelligent Video Descriptions",
+					"symbol": "captions.bubble",
+					"detail": "Apple Intelligence describes what cameras record.",
+					"values": {
+						"free": false,
+						"50gb": false,
+						"200gb": false,
+						"2tb": "1 camera",
+						"6tb": "2 cameras",
+						"12tb": "5 cameras"
+					},
+					"note": "Needs an Apple Intelligence-enabled iPhone or iPad and a compatible home hub.",
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video with intelligent video descriptions for 1, 2 or 5 cameras"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "With iCloud+ plans starting at 2TB, Apple Intelligence generates video descriptions"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "intelligence",
+			"title": "Apple Intelligence",
+			"symbol": "apple.intelligence",
+			"features": [
+				{
+					"id": "intelligence-limit",
+					"label": "Daily Usage Limit",
+					"symbol": "gauge.with.dots.needle.67percent",
+					"detail": "How much you can use Siri AI and Apple Intelligence features that run on servers, each day.",
+					"values": {
+						"free": "Standard",
+						"50gb": "Standard",
+						"200gb": "2x standard",
+						"2tb": "5x standard",
+						"6tb": "10x standard",
+						"12tb": "20x standard"
+					},
+					"note": "Values are maximums. Higher limits start with the 27.3 releases and aren't available in China, Brazil, the EU, the UK or South Korea.",
+					"evidence": [
+						{
+							"source": "ai-limits",
+							"quote": "Standard Device Limit Standard Device Limit Up to 2X Standard Device Limit Up to 5X Standard Device Limit Up to 10X Standard Device Limit Up to 20X Standard Device Limit"
+						}
+					]
+				},
+				{
+					"id": "cloud-pro-shortcuts",
+					"label": "Cloud Pro Model in Shortcuts",
+					"symbol": "square.2.layers.3d",
+					"detail": "Lets Shortcuts use Apple's larger cloud model.",
+					"values": {
+						"free": false,
+						"50gb": false,
+						"200gb": "Included",
+						"2tb": "5x access",
+						"6tb": "10x access",
+						"12tb": "20x access"
+					},
+					"note": "The multiples are maximums.",
+					"evidence": [
+						{
+							"source": "ai-limits",
+							"quote": "Shortcuts using AFM Cloud Pro Model - - Access to AFM Cloud Pro Model Up to 5X Access Up to 10X Access Up to 20X Access"
+						}
+					]
+				},
+				{
+					"id": "shared-limit",
+					"label": "Shared Increased Limit",
+					"symbol": "person.2.badge.plus",
+					"detail": "The extra allowance is shared by your devices and family members.",
+					"values": {
+						"free": false,
+						"50gb": false,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "ai-limits",
+							"quote": "For more access, upgrade to an iCloud+ plan with at least 200 GB of storage. After you reach your daily usage limit on a device, you gain access to an increased usage limit shared by all devices signed in to your Apple Account and across any Family members sharing your plan"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sharing",
+			"title": "Family Sharing",
+			"symbol": "figure.2.descending",
+			"features": [
+				{
+					"id": "family-sharing",
+					"label": "Family Sharing",
+					"symbol": "figure.2.descending",
+					"detail": "Share the storage and features while each person's files stay private.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "All iCloud+ plans can be shared with up to five other family members at no extra cost."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "family-people",
+					"label": "People",
+					"symbol": "person.2",
+					"values": {
+						"free": false,
+						"50gb": "Up to 6",
+						"200gb": "Up to 6",
+						"2tb": "Up to 6",
+						"6tb": "Up to 6",
+						"12tb": "Up to 6"
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "Share everything with up to five other family members."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "events",
+			"title": "Apple Invites",
+			"symbol": "envelope.open",
+			"features": [
+				{
+					"id": "invites-create",
+					"label": "Create Events",
+					"symbol": "calendar.badge.plus",
+					"detail": "Make invitations and manage events in Apple Invites.",
+					"values": {
+						"free": false,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "invites",
+							"quote": "iCloud+ subscribers can create invitations, and anyone can RSVP, regardless of whether they have an Apple Account or Apple device."
+						},
+						{
+							"source": "plans",
+							"quote": "additional features available only to subscribers."
+						}
+					]
+				},
+				{
+					"id": "invites-rsvp",
+					"label": "RSVP to Events",
+					"symbol": "checkmark.circle",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "invites",
+							"quote": "anyone can RSVP, regardless of whether they have an Apple Account or Apple device."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "every-plan",
+			"title": "Every Plan",
+			"symbol": "checklist",
+			"features": [
+				{
+					"id": "backup",
+					"label": "iCloud Backup",
+					"symbol": "arrow.clockwise.icloud",
+					"detail": "Backs up iPhone and iPad automatically.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "The important data on your iPhone and iPad, including all your favourite apps, is automatically backed up"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "photos",
+					"label": "iCloud Photos",
+					"symbol": "photo.on.rectangle",
+					"detail": "Your photo library on all your devices.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "Keep a lifetime of high-res photos and videos securely stored in iCloud"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "shared-library",
+					"label": "Shared Photo Library",
+					"symbol": "person.2.crop.square.stack",
+					"detail": "One photo library shared with up to five other people.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "Share the photos and videos you want with up to five other people."
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "drive",
+					"label": "iCloud Drive",
+					"symbol": "folder",
+					"detail": "Files and folders on all your devices.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "The files and folders you save are easy to get to and share"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "passwords",
+					"label": "Passwords and Keychain",
+					"symbol": "key",
+					"detail": "Saves and fills in your passwords.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "Securely store your passwords and use AutoFill"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "messages",
+					"label": "Messages in iCloud",
+					"symbol": "message",
+					"detail": "Keeps messages in sync.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "When you sync Messages in iCloud, your conversations always go smoothly"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				},
+				{
+					"id": "web",
+					"label": "iCloud.com",
+					"symbol": "safari",
+					"detail": "Get to your data in a web browser.",
+					"values": {
+						"free": true,
+						"50gb": true,
+						"200gb": true,
+						"2tb": true,
+						"6tb": true,
+						"12tb": true
+					},
+					"evidence": [
+						{
+							"source": "au-icloud",
+							"quote": "Easily view, manage, edit and share what you have stored in iCloud from any browser"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "This allows you to back up your data and keep your personal information in sync across your devices and at iCloud.com."
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "plans",
+			"quote": "iCloud+ is Apple’s premium cloud subscription. It gives you more storage for your photos, files and backups"
+		},
+		{
+			"source": "plans",
+			"quote": "with 5 GB of storage for free."
+		},
+		{
+			"source": "ios15",
+			"quote": "September 20, 2021"
+		},
+		{
+			"source": "ios15",
+			"quote": "Current iCloud storage subscribers will be upgraded to iCloud+ automatically at no additional cost."
+		},
+		{
+			"source": "plans",
+			"quote": "After you’ve upgraded, you will be billed monthly."
+		},
+		{
+			"source": "one-storage",
+			"quote": "With both Apple One and an iCloud+ plan, you can have up to 14TB of total iCloud storage."
+		},
+		{
+			"source": "plans",
+			"quote": "Not all features are available in all countries or regions."
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au-icloud": {
+			"title": "iCloud+ - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/icloud/",
+			"checked": "2026-12-23"
+		},
+		"us-icloud": {
+			"title": "iCloud+ - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/icloud/",
+			"checked": "2026-12-23"
+		},
+		"plans": {
+			"title": "iCloud+ plans and pricing",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108047",
+			"checked": "2026-12-23"
+		},
+		"ai-limits": {
+			"title": "Learn about iCloud+ with Apple Intelligence and Siri AI",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127901",
+			"checked": "2026-12-23"
+		},
+		"domain": {
+			"title": "Use Custom Email Domain with iCloud Mail",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102540",
+			"checked": "2026-12-23"
+		},
+		"hme": {
+			"title": "How to use Hide My Email with Sign in with Apple",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/105078",
+			"checked": "2026-12-23"
+		},
+		"security": {
+			"title": "iCloud data security overview",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/102651",
+			"checked": "2026-12-23"
+		},
+		"hksv": {
+			"title": "Store encrypted security camera footage in iCloud with HomeKit Secure Video",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/guide/icloud/mme054c72692/icloud",
+			"checked": "2026-12-23"
+		},
+		"invites": {
+			"title": "Apple introduces Apple Invites",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2025/02/introducing-apple-invites-a-new-app-that-brings-people-together/",
+			"checked": "2026-12-23"
+		},
+		"ios15": {
+			"title": "iOS 15 is available today",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/newsroom/2021/09/ios-15-is-available-today/",
+			"checked": "2026-12-23"
+		},
+		"one-storage": {
+			"title": "What happens to your iCloud storage when you sign up for Apple One",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108104",
+			"checked": "2026-12-23"
+		}
+	}
+}

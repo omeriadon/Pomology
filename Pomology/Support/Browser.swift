@@ -25,10 +25,18 @@ nonisolated enum Route: Hashable, Codable {
 	case leadership
 	/// One Apple executive or Board of Directors member.
 	case leader(String)
+	/// Apple's subscriptions.
+	case services
+	/// One subscription, with its plans.
+	case service(String)
 	/// Search across the whole catalogue.
 	case search
 	/// Stock wallpapers for devices and operating systems.
 	case wallpapers
+	/// The Environments built into visionOS.
+	case environments
+	/// One Environment, with its picture.
+	case environment(String)
 	/// The list of utilities.
 	case utilities
 	/// One utility, such as Identify.
@@ -58,7 +66,11 @@ extension Route {
 			case let .glossaryTerm(id): "glossary.\(id)"
 			case .leadership: "root.leadership"
 			case let .leader(id): "leader.\(id)"
+			case .services: "root.services"
+			case let .service(id): "service.\(id)"
 			case .wallpapers: "root.wallpapers"
+			case .environments: "root.environments"
+			case let .environment(id): "environment.\(id)"
 			case .search: "root.search"
 			case .utilities: "root.utilities"
 			case let .utility(kind): "utility.\(kind.rawValue)"
@@ -100,7 +112,7 @@ nonisolated struct OpenSheet: Codable, Hashable {
 
 /// A screen the tab bar can show: a pinned tab, the recent tab, or anything in All.
 nonisolated enum AppTab: Hashable, Codable, Identifiable {
-	case devices, software, chips, collection, events, betas, settings, about, glossary, leadership, wallpapers, utilities
+	case devices, software, chips, collection, events, betas, settings, about, glossary, leadership, services, wallpapers, environments, utilities
 	/// The bar's own button on the left. It's always there, so it can't be pinned and isn't listed in All.
 	case search
 	case accessory(Part.Kind)
@@ -120,7 +132,9 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 			case .about: "about"
 			case .glossary: "glossary"
 			case .leadership: "leadership"
+			case .services: "services"
 			case .wallpapers: "wallpapers"
+			case .environments: "environments"
 			case .utilities: "utilities"
 			case .search: "search"
 			case let .accessory(kind): "accessory.\(kind.rawValue)"
@@ -128,7 +142,7 @@ nonisolated enum AppTab: Hashable, Codable, Identifiable {
 	}
 
 	init?(identifier: String) {
-		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .leadership, .wallpapers, .utilities, .search].first(where: { $0.identifier == identifier }) {
+		if let simple = [AppTab.devices, .software, .chips, .collection, .events, .betas, .settings, .about, .glossary, .leadership, .services, .wallpapers, .environments, .utilities, .search].first(where: { $0.identifier == identifier }) {
 			self = simple
 			return
 		}
@@ -172,7 +186,9 @@ nonisolated enum SidebarDestination: Hashable, Codable {
 	case betas
 	case glossary
 	case leadership
+	case services
 	case wallpapers
+	case environments
 	case search
 	case more
 }
@@ -599,8 +615,12 @@ final class Browser {
 				return .glossary
 			case .leadership:
 				return .leadership
+			case .services:
+				return .services
 			case .wallpapers:
 				return .wallpapers
+			case .environments:
+				return .environments
 			case .search:
 				return .search
 			case .more:
@@ -627,9 +647,9 @@ final class Browser {
 				return catalogue.parts[id].map { library.contains($0, in: section) } == true
 			case let (.collection(section), .band(family, colour)):
 				return catalogue.band(colour, in: family).map { library.contains($0, in: section) } == true
-			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .wallpapers), (.more, .utilities), (.more, .utility):
+			case (.more, .settings), (.more, .about), (.more, .events), (.more, .event), (.more, .betas), (.more, .betaTimeline), (.more, .glossary), (.more, .glossaryTerm), (.more, .leadership), (.more, .leader), (.more, .services), (.more, .service), (.more, .wallpapers), (.more, .environments), (.more, .environment), (.more, .utilities), (.more, .utility):
 				return true
-			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.wallpapers, .wallpapers), (.search, .search):
+			case (.events, .events), (.events, .event), (.betas, .betas), (.betas, .betaTimeline), (.glossary, .glossary), (.glossary, .glossaryTerm), (.leadership, .leadership), (.leadership, .leader), (.services, .services), (.services, .service), (.wallpapers, .wallpapers), (.environments, .environments), (.environments, .environment), (.search, .search):
 				return true
 			default:
 				return false
@@ -685,9 +705,21 @@ final class Browser {
 				#else
 					return current == .more ? nil : .more
 				#endif
+			case .services, .service:
+				#if os(macOS)
+					return current == .services ? nil : .services
+				#else
+					return current == .more ? nil : .more
+				#endif
 			case .wallpapers:
 				#if os(macOS)
 					return current == .wallpapers ? nil : .wallpapers
+				#else
+					return current == .more ? nil : .more
+				#endif
+			case .environments, .environment:
+				#if os(macOS)
+					return current == .environments ? nil : .environments
 				#else
 					return current == .more ? nil : .more
 				#endif

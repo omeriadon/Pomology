@@ -498,6 +498,25 @@ nonisolated struct Part: Decodable, Hashable, Identifiable, Sendable {
 			}
 		}
 
+		/// What one of them is called, for its share card.
+		var singularTitle: String {
+			switch self {
+				case .chip: String(localized: "SoC")
+				case .modem: String(localized: "Modem")
+				case .wireless: String(localized: "Wireless Chip")
+				case .ultraWideband: String(localized: "Ultra Wideband Chip")
+				case .pencil: String(localized: "Apple Pencil")
+				case .keyboard: String(localized: "Input Device")
+				case .band: String(localized: "Watch Band")
+				case .accessory: String(localized: "Magic Accessory")
+				case .airtag: String(localized: "AirTag")
+				case .display: String(localized: "Display")
+				case .remote: String(localized: "Apple TV Remote")
+				case .charger: String(localized: "Charging Accessory")
+				case .thermal, .legacy: title
+			}
+		}
+
 		var symbol: String {
 			switch self {
 				case .chip: "cpu"

@@ -303,7 +303,7 @@ actor CatalogueSync {
 	/// Collections always downloaded alongside any choice, never listed in Downloads.
 	nonisolated static func requiredIDs(in manifest: RemoteCatalogue.Manifest) -> Set<String> {
 		var ids = Set(manifest.collections.filter(\.required).map(\.id))
-		for id in ["glossary", "leadership", "events"] where manifest.collections.contains(where: { $0.id == id }) {
+		for id in ["glossary", "leadership", "events", "services"] where manifest.collections.contains(where: { $0.id == id }) {
 			ids.insert(id)
 		}
 		return ids

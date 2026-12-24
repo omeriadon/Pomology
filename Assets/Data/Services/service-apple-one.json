@@ -1,0 +1,621 @@
+{
+	"$schema": "../../../Schemas/service.schema.json",
+	"kind": "service",
+	"id": "service-apple-one",
+	"name": "Apple One",
+	"symbol": "square.stack.3d.up",
+	"category": "bundle",
+	"order": 0,
+	"tagline": "Apple's subscriptions in one plan",
+	"summary": "Apple One bundles up to six Apple subscriptions, including iCloud+ storage, for one monthly price.",
+	"launched": "2020-10-30",
+	"trial": "First month free for services you don't already have. Three months free with an eligible new iPhone, iPad or Mac.",
+	"notes": [
+		"Sold by the month only.",
+		"In many other countries, Apple has closed Apple One to new subscribers. It's still sold in Australia and the United States."
+	],
+	"plans": [
+		{
+			"id": "individual",
+			"name": "Individual",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 24.95,
+						"USD": 21.95
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "The Individual plan is A$24.95 per month"
+						},
+						{
+							"source": "us-one",
+							"quote": "The Individual plan is $21.95 per month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "family",
+			"name": "Family",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 34.95,
+						"USD": 27.95
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "the Family plan is A$34.95 per month"
+						},
+						{
+							"source": "us-one",
+							"quote": "the Family plan is $27.95 per month"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "premier",
+			"name": "Premier",
+			"prices": [
+				{
+					"period": "month",
+					"amounts": {
+						"AUD": 52.95,
+						"USD": 39.95
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "the Premier plan is A$52.95 per month"
+						},
+						{
+							"source": "us-one",
+							"quote": "the Premier plan is $39.95 per month"
+						}
+					]
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"id": "services",
+			"title": "Services",
+			"symbol": "square.grid.2x2",
+			"features": [
+				{
+					"id": "icloud-plus",
+					"label": "iCloud+",
+					"icon": "Services/iCloud+",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "apple-tv",
+					"label": "Apple TV",
+					"icon": "Services/Apple TV",
+					"detail": "Apple's streaming service for series and films.",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "apple-music",
+					"label": "Apple Music",
+					"icon": "Services/Apple Music",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "apple-arcade",
+					"label": "Apple Arcade",
+					"icon": "Services/Apple Arcade",
+					"detail": "Games with no ads or in-app purchases.",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "apple-fitness",
+					"label": "Apple Fitness+",
+					"icon": "Services/Apple Fitness+",
+					"detail": "Guided workouts and meditations.",
+					"values": {
+						"individual": false,
+						"family": false,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "apple-news",
+					"label": "Apple News+",
+					"icon": "Services/Apple News+",
+					"detail": "Magazines and newspapers.",
+					"values": {
+						"individual": false,
+						"family": false,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "storage",
+			"title": "iCloud+ Features",
+			"symbol": "icloud",
+			"features": [
+				{
+					"id": "storage",
+					"label": "iCloud Storage",
+					"symbol": "externaldrive.badge.icloud",
+					"values": {
+						"individual": "50 GB",
+						"family": "200 GB",
+						"premier": "2 TB"
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 200GB Apple TV Apple Music Apple Arcade See price breakdown"
+						},
+						{
+							"source": "au-one",
+							"quote": "Share with up to five people iCloud+ 2TB Apple TV Apple Music Apple Arcade Apple Fitness+ Apple News+ See price breakdown"
+						}
+					]
+				},
+				{
+					"id": "extra-storage",
+					"label": "Extra Storage Add-ons",
+					"symbol": "externaldrive.badge.plus",
+					"detail": "Buy an iCloud+ plan on top, for up to 14 TB in total.",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "one-storage",
+							"quote": "After you’ve subscribed to Apple One, you can buy more iCloud storage if you need more. With both Apple One and an iCloud+ plan, you can have up to 14TB of total iCloud storage."
+						}
+					]
+				},
+				{
+					"id": "private-relay",
+					"label": "Private Relay",
+					"symbol": "network.badge.shield.half.filled",
+					"detail": "Hides your IP address and browsing activity in Safari.",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "iCloud+ with 50 GB storage 50 GB of storage iCloud Private Relay"
+						},
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB"
+						}
+					]
+				},
+				{
+					"id": "hide-my-email",
+					"label": "Hide My Email",
+					"symbol": "eye.slash",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "iCloud Private Relay Hide My Email Custom Email Domain"
+						},
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB"
+						}
+					]
+				},
+				{
+					"id": "custom-email-domain",
+					"label": "Custom Email Domain",
+					"symbol": "at",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "iCloud Private Relay Hide My Email Custom Email Domain"
+						},
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB"
+						}
+					]
+				},
+				{
+					"id": "secure-video-cameras",
+					"label": "Secure Video Cameras",
+					"symbol": "lock.video",
+					"detail": "Cameras that can record to iCloud.",
+					"values": {
+						"individual": "1",
+						"family": "5",
+						"premier": "Unlimited"
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for one camera"
+						},
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for up to five cameras"
+						},
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video support for recording for an unlimited number of cameras"
+						}
+					]
+				},
+				{
+					"id": "video-descriptions",
+					"label": "Intelligent Video Descriptions",
+					"symbol": "captions.bubble",
+					"values": {
+						"individual": false,
+						"family": false,
+						"premier": "1 camera"
+					},
+					"evidence": [
+						{
+							"source": "plans",
+							"quote": "HomeKit Secure Video with intelligent video descriptions for 1, 2 or 5 cameras"
+						},
+						{
+							"source": "au-icloud",
+							"quote": "With iCloud+ plans starting at 2TB, Apple Intelligence generates video descriptions"
+						}
+					]
+				},
+				{
+					"id": "intelligence-limit",
+					"label": "Daily Usage Limit",
+					"symbol": "gauge.with.dots.needle.67percent",
+					"detail": "Daily use of Siri AI and Apple Intelligence features that run on servers.",
+					"values": {
+						"individual": "Standard",
+						"family": "2x standard",
+						"premier": "5x standard"
+					},
+					"note": "Values are maximums.",
+					"evidence": [
+						{
+							"source": "ai-limits",
+							"quote": "Standard Device Limit Standard Device Limit Up to 2X Standard Device Limit Up to 5X Standard Device Limit"
+						},
+						{
+							"source": "au-one",
+							"quote": "With iCloud+ plans starting at 200GB, you’ll get more access to Siri AI and selected Apple Intelligence features"
+						}
+					]
+				},
+				{
+					"id": "cloud-pro-shortcuts",
+					"label": "Cloud Pro Model in Shortcuts",
+					"symbol": "square.2.layers.3d",
+					"detail": "Lets Shortcuts use Apple's larger cloud model.",
+					"values": {
+						"individual": false,
+						"family": "Included",
+						"premier": "5x access"
+					},
+					"evidence": [
+						{
+							"source": "ai-limits",
+							"quote": "Shortcuts using AFM Cloud Pro Model - - Access to AFM Cloud Pro Model Up to 5X Access"
+						},
+						{
+							"source": "au-one",
+							"quote": "iCloud+ 50GB"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sharing",
+			"title": "Sharing",
+			"symbol": "person.line.dotted.person",
+			"features": [
+				{
+					"id": "people",
+					"label": "People",
+					"symbol": "person.2",
+					"detail": "Each person uses their own Apple Account.",
+					"values": {
+						"individual": "1",
+						"family": "Up to 6",
+						"premier": "Up to 6"
+					},
+					"note": "Apple TV and Apple Arcade can be shared even on the Individual plan.",
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "And with the Family plan or Premier plan, you can invite up to five other people to join"
+						},
+						{
+							"source": "au-one",
+							"quote": "If you have the Apple One Family or Premier plan, you can use Family Sharing to share all included Apple subscriptions with up to five other family members"
+						}
+					]
+				},
+				{
+					"id": "tv-arcade-sharing",
+					"label": "Apple TV and Arcade Sharing",
+					"symbol": "figure.2.descending",
+					"values": {
+						"individual": true,
+						"family": true,
+						"premier": true
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "And Apple TV and Apple Arcade always include Family Sharing, even in the Apple One Individual plan."
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "value",
+			"title": "Value",
+			"symbol": "tag",
+			"features": [
+				{
+					"id": "monthly-saving",
+					"label": "Monthly Saving",
+					"symbol": "banknote",
+					"detail": "Apple's figure, compared with paying for each subscription separately.",
+					"values": {
+						"individual": "A$17.51",
+						"family": "A$19.51",
+						"premier": "A$46.99"
+					},
+					"us": {
+						"values": {
+							"individual": "US$13",
+							"family": "US$17",
+							"premier": "US$35"
+						},
+						"evidence": [
+							{
+								"source": "us-one",
+								"quote": "Save $13/mo."
+							},
+							{
+								"source": "us-one",
+								"quote": "Save $17/mo."
+							},
+							{
+								"source": "us-one",
+								"quote": "Save $35/mo."
+							}
+						]
+					},
+					"evidence": [
+						{
+							"source": "au-one",
+							"quote": "Save A$17.51 per month"
+						},
+						{
+							"source": "au-one",
+							"quote": "Save A$19.51 per month"
+						},
+						{
+							"source": "au-one",
+							"quote": "Save A$46.99 per month"
+						}
+					]
+				}
+			]
+		}
+	],
+	"evidence": [
+		{
+			"source": "au-one",
+			"quote": "Apple One bundles up to six Apple subscriptions for one lower monthly price, including up to 2TB of iCloud+ storage."
+		},
+		{
+			"source": "one-launch",
+			"quote": "bundles are now available in the United States and over 100 other countries"
+		},
+		{
+			"source": "one-launch",
+			"quote": "Friday October 30, 2020"
+		},
+		{
+			"source": "au-one",
+			"quote": "Any subscriptions you don’t already have are free for the first month of your Apple One subscription."
+		},
+		{
+			"source": "au-one",
+			"quote": "You could get 3 months of Apple One free with any eligible new iPhone, iPad or Mac."
+		},
+		{
+			"source": "au-one",
+			"quote": "Apple One is a monthly subscription service with no long-term commitment."
+		},
+		{
+			"source": "one-wind",
+			"quote": "Apple has now closed Apple One to new subscribers in every market where the company has introduced its new iCloud+ bundle"
+		}
+	],
+	"pricesChecked": "2026-12-23",
+	"sources": {
+		"au-icloud": {
+			"title": "iCloud+ - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/icloud/",
+			"checked": "2026-12-23"
+		},
+		"plans": {
+			"title": "iCloud+ plans and pricing",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108047",
+			"checked": "2026-12-23"
+		},
+		"ai-limits": {
+			"title": "Learn about iCloud+ with Apple Intelligence and Siri AI",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/127901",
+			"checked": "2026-12-23"
+		},
+		"au-one": {
+			"title": "Apple One - Apple (AU)",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/apple-one/",
+			"checked": "2026-12-23"
+		},
+		"us-one": {
+			"title": "Apple One - Apple",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/apple-one/",
+			"checked": "2026-12-23"
+		},
+		"one-storage": {
+			"title": "What happens to your iCloud storage when you sign up for Apple One",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-au/108104",
+			"checked": "2026-12-23"
+		},
+		"one-launch": {
+			"title": "Apple One is Now Available",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2020/10/30/apple-one-bundles-now-available/",
+			"checked": "2026-12-23"
+		},
+		"one-wind": {
+			"title": "Apple One Winds Down in Over 100 Countries on Its Sixth Anniversary",
+			"publisher": "MacRumors",
+			"url": "https://www.macrumors.com/2026/09/15/apple-one-retired-in-over-100-countries/",
+			"checked": "2026-12-23"
+		}
+	}
+}

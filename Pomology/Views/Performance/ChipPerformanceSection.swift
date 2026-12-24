@@ -75,10 +75,8 @@ struct ChipPerformanceSection: View {
 				}
 			}
 			.sheet(isPresented: $showsLadder) {
-				if let family = performance.family(for: part.id) {
-					ChipLadderView(family: family, currentID: part.id)
-						.hidesTabBar()
-				}
+				ChipLadderView(families: performance.families, currentID: part.id)
+					.hidesTabBar()
 			}
 		}
 	}
@@ -93,43 +91,62 @@ struct ChipPerformanceSection: View {
 	}
 }
 
-/// The chip being viewed stays at the top while every other chip in its family scrolls below, on the same scale.
+/// The chip being viewed stays at the top while the others in its family scroll below, newest first and on the same scale.
+/// A menu adds the chips from each other family, so an M-series chip can be compared with an A-series one.
 struct ChipLadderView: View {
 	@Environment(\.dismiss) private var dismiss
-	let family: ChipPerformance.Family
+	let families: [ChipPerformance.Family]
 	let currentID: String
+	/// The titles of the other families added to the list.
+	@State private var addedFamilies: Set<String> = []
+	/// The titles of the lines to show, such as "M Pro". Empty shows them all.
+	@State private var shownLines: Set<String> = []
 
 	private var current: ChipPerformance.Rung? {
-		family.lines.lazy.flatMap(\.rungs).first { $0.chipID == currentID }
+		families.lazy.flatMap(\.lines).flatMap(\.rungs).first { $0.chipID == currentID }
 	}
 
-	/// The family without the chip at the top, leaving out a line that had only that chip.
-	private var otherLines: [ChipPerformance.Line] {
-		family.lines.compactMap { line in
-			let rungs = line.rungs.filter { $0.chipID != currentID }
-			return rungs.isEmpty ? nil : ChipPerformance.Line(title: line.title, rungs: rungs)
+	private func isOwn(_ family: ChipPerformance.Family) -> Bool {
+		family.lines.contains { $0.rungs.contains { $0.chipID == currentID } }
+	}
+
+	/// The lines to compare with, without the chip at the top or any line that had only that chip.
+	private func otherLines(adding added: Set<String>) -> [ChipPerformance.Line] {
+		families
+			.filter { isOwn($0) || added.contains($0.title) }
+			.flatMap(\.lines)
+			.compactMap { line in
+				let rungs = line.rungs.filter { $0.chipID != currentID }
+				return rungs.isEmpty ? nil : ChipPerformance.Line(title: line.title, rungs: rungs)
+			}
+	}
+
+	private func isAdded(_ family: ChipPerformance.Family) -> Binding<Bool> {
+		Binding {
+			addedFamilies.contains(family.title)
+		} set: { isOn in
+			if isOn { addedFamilies.insert(family.title) } else { addedFamilies.remove(family.title) }
+			// A line that's no longer listed can't stay picked, or the list could be empty.
+			shownLines.formIntersection(otherLines(adding: addedFamilies).map(\.title))
 		}
 	}
 
 	var body: some View {
 		let current = current
+		let availableLines = otherLines(adding: addedFamilies)
+		let rungs = availableLines
+			.filter { shownLines.isEmpty || shownLines.contains($0.title) }
+			.flatMap(\.rungs)
+			.sorted(by: ChipPerformance.Rung.isNewer)
 		NavigationStack {
 			ScrollView {
-				LazyVStack(alignment: .leading, spacing: 28) {
+				LazyVStack(alignment: .leading, spacing: 8) {
 					Text("Median Geekbench 6 scores for each chip, on one scale.")
 						.font(.subheadline)
 						.foregroundStyle(.secondary)
-					ForEach(otherLines) { line in
-						VStack(alignment: .leading, spacing: 8) {
-							if family.lines.count > 1 {
-								Text("\(line.title) Chips")
-									.font(.title3.bold())
-									.accessibilityAddTraits(.isHeader)
-							}
-							ForEach(line.rungs) { rung in
-								RungRow(rung: rung, current: current)
-							}
-						}
+						.padding(.bottom, 8)
+					ForEach(rungs) { rung in
+						RungRow(rung: rung, current: current)
 					}
 				}
 				.frame(maxWidth: 680, alignment: .leading)
@@ -146,12 +163,32 @@ struct ChipLadderView: View {
 				}
 			}
 			.scrollEdgeEffectStyle(.soft, for: .top)
-			.navigationTitle(family.title)
+			.navigationTitle("Compare Chips")
 			#if !os(macOS)
 				.navigationBarTitleDisplayMode(.inline)
 			#endif
 				.navigationDestination(for: Route.self) { DestinationView(route: $0) }
 				.toolbar {
+					ToolbarItem(placement: Self.menuPlacement) {
+						Menu("More", systemImage: "ellipsis") {
+							Section("Compare With") {
+								ForEach(families.filter { !isOwn($0) }) { family in
+									Toggle(family.title, isOn: isAdded(family))
+								}
+							}
+						}
+					}
+					if availableLines.count > 1 {
+						ToolbarSpacer(.fixed, placement: Self.menuPlacement)
+						ToolbarItem(placement: Self.menuPlacement) {
+							KindFilterMenu(
+								heading: "Family",
+								kinds: availableLines.map(\.title),
+								title: { "\($0) Chips" },
+								selection: $shownLines
+							)
+						}
+					}
 					ToolbarItem(placement: .confirmationAction) {
 						Button("Done") { dismiss() }
 					}
@@ -163,6 +200,15 @@ struct ChipLadderView: View {
 			.frame(minWidth: 460, minHeight: 520)
 		#endif
 	}
+
+	/// Across from Done on iPhone and iPad.
+	private static var menuPlacement: ToolbarItemPlacement {
+		#if os(macOS)
+			.automatic
+		#else
+			.topBarLeading
+		#endif
+	}
 }
 
 /// The chip the others are compared with.
@@ -171,23 +217,12 @@ private struct CurrentChipCard: View {
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
-			HStack {
-				Text(rung.name).font(.headline)
-				Text("This Chip")
-					.font(.caption2.weight(.semibold))
-					.padding(.horizontal, 6)
-					.padding(.vertical, 2)
-					.background(.tint.opacity(0.18), in: .capsule)
-					.foregroundStyle(.tint)
-			}
+			Text(rung.name).font(.headline)
 			ScoreBars(single: rung.scores.single, multi: rung.scores.multi)
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
 		.padding(12)
 		.glassEffect(.regular, in: .rect(cornerRadius: 14))
-		.overlay {
-			RoundedRectangle(cornerRadius: 14).strokeBorder(.tint.opacity(0.5), lineWidth: 1.5)
-		}
 		.accessibilityElement(children: .contain)
 	}
 }

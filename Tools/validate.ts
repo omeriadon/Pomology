@@ -2,7 +2,7 @@
 // Run with: cd Tools && bun install && bun run validate
 import Ajv2020 from "ajv/dist/2020";
 import { Glob } from "bun";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { checkSystems } from "./systems";
 
@@ -25,7 +25,7 @@ export async function loadCatalogue(): Promise<Files> {
 const deviceSchemas: Record<string, string> = { vision: "vision.schema.json" };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"]) {
+for (const name of ["common", "properties", "device", "vision", "band", "part", "system", "airtag", "display", "remote", "legacy", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "repairPrices", "translation"]) {
 	ajv.addSchema(await Bun.file(join(root, `Schemas/${name}.schema.json`)).json());
 }
 
@@ -41,7 +41,7 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 			: file.kind === "part"
 				? partSchemas[file.type] ?? "part.schema.json"
 				: `${file.kind}.schema.json`;
-		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "leadership", "translation"].includes(file.kind) && ajv.getSchema(schema);
+		const check = ["properties", "device", "part", "system", "event", "confirmedEvent", "upcomingEvent", "betaTimeline", "glossary", "wordOfTheDay", "wallpaperCollection", "environmentCollection", "leadership", "service", "repairPrices", "translation"].includes(file.kind) && ajv.getSchema(schema);
 		if (!check) {
 			errors.push(`${path}: unknown kind "${file.kind}"`);
 		} else if (!check(file)) {
@@ -81,8 +81,17 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 		// Wallpaper collections have no sources, so checkWallpapers covers them.
 		if (f.kind === "wallpaperCollection") continue;
 
+		// Environments have no specs, so checkEnvironments covers them.
+		if (f.kind === "environmentCollection") continue;
+
+		// Repair prices have no specs, so checkRepairs covers them.
+		if (f.kind === "repairPrices") continue;
+
 		// Leadership rosters link directly to apple.com/leadership profiles, so checkLeadership covers them.
 		if (f.kind === "leadership") continue;
+
+		// Services have no specs, so checkServices covers them.
+		if (f.kind === "service") continue;
 
 		// Predictions have no sources or evidence, so checkEvents covers all of them.
 		if (f.kind === "upcomingEvent") continue;
@@ -239,7 +248,10 @@ export function validate(files: Files): { errors: string[]; warnings: string[] }
 	checkGlossary(entries, errors);
 	checkWordOfTheDay(entries, errors, warnings);
 	checkWallpapers(entries, byID, errors);
+	checkEnvironments(entries, byID, errors);
 	checkLeadership(entries, byID, errors);
+	checkServices(entries, errors);
+	checkRepairs(entries, byID, errors);
 	const unknown = unknowns(files);
 	for (const p of properties.values()) {
 		if (p.nullable && !unknown.has(p.key)) warnings.push(`properties: no file leaves "${p.key}" unknown, so it doesn't need to be nullable`);
@@ -895,6 +907,40 @@ function checkWallpapers(entries: [string, Json][], byID: Map<string, Json>, err
 	}
 }
 
+/** Every environment arrived with a real visionOS, cites a source, and has its picture. */
+function checkEnvironments(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seen = new Set<string>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "environmentCollection") continue;
+		for (const e of f.environments) {
+			const where = `${path} (${e.id})`;
+			if (seen.has(e.id)) errors.push(`${where}: this id is used twice`);
+			seen.add(e.id);
+			if (byID.get(e.system)?.platform !== "visionOS") errors.push(`${where}: "${e.system}" isn't a visionOS version`);
+			for (const x of e.evidence) if (!f.sources[x.source]) errors.push(`${where}: no source called "${x.source}"`);
+			checkAssets(where, [e.preview], errors);
+		}
+	}
+}
+
+/** Every repair price belongs to one device or part, and cites one of Apple's pages. */
+function checkRepairs(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
+	const seen = new Set<string>();
+	for (const [path, f] of entries) {
+		if (f.kind !== "repairPrices") continue;
+		for (const item of f.items) {
+			const where = `${path} (${item.id})`;
+			if (seen.has(item.id)) errors.push(`${where}: listed twice`);
+			seen.add(item.id);
+			if (!["device", "part"].includes(byID.get(item.id)?.kind)) errors.push(`${where}: no device or part has this id`);
+			if (!f.sources[item.source]) errors.push(`${where}: no source called "${item.source}"`);
+			for (const repair of item.repairs) {
+				if (repair.prices.length > 1 && repair.prices.some((p: Json) => !p.title)) errors.push(`${where}: ${repair.title} has several prices, so each needs a title`);
+			}
+		}
+	}
+}
+
 /** Every leader has a unique id, valid reporting lines, valid event links, an existing portrait and Australian spelling. */
 function checkLeadership(entries: [string, Json][], byID: Map<string, Json>, errors: string[]) {
 	const seenIDs = new Map<string, string>();
@@ -923,6 +969,54 @@ function checkLeadership(entries: [string, Json][], byID: Map<string, Json>, err
 			checkAssets(`${path} (${leader.id})`, [leader.portrait], errors);
 			for (const text of [leader.summary, ...leader.bio]) {
 				if (american.test(text)) errors.push(`${path}: leader "${leader.id}" may use American spelling: ${text.match(american)![0]}`);
+			}
+		}
+	}
+}
+
+/** Every row answers for every plan, everything known is sourced, anything unknown says why, and every icon has a file. */
+function checkServices(entries: [string, Json][], errors: string[]) {
+	for (const [path, f] of entries) {
+		if (f.kind !== "service") continue;
+		const unique = (what: string, ids: string[]) => {
+			for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) errors.push(`${path}: ${what} id "${id}" is used twice`);
+		};
+		const cited = (where: string, evidence: Json[] = []) => {
+			for (const e of evidence) if (!f.sources[e.source]) errors.push(`${where}: no source called "${e.source}"`);
+		};
+		const hasIcon = (where: string, icon?: string) => {
+			if (icon && !["heic", "png", "jpg", "jpeg"].some((ext) => existsSync(join(root, `Assets/Photos/${icon}.${ext}`)))) {
+				errors.push(`${where}: no file for the icon "${icon}" in Assets/Photos`);
+			}
+		};
+		const plans: string[] = f.plans.map((p: Json) => p.id);
+		unique("plan", plans);
+		unique("group", f.groups.map((g: Json) => g.id));
+		unique("feature", f.groups.flatMap((g: Json) => g.features.map((x: Json) => x.id)));
+		cited(path, f.evidence);
+		hasIcon(path, f.icon);
+		for (const plan of f.plans) {
+			for (const [i, price] of plan.prices.entries()) {
+				const where = `${path} plans.${plan.id}.prices.${i}`;
+				cited(where, price.evidence);
+				const amounts = Object.values(price.amounts);
+				if (amounts.some((a) => a !== null) && !price.evidence) errors.push(`${where}: a known price needs evidence`);
+				if (amounts.includes(null) && !price.note) errors.push(`${where}: an unknown price needs a note`);
+			}
+		}
+		for (const group of f.groups) {
+			for (const feature of group.features) {
+				const where = `${path} ${group.id}.${feature.id}`;
+				hasIcon(where, feature.icon);
+				for (const [at, answer] of [[where, feature], [`${where}.us`, feature.us]] as [string, Json][]) {
+					if (!answer) continue;
+					cited(at, answer.evidence);
+					for (const plan of plans) if (!(plan in answer.values)) errors.push(`${at}: no value for the plan "${plan}"`);
+					for (const plan of Object.keys(answer.values)) if (!plans.includes(plan)) errors.push(`${at}: there's no plan called "${plan}"`);
+					const values = Object.values(answer.values);
+					if (values.some((v) => v !== null) && !answer.evidence) errors.push(`${at}: a known value needs evidence`);
+					if (values.includes(null) && !answer.note) errors.push(`${at}: an unknown value needs a note`);
+				}
 			}
 		}
 	}

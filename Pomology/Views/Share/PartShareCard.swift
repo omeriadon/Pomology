@@ -13,7 +13,7 @@ struct PartShareCard: View {
 					.padding(20)
 			}
 		} lines: {
-			Text(part.type.title)
+			Text(part.type.singularTitle)
 			if let released = ShareCardDate.monthYear(part.released) {
 				Text(released)
 			}

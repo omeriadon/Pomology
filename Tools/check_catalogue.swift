@@ -25,7 +25,7 @@ struct CheckCatalogue {
 		}
 		for file in contents.unknown where relative(file, to: root).hasPrefix("Assets/Data/") {
 			let path = relative(file, to: root)
-			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, confirmedEvent, upcomingEvent, betaTimeline, glossary, wordOfTheDay, wallpaperCollection or leadership")
+			errors.append("\(path): the app can't tell what this file is, so it would skip it. Give it a kind of properties, device, part, system, event, confirmedEvent, upcomingEvent, betaTimeline, glossary, wordOfTheDay, wallpaperCollection, environmentCollection, leadership, service or repairPrices")
 		}
 		errors += duplicates(in: contents.devices, id: \.id, name: \.name)
 		errors += duplicates(in: contents.parts.values.sorted { $0.id < $1.id }, id: \.id, name: \.name)
@@ -36,6 +36,9 @@ struct CheckCatalogue {
 		errors += duplicates(in: contents.betaTimelines, id: \.id, name: \.title)
 		errors += duplicates(in: contents.glossary, id: \.id, name: \.letter)
 		errors += duplicates(in: contents.leadership.flatMap(\.leaders), id: \.id, name: \.name)
+		errors += duplicates(in: contents.environments, id: \.id, name: \.name)
+		errors += duplicates(in: contents.services, id: \.id, name: \.name)
+		errors += duplicates(in: contents.repairs.flatMap(\.items), id: \.id, name: \.id)
 		var seenTerms: [String: String] = [:]
 		for page in contents.glossary {
 			for term in page.terms {
@@ -58,7 +61,7 @@ struct CheckCatalogue {
 		for device in contents.devices { statuses[LifecycleStatus.of(device, newestOS: newest), default: 0] += 1 }
 		print("Lifecycle: " + LifecycleStatus.allCases.map { "\($0.title) \(statuses[$0] ?? 0)" }.joined(separator: ", "))
 		print("\(files.count) files checked, 0 errors")
-		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.events.count) events, \(contents.confirmedEvents.count) confirmed events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.glossary.reduce(0) { $0 + $1.terms.count }) glossary terms, \(contents.leadership.reduce(0) { $0 + $1.leaders.count }) leaders, \(contents.list.properties.count) properties")
+		print("Every file decodes with the app's own code: \(contents.devices.count) devices, \(contents.parts.count) parts, \(contents.systems.count) systems, \(contents.services.count) services, \(contents.environments.count) environments, \(contents.events.count) events, \(contents.confirmedEvents.count) confirmed events, \(contents.upcomingEvents.count) predictions, \(contents.betaTimelines.count) beta timelines, \(contents.glossary.reduce(0) { $0 + $1.terms.count }) glossary terms, \(contents.leadership.reduce(0) { $0 + $1.leaders.count }) leaders, \(contents.list.properties.count) properties")
 	}
 }
 

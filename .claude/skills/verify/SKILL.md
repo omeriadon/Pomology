@@ -5,7 +5,7 @@ description: Check that a change to Pomology's catalogue, schemas or tools works
 
 # Verify a change
 
-The app can't be built from the command line, so this covers the catalogue and the tools. For changes to Swift views, say plainly that they're unverified and what to look at in Xcode.
+This covers the catalogue and the tools. For Swift, follow Swift changes in `AGENTS.md`, which builds and renders previews through the Xcode MCP. Where that isn't available, such as a cloud session, say plainly that the Swift is unverified and what to look at in Xcode.
 
 ## From a fresh clone
 

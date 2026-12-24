@@ -70,7 +70,22 @@ struct AppCommands: Commands {
 		viewCommands
 		goMenu
 		utilitiesCommand
+		#if DEBUG
+			debugMenu
+		#endif
 	}
+
+	#if DEBUG
+		/// The Mac has no page listing the debug screens, so the tuning panel is turned on from here.
+		private var debugMenu: some Commands {
+			CommandMenu(Text(verbatim: "Debug")) {
+				Toggle(isOn: Binding { TuningStore.shared.isShown } set: { TuningStore.shared.isShown = $0 }) {
+					Text(verbatim: "Tuning Panel")
+				}
+				.keyboardShortcut("t", modifiers: [.control, .option, .command])
+			}
+		}
+	#endif
 
 	@CommandsBuilder private var saveCommands: some Commands {
 		CommandGroup(after: .saveItem) {
@@ -202,7 +217,9 @@ struct AppCommands: Commands {
 			go("Beta Timelines", Image(systemName: AppTab.betasSymbol), to: .betas)
 			go("Glossary", Image(systemName: "character.book.closed"), to: .glossary)
 			go("Apple Leadership", Image(systemName: "person.3"), to: .leadership)
+			go("Services", Image(systemName: AppTab.servicesSymbol), to: .services)
 			go("Wallpapers", Image(systemName: "photo.on.rectangle.angled"), to: .wallpapers)
+			go("Environments", Image(systemName: AppTab.environmentsSymbol), to: .environments)
 			Menu("Utilities", systemImage: "wrench.and.screwdriver") {
 				ForEach(UtilityKind.allCases) { kind in
 					Button(kind.title, systemImage: kind.symbol) { openUtility(kind) }

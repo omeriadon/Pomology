@@ -207,7 +207,7 @@ private extension EnvironmentValues {
 		/// glass doesn't shrink far past the tag, and the tag doesn't fly over the name above it.
 		private func move(to end: CGFloat) {
 			let opening = end == 1
-			withAnimation(reduceMotion ? nil : .spring(response: opening ? 0.48 : 0.38, dampingFraction: opening ? 0.6 : 0.74)) {
+			withAnimation(reduceMotion ? nil : .spring(response: opening ? Tuning.liftResponse : 0.38, dampingFraction: opening ? 0.6 : 0.74)) {
 				glass = end
 			}
 			// Steadier than the rest, because it can cover much of the screen.

@@ -1,23 +1,23 @@
 #if DEBUG
-	import Defaults
 	import SwiftUI
 
 	/// Every kind of share card, drawn the way they're shared. Each kind shows its first item and the one with the most text, which is the likeliest not to fit.
 	struct ShareCardsDebugView: View {
 		@Environment(\.catalogue) private var catalogue
-		@Default(.units) private var units
+		@State private var expanded: Set<String> = []
 
 		var body: some View {
 			ScrollView {
-				LazyVStack(alignment: .leading, spacing: 32) {
+				LazyVStack(alignment: .leading, spacing: 20) {
 					ForEach(groups) { group in
-						VStack(alignment: .leading, spacing: 12) {
-							Text(group.title)
-								.font(.title2.bold())
-								.accessibilityAddTraits(.isHeader)
+						DisclosureGroup(isExpanded: isExpanded(group)) {
 							LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), spacing: 20)], spacing: 20) {
 								ForEach(group.samples) { ShareCardSampleView(sample: $0) }
 							}
+							.padding(.vertical, 12)
+						} label: {
+							Text(group.title)
+								.font(.title2.bold())
 						}
 					}
 				}
@@ -30,6 +30,12 @@
 			.toolbarTitleView("Share Cards")
 		}
 
+		private func isExpanded(_ group: ShareCardSampleGroup) -> Binding<Bool> {
+			Binding { expanded.contains(group.id) } set: { isExpanded in
+				if isExpanded { expanded.insert(group.id) } else { expanded.remove(group.id) }
+			}
+		}
+
 		private var groups: [ShareCardSampleGroup] {
 			[
 				ShareCardSampleGroup(title: "Devices", samples: DeviceCategory.allCases.flatMap { category in
@@ -40,23 +46,24 @@
 						}
 					}
 				}),
-				ShareCardSampleGroup(title: "Compare", samples: comparisons),
 				// Watch bands have no Share button.
 				ShareCardSampleGroup(title: "Chips, Accessories and Legacy", samples: Part.Kind.allCases.filter { $0 != .band }.flatMap { kind in
 					picks(catalogue.parts(kind), text: \.name).map { part in
 						ShareCardSample(part.id, artwork: [PartShareCard.artwork(for: part)]) { PartShareCard(part: part) }
 					}
 				}),
-				ShareCardSampleGroup(title: "Systems", samples: OperatingSystem.Platform.allCases.flatMap { platform in
-					picks(catalogue.systems.filter { $0.platform == platform }, text: \.title).map { system in
-						ShareCardSample(system.id, artwork: [SystemShareIcon.artwork(for: system)]) { SystemShareCard(system: system) }
+				// Every one, as each has its own wallpaper.
+				ShareCardSampleGroup(title: "Systems", samples: catalogue.systems.map { system in
+					let wallpaper = catalogue.wallpapers(for: system).first
+					return ShareCardSample(system.id, artwork: [SystemShareIcon.artwork(for: system), SystemShareCard.backdrop(wallpaper)]) {
+						SystemShareCard(system: system, wallpaper: wallpaper)
 					}
 				}),
 				ShareCardSampleGroup(title: "Leaders", samples: catalogue.leaders.map { leader in
 					ShareCardSample(leader.id, artwork: [.asset(leader.portrait)]) { LeaderShareCard(leader: leader) }
 				}),
 				ShareCardSampleGroup(title: "Betas", samples: BetaTimeline.Platform.allCases.flatMap { platform in
-					picks(catalogue.betaTimelines.filter { $0.platform == platform }, text: \.title).map { timeline in
+					picks(catalogue.betaTimelines.filter { $0.platform == platform }, text: { $0.title + BetaTimelineShareCard.changes(in: $0) }).map { timeline in
 						let system = catalogue.system(timeline.systemID)
 						return ShareCardSample(timeline.id, artwork: [system.flatMap { SystemShareIcon.artwork(for: $0) }]) {
 							BetaTimelineShareCard(timeline: timeline, system: system)
@@ -77,31 +84,16 @@
 				ShareCardSampleGroup(title: "Glossary", samples: glossaryPicks.map { term in
 					ShareCardSample(term.id) { GlossaryShareCard(term: term) }
 				}),
+				// Every one, as their icons and plans differ.
+				ShareCardSampleGroup(title: "Services", samples: catalogue.services.map { service in
+					ShareCardSample(service.id, artwork: [ShareCardArtwork(asset: service.icon)]) {
+						ServiceShareCard(service: service, region: .current)
+					}
+				}),
 				ShareCardSampleGroup(title: "Utilities", samples: UtilityKind.allCases.map { kind in
 					ShareCardSample(kind.rawValue) { UtilityShareCard(kind: kind) }
 				}),
 			].filter { !$0.samples.isEmpty }
-		}
-
-		/// Two and three devices, in light and dark.
-		private var comparisons: [ShareCardSample] {
-			let devices = Array(catalogue.devices.filter { $0.category == "iphone" }.prefix(3))
-			return [2, 3].filter { $0 <= devices.count }.flatMap { count in
-				let compared = Array(devices.prefix(count))
-				return ShareCardStyle.allCases.map { style in
-					ShareCardSample(
-						"\(count) devices, \(style.rawValue)",
-						artwork: compared.map { ShareCardPhoto.artwork(for: $0, finish: $0.finishes.first) }
-					) {
-						CompareShareCard(
-							devices: compared,
-							style: style,
-							catalogue: catalogue,
-							formatter: SpecFormatter(units: units, catalogue: catalogue)
-						)
-					}
-				}
-			}
 		}
 
 		/// The longest definition as well as the longest name.

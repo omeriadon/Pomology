@@ -45,10 +45,10 @@ struct UpcomingEventShareCard: View {
 			if let expected = event.expected {
 				Text(expected.title)
 			}
-			Text("Apple hasn't announced this.")
-				.foregroundStyle(.white)
-				.lineLimit(2)
-				.padding(.top, 8)
+			Text("Event details not confirmed")
+				.font(.system(.caption, design: .monospaced))
+				.foregroundStyle(Color(white: 0.45))
+				.padding(.top, 4)
 		}
 	}
 }

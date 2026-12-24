@@ -11,6 +11,8 @@ struct HubRow<Art: View>: View {
 	var detail: String?
 	var isOwned = false
 	var isBookmarked = false
+	/// Off for artwork with a shape of its own.
+	var roundsArt = true
 	/// Given the side length to draw the artwork at.
 	@ViewBuilder let art: (CGFloat) -> Art
 
@@ -19,7 +21,7 @@ struct HubRow<Art: View>: View {
 		HStack(spacing: 14) {
 			art(artSide)
 				.frame(width: artSide, height: artSide)
-				.clipShape(.rect(cornerRadius: artSide * 0.22, style: .continuous))
+				.clipShape(.rect(cornerRadius: roundsArt ? artSide * 0.22 : 0, style: .continuous))
 				.padding(inset)
 			VStack(alignment: .leading, spacing: 2) {
 				HStack(spacing: 6) {

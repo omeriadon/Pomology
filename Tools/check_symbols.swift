@@ -9,7 +9,9 @@ for file in files where file.pathExtension == "json" {
 	let text = try String(contentsOf: file, encoding: .utf8)
 	for match in text.matches(of: #/"symbol": "([^"]+)"/#) {
 		let name = String(match.1)
-		if NSImage(systemSymbolName: name, accessibilityDescription: nil) == nil {
+		// Our own symbols live in the asset catalogue.
+		let isOurs = FileManager.default.fileExists(atPath: "Special/Bundled.xcassets/Symbols/\(name).symbolset")
+		if !isOurs, NSImage(systemSymbolName: name, accessibilityDescription: nil) == nil {
 			print("\(file.lastPathComponent): no symbol called \"\(name)\"")
 			missing += 1
 		}

@@ -9,6 +9,7 @@ struct MoreView: View {
 		PromptList(selection: selection) {
 			#if DEBUG
 				Section("Debug") {
+					TuningPanelButton()
 					ForEach(DebugScreen.allCases) { screen in
 						Label(screen.title, systemImage: screen.symbol)
 							.pickable(Route.debug(screen))
@@ -24,8 +25,12 @@ struct MoreView: View {
 					.pickable(Route.glossary)
 				Label("Apple Leadership", systemImage: "person.3")
 					.pickable(Route.leadership)
+				Label("Services", systemImage: AppTab.servicesSymbol)
+					.pickable(Route.services)
 				Label("Wallpapers", systemImage: "photo.on.rectangle.angled")
 					.pickable(Route.wallpapers)
+				Label("Environments", systemImage: AppTab.environmentsSymbol)
+					.pickable(Route.environments)
 				Label("Utilities", systemImage: "wrench.and.screwdriver")
 					.pickable(Route.utilities)
 			}
