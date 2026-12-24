@@ -131,6 +131,12 @@
 			"publisher": "Apple Fix Pros",
 			"url": "https://www.applefixpros.com/product/battery-a2171/",
 			"checked": "2026-12-24"
+		},
+		"ifixit-2021": {
+			"title": "MacBook Pro 2021 teardown",
+			"publisher": "iFixit",
+			"url": "https://www.ifixit.com/News/54122/macbook-pro-2021-teardown",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -511,6 +517,7 @@
 		},
 		"batteryCapacity": {
 			"value": 5103,
+			"note": "Apple Fix Pros lists this A2171 battery for this model and the M1, and iFixit's teardown gives the same figure for the M1's battery.",
 			"evidence": [
 				{
 					"source": "applefixpros-battery",
@@ -519,6 +526,10 @@
 				{
 					"source": "applefixpros-battery",
 					"quote": "A2338 M2 2022 - 13\""
+				},
+				{
+					"source": "ifixit-2021",
+					"quote": "58.2 Wh (11.41 V, 5103 mAh)"
 				}
 			]
 		},

@@ -156,24 +156,6 @@
 			"publisher": "Notebookcheck",
 			"url": "https://www.notebookcheck.net/Apple-MacBook-Air-15-M5-Review-Very-powerful-fanless-and-without-competition.1244905.0.html",
 			"checked": "2026-12-24"
-		},
-		"apple-parts": {
-			"title": "MacBook Air (15-inch, M5) Exploded View and Orderable Parts",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/125750",
-			"checked": "2026-12-24"
-		},
-		"apple-parts-m4": {
-			"title": "MacBook Air (15-inch, M4, 2025) Exploded View and Orderable Parts",
-			"publisher": "Apple",
-			"url": "https://support.apple.com/en-au/121960",
-			"checked": "2026-12-24"
-		},
-		"ipc-battery": {
-			"title": "Apple MacBook Air M3 (15 2024) A3114 original Battery 66.5Wh",
-			"publisher": "IPC-Computer",
-			"url": "https://www.ipc-computer.eu/apple/macbook/macbook-air-m3-15-2024-a3114/battery-148950282",
-			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -517,26 +499,8 @@
 			]
 		},
 		"batteryCapacity": {
-			"value": 5762,
-			"note": "Apple gives the same battery part, 661-34706, for the M4 and M5 models. The figure is IPC-Computer's for the original pack in this enclosure.",
-			"evidence": [
-				{
-					"source": "apple-parts",
-					"quote": "661-34706"
-				},
-				{
-					"source": "apple-parts-m4",
-					"quote": "661-34706"
-				},
-				{
-					"source": "ipc-battery",
-					"quote": "Original directly from Apple"
-				},
-				{
-					"source": "ipc-battery",
-					"quote": "5762 mAh / 66.5 Wh"
-				}
-			]
+			"value": null,
+			"note": "Unknown: it needs a second source for Apple's original battery. Only IPC-Computer gives 5762 mAh for a genuine pack. iFixit's figure is for its own aftermarket replacement, which doesn't count."
 		},
 		"batteryEnergy": {
 			"value": 66.5,

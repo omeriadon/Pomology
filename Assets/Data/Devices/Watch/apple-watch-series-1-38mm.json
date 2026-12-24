@@ -120,6 +120,12 @@
 			"publisher": "iFixit",
 			"url": "https://www.ifixit.com/News/8439/apple-watch-series-1",
 			"checked": "2026-12-24"
+		},
+		"theapplewiki": {
+			"title": "List of Apple Watches",
+			"publisher": "The Apple Wiki",
+			"url": "https://web.archive.org/web/2026/https://theapplewiki.com/wiki/List_of_Apple_Watches",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -616,11 +622,15 @@
 		},
 		"batteryCapacity": {
 			"value": 205,
-			"note": "From the battery as iFixit's teardown reads it.",
+			"note": "iFixit's teardown and The Apple Wiki agree.",
 			"evidence": [
 				{
 					"source": "ifixit-s1",
 					"quote": "That’s the exact same 0.78 Wh (205 mAh at 3.8 V) battery, right down to the Apple part number."
+				},
+				{
+					"source": "theapplewiki",
+					"quote": "38mm Capacity: 205mAh"
 				}
 			]
 		},
