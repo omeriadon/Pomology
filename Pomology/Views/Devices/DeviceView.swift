@@ -143,8 +143,8 @@ struct DeviceView: View {
 				case "health" where shown.category == "watch": hasSensorVisual
 				case "ports": hasPortsVisual
 				case "battery": hasBatteryVisual
-				case "audio" where shown.category == "homepod":
-					DeviceConnectivityFeatures(homePod: shown, audioRows: allRows.filter { $0.property.section == "audio" }).hasItems
+				case let id where shown.category == "homepod" && DeviceConnectivityFeatures.homePodSections.contains(id):
+					DeviceConnectivityFeatures(homePod: shown, rows: allRows.filter { $0.property.section == id }).hasItems
 				case let id where shown.category == "airpods" && DeviceConnectivityFeatures.airPodsSections.contains(id):
 					DeviceConnectivityFeatures(airPodsRows: allRows.filter { $0.property.section == id }).hasItems
 				default: false
@@ -388,10 +388,10 @@ private struct DevicePageSection: View {
 						SpecRows(rows: sectionRows)
 					}
 				}
-			case "audio" where shown.category == "homepod":
+			case let id where shown.category == "homepod" && DeviceConnectivityFeatures.homePodSections.contains(id):
 				titled {
-					let rows = catalogue.rows(for: shown).filter { $0.property.section == "audio" }
-					let features = DeviceConnectivityFeatures(homePod: shown, audioRows: rows)
+					let rows = catalogue.rows(for: shown).filter { $0.property.section == id }
+					let features = DeviceConnectivityFeatures(homePod: shown, rows: rows)
 					VStack(alignment: .leading, spacing: 18) {
 						features
 						SpecRows(rows: rows.filter { !features.shownKeys.contains($0.property.key) })

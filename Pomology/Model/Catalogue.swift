@@ -11,7 +11,7 @@ nonisolated struct SpecRow: Identifiable, Hashable, Sendable {
 	let property: Property
 	let spec: Spec?
 	let source: Source?
-	/// Optional pre-formatted marketing text (e.g. "18MP Center Stage", "48MP Fusion Telephoto") while keeping numeric `spec` intact.
+	/// Optional pre-formatted marketing text (e.g. "18MP Centre Stage", "48MP Fusion Telephoto") while keeping numeric `spec` intact.
 	var displayText: String?
 
 	var value: JSONValue { spec?.value ?? .null }

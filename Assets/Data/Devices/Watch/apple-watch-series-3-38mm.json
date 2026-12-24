@@ -107,6 +107,12 @@
 			"publisher": "Apple",
 			"url": "https://www.apple.com/newsroom/2017/09/apple-watch-series-3-features-built-in-cellular-and-more/",
 			"checked": "2026-12-23"
+		},
+		"apple-series-12-announcement": {
+			"title": "Introducing Apple Watch Series 12, with the all-new Health Sensing System",
+			"publisher": "Apple",
+			"url": "https://www.apple.com/au/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+			"checked": "2026-12-24"
 		}
 	},
 	"whatChanged": [
@@ -374,6 +380,15 @@
 				}
 			]
 		},
+		"healthSensingSystem": {
+			"value": false,
+			"evidence": [
+				{
+					"source": "apple-series-12-announcement",
+					"quote": "all-new Health Sensing System"
+				}
+			]
+		},
 		"heartSensorOptical": {
 			"value": true,
 			"evidence": [
@@ -590,7 +605,7 @@
 		},
 		"batteryCapacity": {
 			"value": null,
-			"note": "Only third-party replacement ratings were found, and they differ between the GPS and cellular models."
+			"note": "The GPS and GPS + Cellular batteries differ. The charging site Chongdiantou gives 262 mAh for GPS and 279 mAh for GPS + Cellular. iFixit's teardown found 279 mAh (A1848) in a cellular watch, but no teardown or label shows 262 mAh, and replacement-part ratings don't count."
 		},
 		"accelerometer": {
 			"value": true,

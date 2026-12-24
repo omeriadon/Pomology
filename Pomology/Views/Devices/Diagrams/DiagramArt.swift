@@ -183,6 +183,19 @@ struct DiagramArt {
 		return turned
 	}
 
+	/// The drawing flipped left to right, so a device drawn from the front can be seen from the back.
+	func mirrored() -> DiagramArt {
+		let flip = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: size.width, ty: 0)
+		var mirrored = self
+		mirrored.layers = layers.map { layer in
+			var moved = layer
+			moved.path = layer.path.applying(flip)
+			return moved
+		}
+		mirrored.displays = displays.map { Display(path: $0.path.applying(flip), inches: $0.inches) }
+		return mirrored
+	}
+
 	/// Adds another drawing's layers, moved by this many points.
 	mutating func add(_ other: DiagramArt, x: CGFloat, y: CGFloat) {
 		let move = CGAffineTransform(translationX: x, y: y)

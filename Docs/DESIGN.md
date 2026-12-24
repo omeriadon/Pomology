@@ -64,7 +64,8 @@ How Pomology should look and feel, taken from Adon's feedback. Read it before ch
 
 - `MenuGroup` (`Views/Root/MenuGroups.swift`) is the one list of groups, names and order for All, Customise, the sidebar and the Go menu. Add new places there.
 - All is one page: Recent, Debug in debug builds, then a grid of tiles. There's no sheet or panel inside it.
-- Everything under Recent has one even blur at rest, never a gradient, and it clears with the scroll. Recent is never blurred. VoiceOver gets it sharp.
+- Everything under Recent has a progressive blur at rest: barely soft at its top and stronger down the screen. It clears with the scroll. Recent is never blurred. VoiceOver gets it sharp.
+- All shows every option as a tile. No "more" or "all" tile that hides the rest.
 - Utilities are one row in the sidebar and menus. All shows the few most used as tiles, then All.
 
 ## Before building a new screen

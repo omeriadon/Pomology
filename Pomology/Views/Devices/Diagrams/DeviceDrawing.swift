@@ -147,6 +147,21 @@ enum DeviceDrawing {
 	// MARK: Apple Watch
 
 	static func watchFront(_ device: Device, scale: CGFloat) -> DiagramArt? {
+		watchCase(device, showsScreen: true, scale: scale)
+	}
+
+	/// The case from behind, with the dome its health sensors sit under. The dome's circle is in the drawing's points.
+	static func watchBack(_ device: Device, scale: CGFloat) -> (art: DiagramArt, dome: CGRect)? {
+		guard let dome = device.part(.sensorDome, on: .back), let centre = dome.centre, let size = dome.width,
+		      var art = watchCase(device, showsScreen: false, scale: scale)?.mirrored() else { return nil }
+		// Flipped with the case, so it stays in the middle of one with a crown guard.
+		let x = art.size.width / scale - centre.x
+		art.detail(art.circle(x, centre.y, diameter: size), fill: 0.08, stroke: 0.42)
+		art.detail(art.circle(x, centre.y, diameter: size * 0.88), stroke: 0.16)
+		return (art, art.rect(x - size / 2, centre.y - size / 2, size, size))
+	}
+
+	private static func watchCase(_ device: Device, showsScreen: Bool, scale: CGFloat) -> DiagramArt? {
 		guard let outline = DeviceOutline(device) else { return nil }
 		let width = outline.width, height = outline.height
 		// Ultra's width includes its crown guard, so its case is listed on its own.
@@ -180,7 +195,7 @@ enum DeviceDrawing {
 			})
 		}
 		art.body(art.cornered(0, 0, body, height, profile: outline.profile, radius: body * 0.28))
-		if let screen = outline.screen {
+		if showsScreen, let screen = outline.screen {
 			let lit = art.cornered((body - screen.width) / 2, screen.y, screen.width, screen.height, profile: screen.profile, radius: screen.cornerRadius)
 			art.screen(lit)
 			art.display(lit, inches: hypot(screen.width, screen.height) / 25.4)
