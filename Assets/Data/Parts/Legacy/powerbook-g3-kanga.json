@@ -1,0 +1,186 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powerbook-g3-kanga",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "PowerBook G3 (Kanga)",
+	"summary": "The first PowerBook G3, sold for a few months from late 1997.",
+	"sources": {
+		"wikipedia": {
+			"title": "PowerBook G3",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/PowerBook_G3",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "PowerBook G3 (Kanga) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerBook%2C313.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1997-11-10",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1997-11-10\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1998-03-14",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"discontinued\":\"1998-03-14\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M3553"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M3553\""
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 5700
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$5,700"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 3400,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "7.5 lb (3.4 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 61,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.4 × 11.5 × 9.5 in (61 × 292 × 241 mm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 292,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.4 × 11.5 × 9.5 in (61 × 292 × 241 mm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 241,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.4 × 11.5 × 9.5 in (61 × 292 × 241 mm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC 750, 250 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "PowerPC 750"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "250 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "32 MB, up to 160 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "160 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "5 GB hard drive, CD-ROM",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "20× CD-ROM"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "12.1-inch TFT, 800 × 600",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "12.1-inch (310 mm)"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"ADB",
+				"Serial",
+				"SCSI",
+				"Two PC Card slots",
+				"VGA",
+				"Ethernet",
+				"Modem"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "10BASE-T Ethernet 33.6k modem"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 8.0",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 8.0"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Kanga",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Kanga"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerBook G3 (Kanga)/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

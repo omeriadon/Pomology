@@ -1,0 +1,150 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powerbook-g4-titanium",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "PowerBook G4 (Titanium)",
+	"summary": "Apple’s thin 2001 to 2003 notebook with a titanium shell and a wide screen.",
+	"sources": {
+		"wikipedia": {
+			"title": "PowerBook G4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/PowerBook_G4",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "PowerBook G4 (Titanium) (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerBook3%2C2.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2001-01-09",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2001-01-09\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M5884"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M5884\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2003-09-16",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "September 16, 2003"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 25,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 inch (25 mm) deep"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, 400 MHz to 1 GHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "400 or 500 MHz"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1 GHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "128 MB or 256 MB, up to 1 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Expandable up to 1 GB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "10 GB to 60 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "10 GB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "15.2-inch widescreen LCD, 1152 × 768 or 1280 × 854",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "15.2"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1280×854"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Two USB",
+				"FireWire 400",
+				"Video out",
+				"Ethernet",
+				"Modem"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2x USB 1.1"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "1x FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 9.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 9.1"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Mercury",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mercury"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerBook G4 (Titanium)/Product",
+			"note": "Photo: Wikimedia Commons, File:PowerBook G4 Titanium.JPG, CC0."
+		}
+	]
+}

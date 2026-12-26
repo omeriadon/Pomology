@@ -1,0 +1,105 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-ii",
+	"type": "legacy",
+	"family": "Apple I & Apple II",
+	"name": "Apple II",
+	"summary": "The colour computer from 1977 that made Apple’s name, with eight expansion slots inside.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple II",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_II",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": null,
+			"note": "June 1977; no day given."
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1298
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$1,298"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "MOS 6502, 1.023 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "6502 @ 1.023 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "4 KB, up to 48 KB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "maximum 48 KB of RAM"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "Audio cassette or floppy disk",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Audio cassette; 5.25 inch floppy disk"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "Composite video out",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "NTSC video out"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Eight expansion slots",
+				"RCA video"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "eight expansion slots"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "built-in RCA connector"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Integer BASIC",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Integer BASIC"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Apple II/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Apple II (1977).jpg, CC0."
+		}
+	]
+}

@@ -1,0 +1,178 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-128k",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh 128K",
+	"summary": "The first Macintosh, launched in January 1984 with a built-in screen, a floppy drive and a mouse.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh 128K",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_128K",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh 128K (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20128K.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1984-01-24",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1984-01-24\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0001"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0001\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1985-10-01",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "October 1, 1985"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 2495
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$2,495"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 7500,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "16.5 lb (7.5 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 345,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 244,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 277,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.6 in (24 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68000, 7.83 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68000 @ 7.8336 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "128 KB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "128 KB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "400K 3.5-inch floppy drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "400K floppy disk"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Printer serial",
+				"Modem serial",
+				"External floppy"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "two serial ports"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 1"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Thin Mac",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "thin Mac"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh 128K/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Macintosh 128K (1984) - 1.jpg, CC0."
+		}
+	]
+}

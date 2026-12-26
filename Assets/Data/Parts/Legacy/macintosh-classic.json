@@ -1,0 +1,182 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-classic",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh Classic",
+	"summary": "The low-priced 1990 version of the original compact Mac.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh Classic",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_Classic",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh Classic (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20Classic.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1990-10-15",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1990-10-15\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0420",
+				"M1420"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0420\""
+				},
+				{
+					"source": "appledb",
+					"quote": "\"M1420\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1992-09-14",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "September 14, 1992"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 999
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$999"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 7300,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "16 lb (7.3 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 340,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "13.2 in (34 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 250,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "13.2 in (34 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 280,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "13.2 in (34 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68000, 7.8 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68000 @ 7.8336 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "1 MB, up to 4 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 MB, expandable to 4 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "Floppy drive, optional 40 MB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "40 MB hard disk (optional)"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"ADB",
+				"Two serial"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1× ADB (keyboard, mouse)"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 6.0.3",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 6.0.3"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "XO",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "XO"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh Classic/Product",
+			"note": "Photo: Wikimedia Commons, File:Macintosh Classic im Hi-Score Hannover.jpg, CC0."
+		}
+	]
+}

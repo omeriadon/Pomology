@@ -1,0 +1,136 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-se",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh SE",
+	"summary": "The 1987 compact Mac with room for a second drive or an internal hard disk.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh SE",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_SE",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh SE (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20SE.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1987-03-02",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1987-03-02\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1990-10-15",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "October 15, 1990"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 2900
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$2,900"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 7700,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "17 lb (7.7 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 350,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.69 in (24.6 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 246,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.69 in (24.6 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 280,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Height: 13.6 in (35 cm) Width: 9.69 in (24.6 cm) Depth: 10.9 in (28 cm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68000, 7.8 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68000 @ 7.8 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "1 MB, up to 4 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1 MB RAM, expandable to 4 MB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "9-inch monochrome, 512 × 342",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "512 × 342"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 4.0",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 4.0"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh SE/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Macintosh SE 1984 makffm.jpg, public domain."
+		}
+	]
+}

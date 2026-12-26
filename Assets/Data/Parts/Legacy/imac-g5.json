@@ -1,0 +1,129 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "imac-g5",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "iMac G5",
+	"summary": "The iMac with the whole computer behind the screen, from 2004.",
+	"sources": {
+		"wikipedia": {
+			"title": "IMac G5",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_G5",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "iMac G5 (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac8%2C1-17-inch.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2004-08-31",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2004-08-31\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1058"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1058\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2006-03-20",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "March 20, 2006"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 8400,
+			"note": "17-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "18.5 pounds (8.4 kg)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G5, from 1.6 GHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1.6 GHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "256 MB, up to 2 GB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Expandable to 2 GB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "80 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "80 GB hard drive"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "17-inch LCD at 1440 × 900, or 20-inch",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "1440 × 900"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"USB",
+				"FireWire",
+				"Ethernet",
+				"Modem"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "FireWire, a dial-up modem, and Ethernet"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS X 10.3 Panther",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS X Panther 10.3"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/iMac G5/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

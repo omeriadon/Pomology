@@ -1,0 +1,104 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "powerbook-g3",
+	"type": "legacy",
+	"family": "PowerBook",
+	"name": "PowerBook G3",
+	"summary": "The first PowerBook with a G3 processor, from 1997, built on the PowerBook 3400's case.",
+	"sources": {
+		"apple": {
+			"title": "PowerBook G3 - Technical Specifications",
+			"publisher": "Apple",
+			"url": "https://support.apple.com/en-euro/112176",
+			"checked": "2026-12-24"
+		}
+	},
+	"specs": {
+		"productHeight": {
+			"value": 61.0,
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "2.4 H x 11.5 W x 9.5 D"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 292.1,
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "2.4 H x 11.5 W x 9.5 D"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 241.3,
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "2.4 H x 11.5 W x 9.5 D"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 3400,
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "7.5"
+				}
+			]
+		},
+		"productReleased": {
+			"value": "1997-11-15",
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "11/15/1997"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G3, 250 MHz",
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "G3, 250MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "32 MB, up to 160 MB",
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "32 MB - 160 MB"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"ADB",
+				"HDI-15 video",
+				"HDI-30 SCSI",
+				"Ethernet",
+				"Printer",
+				"Headphone"
+			],
+			"evidence": [
+				{
+					"source": "apple",
+					"quote": "Printer, Speaker, Headphone"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/PowerBook G3/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

@@ -1,0 +1,128 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-quadra-660av",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh Quadra 660AV",
+	"summary": "A 1993 desktop Mac made for audio and video, with video in and out.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh Quadra 660AV",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_Quadra_660AV",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh Quadra 660AV (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20Quadra%20660AV.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1993-07-29",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1993-07-29\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M9040"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M9040\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1994-09-12",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "September 12, 1994"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 2300
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$2,300"
+					}
+				]
+			}
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68040, 25 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68040 @ 25 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "8 MB, up to 68 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "8 MB, expandable to 68 MB"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Video in",
+				"Video out",
+				"GeoPort"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "video input/output capability"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "GeoPort"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 7.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 7.1"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Tempest",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Tempest"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh Quadra 660AV/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Quadra 660 AV (1993).jpg, CC0."
+		}
+	]
+}

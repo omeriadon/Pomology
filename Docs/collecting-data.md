@@ -322,6 +322,7 @@ Apple's old machines of every kind, such as early Macs and AirPort base stations
 - `family` is the heading it's listed under, one of `Apple I & Apple II`, `Apple III & Lisa`, `Macintosh`, `Power Macintosh`, `PowerBook`, `Newton`, `AirPort`, `Displays`, `Printers` or `Other`.
 - `summary` is the paragraph on its page: a few sentences.
 - The photos matter most. At least one is required, and the first is the one in the header and lists. Add more without `finish`, such as the front, back and inside, each with an optional `caption` shown under it.
+- A photo whose licence asks for credit, such as CC BY or CC BY-SA, also needs an entry in `Pomology/Model/Credits.swift`, so About names its author. Public domain and CC0 photos don't.
 - The rows are any of `legacyProcessor`, `legacyMemory`, `legacyStorage`, `legacyDisplay`, `legacyPorts`, `legacySystem` and `legacyCodename`, plus the `product` facts, the `accessory` ones that apply, and on AirPort the `router` ones. All are optional, so leave out what you can't source.
 
 ## Layout

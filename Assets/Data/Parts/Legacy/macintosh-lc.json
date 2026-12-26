@@ -1,0 +1,165 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "macintosh-lc",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "Macintosh LC",
+	"summary": "The low-priced, flat “pizza box” colour Mac from 1990.",
+	"sources": {
+		"wikipedia": {
+			"title": "Macintosh LC",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Macintosh_LC",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "Macintosh LC (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/Macintosh%20LC.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1990-10-15",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"1990-10-15\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M0350"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M0350\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "1992-03-23",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "March 23, 1992"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 2499
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$2,499"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 4000,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "8.8 lb (4.0 kg)"
+				}
+			]
+		},
+		"productHeight": {
+			"value": 74,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.9 × 12.2 × 15.3 in (74 × 310 × 389 mm)"
+				}
+			]
+		},
+		"productWidth": {
+			"value": 310,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.9 × 12.2 × 15.3 in (74 × 310 × 389 mm)"
+				}
+			]
+		},
+		"productDepth": {
+			"value": 389,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2.9 × 12.2 × 15.3 in (74 × 310 × 389 mm)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "Motorola 68020, 15.66 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Motorola 68020 @ 15.66 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "2 MB, up to 10 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2 MB, expandable to 10 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "40 MB or 80 MB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "either a 40 MB or 80 MB hard drive"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "Video out with 256 KB of video memory",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "256 kB of video RAM"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "System 6.0.6",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "System 6.0.6"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Elsie",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Elsie"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Macintosh LC/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Macintosh LC (1990) (cropped).jpg, CC0."
+		}
+	]
+}

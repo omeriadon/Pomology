@@ -1,0 +1,75 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "airport-extreme-base-station",
+	"type": "legacy",
+	"family": "AirPort",
+	"name": "AirPort Extreme Base Station",
+	"summary": "The 2003 base station that moved AirPort to 802.11g.",
+	"sources": {
+		"wikipedia": {
+			"title": "AirPort",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/AirPort",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "AirPort Extreme Base Station (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/AirPort%20Extreme%20Base%20Station.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2003-01-07",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2003-01-07\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"A1034"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"A1034\""
+				}
+			]
+		},
+		"routerWiFi": {
+			"value": "802.11g",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "802.11g specification"
+				}
+			]
+		},
+		"routerPorts": {
+			"value": [
+				"Ethernet",
+				"Ethernet",
+				"USB",
+				"Modem",
+				"Antenna"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2 Ethernet ports, 1 USB port"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/AirPort Extreme Base Station/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}

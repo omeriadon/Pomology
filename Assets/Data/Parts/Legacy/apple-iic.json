@@ -1,0 +1,119 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "apple-iic",
+	"type": "legacy",
+	"family": "Apple I & Apple II",
+	"name": "Apple IIc",
+	"summary": "The compact Apple II from 1984, with its floppy drive built into the side.",
+	"sources": {
+		"wikipedia": {
+			"title": "Apple IIc",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/Apple_IIc",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "1984-04-24",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "April 24, 1984"
+				}
+			]
+		},
+		"productPrice": {
+			"value": null,
+			"note": "No Australian price found.",
+			"us": {
+				"value": {
+					"USD": 1295
+				},
+				"evidence": [
+					{
+						"source": "wikipedia",
+						"quote": "US$1,295"
+					}
+				]
+			}
+		},
+		"productWeight": {
+			"value": 3400,
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "7.5 lb (3.4 kg)"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "WDC 65C02, 1.023 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "WDC 65C02 @ 1.023 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "128 KB, up to 1.125 MB",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "128 KB, upgradable to 1.125 MB"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "140 KB 5.25-inch floppy drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Slim-line internal 5.25-inch floppy drive (140 KB, single-sided)"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Video expansion",
+				"Serial printer"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Video Expansion Port (D-15)"
+				},
+				{
+					"source": "wikipedia",
+					"quote": "Printer, serial-1 (DIN-5)"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Apple ProDOS, DOS 3.3 or Apple Pascal",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Apple ProDOS Apple DOS 3.3 Apple Pascal"
+				}
+			]
+		},
+		"legacyCodename": {
+			"value": "Lollie",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Lollie"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/Apple IIc/Product",
+			"note": "Photo: Wikimedia Commons, File:Apple Museum (Prague) Apple IIc (1984).jpg, CC0."
+		}
+	]
+}

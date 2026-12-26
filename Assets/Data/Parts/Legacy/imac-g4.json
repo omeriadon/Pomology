@@ -1,0 +1,128 @@
+{
+	"$schema": "../../../../Schemas/part.schema.json",
+	"kind": "part",
+	"id": "imac-g4",
+	"type": "legacy",
+	"family": "Macintosh",
+	"name": "iMac G4",
+	"summary": "The iMac with a flat screen on a swivelling arm above a dome, from 2002.",
+	"sources": {
+		"wikipedia": {
+			"title": "IMac G4",
+			"publisher": "Wikipedia",
+			"url": "https://en.wikipedia.org/wiki/IMac_G4",
+			"checked": "2026-12-23"
+		},
+		"appledb": {
+			"title": "iMac G4 (AppleDB device record)",
+			"publisher": "AppleDB",
+			"url": "https://api.appledb.dev/device/PowerMac4%2C2-2002.json",
+			"checked": "2026-12-23"
+		}
+	},
+	"specs": {
+		"productReleased": {
+			"value": "2002-01-07",
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"released\":\"2002-01-07\""
+				}
+			]
+		},
+		"productModelNumbers": {
+			"value": [
+				"M6498"
+			],
+			"evidence": [
+				{
+					"source": "appledb",
+					"quote": "\"M6498\""
+				}
+			]
+		},
+		"productDiscontinued": {
+			"value": "2004-08-31",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "August 31, 2004"
+				}
+			]
+		},
+		"productWeight": {
+			"value": 9700,
+			"note": "15-inch model.",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "21.2 lb. / 9.7 kg"
+				}
+			]
+		},
+		"legacyProcessor": {
+			"value": "PowerPC G4, from 700 MHz",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "700 MHz"
+				}
+			]
+		},
+		"legacyMemory": {
+			"value": "128 MB at launch",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "128 MB of PC133 SDRAM"
+				}
+			]
+		},
+		"legacyStorage": {
+			"value": "40 GB to 80 GB hard drive",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "80 GB"
+				}
+			]
+		},
+		"legacyDisplay": {
+			"value": "15-inch LCD at launch, 17-inch added later",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "15\" TFT LCD"
+				}
+			]
+		},
+		"legacyPorts": {
+			"value": [
+				"Three USB",
+				"Two FireWire 400",
+				"Mini-VGA"
+			],
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "2× FireWire 400"
+				}
+			]
+		},
+		"legacySystem": {
+			"value": "Mac OS 9 and Mac OS X 10.1",
+			"evidence": [
+				{
+					"source": "wikipedia",
+					"quote": "Mac OS 9 and Mac OS X 10.1"
+				}
+			]
+		}
+	},
+	"images": [
+		{
+			"asset": "Devices/Legacy/iMac G4/Product",
+			"note": "Photo: AppleDB."
+		}
+	]
+}
